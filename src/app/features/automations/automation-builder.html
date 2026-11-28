@@ -275,6 +275,148 @@
         </label>
       </div>
     }
+    @case (NK.SendEmail) {
+      <label class="ar-field">
+        <span class="ar-field__label">Subject</span>
+        <input
+          class="ar-field__input"
+          maxlength="200"
+          [value]="cfg(step, 'subject')"
+          (input)="setCfg(step.localId, 'subject', $any($event.target).value)"
+        />
+      </label>
+      <label class="ar-field">
+        <span class="ar-field__label">Email text</span>
+        <textarea
+          class="ar-field__input"
+          rows="5"
+          maxlength="4000"
+          [value]="cfg(step, 'body')"
+          (input)="setCfg(step.localId, 'body', $any($event.target).value)"
+        ></textarea>
+      </label>
+      <label class="node__check">
+        <input
+          type="checkbox"
+          [checked]="cfg(step, 'marketing') === 'true'"
+          (change)="
+            setCfg(step.localId, 'marketing', $any($event.target).checked ? 'true' : 'false')
+          "
+        />
+        This is a marketing email (only to contacts who agreed to marketing email)
+      </label>
+      <p class="node__blurb">
+        You can use
+        @for (f of fillFields; track f) {
+          <code translate="no">{{ brace(f) }}</code
+          >{{ $last ? '.' : ', ' }}
+        }
+        Contacts with no email address, or who may not be emailed, are skipped and the journey goes
+        on.
+      </p>
+    }
+    @case (NK.SendSms) {
+      <label class="ar-field">
+        <span class="ar-field__label">SMS template</span>
+        <select
+          class="ar-field__input"
+          (change)="setCfg(step.localId, 'smsTemplateId', $any($event.target).value)"
+        >
+          <option value="">Choose an SMS template…</option>
+          @for (t of smsTemplates(); track t.id) {
+            <option [value]="t.id" [selected]="t.id === cfg(step, 'smsTemplateId')">
+              {{ t.name }}{{ t.approved ? '' : ' (not approved)' }}
+            </option>
+          }
+        </select>
+      </label>
+      @for (v of smsVariables(step); track v; let i = $index) {
+        <label class="ar-field">
+          <span class="ar-field__label"
+            >Value for <span translate="no">{{ v }}</span></span
+          >
+          <input
+            class="ar-field__input"
+            placeholder="contact.name, or a fixed word"
+            [value]="smsParameter(step, i)"
+            (input)="setSmsParameter(step, i, $any($event.target).value)"
+          />
+        </label>
+      }
+      <p class="node__blurb">
+        @if (!smsTemplates().length) {
+          No SMS templates yet. Add a DLT-registered template under Channels › SMS first.
+        } @else {
+          Each value can be a field such as <code translate="no">contact.name</code> or fixed text
+          (30 characters at most). Contacts who opted out of SMS or have no mobile number are
+          skipped.
+        }
+      </p>
+    }
+    @case (NK.CreateTask) {
+      <label class="ar-field">
+        <span class="ar-field__label">Task title</span>
+        <input
+          class="ar-field__input"
+          maxlength="256"
+          [value]="cfg(step, 'title')"
+          (input)="setCfg(step.localId, 'title', $any($event.target).value)"
+        />
+      </label>
+      <label class="ar-field">
+        <span class="ar-field__label">Notes <span class="ar-field__opt">(optional)</span></span>
+        <textarea
+          class="ar-field__input"
+          rows="3"
+          [value]="cfg(step, 'notes')"
+          (input)="setCfg(step.localId, 'notes', $any($event.target).value)"
+        ></textarea>
+      </label>
+      <div class="ar-field-row">
+        <label class="ar-field">
+          <span class="ar-field__label">Due in (hours)</span>
+          <input
+            class="ar-field__input"
+            type="number"
+            min="1"
+            max="8760"
+            [value]="cfg(step, 'dueInHours') || 24"
+            (input)="setNum(step.localId, 'dueInHours', $any($event.target).value)"
+          />
+        </label>
+        <label class="ar-field">
+          <span class="ar-field__label">Priority</span>
+          <select
+            class="ar-field__input"
+            (change)="setCfg(step.localId, 'priority', $any($event.target).value)"
+          >
+            @for (p of ['Low', 'Normal', 'High']; track p) {
+              <option [value]="p" [selected]="(cfg(step, 'priority') || 'Normal') === p">
+                {{ p }}
+              </option>
+            }
+          </select>
+        </label>
+        <label class="ar-field">
+          <span class="ar-field__label">Assign to</span>
+          <select
+            class="ar-field__input"
+            (change)="setCfg(step.localId, 'assigneeUserId', $any($event.target).value)"
+          >
+            <option value="">The contact's owner</option>
+            @for (a of agentOptions(); track a.id) {
+              <option [value]="a.id" [selected]="a.id === cfg(step, 'assigneeUserId')">
+                {{ a.name }}
+              </option>
+            }
+          </select>
+        </label>
+      </div>
+      <p class="node__blurb">
+        The task is linked to the contact. If no one is chosen and the contact has no owner, no task
+        is made.
+      </p>
+    }
     @case (NK.Webhook) {
       <label class="ar-field">
         <span class="ar-field__label">Notify endpoint</span>

@@ -680,6 +680,11 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
       opens: 'The movement buttons on a part.',
       text: 'Moves stock in or out of a location. A cost on receipt moves the average cost. Serial or batch parts ask for numbers and expiry.',
     },
+    {
+      name: 'Move stock',
+      opens: 'Move.',
+      text: 'Moves a quantity from one location (From) to another (To). Name the serials or batch to move, or leave it blank to move the soonest-expiring, then the oldest.',
+    },
     { name: 'Minimum level', opens: 'Min level.', text: 'Stock level that flags the part for re-ordering.' },
     { name: 'Tracking · <part>', opens: 'Tracking.', text: 'Choose whether the part is tracked by serial number, batch, or quantity only.' },
     { name: 'Serials / Batches · <part>', opens: 'Serials or Batches.', text: 'Which serials or batches are in stock and where.' },

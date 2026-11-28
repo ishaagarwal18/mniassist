@@ -268,6 +268,11 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
                       <button type="button" class="act" (click)="openMove(i, 'issue')">
                         Issue
                       </button>
+                      @if (activeLocations().length > 1) {
+                        <button type="button" class="act" (click)="openMove(i, 'transfer')">
+                          Move
+                        </button>
+                      }
                       <button type="button" class="act" (click)="openMove(i, 'adjust')">
                         Adjust
                       </button>
@@ -325,7 +330,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
           }
         }
         <label class="ar-field" for="st-location">
-          <span class="ar-field__label">Location</span>
+          <span class="ar-field__label">{{ m.kind === 'transfer' ? 'From' : 'Location' }}</span>
           <select
             required
             id="st-location"
@@ -338,6 +343,24 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
             }
           </select>
         </label>
+        @if (m.kind === 'transfer') {
+          <label class="ar-field" for="st-to">
+            <span class="ar-field__label">To</span>
+            <select
+              required
+              id="st-to"
+              class="ar-field__input"
+              (change)="moveTo.set($any($event.target).value)"
+            >
+              <option value="">Choose where it goes…</option>
+              @for (l of activeLocations(); track l.id) {
+                @if (l.id !== moveLocation()) {
+                  <option [value]="l.id" [selected]="l.id === moveTo()">{{ l.name }}</option>
+                }
+              }
+            </select>
+          </label>
+        }
         <label class="ar-field" for="st-qty">
           <span class="ar-field__label">{{ quantityLabel() }}</span>
           <input
@@ -369,7 +392,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
             <span class="ar-field__label"
               >{{ m.kind === 'adjust' || m.kind === 'count' ? 'Serial number' : 'Serial numbers' }}
               <span class="ar-field__opt">{{
-                m.kind === 'issue'
+                m.kind === 'issue' || m.kind === 'transfer'
                   ? '(blank: the oldest go first)'
                   : m.kind === 'receive'
                     ? '(one per line, one per unit)'
@@ -399,7 +422,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
             <label class="ar-field" for="st-lots">
               <span class="ar-field__label"
                 >Batch number
-                @if (m.kind === 'issue') {
+                @if (m.kind === 'issue' || m.kind === 'transfer') {
                   <span class="ar-field__opt">(blank: soonest expiry first)</span>
                 }
               </span>
@@ -1189,6 +1212,8 @@ export class ArStock {
   // Move dialog.
   protected readonly move = signal<{ target: MoveTarget | null; kind: MoveKind } | null>(null);
   protected readonly moveLocation = signal('');
+  /** Where a move sends the stock. */
+  protected readonly moveTo = signal('');
   protected readonly moveQty = signal('');
   protected readonly moveReason = signal('');
   protected readonly moveLots = signal('');
@@ -1285,6 +1310,8 @@ export class ArStock {
         Issue: 'Issued',
         Adjustment: 'Adjusted',
         Count: 'Counted',
+        TransferOut: 'Moved out',
+        TransferIn: 'Moved in',
       }[kind] ?? kind
     );
   }
@@ -1401,6 +1428,7 @@ export class ArStock {
     this.moveLots.set('');
     this.moveExpiry.set('');
     this.moveCost.set('');
+    this.moveTo.set('');
     this.productQuery.set('');
     this.products.set([]);
     const at =
@@ -1470,6 +1498,10 @@ export class ArStock {
       this.dialogError.set('Choose a location.');
       return;
     }
+    if (m.kind === 'transfer' && (!this.moveTo() || this.moveTo() === this.moveLocation())) {
+      this.dialogError.set('Choose a different location to move it to.');
+      return;
+    }
     const cost = m.kind === 'receive' ? parseRupees(this.moveCost()) : null;
     if (cost === undefined) {
       this.dialogError.set('Enter the cost per unit in rupees, or leave it blank.');
@@ -1503,6 +1535,18 @@ export class ArStock {
           break;
         case 'issue':
           await firstValueFrom(this.api.issue(input));
+          break;
+        case 'transfer':
+          await firstValueFrom(
+            this.api.transfer({
+              productId: input.productId,
+              fromLocationId: input.locationId,
+              toLocationId: this.moveTo(),
+              quantity: input.quantity,
+              reason: input.reason,
+              lots: input.lots,
+            }),
+          );
           break;
         case 'adjust':
           await firstValueFrom(this.api.adjust(input));

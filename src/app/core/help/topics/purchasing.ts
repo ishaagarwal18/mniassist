@@ -77,6 +77,7 @@ export const PURCHASING_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'Value', text: 'Stock value at moving average cost, with the average cost per unit.' },
       { name: 'By location', text: 'Available quantity at each location, with its minimum where set; red when that location is low.' },
       { name: 'Receive · Issue · Adjust · Count', text: 'Record a delivery, a use, a correction (e.g. −2 for damaged, 3 for found) or a stocktake figure for the part.' },
+      { name: 'Move', text: 'Moves stock from one location to another (shown when you have more than one location). Batch and serial numbers move with the units; you can’t move more than is on hand. History shows it as Moved out and Moved in.' },
       { name: 'Minimum', text: 'The level below which the part is flagged Low. Leave blank for no alert.' },
       { name: 'Tracking', text: 'Choose none, batch (shelf-life items) or serial number (drives, controllers, anything under warranty).' },
       { name: 'Batches / Serials', text: 'Lists the batches or serials in stock, where they are, expiry and when received. Click a number to trace it.' },

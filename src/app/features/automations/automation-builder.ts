@@ -8,6 +8,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { SmsChannelService, SmsTemplateStatus } from '../../proxy/sms/sms-channel.service';
 import {
   AI_CALL_DIRECTIONS,
   AI_CALL_OUTCOMES,
@@ -156,6 +158,24 @@ const KIND_META: Record<
     blurb: 'The AI agent calls, then branch on the result',
     addable: true,
   },
+  [AutomationNodeKind.SendEmail]: {
+    label: 'Send an email',
+    icon: 'mail',
+    blurb: 'Email the contact',
+    addable: true,
+  },
+  [AutomationNodeKind.SendSms]: {
+    label: 'Send an SMS',
+    icon: 'send',
+    blurb: 'An approved (DLT) SMS template',
+    addable: true,
+  },
+  [AutomationNodeKind.CreateTask]: {
+    label: 'Create a task',
+    icon: 'check',
+    blurb: 'A follow-up for a colleague',
+    addable: true,
+  },
   [AutomationNodeKind.End]: {
     label: 'End',
     icon: 'check',
@@ -243,6 +263,7 @@ export class ArAutomationBuilder {
   private readonly members = inject(WorkspaceStore).members;
   private readonly webhooks = inject(OpsService).webhooks;
   private readonly route = inject(ActivatedRoute);
+  private readonly sms = inject(SmsChannelService);
   protected readonly pipelines = inject(PipelineStore).pipelines;
 
   protected readonly TK = AutomationTriggerKind;
@@ -342,10 +363,66 @@ export class ArAutomationBuilder {
   /** Everything that would make the saved automation do nothing, in reading order. */
   protected readonly issues = computed(() => this.collectIssues(this.steps(), ''));
 
+  /** The workspace's SMS templates, for the "Send an SMS" step; empty when no SMS account is set up. */
+  protected readonly smsTemplates = signal<
+    { id: string; name: string; approved: boolean; variables: string[] }[]
+  >([]);
+
+  /** Contact fields an email, SMS or task can fill in, written as {contact.name}. */
+  protected readonly fillFields = [
+    'contact.name',
+    'contact.company',
+    'contact.city',
+    'due.number',
+    'due.amount',
+    'due.date',
+  ];
+
   constructor() {
     const id = this.route.snapshot.paramMap.get('id') ?? '';
     this.automationId.set(id);
     void this.load(id);
+    void this.loadSmsTemplates();
+  }
+
+  private async loadSmsTemplates(): Promise<void> {
+    try {
+      const list = await firstValueFrom(this.sms.getTemplates(), { defaultValue: [] });
+      this.smsTemplates.set(
+        list.map((t) => ({
+          id: t.id,
+          name: t.name,
+          approved: t.status === SmsTemplateStatus.Approved,
+          variables: [...(t.variableNames ?? [])],
+        })),
+      );
+    } catch {
+      // No SMS account yet: the step's list stays empty and says so.
+    }
+  }
+
+  protected smsVariables(step: BuilderStep): string[] {
+    return (
+      this.smsTemplates().find((t) => t.id === this.cfg(step, 'smsTemplateId'))?.variables ?? []
+    );
+  }
+
+  protected smsParameter(step: BuilderStep, i: number): string {
+    const v = step.config['parameters'];
+    return Array.isArray(v) && v[i] != null ? String(v[i]) : '';
+  }
+
+  /** The engine reads config.parameters as a list in the template's variable order. */
+  protected setSmsParameter(step: BuilderStep, i: number, value: string): void {
+    const count = this.smsVariables(step).length;
+    const list = Array.from({ length: count }, (_, k) =>
+      k === i ? value : this.smsParameter(step, k),
+    );
+    this.patch(step.localId, (s) => ({ ...s, config: { ...s.config, parameters: list } }));
+  }
+
+  protected brace(field: string): string {
+    return `{${field}}`;
   }
 
   private async load(id: string): Promise<void> {
@@ -614,6 +691,12 @@ export class ArAutomationBuilder {
         return { key: '', value: '' };
       case AutomationNodeKind.CreateEnquiry:
         return { subject: '' };
+      case AutomationNodeKind.SendEmail:
+        return { subject: '', body: 'Hello {contact.name},\n\n', marketing: 'false' };
+      case AutomationNodeKind.SendSms:
+        return { smsTemplateId: '', parameters: [] };
+      case AutomationNodeKind.CreateTask:
+        return { title: 'Follow up {contact.name}', notes: '', dueInHours: 24, priority: 'Normal' };
       default:
         return {};
     }
@@ -879,6 +962,19 @@ export class ArAutomationBuilder {
       case AutomationNodeKind.StartFlow:
         detail = "Doesn't run yet";
         break;
+      case AutomationNodeKind.SendEmail:
+        detail = this.cfg(s, 'subject').trim()
+          ? `“${this.cfg(s, 'subject').trim()}”`
+          : 'No subject yet';
+        break;
+      case AutomationNodeKind.SendSms:
+        detail =
+          this.smsTemplates().find((t) => t.id === this.cfg(s, 'smsTemplateId'))?.name ??
+          'No SMS template chosen';
+        break;
+      case AutomationNodeKind.CreateTask:
+        detail = `${this.cfg(s, 'title') || 'Follow up'} · due in ${this.num(s, 'dueInHours') ?? 24} h`;
+        break;
       case AutomationNodeKind.AiCall:
         detail =
           (this.cfg(s, 'line') === 'phone'
@@ -918,6 +1014,22 @@ export class ArAutomationBuilder {
       case AutomationNodeKind.Webhook:
         if (!this.cfg(step, 'subscriptionId')) out.push('choose one of your webhook endpoints.');
         break;
+      case AutomationNodeKind.SendEmail:
+        if (!this.cfg(step, 'subject').trim()) out.push('give the email a subject.');
+        if (!this.cfg(step, 'body').trim()) out.push('write the email.');
+        break;
+      case AutomationNodeKind.SendSms: {
+        const t = this.smsTemplates().find((x) => x.id === this.cfg(step, 'smsTemplateId'));
+        if (!this.cfg(step, 'smsTemplateId')) out.push('choose an SMS template.');
+        else if (t && !t.approved) out.push('the chosen SMS template is not approved yet.');
+        break;
+      }
+      case AutomationNodeKind.CreateTask: {
+        if (!this.cfg(step, 'title').trim()) out.push('give the task a title.');
+        const h = this.num(step, 'dueInHours') ?? 24;
+        if (h > 8760) out.push('make the task due within a year.');
+        break;
+      }
       case AutomationNodeKind.AiCall: {
         const hours = this.num(step, 'waitHours') ?? 24;
         if (hours < 1 || hours > 168) out.push('wait between 1 and 168 hours for the result.');

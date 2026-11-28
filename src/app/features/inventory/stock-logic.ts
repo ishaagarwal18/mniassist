@@ -1,8 +1,9 @@
-export type MoveKind = 'receive' | 'issue' | 'adjust' | 'count' | 'min';
+export type MoveKind = 'receive' | 'issue' | 'transfer' | 'adjust' | 'count' | 'min';
 
 export const MOVE_LABEL: Record<MoveKind, { title: string; quantity: string; done: string }> = {
   receive: { title: 'Receive stock', quantity: 'Quantity received', done: 'Received' },
   issue: { title: 'Issue stock', quantity: 'Quantity issued', done: 'Issued' },
+  transfer: { title: 'Move stock', quantity: 'Quantity to move', done: 'Moved' },
   adjust: {
     title: 'Adjust stock',
     quantity: 'Change (e.g. -2 for damaged, 3 for found)',
@@ -32,6 +33,7 @@ export function parseMove(
   switch (kind) {
     case 'receive':
     case 'issue':
+    case 'transfer':
       return n > 0 ? { quantity: n } : { error: 'Enter a quantity above zero.' };
     case 'adjust':
       if (n === 0) return { error: 'Enter a change other than zero.' };
@@ -54,7 +56,7 @@ export interface LotLine {
 
 /**
  * The batch or serial numbers a stock form carries for a tracked part. Serials: one per line (or separated by commas), as many as the
- * quantity, each once; receiving needs them, issuing may leave them blank (the oldest go first), adjusting and counting take one.
+ * quantity, each once; receiving needs them, issuing and moving may leave them blank (the oldest go first), adjusting and counting take one.
  * Batch: one batch number, with an optional expiry (yyyy-mm-dd) when receiving; issuing may leave it blank. Untracked parts carry none.
  */
 export function parseLots(
@@ -74,7 +76,7 @@ export function parseLots(
   const what = tracking === 'Serial' ? 'serial number' : 'batch number';
 
   if (list.length === 0) {
-    return kind === 'issue'
+    return kind === 'issue' || kind === 'transfer'
       ? { lots: null }
       : { error: `Enter the ${what}${tracking === 'Serial' && !single ? 's, one per line' : ''}.` };
   }

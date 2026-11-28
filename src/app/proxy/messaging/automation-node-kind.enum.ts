@@ -14,6 +14,9 @@ export enum AutomationNodeKind {
   StartFlow = 10,
   WaitForReply = 11,
   AiCall = 12,
+  SendEmail = 13,
+  SendSms = 14,
+  CreateTask = 15,
 }
 
 export const automationNodeKindOptions = mapEnumToOptions(AutomationNodeKind);

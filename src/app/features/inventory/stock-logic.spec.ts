@@ -59,3 +59,17 @@ describe('closeLocationBlock', () => {
     expect(closeLocationBlock({ id: 'a', isActive: false }, 'a')).toBeNull();
   });
 });
+
+describe('moving stock', () => {
+  it('needs a quantity above zero and takes no reason', () => {
+    expect(parseMove('transfer', '4', '')).toEqual({ quantity: 4 });
+    expect(parseMove('transfer', '0', '')).toEqual({ error: 'Enter a quantity above zero.' });
+  });
+
+  it('may leave batch and serial numbers blank', () => {
+    expect(parseLots('transfer', 'Serial', 2, '', '')).toEqual({ lots: null });
+    expect(parseLots('transfer', 'Batch', 3, 'B-1', '2027-01-01')).toEqual({
+      lots: [{ number: 'B-1', quantity: 3, expiresOn: null }],
+    });
+  });
+});

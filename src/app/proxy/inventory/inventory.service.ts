@@ -2,7 +2,18 @@ import { Rest, RestService } from '@abp/ng.core';
 import { Injectable, inject } from '@angular/core';
 
 export type StockKeptIn = 'NotTracked' | 'AutoReach' | 'Erp';
-export type StockMovementKind = 'Opening' | 'Receipt' | 'Issue' | 'Adjustment' | 'Count';
+export type StockMovementKind =
+  'Opening' | 'Receipt' | 'Issue' | 'Adjustment' | 'Count' | 'TransferOut' | 'TransferIn';
+
+/** Stock moved between two locations. */
+export interface StockTransferInput {
+  productId: string;
+  fromLocationId: string;
+  toLocationId: string;
+  quantity: number;
+  reason?: string | null;
+  lots?: { number: string; quantity: number; expiresOn?: string | null }[] | null;
+}
 
 export interface InventorySettingsDto {
   keptIn: StockKeptIn;
@@ -246,6 +257,18 @@ export class InventoryService {
         method: 'POST',
         headers: { Accept: 'application/json' },
         url: `${this.base}/issue`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  /** Moves stock between two locations: a transfer-out and a transfer-in per batch or serial. */
+  transfer = (input: StockTransferInput, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, StockMovementDto[]>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/transfer`,
         body: input,
       },
       { apiName: this.apiName, ...config },
