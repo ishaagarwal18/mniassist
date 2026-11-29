@@ -135,6 +135,12 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
+  // The grid house stylesheet has no content hash in its name: leave it to the browser and the server's
+  // no-cache header, so a release never serves last version's grid styles.
+  if (url.origin === self.location.origin && url.pathname.endsWith('/ar-grid.css')) {
+    return;
+  }
+
   // 3. Static application assets (JS, CSS, fonts, workers)
   const isStaticAsset =
     ['script', 'style', 'font'].includes(request.destination) ||

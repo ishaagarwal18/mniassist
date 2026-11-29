@@ -33,10 +33,30 @@ export function ensureSyncfusionTheme(
   if (!doc) return;
   if (bundle !== 'core') ensureSyncfusionTheme('core', doc);
   const id = bundle === 'core' ? SYNCFUSION_THEME_ID : `sf-theme-${bundle}`;
-  if (doc.getElementById(id)) return;
+  if (doc.getElementById(id)) {
+    if (bundle === 'grid') ensureGridHouseStyle(doc);
+    return;
+  }
   const link = doc.createElement('link');
   link.id = id;
   link.rel = 'stylesheet';
   link.href = syncfusionThemeHref(bundle);
+  doc.head.appendChild(link);
+  if (bundle === 'grid') ensureGridHouseStyle(doc);
+}
+
+/** The house style's link id. */
+export const GRID_HOUSE_STYLE_ID = 'ar-grid-style';
+
+/**
+ * Our grid frame, pager and empty/error rows (src/styles/grid-house.scss, built as ar-grid.css). Added
+ * after Syncfusion's grid CSS so it keeps winning ties, and only on screens that show a grid.
+ */
+function ensureGridHouseStyle(doc: Document): void {
+  if (doc.getElementById(GRID_HOUSE_STYLE_ID)) return;
+  const link = doc.createElement('link');
+  link.id = GRID_HOUSE_STYLE_ID;
+  link.rel = 'stylesheet';
+  link.href = 'ar-grid.css';
   doc.head.appendChild(link);
 }

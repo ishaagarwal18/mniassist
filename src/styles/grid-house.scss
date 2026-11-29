@@ -1,0 +1,647 @@
+// Grid house style: the Syncfusion grid frame, pager and empty/error rows (ui/grid.ts). Built as its own
+// stylesheet (angular.json "ar-grid", inject: false) and loaded with Syncfusion's grid CSS the first time a
+// grid renders (core/ui/syncfusion-theme.ts), so it stays out of the initial bundle.
+
+/* ===========================================================================
+   Syncfusion Data Grids (ui/grid.ts) — Master ERP House Style
+   Inspired by Quotations table:
+   - Crisp uppercase headers (#f8fafc) with subtle filter funnels
+   - Alternating rows (#fafbfc) and soft blue hover highlight (#f0f6ff)
+   - 12px compact typography with vertical centering
+   - Smooth thin scrollbars & clean rounded card container
+   - Universal cell formatting (ref links, customer subtitles, badges, amounts)
+   - Segmented pager (1 2 3 ... > >>, items per page, records counter)
+   =========================================================================== */
+.e-grid.ar-grid,
+.ar-grid.e-grid,
+ejs-grid[arGrid] .e-grid,
+ejs-grid[arGrid] {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex !important;
+  flex-direction: column !important;
+  height: 100% !important;
+  width: 100% !important;
+  font-family: var(
+    --ar-font-sans,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif
+  ) !important;
+  background: #ffffff !important;
+  border: 1px solid var(--ar-line-200, #e2e8f0) !important;
+  border-radius: var(--ar-radius-card, 12px) !important;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  overflow: hidden;
+  box-sizing: border-box !important;
+
+  // Header row - Sticky at top
+  .e-gridheader {
+    flex: 0 0 auto !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 3 !important;
+    background: #f8fafc !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+  }
+
+  .e-headercontent {
+    background: #f8fafc !important;
+  }
+
+  th.e-headercell,
+  .e-headercontent .e-headercell {
+    background: #f8fafc !important;
+    padding: 8px 12px !important;
+    height: 36px !important;
+    border-color: #f1f5f9 !important;
+    vertical-align: middle !important;
+
+    .e-headertext {
+      font: 600 10.5px var(--ar-font-sans, system-ui, sans-serif) !important;
+      letter-spacing: 0.04em !important;
+      text-transform: uppercase !important;
+      color: #475569 !important;
+    }
+
+    // Filter icon (Funnel)
+    .e-icons.e-filtericon,
+    .e-icons.e-icon-filter,
+    .e-filtericon {
+      color: #64748b !important;
+      font-size: 11px !important;
+      opacity: 0.8;
+      transition:
+        color 0.15s ease,
+        opacity 0.15s ease;
+
+      &:hover {
+        color: #2563eb !important;
+        opacity: 1;
+      }
+    }
+
+    &.e-filtered .e-filtericon {
+      color: #2563eb !important;
+      opacity: 1;
+    }
+  }
+
+  // Content area with smooth scrolling
+  .e-gridcontent {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+    background: #ffffff !important;
+  }
+
+  .e-content {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: auto !important;
+    background: #ffffff !important;
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+
+    &::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    &::-webkit-scrollbar:horizontal {
+      height: 6px !important;
+    }
+    &::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+
+      &:hover {
+        background: #94a3b8;
+      }
+    }
+  }
+
+  .e-table {
+    background: #ffffff !important;
+    border-collapse: separate;
+  }
+
+  // Row formatting: subtle zebra striping (#fafbfc) and soft blue hover (#f0f6ff)
+  .e-row {
+    background-color: #ffffff !important;
+    transition: background-color 0.12s ease;
+
+    &:nth-child(even),
+    &.e-altrow {
+      background-color: #fafbfc !important;
+    }
+
+    &:hover .e-rowcell,
+    &.e-hover .e-rowcell {
+      background-color: #f0f6ff !important;
+    }
+
+    &.e-selectionbackground .e-rowcell,
+    &.e-active .e-rowcell {
+      background-color: #e0edff !important;
+    }
+
+    td.e-rowcell {
+      padding: 6px 12px !important;
+      border-color: #f1f5f9 !important;
+      color: #1e293b !important;
+      font-size: 12px !important;
+      line-height: 1.35 !important;
+      vertical-align: middle !important;
+    }
+  }
+
+  .e-emptyrow td {
+    padding: 32px 16px !important;
+    text-align: center;
+    background: #ffffff !important;
+    color: var(--ar-ink-400, #94a3b8);
+  }
+
+  // Toolbar
+  .e-toolbar {
+    background: #f8fafc !important;
+    border-bottom: 1px solid #e2e8f0 !important;
+    padding: 6px 12px !important;
+    min-height: 40px !important;
+
+    .e-toolbar-items {
+      background: transparent !important;
+    }
+
+    .e-tbar-btn {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 6px !important;
+      padding: 3px 10px !important;
+      margin: 0 3px !important;
+      transition: all 0.15s ease !important;
+
+      &:hover {
+        background: #f1f5f9 !important;
+        border-color: #94a3b8 !important;
+      }
+
+      .e-tbar-btn-text,
+      .e-icons {
+        color: #334155 !important;
+        font-size: 12px !important;
+        font-weight: 500 !important;
+      }
+    }
+
+    .e-toolbar-item.e-search-wrapper .e-input-group {
+      border-radius: 6px !important;
+      border-color: #cbd5e1 !important;
+      background: #ffffff !important;
+      height: 30px !important;
+
+      &.e-input-focus {
+        border-color: #2563eb !important;
+        box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15) !important;
+      }
+
+      input {
+        font-size: 12px !important;
+        padding-left: 8px !important;
+      }
+    }
+  }
+}
+
+/* ===========================================================================
+   Syncfusion Data Grids & Pagers — Universal House Style
+   Ensures identical pagination across all pages:
+   - 3 visible numbers (1, 2, 3 ... > >>)
+   - Left: Pill container with border, followed by items-per-page dropdown
+   - Right: "1 of N pages (M items)" record counter
+   - Primary blue active page pill (#2165f5)
+   =========================================================================== */
+.e-grid .e-gridpager,
+.e-grid .e-pager,
+.e-treegrid .e-gridpager,
+.e-treegrid .e-pager {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex: 0 0 auto !important;
+  margin-top: auto !important;
+  position: sticky !important;
+  bottom: 0 !important;
+  z-index: 3 !important;
+  padding: 8px 16px !important;
+  background: #f8fafc !important;
+  border-top: 1px solid #e2e8f0 !important;
+  border-radius: 0 0 var(--ar-radius-card, 12px) var(--ar-radius-card, 12px);
+  font-size: 12px !important;
+  font-family: var(
+    --ar-font-sans,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif
+  ) !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  overflow-x: hidden !important;
+
+  // STRICTLY hide any loose navigation buttons or icons outside the bordered container
+  > :not(.e-pagercontainer):not(.e-pagesizes):not(.e-parentmsgbar),
+  > div[class*='e-first'],
+  > div[class*='e-prev'],
+  > div[class*='e-next'],
+  > div[class*='e-last'],
+  > div[class*='e-mfirst'],
+  > div[class*='e-mprev'],
+  > div[class*='e-mnext'],
+  > div[class*='e-mlast'],
+  > .e-firstpage,
+  > .e-prevpage,
+  > .e-nextpage,
+  > .e-lastpage,
+  > .e-firstpagedisabled,
+  > .e-prevpagedisabled,
+  > .e-nextpagedisabled,
+  > .e-lastpagedisabled,
+  > .e-first,
+  > .e-prev,
+  > .e-next,
+  > .e-last,
+  > .e-mfirst,
+  > .e-mprev,
+  > .e-mnext,
+  > .e-mlast,
+  .e-mfirst,
+  .e-mprev,
+  .e-mnext,
+  .e-mlast {
+    display: none !important;
+  }
+
+  // 1. Segmented page buttons on the LEFT
+  .e-pagercontainer {
+    order: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    border: 1px solid #cbd5e1 !important;
+    border-radius: 6px !important;
+    background: #ffffff !important;
+    margin: 0 12px 0 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+    flex-shrink: 0 !important;
+
+    .e-firstpagedisabled,
+    .e-prevpagedisabled,
+    .e-nextpagedisabled,
+    .e-lastpagedisabled,
+    .e-firstpage,
+    .e-prevpage,
+    .e-nextpage,
+    .e-lastpage,
+    .e-first,
+    .e-prev,
+    .e-next,
+    .e-last {
+      border: none !important;
+      border-right: 1px solid #e2e8f0 !important;
+      border-radius: 0 !important;
+      width: 28px !important;
+      height: 28px !important;
+      min-width: 28px !important;
+      display: inline-grid !important;
+      place-items: center !important;
+      color: #64748b !important;
+      text-decoration: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+
+      &:last-child {
+        border-right: none !important;
+      }
+
+      &:hover:not([class*='disabled']):not(.e-disable) {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+      }
+
+      &[class*='disabled'],
+      &.e-disable {
+        opacity: 0.45 !important;
+        cursor: default !important;
+        pointer-events: none !important;
+      }
+    }
+
+    .e-numericcontainer {
+      display: inline-flex !important;
+      align-items: center !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    .e-numericitem,
+    .e-nextpager,
+    .e-prevpager {
+      width: 28px !important;
+      height: 28px !important;
+      min-width: 28px !important;
+      font-weight: 500 !important;
+      font-size: 12px !important;
+      color: #475569 !important;
+      margin: 0 !important;
+      border: none !important;
+      border-right: 1px solid #e2e8f0 !important;
+      border-radius: 0 !important;
+      text-decoration: none !important;
+
+      &:not([style*='display: none']):not([style*='display:none']):not(.e-hide) {
+        display: inline-grid !important;
+        place-items: center !important;
+      }
+
+      &:last-child {
+        border-right: none !important;
+      }
+
+      &:hover {
+        background: #f1f5f9 !important;
+        color: #0f172a !important;
+      }
+
+      &.e-currentitem {
+        background: #2165f5 !important;
+        color: #ffffff !important;
+        font-weight: 600 !important;
+      }
+
+      &.e-hide,
+      &[style*='display: none'],
+      &[style*='display:none'] {
+        display: none !important;
+      }
+    }
+
+    .e-hide,
+    [style*='display: none'],
+    [style*='display:none'] {
+      display: none !important;
+    }
+  }
+
+  // 2. Dropdown and "Items per page" immediately following on LEFT
+  .e-pagesizes {
+    order: 2 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+
+    .e-pagerdropdown {
+      border-radius: 6px !important;
+      border: 1px solid #cbd5e1 !important;
+      background: #ffffff !important;
+      height: 28px !important;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+    }
+
+    .e-pagerconstant {
+      font-size: 12px !important;
+      color: #475569 !important;
+      font-weight: 500 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      white-space: nowrap !important;
+    }
+  }
+
+  // 3. Record counter on FAR RIGHT
+  .e-parentmsgbar {
+    order: 3 !important;
+    margin-left: auto !important;
+    font-size: 12px !important;
+    color: #475569 !important;
+    font-weight: 500 !important;
+    padding: 0 !important;
+    float: none !important;
+    text-align: right !important;
+    white-space: nowrap !important;
+
+    .e-icons,
+    .e-link,
+    [class*='e-next'],
+    [class*='e-last'] {
+      display: none !important;
+    }
+  }
+}
+
+/* Field problems found by the form checks (ui/form-validation.ts). */
+.ar-field__hint {
+  font: 400 11px/1.4 var(--ar-font-sans);
+  color: var(--ar-ink-400);
+}
+
+.ar-field__error {
+  font: 500 11.5px/1.4 var(--ar-font-sans);
+  color: var(--ar-red-600);
+}
+
+.ar-field__warning {
+  font: 500 11.5px/1.4 var(--ar-font-sans);
+  color: var(--ar-amber-600);
+}
+
+.ar-invalid,
+.ar-invalid:hover,
+.e-input-group.e-control-wrapper.ar-invalid {
+  border-color: var(--ar-red-500) !important;
+}
+
+.ar-invalid:focus-visible,
+.e-input-group.e-control-wrapper.ar-invalid.e-input-focus {
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ar-red-500) 25%, transparent) !important;
+}
+
+/* Toasts (layout/toast-host.ts): a coloured edge and icon per tone. Above
+   every dialog and its overlay, so an error from a dialog's request is seen.
+   Always positioned below the 56px topbar on all pages. */
+#ar-toasts,
+.e-toast-container,
+.e-toast-container.e-toast-top-right {
+  position: fixed !important;
+  top: calc(var(--ar-topbar-height, 56px) + 12px) !important;
+  right: 16px !important;
+  z-index: 2147483000 !important;
+}
+
+#ar-toasts .e-toast,
+.e-toast-container .e-toast {
+  border: 1px solid var(--ar-line-200);
+  border-left-width: 4px;
+  border-radius: var(--ar-radius-card);
+  background: var(--ar-white);
+  box-shadow: var(--ar-shadow-pop);
+  font-family: var(--ar-font-sans);
+
+  .e-toast-title {
+    font: 600 13px var(--ar-font-sans);
+    color: var(--ar-ink-900);
+  }
+
+  .e-toast-content {
+    font: 400 12.5px/1.5 var(--ar-font-sans);
+    color: var(--ar-ink-600, var(--ar-ink-500));
+  }
+
+  .e-toast-close-icon {
+    color: var(--ar-ink-400);
+  }
+
+  &.ar-toast--success {
+    border-left-color: var(--ar-green-500);
+
+    .e-toast-icon,
+    .e-toast-progress {
+      color: var(--ar-green-500);
+      background-color: var(--ar-green-500);
+    }
+
+    .e-toast-icon {
+      background-color: transparent;
+    }
+  }
+
+  &.ar-toast--error {
+    border-left-color: var(--ar-red-500);
+
+    .e-toast-icon {
+      color: var(--ar-red-500);
+    }
+
+    .e-toast-progress {
+      background-color: var(--ar-red-500);
+    }
+  }
+
+  &.ar-toast--warning {
+    border-left-color: var(--ar-amber-500);
+
+    .e-toast-icon {
+      color: var(--ar-amber-500);
+    }
+
+    .e-toast-progress {
+      background-color: var(--ar-amber-500);
+    }
+  }
+
+  &.ar-toast--info {
+    border-left-color: var(--ar-blue-500);
+
+    .e-toast-icon {
+      color: var(--ar-blue-500);
+    }
+
+    .e-toast-progress {
+      background-color: var(--ar-blue-500);
+    }
+  }
+}
+
+/* Dialogs move by their header. */
+.e-dialog.ar-dialog .e-dlg-header-content {
+  cursor: move;
+}
+
+/* The button that folds a side pane (contacts segments, inbox list). */
+.ar-pane-toggle {
+  flex: none;
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--ar-line-200);
+  border-radius: var(--ar-radius-control);
+  background: var(--ar-white);
+  color: var(--ar-ink-500);
+  cursor: pointer;
+}
+
+.ar-pane-toggle ar-icon {
+  transform: rotate(180deg);
+  /* points back at the pane it folds */
+}
+
+.ar-pane-toggle:hover,
+.ar-pane-toggle:focus-visible {
+  color: var(--ar-ink-900);
+  border-color: var(--ar-ink-400);
+  outline: none;
+}
+
+/* An empty list: what the page is for and what to press, instead of "No records to display". */
+.ar-grid-empty {
+  display: grid;
+  gap: 4px;
+  justify-items: center;
+  padding: 20px 12px;
+  text-align: center;
+  white-space: normal;
+}
+
+.ar-grid-empty__lead {
+  margin: 0;
+  font: 500 13.5px var(--ar-font-sans);
+  color: var(--ar-ink-800);
+}
+
+.ar-grid-empty__more {
+  margin: 0;
+  font: 400 12px var(--ar-font-sans);
+  color: var(--ar-ink-500);
+}
+
+.ar-grid-empty--error .ar-grid-empty__lead {
+  color: var(--ar-bad-600);
+}
+
+.ar-grid-empty__retry {
+  margin-top: 8px;
+  height: var(--ar-control-h);
+  padding: 0 14px;
+  border: 1px solid var(--ar-line-200);
+  border-radius: var(--ar-radius-control);
+  background: var(--ar-white);
+  color: var(--ar-ink-900);
+  font: 500 13px var(--ar-font-sans);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ar-bg-100);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ar-focus-ring);
+  }
+}
