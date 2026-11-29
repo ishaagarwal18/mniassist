@@ -182,7 +182,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       background: #2563EB;
       color: #FFFFFF;
       font-weight: 700;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -197,7 +197,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
     }
 
     .cp__chosen-name {
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
       font-weight: 700;
       color: #1E293B;
       white-space: nowrap;
@@ -209,7 +209,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       color: #64748B;
       white-space: nowrap;
       overflow: hidden;
@@ -225,7 +225,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       padding: 5px 10px;
       border-radius: 6px;
       cursor: pointer;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       font-weight: 600;
       color: #2563EB;
       transition: all 0.12s ease;
@@ -315,7 +315,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       border-radius: 6px;
       background: var(--ar-blue-100);
       color: #2563EB;
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -332,7 +332,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
     }
 
     .cp__row-name {
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       font-weight: 600;
       color: #1E293B;
       white-space: nowrap;
@@ -341,7 +341,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
     }
 
     .cp__row-co {
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       color: #64748B;
       white-space: nowrap;
       overflow: hidden;
@@ -349,7 +349,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
     }
 
     .cp__row-select-pill {
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       font-weight: 600;
       color: #2563EB;
       background: var(--ar-blue-100);
@@ -381,7 +381,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
 
     .cp__none {
       margin: 0;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       color: #64748B;
     }
 
@@ -395,7 +395,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       border-radius: 7px;
       background: var(--ar-blue-100);
       cursor: pointer;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       font-weight: 600;
       color: #2563EB;
       transition: all 0.15s ease;
@@ -426,13 +426,13 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
     }
 
     .cp__new-title {
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       font-weight: 700;
       color: #1E293B;
     }
 
     .cp__new-sub {
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       color: #64748B;
     }
 
@@ -448,7 +448,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       background: transparent;
       border: none;
       color: #64748B;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       font-weight: 500;
       cursor: pointer;
       padding: 4px 8px;
@@ -465,7 +465,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       background: #2563EB;
       color: #FFFFFF;
       cursor: pointer;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       font-weight: 600;
       box-shadow: 0 1px 3px rgba(37, 99, 235, 0.2);
       transition: all 0.12s ease;
@@ -482,7 +482,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
 
     .cp__err {
       margin: 0;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       color: #DC2626;
       font-weight: 500;
     }

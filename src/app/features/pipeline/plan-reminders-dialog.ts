@@ -96,13 +96,13 @@ export function parseLeadDays(text: string): number[] | null {
     }
     .pr__note {
       margin: 0 0 10px;
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .pr__err {
       margin: 8px 0 0;
       color: var(--ar-bad-600);
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
   `,
 })

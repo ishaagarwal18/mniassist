@@ -311,6 +311,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
     }
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -337,11 +338,11 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
       gap: 10px;
       align-items: center;
       flex-wrap: wrap;
-      font: 500 13.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-md) var(--ar-font-sans);
     }
     .grp__n {
       color: var(--ar-ink-500);
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       flex: 1;
     }
     .rows {
@@ -358,7 +359,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
       flex-wrap: wrap;
       padding: 8px 0;
       border-top: 1px solid var(--ar-line-100, #eef0f2);
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .row__main {
       flex: 1 1 280px;
@@ -367,10 +368,10 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
     .row__meta {
       display: block;
       color: var(--ar-ink-500);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .row__link {
-      font: 600 12.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-teal-700, #0f766e);
     }
     .rules {
@@ -380,7 +381,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font: 400 13px/1.45 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
     }
     .rules li {
       display: flex;
@@ -395,7 +396,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
     .rules__x {
       border: 0;
       background: none;
-      font-size: 16px;
+      font-size: var(--ar-fs-lg);
       cursor: pointer;
       color: var(--ar-ink-500);
     }
@@ -409,7 +410,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
       gap: 8px;
     }
     .rule-form legend {
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       padding: 0 4px;
     }
@@ -422,29 +423,29 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
       display: flex;
       gap: 8px;
       align-items: center;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .sp__hint {
       margin: 0;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
       max-width: 75ch;
     }
     .sp__err {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
     .sp__ok {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-good-600, #067647);
     }
     .sp__ok a {
       margin-left: 6px;
       color: var(--ar-teal-700, #0f766e);
     }
-    @media (max-width: 560px) {
+    @include bp.phone {
       .sp {
         padding-inline: 12px;
       }

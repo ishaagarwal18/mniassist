@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: flex;
   flex-direction: column;
@@ -29,7 +30,7 @@
 }
 .lc__h {
   margin: 0;
-  font: 600 14px var(--ar-font-sans);
+  font: 600 var(--ar-fs-md) var(--ar-font-sans);
   color: var(--ar-ink-800);
 }
 .lc__form {
@@ -75,12 +76,12 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
 .lc__muted {
   color: var(--ar-ink-400);
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .lc__empty {
   max-width: 620px;
@@ -94,13 +95,13 @@
 .lc__table {
   width: 100%;
   border-collapse: collapse;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .lc__table th {
   text-align: left;
   padding: 5px 8px;
   border-bottom: 1px solid var(--ar-line-200);
-  font: 600 11px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -123,6 +124,6 @@
   border-radius: var(--ar-radius-control);
   padding: 3px 9px;
   cursor: pointer;
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }

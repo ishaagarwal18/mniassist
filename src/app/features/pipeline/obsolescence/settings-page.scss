@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: flex;
   flex-direction: column;
@@ -16,14 +17,14 @@
 .os__table {
   width: 100%;
   border-collapse: collapse;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   margin-bottom: 12px;
 }
 .os__table th {
   text-align: left;
   padding: 5px 8px;
   border-bottom: 1px solid var(--ar-line-200);
-  font: 600 11px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -51,7 +52,7 @@
 .os__wide {
   grid-column: span 2;
 }
-@media (max-width: 800px) {
+@include bp.small {
   .os__grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -60,11 +61,11 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
 .os__muted {
   margin: 0 0 10px;
   color: var(--ar-ink-400);
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }

@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: flex;
   flex-direction: column;
@@ -18,7 +19,7 @@
 }
 .ib__empty {
   color: var(--ar-ink-400);
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 
 .ib__grid-container {
@@ -46,7 +47,7 @@
   }
 
   .retired-pill {
-    font-size: 10.5px;
+    font-size: var(--ar-fs-xs);
     background: var(--ar-bg-100);
     color: #64748b;
     padding: 1px 6px;
@@ -62,7 +63,7 @@
   flex-wrap: wrap;
 
   .due-kind {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     font-weight: 500;
     color: var(--ar-ink-500);
   }
@@ -76,7 +77,7 @@
 
   .btn-xs {
     padding: 2px 7px !important;
-    font-size: 11.5px !important;
+    font-size: var(--ar-fs-xs) !important;
     height: auto !important;
     line-height: 1.4 !important;
   }
@@ -90,7 +91,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 
@@ -108,7 +109,7 @@
   border-color: var(--ar-blue-500);
   box-shadow: 0 0 0 2px var(--ar-blue-500);
 }
-@media (max-width: 760px) {
+@include bp.small {
   .asset {
     grid-template-columns: 1fr;
     align-items: flex-start;
@@ -119,12 +120,12 @@
 }
 .asset__desc {
   margin: 0;
-  font: 600 14px var(--ar-font-sans);
+  font: 600 var(--ar-fs-md) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .asset__meta {
   margin: 3px 0 0;
-  font: 400 11px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .asset__due {
@@ -133,7 +134,7 @@
   gap: 8px;
 }
 .asset__kind {
-  font: 500 11px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .asset__actions {
@@ -152,13 +153,13 @@
 
 .ib__hint {
   margin: 0;
-  font: 400 12.5px/1.5 var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 
 .ib__err {
   margin: 0;
-  font: 500 12.5px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-bad-600, #b42318);
 }
 
@@ -167,6 +168,6 @@
   padding-left: 18px;
   max-height: 160px;
   overflow-y: auto;
-  font: 400 12.5px/1.5 var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
   color: var(--ar-bad-600, #b42318);
 }

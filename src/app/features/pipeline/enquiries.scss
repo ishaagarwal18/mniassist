@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   --primary: #2563EB;
   --navy: #101B30;
@@ -51,7 +52,7 @@
 }
 
 .board__pipe-label {
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   font-weight: 600;
   color: #64748B;
   white-space: nowrap;
@@ -61,7 +62,7 @@
   border: 1px solid var(--ar-line-200);
   border-radius: 7px;
   background-color: var(--ar-bg-50);
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   font-weight: 600;
   color: var(--navy);
   padding: 5px 28px 5px 10px;
@@ -88,7 +89,7 @@
   }
 
   option {
-    font-size: 13px;
+    font-size: var(--ar-fs-sm);
     font-weight: 500;
     color: var(--navy);
     background: #FFFFFF;
@@ -106,7 +107,7 @@
   border: 1px solid var(--border);
   background: var(--surface);
   color: #334155;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   font-weight: 500;
   transition: all 0.15s ease;
 
@@ -126,7 +127,7 @@
   border-radius: 8px;
   background: var(--primary);
   color: #FFFFFF;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   font-weight: 600;
   text-decoration: none;
   box-shadow: 0 1px 3px rgba(37, 99, 235, 0.2);
@@ -148,7 +149,7 @@
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
   border-radius: 8px;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   color: #1E40AF;
 
   ar-icon {
@@ -167,13 +168,13 @@
   flex-shrink: 0;
 }
 
-@media (max-width: 1024px) {
+@include bp.tablet {
   .board-kpi-strip {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 600px) {
+@include bp.phone {
   .board-kpi-strip {
     grid-template-columns: 1fr;
   }
@@ -214,7 +215,7 @@
   }
 
   &__label {
-    font-size: 11.5px;
+    font-size: var(--ar-fs-xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -234,7 +235,7 @@
     }
 
     &.font-sans {
-      font-size: 16px;
+      font-size: var(--ar-fs-lg);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -242,7 +243,7 @@
   }
 
   &__sub {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     color: #94A3B8;
     white-space: nowrap;
     overflow: hidden;
@@ -308,7 +309,7 @@
   gap: 12px;
   min-height: 240px;
   color: #64748B;
-  font-size: 14px;
+  font-size: var(--ar-fs-md);
   font-weight: 500;
 
   &__spinner {
@@ -331,7 +332,7 @@
   background: #FEF2F2;
   border: 1px solid #FECACA;
   color: #DC2626;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   font-weight: 500;
 }
 
@@ -361,14 +362,14 @@
   }
 
   .empty-title {
-    font-size: 17px;
+    font-size: var(--ar-fs-lg);
     font-weight: 700;
     color: var(--navy);
     margin: 0 0 6px;
   }
 
   .empty-desc {
-    font-size: 13.5px;
+    font-size: var(--ar-fs-md);
     color: #64748B;
     max-width: 420px;
     line-height: 1.5;
@@ -408,7 +409,7 @@
 }
 
 .col__t {
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--navy);
@@ -423,13 +424,13 @@
   padding: 0 6px;
   border-radius: 10px;
   background: var(--ar-bg-100);
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   font-weight: 700;
   color: #475569;
 }
 
 .col__meta {
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   font-weight: 700;
   color: #64748B;
   background: var(--ar-bg-50);
@@ -586,7 +587,7 @@
     padding: 32px 16px !important;
     text-align: center;
     color: #64748B !important;
-    font-size: 13px !important;
+    font-size: var(--ar-fs-sm) !important;
     font-weight: 500;
     letter-spacing: 0.01em;
     border: 1.5px dashed var(--ar-line-300) !important;
@@ -612,7 +613,7 @@
     &::after {
       content: 'Drag deals here to advance';
       display: block;
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       color: #94A3B8;
       font-weight: 400;
       margin-top: -2px;
@@ -684,7 +685,7 @@
 }
 
 .card__ref {
-  font: 600 11px/1.2 var(--ar-font-mono, monospace);
+  font: 600 var(--ar-fs-xs)/1.2 var(--ar-font-mono, monospace);
   color: var(--primary);
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
@@ -705,7 +706,7 @@
   gap: 5px;
   padding: 2px 7px;
   border-radius: 12px;
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   border: 1px solid transparent;
 
@@ -773,7 +774,7 @@
 
 .card__title {
   margin: 0;
-  font-size: 13.5px;
+  font-size: var(--ar-fs-md);
   font-weight: 600;
   color: var(--navy);
   line-height: 1.4;
@@ -795,7 +796,7 @@
   border-radius: 50%;
   background: var(--ar-blue-100);
   color: var(--primary);
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   font-weight: 700;
   display: flex;
   align-items: center;
@@ -811,7 +812,7 @@
 }
 
 .card__contact-name {
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   font-weight: 600;
   color: #334155;
   white-space: nowrap;
@@ -820,7 +821,7 @@
 }
 
 .card__company-name {
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   color: #64748B;
   white-space: nowrap;
   overflow: hidden;
@@ -842,7 +843,7 @@
 }
 
 .card__val-label {
-  font-size: 10px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -850,7 +851,7 @@
 }
 
 .card__val {
-  font-size: 15px;
+  font-size: var(--ar-fs-lg);
   font-weight: 700;
   font-family: var(--ar-font-mono, monospace);
   color: var(--navy);
@@ -863,7 +864,7 @@
 }
 
 .card__owner-chip {
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   color: #475569;
   background: var(--ar-bg-100);
@@ -876,7 +877,7 @@
   display: inline-flex;
   align-items: center;
   gap: 3px;
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   color: #64748B;
   background: var(--ar-bg-50);
@@ -902,7 +903,7 @@
   border-radius: 8px;
   background: var(--ar-blue-100);
   color: #1D4ED8;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   text-align: left;
   cursor: pointer;
@@ -952,7 +953,7 @@
   background: #FEF2F2;
   border: 1px solid #FECACA;
   color: #DC2626;
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
 }
 
 /* ========================================================================= */

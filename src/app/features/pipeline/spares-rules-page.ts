@@ -251,6 +251,7 @@ import { readApiError } from '../../core/util/api-error';
   `,
   styles: [
     `
+      @use 'breakpoints' as bp;
       .page-container {
         padding: 1.5rem 2rem 3rem;
         max-width: 1040px;
@@ -355,7 +356,7 @@ import { readApiError } from '../../core/util/api-error';
         padding-top: 0.75rem;
         border-top: 1px solid var(--ar-line-200);
       }
-      @media (max-width: 768px) {
+      @include bp.small {
         .kpi-grid {
           grid-template-columns: 1fr;
         }

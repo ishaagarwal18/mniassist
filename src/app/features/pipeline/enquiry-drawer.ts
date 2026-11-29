@@ -943,6 +943,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     </aside>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       --primary: #2563EB;
       --primary-dark: #1D4ED8;
@@ -1028,7 +1029,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .ref-pill {
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       font-weight: 700;
       color: var(--primary);
       background: var(--soft-blue);
@@ -1039,7 +1040,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .stage-pill {
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       font-weight: 600;
       color: #334155;
       background: var(--ar-bg-100);
@@ -1052,7 +1053,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       font-weight: 600;
       padding: 2.5px 8.5px;
       border-radius: 6px;
@@ -1089,7 +1090,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     .temp-pill__score {
       opacity: 0.75;
       font-weight: 500;
-      font-size: 10.5px;
+      font-size: var(--ar-fs-xs);
     }
 
     .dh__x {
@@ -1126,7 +1127,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       border-radius: 12px;
       background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
       color: #FFFFFF;
-      font-size: 15px;
+      font-size: var(--ar-fs-lg);
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -1142,7 +1143,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     .dh__title {
       margin: 0 0 5px;
-      font-size: 19px;
+      font-size: var(--ar-fs-xl);
       font-weight: 700;
       color: var(--navy);
       line-height: 1.3;
@@ -1154,7 +1155,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       align-items: center;
       gap: 6px;
       flex-wrap: wrap;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       color: var(--text-secondary);
     }
 
@@ -1177,7 +1178,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       gap: 5px;
       text-decoration: none;
       color: var(--text-secondary);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
 
       &:hover {
         color: var(--primary);
@@ -1188,7 +1189,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       background: #CCFBF1;
       color: #0F766E;
       font-weight: 600;
-      font-size: 10.5px;
+      font-size: var(--ar-fs-xs);
       padding: 1px 6px;
       border-radius: 4px;
     }
@@ -1206,7 +1207,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       font-weight: 600;
       height: 32px;
       padding: 0 10px;
@@ -1228,7 +1229,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       color: #DC2626;
       border: 1px solid transparent;
       padding: 4px 8px;
@@ -1292,7 +1293,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .summary-card__k {
-      font-size: 10px;
+      font-size: var(--ar-fs-xs);
       font-weight: 700;
       letter-spacing: 0.05em;
       color: var(--text-secondary);
@@ -1303,7 +1304,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .summary-card__v {
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       font-weight: 700;
       color: var(--navy);
       white-space: nowrap;
@@ -1312,7 +1313,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .summary-card__v--val {
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
       color: #059669;
     }
 
@@ -1337,7 +1338,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       border: none;
       background: transparent;
       border-radius: 7px;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       font-weight: 500;
       color: var(--text-secondary);
       cursor: pointer;
@@ -1357,7 +1358,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .tab-badge {
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 999px;
@@ -1409,7 +1410,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -1417,7 +1418,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .lost-badge {
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -1425,7 +1426,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .target-stage-pill {
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       font-weight: 600;
       color: #475569;
       background: var(--ar-blue-100);
@@ -1436,14 +1437,14 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     .next-action-card__title {
       margin: 0 0 4px;
-      font-size: 15px;
+      font-size: var(--ar-fs-lg);
       font-weight: 700;
       color: var(--navy);
     }
 
     .next-action-card__desc {
       margin: 0 0 14px;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       line-height: 1.5;
       color: #475569;
     }
@@ -1457,13 +1458,13 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     .btn-advance {
       font-weight: 600;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       padding: 6px 16px;
       box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
     }
 
     .btn-loss {
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       color: #64748B;
 
       &:hover {
@@ -1483,14 +1484,14 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .lostbox__title {
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       font-weight: 700;
       color: #1E293B;
       display: block;
     }
 
     .lostbox__sub {
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       color: #64748B;
     }
 
@@ -1511,7 +1512,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       font-weight: 600;
       color: #334155;
     }
@@ -1563,7 +1564,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     .sec-card__title {
       margin: 0;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       font-weight: 700;
       color: var(--navy);
       letter-spacing: -0.01em;
@@ -1576,7 +1577,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       background: transparent;
       border: none;
       color: var(--primary);
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       font-weight: 600;
       cursor: pointer;
       text-decoration: none;
@@ -1599,7 +1600,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     .req-text {
       margin: 0;
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
       line-height: 1.6;
       color: #1E293B;
       white-space: pre-wrap;
@@ -1624,12 +1625,12 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     .empty-state__msg {
       margin: 0;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       color: #64748B;
     }
 
     .empty-state__btn {
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       font-weight: 600;
       color: var(--primary);
     }
@@ -1641,7 +1642,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .score-status-badge {
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       font-weight: 600;
       padding: 3px 9px;
       border-radius: 6px;
@@ -1682,14 +1683,14 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .score-dial__val {
-      font-size: 20px;
+      font-size: var(--ar-fs-xl);
       font-weight: 800;
       fill: var(--navy);
       font-family: var(--ar-font-mono, monospace);
     }
 
     .score-dial__denom {
-      font-size: 10px;
+      font-size: var(--ar-fs-xs);
       font-weight: 600;
       fill: #94A3B8;
     }
@@ -1700,7 +1701,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .score-hero__label {
-      font-size: 10.5px;
+      font-size: var(--ar-fs-xs);
       font-weight: 700;
       letter-spacing: 0.05em;
       color: #059669;
@@ -1709,7 +1710,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     .score-hero__desc {
       margin: 0 0 8px;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       line-height: 1.45;
       color: #475569;
     }
@@ -1718,7 +1719,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       display: flex;
       align-items: center;
       gap: 12px;
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       color: #64748B;
     }
 
@@ -1739,7 +1740,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     .legend-dot--cold { background: #3B82F6; }
 
     .score-factors__head {
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       font-weight: 700;
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -1765,7 +1766,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       background: #FFFFFF;
       border: 1px solid var(--ar-line-200);
       border-radius: 8px;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
     }
 
     .score-factor-row__main {
@@ -1782,7 +1783,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .score-factor-row__note {
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       color: #64748B;
       white-space: nowrap;
       overflow: hidden;
@@ -1810,7 +1811,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     .score-factor-row__pts {
       font-weight: 700;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       color: #059669;
       text-align: right;
       white-space: nowrap;
@@ -1822,7 +1823,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     /* RFQ Specifications Section */
     .rfq-badge {
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       font-weight: 600;
       color: #0F766E;
       background: #CCFBF1;
@@ -1864,7 +1865,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .rfq-grid__label {
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       font-weight: 600;
       color: #64748B;
       text-transform: uppercase;
@@ -1873,7 +1874,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     .rfq-grid__val {
       margin: 0;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       font-weight: 600;
       color: var(--navy);
       word-break: break-word;
@@ -1884,14 +1885,14 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .missing-tag {
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       font-style: italic;
       color: #94A3B8;
     }
 
     /* Quotations Sent */
     .count-pill {
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       font-weight: 700;
       padding: 1px 6px;
       border-radius: 999px;
@@ -1948,13 +1949,13 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .quote-card__ref {
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       font-weight: 700;
       color: var(--navy);
     }
 
     .rev-pill {
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       font-weight: 600;
       background: var(--ar-line-200);
       color: #475569;
@@ -1969,13 +1970,13 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .quote-card__amt {
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
       font-weight: 700;
       color: #059669;
     }
 
     .quote-card__view-btn {
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       font-weight: 600;
       padding: 3px 8px;
     }
@@ -1992,7 +1993,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 10px 12px;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       line-height: 1.5;
       color: var(--navy);
       background: var(--ar-bg-50);
@@ -2016,7 +2017,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .note-hint {
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       color: #64748B;
     }
 
@@ -2070,7 +2071,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       display: flex;
       align-items: center;
       gap: 6px;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
 
     .timeline__kind {
@@ -2083,13 +2084,13 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     .timeline__at {
       margin-left: auto;
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       color: #94A3B8;
     }
 
     .timeline__summary {
       margin: 4px 0 0;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       line-height: 1.45;
       color: #475569;
     }
@@ -2097,7 +2098,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     /* RFQ Edit Grid inside Dialog */
     .rfq__h {
       margin: 16px 0 8px;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       font-weight: 700;
       color: var(--navy);
     }
@@ -2117,7 +2118,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       justify-content: center;
       gap: 12px;
       color: #64748B;
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
     }
 
     .loading-spinner {
@@ -2134,7 +2135,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     /* Responsive Breakpoints */
-    @media (max-width: 768px) {
+    @include bp.small {
       .drawer {
         width: 100vw;
       }

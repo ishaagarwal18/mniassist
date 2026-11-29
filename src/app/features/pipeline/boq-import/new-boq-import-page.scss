@@ -27,7 +27,7 @@
 }
 .bi__h {
   margin: 0;
-  font: 600 14px var(--ar-font-sans);
+  font: 600 var(--ar-fs-md) var(--ar-font-sans);
   color: var(--ar-ink-800);
 }
 .bi__req {
@@ -36,7 +36,7 @@
 .bi__muted {
   margin: 0;
   color: var(--ar-ink-400);
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .bi__note {
   text-align: center;
@@ -69,11 +69,11 @@
   outline-offset: 2px;
 }
 .bi__drop-main {
-  font: 600 13px var(--ar-font-sans);
+  font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-800);
 }
 .bi__drop-sub {
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 .bi__files {
@@ -91,7 +91,7 @@
   gap: 12px;
   padding: 8px 12px;
   border-bottom: 1px solid var(--ar-line-200);
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .bi__file:last-child {
   border-bottom: 0;
@@ -109,17 +109,17 @@
   border: 0;
   padding: 0;
   cursor: pointer;
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-600, var(--ar-ink-800));
   text-decoration: underline;
 }
 .bi__status {
   margin: 0;
-  font: 500 13px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-800);
 }
 .bi__error {
   margin: 0;
-  font: 500 13px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-red-600);
 }

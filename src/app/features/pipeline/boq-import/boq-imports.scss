@@ -15,12 +15,12 @@
 .bl__muted {
   margin: 0;
   color: var(--ar-ink-400);
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .bl__empty {
   padding: 32px 0;
   text-align: center;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
 }
 .bl__link {
   color: var(--ar-teal-700);

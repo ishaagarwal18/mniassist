@@ -288,7 +288,7 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
   styles: `
     .qs__note {
       margin: 0 0 10px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
     .qs__narrow {
@@ -307,12 +307,12 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
       display: flex;
       align-items: center;
       gap: 8px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .qs__res {
       margin: 8px 0 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-teal-600);
     }
     .qs__res--bad {
@@ -324,7 +324,7 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     }
     .qs__link {
       display: flex;
@@ -345,7 +345,7 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
     }
     .qs__h {
       margin: 16px 0 6px;
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -368,12 +368,12 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
     }
     .qs__sub {
       margin: 4px 0 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .qs__item-main .qs__sub {

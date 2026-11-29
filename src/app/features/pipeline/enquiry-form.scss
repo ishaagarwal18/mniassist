@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: flex;
   flex-direction: column;
@@ -31,7 +32,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   font-weight: 500;
 }
 
@@ -61,7 +62,7 @@
 }
 
 :host ::ng-deep .ar-card__title {
-  font-size: 16px !important;
+  font-size: var(--ar-fs-lg) !important;
   font-weight: 700 !important;
   color: #101B30 !important;
   letter-spacing: -0.01em !important;
@@ -79,7 +80,7 @@
 
 .section-desc {
   margin: 0 0 4px;
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   color: #64748B;
   line-height: 1.45;
 }
@@ -113,7 +114,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   font-weight: 600;
   color: #1E293B;
   line-height: 1.3;
@@ -137,14 +138,14 @@
 }
 
 .ar-field__opt {
-  font-size: 11.5px;
+  font-size: var(--ar-fs-xs);
   font-weight: 400;
   color: #94A3B8;
   margin-left: 4px;
 }
 
 .ar-field__hint {
-  font-size: 11.5px;
+  font-size: var(--ar-fs-xs);
   line-height: 1.4;
   color: #64748B;
   margin-bottom: 2px;
@@ -154,7 +155,7 @@
     background: var(--ar-bg-100);
     padding: 1px 5px;
     border-radius: 4px;
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     color: #334155;
     border: 1px solid var(--ar-line-200);
   }
@@ -168,7 +169,7 @@
   border: 1px solid var(--ar-line-300);
   border-radius: 8px;
   background: #FFFFFF;
-  font-size: 13.5px;
+  font-size: var(--ar-fs-md);
   font-family: inherit;
   color: #1E293B;
   box-sizing: border-box;
@@ -177,7 +178,7 @@
 
   &::placeholder {
     color: #94A3B8;
-    font-size: 13px;
+    font-size: var(--ar-fs-sm);
   }
 
   &:hover {
@@ -205,7 +206,7 @@
   align-items: center;
   gap: 5px;
   margin-top: 4px;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   color: #DC2626;
   animation: fadeIn 0.15s ease-out;
@@ -238,7 +239,7 @@
   background-color: #FFFFFF;
 
   option {
-    font-size: 13px;
+    font-size: var(--ar-fs-sm);
     color: #1E293B;
     background: #FFFFFF;
     padding: 6px 10px;
@@ -265,7 +266,7 @@
 .currency-prefix {
   position: absolute;
   left: 12px;
-  font-size: 14px;
+  font-size: var(--ar-fs-md);
   font-weight: 600;
   color: #64748B;
   pointer-events: none;
@@ -284,7 +285,7 @@
   background: #ECFDF5;
   border: 1px solid #A7F3D0;
   border-radius: 6px;
-  font-size: 11.5px;
+  font-size: var(--ar-fs-xs);
   color: #065F46;
   width: fit-content;
 
@@ -330,7 +331,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   font-weight: 500;
   color: #64748B;
 }
@@ -349,20 +350,20 @@
 }
 
 .btn-cancel {
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   font-weight: 600;
   color: #475569;
 }
 
 .btn-submit {
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   font-weight: 600;
   padding: 0 18px;
   box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
 }
 
 .tb-btn {
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   font-weight: 600;
 }
 
@@ -372,7 +373,7 @@
 }
 
 /* Responsive adjustments */
-@media (max-width: 640px) {
+@include bp.small {
   .enquiry-form-page {
     padding: 16px 12px 36px;
   }
