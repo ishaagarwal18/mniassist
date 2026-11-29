@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { LanguageService } from '../../core/i18n/language.service';
 import { SmsChannelService, SmsTemplateStatus } from '../../proxy/sms/sms-channel.service';
 import { FlowService } from '../../proxy/flows/flow.service';
 import { FlowState } from '../../proxy/messaging/flow-state.enum';
@@ -264,6 +265,7 @@ export class ArAutomationBuilder {
   private readonly webhooks = inject(OpsService).webhooks;
   private readonly route = inject(ActivatedRoute);
   private readonly sms = inject(SmsChannelService);
+  private readonly i18n = inject(LanguageService);
   private readonly flowsApi = inject(FlowService);
   protected readonly pipelines = inject(PipelineStore).pipelines;
 
@@ -1082,10 +1084,13 @@ export class ArAutomationBuilder {
   private collectIssues(list: BuilderStep[], where: string): string[] {
     const out: string[] = [];
     list.forEach((s, i) => {
-      const at = `${where}Step ${i + 1} (${this.label(s.kind)})`;
-      out.push(...this.stepProblems(s).map((p) => `${at}: ${p}`));
-      if (s.then?.length) out.push(...this.collectIssues(s.then, `${at} › if true › `));
-      if (s.otherwise?.length) out.push(...this.collectIssues(s.otherwise, `${at} › otherwise › `));
+      // Each piece is translated on its own (whole sentences are what the dictionary holds), then joined.
+      const at = `${where}${this.i18n.t('Step {0} ({1})', i + 1, this.i18n.t(this.label(s.kind)))}`;
+      out.push(...this.stepProblems(s).map((p) => `${at}: ${this.i18n.t(p)}`));
+      if (s.then?.length)
+        out.push(...this.collectIssues(s.then, `${at} › ${this.i18n.t('if true')} › `));
+      if (s.otherwise?.length)
+        out.push(...this.collectIssues(s.otherwise, `${at} › ${this.i18n.t('otherwise')} › `));
     });
     return out;
   }
@@ -1106,7 +1111,10 @@ export class ArAutomationBuilder {
   protected readonly canvasIssues = computed(() =>
     [...this.canvasProblems()].flatMap(([id, problems]) => {
       const n = this.nodes().find((x) => x.id === id)!;
-      return problems.map((p) => ({ id, text: `${this.label(n.kind)}: ${p}` }));
+      return problems.map((p) => ({
+        id,
+        text: `${this.i18n.t(this.label(n.kind))}: ${this.i18n.t(p)}`,
+      }));
     }),
   );
 
