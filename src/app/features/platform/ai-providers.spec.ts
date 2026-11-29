@@ -151,4 +151,19 @@ describe('AI providers', () => {
     expect(api.update).not.toHaveBeenCalled();
     expect(root.querySelector('[role="alert"]')?.textContent).toContain('speech to text');
   });
+
+  it('switches a provider off and saves only the switches', async () => {
+    const { fixture, root } = await create();
+    const sarvam = [...root.querySelectorAll('tbody tr')].find((r) =>
+      r.textContent?.includes('Sarvam'),
+    )!;
+    const box = sarvam.querySelector('input[role="switch"]') as HTMLInputElement;
+    expect(box.checked).toBe(true);
+    box.checked = false;
+    box.dispatchEvent(new Event('change'));
+    await fixture.whenStable();
+    fixture.detectChanges();
+    // No analysis choice (null) and no rates (undefined): only the switches change.
+    expect(api.update).toHaveBeenCalledWith(null, true, undefined, ['sarvam']);
+  });
 });

@@ -275,24 +275,24 @@ const POLL_MS = 4000;
     @if (alertSetup(); as p) {
       <div class="wc wc--setup" role="status">
         <ar-icon name="phone" [size]="15" />
+        <!-- Short, one-line wording (translated in the API's Ui: texts) so the card stays small. -->
         @if (p === 'audio') {
-          <span>Enable a ringtone for incoming WhatsApp calls.</span>
+          <span>Play a ringtone for WhatsApp calls?</span>
           <button ar-button type="button" variant="primary" (click)="enableRingtone()">
-            Enable ringtone
+            Turn on
           </button>
         } @else if (p === 'denied') {
           <span
-            >Desktop alerts for WhatsApp calls are blocked for this site, so a call won't reach you
-            while this window is minimised. Allow notifications in the browser's site settings (the
-            icon left of the address).</span
+            >Call alerts are blocked for this site: allow notifications in the browser's site
+            settings.</span
           >
           <button ar-button type="button" variant="primary" (click)="enableRingtone()">
-            Enable ringtone
+            Ringtone only
           </button>
         } @else {
-          <span>Get a desktop alert for WhatsApp calls, even when this window is minimised.</span>
+          <span>Get WhatsApp call alerts, even when minimised.</span>
           <button ar-button type="button" variant="primary" (click)="turnOnAlerts()">
-            Turn on call alerts
+            Turn on
           </button>
         }
         <button type="button" class="wc__x" aria-label="Dismiss" (click)="dismissSetup()">×</button>

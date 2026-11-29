@@ -14,6 +14,7 @@ import { firstValueFrom } from 'rxjs';
 import { ArTopbar } from '../../layout/topbar';
 import { ArButton } from '../../ui/button';
 import { ToastService } from '../../core/ui/toast.service';
+import { ConfirmService } from '../../core/ui/confirm.service';
 import { ArState } from '../../ui/state';
 
 export interface AiProviderStatus {
@@ -22,6 +23,8 @@ export interface AiProviderStatus {
   configured: boolean;
   configKey: string;
   inUse: boolean;
+  /** Switched on by the platform administrator; a provider switched off is never used, even with its key set. */
+  enabled?: boolean;
 }
 
 export interface AiProviderSettings {
@@ -101,16 +104,18 @@ export class AiProviderSettingsService {
     );
   }
   /** A null provider keeps the current analysis choice. */
+  /** A null provider keeps the current analysis choice; undefined switches keep the current on/off switches. */
   update(
     analysisProvider: string | null,
     voiceEngineFallback: boolean,
     voiceCostRates?: VoiceCostRates,
+    disabledProviders?: string[],
   ) {
     return this.rest.request<unknown, AiProviderSettings>(
       {
         method: 'PUT',
         url: '/api/auto-reach/ai-provider-settings',
-        body: { analysisProvider, voiceEngineFallback, voiceCostRates },
+        body: { analysisProvider, voiceEngineFallback, voiceCostRates, disabledProviders },
       },
       { apiName: 'AutoReach' },
     );
@@ -275,6 +280,7 @@ export class AiProviderSettingsService {
                   <th scope="col">Key</th>
                   <th scope="col">Used for</th>
                   <th scope="col">Setting name</th>
+                  <th scope="col">On</th>
                   <th scope="col">Status</th>
                 </tr>
               </thead>
@@ -287,8 +293,26 @@ export class AiProviderSettingsService {
                     <td>
                       <code translate="no">{{ p.configKey }}</code>
                     </td>
+                    <td>
+                      <label
+                        class="switch"
+                        [attr.title]="p.enabled === false ? 'Switched off' : 'Switched on'"
+                      >
+                        <input
+                          type="checkbox"
+                          role="switch"
+                          [checked]="p.enabled !== false"
+                          [disabled]="busy()"
+                          [attr.aria-label]="'Use ' + p.name"
+                          (change)="setProviderOn(p, $any($event.target).checked, $event)"
+                        />
+                        <span>{{ p.enabled === false ? 'Off' : 'On' }}</span>
+                      </label>
+                    </td>
                     <td class="act">
-                      @if (p.key === 'openai' || p.key === 'anthropic') {
+                      @if (p.enabled === false) {
+                        <span class="badge badge--off">Switched off</span>
+                      } @else if (p.key === 'openai' || p.key === 'anthropic') {
                         @if (activeAnalysis() === p.key) {
                           <span class="badge badge--on">Active for analysis</span>
                         } @else {
@@ -313,6 +337,10 @@ export class AiProviderSettingsService {
               </tbody>
             </table>
           </div>
+          <p>
+            A provider switched off is never used, even with its key set. Switching OpenAI off also
+            stops AI voice calls: both voice engines use it.
+          </p>
           <p>
             Deepgram and ElevenLabs run the speech pipeline, which an agent can choose as its speech
             engine. Their keys belong to the call relay, not this server, so they show as set once
@@ -367,6 +395,16 @@ export class AiProviderSettingsService {
       padding: 2px 8px;
       border-radius: var(--ar-radius-chip);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
+    }
+    .badge--off {
+      background: var(--ar-bg-100);
+      color: var(--ar-ink-500);
+    }
+    .switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
     }
     .badge--on {
       background: var(--ar-good-100, #dcfae6);
@@ -427,7 +465,8 @@ export class ArAiProviders implements OnInit {
   protected readonly activeAnalysis = computed<string | null>(() => {
     const s = this.settings();
     if (!s) return null;
-    const has = (k: string) => s.providers.some((p) => p.key === k && p.configured);
+    const has = (k: string) =>
+      s.providers.some((p) => p.key === k && p.configured && p.enabled !== false);
     if (s.analysisProvider === 'openai' || s.analysisProvider === 'anthropic')
       return has(s.analysisProvider)
         ? s.analysisProvider
@@ -438,6 +477,47 @@ export class ArAiProviders implements OnInit {
             : null;
     return has('openai') ? 'openai' : has('anthropic') ? 'anthropic' : null;
   });
+
+  private readonly dialogs = inject(ConfirmService);
+
+  /** A provider's on/off switch, saved at once. Switching OpenAI off is confirmed first: it stops AI voice calls. */
+  protected async setProviderOn(p: AiProviderStatus, on: boolean, event: Event): Promise<void> {
+    const box = event.target as HTMLInputElement;
+    const s = this.settings();
+    if (!s || this.busy()) {
+      box.checked = !on;
+      return;
+    }
+    if (!on && p.key === 'openai') {
+      const ok = await this.dialogs.confirm({
+        title: 'Switch OpenAI off?',
+        message:
+          'AI voice calls stop while OpenAI is off: both voice engines use it. Analysis moves to Anthropic if it has a key.',
+        confirmText: 'Switch off',
+        tone: 'danger',
+      });
+      if (!ok) {
+        box.checked = true;
+        return;
+      }
+    }
+    const disabled = s.providers
+      .filter((x) => (x.key === p.key ? !on : x.enabled === false))
+      .map((x) => x.key);
+    this.busy.set(true);
+    this.error.set('');
+    try {
+      this.show(await firstValueFrom(this.api.update(null, this.fallback(), undefined, disabled)));
+      this.toasts.success(`${p.name} switched ${on ? 'on' : 'off'}.`, 'Saved');
+    } catch {
+      box.checked = !on;
+      const msg = 'The switch could not be saved.';
+      this.error.set(msg);
+      this.toasts.error(msg, 'Not saved');
+    } finally {
+      this.busy.set(false);
+    }
+  }
 
   /** "Use for analysis" in the providers table: the same choice as the Provider list above, saved at once. */
   protected async useForAnalysis(key: string): Promise<void> {
