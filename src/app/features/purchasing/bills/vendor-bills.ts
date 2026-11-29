@@ -149,6 +149,8 @@ import { ArGrid } from '../../../ui/grid';
       <!-- Bills Table -->
       <section class="table-card">
         <ejs-grid arGrid="vendor-bills"
+          [arGridError]="loadError()"
+          (arGridRetry)="loadData()"
           arGridEmpty="No supplier bills yet. Press “Record supplier bill” when a supplier’s invoice arrives." [dataSource]="filteredBills()" aria-label="Vendor Bills">
           <e-columns>
             <e-column field="billNumber" headerText="Bill & Invoice #" width="180">

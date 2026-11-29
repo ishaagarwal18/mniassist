@@ -227,6 +227,8 @@
     <ejs-grid
       #grid
       arGrid="sales-invoices"
+      [arGridError]="loadError()"
+      (arGridRetry)="loadInvoices()"
       arGridEmpty="No sales invoices match your criteria. Press “New sales invoice”, or generate one directly from a sales order or delivery challan."
       [dataSource]="filteredInvoices()"
       (recordClick)="onInvoiceClick($event)"

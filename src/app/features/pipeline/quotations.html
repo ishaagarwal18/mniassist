@@ -340,6 +340,8 @@
         [arGridSearch]="false"
         [arGridPageSize]="20"
         arGridEmpty="No quotations match your criteria. Adjust your search or click 'New quotation' to create one."
+        [arGridError]="quotesError() ? 'Couldn’t load your quotations.' : null"
+        (arGridRetry)="reloadQuotes()"
         [dataSource]="filteredQuotes()"
         aria-label="Quotations Directory"
       >

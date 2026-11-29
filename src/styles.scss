@@ -1,4 +1,5 @@
 @use './styles/tokens';
+@use './styles/breakpoints' as bp;
 
 * {
   box-sizing: border-box;
@@ -118,7 +119,7 @@ button {
   height: 36px;
   padding: 0 11px;
   box-sizing: border-box;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-input) var(--ar-font-sans);
   color: var(--ar-ink-900);
   background: var(--ar-input-bg);
   border: 1px solid var(--ar-line-300);
@@ -1720,6 +1721,31 @@ ejs-grid[arGrid] {
   color: var(--ar-ink-500);
 }
 
+.ar-grid-empty--error .ar-grid-empty__lead {
+  color: var(--ar-bad-600);
+}
+
+.ar-grid-empty__retry {
+  margin-top: 8px;
+  height: var(--ar-control-h);
+  padding: 0 14px;
+  border: 1px solid var(--ar-line-200);
+  border-radius: var(--ar-radius-control);
+  background: var(--ar-white);
+  color: var(--ar-ink-900);
+  font: 500 13px var(--ar-font-sans);
+  cursor: pointer;
+
+  &:hover {
+    background: var(--ar-bg-100);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--ar-focus-ring);
+  }
+}
+
 /*
  * Required fields are marked wherever the control says `required`, so a first-time user sees
  * what must be filled before pressing Save. Labels that already draw their own * (any class
@@ -1806,4 +1832,20 @@ label:has(> :is(input, select, textarea):required):not(:has([class*='req']))> :i
   clip: rect(0 0 0 0) !important;
   white-space: nowrap !important;
   border: 0 !important;
+}
+
+/* Touch phones: inputs at 16px, or iOS zooms the whole page when one is tapped and doesn't zoom back. The
+   token covers .ar-field__input; the element rule covers inputs whose component sets its own size. */
+@include bp.small {
+  @include bp.touch {
+    :root:root {
+      --ar-fs-input: var(--ar-fs-lg);
+    }
+
+    input:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file']),
+    select,
+    textarea {
+      font-size: max(16px, 1em) !important;
+    }
+  }
 }

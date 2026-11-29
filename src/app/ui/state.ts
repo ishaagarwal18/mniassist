@@ -119,7 +119,7 @@ export function stateOf(
       }
     }
     .st--error ar-icon {
-      color: var(--ar-bad-600, #d92d20);
+      color: var(--ar-bad-600);
     }
     .st__title {
       margin: 0;

@@ -4,8 +4,10 @@ import {
   DoCheck,
   ElementRef,
   inject,
+  effect,
   input,
   OnInit,
+  output,
 } from '@angular/core';
 import { ClickEventArgs } from '@syncfusion/ej2-navigations';
 import {
@@ -97,6 +99,12 @@ export class ArGrid implements OnInit, DoCheck {
    * wide table the user has to scroll sideways. Pass false for a grid that is already narrow enough.
    */
   readonly arGridPhone = input(true);
+  /**
+   * Set when the list failed to load (e.g. the page's `error()`). The empty row then says so and offers
+   * Try again (arGridRetry) instead of claiming there is nothing here. Clear it once a load succeeds.
+   */
+  readonly arGridError = input<string | boolean | null>(null);
+  readonly arGridRetry = output<void>();
 
   private readonly grid = inject(GridComponent);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -165,10 +173,26 @@ export class ArGrid implements OnInit, DoCheck {
     this.destroyRef.onDestroy(() => query.removeEventListener('change', onChange));
   }
 
-  private fillEmptyRow(): void {
+  // Re-draws the empty row when the error is set or cleared without the data changing.
+  private readonly errorWatch = effect(() => {
+    this.arGridError();
+    this.fillEmptyRow(true);
+  });
+
+  private fillEmptyRow(force = false): void {
     const cell = this.host.querySelector<HTMLElement>('.e-emptyrow td');
-    if (cell && !cell.querySelector('.ar-grid-empty'))
+    if (!cell) return;
+    const error = this.arGridError();
+    const kind = error ? 'error' : 'empty';
+    if (!force && cell.querySelector(`.ar-grid-empty[data-kind="${kind}"]`)) return;
+    if (error) {
+      cell.innerHTML = errorListHtml(typeof error === 'string' ? error : null);
+      cell
+        .querySelector<HTMLButtonElement>('.ar-grid-empty__retry')
+        ?.addEventListener('click', () => this.arGridRetry.emit(), { once: true });
+    } else {
       cell.innerHTML = emptyListHtml(this.arGridEmpty());
+    }
   }
 
   /**
@@ -242,8 +266,19 @@ const escapeHtml = (s: string) =>
 export function emptyListHtml(hint: string | null): string {
   const lead = hint?.trim() || 'Nothing here yet.';
   return (
-    `<div class="ar-grid-empty"><p class="ar-grid-empty__lead">${escapeHtml(lead)}</p>` +
+    `<div class="ar-grid-empty" data-kind="empty"><p class="ar-grid-empty__lead">${escapeHtml(lead)}</p>` +
     `<p class="ar-grid-empty__more">If you searched or filtered, clear it to see everything.</p></div>`
+  );
+}
+
+/** A failed load's message, with a Try again button the grid wires to arGridRetry. */
+export function errorListHtml(message: string | null): string {
+  const lead = message?.trim() || 'Couldn’t load this list.';
+  return (
+    `<div class="ar-grid-empty ar-grid-empty--error" data-kind="error" role="alert">` +
+    `<p class="ar-grid-empty__lead">${escapeHtml(lead)}</p>` +
+    `<p class="ar-grid-empty__more">Check your connection, then try again. Nothing you saved has been lost.</p>` +
+    `<button type="button" class="ar-grid-empty__retry">Try again</button></div>`
   );
 }
 

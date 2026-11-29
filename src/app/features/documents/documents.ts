@@ -13,7 +13,7 @@ import {
   LibraryService,
 } from '../../proxy/library';
 import { ArTopbar } from '../../layout/topbar';
-import { ArButton, ArChip, ArDialog, ArSearchBox } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArSearchBox, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '../../ui/grid';
@@ -62,6 +62,7 @@ export function looksLikePartNumber(q: string | undefined | null): q is string {
 @Component({
   selector: 'ar-documents',
   imports: [
+    ArState,
     NgTemplateOutlet,
     ArTopbar,
     ArButton,
@@ -321,7 +322,7 @@ export class ArDocuments {
     }
   }
 
-  private readonly resource = rxResource({
+  protected readonly resource = rxResource({
     params: () => (this.isPage ? undefined : { q: this.query() }),
     stream: ({ params }) =>
       forkJoin({

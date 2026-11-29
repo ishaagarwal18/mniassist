@@ -28,9 +28,7 @@
       <ar-search-box placeholder="Search title or part number" [(query)]="query" />
     </div>
 
-    @if (loading()) {
-      <p class="dl__empty">Loading…</p>
-    }
+    <ar-state [for]="resource" what="the document library" />
 
     @for (d of documents(); track d.id) {
       <article class="doc">
@@ -113,7 +111,7 @@
         </div>
       </ar-dialog>
     }
-    @if (documents().length === 0 && !loading()) {
+    @if (documents().length === 0 && !loading() && !resource.error()) {
       <p class="dl__empty">
         Nothing in the library. Upload a datasheet and key it to a part number.
       </p>

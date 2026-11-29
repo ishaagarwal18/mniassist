@@ -162,6 +162,8 @@
   <!-- 3. Enterprise Data Grid Table Card -->
   <div class="dc-table-card">
     <ejs-grid #grid arGrid="delivery-challans"
+      [arGridError]="loadError()"
+      (arGridRetry)="loadChallans()"
       arGridEmpty="No delivery challans match your criteria. Press “New delivery challan” when goods leave, or create one from a sales order."
       [dataSource]="filteredChallans()" (recordClick)="onChallanClick($event)" aria-label="Delivery challans">
       <e-columns>

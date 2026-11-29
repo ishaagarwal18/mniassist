@@ -116,6 +116,8 @@ interface ReceiveRow {
           } @else {
             <ejs-grid
               arGrid="purchase-orders"
+          [arGridError]="error()"
+          (arGridRetry)="load()"
           arGridEmpty="No purchase orders yet. Press “New order” to buy from a supplier."
               [dataSource]="shownOrders()"
               aria-label="Purchase orders"
@@ -743,7 +745,7 @@ export class ArPurchasing {
     }
   }
 
-  private async load(): Promise<void> {
+  protected async load(): Promise<void> {
     try {
       const [orders, suppliers, suggestions, locations] = await Promise.all([
         firstValueFrom(this.api.getOrders()),

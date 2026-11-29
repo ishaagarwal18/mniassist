@@ -94,6 +94,10 @@ export class ArQuotations {
 
   protected readonly quotes = this.store.quotes;
   protected readonly loading = this.store.loading;
+  protected readonly quotesError = this.store.quotesError;
+  protected reloadQuotes(): void {
+    this.store.reloadQuotes();
+  }
   protected readonly busy = signal<string | null>(null);
 
   // ---- Signatures ------------------------------------------------------

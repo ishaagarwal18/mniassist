@@ -128,6 +128,8 @@ import { ArGrid } from '../../../ui/grid';
       <section class="table-card">
         <ejs-grid
           arGrid="goods-receipt-notes"
+          [arGridError]="loadError()"
+          (arGridRetry)="loadData()"
           arGridEmpty="Nothing received yet. Press “Receive goods (GRN)” when a delivery reaches you."
           [dataSource]="filteredGrns()"
           aria-label="Goods Receipt Notes"

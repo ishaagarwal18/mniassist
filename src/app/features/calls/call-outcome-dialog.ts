@@ -67,6 +67,7 @@ import { OUTCOME_CHOICES, OUTCOME_LABEL, callHeadline, outcomeToOffer } from './
     </ar-dialog>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .co__what {
       margin: 0 0 12px;
       font: 500 13px var(--ar-font-sans);
@@ -80,7 +81,7 @@ import { OUTCOME_CHOICES, OUTCOME_LABEL, callHeadline, outcomeToOffer } from './
       grid-template-columns: 1fr 1fr;
       gap: 6px;
     }
-    @media (max-width: 640px) {
+    @include bp.small {
       .co__choices { grid-template-columns: minmax(0, 1fr); }
     }
     .co__choices legend {

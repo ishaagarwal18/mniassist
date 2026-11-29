@@ -386,6 +386,8 @@ export class PipelineStore {
 
   readonly board = computed(() => settled(this.boardResource, []));
   readonly quotes = computed(() => settled(this.quotesResource, []));
+  /** True when the quotation list failed to load (the list then shows an error, not "no quotations"). */
+  readonly quotesError = computed(() => !!this.quotesResource.error());
   readonly assets = computed(() => settled(this.assetsResource, []));
   readonly loading = computed(
     () =>

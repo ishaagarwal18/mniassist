@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 :host {
   display: flex;
   flex-direction: column;
@@ -1213,7 +1215,7 @@
   display: none;
 }
 
-@media (max-width: 720px) {
+@include bp.small {
   .list,
   .list--collapsed {
     width: 100%;

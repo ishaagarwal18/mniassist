@@ -168,6 +168,19 @@
   --ar-font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --ar-font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
 
+  /* Type scale: five sizes. New and touched styles use these instead of a raw px value
+     (no 10.5 / 11.5 / 12.5 / 13.5). Nothing a user reads goes below --ar-fs-xs.
+       xs 12  badges, captions, table meta      md 14  emphasised body, card titles
+       sm 13  body, table cells, labels          lg 16  section headings, phone inputs
+                                                 xl 20  page titles */
+  --ar-fs-xs: 12px;
+  --ar-fs-sm: 13px;
+  --ar-fs-md: 14px;
+  --ar-fs-lg: 16px;
+  --ar-fs-xl: 20px;
+  /* Inputs: 13px with a mouse; 16px on touch phones, where anything smaller makes iOS zoom on tap. */
+  --ar-fs-input: var(--ar-fs-sm);
+
   /* Radii — pills only for status, tags and filters */
   --ar-radius-chip: 6px;
   --ar-radius-control: 7px;

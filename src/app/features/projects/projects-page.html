@@ -525,6 +525,8 @@
         arGrid="projects"
         [arGridSearch]="false"
         [arGridPageSize]="20"
+        [arGridError]="error()"
+        (arGridRetry)="load()"
         arGridEmpty="No projects match your filter criteria."
         [dataSource]="items()"
         aria-label="Projects Table"

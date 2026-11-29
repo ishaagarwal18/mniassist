@@ -159,6 +159,8 @@
   <!-- Enterprise Data Grid Table Card -->
   <div class="so-table-card">
     <ejs-grid #grid arGrid="sales-orders"
+      [arGridError]="loadError()"
+      (arGridRetry)="loadOrders()"
       arGridEmpty="No sales orders match your criteria. Press “New sales order” when a customer confirms their purchase."
       [dataSource]="filteredOrders()" (recordClick)="onOrderClick($event)" aria-label="Sales orders">
       <e-columns>

@@ -1,0 +1,56 @@
+// Breakpoints: the four widths layouts change at. New and touched styles use these mixins instead of a
+// raw max-width (the app has grown ~15 different ones; pages adopt these as they are next worked on).
+//
+//   @use 'breakpoints' as bp;
+//   .row { grid-template-columns: 1fr 1fr; @include bp.small { grid-template-columns: 1fr; } }
+//
+// Works in .scss files and in components' inline styles (inlineStyleLanguage is scss).
+//
+//   phone   ≤ 480   one column, everything stacked
+//   small   ≤ 720   the shell's phone layout: sidebar becomes a drawer, dialogs full-screen, one pane
+//   tablet  ≤ 1024  side panels fold away, two columns at most
+//   wide    ≥ 1440  extra room: wider lists, side-by-side panels
+// ui/grid.ts keeps 640 for its stacked rows (PHONE_QUERY), between phone and small on purpose.
+
+$phone: 480px;
+$small: 720px;
+$tablet: 1024px;
+$wide: 1440px;
+
+@mixin phone {
+  @media (max-width: $phone) {
+    @content;
+  }
+}
+
+@mixin small {
+  @media (max-width: $small) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (max-width: $tablet) {
+    @content;
+  }
+}
+
+@mixin wide {
+  @media (min-width: $wide) {
+    @content;
+  }
+}
+
+/// Finger input (phones, tablets): use for tap-target sizes, not for layout.
+@mixin touch {
+  @media (pointer: coarse) {
+    @content;
+  }
+}
+
+/// No hover available: show what would otherwise appear only on hover.
+@mixin no-hover {
+  @media (hover: none) {
+    @content;
+  }
+}

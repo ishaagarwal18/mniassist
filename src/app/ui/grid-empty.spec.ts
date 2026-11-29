@@ -1,4 +1,4 @@
-import { emptyListHtml } from './grid';
+import { emptyListHtml, errorListHtml } from './grid';
 
 describe('empty list message', () => {
   it('uses the page hint and escapes it', () => {
@@ -10,5 +10,13 @@ describe('empty list message', () => {
   it('falls back when a page gives no hint', () => {
     expect(emptyListHtml(null)).toContain('Nothing here yet.');
     expect(emptyListHtml('  ')).toContain('Nothing here yet.');
+  });
+
+  it('says a failed load failed, escapes it and offers Try again', () => {
+    const html = errorListHtml('Couldn’t load <quotations>.');
+    expect(html).toContain('Couldn’t load &lt;quotations&gt;.');
+    expect(html).toContain('ar-grid-empty__retry');
+    expect(html).not.toContain('clear it to see everything');
+    expect(errorListHtml(null)).toContain('Couldn’t load this list.');
   });
 });

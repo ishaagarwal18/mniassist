@@ -9,7 +9,7 @@ import {
 import { rxResource } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { LibraryService } from '../../proxy/library';
-import { ArDraggable, ArIcon } from '../../ui';
+import { ArDraggable, ArIcon, ArState } from '../../ui';
 
 export interface PickedDocument {
   id: string;
@@ -33,7 +33,7 @@ interface Row {
  */
 @Component({
   selector: 'ar-document-picker',
-  imports: [ArIcon, ArDraggable],
+  imports: [ArIcon, ArDraggable, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="dp__scrim" (click)="close.emit()"></div>
@@ -51,6 +51,7 @@ interface Row {
         <button type="button" class="dp__x" aria-label="Close" (click)="close.emit()">×</button>
       </header>
 
+      <ar-state [for]="resource" what="documents" />
       <ul class="dp__list">
         @for (d of results(); track d.id) {
           <li>
@@ -69,7 +70,11 @@ interface Row {
             </button>
           </li>
         } @empty {
-          <li class="dp__none">Nothing matches “{{ query() }}”.</li>
+          @if (!resource.isLoading() && !resource.error()) {
+            <li class="dp__none">
+              {{ query().trim() ? 'Nothing matches “' + query() + '”.' : 'No documents in the library yet.' }}
+            </li>
+          }
         }
       </ul>
     </div>
@@ -177,7 +182,7 @@ export class ArDocumentPicker {
 
   protected readonly query = signal('');
 
-  private readonly resource = rxResource({
+  protected readonly resource = rxResource({
     params: () => ({ q: this.query() }),
     stream: ({ params }) =>
       this.api.getList({ filter: params.q || undefined, skipCount: 0, maxResultCount: 100 }).pipe(
