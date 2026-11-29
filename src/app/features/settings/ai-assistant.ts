@@ -285,7 +285,9 @@ export class ArAiAssistant {
     this.notice.set(null);
     try {
       const r = await firstValueFrom(this.api.reindex());
-      this.notice.set(`Re-indexed ${r.reindexed} article${r.reindexed === 1 ? '' : 's'}.`);
+      this.notice.set(
+        r.reindexed === 1 ? 'Re-indexed 1 article.' : `Re-indexed ${r.reindexed} articles.`,
+      );
       await this.refreshStatus();
     } catch (e: unknown) {
       this.error.set(this.messageOf(e, 'Re-indexing failed.'));

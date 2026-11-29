@@ -1,19 +1,19 @@
 export type MoveKind = 'receive' | 'issue' | 'transfer' | 'adjust' | 'count' | 'min';
 
 export const MOVE_LABEL: Record<MoveKind, { title: string; quantity: string; done: string }> = {
-  receive: { title: 'Receive stock', quantity: 'Quantity received', done: 'Received' },
-  issue: { title: 'Issue stock', quantity: 'Quantity issued', done: 'Issued' },
-  transfer: { title: 'Move stock', quantity: 'Quantity to move', done: 'Moved' },
+  receive: { title: 'Receive stock', quantity: 'Quantity received', done: 'Received {0}.' },
+  issue: { title: 'Issue stock', quantity: 'Quantity issued', done: 'Issued {0}.' },
+  transfer: { title: 'Move stock', quantity: 'Quantity to move', done: 'Moved {0}.' },
   adjust: {
     title: 'Adjust stock',
     quantity: 'Change (e.g. -2 for damaged, 3 for found)',
-    done: 'Adjusted',
+    done: 'Adjusted {0}.',
   },
-  count: { title: 'Record a count', quantity: 'Quantity counted', done: 'Counted' },
+  count: { title: 'Record a count', quantity: 'Quantity counted', done: 'Counted {0}.' },
   min: {
     title: 'Minimum level',
     quantity: 'Alert below (blank: no alert)',
-    done: 'Minimum set for',
+    done: 'Minimum set for {0}.',
   },
 };
 

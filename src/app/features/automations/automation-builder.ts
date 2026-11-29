@@ -1136,7 +1136,13 @@ export class ArAutomationBuilder {
     const count = this.mode() === 'canvas' ? this.canvasIssues().length : this.issues().length;
     if (count > 0) {
       this.error.set(
-        `Fix ${count} thing${count === 1 ? '' : 's'} first — ${this.mode() === 'canvas' ? 'the steps marked with ! on the canvas' : 'see the list above'}.`,
+        this.mode() === 'canvas'
+          ? count === 1
+            ? 'Fix 1 thing first — the steps marked with ! on the canvas.'
+            : `Fix ${count} things first — the steps marked with ! on the canvas.`
+          : count === 1
+            ? 'Fix 1 thing first — see the list above.'
+            : `Fix ${count} things first — see the list above.`,
       );
       return;
     }

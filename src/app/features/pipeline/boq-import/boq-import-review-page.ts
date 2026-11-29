@@ -340,7 +340,11 @@ export class ArBoqImportReviewPage {
     try {
       const i = await firstValueFrom(this.api.createQuotation(this.id));
       this.item.set(i);
-      this.toasts.success(`Draft ${i.quotationReference ?? 'quotation'} created.`);
+      this.toasts.success(
+        i.quotationReference
+          ? `Draft ${i.quotationReference} created.`
+          : 'Draft quotation created.',
+      );
       if (i.quotationId) await this.router.navigate(['/quotations', i.quotationId, 'edit']);
     } catch (e) {
       this.toasts.error(readApiError(e, 'The draft quotation could not be created.'));

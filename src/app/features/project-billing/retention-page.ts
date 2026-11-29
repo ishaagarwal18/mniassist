@@ -178,7 +178,9 @@ export class ArRetentionPage {
         );
       } else {
         this.toasts.success(
-          `Release of ${rupees(r.amountInPaise)} requested${r.emailed ? ' and emailed' : ''}.`,
+          r.emailed
+            ? `Release of ${rupees(r.amountInPaise)} requested and emailed.`
+            : `Release of ${rupees(r.amountInPaise)} requested.`,
         );
       }
       await this.load();

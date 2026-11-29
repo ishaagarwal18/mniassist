@@ -204,7 +204,10 @@ export class ArMembers {
     const reason = answer['reason'] || undefined;
     const moved = await this.store.deactivate(member.userId, handoverToUserId, reason);
     if (moved > 0) {
-      this.toasts.success(`${moved} conversation${moved === 1 ? '' : 's'} handed over.`, 'Member');
+      this.toasts.success(
+        moved === 1 ? '1 conversation handed over.' : `${moved} conversations handed over.`,
+        'Member',
+      );
     }
   }
 

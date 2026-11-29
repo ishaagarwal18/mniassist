@@ -382,7 +382,9 @@ export class ArLeadForms {
       );
       this.choice.set(null);
       this.toasts.success(
-        `${connected.items?.length ?? 0} Page${(connected.items?.length ?? 0) === 1 ? '' : 's'} connected. New leads will arrive here.`,
+        (connected.items?.length ?? 0) === 1
+          ? '1 Page connected. New leads will arrive here.'
+          : `${connected.items?.length ?? 0} Pages connected. New leads will arrive here.`,
       );
       this.notice.set(null);
       await this.reload();

@@ -273,7 +273,11 @@ export class ArMachinePage {
     this.busy.set(true);
     try {
       const n = await firstValueFrom(this.api.copyFromBom(this.id, this.bomId()));
-      this.toasts.success(`${n} component${n === 1 ? '' : 's'} copied from the bill of materials.`);
+      this.toasts.success(
+        n === 1
+          ? '1 component copied from the bill of materials.'
+          : `${n} components copied from the bill of materials.`,
+      );
       this.components.set(await firstValueFrom(this.api.getList(this.id)));
     } catch (e) {
       this.toasts.error(readApiError(e, 'The bill of materials could not be copied.'));

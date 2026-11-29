@@ -169,7 +169,9 @@ export class ArExternalLoginCallback {
         this.api.link({ provider: s.provider, idToken: this.idToken, nonce: s.nonce }),
       );
       this.toasts.success(
-        `${linked.provider}${linked.displayName ? ` (${linked.displayName})` : ''} is linked. You can sign in with it now.`,
+        linked.displayName
+          ? `${linked.provider} (${linked.displayName}) is linked. You can sign in with it now.`
+          : `${linked.provider} is linked. You can sign in with it now.`,
       );
       await this.router.navigateByUrl('/settings');
     } catch (e) {

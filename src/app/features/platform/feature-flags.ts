@@ -494,7 +494,9 @@ export class ArFeatureFlags implements OnInit {
         }),
       );
       this.toast.success(
-        `Rule for ${this.keyLabel(f.key)} is now ${nextEnabled ? 'enabled (100%)' : 'disabled (0%)'}.`,
+        nextEnabled
+          ? `Rule for ${this.keyLabel(f.key)} is now enabled (100%).`
+          : `Rule for ${this.keyLabel(f.key)} is now disabled (0%).`,
       );
       this.tick.update((n) => n + 1);
     } catch (e: unknown) {

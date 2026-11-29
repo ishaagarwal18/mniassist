@@ -835,7 +835,9 @@ export class ArNewVendorBillPage {
       this.readWarnings.set(reading.note ? [...warnings, reading.note] : warnings);
       this.submitted.set(false);
       this.toasts.success(
-        `${reading.lines.length} item(s) read${reading.invoiceNumber ? ` from invoice ${reading.invoiceNumber}` : ''}. Check them before saving.`,
+        reading.invoiceNumber
+          ? `${reading.lines.length} item(s) read from invoice ${reading.invoiceNumber}. Check them before saving.`
+          : `${reading.lines.length} item(s) read. Check them before saving.`,
         'Bill read',
       );
     } catch (e: unknown) {
@@ -857,7 +859,10 @@ export class ArNewVendorBillPage {
 
   // ---- Part name: pick from the catalogue, or add a new item here ----
   private readonly productApi = inject(ProductService);
-  protected readonly canAddItem = checkPolicy('AutoReach.Library.Create', inject(PermissionService));
+  protected readonly canAddItem = checkPolicy(
+    'AutoReach.Library.Create',
+    inject(PermissionService),
+  );
   protected readonly newItem = signal<NewItemForm | null>(null);
   protected readonly savingItem = signal(false);
 

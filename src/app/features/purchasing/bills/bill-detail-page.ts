@@ -682,7 +682,8 @@ export class ArBillDetailPage {
       confirmText: 'Approve',
       tone: 'primary',
     });
-    if (ok) await this.run(() => this.api.approve(b.id!, { skipHandleError: true }), 'approved');
+    if (ok)
+      await this.run(() => this.api.approve(b.id!, { skipHandleError: true }), '{0} approved.');
   }
 
   protected async recordPayment(b: VendorBillDto): Promise<void> {
@@ -715,7 +716,8 @@ export class ArBillDetailPage {
       cancelText: 'Keep bill',
       tone: 'danger',
     });
-    if (ok) await this.run(() => this.api.cancel(b.id!, { skipHandleError: true }), 'cancelled');
+    if (ok)
+      await this.run(() => this.api.cancel(b.id!, { skipHandleError: true }), '{0} cancelled.');
   }
 
   protected async reconcile(b: VendorBillDto): Promise<void> {
@@ -732,7 +734,7 @@ export class ArBillDetailPage {
     try {
       const saved = await firstValueFrom(call());
       this.bill.set(saved);
-      this.toasts.success(`${saved.billNumber} ${what}.`);
+      this.toasts.success(what.replace('{0}', saved.billNumber));
       return true;
     } catch (e: unknown) {
       this.toasts.error(readApiError(e, 'That could not be done.'), 'Not saved');

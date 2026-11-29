@@ -22,7 +22,9 @@ import { ArReorderDispatch } from './reorder-shipping';
   template: `
     <ar-topbar
       help="Record how a won re-order was sent: the courier or transporter and the docket to track it."
-      title="Dispatch an order" [subtitle]="reference" />
+      title="Dispatch an order"
+      [subtitle]="reference"
+    />
     <div class="rp ar-scroll">
       @if (ready()) {
         <ar-reorder-dispatch
@@ -62,7 +64,9 @@ export class ArReorderDispatchPage {
   protected done(s: ShipmentDto | null): void {
     if (s)
       this.toasts.success(
-        `${s.quotationReference ?? 'The order'} dispatched with ${s.carrier}.` +
+        (s.quotationReference
+          ? `${s.quotationReference} dispatched with ${s.carrier}.`
+          : `The order dispatched with ${s.carrier}.`) +
           (s.customerNotified ? ' The customer has been told on WhatsApp.' : ''),
       );
     void this.router.navigateByUrl(this.origin.returnUrl('/reorders'));

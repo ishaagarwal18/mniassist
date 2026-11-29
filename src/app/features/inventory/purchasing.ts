@@ -1050,7 +1050,9 @@ export class ArPurchasing {
         this.api.receive(r.order.id, { lines, note: this.receiveNote().trim() || null }),
       );
       this.notice.set(
-        `${saved.reference}: ${saved.state === 'Received' ? 'all received' : 'received in part'}. Stock and average costs are updated.`,
+        saved.state === 'Received'
+          ? `${saved.reference}: all received. Stock and average costs are updated.`
+          : `${saved.reference}: received in part. Stock and average costs are updated.`,
       );
       await this.load();
       this.receiving.set(null);

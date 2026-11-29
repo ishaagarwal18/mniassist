@@ -355,12 +355,12 @@ export class ArDebitNoteDetailPage {
 
   protected async issue(n: VendorDebitNoteDto): Promise<void> {
     if (!(await this.confirm.confirm(issueConfirm(n)))) return;
-    await this.run(() => this.api.issue(n.id!, { skipHandleError: true }), 'issued');
+    await this.run(() => this.api.issue(n.id!, { skipHandleError: true }), '{0} issued.');
   }
 
   protected async settle(n: VendorDebitNoteDto): Promise<void> {
     if (!(await this.confirm.confirm(settleConfirm(n)))) return;
-    await this.run(() => this.api.settle(n.id!, { skipHandleError: true }), 'settled');
+    await this.run(() => this.api.settle(n.id!, { skipHandleError: true }), '{0} settled.');
   }
 
   protected async cancelNote(n: VendorDebitNoteDto): Promise<void> {
@@ -371,7 +371,7 @@ export class ArDebitNoteDetailPage {
       cancelText: 'Keep it',
       tone: 'danger',
     });
-    if (ok) await this.run(() => this.api.cancel(n.id!, { skipHandleError: true }), 'cancelled');
+    if (ok) await this.run(() => this.api.cancel(n.id!, { skipHandleError: true }), '{0} cancelled.');
   }
 
   private async run(call: () => Observable<VendorDebitNoteDto>, what: string): Promise<void> {
@@ -379,7 +379,7 @@ export class ArDebitNoteDetailPage {
     try {
       const saved = await firstValueFrom(call());
       this.note.set(saved);
-      this.toasts.success(`${saved.debitNoteNumber} ${what}.`);
+      this.toasts.success(what.replace('{0}', saved.debitNoteNumber));
     } catch (e: unknown) {
       this.toasts.error(readApiError(e, 'That could not be done.'), 'Not saved');
     } finally {

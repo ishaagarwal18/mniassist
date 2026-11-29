@@ -184,7 +184,9 @@ export class ArCrossReferences {
       const result = await firstValueFrom(this.api.import(body));
       this.importProblems.set(result.problems ?? []);
       this.toasts.success(
-        `${result.added} added, ${result.updated} updated${result.problems?.length ? `, ${result.problems.length} rows skipped` : ''}.`,
+        result.problems?.length
+          ? `${result.added} added, ${result.updated} updated, ${result.problems.length} rows skipped.`
+          : `${result.added} added, ${result.updated} updated.`,
       );
       await this.load();
     } catch (e) {

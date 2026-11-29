@@ -446,7 +446,9 @@ export class ArMeetings {
 
       if (imported > 0) {
         this.toasts.success(
-          `Imported ${imported} meeting${imported === 1 ? '' : 's'} from iCal.`,
+          imported === 1
+            ? 'Imported 1 meeting from iCal.'
+            : `Imported ${imported} meetings from iCal.`,
           'Imported',
         );
         this.showIcalModal.set(false);

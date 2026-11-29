@@ -1565,7 +1565,7 @@ export class ArStock {
           break;
       }
       this.items.set(await firstValueFrom(this.api.getLevels()));
-      this.notice.set(`${MOVE_LABEL[m.kind].done} ${m.target.partNumber}.`);
+      this.notice.set(MOVE_LABEL[m.kind].done.replace('{0}', m.target.partNumber));
       this.move.set(null);
     } catch (e: unknown) {
       this.dialogError.set(problem(e, 'That could not be saved.'));
@@ -1621,7 +1621,7 @@ export class ArStock {
       const n = await firstValueFrom(
         this.api.applyImport({ csv: this.csv(), setToCount: this.setToCount() }),
       );
-      this.notice.set(`${n} row${n === 1 ? '' : 's'} applied.`);
+      this.notice.set(n === 1 ? '1 row applied.' : `${n} rows applied.`);
       this.importOpen.set(false);
       await this.load();
     } catch (e: unknown) {

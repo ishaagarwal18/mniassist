@@ -320,7 +320,9 @@ export class ArRadarPage {
       const n = result.enquiries.length;
       if (n) {
         this.toasts.success(
-          `${n} migration enquir${n === 1 ? 'y' : 'ies'} opened with draft quotations.`,
+          n === 1
+            ? '1 migration enquiry opened with draft quotations.'
+            : `${n} migration enquiries opened with draft quotations.`,
         );
       } else {
         this.toasts.warning('No enquiries were opened: see why below.');
@@ -342,7 +344,13 @@ export class ArRadarPage {
       this.noticed.set(result);
       if (result.sent) {
         this.toasts.success(
-          `Notice sent to ${result.sent} customer${result.sent === 1 ? '' : 's'}, covering ${result.rows} component${result.rows === 1 ? '' : 's'}.`,
+          result.sent === 1
+            ? result.rows === 1
+              ? 'Notice sent to 1 customer, covering 1 component.'
+              : `Notice sent to 1 customer, covering ${result.rows} components.`
+            : result.rows === 1
+              ? `Notice sent to ${result.sent} customers, covering 1 component.`
+              : `Notice sent to ${result.sent} customers, covering ${result.rows} components.`,
         );
       } else {
         this.toasts.warning('No notices were sent: see why below.');

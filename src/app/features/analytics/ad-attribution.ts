@@ -565,7 +565,9 @@ export class ArAdAttribution {
       this.choice.set(null);
       this.notice.set(null);
       this.toasts.success(
-        `${n} ad account${n === 1 ? '' : 's'} connected. Spend is shown beside each ad.`,
+        n === 1
+          ? '1 ad account connected. Spend is shown beside each ad.'
+          : `${n} ad accounts connected. Spend is shown beside each ad.`,
       );
       await this.reloadAccounts();
       this.refresh.update((x) => x + 1);

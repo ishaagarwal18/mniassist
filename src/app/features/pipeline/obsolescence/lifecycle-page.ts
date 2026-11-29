@@ -304,7 +304,9 @@ export class ArLifecyclePage {
       this.cancelImport();
       this.outcome.set(atRiskSentence(result.atRiskComponents, result.atRiskSites));
       this.toasts.success(
-        `${result.added} added, ${result.updated} updated${result.problems?.length ? `, ${result.problems.length} rows skipped` : ''}.`,
+        result.problems?.length
+          ? `${result.added} added, ${result.updated} updated, ${result.problems.length} rows skipped.`
+          : `${result.added} added, ${result.updated} updated.`,
       );
       await this.load();
     } catch (e) {
