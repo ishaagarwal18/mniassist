@@ -17,7 +17,7 @@ import {
 } from '../../core/services/template.service';
 import { DraftedTemplateDto } from '../../proxy/messaging';
 import { ArTopbar } from '../../layout/topbar';
-import { ArButton, ArChip, ArIcon } from '../../ui';
+import { ArButton, ArChip, ArIcon, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { IconName } from '../../ui/icon';
 import { AR_EMBEDDED_PAGE } from '../../core/ui/embedded-page';
@@ -67,7 +67,7 @@ const HEADER_MEDIA_ICON: Record<TemplateHeaderKind, IconName> = {
  */
 @Component({
   selector: 'ar-template-composer',
-  imports: [RouterLink, ArTopbar, ArButton, ArChip, ArIcon, ArSelect],
+  imports: [RouterLink, ArTopbar, ArButton, ArChip, ArIcon, ArSelect, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './template-composer.html',
   styleUrl: './template-composer.scss',

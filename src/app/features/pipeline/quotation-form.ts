@@ -37,7 +37,7 @@ import {
   QuotePriceSource,
   RepriceResultDto,
 } from '../../proxy/pipeline';
-import { ArBanner, ArButton, ArCard, ArChip } from '../../ui';
+import { ArBanner, ArButton, ArCard, ArChip, ArState } from '../../ui';
 import { ChipTone } from '../../ui/chip';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '../../ui/grid';
@@ -102,6 +102,7 @@ const STATE_LABEL: Record<QuotationState, { label: string; tone: ChipTone }> = {
     GridModule,
     ArQuoteRevisions,
     ArCatalogueItem,
+    ArState,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './quotation-form.html',

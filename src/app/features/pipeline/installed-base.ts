@@ -11,7 +11,7 @@ import {
 import { grantedPolicy } from '../../core/auth/permission';
 import { Asset, PickerOption, PipelineStore } from '../../core/services/pipeline.service';
 import { ArTopbar } from '../../layout/topbar';
-import { ArButton, ArChip, ArDialog } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArState } from '../../ui';
 import { ChipTone } from '../../ui/chip';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { RenewalStatus } from '../../proxy/pipeline/amc-renewal.service';
@@ -35,7 +35,7 @@ const MAX_STICKERS = 240;
  */
 @Component({
   selector: 'ar-installed-base',
-  imports: [ArTopbar, ArButton, ArChip, ArDialog, RouterLink, GridModule, ArGrid],
+  imports: [ArTopbar, ArButton, ArChip, ArDialog, RouterLink, GridModule, ArGrid, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './installed-base.html',
   styleUrl: './installed-base.scss',

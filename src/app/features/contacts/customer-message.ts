@@ -34,6 +34,8 @@ import { SmsChannelService, SmsTemplateStatus } from '../../proxy/sms/sms-channe
 import { ArAvatar } from '../../ui/avatar';
 import { ArButton } from '../../ui/button';
 import { ArIcon } from '../../ui/icon';
+import { ArState } from '../../ui/state';
+import { withPlus } from '../../core/util/format';
 
 /** One of the customer's sales documents, as the picker shows it. */
 type DocumentChoice = CustomerDocumentInput & {
@@ -58,7 +60,17 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
  */
 @Component({
   selector: 'ar-customer-message',
-  imports: [FormsModule, RouterLink, DatePipe, DecimalPipe, ArTopbar, ArButton, ArIcon, ArAvatar],
+  imports: [
+    FormsModule,
+    RouterLink,
+    DatePipe,
+    DecimalPipe,
+    ArTopbar,
+    ArButton,
+    ArIcon,
+    ArAvatar,
+    ArState,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -69,7 +81,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
 
     <div class="msg ar-scroll">
       @if (loading()) {
-        <p class="msg__state" role="status">Loading…</p>
+        <ar-state [loading]="true" />
       } @else if (!contactId()) {
         <p class="msg__state msg__state--error" role="alert">This customer could not be found.</p>
       } @else {
@@ -948,7 +960,7 @@ export class ArCustomerMessage {
       const contact = await firstValueFrom(this.contacts.get(id));
       this.contactId.set(id);
       this.name.set(contact.displayName || contact.companyName || contact.waId || 'Customer');
-      this.phone.set(contact.waId ? '+' + contact.waId : '');
+      this.phone.set(withPlus(contact.waId));
       this.email.set(contact.emailAddress ?? '');
       this.accountId.set(contact.accountId ?? null);
       if (contact.accountId) {

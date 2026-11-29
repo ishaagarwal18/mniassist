@@ -58,7 +58,7 @@
     }
 
     @if (loading()) {
-      <p class="cat__empty">Loading…</p>
+      <ar-state [loading]="true" />
     }
 
     @for (p of products(); track p.id) {

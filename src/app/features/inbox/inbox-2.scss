@@ -591,6 +591,11 @@
     display: none;
   }
 
+  /* Folding the list to avatars makes no sense when the list is the whole screen. */
+  .list__toggle {
+    display: none;
+  }
+
   .thread {
     flex: 1;
     min-width: 0;

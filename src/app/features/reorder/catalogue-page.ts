@@ -11,6 +11,7 @@ import { PublicReorderSubmittedDto } from '../../proxy/reorder/reorder-public.se
 import { apiMessage } from '../signing/signing-logic';
 import { parseQuantity, rupees, stockText } from './reorder-logic';
 import { isPincode } from './shipping-logic';
+import { ArState } from '../../ui/state';
 
 type Step = 'loading' | 'unavailable' | 'browse' | 'done';
 
@@ -20,12 +21,13 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
  */
 @Component({
   selector: 'ar-catalogue-page',
+  imports: [ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="cp">
       @switch (step()) {
         @case ('loading') {
-          <p class="cp__soft">Loading…</p>
+          <ar-state [loading]="true" />
         }
         @case ('unavailable') {
           <section class="cp__card">

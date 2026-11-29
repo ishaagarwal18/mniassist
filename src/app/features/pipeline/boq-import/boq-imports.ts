@@ -13,14 +13,24 @@ import {
   BoqImportState,
 } from '../../../proxy/pipeline/boq-import.service';
 import type { ChipTone } from '../../../ui/chip';
-import { ArBanner, ArButton, ArChip } from '../../../ui';
+import { ArBanner, ArButton, ArChip, ArState } from '../../../ui';
 import { ArGrid } from '../../../ui/grid';
 import { STATE_LABEL, STATE_TONE } from './boq-import.logic';
 
 /** Every file import, newest first: the ones still reading, the ones waiting for review, and those already drafted. */
 @Component({
   selector: 'ar-boq-imports',
-  imports: [ArTopbar, ArButton, ArBanner, ArChip, ArGrid, GridModule, RouterLink, DatePipe],
+  imports: [
+    ArTopbar,
+    ArButton,
+    ArBanner,
+    ArChip,
+    ArGrid,
+    GridModule,
+    RouterLink,
+    DatePipe,
+    ArState,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './boq-imports.html',
   styleUrl: './boq-imports.scss',

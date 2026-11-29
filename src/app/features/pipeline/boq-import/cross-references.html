@@ -136,7 +136,7 @@
   </div>
 
   @if (loading()) {
-    <p class="xr__muted">Loading…</p>
+    <ar-state [loading]="true" />
   } @else if (!rows().length) {
     <p class="xr__muted xr__empty">
       @if (onlyWaiting()) {

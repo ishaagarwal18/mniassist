@@ -18,7 +18,7 @@ import {
   TicketPriority,
   TicketStatus,
 } from '../../proxy/support';
-import { ArButton, ArChip, ArSearchBox, ArStatTile } from '../../ui';
+import { ArButton, ArChip, ArSearchBox, ArStatTile, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { ChipTone } from '../../ui/chip';
 import { ArGrid } from '../../ui/grid';
@@ -57,6 +57,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
     RouterLink,
     ArGrid,
     GridModule,
+    ArState,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './helpdesk.html',

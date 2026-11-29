@@ -16,7 +16,7 @@
 </ar-topbar>
 
 @if (loading()) {
-  <p class="tc__loading">Loading…</p>
+  <ar-state [loading]="true" />
 } @else {
   <div class="tc">
     <!-- ── Editor ──────────────────────────────────────────────────────── -->

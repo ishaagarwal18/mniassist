@@ -11,6 +11,7 @@ import {
 } from '../../proxy/project-billing/acceptance-test.service';
 import { ArSignaturePad } from './signature-pad';
 import { apiMessage } from './signing-logic';
+import { ArState } from '../../ui/state';
 
 /**
  * The page a customer's representative opens from the link, to review a FAT, SAT or commissioning checklist and sign the certificate.
@@ -18,7 +19,7 @@ import { apiMessage } from './signing-logic';
  */
 @Component({
   selector: 'ar-test-signing',
-  imports: [ArSignaturePad, DatePipe],
+  imports: [ArSignaturePad, DatePipe, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './test-signing.html',
   styleUrl: './test-signing.scss',

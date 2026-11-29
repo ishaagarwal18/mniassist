@@ -18,7 +18,7 @@ import {
   TicketPriority,
   TicketStatus,
 } from '../../proxy/support';
-import { ArButton, ArChip, ArDialog } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { ChipTone } from '../../ui/chip';
 import { errorMessage } from '../activities/activity-logic';
@@ -52,12 +52,12 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
  *  composer that sends through the ticket's own conversation. */
 @Component({
   selector: 'ar-ticket-detail-dialog',
-  imports: [ArDialog, ArButton, ArChip, ArSelect],
+  imports: [ArDialog, ArButton, ArChip, ArSelect, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-dialog [title]="loaded()?.reference || 'Ticket'" (dismiss)="closed.emit(changed())">
       @if (loading()) {
-        <p class="td__hint">Loading…</p>
+        <ar-state [loading]="true" />
       } @else if (loaded(); as t) {
         <div class="td__head">
           <strong class="td__subject">{{ t.subject }}</strong>

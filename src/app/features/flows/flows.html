@@ -62,7 +62,7 @@
     <p class="fl__err">{{ e }}</p>
   }
   @if (loading()) {
-    <p class="fl__empty">Loading…</p>
+    <ar-state [loading]="true" />
   }
 
   @for (f of flows(); track f.id) {
@@ -136,7 +136,7 @@
         </div>
       }
     } @else {
-      <p class="fl__empty">Loading…</p>
+      <ar-state [loading]="true" />
     }
     <div dialogActions>
       <button ar-button variant="primary" (click)="funnelOpen.set(false)">Done</button>

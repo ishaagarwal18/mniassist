@@ -291,7 +291,7 @@
   </div>
 
   @if (loading()) {
-    <p class="lc__muted">Loading…</p>
+    <ar-state [loading]="true" />
   } @else if (!rows().length) {
     <p class="lc__muted lc__empty">
       No lifecycle rules yet. Import a maker's phase-out list (download the CSV template), or add a

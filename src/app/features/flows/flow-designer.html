@@ -10,7 +10,7 @@
 </ar-topbar>
 
 @if (loading()) {
-  <p class="fd__empty">Loading…</p>
+  <ar-state [loading]="true" />
 } @else {
   <div class="fd">
     <div class="fd__col fd__col--edit ar-scroll">

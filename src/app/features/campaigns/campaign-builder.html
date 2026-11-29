@@ -82,7 +82,7 @@
     <p class="cm__err">{{ e }}</p>
   }
   @if (loading()) {
-    <p class="cm__empty">Loading…</p>
+    <ar-state [loading]="true" />
   }
 
   @for (c of campaigns(); track c.id) {
@@ -121,7 +121,7 @@
       @if (openId() === c.id) {
         <div class="panel">
           @if (busy() && !preflight() && !report()) {
-            <p class="panel__loading">Loading…</p>
+            <ar-state [loading]="true" />
           }
           @if (c.state === 'draft' || canViewReport()) {
             <p class="panel__abtest">

@@ -329,7 +329,7 @@
   }
 
   @if (loading()) {
-    <p class="rd__muted">Loading…</p>
+    <ar-state [loading]="true" />
   } @else if (!rows().length) {
     <p class="rd__muted rd__empty">
       @switch (view()) {

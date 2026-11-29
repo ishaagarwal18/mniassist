@@ -72,7 +72,7 @@ import { WorkflowStore } from '../../core/services/workflow.service';
 import { WorkspaceStore } from '../../core/services/workspace.store';
 import { AutomationNodeKind, AutomationTriggerKind } from '../../proxy/messaging';
 import { ArTopbar } from '../../layout/topbar';
-import { ArButton, ArChip, ArIcon } from '../../ui';
+import { ArButton, ArChip, ArIcon, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import {
   MAX_BUTTON_TITLE,
@@ -253,6 +253,7 @@ const UNDO_DEPTH = 50;
     ArIcon,
     ArAutomationCanvas,
     ArSelect,
+    ArState,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './automation-builder.html',

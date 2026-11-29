@@ -10,7 +10,7 @@ import {
   QuotationRevisionDto,
   QuotationService,
 } from '../../proxy/pipeline/quotation.service';
-import { ArButton, ArCard, ArChip } from '../../ui';
+import { ArButton, ArCard, ArChip, ArState } from '../../ui';
 
 /**
  * Every issue of a quotation, R0, R1, R2…, each with its own PDF, and what changed between any two: lines added, removed or
@@ -18,7 +18,7 @@ import { ArButton, ArCard, ArChip } from '../../ui';
  */
 @Component({
   selector: 'ar-quote-revisions',
-  imports: [ArButton, ArCard, ArChip, DatePipe],
+  imports: [ArButton, ArCard, ArChip, DatePipe, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './quote-revisions.html',
   styleUrl: './quote-revisions.scss',
@@ -33,6 +33,8 @@ export class ArQuoteRevisions implements OnInit {
   protected readonly inr = inr;
   protected readonly revisions = signal<QuotationRevisionDto[]>([]);
   protected readonly loading = signal(true);
+  /** The list failed to load: shown as an error with Try again, not as "no revisions yet". */
+  protected readonly failed = signal(false);
   protected readonly from = signal<number | null>(null);
   protected readonly to = signal<number | null>(null);
   protected readonly diff = signal<QuotationRevisionDiffDto | null>(null);
@@ -42,7 +44,13 @@ export class ArQuoteRevisions implements OnInit {
     void this.load();
   }
 
+  protected reload(): void {
+    this.loading.set(true);
+    void this.load();
+  }
+
   private async load(): Promise<void> {
+    this.failed.set(false);
     try {
       const list = await firstValueFrom(this.api.getRevisions(this.quotationId()));
       this.revisions.set(list);
@@ -52,8 +60,8 @@ export class ArQuoteRevisions implements OnInit {
         this.from.set(list[1].revisionNumber);
         await this.compare();
       }
-    } catch (e) {
-      this.toasts.error(readApiError(e, 'The revisions could not be loaded.'));
+    } catch {
+      this.failed.set(true);
     } finally {
       this.loading.set(false);
     }

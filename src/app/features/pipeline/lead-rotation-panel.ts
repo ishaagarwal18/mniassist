@@ -15,7 +15,7 @@ import {
   LeadRotationService,
   LeadSource,
 } from '../../proxy/pipeline';
-import { ArButton, ArChip } from '../../ui';
+import { ArButton, ArChip, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { withOptionNames } from '../../core/pick-lists/option-names';
 
@@ -45,7 +45,7 @@ const SOURCES = withOptionNames('lead.source', [
  */
 @Component({
   selector: 'ar-lead-rotation-panel',
-  imports: [ArButton, ArChip, ArSelect],
+  imports: [ArButton, ArChip, ArSelect, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './lead-rotation-panel.html',
   styleUrl: './lead-rotation-panel.scss',

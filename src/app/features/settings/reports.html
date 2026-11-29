@@ -21,7 +21,7 @@
 
   <div class="rep ar-scroll">
     @if (loading()) {
-      <p class="rep__empty">Loading…</p>
+      <ar-state [loading]="true" />
     } @else if (reports().length === 0) {
       <p class="rep__empty">No scheduled reports. Add one to have a summary sent to you.</p>
     }

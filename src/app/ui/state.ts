@@ -55,13 +55,13 @@ export function stateOf(
       @case ('loading') {
         <div class="st st--loading" role="status">
           <span class="st__spin" aria-hidden="true"></span>
-          <span>Loading {{ what() }}…</span>
+          <span>Loading{{ what() ? ' ' + what() : '' }}…</span>
         </div>
       }
       @case ('error') {
         <div class="st st--error" role="alert">
           <ar-icon name="alert" [size]="20" />
-          <p class="st__title">{{ errorTitle() || 'Couldn’t load ' + what() + '.' }}</p>
+          <p class="st__title">{{ errorTitle() || 'Couldn’t load ' + (what() || 'this') + '.' }}</p>
           <p class="st__hint">
             Check your connection, then try again. Nothing you saved has been lost.
           </p>
@@ -70,7 +70,9 @@ export function stateOf(
       }
       @case ('empty') {
         <div class="st st--empty" role="status">
-          <p class="st__title">{{ emptyTitle() || 'No ' + what() + ' yet.' }}</p>
+          <p class="st__title">
+            {{ emptyTitle() || (what() ? 'No ' + what() + ' yet.' : 'Nothing here yet.') }}
+          </p>
           @if (emptyHint()) {
             <p class="st__hint">{{ emptyHint() }}</p>
           }
@@ -161,7 +163,7 @@ export function stateOf(
 export class ArState {
   readonly for = input<StateSource | null>(null);
   /** Plural noun for the messages: "Loading orders…", "Couldn't load orders." */
-  readonly what = input('this');
+  readonly what = input('');
   readonly loading = input(false);
   readonly error = input(false);
   readonly empty = input(false);

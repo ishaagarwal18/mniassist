@@ -14,6 +14,7 @@ import { OnboardingChecklistStep as Step } from '../../proxy/identity/onboarding
 import { ArBusinessProfile } from '../settings/business-profile';
 import { ArOnboardingStepForm } from './step-form';
 import { ArTemplateComposer } from '../templates/template-composer';
+import { ArState } from '../../ui/state';
 
 /** The steps Get started opens a screen for (verifying email and mobile, accepting the consent rules, adding funds and inviting the team are done on the card). */
 const INLINE = new Set<Step>([
@@ -46,7 +47,7 @@ class StepEmbedding implements ArEmbeddedPage {
  */
 @Component({
   selector: 'ar-onboarding-step-panel',
-  imports: [ArOnboardingStepForm, ArBusinessProfile, ArTemplateComposer],
+  imports: [ArOnboardingStepForm, ArBusinessProfile, ArTemplateComposer, ArState],
   providers: [StepEmbedding, { provide: AR_EMBEDDED_PAGE, useExisting: StepEmbedding }],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -55,14 +56,14 @@ class StepEmbedding implements ArEmbeddedPage {
         @defer {
           <ar-onboarding-step-form [step]="step()" (closed)="closed.emit()" />
         } @placeholder {
-          <p class="wait" role="status">Loading…</p>
+          <ar-state [loading]="true" />
         }
       }
       @case (Step.ImportContacts) {
         @defer {
           <ar-onboarding-step-form [step]="step()" (closed)="closed.emit()" />
         } @placeholder {
-          <p class="wait" role="status">Loading…</p>
+          <ar-state [loading]="true" />
         }
       }
       @default {
@@ -72,14 +73,14 @@ class StepEmbedding implements ArEmbeddedPage {
               @defer {
                 <ar-business-profile />
               } @placeholder {
-                <p class="wait" role="status">Loading…</p>
+                <ar-state [loading]="true" />
               }
             }
             @case (Step.SubmitTemplate) {
               @defer {
                 <ar-template-composer />
               } @placeholder {
-                <p class="wait" role="status">Loading…</p>
+                <ar-state [loading]="true" />
               }
             }
           }

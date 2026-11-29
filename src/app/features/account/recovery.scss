@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 /* Shared by the forgot-password and reset-password screens; mirrors the sign-in card. */
 :host {
   display: flex;
@@ -6,12 +8,19 @@
 }
 .rc {
   flex: 1;
+  /* A flex item never shrinks below its content without this, so a 360px card widened 320px phones. */
+  min-width: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 18px;
   padding: 24px;
+}
+@include bp.phone {
+  .rc {
+    padding: 16px;
+  }
 }
 .rc__card {
   width: 360px;

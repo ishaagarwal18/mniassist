@@ -9,7 +9,7 @@ import { ChannelService } from '../../core/services/channel.service';
 import { Channel, QualityRating, TIER_LABEL, TIER_LIMIT } from '../../core/models/channel.model';
 import { count } from '../../core/util/format';
 import { ArTopbar } from '../../layout/topbar';
-import { ArButton, ArChip, ArMeter } from '../../ui';
+import { ArButton, ArChip, ArMeter, ArState } from '../../ui';
 import { ChipTone } from '../../ui/chip';
 import { ArConnectNumberDialog } from './connect-number-dialog';
 import { ArSmsInboundCard } from './sms-inbound-card';
@@ -32,6 +32,7 @@ import { ArSmsInboundCard } from './sms-inbound-card';
     ArVoiceAgentDialog,
     LocalizationPipe,
     NgTemplateOutlet,
+    ArState,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './channels.html',
@@ -47,6 +48,10 @@ export class ArChannels {
 
   protected readonly channels = this.store.channels;
   protected readonly loading = this.store.loading;
+  protected readonly loadError = computed(() => !!this.store.error());
+  protected reload(): void {
+    this.store.reload();
+  }
   protected readonly connectOpen = signal(false);
   protected readonly voiceAgentChannel = signal<string | null>(null);
   protected readonly canManageVoiceAgent = grantedPolicy(

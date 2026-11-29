@@ -22,7 +22,7 @@ import { ChannelService } from '../../core/services/channel.service';
 import { PipelineStore } from '../../core/services/pipeline.service';
 import { AutomationTriggerKind } from '../../proxy/messaging';
 import { ArTopbar } from '../../layout/topbar';
-import { ArButton, ArChip, ArDialog } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { ChipTone } from '../../ui/chip';
 import { ConfirmService } from '../../core/ui/confirm.service';
@@ -39,7 +39,7 @@ const STATE_TONE: Record<WState, ChipTone> = { draft: 'neutral', active: 'good',
  */
 @Component({
   selector: 'ar-automations',
-  imports: [RouterLink, ArTopbar, ArButton, ArChip, ArDialog, ArSelect, ArContactPicker],
+  imports: [RouterLink, ArTopbar, ArButton, ArChip, ArDialog, ArSelect, ArContactPicker, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './automations.html',
   styleUrl: './automations.scss',

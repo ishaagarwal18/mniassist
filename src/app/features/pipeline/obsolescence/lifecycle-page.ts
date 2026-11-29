@@ -16,7 +16,7 @@ import {
   LifecycleStage,
   ReplacementRelation,
 } from '../../../proxy/pipeline/obsolescence.service';
-import { ArBanner, ArButton, ArChip } from '../../../ui';
+import { ArBanner, ArButton, ArChip, ArState } from '../../../ui';
 import { ArGrid } from '../../../ui/grid';
 import {
   atRiskSentence,
@@ -80,7 +80,17 @@ function blank(): RuleForm {
  */
 @Component({
   selector: 'ar-lifecycle-page',
-  imports: [ArTopbar, ArButton, ArBanner, ArChip, ArGrid, GridModule, RouterLink, DatePipe],
+  imports: [
+    ArTopbar,
+    ArButton,
+    ArBanner,
+    ArChip,
+    ArGrid,
+    GridModule,
+    RouterLink,
+    DatePipe,
+    ArState,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './lifecycle-page.html',
   styleUrl: './lifecycle-page.scss',

@@ -33,9 +33,12 @@
   </ar-topbar>
 
   <div class="ch ar-scroll">
-    @if (loading()) {
-      <p class="ch__empty">Loading…</p>
-    }
+    <ar-state
+      [loading]="loading() && !channels().length"
+      [error]="loadError()"
+      what="your channels"
+      (retry)="reload()"
+    />
 
     @for (c of channels(); track c.id) {
       <article class="chan" [class.chan--restricted]="c.restricted">

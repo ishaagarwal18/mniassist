@@ -25,7 +25,16 @@ import type {
   EntityChangeDto,
 } from '../../proxy/auditing/models';
 import { ArTopbar } from '../../layout/topbar';
-import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArStatTile, ArTabs } from '../../ui';
+import {
+  ArBanner,
+  ArButton,
+  ArCard,
+  ArChip,
+  ArDialog,
+  ArStatTile,
+  ArTabs,
+  ArState,
+} from '../../ui';
 import { ArGrid } from '../../ui/grid';
 import { ArSelect } from '../../ui/select';
 import {
@@ -124,6 +133,7 @@ const numberOrUndefined = (s: string) => {
     ArGrid,
     ArSelect,
     GridModule,
+    ArState,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -554,7 +564,7 @@ const numberOrUndefined = (s: string) => {
             }
           }
         } @else if (!detailError()) {
-          <p class="al__sub">Loading…</p>
+          <ar-state [loading]="true" />
         }
         <div dialogActions>
           <button ar-button type="button" variant="ghost" (click)="closeDetail()">Close</button>

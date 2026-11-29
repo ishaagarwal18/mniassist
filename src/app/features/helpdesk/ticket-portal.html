@@ -1,6 +1,6 @@
 <main class="tp">
   @if (loading()) {
-    <p class="tp__note">Loading…</p>
+    <ar-state [loading]="true" />
   } @else if (unavailable(); as why) {
     <p class="tp__note" role="alert">{{ why }}</p>
   } @else if (done(); as thanks) {

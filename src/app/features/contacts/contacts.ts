@@ -18,7 +18,7 @@ import { AccountStore } from '../../core/services/account.store';
 import { ContactService } from '../../core/services/contact.service';
 import { ConsentSource, Contact, Segment } from '../../core/models/contact.model';
 import { DecisionRole } from '../../proxy/contacts';
-import { count } from '../../core/util/format';
+import { count, withPlus } from '../../core/util/format';
 import { ArTopbar } from '../../layout/topbar';
 import { ArButton } from '../../ui/button';
 import { ArChip, ChipTone } from '../../ui/chip';
@@ -40,6 +40,7 @@ import { Router, RouterLink } from '@angular/router';
 import { ToastService } from '../../core/ui/toast.service';
 import { readApiError } from '../../core/util/api-error';
 import { ConfirmService } from '../../core/ui/confirm.service';
+import { ArState } from '../../ui/state';
 
 const CONSENT_LABEL: Record<ConsentSource, string> = {
   website: 'Website form',
@@ -121,6 +122,7 @@ const EMPTY_FORM: ContactForm = {
     RouterLink,
     DatePipe,
     FormsModule,
+    ArState,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contacts.html',
@@ -494,7 +496,7 @@ export class ArContacts {
     this.visible().map((c) => ({
       id: c.id,
       name: c.name,
-      phone: c.phoneE164 ? '+' + c.phoneE164 : '',
+      phone: withPlus(c.phoneE164),
       company: c.company || '',
       plantLocation: c.stored?.city
         ? c.stored.city + (c.stored.state ? ', ' + c.stored.state : '')

@@ -25,7 +25,7 @@ import {
 } from '../../../proxy/pipeline/boq-import.service';
 import { QuotationService } from '../../../proxy/pipeline/quotation.service';
 import type { CatalogueMatchDto } from '../../../proxy/pipeline/quote-pricing.models';
-import { ArBanner, ArButton, ArChip } from '../../../ui';
+import { ArBanner, ArButton, ArChip, ArState } from '../../../ui';
 import { ArGrid } from '../../../ui/grid';
 import { ArBoqColumnMap } from './boq-column-map';
 import {
@@ -57,7 +57,17 @@ interface Editing {
  */
 @Component({
   selector: 'ar-boq-import-review-page',
-  imports: [ArTopbar, ArButton, ArBanner, ArChip, ArGrid, GridModule, RouterLink, ArBoqColumnMap],
+  imports: [
+    ArTopbar,
+    ArButton,
+    ArBanner,
+    ArChip,
+    ArGrid,
+    GridModule,
+    RouterLink,
+    ArBoqColumnMap,
+    ArState,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './boq-import-review-page.html',
   styleUrl: './boq-import-review-page.scss',

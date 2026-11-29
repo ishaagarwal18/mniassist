@@ -10,6 +10,7 @@ import {
 import { loadRazorpay } from '../../core/services/platform-checkout';
 import { apiMessage } from '../signing/signing-logic';
 import { PAYMENT_STATUS_LABEL, payRequestOptions, rupees } from './payment-logic';
+import { ArState } from '../../ui/state';
 
 /**
  * The page a customer opens from the link sent in their conversation: who is asking, what for, how much — and a button that
@@ -18,11 +19,12 @@ import { PAYMENT_STATUS_LABEL, payRequestOptions, rupees } from './payment-logic
  */
 @Component({
   selector: 'ar-pay-page',
+  imports: [ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="pay">
       @if (loading()) {
-        <p class="pay__note">Loading…</p>
+        <ar-state [loading]="true" />
       } @else if (unavailable(); as why) {
         <p class="pay__note" role="alert">{{ why }}</p>
       } @else if (payment(); as p) {

@@ -314,7 +314,7 @@
 
 <div class="ib ar-scroll">
   @if (loading()) {
-    <p class="ib__empty">Loading…</p>
+    <ar-state [loading]="true" />
   }
 
   <div class="ib__grid-container" [class.ib__grid-container--hidden]="loading()">
@@ -376,7 +376,7 @@
             }
           </ng-template>
         </e-column>
-        <e-column headerText="Actions" width="120" [freeze]="'Right'">
+        <e-column headerText="Actions" width="120">
           <ng-template #template let-a>
             <div class="table-actions">
               @if (!a.retired) {

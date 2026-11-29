@@ -24,7 +24,7 @@ import {
   RadarView,
   RiskBand,
 } from '../../../proxy/pipeline/obsolescence.service';
-import { ArBanner, ArButton, ArChip, ArStatTile } from '../../../ui';
+import { ArBanner, ArButton, ArChip, ArStatTile, ArState } from '../../../ui';
 import {
   atRiskSentence,
   bandText,
@@ -46,7 +46,7 @@ const PAGE = 500;
  */
 @Component({
   selector: 'ar-radar-page',
-  imports: [ArTopbar, ArButton, ArBanner, ArChip, ArStatTile, RouterLink, DatePipe],
+  imports: [ArTopbar, ArButton, ArBanner, ArChip, ArStatTile, RouterLink, DatePipe, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './radar-page.html',
   styleUrl: './radar-page.scss',

@@ -10,7 +10,7 @@ import { FState, Flow, WorkflowStore } from '../../core/services/workflow.servic
 import { ChannelService } from '../../core/services/channel.service';
 import { FlowFunnelDto, FlowService } from '../../proxy/flows';
 import { ArTopbar } from '../../layout/topbar';
-import { ArButton, ArChip, ArDialog } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { ChipTone } from '../../ui/chip';
 import { ConfirmService } from '../../core/ui/confirm.service';
@@ -38,6 +38,7 @@ const STATE_TONE: Record<FState, ChipTone> = {
     ArSelect,
     ArFlowResponses,
     ArFlowDataExchangePanel,
+    ArState,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './flows.html',

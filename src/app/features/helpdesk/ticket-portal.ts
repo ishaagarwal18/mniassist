@@ -6,6 +6,7 @@ import { serverFieldErrors } from '../forms/form-logic';
 import { apiMessage } from '../signing/signing-logic';
 import { PublicTicketPortalDto, ServiceTicketPublicService } from '../../proxy/support';
 import { checkTicketAnswers } from './ticket-portal-logic';
+import { ArState } from '../../ui/state';
 
 /**
  * The page a customer fills in to raise a ticket themselves: no login, no app shell. What it asks is fixed (unlike a web form,
@@ -13,6 +14,7 @@ import { checkTicketAnswers } from './ticket-portal-logic';
  */
 @Component({
   selector: 'ar-ticket-portal',
+  imports: [ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './ticket-portal.html',
   styleUrl: './ticket-portal.scss',

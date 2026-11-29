@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 // Grid house style: the Syncfusion grid frame, pager and empty/error rows (ui/grid.ts). Built as its own
 // stylesheet (angular.json "ar-grid", inject: false) and loaded with Syncfusion's grid CSS the first time a
 // grid renders (core/ui/syncfusion-theme.ts), so it stays out of the initial bundle.
@@ -643,5 +645,18 @@ ejs-grid[arGrid] {
   &:focus-visible {
     outline: none;
     box-shadow: var(--ar-focus-ring);
+  }
+}
+
+/* Phones: the pager keeps its page buttons; the page-size picker and the "1 of N pages" text ran past
+   the screen edge (scripts/device-check.mjs), so they hide below the shell's phone width. */
+@include bp.small {
+  .e-grid .e-gridpager,
+  .e-grid .e-pager,
+  .e-treegrid .e-gridpager {
+    .e-pagesizes,
+    .e-parentmsgbar {
+      display: none !important;
+    }
   }
 }

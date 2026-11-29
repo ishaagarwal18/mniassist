@@ -376,7 +376,7 @@
         </p>
       }
     } @else if (!devicesError()) {
-      <p class="dv__none">Loading…</p>
+      <ar-state [loading]="true" />
     }
     <div dialogActions>
       <button ar-button type="button" variant="danger" (click)="endAllDevices(m)">

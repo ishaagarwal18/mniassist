@@ -52,7 +52,7 @@
     }
 
     @if (loading()) {
-      <p class="qe__note">Loading…</p>
+      <ar-state [loading]="true" />
     } @else {
       <!-- 1. Who it is for -->
       <ar-card heading="Customer">

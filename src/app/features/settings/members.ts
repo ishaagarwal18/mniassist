@@ -4,7 +4,7 @@ import { firstValueFrom } from 'rxjs';
 
 import { Member, WORKSPACE_ROLES, WorkspaceStore } from '../../core/services/workspace.store';
 import { ArTopbar } from '../../layout/topbar';
-import { ArBanner, ArButton, ArChip, ArDialog } from '../../ui';
+import { ArBanner, ArButton, ArChip, ArDialog, ArState } from '../../ui';
 import { SessionService } from '../../proxy/identity/session.service';
 import type { UserSessionDto } from '../../proxy/identity/models';
 import { readApiError } from '../../core/util/api-error';
@@ -37,6 +37,7 @@ import { CurrentUserService } from '../../core/services/current-user.service';
     GridModule,
     ArHasPermissionDirective,
     ArDialog,
+    ArState,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './members.html',

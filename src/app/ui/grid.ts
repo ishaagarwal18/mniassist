@@ -14,7 +14,6 @@ import {
   ColumnChooserService,
   ExcelExportService,
   FilterService,
-  FreezeService,
   GridComponent,
   PageService,
   ResizeService,
@@ -77,8 +76,6 @@ let nextId = 0;
     ColumnChooserService,
     ExcelExportService,
     ResizeService,
-    // Lets a column be pinned with freeze="Left|Right", e.g. a row's action buttons.
-    FreezeService,
   ],
   host: { class: 'ar-grid' },
 })

@@ -675,7 +675,7 @@
 
 <div class="ab ar-scroll" [class.ab--wide]="mode() === 'canvas'">
   @if (loading()) {
-    <p class="ab__empty">Loading…</p>
+    <ar-state [loading]="true" />
   } @else {
     @if (mode() === 'list' && notRepresentable(); as why) {
       <p class="ab__warn">

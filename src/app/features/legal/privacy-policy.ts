@@ -270,6 +270,7 @@ import { ArBrand } from '../../layout/brand';
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: block;
       min-height: 100dvh;
@@ -326,6 +327,13 @@ import { ArBrand } from '../../layout/brand';
       border-collapse: collapse;
       margin: 12px 0 20px;
       font-size: var(--ar-fs-md);
+    }
+    /* Phones: the table scrolls on its own instead of widening the page. */
+    @include bp.small {
+      .pp__table {
+        display: block;
+        overflow-x: auto;
+      }
     }
     .pp__table th,
     .pp__table td {

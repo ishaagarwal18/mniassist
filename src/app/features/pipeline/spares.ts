@@ -14,7 +14,7 @@ import {
   SpareReorderDto,
   SparesService,
 } from '../../proxy/pipeline/spares.service';
-import { ArButton, ArChip, ArDialog } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import type { ChipTone } from '../../ui/chip';
 import { ArSendReorderLink } from '../reorder/send-reorder-link';
@@ -36,7 +36,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
  */
 @Component({
   selector: 'ar-spares',
-  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArSendReorderLink, RouterLink, ArSelect],
+  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArSendReorderLink, RouterLink, ArSelect, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -78,7 +78,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
       }
 
       @if (loading()) {
-        <p class="sp__hint">Loading…</p>
+        <ar-state [loading]="true" />
       } @else if (groups().length === 0) {
         <p class="sp__hint">
           Nothing is due.

@@ -13,7 +13,7 @@ import {
   ReorderPortalService,
   ReorderPortalSettingsDto,
 } from '../../proxy/reorder/reorder-portal.service';
-import { AR_DIALOG_INLINE, ArButton, ArDialog } from '../../ui';
+import { AR_DIALOG_INLINE, ArButton, ArDialog, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { REORDER_PAGE_STYLES, problem } from './reorder-pages';
 
@@ -24,7 +24,7 @@ import { REORDER_PAGE_STYLES, problem } from './reorder-pages';
  */
 @Component({
   selector: 'ar-reorder-settings-page',
-  imports: [ArTopbar, ArDialog, ArButton, ArSelect],
+  imports: [ArTopbar, ArDialog, ArButton, ArSelect, ArState],
   providers: [{ provide: AR_DIALOG_INLINE, useValue: true }],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -37,7 +37,7 @@ import { REORDER_PAGE_STYLES, problem } from './reorder-pages';
       @if (!canSettings()) {
         <p class="ro__err" role="alert">Your role can't change the re-order portal's settings.</p>
       } @else if (loading()) {
-        <p class="ro__hint">Loading…</p>
+        <ar-state [loading]="true" />
       } @else {
         <ar-dialog title="How the portal works" (dismiss)="back()">
           <label class="check" for="ro-on">

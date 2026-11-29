@@ -79,7 +79,7 @@ import { ArCaptcha } from '../../ui/captcha';
                 >.</em
               >
             } @else {
-              <em class="lg__note">{{ i18n.t('Your company's name. Spaces are fine.') }}</em>
+              <em class="lg__note">{{ i18n.t("Your company's name. Spaces are fine.") }}</em>
             }
           </label>
           <label class="lg__field">
@@ -233,6 +233,8 @@ import { ArCaptcha } from '../../ui/captcha';
     .lg {
       position: relative;
       flex: 1;
+      /* A flex item never shrinks below its content without this, so a 360px card widened 320px phones. */
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -249,6 +251,13 @@ import { ArCaptcha } from '../../ui/captcha';
       .lg__top {
         position: static;
         align-self: flex-end;
+        max-width: 100%;
+        overflow-x: auto;
+      }
+    }
+    @include bp.phone {
+      .lg {
+        padding: 16px;
       }
     }
     .lg__card {

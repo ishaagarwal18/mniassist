@@ -10,6 +10,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { ArButton } from '../../ui/button';
+import { ArState } from '../../ui/state';
 
 /** The workspace's AI call rules: the editable recording notice and the rules every AI call follows. */
 export interface VoiceCompliance {
@@ -48,7 +49,7 @@ export class VoiceComplianceService {
  */
 @Component({
   selector: 'ar-ai-call-compliance',
-  imports: [FormsModule, ArButton],
+  imports: [FormsModule, ArButton, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="card" aria-labelledby="ai-calls-h">
@@ -112,7 +113,7 @@ export class VoiceComplianceService {
           </li>
         </ul>
       } @else if (!error()) {
-        <p role="status">Loading…</p>
+        <ar-state [loading]="true" />
       }
     </section>
   `,

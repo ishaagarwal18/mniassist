@@ -4,7 +4,7 @@ import { TemplateService } from '../../proxy/messaging/template.service';
 import { TemplateCategory } from '../../proxy/messaging/template-category.enum';
 import { TemplateStatus } from '../../proxy/messaging/template-status.enum';
 import { ServiceTicketSettingsDto, TicketPriority } from '../../proxy/support';
-import { ArButton, ArDialog } from '../../ui';
+import { ArButton, ArDialog, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { errorMessage } from '../activities/activity-logic';
 import { PRIORITY_SLA_HOURS } from './ticket-logic';
@@ -16,12 +16,12 @@ import { ServiceTicketGateway } from './ticket-gateway';
  */
 @Component({
   selector: 'ar-ticket-settings-dialog',
-  imports: [ArDialog, ArButton, ArSelect],
+  imports: [ArDialog, ArButton, ArSelect, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-dialog title="Helpdesk settings" (dismiss)="closed.emit(changed())">
       @if (loading()) {
-        <p class="ts__hint">Loading…</p>
+        <ar-state [loading]="true" />
       } @else {
         <section class="ts__section">
           <h2 class="ts__h">SLA — hours to respond, by priority</h2>

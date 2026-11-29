@@ -6,7 +6,7 @@
 
 <div class="pf ar-scroll">
   @if (loading()) {
-    <p class="pf__empty">Loading…</p>
+    <ar-state [loading]="true" />
   } @else {
     <div class="pf__col">
       <ar-email-confirmation-banner />

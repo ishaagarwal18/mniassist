@@ -19,6 +19,7 @@ import {
 } from '../../proxy/web-forms';
 import { apiMessage } from '../signing/signing-logic';
 import { campaignTags, checkAnswers, embedded, serverFieldErrors } from './form-logic';
+import { ArState } from '../../ui/state';
 
 /**
  * The page a visitor fills in to enquire: no login, no app shell. Shown at its own address, or inside a frame on the workspace's website. What
@@ -26,6 +27,7 @@ import { campaignTags, checkAnswers, embedded, serverFieldErrors } from './form-
  */
 @Component({
   selector: 'ar-public-form',
+  imports: [ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './public-form.html',
   styleUrl: './public-form.scss',

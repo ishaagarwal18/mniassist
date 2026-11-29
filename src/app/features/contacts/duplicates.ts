@@ -15,6 +15,7 @@ import {
 } from '../../proxy/contacts';
 import { ArTopbar } from '../../layout/topbar';
 import { ArButton, ArChip, ArDialog, ArSearchBox } from '../../ui';
+import { withPlus } from '../../core/util/format';
 
 const REASONS: Record<DuplicateReason, string> = {
   [DuplicateReason.SamePhone]: 'Same phone number',
@@ -63,6 +64,7 @@ const CHANNELS: Record<number, string> = {
   styleUrl: './duplicates.scss',
 })
 export class ArDuplicates {
+  protected readonly withPlus = withPlus;
   private readonly permissions = inject(PermissionService);
   private readonly store = inject(DuplicateStore);
 

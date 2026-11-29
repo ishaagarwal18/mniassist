@@ -40,7 +40,7 @@
   }
 
   @if (loading()) {
-    <p class="vi__loading">Loading…</p>
+    <ar-state [loading]="true" />
   } @else if (tab() === 'Phone menu') {
     <!-- ============================== PHONE MENU ============================== -->
     <div class="vi__menu">

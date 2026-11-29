@@ -23,7 +23,7 @@ import {
 import { ChannelService } from '../../core/services/channel.service';
 import { ProductDto, ProductService } from '../../proxy/library';
 import { ArTopbar } from '../../layout/topbar';
-import { ArButton, ArChip, ArDialog } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArState } from '../../ui';
 import { ChipTone } from '../../ui/chip';
 import { ConfirmService } from '../../core/ui/confirm.service';
 
@@ -57,7 +57,7 @@ const STATE_LABEL: Record<CatalogueSyncState, string> = {
  */
 @Component({
   selector: 'ar-catalogue',
-  imports: [NgTemplateOutlet, ArTopbar, ArButton, ArChip, ArDialog],
+  imports: [NgTemplateOutlet, ArTopbar, ArButton, ArChip, ArDialog, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './catalogue.html',
   styleUrl: './catalogue.scss',

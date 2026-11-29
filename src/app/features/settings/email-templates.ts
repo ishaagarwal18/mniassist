@@ -26,7 +26,7 @@ import type {
   EmailTemplateVariableDto,
 } from '../../proxy/text-templates/models';
 import { ArTopbar } from '../../layout/topbar';
-import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '../../ui';
+import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArState } from '../../ui';
 import { insertAt, variableSnippet } from './email-templates.logic';
 
 const PREVIEW_DELAY_MS = 600;
@@ -38,7 +38,7 @@ const PREVIEW_DELAY_MS = 600;
  */
 @Component({
   selector: 'ar-email-templates',
-  imports: [ArTopbar, ArCard, ArButton, ArChip, ArBanner, ArDialog, NgTemplateOutlet],
+  imports: [ArTopbar, ArCard, ArButton, ArChip, ArBanner, ArDialog, NgTemplateOutlet, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (isPage) {
@@ -211,7 +211,7 @@ const PREVIEW_DELAY_MS = 600;
               </p>
             </ar-card>
           } @else if (!error()) {
-            <p class="et__muted">Loading…</p>
+            <ar-state [loading]="true" />
           }
         </div>
       </div>

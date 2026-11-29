@@ -8,12 +8,23 @@ import { Injectable, signal } from '@angular/core';
 export const PHONE_MAX_WIDTH = 720;
 export const COLLAPSED_KEY = 'ar.sidebar.collapsed';
 
-export function readSidebarCollapsed(): boolean {
+/** At or below this width (tablets) the sidebar starts folded to icons, unless the person chose otherwise. */
+export const TABLET_MAX_WIDTH = 1024;
+
+/**
+ * Folded or not: the person's saved choice, else folded on tablet widths, where the full 225px sidebar
+ * squeezed pages like Contacts until their cards and grid columns were cut off.
+ */
+export function readSidebarCollapsed(
+  width: number = typeof window === 'undefined' ? Infinity : window.innerWidth,
+): boolean {
   try {
-    return localStorage.getItem(COLLAPSED_KEY) === '1';
+    const saved = localStorage.getItem(COLLAPSED_KEY);
+    if (saved !== null) return saved === '1';
   } catch {
-    return false;
+    /* storage blocked: fall through to the width default */
   }
+  return width > PHONE_MAX_WIDTH && width <= TABLET_MAX_WIDTH;
 }
 
 @Injectable({ providedIn: 'root' })

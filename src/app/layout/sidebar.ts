@@ -21,7 +21,7 @@ import { ArAvatar } from '../ui/avatar';
 import { ArIcon, IconName } from '../ui/icon';
 import { SubNavService } from './sub-nav.service';
 import { ArBrand } from './brand';
-import { NavDrawer } from './nav-drawer';
+import { NavDrawer, readSidebarCollapsed } from './nav-drawer';
 import { ArAppearanceSettings } from './appearance-settings';
 import { LanguageService } from '../core/i18n/language.service';
 import { OpsService } from '../core/services/ops.service';
@@ -53,11 +53,7 @@ function readFavourites(userId: string | null): readonly string[] {
 }
 
 function readCollapsed(): boolean {
-  try {
-    return localStorage.getItem(COLLAPSED_KEY) === '1';
-  } catch {
-    return false;
-  }
+  return readSidebarCollapsed();
 }
 
 @Component({

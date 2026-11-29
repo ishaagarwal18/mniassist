@@ -37,7 +37,7 @@ import { ChannelService } from '../../core/services/channel.service';
 import { count, inr } from '../../core/util/format';
 import { CockpitOriginService } from '../../layout/cockpit-origin.service';
 import { ArTopbar } from '../../layout/topbar';
-import { ArButton, ArChip, ArDialog } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { ChipTone } from '../../ui/chip';
 import { ConfirmService } from '../../core/ui/confirm.service';
@@ -73,6 +73,7 @@ const STATE_TONE: Record<CState, ChipTone> = {
     ArCampaignSetup,
     ArCampaignLinks,
     ArCampaignRecipients,
+    ArState,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './campaign-builder.html',

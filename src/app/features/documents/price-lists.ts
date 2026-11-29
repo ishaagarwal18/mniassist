@@ -8,7 +8,7 @@ import { firstValueFrom } from 'rxjs';
 import { grantedPolicy } from '../../core/auth/permission';
 import { CreateUpdatePriceListDto, PriceListDto, PriceListService } from '../../proxy/library';
 import { ArTopbar } from '../../layout/topbar';
-import { ArButton, ArChip, ArDialog } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArState } from '../../ui';
 import { ArDateInput } from '../../ui/date-input';
 import { ConfirmService } from '../../core/ui/confirm.service';
 
@@ -28,7 +28,7 @@ interface ItemRow {
  */
 @Component({
   selector: 'ar-price-lists',
-  imports: [NgTemplateOutlet, ArTopbar, ArButton, ArChip, ArDialog, ArDateInput],
+  imports: [NgTemplateOutlet, ArTopbar, ArButton, ArChip, ArDialog, ArDateInput, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (isPage) {
@@ -61,7 +61,7 @@ interface ItemRow {
 
       <div class="pl ar-scroll">
         @if (loading()) {
-          <p class="pl__empty">Loading…</p>
+          <ar-state [loading]="true" />
         } @else if (lists().length === 0) {
           <p class="pl__empty">
             No price lists yet. Add one scoped to a region and a distributor tier.

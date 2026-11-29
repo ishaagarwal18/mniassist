@@ -67,7 +67,7 @@
 
   <div class="pd ar-scroll">
     @if (loading()) {
-      <p class="pd__empty">Loading…</p>
+      <ar-state [loading]="true" />
     } @else if (products().length === 0) {
       <p class="pd__empty">
         @if (filter() || category() || activeOnly()) {
@@ -203,7 +203,7 @@
         <p class="pd__err">{{ e }}</p>
       }
       @if (unitsLoading() && !units().length) {
-        <p class="pd__note">Loading…</p>
+        <ar-state [loading]="true" />
       } @else {
         <ul class="pd__units">
           @for (u of units(); track u.name) {

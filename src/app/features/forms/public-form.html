@@ -1,6 +1,6 @@
 <main class="pf" [class.pf--embedded]="isEmbedded">
   @if (loading()) {
-    <p class="pf__note">Loading…</p>
+    <ar-state [loading]="true" />
   } @else if (unavailable(); as why) {
     <p class="pf__note" role="alert">{{ why }}</p>
   } @else if (done(); as thanks) {

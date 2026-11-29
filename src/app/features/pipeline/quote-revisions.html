@@ -1,6 +1,6 @@
 <ar-card heading="Revisions">
-  @if (loading()) {
-    <p class="rv__muted">Loading…</p>
+  @if (loading() || failed()) {
+    <ar-state [loading]="loading()" [error]="failed()" what="the revisions" (retry)="reload()" />
   } @else if (!revisions().length) {
     <p class="rv__muted">
       No revisions are kept for this quotation yet. Each issue from now on is kept, with its PDF.

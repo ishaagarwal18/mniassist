@@ -10,7 +10,7 @@ import {
   CollectionInvoiceDto,
   CollectionService,
 } from '../../proxy/integrations/collection.service';
-import { ArButton, ArChip } from '../../ui';
+import { ArButton, ArChip, ArState } from '../../ui';
 import { ArGrid } from '../../ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import type { ChipTone } from '../../ui/chip';
@@ -23,7 +23,7 @@ const day = 86_400_000;
  */
 @Component({
   selector: 'ar-collections',
-  imports: [ArTopbar, ArButton, ArChip, RouterLink, ArGrid, GridModule],
+  imports: [ArTopbar, ArButton, ArChip, RouterLink, ArGrid, GridModule, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -82,7 +82,7 @@ const day = 86_400_000;
       }
 
       @if (loading()) {
-        <p class="cl__hint">Loading…</p>
+        <ar-state [loading]="true" />
       } @else if (rows().length === 0) {
         <p class="cl__hint">
           No unpaid invoices. Invoices arrive from the ERP connection (Integrations → ERP) with

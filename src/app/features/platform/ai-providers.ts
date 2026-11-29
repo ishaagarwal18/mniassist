@@ -12,6 +12,7 @@ import { firstValueFrom } from 'rxjs';
 import { ArTopbar } from '../../layout/topbar';
 import { ArButton } from '../../ui/button';
 import { ToastService } from '../../core/ui/toast.service';
+import { ArState } from '../../ui/state';
 
 export interface AiProviderStatus {
   key: string;
@@ -120,7 +121,7 @@ export class AiProviderSettingsService {
  */
 @Component({
   selector: 'ar-ai-providers',
-  imports: [FormsModule, ArTopbar, ArButton],
+  imports: [FormsModule, ArTopbar, ArButton, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -295,7 +296,7 @@ export class AiProviderSettingsService {
           </p>
         </section>
       } @else if (!error()) {
-        <p role="status">Loading…</p>
+        <ar-state [loading]="true" />
       }
     </main>
   `,

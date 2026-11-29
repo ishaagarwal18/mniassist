@@ -20,7 +20,7 @@ import {
   AnalyticsService,
   ConversionEnquiryDto,
 } from '../../proxy/analytics';
-import { ArBanner, ArButton, ArDialog, ArIcon, ArStatTile } from '../../ui';
+import { ArBanner, ArButton, ArDialog, ArIcon, ArStatTile, ArState } from '../../ui';
 import { ArGrid } from '../../ui/grid';
 import { ArPeriodPicker } from '../../ui/period-picker';
 import { ArSelect } from '../../ui/select';
@@ -74,6 +74,7 @@ const OUTCOME_LABEL: Record<Outcome, string> = { won: 'Won', lost: 'Lost', open:
     GridModule,
     ArChart,
     ArChartSeries,
+    ArState,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './analytics.html',
@@ -122,6 +123,10 @@ export class ArAnalytics {
   }
 
   protected readonly loading = this.store.loading;
+  protected readonly loadError = this.store.loadError;
+  protected reload(): void {
+    this.store.reload();
+  }
   protected readonly notInPlan = this.store.notInPlan;
   protected readonly period = inject(ReportPeriodStore);
 

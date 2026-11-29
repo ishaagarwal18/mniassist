@@ -9,7 +9,7 @@ import { ArTopbar } from '../../layout/topbar';
 import { CollectionService } from '../../proxy/integrations/collection.service';
 import { TemplateStatus } from '../../proxy/messaging/template-status.enum';
 import { TemplateService } from '../../proxy/messaging/template.service';
-import { AR_DIALOG_INLINE, ArButton, ArDialog } from '../../ui';
+import { AR_DIALOG_INLINE, ArButton, ArDialog, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 
 /**
@@ -19,7 +19,7 @@ import { ArSelect } from '../../ui/select';
  */
 @Component({
   selector: 'ar-collections-settings-page',
-  imports: [ArTopbar, ArDialog, ArButton, ArSelect, RouterLink],
+  imports: [ArTopbar, ArDialog, ArButton, ArSelect, RouterLink, ArState],
   providers: [{ provide: AR_DIALOG_INLINE, useValue: true }],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -32,7 +32,7 @@ import { ArSelect } from '../../ui/select';
       @if (!canManage()) {
         <p class="cl__err" role="alert">Your role can't change collection reminders.</p>
       } @else if (loading()) {
-        <p class="cl__hint">Loading…</p>
+        <ar-state [loading]="true" />
       } @else {
         <ar-dialog title="Reminder settings" (dismiss)="back()">
           <label class="cl__check" for="cl-on">

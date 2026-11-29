@@ -12,7 +12,7 @@ import {
 } from '../../core/services/chat-widget.store';
 import { LeadSource } from '../../proxy/pipeline/lead-source.enum';
 import { ArTopbar } from '../../layout/topbar';
-import { ArButton, ArChip, ArDialog } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { ConfirmService } from '../../core/ui/confirm.service';
 
@@ -31,7 +31,7 @@ interface Draft {
  */
 @Component({
   selector: 'ar-chat-widgets',
-  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArSelect],
+  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArSelect, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './chat-widgets.html',
   styleUrl: './chat-widgets.scss',

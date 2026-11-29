@@ -8,7 +8,7 @@ import {
 } from '../../proxy/integrations/erp-sync.service';
 import { IntegrationKind } from '../../proxy/integrations/integration-kind.enum';
 import { IntegrationService } from '../../proxy/integrations/integration.service';
-import { ArButton, ArChip, ArDialog } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArState } from '../../ui';
 import { ErpForm, applyErpForm, describeRun, erpFormProblem, readErpForm } from './erp-sync-logic';
 import {
   ErpConnectionFields,
@@ -25,7 +25,7 @@ import { IntegrationState } from '../../proxy/integrations/integration-state.enu
  */
 @Component({
   selector: 'ar-erp-sync-section',
-  imports: [ArButton, ArChip, ArDialog],
+  imports: [ArButton, ArChip, ArDialog, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="erp" aria-label="Tally and SAP record sync">
@@ -352,7 +352,7 @@ import { IntegrationState } from '../../proxy/integrations/integration-state.enu
             }
           </div>
         } @else {
-          <p class="erp__empty">Loading…</p>
+          <ar-state [loading]="true" />
         }
         <div dialogActions>
           <button ar-button type="button" variant="ghost" (click)="editing.set(null)">

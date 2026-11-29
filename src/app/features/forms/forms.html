@@ -23,7 +23,7 @@
   @switch (view().mode) {
     @case ('list') {
       @if (loading()) {
-        <p class="wf__muted">Loading…</p>
+        <ar-state [loading]="true" />
       } @else {
         <ul class="wf__list">
           @for (f of forms(); track f.id) {

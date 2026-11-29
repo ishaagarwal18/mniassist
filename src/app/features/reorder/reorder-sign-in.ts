@@ -8,6 +8,7 @@ import {
 } from '../../proxy/reorder/reorder-public.service';
 import { apiMessage } from '../signing/signing-logic';
 import { sessionKeyFor, writeSession } from './reorder-logic';
+import { ArState } from '../../ui/state';
 
 type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
 
@@ -17,12 +18,13 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
  */
 @Component({
   selector: 'ar-reorder-sign-in',
+  imports: [ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="si">
       @switch (step()) {
         @case ('loading') {
-          <p class="si__soft">Loading…</p>
+          <ar-state [loading]="true" />
         }
         @case ('unavailable') {
           <section class="si__card">

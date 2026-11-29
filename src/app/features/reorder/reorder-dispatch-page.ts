@@ -5,7 +5,7 @@ import { ToastService } from '../../core/ui/toast.service';
 import { CockpitOriginService } from '../../layout/cockpit-origin.service';
 import { ArTopbar } from '../../layout/topbar';
 import { ShipmentDto, ShippingService } from '../../proxy/shipping/shipping.service';
-import { AR_DIALOG_INLINE } from '../../ui';
+import { AR_DIALOG_INLINE, ArState } from '../../ui';
 import { REORDER_PAGE_STYLES } from './reorder-pages';
 import { ArReorderDispatch } from './reorder-shipping';
 
@@ -16,7 +16,7 @@ import { ArReorderDispatch } from './reorder-shipping';
  */
 @Component({
   selector: 'ar-reorder-dispatch-page',
-  imports: [ArTopbar, ArReorderDispatch],
+  imports: [ArTopbar, ArReorderDispatch, ArState],
   providers: [{ provide: AR_DIALOG_INLINE, useValue: true }],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -34,7 +34,7 @@ import { ArReorderDispatch } from './reorder-shipping';
           (closed)="done($event)"
         />
       } @else {
-        <p class="ro__hint">Loading…</p>
+        <ar-state [loading]="true" />
       }
     </div>
   `,

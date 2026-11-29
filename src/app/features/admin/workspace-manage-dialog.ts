@@ -28,7 +28,16 @@ import { BillingCycle } from '../../proxy/billing/billing-cycle.enum';
 import { InvoiceState } from '../../proxy/billing/invoice-state.enum';
 import { PlanFeature } from '../../proxy/billing/plan-feature.enum';
 import type { InvoiceDto } from '../../proxy/billing/models';
-import { ArBanner, ArButton, ArChip, ArDialog, ArTabs, ArDateInput, ArSelect } from '../../ui';
+import {
+  ArBanner,
+  ArButton,
+  ArChip,
+  ArDialog,
+  ArTabs,
+  ArDateInput,
+  ArSelect,
+  ArState,
+} from '../../ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '../../ui/grid';
 import {
@@ -68,6 +77,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     GridModule,
     ArDateInput,
     ArSelect,
+    ArState,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -759,7 +769,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
           }
         }
       } @else if (!error()) {
-        <p class="wm__p">Loading…</p>
+        <ar-state [loading]="true" />
       }
 
       <div dialogActions>

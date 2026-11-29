@@ -21,7 +21,7 @@ import {
   WebFormFieldTarget,
   WebFormSubmissionDto,
 } from '../../proxy/web-forms';
-import { ArButton, ArChip } from '../../ui';
+import { ArButton, ArChip, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { errorMessage } from '../activities/activity-logic';
 import {
@@ -97,7 +97,7 @@ function blank(): CreateUpdateWebFormDto {
  */
 @Component({
   selector: 'ar-web-forms',
-  imports: [ArTopbar, ArButton, ArChip, ArSelect],
+  imports: [ArTopbar, ArButton, ArChip, ArSelect, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './forms.html',
   styleUrl: './forms.scss',

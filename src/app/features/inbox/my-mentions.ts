@@ -4,12 +4,12 @@ import { firstValueFrom } from 'rxjs';
 
 import { ConversationNoteService } from '../../proxy/messaging/conversation-note.service';
 import type { ConversationNoteDto } from '../../proxy/messaging/models';
-import { ArButton } from '../../ui';
+import { ArButton, ArState } from '../../ui';
 
 /** Internal notes where a teammate @mentioned you, newest first; opening one jumps to its conversation. */
 @Component({
   selector: 'ar-my-mentions',
-  imports: [ArButton, DatePipe],
+  imports: [ArButton, DatePipe, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './my-mentions.scss',
   template: `
@@ -18,8 +18,8 @@ import { ArButton } from '../../ui';
         <strong>My &#64;mentions</strong>
         <button ar-button type="button" variant="ghost" (click)="closed.emit()">Close</button>
       </header>
-      @if (loading()) {
-        <p class="mm__empty">Loading…</p>
+      @if (loading() || failed()) {
+        <ar-state [loading]="loading()" [error]="failed()" what="your mentions" (retry)="retry()" />
       } @else {
         <ul class="mm__list">
           @for (n of notes(); track n.id) {
@@ -52,10 +52,18 @@ export class ArMyMentions implements OnInit {
   protected readonly notes = signal<ConversationNoteDto[]>([]);
   protected readonly loading = signal(true);
   protected readonly more = signal(false);
+  /** The first page failed: shown as an error with Try again, not as "no mentions". */
+  protected readonly failed = signal(false);
   private total = 0;
 
   async ngOnInit(): Promise<void> {
-    await this.fetch(0);
+    this.failed.set(!(await this.fetch(0)));
+    this.loading.set(false);
+  }
+
+  protected async retry(): Promise<void> {
+    this.loading.set(true);
+    this.failed.set(!(await this.fetch(0)));
     this.loading.set(false);
   }
 
@@ -63,7 +71,9 @@ export class ArMyMentions implements OnInit {
     await this.fetch(this.notes().length);
   }
 
-  private async fetch(skip: number): Promise<void> {
+  /** False when the request failed (what is already shown stays). */
+  private async fetch(skip: number): Promise<boolean> {
+    let ok = true;
     try {
       const page = await firstValueFrom(
         this.api.getMyMentions({ skipCount: skip, maxResultCount: 20 }, { skipHandleError: true }),
@@ -71,8 +81,9 @@ export class ArMyMentions implements OnInit {
       this.total = page.totalCount ?? 0;
       this.notes.update((list) => [...list, ...(page.items ?? [])]);
     } catch {
-      /* leave what is shown */
+      ok = false; // leave what is shown
     }
     this.more.set(this.notes().length < this.total);
+    return ok;
   }
 }

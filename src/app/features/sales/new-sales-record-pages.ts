@@ -11,7 +11,7 @@ import { DeliveryChallanStatus, SalesOrderStatus } from '../../proxy/sales/sales
 import { DeliveryChallanService } from '../../proxy/sales/delivery-challan.service';
 import { SalesOrderDto } from '../../proxy/sales/sales-order.models';
 import { SalesOrderService } from '../../proxy/sales/sales-order.service';
-import { AR_DIALOG_INLINE } from '../../ui';
+import { AR_DIALOG_INLINE, ArState } from '../../ui';
 import { ArNewDeliveryChallan } from './challans/new-delivery-challan';
 import { ArNewSalesInvoice } from './invoices/new-sales-invoice';
 import { ArNewSalesOrder } from './orders/new-sales-order';
@@ -62,7 +62,7 @@ export class ArNewSalesOrderPage extends NewSalesRecordPage {
 /** /sales/orders/:id/edit — a draft order in the same form it was made in. */
 @Component({
   selector: 'ar-edit-sales-order-page',
-  imports: [ArNewSalesOrder],
+  imports: [ArNewSalesOrder, ArState],
   providers: [{ provide: AR_DIALOG_INLINE, useValue: true }],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -71,7 +71,7 @@ export class ArNewSalesOrderPage extends NewSalesRecordPage {
     } @else if (order(); as o) {
       <ar-new-sales-order [editing]="o" (closed)="done($event)" />
     } @else {
-      <p style="padding: 24px;">Loading…</p>
+      <ar-state [loading]="true" />
     }
   `,
   styleUrl: './new-sales-record-pages.scss',
@@ -128,7 +128,7 @@ export class ArNewDeliveryChallanPage extends NewSalesRecordPage {
 /** /sales/challans/:id/edit — a draft challan in the same form it was made in. */
 @Component({
   selector: 'ar-edit-delivery-challan-page',
-  imports: [ArTopbar, ArNewDeliveryChallan],
+  imports: [ArTopbar, ArNewDeliveryChallan, ArState],
   providers: [{ provide: AR_DIALOG_INLINE, useValue: true }],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -143,7 +143,7 @@ export class ArNewDeliveryChallanPage extends NewSalesRecordPage {
       } @else if (challan(); as c) {
         <ar-new-delivery-challan [editing]="c" (closed)="done($event)" />
       } @else {
-        <p>Loading…</p>
+        <ar-state [loading]="true" />
       }
     </div>
   `,

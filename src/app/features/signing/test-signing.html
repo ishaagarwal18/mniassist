@@ -1,7 +1,7 @@
 <main class="ts">
   <article class="ts__doc">
     @if (loading()) {
-      <p class="ts__soft">Loading…</p>
+      <ar-state [loading]="true" />
     } @else if (loadError(); as e) {
       <h1>This link can't be opened</h1>
       <p class="ts__soft">{{ e }}</p>

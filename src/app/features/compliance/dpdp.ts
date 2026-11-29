@@ -10,7 +10,7 @@ import {
   DpdpReadinessService,
   ReadinessStatus,
 } from '../../proxy/compliance/dpdp-readiness.service';
-import { ArButton, ArChip } from '../../ui';
+import { ArButton, ArChip, ArState } from '../../ui';
 import type { ChipTone } from '../../ui/chip';
 
 const NOTICE_LANGUAGES: { code: string; label: string }[] = [
@@ -53,7 +53,7 @@ const FIELDS: {
  */
 @Component({
   selector: 'ar-dpdp',
-  imports: [ArTopbar, ArButton, ArChip, RouterLink],
+  imports: [ArTopbar, ArButton, ArChip, RouterLink, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -171,7 +171,7 @@ const FIELDS: {
           </div>
         </section>
       } @else if (!error()) {
-        <p class="dp__hint">Loading…</p>
+        <ar-state [loading]="true" />
       }
     </div>
   `,

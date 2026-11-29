@@ -18,7 +18,7 @@ import {
   ProductService,
   ProductUnitDto,
 } from '../../proxy/library';
-import { ArButton, ArChip, ArDialog, ArSearchBox } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArSearchBox, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '../../ui/grid';
@@ -41,6 +41,7 @@ import { ConfirmService } from '../../core/ui/confirm.service';
     ArSelect,
     ArGrid,
     GridModule,
+    ArState,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './products.html',

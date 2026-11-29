@@ -15,7 +15,7 @@ import { ConfirmService } from '../../core/ui/confirm.service';
 import { ToastService } from '../../core/ui/toast.service';
 import { UserSecurityAdminService } from '../../proxy/identity/user-security-admin.service';
 import type { UserSecurityStatusDto } from '../../proxy/identity/models';
-import { ArBanner, ArButton, ArChip, ArDialog } from '../../ui';
+import { ArBanner, ArButton, ArChip, ArDialog, ArState } from '../../ui';
 
 /** Fifty years ahead reads as "until someone unlocks it". */
 const FOREVER_MS = 50 * 365 * 24 * 3_600_000;
@@ -27,7 +27,7 @@ const FOREVER_MS = 50 * 365 * 24 * 3_600_000;
  */
 @Component({
   selector: 'ar-user-security-dialog',
-  imports: [ArDialog, ArButton, ArChip, ArBanner, DatePipe],
+  imports: [ArDialog, ArButton, ArChip, ArBanner, DatePipe, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-dialog
@@ -127,7 +127,7 @@ const FOREVER_MS = 50 * 365 * 24 * 3_600_000;
         </label>
         <p class="us__muted">Setting a password signs them out of every device.</p>
       } @else if (!error()) {
-        <p class="us__muted">Loading…</p>
+        <ar-state [loading]="true" />
       }
       <div dialogActions>
         <button ar-button type="button" variant="ghost" (click)="closed.emit()">Close</button>

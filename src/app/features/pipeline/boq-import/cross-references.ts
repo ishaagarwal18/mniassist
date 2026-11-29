@@ -15,7 +15,7 @@ import {
   CrossReferenceService,
   CrossReferenceSource,
 } from '../../../proxy/pipeline/cross-reference.service';
-import { ArBanner, ArButton, ArChip } from '../../../ui';
+import { ArBanner, ArButton, ArChip, ArState } from '../../../ui';
 import { ArGrid } from '../../../ui/grid';
 import { CROSS_REFERENCE_TEMPLATE } from './boq-import.logic';
 
@@ -37,7 +37,7 @@ const SOURCE_LABEL: Record<CrossReferenceSource, string> = {
  */
 @Component({
   selector: 'ar-cross-references',
-  imports: [ArTopbar, ArButton, ArBanner, ArChip, ArGrid, GridModule, RouterLink],
+  imports: [ArTopbar, ArButton, ArBanner, ArChip, ArGrid, GridModule, RouterLink, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './cross-references.html',
   styleUrl: './cross-references.scss',

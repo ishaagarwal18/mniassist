@@ -37,6 +37,7 @@
         switch full analytics on.
       </ar-banner>
     }
+    <ar-state [error]="loadError()" what="your analytics" (retry)="reload()" />
 
     <div class="an__stats">
       @for (k of kpis(); track k.key) {
@@ -88,7 +89,7 @@
     <section class="card">
       <h2 class="card__h">Volume by day</h2>
       @if (loading()) {
-        <p class="card__empty">Loading…</p>
+        <ar-state [loading]="true" />
       } @else {
         @defer (on viewport) {
           <ar-chart
@@ -460,7 +461,7 @@
         }}{{ d.rows.length >= 200 ? ' (the most recent 200)' : '' }}
       </p>
       @if (d.loading) {
-        <p class="card__empty">Loading…</p>
+        <ar-state [loading]="true" />
       } @else {
         <ejs-grid
           arGrid="conversion-enquiries"

@@ -12,7 +12,7 @@ import {
   RenewalSummaryDto,
 } from '../../proxy/pipeline/amc-renewal.service';
 import { SalesPipelineDto, SalesPipelineService } from '../../proxy/pipeline';
-import { ArButton, ArChip, ArDialog } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import {
   RENEWAL_STATUS_LABEL,
@@ -30,7 +30,7 @@ import { initialSearch } from '../../core/util/customer-scope';
  */
 @Component({
   selector: 'ar-renewals',
-  imports: [ArTopbar, ArButton, ArChip, ArDialog, RouterLink, ArSelect],
+  imports: [ArTopbar, ArButton, ArChip, ArDialog, RouterLink, ArSelect, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -124,7 +124,7 @@ import { initialSearch } from '../../core/util/customer-scope';
       }
 
       @if (loading()) {
-        <p class="rn__empty">Loading…</p>
+        <ar-state [loading]="true" />
       } @else if (visible().length === 0) {
         <p class="rn__empty">
           No AMC ends in this window. Renewals appear here once an installed-base machine has an AMC

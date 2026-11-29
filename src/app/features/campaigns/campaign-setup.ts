@@ -18,10 +18,11 @@ import { ArButton } from '../../ui/button';
 import { readApiError } from '../../core/util/api-error';
 import { ChannelKind } from '../../proxy/channels/channel-kind.enum';
 import { SmsChannelService } from '../../proxy/sms/sms-channel.service';
+import { ArState } from '../../ui/state';
 
 @Component({
   selector: 'ar-campaign-setup',
-  imports: [FormsModule, ArButton],
+  imports: [FormsModule, ArButton, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section aria-label="Audience and template variables">
@@ -119,7 +120,7 @@ import { SmsChannelService } from '../../proxy/sms/sms-channel.service';
           {{ saving() ? 'Saving…' : 'Save and check readiness' }}
         </button>
       } @else {
-        <p>Loading…</p>
+        <ar-state [loading]="true" />
       }
     </section>
   `,

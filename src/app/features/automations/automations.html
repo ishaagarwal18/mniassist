@@ -146,7 +146,7 @@
 
 <div class="au ar-scroll">
   @if (loading()) {
-    <p class="au__empty">Loading…</p>
+    <ar-state [loading]="true" />
   }
 
   @for (a of automations(); track a.id) {

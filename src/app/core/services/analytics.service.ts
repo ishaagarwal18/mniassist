@@ -163,6 +163,16 @@ export class AnalyticsStore {
   /** The workspace's plan leaves out full analytics: the tables answer 403 with
    *  PlanFeatureNotIncluded, quietly, so the page says why they are empty. */
   readonly notInPlan = computed(() => isPlanRefusal(this.resource.error()));
+  /** The report failed for a reason other than the plan (shown with Try again instead of empty charts). */
+  readonly loadError = computed(
+    () => !!this.resource.error() && !isPlanRefusal(this.resource.error()),
+  );
+
+  reload(): void {
+    this.resource.reload();
+    this.trendResource.reload();
+    this.summaryResource.reload();
+  }
 
   /** A failed request (a 403 without the permission, say) reads as no data: Angular's
    *  resource.value() throws once a request has failed, which would freeze the screen. */

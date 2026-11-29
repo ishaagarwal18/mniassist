@@ -6,7 +6,7 @@
 
 <div class="es ar-scroll">
   @if (loading()) {
-    <p class="es__muted">Loading…</p>
+    <ar-state [loading]="true" />
   } @else if (channel(); as c) {
     @if (!c.isSenderConfigured) {
       <ar-banner tone="warn">

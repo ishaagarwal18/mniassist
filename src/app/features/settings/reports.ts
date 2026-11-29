@@ -21,7 +21,7 @@ import {
   ScheduledReportService,
 } from '../../proxy/analytics';
 import { ArTopbar } from '../../layout/topbar';
-import { ArButton, ArChip, ArDialog } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { ConfirmService } from '../../core/ui/confirm.service';
 import { ToastService } from '../../core/ui/toast.service';
@@ -70,7 +70,7 @@ const BLANK: Draft = {
  */
 @Component({
   selector: 'ar-scheduled-reports',
-  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArSelect, NgTemplateOutlet],
+  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArSelect, NgTemplateOutlet, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './reports.html',
   styleUrl: './reports.scss',

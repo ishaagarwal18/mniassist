@@ -20,7 +20,7 @@ import {
   WhatsAppIvrSettingsDto,
 } from '../../proxy/messaging/whats-app-call.service';
 import { ConfirmService } from '../../core/ui/confirm.service';
-import { ArBanner, ArButton, ArDialog } from '../../ui';
+import { ArBanner, ArButton, ArDialog, ArState } from '../../ui';
 import {
   IVR_KEYS,
   IvrRow,
@@ -62,7 +62,7 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
  */
 @Component({
   selector: 'ar-whatsapp-ivr-dialog',
-  imports: [ArDialog, ArButton, ArBanner, RouterLink, NgTemplateOutlet],
+  imports: [ArDialog, ArButton, ArBanner, RouterLink, NgTemplateOutlet, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-dialog
@@ -239,7 +239,7 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
           Answer WhatsApp calls with this menu
         </label>
       } @else {
-        <p class="ivr__hint">Loading…</p>
+        <ar-state [loading]="true" />
       }
 
       @if (problem(); as p) {

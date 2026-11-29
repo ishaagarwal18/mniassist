@@ -13,7 +13,7 @@
     <ar-banner tone="bad">{{ e }}</ar-banner>
   }
   @if (loading()) {
-    <p class="bl__muted">Loading…</p>
+    <ar-state [loading]="true" />
   } @else if (!rows().length && !error()) {
     <p class="bl__muted bl__empty">
       No imports yet. Use Quote from a file, or Review line by line on a file in the Inbox.

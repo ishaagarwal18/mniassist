@@ -44,3 +44,12 @@ export function initials(name: string): string {
     .slice(0, 2)
     .toUpperCase();
 }
+
+/**
+ * A phone number shown with exactly one leading "+". Stored numbers come both ways ("+91 98200 00001"
+ * as E.164, "919820000001" as a WhatsApp id), so adding "+" blindly showed "++91" in the contacts list.
+ */
+export function withPlus(phone: string | null | undefined): string {
+  const v = (phone ?? '').trim().replace(/^\++/, '');
+  return v ? '+' + v : '';
+}

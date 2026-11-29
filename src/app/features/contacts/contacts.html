@@ -107,7 +107,7 @@
       <hr class="segs__rule" />
       <p class="ar-label segs__head">Suppressed</p>
       @if (suppressionLoading()) {
-        <p role="status" class="segs__loading">Loading…</p>
+        <ar-state [loading]="true" />
       } @else if (suppressionError()) {
         <p role="alert" class="segs__err">Could not load suppression counts.</p>
         <button ar-button type="button" variant="ghost" (click)="retry()">Try again</button>
