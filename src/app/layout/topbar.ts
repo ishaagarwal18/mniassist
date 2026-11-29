@@ -182,6 +182,7 @@ import { pathOf } from './cockpit-origin.logic';
     </button>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       position: relative;
       z-index: 900;
@@ -254,7 +255,7 @@ import { pathOf } from './cockpit-origin.logic';
       color: var(--ar-ink-900);
     }
     /* A phone: the sidebar is a drawer behind this button, and the header packs tighter. */
-    @media (max-width: 720px) {
+    @include bp.small {
       :host {
         height: auto;
         min-height: 56px;
@@ -318,7 +319,7 @@ import { pathOf } from './cockpit-origin.logic';
     }
     /* Basic breadcrumb text link (expanded sidebar) */
     .tb__crumb-link {
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
       text-decoration: none;
       white-space: nowrap;
@@ -345,7 +346,7 @@ import { pathOf } from './cockpit-origin.logic';
       gap: 5px;
       height: 28px;
       padding: 0 8px 0 10px;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
       background: var(--ar-bg-100, #f8fafc);
       border: 1px solid var(--ar-line-200, #e2e8f0);
@@ -417,13 +418,13 @@ import { pathOf } from './cockpit-origin.logic';
       border-bottom: 1px solid var(--ar-line-100, #f1f5f9);
     }
     .tb__group-dropdown-title {
-      font: 600 11px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ar-ink-400);
     }
     .tb__group-dropdown-count {
-      font: 500 10.5px var(--ar-font-mono, monospace);
+      font: 500 var(--ar-fs-xs) var(--ar-font-mono, monospace);
       color: var(--ar-ink-400);
       background: var(--ar-bg-100);
       padding: 1px 5px;
@@ -442,7 +443,7 @@ import { pathOf } from './cockpit-origin.logic';
       gap: 8px;
       padding: 7px 10px;
       border-radius: var(--ar-radius-control, 6px);
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
       text-decoration: none;
       transition:
@@ -462,7 +463,7 @@ import { pathOf } from './cockpit-origin.logic';
     }
     .tb__group-dropdown-current {
       margin-left: auto;
-      font: 600 9.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-primary);
       background: rgba(59, 130, 246, 0.1);
       padding: 1px 5px;
@@ -471,14 +472,14 @@ import { pathOf } from './cockpit-origin.logic';
     }
     .tb__title {
       margin: 0;
-      font: 600 16px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       letter-spacing: -0.015em;
       color: var(--ar-ink-900);
       white-space: nowrap;
     }
     .tb__sub {
       margin: 1px 0 0;
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
       white-space: nowrap;
       overflow: hidden;

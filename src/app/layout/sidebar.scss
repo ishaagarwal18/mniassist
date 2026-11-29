@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   --sb-strong: #f1f5f9;
   width: 224px;
@@ -67,7 +68,7 @@
   border-color: var(--ar-tenant-accent, var(--ar-blue-500));
 }
 .sb__tenant-name {
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--sb-strong);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -93,7 +94,7 @@
   border-radius: var(--ar-radius-control);
   background: var(--ar-nav-hi);
   color: var(--sb-strong);
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   transition: border-color var(--ar-ease);
 }
 .sb__search-input::placeholder {
@@ -122,7 +123,7 @@
 }
 .sb__none {
   margin: 12px 10px;
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-nav-dim);
 }
 
@@ -159,7 +160,7 @@
   border: 0;
   border-radius: var(--ar-radius-control);
   background: transparent;
-  font: 600 11px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-align: left;
@@ -264,7 +265,7 @@
   background: #132c47;
   color: #f8fafc;
   box-shadow: 0 4px 14px #0004;
-  font: 550 12px/1.4 var(--ar-font-sans);
+  font: 550 var(--ar-fs-xs)/1.4 var(--ar-font-sans);
   pointer-events: none;
 }
 .sb__bar {
@@ -279,7 +280,7 @@
 .sb__label {
   flex: 1;
   min-width: 0;
-  font: 450 13px var(--ar-font-sans);
+  font: 450 var(--ar-fs-sm) var(--ar-font-sans);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -335,7 +336,7 @@
   justify-content: center;
   background: rgba(255, 255, 255, 0.1);
   color: var(--sb-strong);
-  font: 600 10.5px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   font-variant-numeric: tabular-nums;
 }
 .sb__item--on .sb__badge {
@@ -433,14 +434,14 @@
   flex-direction: column;
 }
 .sb__user-name {
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--sb-strong);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 .sb__user-role {
-  font: 400 10.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-nav-dim);
 }
 .sb__user ar-icon {
@@ -465,7 +466,7 @@
   margin-top: 2px;
   border-top: 1px solid color-mix(in srgb, var(--ar-nav-text) 18%, transparent);
   color: var(--ar-nav-text);
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .sb__menu-item {
   display: flex;
@@ -479,7 +480,7 @@
   color: var(--ar-nav-text);
   cursor: pointer;
   text-decoration: none;
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .sb__menu-item:hover {
   background: var(--ar-nav-active);
@@ -540,7 +541,7 @@
   min-width: 16px;
   height: 14px;
   padding: 0 4px;
-  font-size: 9px;
+  font-size: var(--ar-fs-xs);
 }
 :host(.sb--collapsed) .sb__user {
   justify-content: center;
@@ -555,7 +556,7 @@
 
 /* A phone: off-canvas, slid in by the header's menu button. Always full width here,
    whatever the icons-only setting says, because it overlays the page. */
-@media (max-width: 720px) {
+@include bp.small {
   :host,
   :host(.sb--collapsed) {
     position: fixed;
@@ -597,7 +598,7 @@
   border: 0;
   border-radius: var(--ar-radius-control);
   color: var(--ar-nav-dim);
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   text-align: left;
   cursor: pointer;
 }
@@ -620,14 +621,14 @@
 .sb__areas-title {
   padding: 0 2px 4px;
   color: var(--sb-strong);
-  font: 600 12px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .sb__areas-option {
   display: flex;
   align-items: center;
   gap: 8px;
   color: var(--ar-nav-text);
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   cursor: pointer;
 }
 .sb__areas-actions {
@@ -646,7 +647,7 @@
   border-radius: var(--ar-radius-control);
   background: var(--ar-tenant-accent, var(--ar-blue-500));
   color: #fff;
-  font: 600 12px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   cursor: pointer;
 }
 

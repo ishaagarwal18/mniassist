@@ -157,7 +157,7 @@ import { ArSelect } from '../ui/select';
     }
     .cf__msg {
       margin: 0;
-      font: 400 13.5px/1.55 var(--ar-font-sans);
+      font: 400 var(--ar-fs-md)/1.55 var(--ar-font-sans);
       color: var(--ar-ink-700);
       overflow-wrap: anywhere;
     }
@@ -166,7 +166,7 @@ import { ArSelect } from '../ui/select';
       padding: 10px 12px 10px 28px;
       border-radius: var(--ar-radius-inset);
       background: var(--ar-bg-50);
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
   `,

@@ -131,6 +131,7 @@ import { PageContextService } from './page-context.service';
     }
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: block;
       flex: none;
@@ -164,7 +165,7 @@ import { PageContextService } from './page-context.service';
       padding: 3px 8px 3px 4px;
       border-radius: 8px;
       color: var(--ar-ink-500);
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       text-decoration: none;
       white-space: nowrap;
       transition:
@@ -268,7 +269,7 @@ import { PageContextService } from './page-context.service';
         display: none;
       }
     }
-    @media (max-width: 720px) {
+    @include bp.small {
       .sn {
         position: relative;
         align-items: center;
@@ -313,13 +314,13 @@ import { PageContextService } from './page-context.service';
       }
       .sn__pick-group {
         display: none;
-        font: 500 10.5px var(--ar-font-sans);
+        font: 500 var(--ar-fs-xs) var(--ar-font-sans);
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: var(--ar-ink-400);
       }
       .sn__pick-label {
-        font: 600 14px var(--ar-font-sans);
+        font: 600 var(--ar-fs-md) var(--ar-font-sans);
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -330,7 +331,7 @@ import { PageContextService } from './page-context.service';
         padding: 1px 6px;
         border-radius: 99px;
         background: var(--ar-bg-100);
-        font: 600 11px var(--ar-font-sans);
+        font: 600 var(--ar-fs-xs) var(--ar-font-sans);
         color: var(--ar-ink-500);
         text-align: center;
       }
@@ -367,7 +368,7 @@ import { PageContextService } from './page-context.service';
       }
       .sn--open .sn__item {
         padding: 10px 10px 10px 8px;
-        font-size: 14px;
+        font-size: var(--ar-fs-md);
       }
       .sn--open .sn__label {
         flex: 1;
@@ -386,13 +387,13 @@ import { PageContextService } from './page-context.service';
         background: var(--ar-ai-500);
       }
     }
-    @media (max-width: 640px) {
+    @include bp.small {
       .sn {
         padding: 8px 12px;
       }
       .sn__item {
         padding: 5px 10px 5px 6px;
-        font-size: 12.5px;
+        font-size: var(--ar-fs-sm);
       }
     }
   `,

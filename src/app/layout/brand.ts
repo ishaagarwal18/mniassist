@@ -111,7 +111,7 @@ export const PUBLIC_HOME_PATH = environment.production ? '/' : '/welcome';
     .br__tag {
       margin-top: 3px;
       max-width: 34ch;
-      font: 500 12px/1.35 var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs)/1.35 var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     :host(.br--dark) .br__tag {

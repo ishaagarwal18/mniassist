@@ -70,7 +70,7 @@ import { ThemeService } from '../core/services/theme.service';
       padding: 8px 10px;
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-control);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       white-space: nowrap;
       cursor: pointer;
     }
@@ -101,7 +101,7 @@ import { ThemeService } from '../core/services/theme.service';
     }
     .preferences__heading {
       padding: 0 8px 4px;
-      font: 600 11px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--ar-ink-400);
@@ -117,7 +117,7 @@ import { ThemeService } from '../core/services/theme.service';
       border-radius: var(--ar-radius-control);
       background: transparent;
       color: var(--ar-ink-900);
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       text-align: left;
       cursor: pointer;
     }

@@ -51,7 +51,7 @@ import { APP_LANGUAGES, AppLanguage, LanguageService } from '../core/i18n/langua
       border-radius: 5px;
       background: transparent;
       color: var(--ar-ink-500);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       cursor: pointer;
       white-space: nowrap;
       transition:

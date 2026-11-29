@@ -155,7 +155,7 @@ import { ArButton, ArIcon } from '../ui';
       background: var(--ar-white);
       box-shadow: 0 8px 24px rgba(16, 20, 26, 0.16);
       cursor: pointer;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
     .sp__pill--on {
@@ -180,7 +180,7 @@ import { ArButton, ArIcon } from '../ui';
     }
     .sp__err {
       margin: 4px 0 0;
-      font: 500 11.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-red-600);
     }
 
@@ -188,7 +188,7 @@ import { ArButton, ArIcon } from '../ui';
       display: flex;
       align-items: center;
       gap: 10px;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
       white-space: nowrap;
     }
@@ -208,7 +208,7 @@ import { ArButton, ArIcon } from '../ui';
       border-radius: var(--ar-radius-control);
       background: var(--ar-white);
       cursor: pointer;
-      font: 600 14px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-800);
     }
   `,

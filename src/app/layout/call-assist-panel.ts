@@ -180,7 +180,7 @@ const SEARCH_DEBOUNCE_MS = 300;
       overflow: auto;
       padding-top: 8px;
       border-top: 1px solid var(--ar-line-200);
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .ca__caller {
       padding: 6px 8px;
@@ -199,7 +199,7 @@ const SEARCH_DEBOUNCE_MS = 300;
     }
     .ca__label {
       margin-top: 4px;
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .ca__list {
@@ -222,7 +222,7 @@ const SEARCH_DEBOUNCE_MS = 300;
     .ca__kind {
       flex: none;
       min-width: 52px;
-      font: 600 10.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.03em;
       color: var(--ar-ink-500);
@@ -234,7 +234,7 @@ const SEARCH_DEBOUNCE_MS = 300;
       color: var(--ar-teal-700, #0f766e);
     }
     .ca__mine {
-      font: 600 10.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-700, #0f766e);
     }
     .ca__muted {
@@ -261,7 +261,7 @@ const SEARCH_DEBOUNCE_MS = 300;
     }
     .ca__source {
       margin: 0 0 4px;
-      font: 600 11.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-700, #0f766e);
     }
     .ca__source--general {

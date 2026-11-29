@@ -117,6 +117,7 @@ import { ArSubNav } from './sub-nav';
     }
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       height: 100vh;
@@ -126,7 +127,7 @@ import { ArSubNav } from './sub-nav';
     .shell__scrim {
       display: none;
     }
-    @media (max-width: 720px) {
+    @include bp.small {
       .shell__scrim {
         display: block;
         position: fixed;
@@ -171,14 +172,14 @@ import { ArSubNav } from './sub-nav';
       padding: 8px 16px;
       background: var(--ar-amber-500);
       color: var(--ar-on-attention);
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .shell__acting button {
       border: 1px solid var(--ar-on-attention);
       border-radius: var(--ar-radius-chip);
       background: transparent;
       color: var(--ar-on-attention);
-      font: 600 11.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       padding: 3px 10px;
       cursor: pointer;
     }
@@ -188,7 +189,7 @@ import { ArSubNav } from './sub-nav';
       align-items: center;
       gap: 12px;
       padding: 7px 16px;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .shell__banner--offline {
       background: var(--ar-surface-dark);
@@ -205,7 +206,7 @@ import { ArSubNav } from './sub-nav';
       border-radius: var(--ar-radius-chip);
       background: transparent;
       color: var(--ar-white);
-      font: 600 11.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       padding: 3px 10px;
       cursor: pointer;
     }

@@ -328,7 +328,7 @@ const POLL_MS = 4000;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
       max-width: calc(100vw - 32px);
       flex-wrap: wrap;
@@ -344,12 +344,12 @@ const POLL_MS = 4000;
       background: var(--ar-bg-100);
     }
     .wc__rec {
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
     .wc__hint {
       flex-basis: 100%;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .wc__assist {
@@ -382,7 +382,7 @@ const POLL_MS = 4000;
     .wc__x {
       border: 0;
       background: none;
-      font-size: 16px;
+      font-size: var(--ar-fs-lg);
       cursor: pointer;
       color: inherit;
     }
