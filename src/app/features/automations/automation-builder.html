@@ -517,9 +517,45 @@
       </p>
     }
     @case (NK.StartFlow) {
-      <p class="node__blurb node__blurb--warn">
-        The engine doesn't run this step yet — it passes straight through. Delete it, or start the
-        flow from a template or campaign instead.
+      <label class="ar-field">
+        <span class="ar-field__label">Flow</span>
+        <select
+          class="ar-field__input"
+          (change)="setCfg(step.localId, 'flowId', $any($event.target).value)"
+        >
+          <option value="">Choose a published flow…</option>
+          @for (f of flowOptions(); track f.id) {
+            <option [value]="f.id" [selected]="f.id === cfg(step, 'flowId')">{{ f.name }}</option>
+          }
+        </select>
+      </label>
+      <label class="ar-field">
+        <span class="ar-field__label">Message with the form</span>
+        <textarea
+          class="ar-field__input"
+          rows="3"
+          maxlength="1024"
+          [value]="cfg(step, 'text')"
+          (input)="setCfg(step.localId, 'text', $any($event.target).value)"
+        ></textarea>
+      </label>
+      <label class="ar-field">
+        <span class="ar-field__label">Button text</span>
+        <input
+          class="ar-field__input"
+          maxlength="20"
+          [value]="cfg(step, 'buttonText')"
+          (input)="setCfg(step.localId, 'buttonText', $any($event.target).value)"
+        />
+      </label>
+      <p class="node__blurb">
+        @if (!flowOptions().length) {
+          No published flows yet. Build and publish one under Flows first.
+        } @else {
+          Sent as a message with a button that opens the form. Like "Send a message", it only goes
+          out while the customer's 24-hour window is open. The answers update the contact and, for
+          an RFQ or service form, create the enquiry or ticket.
+        }
       </p>
     }
   }

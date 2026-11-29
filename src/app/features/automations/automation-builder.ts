@@ -10,6 +10,8 @@ import {
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { SmsChannelService, SmsTemplateStatus } from '../../proxy/sms/sms-channel.service';
+import { FlowService } from '../../proxy/flows/flow.service';
+import { FlowState } from '../../proxy/messaging/flow-state.enum';
 import {
   AI_CALL_DIRECTIONS,
   AI_CALL_OUTCOMES,
@@ -138,13 +140,11 @@ const KIND_META: Record<
     blurb: 'Notify one of your endpoints',
     addable: true,
   },
-  // The engine has no handler for this kind yet — it just moves on — so it is not offered.
-  // An existing one is still shown, with a warning, so it is not silently dropped.
   [AutomationNodeKind.StartFlow]: {
     label: 'Start a flow',
     icon: 'flow',
-    blurb: 'Run an in-chat form',
-    addable: false,
+    blurb: 'Send an in-chat form',
+    addable: true,
   },
   [AutomationNodeKind.WaitForReply]: {
     label: 'Wait for a reply',
@@ -264,6 +264,7 @@ export class ArAutomationBuilder {
   private readonly webhooks = inject(OpsService).webhooks;
   private readonly route = inject(ActivatedRoute);
   private readonly sms = inject(SmsChannelService);
+  private readonly flowsApi = inject(FlowService);
   protected readonly pipelines = inject(PipelineStore).pipelines;
 
   protected readonly TK = AutomationTriggerKind;
@@ -378,11 +379,26 @@ export class ArAutomationBuilder {
     'due.date',
   ];
 
+  /** Published WhatsApp Flows, for the "Start a flow" step. */
+  protected readonly flowOptions = signal<{ id: string; name: string }[]>([]);
+
+  private async loadFlows(): Promise<void> {
+    try {
+      const page = await firstValueFrom(
+        this.flowsApi.getList({ state: FlowState.Published, maxResultCount: 100 }),
+      );
+      this.flowOptions.set((page.items ?? []).map((f) => ({ id: f.id!, name: f.name ?? '' })));
+    } catch {
+      // No flows permission or none yet: the step's list stays empty and says so.
+    }
+  }
+
   constructor() {
     const id = this.route.snapshot.paramMap.get('id') ?? '';
     this.automationId.set(id);
     void this.load(id);
     void this.loadSmsTemplates();
+    void this.loadFlows();
   }
 
   private async loadSmsTemplates(): Promise<void> {
@@ -488,8 +504,8 @@ export class ArAutomationBuilder {
     return KIND_META[kind]?.label ?? 'Step';
   }
 
-  protected runsNothing(kind: AutomationNodeKind): boolean {
-    return kind === AutomationNodeKind.StartFlow;
+  protected runsNothing(_kind: AutomationNodeKind): boolean {
+    return false;
   }
 
   // ---- Editing --------------------------------------------------------------
@@ -691,6 +707,8 @@ export class ArAutomationBuilder {
         return { key: '', value: '' };
       case AutomationNodeKind.CreateEnquiry:
         return { subject: '' };
+      case AutomationNodeKind.StartFlow:
+        return { flowId: '', text: '', buttonText: 'Open form' };
       case AutomationNodeKind.SendEmail:
         return { subject: '', body: 'Hello {contact.name},\n\n', marketing: 'false' };
       case AutomationNodeKind.SendSms:
@@ -960,7 +978,8 @@ export class ArAutomationBuilder {
           'No endpoint chosen';
         break;
       case AutomationNodeKind.StartFlow:
-        detail = "Doesn't run yet";
+        detail =
+          this.flowOptions().find((f) => f.id === this.cfg(s, 'flowId'))?.name ?? 'No flow chosen';
         break;
       case AutomationNodeKind.SendEmail:
         detail = this.cfg(s, 'subject').trim()
@@ -1013,6 +1032,12 @@ export class ArAutomationBuilder {
         break;
       case AutomationNodeKind.Webhook:
         if (!this.cfg(step, 'subscriptionId')) out.push('choose one of your webhook endpoints.');
+        break;
+      case AutomationNodeKind.StartFlow:
+        if (!this.cfg(step, 'flowId')) out.push('choose a published flow.');
+        if (!this.cfg(step, 'text').trim()) out.push('write the message that comes with the form.');
+        if (this.cfg(step, 'buttonText').length > 20)
+          out.push('keep the button text to 20 characters.');
         break;
       case AutomationNodeKind.SendEmail:
         if (!this.cfg(step, 'subject').trim()) out.push('give the email a subject.');

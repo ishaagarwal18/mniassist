@@ -139,6 +139,8 @@ export interface WorkspaceDetailDto {
   /** The prepaid wallet (M13-2). */
   walletBalanceInPaise: number;
   walletGraceOverdraftInPaise: number;
+  /** Entries in the workspace's IP allow-list; 0 means it is off. */
+  ipAllowListEntries?: number;
 }
 
 export interface SetWalletGraceInput {

@@ -294,6 +294,19 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
               />
               A trial — it ends at the end of the current period unless it is paid for
             </label>
+            @if (d.ipAllowListEntries) {
+              <h4 class="wm__h">Allowed network addresses</h4>
+              <div class="wm__row">
+                <p class="wm__p">
+                  Sign-in is limited to {{ d.ipAllowListEntries }}
+                  {{ d.ipAllowListEntries === 1 ? 'address or range' : 'addresses or ranges' }}. If its
+                  people are locked out, turn the limit off; they can set it again under Security policy.
+                </p>
+                <button ar-button type="button" variant="ghost" [disabled]="busy()" (click)="clearIps(d)">
+                  Turn off
+                </button>
+              </div>
+            }
             <h4 class="wm__h">Wallet</h4>
             <p class="wm__p">
               Balance {{ rupees(d.walletBalanceInPaise) }}. Grace lets sending carry on below zero
@@ -1224,6 +1237,13 @@ export class ArWorkspaceManageDialog {
     await this.run(
       () => firstValueFrom(this.api.assignPlan(d.id, input)),
       `${d.name} is on ${plan}.`,
+    );
+  }
+
+  protected async clearIps(d: WorkspaceDetailDto): Promise<void> {
+    await this.run(
+      () => firstValueFrom(this.api.clearIpAllowList(d.id)),
+      `${d.name} can be used from any address again.`,
     );
   }
 

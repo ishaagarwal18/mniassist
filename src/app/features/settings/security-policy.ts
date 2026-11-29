@@ -4,7 +4,10 @@ import { firstValueFrom } from 'rxjs';
 import { grantedPolicy } from '../../core/auth/permission';
 import { readApiError } from '../../core/util/api-error';
 import { ConfirmService } from '../../core/ui/confirm.service';
-import { SecurityPolicyService } from '../../proxy/identity/security-policy.service';
+import {
+  IpAllowListDto,
+  SecurityPolicyService,
+} from '../../proxy/identity/security-policy.service';
 import type { SecurityPolicyDto, UpdateSecurityPolicyDto } from '../../proxy/identity/models';
 import { ArTopbar } from '../../layout/topbar';
 import { ArBanner, ArButton, ArCard } from '../../ui';
@@ -188,6 +191,59 @@ type Num = {
           </ar-banner>
         }
       </ar-card>
+
+      @if (ipList()?.available) {
+        <ar-card heading="Allowed network addresses">
+          <p class="sp__muted sp__first">
+            Only let people use this workspace from these addresses, such as your office or VPN. One
+            per line: a single address (203.0.113.7) or a range (203.0.113.0/24). Leave it empty to
+            allow anywhere.
+          </p>
+          <label class="fld sp__gap" for="sp-ips">
+            <span class="fld__k">Addresses and ranges</span>
+            <textarea
+              id="sp-ips"
+              class="ar-field__input ar-mono"
+              rows="5"
+              translate="no"
+              placeholder="203.0.113.0/24"
+              [disabled]="!canManage()"
+              [value]="ipText()"
+              (input)="ipText.set($any($event.target).value)"
+            ></textarea>
+          </label>
+          @if (ipList()?.yourAddress; as mine) {
+            <p class="sp__muted">
+              You are connected from <b class="ar-mono" translate="no">{{ mine }}</b
+              >.
+              @if (canManage()) {
+                <button type="button" class="sp__link" (click)="addMine(mine)">Add it</button>
+              }
+            </p>
+          }
+          @if (ipError(); as e) {
+            <ar-banner tone="bad">{{ e }}</ar-banner>
+          }
+          @if (canManage()) {
+            <div class="sp__gap">
+              <button
+                ar-button
+                type="button"
+                variant="ghost"
+                [disabled]="ipBusy() || ipText().trim() === (ipList()?.entries ?? '').trim()"
+                (click)="saveIps()"
+              >
+                {{ ipBusy() ? 'Saving…' : 'Save addresses' }}
+              </button>
+            </div>
+          }
+          <p class="sp__muted">
+            Applies to everyone signed in to this workspace, on every page. You cannot save a list
+            that leaves out your own address. If people are locked out, the platform team can turn
+            it off.
+          </p>
+        </ar-card>
+      }
     </div>
   `,
   styles: `
@@ -241,6 +297,18 @@ type Num = {
       font: 500 12px var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
+    .sp__first {
+      margin-top: 0;
+    }
+    .sp__link {
+      border: 0;
+      background: none;
+      padding: 0;
+      font: 500 12px var(--ar-font-sans);
+      color: var(--ar-blue-600);
+      cursor: pointer;
+      text-decoration: underline;
+    }
     .chk {
       display: flex;
       align-items: center;
@@ -278,8 +346,59 @@ export class ArSecurityPolicy {
   /** A password that would pass, so the rules read as an example rather than a list. */
   protected readonly example = computed(() => examplePassword(this.form()));
 
+  protected readonly ipList = signal<IpAllowListDto | null>(null);
+  protected readonly ipText = signal('');
+  protected readonly ipBusy = signal(false);
+  protected readonly ipError = signal<string | null>(null);
+
   constructor() {
     void this.load();
+    void this.loadIps();
+  }
+
+  private async loadIps(): Promise<void> {
+    try {
+      const l = await firstValueFrom(this.api.getIpAllowList());
+      this.ipList.set(l);
+      this.ipText.set(l.entries);
+    } catch {
+      // An older API without the list: the card stays hidden.
+    }
+  }
+
+  protected addMine(address: string): void {
+    const lines = this.ipText()
+      .split(/\r?\n/)
+      .map((l) => l.trim())
+      .filter((l) => l);
+    if (!lines.includes(address)) this.ipText.set([...lines, address].join('\n'));
+  }
+
+  protected async saveIps(): Promise<void> {
+    if (this.ipBusy()) return;
+    const turningOn = !this.ipList()?.count && this.ipText().trim().length > 0;
+    if (
+      turningOn &&
+      !(await this.dialogs.confirm({
+        title: 'Limit sign-in to these addresses?',
+        message:
+          'Everyone in this workspace will only be able to use it from these addresses, starting with their next action. People elsewhere will see a message asking them to connect from an allowed network.',
+        confirmText: 'Limit sign-in',
+      }))
+    ) {
+      return;
+    }
+    this.ipBusy.set(true);
+    this.ipError.set(null);
+    try {
+      const l = await firstValueFrom(this.api.setIpAllowList({ entries: this.ipText() }));
+      this.ipList.set(l);
+      this.ipText.set(l.entries);
+    } catch (e) {
+      this.ipError.set(readApiError(e));
+    } finally {
+      this.ipBusy.set(false);
+    }
   }
 
   private async load(): Promise<void> {

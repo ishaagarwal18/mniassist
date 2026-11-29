@@ -309,6 +309,7 @@ export const SETTINGS_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'Wrong attempts before locking', text: 'How many wrong passwords in a row lock the account. Wrong two-step codes count too.' },
       { name: 'Locked for (minutes)', text: 'How long a locked account stays locked.' },
       { name: 'Only let people sign in once their email address is confirmed', text: 'People who have not confirmed cannot sign in; the sign-in screen offers them a confirmation link. The count shows who would be affected.' },
+      { name: 'Allowed network addresses', text: 'Limits the whole workspace to these addresses, such as your office or VPN: one per line, a single address (203.0.113.7) or a range (203.0.113.0/24). Empty means anywhere. Add it fills in the address you are using now; you cannot save a list that leaves it out. If people get locked out, the platform team can turn the limit off.' },
       { name: 'Save', text: 'Saves the rules for the whole workspace.' },
     ],
   },

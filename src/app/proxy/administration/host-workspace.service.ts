@@ -145,6 +145,17 @@ export class HostWorkspaceService {
       { apiName: this.apiName, ...config },
     );
 
+  /** Turns off the workspace's IP allow-list (the way back in after a lock-out). */
+  clearIpAllowList = (id: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, WorkspaceDetailDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `/api/auto-reach/host-workspace/${id}/clear-ip-allow-list`,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
   migrateDatabase = (id: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, WorkspaceDetailDto>(
       {
