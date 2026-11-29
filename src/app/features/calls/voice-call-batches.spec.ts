@@ -153,7 +153,7 @@ describe('AI call batches', () => {
     button(fixture.nativeElement, 'VoiceBatch.Start').click();
     await settle(fixture);
     expect(api.start).toHaveBeenCalledWith('b1');
-  });
+  }, 15_000); // Slow only when the whole suite runs at once (passes in ~1 s alone).
 
   it('uploads a CSV and shows what could not be added', async () => {
     const fixture = await create();

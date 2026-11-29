@@ -42,13 +42,13 @@ import { ArButton, ArCard } from '../../../ui';
         <ar-card heading="Finished Assembly Header">
           <div class="form-grid">
             <div class="form-group">
-              <label class="form-label"
+              <label class="form-label" for="bom-bomNumber"
                 >BOM Number
                 @if (!editingId) {
                   <span class="ar-field__opt">blank: next in sequence</span>
                 }
               </label>
-              <input
+              <input id="bom-bomNumber"
                 type="text"
                 class="ar-field__input"
                 placeholder="Assigned on save, e.g. BOM-2026-0007"
@@ -59,8 +59,8 @@ import { ArButton, ArCard } from '../../../ui';
             </div>
 
             <div class="form-group">
-              <label class="form-label">Revision Code <span class="required">*</span></label>
-              <input
+              <label class="form-label" for="bom-revisionCode">Revision Code <span class="required">*</span></label>
+              <input id="bom-revisionCode"
                 type="text"
                 class="ar-field__input"
                 required
@@ -71,10 +71,10 @@ import { ArButton, ArCard } from '../../../ui';
             </div>
 
             <div class="form-group">
-              <label class="form-label"
+              <label class="form-label" for="bom-finishedGoodPartNumber"
                 >Finished Good Part Number <span class="required">*</span></label
               >
-              <input
+              <input id="bom-finishedGoodPartNumber"
                 type="text"
                 class="ar-field__input"
                 required
@@ -86,10 +86,10 @@ import { ArButton, ArCard } from '../../../ui';
             </div>
 
             <div class="form-group">
-              <label class="form-label"
+              <label class="form-label" for="bom-finishedGoodDescription"
                 >Finished Good Description <span class="required">*</span></label
               >
-              <input
+              <input id="bom-finishedGoodDescription"
                 type="text"
                 class="ar-field__input"
                 required
@@ -100,8 +100,8 @@ import { ArButton, ArCard } from '../../../ui';
             </div>
 
             <div class="form-group">
-              <label class="form-label">Unit of Measure (UOM)</label>
-              <input
+              <label class="form-label" for="bom-finishedGoodUom">Unit of Measure (UOM)</label>
+              <input id="bom-finishedGoodUom"
                 type="text"
                 class="ar-field__input"
                 [(ngModel)]="newBom.finishedGoodUom"
@@ -110,8 +110,8 @@ import { ArButton, ArCard } from '../../../ui';
             </div>
 
             <div class="form-group">
-              <label class="form-label">Base Quantity</label>
-              <input
+              <label class="form-label" for="bom-baseQuantity">Base Quantity</label>
+              <input id="bom-baseQuantity"
                 type="number"
                 min="1"
                 class="ar-field__input"
@@ -121,8 +121,8 @@ import { ArButton, ArCard } from '../../../ui';
             </div>
 
             <div class="form-group">
-              <label class="form-label">BOM Classification</label>
-              <select
+              <label class="form-label" for="bom-bomType">BOM Classification</label>
+              <select id="bom-bomType"
                 class="ar-field__input"
                 [(ngModel)]="newBom.bomType"
                 [disabled]="!!editingId"
@@ -136,8 +136,8 @@ import { ArButton, ArCard } from '../../../ui';
           </div>
 
           <div class="form-group full-width mt-3">
-            <label class="form-label">Engineering Notes / Assembly Instructions</label>
-            <textarea
+            <label class="form-label" for="bom-remarks">Engineering Notes / Assembly Instructions</label>
+            <textarea id="bom-remarks"
               class="ar-field__input"
               rows="2"
               [(ngModel)]="newBom.remarks"

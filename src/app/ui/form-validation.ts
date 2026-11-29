@@ -41,10 +41,15 @@ function phoneProblem(value: string): string | null {
 function labelOf(el: Field): string {
   const label = el.labels?.[0] ?? el.closest('label');
   const text =
-    label?.querySelector('.ar-field__label, .fld__k, span')?.textContent ??
+    // Not a required marker's span (<span class="required">*</span>): that would name the field "*".
+    label?.querySelector('.ar-field__label, .fld__k, span:not(.required, .required-star, .req-indicator, .req, .ar-req)')
+      ?.textContent ??
     label?.textContent ??
     '';
-  return text.replace(/\boptional\b.*$/i, '').trim();
+  return text
+    .replace(/\boptional\b.*$/i, '')
+    .replace(/\s*\*\s*$/, '')
+    .trim();
 }
 
 /** What is wrong with a field, in words, or null. */
