@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: flex;
   flex-direction: column;
@@ -63,12 +64,12 @@
 }
 
 .acc-hierarchy-card__title {
-  font: 600 13.5px var(--ar-font-sans);
+  font: 600 var(--ar-fs-md) var(--ar-font-sans);
 }
 
 .acc-hierarchy-card__desc {
   margin: 0;
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   opacity: 0.85;
 }
 
@@ -100,7 +101,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 600 13px var(--ar-font-sans);
+  font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-800);
 }
 
@@ -143,7 +144,7 @@
   background: transparent;
   border: none;
   padding: 0;
-  font: 500 11.5px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-teal-700, #0f766e);
   cursor: pointer;
   transition: color 0.15s ease;
@@ -171,7 +172,7 @@
   gap: 8px;
 }
 
-@media (max-width: 640px) {
+@include bp.small {
   .acc-form-grid {
     grid-template-columns: 1fr;
   }
@@ -210,6 +211,6 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }

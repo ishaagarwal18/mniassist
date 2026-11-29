@@ -224,6 +224,7 @@ import { ArCaptcha } from '../../ui/captcha';
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       min-height: 100vh;
@@ -244,7 +245,7 @@ import { ArCaptcha } from '../../ui/captcha';
       top: 20px;
       right: 24px;
     }
-    @media (max-width: 640px) {
+    @include bp.small {
       .lg__top {
         position: static;
         align-self: flex-end;
@@ -269,7 +270,7 @@ import { ArCaptcha } from '../../ui/captcha';
     }
     .lg__title {
       margin: 0 0 16px;
-      font: 600 16px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .lg__note.lg__bad,
@@ -299,7 +300,7 @@ import { ArCaptcha } from '../../ui/captcha';
       border-radius: var(--ar-radius-inset);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
     }
     .lg__plan {
       display: flex;
@@ -311,7 +312,7 @@ import { ArCaptcha } from '../../ui/captcha';
       border: 1px solid var(--ar-blue-200);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-blue-100);
-      font: 400 12.5px/1.45 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .lg__plan strong {
@@ -330,13 +331,13 @@ import { ArCaptcha } from '../../ui/captcha';
     .lg__field > span {
       display: block;
       margin-bottom: 4px;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .lg__note {
       display: block;
       margin-top: 3px;
-      font: 400 11px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       font-style: normal;
       color: var(--ar-ink-400);
     }
@@ -351,7 +352,7 @@ import { ArCaptcha } from '../../ui/captcha';
       border-radius: var(--ar-radius-inset);
       background: var(--ar-white);
       color: var(--ar-teal-600);
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       cursor: pointer;
     }
     .lg__inline:disabled {
@@ -367,19 +368,19 @@ import { ArCaptcha } from '../../ui/captcha';
     }
     .lg__hint {
       margin: 14px 0 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .lg__link {
       display: inline-block;
       margin-top: 12px;
       color: var(--ar-teal-600);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       text-decoration: none;
     }
     .lg__foot {
       margin: 0;
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .lg__foot-link {

@@ -25,12 +25,12 @@
 }
 .rc__title {
   margin: 0 0 6px;
-  font: 600 16px var(--ar-font-sans);
+  font: 600 var(--ar-fs-lg) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .rc__lead {
   margin: 0 0 16px;
-  font: 400 12.5px/1.5 var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .rc__hint {
@@ -39,7 +39,7 @@
   border-radius: var(--ar-radius-inset);
   background: var(--ar-amber-100, var(--ar-bg-100));
   color: var(--ar-ink-700);
-  font: 400 12px/1.5 var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
   text-align: left;
 }
 .rc__error {
@@ -48,7 +48,7 @@
   border-radius: var(--ar-radius-inset);
   background: var(--ar-red-100);
   color: var(--ar-red-600);
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   text-align: left;
 }
 .rc__ok {
@@ -57,7 +57,7 @@
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-100);
   color: var(--ar-ink-700);
-  font: 400 12.5px/1.5 var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
   text-align: left;
 }
 .rc__field {
@@ -68,7 +68,7 @@
 .rc__field > span {
   display: block;
   margin-bottom: 4px;
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
 .rc__opt {
@@ -84,7 +84,7 @@
   justify-content: space-between;
   gap: 12px;
   margin-top: 14px;
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .rc__links a,
 .rc__linkbtn {

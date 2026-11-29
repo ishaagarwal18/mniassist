@@ -375,6 +375,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -432,7 +433,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg__h {
       margin: 0;
       padding: 0;
-      font: 700 11px var(--ar-font-sans);
+      font: 700 var(--ar-fs-xs) var(--ar-font-sans);
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ar-ink-500);
@@ -444,11 +445,11 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       flex-wrap: wrap;
       gap: 4px 10px;
       align-items: baseline;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       color: var(--ar-ink-700);
     }
     .msg__to-label {
-      font: 700 11px var(--ar-font-sans);
+      font: 700 var(--ar-fs-xs) var(--ar-font-sans);
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ar-ink-500);
@@ -496,7 +497,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       border-radius: var(--ar-radius-control);
       background: transparent;
       color: var(--ar-ink-700);
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       cursor: pointer;
       transition:
         background var(--ar-ease),
@@ -529,11 +530,11 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       grid-column: 1 / -1;
     }
     .msg .ar-field__label {
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .msg .ar-field__input {
       height: 40px;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
     }
     .msg textarea.ar-field__input {
       height: auto;
@@ -593,14 +594,14 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       flex: 1;
     }
     .msg__recipient-name {
-      font-size: 15px;
+      font-size: var(--ar-fs-lg);
       color: var(--ar-ink-900);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
     .msg__recipient-line {
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       color: var(--ar-ink-500);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -613,7 +614,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       background: var(--ar-blue-100);
       border: 1px solid var(--ar-blue-200);
       color: var(--ar-blue-700);
-      font: 600 11.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
     }
 
     /* Preview */
@@ -631,15 +632,15 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg__bubble-text {
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
       line-height: 1.5;
     }
     .msg__bubble-empty {
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       color: var(--ar-ink-500);
     }
     .msg__bubble-subject {
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
     }
     .msg__bubble-doc {
       display: inline-flex;
@@ -650,7 +651,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       border-radius: var(--ar-radius-chip);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-300);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-700);
     }
 
@@ -676,7 +677,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     }
     .docs__type,
     .docs__group {
-      font: 700 11px var(--ar-font-sans);
+      font: 700 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ar-ink-500);
@@ -685,13 +686,13 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       margin: 8px 0 0;
     }
     .docs__meta {
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       color: var(--ar-ink-500);
     }
     .docs__how,
     .docs__empty {
       margin: 0;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       line-height: 1.5;
       color: var(--ar-ink-500);
     }
@@ -730,7 +731,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     }
 
     /* Laptops and tablets: one column, the compose card first, then the side cards in two columns. */
-    @media (max-width: 1100px) {
+    @include bp.tablet {
       .msg__layout {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -794,10 +795,10 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       }
       .msg .ar-field__input {
         height: 42px;
-        font-size: 14.5px;
+        font-size: var(--ar-fs-md);
       }
       .msg__to {
-        font-size: 15px;
+        font-size: var(--ar-fs-lg);
       }
     }
 

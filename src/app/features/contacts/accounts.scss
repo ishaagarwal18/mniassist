@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 /* ==========================================================================
    MNI Assist – Accounts Page Premium CRM Redesign
    ========================================================================== */
@@ -1103,13 +1104,13 @@ ul.pp-candidates-list {
 /* -------------------------------------------------------------------------- */
 /* Responsive Adjustments & Accessibility                                     */
 /* -------------------------------------------------------------------------- */
-@media (max-width: 1100px) {
+@include bp.tablet {
   .acc-stats {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 768px) {
+@include bp.small {
   .acc-page {
     padding: 1rem 0.875rem 2rem;
   }

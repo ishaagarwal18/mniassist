@@ -89,12 +89,12 @@ import { rupees } from '../payments/payment-logic';
       gap: 2px;
     }
     .led__sum b {
-      font: 600 15px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       color: var(--ar-ink-900);
       font-variant-numeric: tabular-nums;
     }
     .led__sum span {
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .led__scroll {
@@ -103,7 +103,7 @@ import { rupees } from '../payments/payment-logic';
     .led__table {
       width: 100%;
       border-collapse: collapse;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .led__table th {

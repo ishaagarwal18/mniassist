@@ -120,7 +120,7 @@ import { optionsOf, splitMulti, toggleMulti } from './custom-field-values';
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
   `,

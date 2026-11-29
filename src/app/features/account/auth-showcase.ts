@@ -90,7 +90,7 @@ interface Highlight {
       align-items: center;
       gap: 6px;
       margin: 0;
-      font: 600 11px var(--ar-font-mono);
+      font: 600 var(--ar-fs-xs) var(--ar-font-mono);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #2dd4bf;
@@ -103,7 +103,7 @@ interface Highlight {
     }
     .sc__lede {
       margin: 0;
-      font-size: 14.5px;
+      font-size: var(--ar-fs-md);
       line-height: 1.6;
       color: #cbd5e1;
     }
@@ -117,7 +117,7 @@ interface Highlight {
     .sc__list li {
       display: flex;
       gap: 12px;
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
       line-height: 1.45;
     }
     .sc__icon {
@@ -154,18 +154,18 @@ interface Highlight {
       display: flex;
       align-items: center;
       gap: 5px;
-      font: 600 11px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: #2dd4bf;
     }
     .sc__ai p {
       margin: 6px 0 0;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       line-height: 1.55;
       color: #e2e8f0;
     }
     .sc__foot {
       margin: 0;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       color: #94a3b8;
     }
   `,

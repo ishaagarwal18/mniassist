@@ -100,17 +100,17 @@ export function textToEmailHtml(text: string): string {
     .ec__to,
     .ec__note {
       margin: 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
     .ec__note {
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-500);
     }
     .ec__body {
       resize: vertical;
       min-height: 160px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .ec__error {
       margin: 0;
@@ -118,7 +118,7 @@ export function textToEmailHtml(text: string): string {
       border-radius: var(--ar-radius-inset);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
   `,
 })

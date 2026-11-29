@@ -412,13 +412,14 @@ const MAX_BYTES = 8 * 1024 * 1024;
     </ar-dialog>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .im__steps {
       display: flex;
       gap: 6px;
       margin: 0;
       padding: 0;
       list-style: none;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .im__steps li {
@@ -443,7 +444,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
       border-radius: 50%;
       display: grid;
       place-items: center;
-      font-size: 10.5px;
+      font-size: var(--ar-fs-xs);
       background: var(--ar-bg-100);
     }
     li.on .im__num {
@@ -462,14 +463,14 @@ const MAX_BYTES = 8 * 1024 * 1024;
       border-radius: var(--ar-radius-card);
       background: var(--ar-bg-50);
       color: var(--ar-ink-500);
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       cursor: pointer;
       transition:
         border-color var(--ar-ease),
         background-color var(--ar-ease);
     }
     .im__drop strong {
-      font: 600 13.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .im__drop:hover,
@@ -487,7 +488,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
     .im__muted,
     .im__warn {
       margin: 0;
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .im__lead {
@@ -511,10 +512,10 @@ const MAX_BYTES = 8 * 1024 * 1024;
       gap: 10px;
       align-items: center;
       padding: 7px 10px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
-    @media (max-width: 640px) {
+    @include bp.small {
       .im__map-head, .im__map-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
       .im__map-head { display: none; }
     }
@@ -523,7 +524,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
       top: 0;
       z-index: 1;
       background: var(--ar-bg-50);
-      font: 600 10.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ar-ink-400);
@@ -539,7 +540,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
     .im__sample {
       color: var(--ar-ink-400);
       font-family: var(--ar-font-mono);
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -549,7 +550,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
-    @media (max-width: 640px) {
+    @include bp.small {
       .im__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .im__tiles div {
@@ -560,11 +561,11 @@ const MAX_BYTES = 8 * 1024 * 1024;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
       background: var(--ar-bg-50);
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .im__tiles strong {
-      font: 600 20px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xl) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .im__tiles .bad strong {
@@ -581,7 +582,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
     }
     .im__done p {
       margin: 0;
-      font: 400 13.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .im__done--failed {

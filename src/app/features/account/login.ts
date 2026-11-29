@@ -372,6 +372,7 @@ export function looksLikeEmail(value: string): boolean {
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
@@ -397,7 +398,7 @@ export function looksLikeEmail(value: string): boolean {
       gap: 8px;
     }
     .lg__code {
-      font: 600 20px var(--ar-font-mono);
+      font: 600 var(--ar-fs-xl) var(--ar-font-mono);
       letter-spacing: 0.3em;
       text-align: center;
     }
@@ -408,14 +409,14 @@ export function looksLikeEmail(value: string): boolean {
       background: none;
       cursor: pointer;
       font: inherit;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
     }
     .lg__note {
       margin: 0 0 12px;
       padding: 10px 12px;
       border-radius: 6px;
       background: var(--ar-bg-100);
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .lg__card {
@@ -441,7 +442,7 @@ export function looksLikeEmail(value: string): boolean {
     }
     .lg__sub {
       margin: 6px 0 22px;
-      font: 400 13.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-md)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .lg__error {
@@ -451,7 +452,7 @@ export function looksLikeEmail(value: string): boolean {
       border-radius: var(--ar-radius-inset);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .lg__field {
       display: block;
@@ -461,7 +462,7 @@ export function looksLikeEmail(value: string): boolean {
     .lg__field > label {
       display: block;
       margin-bottom: 5px;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .lg__field input[aria-invalid='true'] {
@@ -470,7 +471,7 @@ export function looksLikeEmail(value: string): boolean {
     .lg__field-error {
       margin: 5px 0 0;
       color: var(--ar-red-600);
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
     }
     .lg__opt {
       font-style: normal;
@@ -482,21 +483,21 @@ export function looksLikeEmail(value: string): boolean {
       align-items: center;
       gap: 7px;
       margin-bottom: 18px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .lg__card button[ar-button] {
       width: 100%;
       height: 40px;
       justify-content: center;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
     }
     .lg__or {
       display: flex;
       align-items: center;
       gap: 10px;
       margin: 16px 0 12px;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .lg__or::before,
@@ -515,7 +516,7 @@ export function looksLikeEmail(value: string): boolean {
     }
     .lg__sso-text {
       margin: 0;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .lg__external {
@@ -524,13 +525,13 @@ export function looksLikeEmail(value: string): boolean {
     }
     .lg__hint {
       margin: 14px 0 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
       text-align: center;
     }
     .lg__link {
       color: var(--ar-blue-600);
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .lg__link--forgot {
       display: block;
@@ -542,7 +543,7 @@ export function looksLikeEmail(value: string): boolean {
       padding-top: 16px;
       border-top: 1px solid var(--ar-line-200);
       text-align: center;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .lg__trust {
@@ -553,7 +554,7 @@ export function looksLikeEmail(value: string): boolean {
       margin: 0;
       padding: 0;
       list-style: none;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .lg__trust li {
@@ -566,7 +567,7 @@ export function looksLikeEmail(value: string): boolean {
     }
     .lg__foot {
       margin: 0;
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
       text-align: center;
     }
@@ -574,7 +575,7 @@ export function looksLikeEmail(value: string): boolean {
       color: inherit;
       text-decoration: underline;
     }
-    @media (max-width: 960px) {
+    @include bp.tablet {
       :host {
         grid-template-columns: minmax(0, 1fr);
       }

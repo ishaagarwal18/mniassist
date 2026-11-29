@@ -378,12 +378,12 @@ const BAND_LABEL: Record<HealthBand, string> = {
     }
     .fc__h h2 {
       margin: 0;
-      font: 600 15px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .fc__h p {
       margin: 4px 0 0;
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
       max-width: 65ch;
     }
@@ -402,14 +402,14 @@ const BAND_LABEL: Record<HealthBand, string> = {
       border-radius: 6px;
     }
     .fc__kpi-lbl {
-      font-size: 10.5px;
+      font-size: var(--ar-fs-xs);
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: var(--ar-ink-500);
     }
     .fc__kpi-val {
-      font: 700 14px var(--ar-font-mono, monospace);
+      font: 700 var(--ar-fs-md) var(--ar-font-mono, monospace);
       color: var(--ar-ink-900);
     }
     .text-good {
@@ -458,16 +458,16 @@ const BAND_LABEL: Record<HealthBand, string> = {
       right: 8px;
     }
     .fc__v {
-      font: 600 12px var(--ar-font-mono, monospace);
+      font: 600 var(--ar-fs-xs) var(--ar-font-mono, monospace);
       color: var(--ar-ink-900);
     }
     .fc__m {
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .fc__legend {
       margin: 0;
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       display: flex;
       gap: 8px;
@@ -503,7 +503,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
       overflow: hidden;
     }
     .seg button {
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       border: 0;
       border-right: 1px solid var(--ar-line-200);
       background: var(--ar-white);
@@ -521,7 +521,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
     }
     .seg__n {
       opacity: 0.75;
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
     }
     .list {
       list-style: none;
@@ -559,11 +559,11 @@ const BAND_LABEL: Record<HealthBand, string> = {
       line-height: 1;
     }
     .acc__score-num {
-      font: 700 16px var(--ar-font-mono, monospace);
+      font: 700 var(--ar-fs-lg) var(--ar-font-mono, monospace);
       color: var(--ar-ink-900);
     }
     .acc__score-max {
-      font: 500 9px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
       margin-top: 1px;
     }
@@ -593,7 +593,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
       flex-wrap: wrap;
     }
     .acc__name {
-      font: 600 14.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
       text-decoration: none;
     }
@@ -603,7 +603,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
     }
     .acc__meta {
       color: var(--ar-ink-500);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .acc__action-spacer {
       margin-left: auto;
@@ -614,7 +614,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
       gap: 6px;
     }
     .reason-pill {
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       padding: 2px 8px;
       border-radius: 4px;
       background: var(--ar-green-100);
@@ -637,7 +637,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
     }
     .ah__hint {
       margin: 0;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .ah__err {
@@ -646,7 +646,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .tune {
       border: 1px solid var(--ar-line-200);
@@ -658,7 +658,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
       gap: 8px 16px;
     }
     .tune legend {
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       padding: 0 4px;
     }
@@ -667,7 +667,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .tune__input {
       width: 64px;

@@ -82,12 +82,12 @@ function grantError(e: unknown): string {
     }
     .xl__title {
       margin: 0;
-      font: 700 20px var(--ar-font-sans);
+      font: 700 var(--ar-fs-xl) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .xl__sub {
       margin: 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .xl__error {
@@ -97,15 +97,15 @@ function grantError(e: unknown): string {
       border-radius: var(--ar-radius-inset);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .xl__code {
-      font: 600 20px var(--ar-font-mono);
+      font: 600 var(--ar-fs-xl) var(--ar-font-mono);
       letter-spacing: 0.3em;
       text-align: center;
     }
     .xl__link {
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-teal-600);
     }
   `,

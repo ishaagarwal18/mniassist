@@ -22,7 +22,7 @@
 .pf__empty {
   padding: 40px 12px;
   color: var(--ar-ink-400);
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 
 .pf__field {
@@ -35,7 +35,7 @@
   margin-top: 4px;
 }
 .pf__field > span {
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
 .pf__opt {
@@ -53,18 +53,18 @@
 
 .pf__note {
   margin: 12px 0 0;
-  font: 400 12px/1.5 var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .pf__mismatch {
   margin: 8px 0 0;
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-warn-600);
 }
 
 .pf__note {
   margin: 10px 0 0;
-  font: 400 12px/1.5 var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 

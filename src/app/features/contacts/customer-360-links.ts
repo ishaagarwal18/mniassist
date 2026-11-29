@@ -67,6 +67,7 @@ import { customerLinkGroups } from './customer-360-links.logic';
     </section>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .cl {
       background: #ffffff;
       border: 1px solid var(--ar-line-200);
@@ -252,13 +253,13 @@ import { customerLinkGroups } from './customer-360-links.logic';
       transition: transform 0.14s ease, color 0.14s ease;
     }
 
-    @media (max-width: 1200px) {
+    @include bp.tablet {
       .cl__grid {
         grid-template-columns: repeat(3, 1fr);
       }
     }
 
-    @media (max-width: 800px) {
+    @include bp.small {
       .cl__grid {
         grid-template-columns: repeat(2, 1fr);
       }
