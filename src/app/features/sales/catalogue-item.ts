@@ -82,13 +82,20 @@ export class CatalogueSearch {
         } @empty {
           @if (!searching()) {
             <p class="ci__note">
-              {{ allowCreate() ? 'No item matches.' : 'No item matches. Type the item number and description.' }}
+              {{
+                allowCreate()
+                  ? 'No item matches.'
+                  : 'No item matches. Type the item number and description.'
+              }}
             </p>
           }
         }
         @if (allowCreate() && !searching()) {
           <button type="button" class="ci__item ci__new" (mousedown)="create()">
-            <span class="ci__name">+ Add {{ value().trim() ? '"' + value().trim() + '"' : 'a new item' }} to the catalogue</span>
+            <span class="ci__name"
+              >+ Add {{ value().trim() ? '"' + value().trim() + '"' : 'a new item' }} to the
+              catalogue</span
+            >
           </button>
         }
       </div>

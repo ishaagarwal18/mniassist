@@ -22,13 +22,18 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     <div class="nl">
       <div class="nl__copy">
         <h2 class="nl__title">Get the newsletter</h2>
-        <p class="nl__sub">Product updates and ideas for selling on WhatsApp. Unsubscribe any time.</p>
+        <p class="nl__sub">
+          Product updates and ideas for selling on WhatsApp. Unsubscribe any time.
+        </p>
       </div>
 
       @if (state() === 'done') {
         <p class="nl__done" role="status">
           <span class="nl__done-icon" aria-hidden="true">✓</span>
-          <span><strong>Check your inbox.</strong> We've sent a link to confirm your subscription.</span>
+          <span
+            ><strong>Check your inbox.</strong> We've sent a link to confirm your
+            subscription.</span
+          >
         </p>
       } @else {
         <form class="nl__form" novalidate (submit)="$event.preventDefault(); submit()">
@@ -52,13 +57,21 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             </button>
           </div>
           <label class="nl__consent">
-            <input type="checkbox" [checked]="consent()" (change)="consent.set($any($event.target).checked); error.set(null)" />
+            <input
+              type="checkbox"
+              [checked]="consent()"
+              (change)="consent.set($any($event.target).checked); error.set(null)"
+            />
             <span>
               I agree to receive the MNI Assist newsletter by email. See our
               <a routerLink="/privacy">Privacy policy</a>.
             </span>
           </label>
-          <ar-captcha #captcha (required)="captchaRequired.set($event)" (token)="captchaToken.set($event)" />
+          <ar-captcha
+            #captcha
+            (required)="captchaRequired.set($event)"
+            (token)="captchaToken.set($event)"
+          />
           <p class="nl__error" id="nl-error" role="alert">{{ error() }}</p>
         </form>
       }
@@ -103,7 +116,9 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.16);
-      transition: border-color 200ms ease, box-shadow 200ms ease;
+      transition:
+        border-color 200ms ease,
+        box-shadow 200ms ease;
     }
     .nl__row:focus-within {
       border-color: #7fb0ff;
@@ -132,7 +147,9 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       color: #070d1c;
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
       cursor: pointer;
-      transition: transform 200ms ease, box-shadow 200ms ease;
+      transition:
+        transform 200ms ease,
+        box-shadow 200ms ease;
     }
     .nl__btn:hover:not(:disabled) {
       transform: translateY(-1px);

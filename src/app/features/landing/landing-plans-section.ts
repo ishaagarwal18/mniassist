@@ -146,10 +146,18 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from './landing
         0 24px 48px -12px rgba(37, 99, 235, 0.24),
         0 12px 28px -6px rgba(15, 23, 42, 0.08);
     }
-    .plan:nth-child(1) { animation-delay: 0s; }
-    .plan:nth-child(2) { animation-delay: 1.6s; }
-    .plan:nth-child(3) { animation-delay: 3.2s; }
-    .plan:nth-child(4) { animation-delay: 4.8s; }
+    .plan:nth-child(1) {
+      animation-delay: 0s;
+    }
+    .plan:nth-child(2) {
+      animation-delay: 1.6s;
+    }
+    .plan:nth-child(3) {
+      animation-delay: 3.2s;
+    }
+    .plan:nth-child(4) {
+      animation-delay: 4.8s;
+    }
     @keyframes planFloat {
       0% {
         transform: translateY(0);
@@ -252,7 +260,9 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from './landing
       border-color: rgba(255, 255, 255, 0.16);
       background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
       color: #fff;
-      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      box-shadow:
+        0 1px 2px rgba(15, 23, 42, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
     }
     .btn--primary:hover {
       border-color: rgba(255, 255, 255, 0.2);

@@ -45,7 +45,7 @@ export type StatTone = 'neutral' | 'good' | 'warn' | 'bad' | 'teal' | 'amber';
       color: var(--ar-ink-900);
     }
     .ar-stat__note {
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
     }
     .ar-stat__note--neutral {
       color: var(--ar-ink-400);

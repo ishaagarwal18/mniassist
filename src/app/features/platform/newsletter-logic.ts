@@ -28,7 +28,9 @@ export function issueStatus(i: NewsletterIssueDto): { label: string; tone: ChipT
 }
 
 /** How far a send has got, 0–100, from the tried count over the recipients when it started. */
-export function issueProgress(i: Pick<NewsletterIssueDto, 'recipientCount' | 'sentCount' | 'failedCount'>): number {
+export function issueProgress(
+  i: Pick<NewsletterIssueDto, 'recipientCount' | 'sentCount' | 'failedCount'>,
+): number {
   if (i.recipientCount <= 0) return 0;
   return Math.min(100, Math.round(((i.sentCount + i.failedCount) / i.recipientCount) * 100));
 }

@@ -315,7 +315,10 @@ export class ArNewDiagnosticSessionPage {
       void this.router.navigateByUrl('/field-service/remote-maintenance');
     } catch (err: unknown) {
       this.error.set(
-        readApiError(err, 'The remote session did not start. Check the machine is online, then try again.'),
+        readApiError(
+          err,
+          'The remote session did not start. Check the machine is online, then try again.',
+        ),
       );
     } finally {
       this.busy.set(false);

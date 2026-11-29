@@ -449,7 +449,9 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       }
                     </select>
                   </span>
-                  <span role="cell" data-label="Taxable" class="pf__cell-value">{{ inr(lineTaxable(l)) }}</span>
+                  <span role="cell" data-label="Taxable" class="pf__cell-value">{{
+                    inr(lineTaxable(l))
+                  }}</span>
                   <span role="cell">
                     <button
                       type="button"
@@ -637,7 +639,9 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
         gap: 0 12px;
       }
       @include bp.small {
-        .vb-new__row { grid-template-columns: minmax(0, 1fr); }
+        .vb-new__row {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
       .vb-up {
         border-style: dashed;

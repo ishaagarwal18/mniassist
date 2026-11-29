@@ -80,7 +80,8 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     @if (isPage) {
       <ar-topbar
         help="Your dealer network: the dealers you invite, their territories, and the enquiries routed to them and how each ended."
-        [title]="pageTitle()">
+        [title]="pageTitle()"
+      >
         <button ar-button type="button" variant="ghost" (click)="close()">
           Back to Dealer network
         </button>

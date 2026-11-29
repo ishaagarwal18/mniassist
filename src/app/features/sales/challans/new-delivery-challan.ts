@@ -78,7 +78,10 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
             }}
           </p>
         </div>
-        <span class="nc__status" title="A challan is saved as a draft; it is dispatched from its own page.">
+        <span
+          class="nc__status"
+          title="A challan is saved as a draft; it is dispatched from its own page."
+        >
           <span class="nc__dot" aria-hidden="true"></span>Draft
         </span>
       </header>
@@ -313,7 +316,9 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
                   (input)="eway.set($any($event.target).value)"
                 />
                 @if (ewayState() === 'bad') {
-                  <span class="ar-field__error" role="alert">An e-way bill number has 12 digits.</span>
+                  <span class="ar-field__error" role="alert"
+                    >An e-way bill number has 12 digits.</span
+                  >
                 }
               </label>
             </div>
@@ -491,44 +496,78 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
               </div>
 
               <dl class="nc__dl">
-                <div><dt>Document type</dt><dd>Delivery challan</dd></div>
-                <div><dt>Challan type</dt><dd>{{ typeLabel() }}</dd></div>
+                <div>
+                  <dt>Document type</dt>
+                  <dd>Delivery challan</dd>
+                </div>
+                <div>
+                  <dt>Challan type</dt>
+                  <dd>{{ typeLabel() }}</dd>
+                </div>
                 @if (orderNumber(); as o) {
-                  <div><dt>Against order</dt><dd class="ar-mono" translate="no">{{ o }}</dd></div>
+                  <div>
+                    <dt>Against order</dt>
+                    <dd class="ar-mono" translate="no">{{ o }}</dd>
+                  </div>
                 }
-                <div><dt>Challan date</dt><dd>{{ dateLabel() }}</dd></div>
+                <div>
+                  <dt>Challan date</dt>
+                  <dd>{{ dateLabel() }}</dd>
+                </div>
                 <div>
                   <dt>Customer</dt>
-                  <dd [class.nc__none]="!customerLabel()" translate="no">{{ customerLabel() || 'Not chosen yet' }}</dd>
+                  <dd [class.nc__none]="!customerLabel()" translate="no">
+                    {{ customerLabel() || 'Not chosen yet' }}
+                  </dd>
                 </div>
                 @if (contactPerson(); as p) {
-                  <div><dt>Contact person</dt><dd translate="no">{{ p }}</dd></div>
+                  <div>
+                    <dt>Contact person</dt>
+                    <dd translate="no">{{ p }}</dd>
+                  </div>
                 }
-                <div><dt>Items</dt><dd>{{ filled().length }}</dd></div>
+                <div>
+                  <dt>Items</dt>
+                  <dd>{{ filled().length }}</dd>
+                </div>
                 <div>
                   <dt>Total quantity</dt>
                   <dd [class.nc__none]="!filled().length">{{ totalQuantity() }}</dd>
                 </div>
-                <div><dt>Dispatch status</dt><dd>Draft, not yet dispatched</dd></div>
+                <div>
+                  <dt>Dispatch status</dt>
+                  <dd>Draft, not yet dispatched</dd>
+                </div>
                 <div>
                   <dt>Dispatch from</dt>
-                  <dd [class.nc__none]="!locationName()" translate="no">{{ locationName() || 'Not tracked' }}</dd>
+                  <dd [class.nc__none]="!locationName()" translate="no">
+                    {{ locationName() || 'Not tracked' }}
+                  </dd>
                 </div>
                 <div>
                   <dt>Transporter</dt>
-                  <dd [class.nc__none]="!transporter().trim()" translate="no">{{ transporter().trim() || 'Not added' }}</dd>
+                  <dd [class.nc__none]="!transporter().trim()" translate="no">
+                    {{ transporter().trim() || 'Not added' }}
+                  </dd>
                 </div>
                 <div>
                   <dt>Vehicle no.</dt>
-                  <dd class="ar-mono" [class.nc__none]="!vehicle().trim()" translate="no">{{ vehicle().trim() || 'Not added' }}</dd>
+                  <dd class="ar-mono" [class.nc__none]="!vehicle().trim()" translate="no">
+                    {{ vehicle().trim() || 'Not added' }}
+                  </dd>
                 </div>
                 <div>
                   <dt>LR / docket no.</dt>
-                  <dd class="ar-mono" [class.nc__none]="!lr().trim()" translate="no">{{ lr().trim() || 'Not added' }}</dd>
+                  <dd class="ar-mono" [class.nc__none]="!lr().trim()" translate="no">
+                    {{ lr().trim() || 'Not added' }}
+                  </dd>
                 </div>
                 <div>
                   <dt>E-way bill</dt>
-                  <dd [class.nc__none]="ewayState() === 'none'" [class.nc__badtxt]="ewayState() === 'bad'">
+                  <dd
+                    [class.nc__none]="ewayState() === 'none'"
+                    [class.nc__badtxt]="ewayState() === 'bad'"
+                  >
                     @switch (ewayState()) {
                       @case ('ok') {
                         <span class="ar-mono" translate="no">{{ eway().trim() }}</span>
@@ -554,7 +593,9 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
           <p class="nc__err" role="alert">{{ e }}</p>
         }
         <div class="nc__bar-btns">
-          <button ar-button type="button" variant="ghost" (click)="closed.emit(null)">Cancel</button>
+          <button ar-button type="button" variant="ghost" (click)="closed.emit(null)">
+            Cancel
+          </button>
           <button
             ar-button
             type="button"
@@ -1377,9 +1418,7 @@ export class ArNewDeliveryChallan {
         this.eway.set(c.eWayBillNumber ?? '');
         this.remarks.set(c.remarks ?? '');
         this.locationId.set(c.dispatchFromLocationId ?? '');
-        this.lines.set(
-          c.lines.length ? c.lines.map(challanLineFromSaved) : [blankChallanLine()],
-        );
+        this.lines.set(c.lines.length ? c.lines.map(challanLineFromSaved) : [blankChallanLine()]);
       });
     });
   }
@@ -1387,9 +1426,7 @@ export class ArNewDeliveryChallan {
   protected async save(): Promise<void> {
     const editing = this.editing();
     const choice = this.choice();
-    const customer = editing
-      ? { id: editing.customerId }
-      : choice?.customer;
+    const customer = editing ? { id: editing.customerId } : choice?.customer;
     if (!customer) {
       this.error.set(
         choice?.mode !== 'contact'
@@ -1417,9 +1454,7 @@ export class ArNewDeliveryChallan {
       type: this.type(),
       salesOrderId: this.orderId() || undefined,
       customerId: customer.id,
-      customerAccountId: editing
-        ? editing.customerAccountId
-        : (choice?.accountId ?? undefined),
+      customerAccountId: editing ? editing.customerAccountId : (choice?.accountId ?? undefined),
       challanNumber: editing?.challanNumber,
       challanDateUtc: new Date(this.challanDate()).toISOString(),
       shippingAddress: this.shippingAddress().trim() || undefined,

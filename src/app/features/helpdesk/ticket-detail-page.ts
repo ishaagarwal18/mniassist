@@ -189,8 +189,8 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
                   </div>
                   @if (!isInternal() && !t.conversationId) {
                     <p class="composer-hint">
-                      This ticket isn't linked to a customer conversation yet, so the reply goes to the
-                      customer's email address and this ticket follows that email thread.
+                      This ticket isn't linked to a customer conversation yet, so the reply goes to
+                      the customer's email address and this ticket follows that email thread.
                     </p>
                   }
                   <textarea
@@ -210,9 +210,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
                       ar-button
                       type="button"
                       variant="primary"
-                      [disabled]="
-                        sending() || !body().trim()
-                      "
+                      [disabled]="sending() || !body().trim()"
                       (click)="send(t.id)"
                     >
                       {{

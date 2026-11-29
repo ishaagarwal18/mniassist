@@ -45,7 +45,9 @@
 }
 
 @keyframes ngSpin {
-  to { transform: rotate(360deg); }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .ng__note {
@@ -113,7 +115,9 @@
   &--active {
     border-color: #3b82f6 !important;
     background: var(--ar-blue-100) !important;
-    box-shadow: 0 0 0 1.5px #3b82f6, 0 2px 4px rgba(37, 99, 235, 0.1) !important;
+    box-shadow:
+      0 0 0 1.5px #3b82f6,
+      0 2px 4px rgba(37, 99, 235, 0.1) !important;
   }
 
   &--alert {
@@ -187,9 +191,15 @@
     color: #0f172a;
     margin-top: 3px;
 
-    &--amber { color: #d97706; }
-    &--green { color: #16a34a; }
-    &--teal { color: #0d9488; }
+    &--amber {
+      color: #d97706;
+    }
+    &--green {
+      color: #16a34a;
+    }
+    &--teal {
+      color: #0d9488;
+    }
   }
 
   .kpi-sub {
@@ -1094,9 +1104,15 @@
     font-weight: 700;
     font-size: var(--ar-fs-xs);
 
-    &--in { color: #334155; }
-    &--out { color: #1d4ed8; }
-    &--mgr { color: #c2410c; }
+    &--in {
+      color: #334155;
+    }
+    &--out {
+      color: #1d4ed8;
+    }
+    &--mgr {
+      color: #c2410c;
+    }
   }
 
   .round-indicator {

@@ -504,7 +504,9 @@ export class ArSparesRulesPage implements OnInit {
       }
     } catch {
       this.error.set(
-        editId ? 'The rule was not updated. Check the part and the interval, then try again.' : 'The rule was not added. Check the part and the interval, then try again.',
+        editId
+          ? 'The rule was not updated. Check the part and the interval, then try again.'
+          : 'The rule was not added. Check the part and the interval, then try again.',
       );
     } finally {
       this.busy.set(false);

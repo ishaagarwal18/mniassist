@@ -159,8 +159,11 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
               <summary>Manage custom plans</summary>
               <label class="fld">
                 <span class="fld__k">Plan to edit</span>
-                <select class="ar-field__input" [value]="editingCustomPlanId()"
-                  (change)="editCustomPlan($any($event.target).value)">
+                <select
+                  class="ar-field__input"
+                  [value]="editingCustomPlanId()"
+                  (change)="editCustomPlan($any($event.target).value)"
+                >
                   <option value="">Create a new plan</option>
                   @for (p of customPlans(); track p.id) {
                     <option [value]="p.id">{{ p.name }}</option>
@@ -174,13 +177,20 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
               <div class="wm__grid">
                 <label class="fld">
                   <span class="fld__k">Plan name</span>
-                  <input class="ar-field__input" maxlength="80"
-                    [value]="customName()" (input)="customName.set($any($event.target).value)" />
+                  <input
+                    class="ar-field__input"
+                    maxlength="80"
+                    [value]="customName()"
+                    (input)="customName.set($any($event.target).value)"
+                  />
                 </label>
                 <label class="fld">
                   <span class="fld__k">Base tier</span>
-                  <select class="ar-field__input" [value]="customBase()"
-                    (change)="customBase.set(+$any($event.target).value)">
+                  <select
+                    class="ar-field__input"
+                    [value]="customBase()"
+                    (change)="customBase.set(+$any($event.target).value)"
+                  >
                     @for (p of plans; track p.value) {
                       <option [value]="p.value">{{ p.label }}</option>
                     }
@@ -192,21 +202,34 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
                 <div class="wm__grid">
                   @for (feature of planFeatures; track feature) {
                     <label>
-                      <input type="checkbox" [checked]="customFeatures().includes(feature)"
-                        (change)="toggleCustomFeature(feature, $any($event.target).checked)" />
+                      <input
+                        type="checkbox"
+                        [checked]="customFeatures().includes(feature)"
+                        (change)="toggleCustomFeature(feature, $any($event.target).checked)"
+                      />
                       {{ label(feature) }}
                     </label>
                   }
                 </div>
               </fieldset>
               <div class="wm__row">
-                <button ar-button type="button" variant="primary"
-                  [disabled]="busy() || !customName().trim()" (click)="saveCustomPlan()">
+                <button
+                  ar-button
+                  type="button"
+                  variant="primary"
+                  [disabled]="busy() || !customName().trim()"
+                  (click)="saveCustomPlan()"
+                >
                   {{ editingCustomPlanId() ? 'Save plan changes' : 'Save custom plan' }}
                 </button>
                 @if (editingCustomPlanId()) {
-                  <button ar-button type="button" variant="ghost" [disabled]="busy()"
-                    (click)="editCustomPlan('')">
+                  <button
+                    ar-button
+                    type="button"
+                    variant="ghost"
+                    [disabled]="busy()"
+                    (click)="editCustomPlan('')"
+                  >
                     Cancel edit
                   </button>
                 }
@@ -299,10 +322,17 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
               <div class="wm__row">
                 <p class="wm__p">
                   Sign-in is limited to {{ d.ipAllowListEntries }}
-                  {{ d.ipAllowListEntries === 1 ? 'address or range' : 'addresses or ranges' }}. If its
-                  people are locked out, turn the limit off; they can set it again under Security policy.
+                  {{ d.ipAllowListEntries === 1 ? 'address or range' : 'addresses or ranges' }}. If
+                  its people are locked out, turn the limit off; they can set it again under
+                  Security policy.
                 </p>
-                <button ar-button type="button" variant="ghost" [disabled]="busy()" (click)="clearIps(d)">
+                <button
+                  ar-button
+                  type="button"
+                  variant="ghost"
+                  [disabled]="busy()"
+                  (click)="clearIps(d)"
+                >
                   Turn off
                 </button>
               </div>
@@ -1142,15 +1172,17 @@ export class ArWorkspaceManageDialog {
     this.busy.set(true);
     this.error.set(null);
     try {
-      const plan = await firstValueFrom(this.api.saveCustomPlan({
-        id: this.editingCustomPlanId() || undefined,
-        name: this.customName().trim(),
-        basePlan: this.customBase(),
-        features: this.customFeatures(),
-      }));
+      const plan = await firstValueFrom(
+        this.api.saveCustomPlan({
+          id: this.editingCustomPlanId() || undefined,
+          name: this.customName().trim(),
+          basePlan: this.customBase(),
+          features: this.customFeatures(),
+        }),
+      );
       this.customPlans.update((plans) =>
         plans.some((item) => item.id === plan.id)
-          ? plans.map((item) => item.id === plan.id ? plan : item)
+          ? plans.map((item) => (item.id === plan.id ? plan : item))
           : [...plans, plan],
       );
       this.selectPlan(plan.id);
@@ -1222,9 +1254,10 @@ export class ArWorkspaceManageDialog {
       return;
     }
     input.customPlanId = this.selectedCustomPlanId() || undefined;
-    const plan = this.customPlans().find((p) => p.id === input.customPlanId)?.name
-      ?? PLAN_OPTIONS.find((p) => p.value === input.plan)?.label
-      ?? 'the plan';
+    const plan =
+      this.customPlans().find((p) => p.id === input.customPlanId)?.name ??
+      PLAN_OPTIONS.find((p) => p.value === input.plan)?.label ??
+      'the plan';
     if (
       !(await this.dialogs.confirm({
         title: `Put ${d.name} on ${plan}${input.isTrial ? ' (trial)' : ''}?`,

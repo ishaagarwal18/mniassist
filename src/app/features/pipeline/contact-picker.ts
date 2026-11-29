@@ -36,7 +36,16 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
             <span class="cp__chosen-name">{{ getContactName(c.label) }}</span>
             @if (getContactCompany(c.label); as comp) {
               <span class="cp__chosen-co">
-                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
                   <path d="M9 22v-4h6v4"></path>
                 </svg>
@@ -46,7 +55,16 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
           </div>
         </div>
         <button type="button" class="cp__clear" (click)="clear()" title="Pick a different contact">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <line x1="18" y1="6" x2="6" y2="18"></line>
             <line x1="6" y1="6" x2="18" y2="18"></line>
           </svg>
@@ -55,7 +73,17 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       </div>
     } @else {
       <div class="cp__search-wrap">
-        <svg class="cp__search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <svg
+          class="cp__search-icon"
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
           <circle cx="11" cy="11" r="8"></circle>
           <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
         </svg>
@@ -97,7 +125,16 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       <!-- Not in Contacts yet: add them here rather than leaving the form. -->
       @if (canCreate() && !adding() && term().trim().length > 1 && !searching()) {
         <button type="button" class="cp__add" (click)="startAdd()">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <line x1="12" y1="5" x2="12" y2="19"></line>
             <line x1="5" y1="12" x2="19" y2="12"></line>
           </svg>
@@ -179,8 +216,8 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       width: 32px;
       height: 32px;
       border-radius: 8px;
-      background: #2563EB;
-      color: #FFFFFF;
+      background: #2563eb;
+      color: #ffffff;
       font-weight: 700;
       font-size: var(--ar-fs-xs);
       display: flex;
@@ -199,7 +236,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
     .cp__chosen-name {
       font-size: var(--ar-fs-md);
       font-weight: 700;
-      color: #1E293B;
+      color: #1e293b;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -210,7 +247,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       align-items: center;
       gap: 4px;
       font-size: var(--ar-fs-xs);
-      color: #64748B;
+      color: #64748b;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -220,14 +257,14 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: #FFFFFF;
+      background: #ffffff;
       border: 1px solid var(--ar-line-300);
       padding: 5px 10px;
       border-radius: 6px;
       cursor: pointer;
       font-size: var(--ar-fs-xs);
       font-weight: 600;
-      color: #2563EB;
+      color: #2563eb;
       transition: all 0.12s ease;
 
       &:hover {
@@ -246,7 +283,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
     .cp__search-icon {
       position: absolute;
       left: 12px;
-      color: #94A3B8;
+      color: #94a3b8;
       pointer-events: none;
     }
 
@@ -261,13 +298,15 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       width: 14px;
       height: 14px;
       border: 2px solid var(--ar-line-200);
-      border-top-color: #2563EB;
+      border-top-color: #2563eb;
       border-radius: 50%;
       animation: spin 0.7s linear infinite;
     }
 
     @keyframes spin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     /* Autocomplete Dropdown List */
@@ -279,8 +318,10 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       border-radius: 10px;
       max-height: 220px;
       overflow-y: auto;
-      background: #FFFFFF;
-      box-shadow: 0 10px 25px -5px rgba(16, 27, 48, 0.1), 0 8px 10px -6px rgba(16, 27, 48, 0.06);
+      background: #ffffff;
+      box-shadow:
+        0 10px 25px -5px rgba(16, 27, 48, 0.1),
+        0 8px 10px -6px rgba(16, 27, 48, 0.06);
       position: absolute;
       top: 100%;
       left: 0;
@@ -314,7 +355,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       height: 28px;
       border-radius: 6px;
       background: var(--ar-blue-100);
-      color: #2563EB;
+      color: #2563eb;
       font-size: var(--ar-fs-xs);
       font-weight: 700;
       display: flex;
@@ -334,7 +375,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
     .cp__row-name {
       font-size: var(--ar-fs-sm);
       font-weight: 600;
-      color: #1E293B;
+      color: #1e293b;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -342,7 +383,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
 
     .cp__row-co {
       font-size: var(--ar-fs-xs);
-      color: #64748B;
+      color: #64748b;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -351,7 +392,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
     .cp__row-select-pill {
       font-size: var(--ar-fs-xs);
       font-weight: 600;
-      color: #2563EB;
+      color: #2563eb;
       background: var(--ar-blue-100);
       padding: 2px 8px;
       border-radius: 5px;
@@ -382,7 +423,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
     .cp__none {
       margin: 0;
       font-size: var(--ar-fs-sm);
-      color: #64748B;
+      color: #64748b;
     }
 
     .cp__add {
@@ -397,7 +438,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       cursor: pointer;
       font-size: var(--ar-fs-sm);
       font-weight: 600;
-      color: #2563EB;
+      color: #2563eb;
       transition: all 0.15s ease;
 
       &:hover {
@@ -428,12 +469,12 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
     .cp__new-title {
       font-size: var(--ar-fs-sm);
       font-weight: 700;
-      color: #1E293B;
+      color: #1e293b;
     }
 
     .cp__new-sub {
       font-size: var(--ar-fs-xs);
-      color: #64748B;
+      color: #64748b;
     }
 
     .cp__new-actions {
@@ -447,14 +488,14 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
     .cp__btn-cancel {
       background: transparent;
       border: none;
-      color: #64748B;
+      color: #64748b;
       font-size: var(--ar-fs-sm);
       font-weight: 500;
       cursor: pointer;
       padding: 4px 8px;
 
       &:hover {
-        color: #1E293B;
+        color: #1e293b;
       }
     }
 
@@ -462,8 +503,8 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       padding: 6px 14px;
       border: 0;
       border-radius: 7px;
-      background: #2563EB;
-      color: #FFFFFF;
+      background: #2563eb;
+      color: #ffffff;
       cursor: pointer;
       font-size: var(--ar-fs-sm);
       font-weight: 600;
@@ -471,7 +512,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       transition: all 0.12s ease;
 
       &:hover:not(:disabled) {
-        background: #1D4ED8;
+        background: #1d4ed8;
       }
 
       &:disabled {
@@ -483,7 +524,7 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
     .cp__err {
       margin: 0;
       font-size: var(--ar-fs-xs);
-      color: #DC2626;
+      color: #dc2626;
       font-weight: 500;
     }
   `,

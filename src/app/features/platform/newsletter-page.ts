@@ -1,5 +1,13 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  computed,
+  effect,
+  inject,
+  signal,
+} from '@angular/core';
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 import { firstValueFrom } from 'rxjs';
 
@@ -17,7 +25,13 @@ import {
   type NewsletterSubscriberDto,
 } from '../../proxy/newsletter/newsletter.service';
 import { ArButton, ArChip, ArDialog } from '../../ui';
-import { STARTER_BODY, downloadCsv, issueProgress, issueStatus, subscriberStatus } from './newsletter-logic';
+import {
+  STARTER_BODY,
+  downloadCsv,
+  issueProgress,
+  issueStatus,
+  subscriberStatus,
+} from './newsletter-logic';
 
 const PAGE = 25;
 
@@ -46,16 +60,27 @@ export class ArNewsletterPage {
   protected readonly issueProgress = issueProgress;
 
   protected readonly tab = signal<'issues' | 'subscribers'>('issues');
-  protected readonly counts = signal<NewsletterCountsDto>({ pending: 0, confirmed: 0, unsubscribed: 0 });
+  protected readonly counts = signal<NewsletterCountsDto>({
+    pending: 0,
+    confirmed: 0,
+    unsubscribed: 0,
+  });
   protected readonly busy = signal(false);
 
   // ---- Issues ----------------------------------------------------------------------------------------------
   protected readonly issues = signal<NewsletterIssueDto[]>([]);
   protected readonly issuesError = signal<string | null>(null);
-  protected readonly sendingNow = computed(() => this.issues().some((i) => i.status === NewsletterIssueStatus.Sending));
+  protected readonly sendingNow = computed(() =>
+    this.issues().some((i) => i.status === NewsletterIssueStatus.Sending),
+  );
 
   /** The issue open in the editor: a draft to change, or a sent one to read. */
-  protected readonly editing = signal<{ id: string | null; subject: string; body: string; readOnly: boolean } | null>(null);
+  protected readonly editing = signal<{
+    id: string | null;
+    subject: string;
+    body: string;
+    readOnly: boolean;
+  } | null>(null);
   protected readonly editError = signal<string | null>(null);
 
   // ---- Subscribers -----------------------------------------------------------------------------------------
@@ -112,11 +137,20 @@ export class ArNewsletterPage {
     }
   }
 
-  private async loadSubscribers(a: { page: number; filter: string; status: NewsletterSubscriberStatus | null }): Promise<void> {
+  private async loadSubscribers(a: {
+    page: number;
+    filter: string;
+    status: NewsletterSubscriberStatus | null;
+  }): Promise<void> {
     try {
       const r = await firstValueFrom(
         this.api.getSubscribers(
-          { status: a.status, filter: a.filter || null, skipCount: a.page * PAGE, maxResultCount: PAGE },
+          {
+            status: a.status,
+            filter: a.filter || null,
+            skipCount: a.page * PAGE,
+            maxResultCount: PAGE,
+          },
           { skipHandleError: true },
         ),
       );
@@ -165,7 +199,9 @@ export class ArNewsletterPage {
   protected readonly preview = computed<SafeHtml>(() => {
     const e = this.editing();
     if (!e) return '';
-    return this.sanitizer.bypassSecurityTrustHtml(`<!doctype html><html><body style="margin:0;padding:16px;background:#f5f7fb;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:var(--ar-fs-lg);line-height:1.6;color:#344054"><div style="max-width:600px;margin:0 auto;padding:28px;background:#fff;border-radius:14px">${e.body}<hr style="border:0;border-top:1px solid #e4e7ec;margin:28px 0 14px"><p style="margin:0;color:#667085;font-size:var(--ar-fs-xs)">You're receiving this because you subscribed to the MNI Assist newsletter at mniassist.com. <a href="#" style="color:#667085">Unsubscribe</a> at any time.</p></div></body></html>`);
+    return this.sanitizer.bypassSecurityTrustHtml(
+      `<!doctype html><html><body style="margin:0;padding:16px;background:#f5f7fb;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:var(--ar-fs-lg);line-height:1.6;color:#344054"><div style="max-width:600px;margin:0 auto;padding:28px;background:#fff;border-radius:14px">${e.body}<hr style="border:0;border-top:1px solid #e4e7ec;margin:28px 0 14px"><p style="margin:0;color:#667085;font-size:var(--ar-fs-xs)">You're receiving this because you subscribed to the MNI Assist newsletter at mniassist.com. <a href="#" style="color:#667085">Unsubscribe</a> at any time.</p></div></body></html>`,
+    );
   });
 
   protected async save(): Promise<NewsletterIssueDto | null> {
@@ -185,7 +221,9 @@ export class ArNewsletterPage {
     try {
       const input = { subject: e.subject.trim(), bodyHtml: e.body };
       const saved = await firstValueFrom(
-        e.id ? this.api.updateIssue(e.id, input, { skipHandleError: true }) : this.api.createIssue(input, { skipHandleError: true }),
+        e.id
+          ? this.api.updateIssue(e.id, input, { skipHandleError: true })
+          : this.api.createIssue(input, { skipHandleError: true }),
       );
       this.editing.set({ ...e, id: saved.id });
       await this.loadIssues();
@@ -207,15 +245,26 @@ export class ArNewsletterPage {
 
     const v = await this.dialogs.prompt({
       title: 'Send a test',
-      message: 'The newsletter goes to this one address only, with “[Test]” in the subject. Nobody on the list gets it.',
-      fields: [{ key: 'email', label: 'Send to', value: this.me.user().email, required: true, placeholder: 'you@company.com' }],
+      message:
+        'The newsletter goes to this one address only, with “[Test]” in the subject. Nobody on the list gets it.',
+      fields: [
+        {
+          key: 'email',
+          label: 'Send to',
+          value: this.me.user().email,
+          required: true,
+          placeholder: 'you@company.com',
+        },
+      ],
       confirmText: 'Send test',
     });
     if (!v?.['email']) return;
 
     this.busy.set(true);
     try {
-      await firstValueFrom(this.api.sendTest(saved.id, v['email'].trim(), { skipHandleError: true }));
+      await firstValueFrom(
+        this.api.sendTest(saved.id, v['email'].trim(), { skipHandleError: true }),
+      );
       this.toasts.success(`Test sent to ${v['email'].trim()}.`, 'Newsletter');
     } catch (err: unknown) {
       this.toasts.error(readApiError(err, 'The test could not be sent.'), 'Newsletter');
@@ -233,7 +282,10 @@ export class ArNewsletterPage {
     const ok = await this.dialogs.confirm({
       title: `Send “${saved.subject}”?`,
       message: `It goes to ${confirmed} confirmed subscriber${confirmed === 1 ? '' : 's'} now. Once sending starts it can't be changed or stopped.`,
-      details: ['Send yourself a test first if you haven’t.', 'Each email carries its own unsubscribe link.'],
+      details: [
+        'Send yourself a test first if you haven’t.',
+        'Each email carries its own unsubscribe link.',
+      ],
       confirmText: `Send to ${confirmed}`,
       tone: 'primary',
     });

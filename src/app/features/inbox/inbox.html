@@ -126,13 +126,28 @@
     </div>
     @if (!listCollapsed()) {
       <div class="list__tabs" role="tablist" aria-label="Show conversations">
-        <button type="button" role="tab" [attr.aria-selected]="quickTab() === 'all'" (click)="setTab('all')">
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="quickTab() === 'all'"
+          (click)="setTab('all')"
+        >
           All
         </button>
-        <button type="button" role="tab" [attr.aria-selected]="quickTab() === 'mine'" (click)="setTab('mine')">
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="quickTab() === 'mine'"
+          (click)="setTab('mine')"
+        >
           Mine <span class="list__tab-n">{{ counts().mine }}</span>
         </button>
-        <button type="button" role="tab" [attr.aria-selected]="quickTab() === 'unread'" (click)="setTab('unread')">
+        <button
+          type="button"
+          role="tab"
+          [attr.aria-selected]="quickTab() === 'unread'"
+          (click)="setTab('unread')"
+        >
           Unread <span class="list__tab-n">{{ counts().unread }}</span>
         </button>
         <button
@@ -163,7 +178,9 @@
             <span class="conv__avatar">
               <ar-avatar [name]="c.contactName" [size]="36" />
               @if (channelBadge(c.channel, c.sms); as b) {
-                <span class="conv__badge conv__badge--{{ b.kind }}" aria-hidden="true">{{ b.text }}</span>
+                <span class="conv__badge conv__badge--{{ b.kind }}" aria-hidden="true">{{
+                  b.text
+                }}</span>
               }
             </span>
             <span class="conv__body">
@@ -180,17 +197,19 @@
               <span class="conv__line">
                 <span class="conv__snippet" translate="no">{{ c.snippet }}</span>
                 @if (c.unread > 0 && c.id !== selectedId()) {
-                  <span class="conv__unread" [attr.aria-label]="c.unread + ' unread'">{{ c.unread }}</span>
+                  <span class="conv__unread" [attr.aria-label]="c.unread + ' unread'">{{
+                    c.unread
+                  }}</span>
                 }
               </span>
               @if (workChipFor(c) || windowChipFor(c)) {
                 <span class="conv__chips">
-              @if (workChipFor(c); as k) {
-                <ar-chip class="conv__chip" [tone]="k.tone">{{ k.label }}</ar-chip>
-              }
-              @if (windowChipFor(c); as w) {
-                <ar-chip class="conv__chip" [tone]="w.tone" [dot]="true">{{ w.label }}</ar-chip>
-              }
+                  @if (workChipFor(c); as k) {
+                    <ar-chip class="conv__chip" [tone]="k.tone">{{ k.label }}</ar-chip>
+                  }
+                  @if (windowChipFor(c); as w) {
+                    <ar-chip class="conv__chip" [tone]="w.tone" [dot]="true">{{ w.label }}</ar-chip>
+                  }
                 </span>
               }
             </span>
@@ -247,11 +266,18 @@
                   <ar-icon name="clock" [size]="13" /> No reply window
                 </span>
               } @else if (windowLeft(); as left) {
-                <span class="window window--open" title="Free-form replies are allowed until the window closes">
-                  <ar-icon name="clock" [size]="13" /> Window closes in <strong class="ar-mono">{{ left }}</strong>
+                <span
+                  class="window window--open"
+                  title="Free-form replies are allowed until the window closes"
+                >
+                  <ar-icon name="clock" [size]="13" /> Window closes in
+                  <strong class="ar-mono">{{ left }}</strong>
                 </span>
               } @else {
-                <span class="window window--shut" title="Only an approved template can reopen the conversation">
+                <span
+                  class="window window--shut"
+                  title="Only an approved template can reopen the conversation"
+                >
                   <ar-icon name="clock" [size]="13" /> Window closed
                 </span>
               }
@@ -267,7 +293,9 @@
                 <span class="ar-mono">{{ thread.phoneE164 }}</span>
               }
               @if (thread.assignedUserName) {
-                <span class="thread__owner"><ar-icon name="user" [size]="12" /> {{ thread.assignedUserName }}</span>
+                <span class="thread__owner"
+                  ><ar-icon name="user" [size]="12" /> {{ thread.assignedUserName }}</span
+                >
               }
             </span>
           </div>
@@ -282,9 +310,20 @@
                   icon="user"
                   [disabled]="threadBusy() !== null"
                   [attr.aria-expanded]="assignOpen()"
-                  (click)="snoozeOpen.set(false); callMenuOpen.set(false); moreOpen.set(false); openAssign()"
+                  (click)="
+                    snoozeOpen.set(false);
+                    callMenuOpen.set(false);
+                    moreOpen.set(false);
+                    openAssign()
+                  "
                 >
-                  {{ threadBusy() === 'assign-to' ? 'Assigning…' : thread.assignedUserName ? 'Reassign' : 'Assign' }}
+                  {{
+                    threadBusy() === 'assign-to'
+                      ? 'Assigning…'
+                      : thread.assignedUserName
+                        ? 'Reassign'
+                        : 'Assign'
+                  }}
                 </button>
                 @if (assignOpen()) {
                   <span class="thread__snooze-menu" role="menu" aria-label="Assign to">
@@ -294,7 +333,12 @@
                       </button>
                     } @else {
                       <!-- Routing never moves an assigned conversation, so this is offered only while unassigned. -->
-                      <button type="button" role="menuitem" title="Contact owner first, then your routing rules (Settings › Teams), then the team that owns this number" (click)="assignOpen.set(false); autoAssign(thread.id)">
+                      <button
+                        type="button"
+                        role="menuitem"
+                        title="Contact owner first, then your routing rules (Settings › Teams), then the team that owns this number"
+                        (click)="assignOpen.set(false); autoAssign(thread.id)"
+                      >
                         Auto-assign by rules
                       </button>
                     }
@@ -401,8 +445,15 @@
               </button>
               @if (callMenuOpen()) {
                 <span class="thread__snooze-menu" role="menu" aria-label="Call">
-                  @if (thread.contactId && (!thread.channel || thread.channel === 'Email' || thread.sms)) {
-                    <button type="button" role="menuitem" (click)="callMenuOpen.set(false); calling.set(true)">
+                  @if (
+                    thread.contactId &&
+                    (!thread.channel || thread.channel === 'Email' || thread.sms)
+                  ) {
+                    <button
+                      type="button"
+                      role="menuitem"
+                      (click)="callMenuOpen.set(false); calling.set(true)"
+                    >
                       Phone call
                       <small>From your browser or by ringing your phone first</small>
                     </button>
@@ -417,14 +468,26 @@
                       Call on WhatsApp
                       <small>The customer must have allowed calls</small>
                     </button>
-                    <button type="button" role="menuitem" (click)="callMenuOpen.set(false); askToCall(thread.id)">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      (click)="callMenuOpen.set(false); askToCall(thread.id)"
+                    >
                       Ask permission to call
                       <small>Sends the customer WhatsApp's call request</small>
                     </button>
                     <button
                       type="button"
                       role="menuitem"
-                      (click)="callMenuOpen.set(false); aiCall.set({ conversationId: thread.id, purpose: '', note: '', busy: false })"
+                      (click)="
+                        callMenuOpen.set(false);
+                        aiCall.set({
+                          conversationId: thread.id,
+                          purpose: '',
+                          note: '',
+                          busy: false,
+                        })
+                      "
                     >
                       Call with AI agent
                       <small>The channel's published agent calls them</small>
@@ -434,7 +497,10 @@
                         type="button"
                         role="menuitem"
                         [disabled]="ivrCallBusy()"
-                        (click)="callMenuOpen.set(false); callIntoMenu(thread.contactId, thread.contactName)"
+                        (click)="
+                          callMenuOpen.set(false);
+                          callIntoMenu(thread.contactId, thread.contactName)
+                        "
                       >
                         Call into phone menu
                         <small>Rings them straight into your IVR, nobody on the line</small>
@@ -477,13 +543,20 @@
               </button>
               @if (moreOpen()) {
                 <span class="thread__snooze-menu" role="menu" aria-label="More actions">
-                  <a role="menuitem" [routerLink]="['/contacts', thread.contactId, '360']">Open Customer 360</a>
-                  <a role="menuitem" [routerLink]="['/contacts', thread.contactId, 'message']">Send a template or email</a>
+                  <a role="menuitem" [routerLink]="['/contacts', thread.contactId, '360']"
+                    >Open Customer 360</a
+                  >
+                  <a role="menuitem" [routerLink]="['/contacts', thread.contactId, 'message']"
+                    >Send a template or email</a
+                  >
                   @if (canReorder() && !thread.channel) {
                     <button
                       type="button"
                       role="menuitem"
-                      (click)="moreOpen.set(false); reorderFor.set({ id: thread.contactId, name: thread.contactName })"
+                      (click)="
+                        moreOpen.set(false);
+                        reorderFor.set({ id: thread.contactId, name: thread.contactName })
+                      "
                     >
                       Send re-order link
                     </button>
@@ -588,10 +661,19 @@
 
       <ol class="thread__messages" #scroller>
         @for (m of thread.messages; track m.id; let i = $index) {
-          @if (dayHeading(m.sentAtUtc, i > 0 ? thread.messages[i - 1].sentAtUtc : undefined); as day) {
-            <li class="thread__day" role="separator"><span>{{ day }}</span></li>
+          @if (
+            dayHeading(m.sentAtUtc, i > 0 ? thread.messages[i - 1].sentAtUtc : undefined);
+            as day
+          ) {
+            <li class="thread__day" role="separator">
+              <span>{{ day }}</span>
+            </li>
           }
-          <li class="bubble" [class.bubble--out]="m.direction === 'out'" [class.bubble--failed]="!!m.failure">
+          <li
+            class="bubble"
+            [class.bubble--out]="m.direction === 'out'"
+            [class.bubble--failed]="!!m.failure"
+          >
             @if (m.mediaRemoved) {
               <p class="bubble__removed" role="note">
                 <ar-icon name="shield" [size]="14" />
@@ -739,7 +821,13 @@
               } @else if (m.pending) {
                 · sending…
               } @else if (m.direction === 'out' && statusTicks(m.status); as tk) {
-                <span class="bubble__ticks" [class.bubble__ticks--read]="tk.read" [title]="tk.label" [attr.aria-label]="tk.label">{{ tk.ticks }}</span>
+                <span
+                  class="bubble__ticks"
+                  [class.bubble__ticks--read]="tk.read"
+                  [title]="tk.label"
+                  [attr.aria-label]="tk.label"
+                  >{{ tk.ticks }}</span
+                >
               }
             </span>
             @if (m.failure; as reason) {
@@ -925,8 +1013,10 @@
               }
               <span class="composer__spacer"></span>
               <span class="composer__free">
-                Enter to send · Shift+Enter for a new line
-                · {{ thread.channel ? 'Text only on ' + thread.channel : 'free inside the open window' }}
+                Enter to send · Shift+Enter for a new line ·
+                {{
+                  thread.channel ? 'Text only on ' + thread.channel : 'free inside the open window'
+                }}
               </span>
               <button
                 ar-button
@@ -948,7 +1038,8 @@
             <div class="composer__locked-content">
               <strong class="composer__locked-title">24-Hour WhatsApp Service Window Closed</strong>
               <p class="composer__locked-text">
-                Meta requires an approved message template to reopen this conversation. Free-form text and attachments are paused until the customer replies.
+                Meta requires an approved message template to reopen this conversation. Free-form
+                text and attachments are paused until the customer replies.
               </p>
             </div>
             <button
@@ -1300,11 +1391,15 @@
           <div class="info-panel__meta-list">
             <div class="info-panel__meta-row">
               <span class="info-panel__meta-label">Channel</span>
-              <span class="info-panel__meta-val font-medium">{{ t.channel || 'WhatsApp Business' }}</span>
+              <span class="info-panel__meta-val font-medium">{{
+                t.channel || 'WhatsApp Business'
+              }}</span>
             </div>
             <div class="info-panel__meta-row">
               <span class="info-panel__meta-label">Assigned Agent</span>
-              <span class="info-panel__meta-val font-medium">{{ t.assignedUserName || 'Unassigned' }}</span>
+              <span class="info-panel__meta-val font-medium">{{
+                t.assignedUserName || 'Unassigned'
+              }}</span>
             </div>
             <div class="info-panel__meta-row">
               <span class="info-panel__meta-label">Status</span>
@@ -1317,7 +1412,13 @@
             <div class="info-panel__meta-row">
               <span class="info-panel__meta-label">24h Window</span>
               <span class="info-panel__meta-val">
-                {{ t.windowless ? 'No Window Cap' : windowLeft() ? 'Active (' + windowLeft() + ')' : 'Closed' }}
+                {{
+                  t.windowless
+                    ? 'No Window Cap'
+                    : windowLeft()
+                      ? 'Active (' + windowLeft() + ')'
+                      : 'Closed'
+                }}
               </span>
             </div>
           </div>

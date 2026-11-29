@@ -147,9 +147,7 @@ export class ArInbox {
     const last = fresh[fresh.length - 1];
     const text = (last.body ?? '').trim().slice(0, 140);
     untracked(() =>
-      this.liveAnnouncement.set(
-        `New message from ${t.contactName}${text ? ': ' + text : ''}`,
-      ),
+      this.liveAnnouncement.set(`New message from ${t.contactName}${text ? ': ' + text : ''}`),
     );
   });
   protected readonly unassigned = computed(() => this.inbox.unassignedCount() ?? 0);
@@ -241,7 +239,8 @@ export class ArInbox {
   protected toggleMenu(which: 'call' | 'more' | 'snooze'): void {
     const open = { call: this.callMenuOpen, more: this.moreOpen, snooze: this.snoozeOpen }[which]();
     this.closeMenus();
-    if (!open) ({ call: this.callMenuOpen, more: this.moreOpen, snooze: this.snoozeOpen })[which].set(true);
+    if (!open)
+      ({ call: this.callMenuOpen, more: this.moreOpen, snooze: this.snoozeOpen })[which].set(true);
   }
 
   /** The quick tabs above the list; each maps onto the filters the list already has. */

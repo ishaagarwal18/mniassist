@@ -468,7 +468,9 @@
 
   &--current {
     border-color: #3b82f6;
-    box-shadow: 0 0 0 1px #3b82f6, 0 8px 24px rgba(59, 130, 246, 0.08);
+    box-shadow:
+      0 0 0 1px #3b82f6,
+      0 8px 24px rgba(59, 130, 246, 0.08);
     background: linear-gradient(180deg, var(--ar-blue-100) 0%, #ffffff 100%);
   }
 

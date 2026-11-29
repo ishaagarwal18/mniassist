@@ -62,7 +62,9 @@ export function stateOf(
         <div class="st st--error" role="alert">
           <ar-icon name="alert" [size]="20" />
           <p class="st__title">{{ errorTitle() || 'Couldn’t load ' + what() + '.' }}</p>
-          <p class="st__hint">Check your connection, then try again. Nothing you saved has been lost.</p>
+          <p class="st__hint">
+            Check your connection, then try again. Nothing you saved has been lost.
+          </p>
           <button type="button" class="st__retry" (click)="doRetry()">Try again</button>
         </div>
       }
@@ -93,7 +95,7 @@ export function stateOf(
       min-height: 160px;
       padding: 28px 16px;
       text-align: center;
-      font: 400 14px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-md)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .st--loading {
@@ -123,7 +125,7 @@ export function stateOf(
     }
     .st__title {
       margin: 0;
-      font: 600 15px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .st__hint {
@@ -144,7 +146,7 @@ export function stateOf(
       border-radius: var(--ar-radius-control);
       background: var(--ar-white);
       color: var(--ar-ink-900);
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       cursor: pointer;
     }
     .st__retry:hover {

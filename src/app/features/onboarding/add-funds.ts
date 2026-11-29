@@ -130,7 +130,8 @@ interface WalletView {
           </label>
         } @else if (gatewaysLoaded() && gateways().length === 0) {
           <p class="af__note" role="note">
-            Online payment is not set up yet, so the wallet cannot be topped up. A platform administrator turns on Razorpay or PayU under Platform › Payment gateways.
+            Online payment is not set up yet, so the wallet cannot be topped up. A platform
+            administrator turns on Razorpay or PayU under Platform › Payment gateways.
           </p>
         }
 

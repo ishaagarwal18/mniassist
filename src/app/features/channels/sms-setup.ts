@@ -116,8 +116,10 @@ const PROVIDERS: { value: SmsProvider; label: string; note: string }[] = [
           Choose who sends your SMS, then enter the 6-character header registered on DLT (for
           example MNIAUT) and that provider's API details.
           @if (channel(); as c) {
-            Current: <strong translate="no">{{ c.senderId === 'PENDNG' ? 'not set' : c.senderId }}</strong>
-            through <strong translate="no">{{ providerLabel(c.provider) }}</strong>.
+            Current:
+            <strong translate="no">{{ c.senderId === 'PENDNG' ? 'not set' : c.senderId }}</strong>
+            through <strong translate="no">{{ providerLabel(c.provider) }}</strong
+            >.
           }
         </p>
         @if (channel()?.setupProblem; as problem) {
@@ -137,8 +139,8 @@ const PROVIDERS: { value: SmsProvider; label: string; note: string }[] = [
                   ><strong translate="no">{{ p.label }}</strong>
                   @if (p.value === exotel) {
                     <span class="sms-provider__tag">Default</span>
-                  }</span
-                >
+                  }
+                </span>
                 <span class="wp__sub">{{ p.note }}</span>
               </span>
             </label>
@@ -434,7 +436,12 @@ export class ArSmsSetup implements OnInit {
   );
   protected readonly templateProblem = computed(() => {
     const needsFlow = this.savedProvider() === SmsProvider.Msg91;
-    if (!this.name().trim() || !this.dltId() || (needsFlow && !this.flowId()) || !this.content().trim()) {
+    if (
+      !this.name().trim() ||
+      !this.dltId() ||
+      (needsFlow && !this.flowId()) ||
+      !this.content().trim()
+    ) {
       return needsFlow
         ? 'Fill in the name, DLT template ID, flow ID and body.'
         : 'Fill in the name, DLT template ID and body.';
@@ -505,7 +512,10 @@ export class ArSmsSetup implements OnInit {
       );
       this.authKey.set('');
       this.apiToken.set('');
-      this.toasts.success(`SMS will be sent through ${this.providerLabel(this.provider())}.`, 'SMS');
+      this.toasts.success(
+        `SMS will be sent through ${this.providerLabel(this.provider())}.`,
+        'SMS',
+      );
     });
   }
 

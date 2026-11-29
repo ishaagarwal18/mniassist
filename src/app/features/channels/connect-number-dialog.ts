@@ -35,10 +35,7 @@ const STEP_LABEL: Record<OnboardingStep, string> = {
   [OnboardingStep.StarterTemplatesSubmitted]: 'Submit the starter templates',
 };
 
-const PROVIDER_LABELS: readonly string[] = [
-  'WhatsApp with Facebook',
-  'Existing Cloud API account',
-];
+const PROVIDER_LABELS: readonly string[] = ['WhatsApp with Facebook', 'Existing Cloud API account'];
 
 /**
  * The "connect a number" entry point: Meta's embedded signup, or attaching an account that is
@@ -546,5 +543,4 @@ export class ArConnectNumberDialog implements OnInit {
     if (s) this.metaSession.set({ ...s, error: message ?? fallback });
     else this.toasts.warning(message ?? fallback, 'Connect a number');
   }
-
 }

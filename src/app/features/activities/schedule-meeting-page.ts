@@ -28,7 +28,8 @@ import { ArIcon } from '../../ui';
         <div class="smp-header__left">
           <h1 class="smp-title">Schedule a Meeting</h1>
           <p class="smp-desc">
-            Coordinate meeting details, invite colleagues and external guests, link CRM deals, and set automated reminders.
+            Coordinate meeting details, invite colleagues and external guests, link CRM deals, and
+            set automated reminders.
           </p>
         </div>
       </header>

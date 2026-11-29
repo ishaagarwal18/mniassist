@@ -49,7 +49,10 @@ export const RELEASES: Release[] = [
         text: 'GSTR-3B: import your GSTR-2B, match it to supplier bills and see the input credit you can claim.',
         route: '/finance/gst-compliance',
       },
-      { text: 'Clearer menu icons, and meeting times shown on the meetings list.', route: '/meetings' },
+      {
+        text: 'Clearer menu icons, and meeting times shown on the meetings list.',
+        route: '/meetings',
+      },
     ],
   },
   {
@@ -61,7 +64,9 @@ export const RELEASES: Release[] = [
         route: '/settings/pick-lists',
       },
       { text: 'Sample and demo figures are gone: every screen shows your own records.' },
-      { text: 'When your session runs out you are taken to sign in, instead of a page that stops working.' },
+      {
+        text: 'When your session runs out you are taken to sign in, instead of a page that stops working.',
+      },
     ],
   },
   {
@@ -99,7 +104,10 @@ export const RELEASES: Release[] = [
         text: 'Fault-code library and machine QR stickers: a customer scans the machine and the breakdown ticket arrives with it already identified.',
         route: '/documents/fault-codes',
       },
-      { text: 'Breakdown tickets escalate on their own when nobody acts on them.', route: '/helpdesk' },
+      {
+        text: 'Breakdown tickets escalate on their own when nobody acts on them.',
+        route: '/helpdesk',
+      },
       {
         text: 'Obsolescence radar: see which installed parts are being phased out, and tell the customers who have them by WhatsApp or email.',
         route: '/obsolescence',
@@ -118,7 +126,10 @@ export const RELEASES: Release[] = [
         text: 'Cross-references: map other brands’ part numbers to yours; corrections made in review are remembered.',
         route: '/quotations/cross-references',
       },
-      { text: 'Every issued quotation is kept as a revision, and any two revisions can be compared.', route: '/quotations' },
+      {
+        text: 'Every issued quotation is kept as a revision, and any two revisions can be compared.',
+        route: '/quotations',
+      },
     ],
   },
   {

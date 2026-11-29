@@ -12,8 +12,8 @@ import { RouterLink } from '@angular/router';
       <p class="faq__eyebrow">FAQ</p>
       <h2 class="faq__title">Frequently asked <span>questions</span></h2>
       <p class="faq__lede">
-        Straight answers on pricing, WhatsApp numbers, invoices and data, before you buy. Nothing here
-        is a promise the product doesn't keep today.
+        Straight answers on pricing, WhatsApp numbers, invoices and data, before you buy. Nothing
+        here is a promise the product doesn't keep today.
       </p>
     </header>
 
@@ -34,8 +34,15 @@ import { RouterLink } from '@angular/router';
               <span class="faq__chev" aria-hidden="true"></span>
             </button>
           </h3>
-          <div class="faq__a" role="region" [id]="'faq-a-' + i" [attr.aria-labelledby]="'faq-q-' + i">
-            <div><p>{{ q.a }}</p></div>
+          <div
+            class="faq__a"
+            role="region"
+            [id]="'faq-a-' + i"
+            [attr.aria-labelledby]="'faq-q-' + i"
+          >
+            <div>
+              <p>{{ q.a }}</p>
+            </div>
           </div>
         </li>
       }
@@ -152,7 +159,9 @@ import { RouterLink } from '@angular/router';
       color: #fff;
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
       text-decoration: none;
-      transition: transform 200ms ease, background 200ms ease;
+      transition:
+        transform 200ms ease,
+        background 200ms ease;
     }
     .faq__card-btn:hover {
       transform: translateY(-1px);
@@ -255,7 +264,9 @@ import { RouterLink } from '@angular/router';
       border-radius: 2px;
       background: #344054;
       transform: translate(-50%, -50%);
-      transition: transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1), background 240ms ease;
+      transition:
+        transform 300ms cubic-bezier(0.2, 0.8, 0.2, 1),
+        background 240ms ease;
     }
     .faq__chev::after {
       transform: translate(-50%, -50%) rotate(90deg);

@@ -238,7 +238,9 @@
   gap: 12px;
 }
 @include bp.small {
-  .sched__row { grid-template-columns: minmax(0, 1fr); }
+  .sched__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .sched__days {

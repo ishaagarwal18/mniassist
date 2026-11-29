@@ -476,7 +476,9 @@ import { ArGrid } from '../../../ui/grid';
         gap: 1rem;
       }
       @include bp.small {
-        .grid-details { grid-template-columns: minmax(0, 1fr); }
+        .grid-details {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
 
       .info-card {
@@ -542,7 +544,9 @@ import { ArGrid } from '../../../ui/grid';
         gap: 0.75rem;
       }
       @include bp.small {
-        .form-grid { grid-template-columns: minmax(0, 1fr); }
+        .form-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
 
       .form-group {

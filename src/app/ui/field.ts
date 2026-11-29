@@ -30,7 +30,7 @@ import { ArIcon } from './icon';
       gap: 6px;
     }
     .ar-field__label {
-      font: 500 11.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .ar-field__control {
@@ -45,7 +45,7 @@ import { ArIcon } from './icon';
       border-radius: var(--ar-radius-control);
     }
     .ar-field__value {
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .ar-field__value--empty {
@@ -55,7 +55,7 @@ import { ArIcon } from './icon';
       color: var(--ar-ink-400);
     }
     .ar-field__hint {
-      font: 400 11px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
       line-height: 1.4;
     }

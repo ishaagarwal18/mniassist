@@ -274,7 +274,9 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       }
                     </select>
                   </span>
-                  <span role="cell" data-label="Taxable" class="pf__cell-value">{{ inr(lineTaxable(l)) }}</span>
+                  <span role="cell" data-label="Taxable" class="pf__cell-value">{{
+                    inr(lineTaxable(l))
+                  }}</span>
                   <span role="cell">
                     <button
                       type="button"

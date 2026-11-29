@@ -82,7 +82,9 @@ import { OUTCOME_CHOICES, OUTCOME_LABEL, callHeadline, outcomeToOffer } from './
       gap: 6px;
     }
     @include bp.small {
-      .co__choices { grid-template-columns: minmax(0, 1fr); }
+      .co__choices {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
     .co__choices legend {
       grid-column: 1 / -1;

@@ -456,7 +456,9 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
         gap: 12px;
       }
       @include bp.small {
-        .form-grid { grid-template-columns: minmax(0, 1fr); }
+        .form-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
 
       .full-width {

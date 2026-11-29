@@ -56,9 +56,9 @@ import { ArButton, ArCard } from '../../ui';
       <ar-card heading="SMS">
         <div class="am__body">
           <p class="am__hint">
-            Register a reminder template with DLT and add it under Channels › SMS (Exotel or MSG91), then choose it
-            here. Its variables are filled in order: the person's name, then the task or meeting
-            title, then when it is due or starts, then the link or place.
+            Register a reminder template with DLT and add it under Channels › SMS (Exotel or MSG91),
+            then choose it here. Its variables are filled in order: the person's name, then the task
+            or meeting title, then when it is due or starts, then the link or place.
           </p>
           <label class="ar-field" for="am-sms">
             <span class="ar-field__label">SMS template for reminders and shares</span>

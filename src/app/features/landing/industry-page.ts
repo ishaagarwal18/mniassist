@@ -255,7 +255,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     :host {
       display: block;
       width: 100%;
-      color: #0F172A;
+      color: #0f172a;
       font-family: var(--ar-font-sans, system-ui, -apple-system, sans-serif);
       -webkit-font-smoothing: antialiased;
     }
@@ -279,7 +279,12 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       left: 10%;
       width: 460px;
       height: 280px;
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, rgba(13, 148, 136, 0.08) 50%, transparent 70%);
+      background: radial-gradient(
+        circle,
+        rgba(37, 99, 235, 0.12) 0%,
+        rgba(13, 148, 136, 0.08) 50%,
+        transparent 70%
+      );
       filter: blur(50px);
       pointer-events: none;
       z-index: 0;
@@ -295,7 +300,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       border-radius: 9999px;
       background: var(--ar-blue-100);
       border: 1px solid rgba(37, 99, 235, 0.25);
-      color: #2563EB;
+      color: #2563eb;
       font-size: var(--ar-fs-xs);
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -304,7 +309,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     }
 
     .ip-hero__badge-icon {
-      color: #2563EB;
+      color: #2563eb;
       width: 13px;
       height: 13px;
     }
@@ -317,7 +322,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       line-height: 1.2;
       font-weight: 800;
       letter-spacing: -0.025em;
-      color: #0F172A;
+      color: #0f172a;
       max-width: 28ch;
       text-wrap: balance;
     }
@@ -356,18 +361,18 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       width: 4px;
       height: 22px;
       border-radius: 2px;
-      background: linear-gradient(180deg, #2563EB 0%, #0D9488 100%);
+      background: linear-gradient(180deg, #2563eb 0%, #0d9488 100%);
     }
 
     .ip-block__bar--teal {
-      background: linear-gradient(180deg, #0D9488 0%, #2DD4BF 100%);
+      background: linear-gradient(180deg, #0d9488 0%, #2dd4bf 100%);
     }
 
     .ip-block__title {
       margin: 0;
       font-size: 22px;
       font-weight: 700;
-      color: #0F172A;
+      color: #0f172a;
       letter-spacing: -0.01em;
     }
 
@@ -394,21 +399,21 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     }
 
     .ip-problem-card--0 {
-      background: #FFF1F2;
+      background: #fff1f2;
       border-color: rgba(244, 63, 94, 0.18);
     }
     .ip-problem-card--0 .ip-problem-card__icon-box {
-      background: #FFE4E6;
-      color: #E11D48;
+      background: #ffe4e6;
+      color: #e11d48;
     }
 
     .ip-problem-card--1 {
-      background: #FFFBEB;
+      background: #fffbeb;
       border-color: rgba(245, 158, 11, 0.22);
     }
     .ip-problem-card--1 .ip-problem-card__icon-box {
-      background: #FEF3C7;
-      color: #D97706;
+      background: #fef3c7;
+      color: #d97706;
     }
 
     .ip-problem-card--2 {
@@ -417,7 +422,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     }
     .ip-problem-card--2 .ip-problem-card__icon-box {
       background: var(--ar-blue-100);
-      color: #2563EB;
+      color: #2563eb;
     }
 
     .ip-problem-card__icon-box {
@@ -451,7 +456,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     }
 
     .ip-use-card {
-      background: #FFFFFF;
+      background: #ffffff;
       border: 1px solid var(--ar-line-200);
       border-radius: 14px;
       padding: 24px 22px;
@@ -473,7 +478,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       height: 42px;
       border-radius: 10px;
       background: var(--ar-blue-100);
-      color: #2563EB;
+      color: #2563eb;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -494,7 +499,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       margin: 0 0 8px;
       font-size: var(--ar-fs-lg);
       font-weight: 700;
-      color: #0F172A;
+      color: #0f172a;
     }
 
     .ip-use-card__text {
@@ -550,16 +555,16 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       gap: 6px;
       padding: 6px 14px;
       border-radius: 9999px;
-      background: #FFFFFF;
+      background: #ffffff;
       border: 1px solid var(--ar-line-300);
       font-size: var(--ar-fs-sm);
       font-weight: 600;
-      color: #1E293B;
+      color: #1e293b;
       box-shadow: 0 2px 4px rgba(15, 23, 42, 0.03);
     }
 
     .ip-chip-icon {
-      color: #0D9488;
+      color: #0d9488;
       width: 14px;
       height: 14px;
     }
@@ -578,8 +583,8 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      background: #2563EB;
-      color: #FFFFFF;
+      background: #2563eb;
+      color: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -595,7 +600,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       margin: 0;
       font-size: var(--ar-fs-md);
       font-weight: 500;
-      color: #1E3A8A;
+      color: #1e3a8a;
       line-height: 1.5;
     }
 
@@ -603,10 +608,10 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     .ip-pitch-banner {
       position: relative;
       margin-top: 48px;
-      background: linear-gradient(140deg, #0B1B32 0%, #172554 50%, #1E3A8A 100%);
+      background: linear-gradient(140deg, #0b1b32 0%, #172554 50%, #1e3a8a 100%);
       border-radius: 18px;
       padding: 36px 32px;
-      color: #FFFFFF;
+      color: #ffffff;
       overflow: hidden;
       box-shadow: 0 16px 36px -8px rgba(11, 27, 50, 0.25);
     }
@@ -635,7 +640,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       font-size: 22px;
       font-weight: 700;
       line-height: 1.35;
-      color: #FFFFFF;
+      color: #ffffff;
       max-width: 48ch;
     }
 
@@ -671,33 +676,33 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     }
 
     .ip-btn--primary {
-      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.15);
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
     }
 
     .ip-btn--primary:hover {
-      background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
       box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
       transform: translateY(-2px);
     }
 
     .ip-btn--secondary {
-      background: #FFFFFF;
-      color: #0F172A;
+      background: #ffffff;
+      color: #0f172a;
       border: 1px solid var(--ar-line-300);
     }
 
     .ip-btn--secondary:hover {
       background: var(--ar-bg-50);
-      border-color: #94A3B8;
+      border-color: #94a3b8;
       transform: translateY(-2px);
     }
 
     .ip-btn--ghost-white {
       background: rgba(255, 255, 255, 0.08);
-      color: #FFFFFF;
+      color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
@@ -717,7 +722,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       line-height: 1.8;
     }
     .ip-list__items a {
-      color: #2563EB;
+      color: #2563eb;
       font-weight: 600;
       text-decoration: none;
     }
@@ -758,14 +763,18 @@ export class ArIndustryPage {
 
   protected getProblemIcon(problem: string, index: number): IconName {
     const text = problem.toLowerCase();
-    if (text.includes('spreadsheet') || text.includes('calendar') || text.includes('dates')) return 'clock';
+    if (text.includes('spreadsheet') || text.includes('calendar') || text.includes('dates'))
+      return 'clock';
     if (text.includes('manual') || text.includes('document')) return 'document';
     if (text.includes('hold') || text.includes('wait') || text.includes('delay')) return 'clock';
-    if (text.includes('price') || text.includes('invoice') || text.includes('overdue')) return 'billing';
+    if (text.includes('price') || text.includes('invoice') || text.includes('overdue'))
+      return 'billing';
     if (text.includes('renewal') || text.includes('amc')) return 'amc-renewals';
-    if (text.includes('service') || text.includes('model') || text.includes('serial')) return 'helpdesk';
+    if (text.includes('service') || text.includes('model') || text.includes('serial'))
+      return 'helpdesk';
     if (text.includes('dealer') || text.includes('stock')) return 'stock';
-    if (text.includes('enquir') || text.includes('quote') || text.includes('lead')) return 'enquiry';
+    if (text.includes('enquir') || text.includes('quote') || text.includes('lead'))
+      return 'enquiry';
     const icons: IconName[] = ['alert', 'clock', 'amc-renewals'];
     return icons[index % icons.length];
   }

@@ -127,7 +127,9 @@ import { qcChip } from './grn-labels';
                     <b class="ar-mono">{{ r.partNumber }}</b>
                     <span class="pf__sub">{{ r.description }}</span>
                   </span>
-                  <span role="cell" data-label="Received" class="pf__cell-value">{{ r.received }} {{ r.unit }}</span>
+                  <span role="cell" data-label="Received" class="pf__cell-value"
+                    >{{ r.received }} {{ r.unit }}</span
+                  >
                   <span role="cell" data-label="Accepted">
                     <input
                       class="ar-field__input pf__num"

@@ -99,7 +99,16 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
               title="Close (Esc)"
               (click)="close.emit()"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <line x1="18" y1="6" x2="6" y2="18"></line>
                 <line x1="6" y1="6" x2="18" y2="18"></line>
               </svg>
@@ -115,7 +124,16 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
               <h2 class="dh__title">{{ d.title }}</h2>
               <div class="dh__meta">
                 <span class="dh__contact">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    width="13"
+                    height="13"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                     <circle cx="12" cy="7" r="4"></circle>
                   </svg>
@@ -124,7 +142,16 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                 @if (d.company) {
                   <span class="dh__dot">·</span>
                   <span class="dh__co">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg
+                      width="13"
+                      height="13"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
                       <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
                       <path d="M9 22v-4h6v4"></path>
                       <path d="M8 6h.01"></path>
@@ -139,7 +166,11 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                 }
                 @if (d.renewalOf; as r) {
                   <span class="dh__dot">·</span>
-                  <a class="dh__renewal" routerLink="/installed-base" title="Open the installed base">
+                  <a
+                    class="dh__renewal"
+                    routerLink="/installed-base"
+                    title="Open the installed base"
+                  >
                     <span class="renewal-tag">AMC Renewal</span>
                     <span>{{ r.description }}{{ r.serial ? ' (' + r.serial + ')' : '' }}</span>
                   </a>
@@ -151,8 +182,23 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
           <!-- Quick Action Bar -->
           <div class="dh__actions">
             @if (canUpdate()) {
-              <button ar-button type="button" variant="ghost" class="dh__act-btn" (click)="openEdit(d)">
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <button
+                ar-button
+                type="button"
+                variant="ghost"
+                class="dh__act-btn"
+                (click)="openEdit(d)"
+              >
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                   <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                 </svg>
@@ -168,7 +214,16 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                 [queryParams]="{ enquiry: d.id }"
                 title="Register this deal with OEM for price protection"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                 </svg>
                 Register deal
@@ -181,7 +236,16 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                 [queryParams]="{ enquiry: d.id }"
                 title="Request OEM Special Price Agreement (SPA)"
               >
-                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg
+                  width="14"
+                  height="14"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <line x1="12" y1="1" x2="12" y2="23"></line>
                   <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
                 </svg>
@@ -197,9 +261,20 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                 title="Permanently remove enquiry"
                 (click)="deleteEnquiry(d)"
               >
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <polyline points="3 6 5 6 21 6"></polyline>
-                  <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                  <path
+                    d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"
+                  ></path>
                 </svg>
                 Delete
               </button>
@@ -210,7 +285,16 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
           <div class="summary-cards">
             <div class="summary-card summary-card--stage">
               <div class="summary-card__icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
                 </svg>
               </div>
@@ -222,33 +306,64 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
             <div class="summary-card summary-card--value">
               <div class="summary-card__icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <line x1="12" y1="1" x2="12" y2="23"></line>
                   <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
                 </svg>
               </div>
               <div class="summary-card__body">
                 <span class="summary-card__k">EXPECTED VALUE</span>
-                <span class="summary-card__v summary-card__v--val ar-mono">{{ value(d.valueInPaise) }}</span>
+                <span class="summary-card__v summary-card__v--val ar-mono">{{
+                  value(d.valueInPaise)
+                }}</span>
               </div>
             </div>
 
             <div class="summary-card summary-card--time">
               <div class="summary-card__icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <circle cx="12" cy="12" r="10"></circle>
                   <polyline points="12 6 12 12 16 14"></polyline>
                 </svg>
               </div>
               <div class="summary-card__body">
                 <span class="summary-card__k">TIME IN STAGE</span>
-                <span class="summary-card__v">{{ d.daysInStage }} {{ d.daysInStage === 1 ? 'day' : 'days' }}</span>
+                <span class="summary-card__v"
+                  >{{ d.daysInStage }} {{ d.daysInStage === 1 ? 'day' : 'days' }}</span
+                >
               </div>
             </div>
 
             <div class="summary-card summary-card--owner">
               <div class="summary-card__icon" aria-hidden="true">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
                   <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                   <circle cx="12" cy="7" r="4"></circle>
                 </svg>
@@ -405,8 +520,19 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
             <div class="next-action-card">
               <div class="next-action-card__badge-row">
                 <span class="rec-badge">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <polygon
+                      points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+                    ></polygon>
                   </svg>
                   RECOMMENDED NEXT ACTION
                 </span>
@@ -443,7 +569,9 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                 <div class="lostbox">
                   <div class="lostbox__header">
                     <span class="lostbox__title">Record Reason for Loss</span>
-                    <span class="lostbox__sub">Helps pipeline analytics understand win/loss rates.</span>
+                    <span class="lostbox__sub"
+                      >Helps pipeline analytics understand win/loss rates.</span
+                    >
                   </div>
                   <label class="ar-field">
                     <span class="ar-field__label">Why was it lost?</span>
@@ -460,7 +588,8 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                   @if (lostCat() === LostCategory.LostToCompetitor && brands().length) {
                     <label class="ar-field">
                       <span class="ar-field__label"
-                        >Which competitor brand won? <span class="ar-field__opt">(optional)</span></span
+                        >Which competitor brand won?
+                        <span class="ar-field__opt">(optional)</span></span
                       >
                       <select
                         class="ar-field__input"
@@ -500,7 +629,16 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
           <!-- Move to Pipeline Section -->
           <div class="pipeline-move-card">
             <span class="pipeline-move-card__label">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg
+                width="14"
+                height="14"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
                 <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
                 <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
               </svg>
@@ -522,7 +660,16 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                 <div class="sec-card__header">
                   <div class="sec-card__title-wrap">
                     <div class="sec-card__icon" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                         <polyline points="14 2 14 8 20 8"></polyline>
                         <line x1="16" y1="13" x2="8" y2="13"></line>
@@ -534,7 +681,16 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                   </div>
                   @if (canUpdate()) {
                     <button type="button" class="action-link" (click)="openEdit(d)">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                         <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                       </svg>
@@ -550,7 +706,16 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                 } @else {
                   <div class="empty-state">
                     <div class="empty-state__icon">
-                      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <svg
+                        width="22"
+                        height="22"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
                         <circle cx="12" cy="12" r="10"></circle>
                         <line x1="12" y1="8" x2="12" y2="12"></line>
                         <line x1="12" y1="16" x2="12.01" y2="16"></line>
@@ -558,7 +723,13 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                     </div>
                     <p class="empty-state__msg">No detailed technical requirements recorded yet.</p>
                     @if (canUpdate()) {
-                      <button ar-button type="button" variant="ghost" class="empty-state__btn" (click)="openEdit(d)">
+                      <button
+                        ar-button
+                        type="button"
+                        variant="ghost"
+                        class="empty-state__btn"
+                        (click)="openEdit(d)"
+                      >
                         + Add Requirements
                       </button>
                     }
@@ -572,7 +743,16 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                   <div class="sec-card__header">
                     <div class="sec-card__title-wrap">
                       <div class="sec-card__icon sec-card__icon--score" aria-hidden="true">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
                           <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
                           <polyline points="22 4 12 14.01 9 11.01"></polyline>
                         </svg>
@@ -585,7 +765,13 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                       [class.score-status-badge--warm]="d.band === 'warm'"
                       [class.score-status-badge--cold]="d.band === 'cold'"
                     >
-                      {{ d.band === 'hot' ? '🔥 High Conversion Likelihood' : d.band === 'warm' ? '⚡ Moderate Win Rate' : '❄️ Low Closing Probability' }}
+                      {{
+                        d.band === 'hot'
+                          ? '🔥 High Conversion Likelihood'
+                          : d.band === 'warm'
+                            ? '⚡ Moderate Win Rate'
+                            : '❄️ Low Closing Probability'
+                      }}
                     </span>
                   </div>
 
@@ -615,20 +801,31 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                           [attr.stroke-dashoffset]="scoreDashOffset(d.score)"
                           transform="rotate(-90 44 44)"
                         />
-                        <text x="44" y="42" text-anchor="middle" class="score-dial__val">{{ d.score }}</text>
-                        <text x="44" y="56" text-anchor="middle" class="score-dial__denom">/100</text>
+                        <text x="44" y="42" text-anchor="middle" class="score-dial__val">
+                          {{ d.score }}
+                        </text>
+                        <text x="44" y="56" text-anchor="middle" class="score-dial__denom">
+                          /100
+                        </text>
                       </svg>
                     </div>
 
                     <div class="score-hero__summary">
                       <div class="score-hero__label">PREDICTIVE CONVERSION SCORE</div>
                       <p class="score-hero__desc">
-                        Points are dynamically calculated from RFQ completeness, account verification, engagement velocity, and pricing fit.
+                        Points are dynamically calculated from RFQ completeness, account
+                        verification, engagement velocity, and pricing fit.
                       </p>
                       <div class="score-hero__legend">
-                        <span class="legend-item"><span class="legend-dot legend-dot--hot"></span> Hot (≥75)</span>
-                        <span class="legend-item"><span class="legend-dot legend-dot--warm"></span> Warm (40–74)</span>
-                        <span class="legend-item"><span class="legend-dot legend-dot--cold"></span> Cold (&lt;40)</span>
+                        <span class="legend-item"
+                          ><span class="legend-dot legend-dot--hot"></span> Hot (≥75)</span
+                        >
+                        <span class="legend-item"
+                          ><span class="legend-dot legend-dot--warm"></span> Warm (40–74)</span
+                        >
+                        <span class="legend-item"
+                          ><span class="legend-dot legend-dot--cold"></span> Cold (&lt;40)</span
+                        >
                       </div>
                     </div>
                   </div>
@@ -645,11 +842,15 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                           </div>
                           @if (f.max > 0) {
                             <div class="score-factor-row__bar">
-                              <span [style.width.%]="factorPercent(f.points, f.max)" [class.score-bar-neg]="f.points < 0"></span>
+                              <span
+                                [style.width.%]="factorPercent(f.points, f.max)"
+                                [class.score-bar-neg]="f.points < 0"
+                              ></span>
                             </div>
                           }
                           <div class="score-factor-row__pts ar-mono" [class.pts-neg]="f.points < 0">
-                            {{ f.points > 0 ? '+' : '' }}{{ f.points }}{{ f.max ? ' / ' + f.max : '' }}
+                            {{ f.points > 0 ? '+' : '' }}{{ f.points
+                            }}{{ f.max ? ' / ' + f.max : '' }}
                           </div>
                         </li>
                       }
@@ -663,18 +864,38 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                 <div class="sec-card__header">
                   <div class="sec-card__title-wrap">
                     <div class="sec-card__icon" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
                         <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
                         <line x1="3" y1="9" x2="21" y2="9"></line>
                         <line x1="9" y1="21" x2="9" y2="9"></line>
                       </svg>
                     </div>
                     <h3 class="sec-card__title">RFQ Specifications</h3>
-                    <span class="rfq-badge">{{ filled(d) }} of 9 filled ({{ rfqPercent(d) }}%)</span>
+                    <span class="rfq-badge"
+                      >{{ filled(d) }} of 9 filled ({{ rfqPercent(d) }}%)</span
+                    >
                   </div>
                   @if (canUpdate()) {
                     <button type="button" class="action-link" (click)="openEdit(d)">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
                         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
                         <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
                       </svg>
@@ -693,7 +914,10 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                   @for (f of profileFields; track f.key) {
                     <div class="rfq-grid__item">
                       <dt class="rfq-grid__label">{{ f.label }}</dt>
-                      <dd class="rfq-grid__val" [class.rfq-grid__val--missing]="!d.attributes?.[f.key]">
+                      <dd
+                        class="rfq-grid__val"
+                        [class.rfq-grid__val--missing]="!d.attributes?.[f.key]"
+                      >
                         @if (d.attributes?.[f.key]) {
                           {{ d.attributes?.[f.key] }}
                         } @else {
@@ -721,7 +945,16 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                   <div class="sec-card__header">
                     <div class="sec-card__title-wrap">
                       <div class="sec-card__icon" aria-hidden="true">
-                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg
+                          width="15"
+                          height="15"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
                           <polyline points="4 7 4 4 20 4 20 7"></polyline>
                           <line x1="9" y1="20" x2="15" y2="20"></line>
                           <line x1="12" y1="4" x2="12" y2="20"></line>
@@ -746,7 +979,16 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                 <div class="sec-card__header">
                   <div class="sec-card__title-wrap">
                     <div class="sec-card__icon" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
                         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                         <polyline points="14 2 14 8 20 8"></polyline>
                         <line x1="12" y1="18" x2="12" y2="12"></line>
@@ -766,7 +1008,16 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                       routerLink="/quotations/new"
                       [queryParams]="{ enquiry: d.id }"
                     >
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                      <svg
+                        width="12"
+                        height="12"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2.5"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
                         <line x1="12" y1="5" x2="12" y2="19"></line>
                         <line x1="5" y1="12" x2="19" y2="12"></line>
                       </svg>
@@ -780,8 +1031,19 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                     <div class="quote-card">
                       <div class="quote-card__left">
                         <div class="quote-card__icon" aria-hidden="true">
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                          <svg
+                            width="14"
+                            height="14"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                          >
+                            <path
+                              d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                            ></path>
                             <polyline points="14 2 14 8 20 8"></polyline>
                           </svg>
                         </div>
@@ -809,7 +1071,9 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                     </div>
                   } @empty {
                     <div class="empty-state">
-                      <p class="empty-state__msg">No formal quotation generated for this enquiry yet.</p>
+                      <p class="empty-state__msg">
+                        No formal quotation generated for this enquiry yet.
+                      </p>
                       @if (canUpdate()) {
                         <a
                           ar-button
@@ -833,8 +1097,19 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                 <div class="sec-card__header">
                   <div class="sec-card__title-wrap">
                     <div class="sec-card__icon" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
+                        <path
+                          d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                        ></path>
                       </svg>
                     </div>
                     <h3 class="sec-card__title">Add Internal Note</h3>
@@ -849,7 +1124,9 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                     (input)="noteText.set($any($event.target).value)"
                   ></textarea>
                   <div class="note-box__footer">
-                    <span class="note-hint">Enter keeps formatting. Notes are visible across your team.</span>
+                    <span class="note-hint"
+                      >Enter keeps formatting. Notes are visible across your team.</span
+                    >
                     <button
                       ar-button
                       type="button"
@@ -873,7 +1150,16 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                 <div class="sec-card__header">
                   <div class="sec-card__title-wrap">
                     <div class="sec-card__icon" aria-hidden="true">
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <svg
+                        width="15"
+                        height="15"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      >
                         <circle cx="12" cy="12" r="10"></circle>
                         <polyline points="12 6 12 12 14 14"></polyline>
                       </svg>
@@ -901,7 +1187,9 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
                     </li>
                   } @empty {
                     <li class="empty-state">
-                      <p class="empty-state__msg">No timeline events recorded on this enquiry yet.</p>
+                      <p class="empty-state__msg">
+                        No timeline events recorded on this enquiry yet.
+                      </p>
                     </li>
                   }
                 </ol>
@@ -945,24 +1233,31 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
   styles: `
     @use 'breakpoints' as bp;
     :host {
-      --primary: #2563EB;
-      --primary-dark: #1D4ED8;
-      --navy: #101B30;
-      --background: #F5F7FC;
-      --surface: #FFFFFF;
-      --soft-blue: #EFF6FF;
-      --lavender: #F5F3FF;
-      --teal: #0D9488;
-      --orange: #F59E0B;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --navy: #101b30;
+      --background: #f5f7fc;
+      --surface: #ffffff;
+      --soft-blue: #eff6ff;
+      --lavender: #f5f3ff;
+      --teal: #0d9488;
+      --orange: #f59e0b;
       --text-primary: #172033;
-      --text-secondary: #64748B;
-      --border: #E6EAF2;
+      --text-secondary: #64748b;
+      --border: #e6eaf2;
 
       position: fixed;
       inset: 0;
       z-index: 960;
       display: block;
-      font-family: var(--ar-font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
+      font-family: var(
+        --ar-font-sans,
+        -apple-system,
+        BlinkMacSystemFont,
+        'Segoe UI',
+        Roboto,
+        sans-serif
+      );
     }
 
     /* Scrim Backdrop */
@@ -975,8 +1270,12 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     @keyframes fadeInScrim {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
     }
 
     /* Drawer Shell */
@@ -997,8 +1296,12 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     @keyframes slideInRight {
-      from { transform: translateX(100%); }
-      to { transform: translateX(0); }
+      from {
+        transform: translateX(100%);
+      }
+      to {
+        transform: translateX(0);
+      }
     }
 
     /* Sticky Drawer Header */
@@ -1070,21 +1373,21 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .temp-pill--hot {
-      background: #ECFDF5;
-      border-color: #A7F3D0;
-      color: #065F46;
+      background: #ecfdf5;
+      border-color: #a7f3d0;
+      color: #065f46;
     }
 
     .temp-pill--warm {
-      background: #FFFBEB;
-      border-color: #FDE68A;
-      color: #92400E;
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
     }
 
     .temp-pill--cold {
       background: var(--ar-blue-100);
       border-color: var(--ar-blue-200);
-      color: #1E40AF;
+      color: #1e40af;
     }
 
     .temp-pill__score {
@@ -1125,8 +1428,8 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #3B82F6 0%, #1D4ED8 100%);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+      color: #ffffff;
       font-size: var(--ar-fs-lg);
       font-weight: 700;
       display: flex;
@@ -1169,7 +1472,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .dh__dot {
-      color: #94A3B8;
+      color: #94a3b8;
     }
 
     .dh__renewal {
@@ -1186,8 +1489,8 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .renewal-tag {
-      background: #CCFBF1;
-      color: #0F766E;
+      background: #ccfbf1;
+      color: #0f766e;
       font-weight: 600;
       font-size: var(--ar-fs-xs);
       padding: 1px 6px;
@@ -1230,7 +1533,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       align-items: center;
       gap: 5px;
       font-size: var(--ar-fs-sm);
-      color: #DC2626;
+      color: #dc2626;
       border: 1px solid transparent;
       padding: 4px 8px;
       border-radius: 6px;
@@ -1238,8 +1541,8 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       cursor: pointer;
 
       &:hover {
-        background: #FEE2E2;
-        border-color: #FECACA;
+        background: #fee2e2;
+        border-color: #fecaca;
       }
     }
 
@@ -1262,7 +1565,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       transition: all 0.15s ease;
 
       &:hover {
-        background: #FFFFFF;
+        background: #ffffff;
         box-shadow: 0 2px 6px rgba(16, 27, 48, 0.05);
       }
     }
@@ -1271,7 +1574,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       width: 32px;
       height: 32px;
       border-radius: 8px;
-      background: #FFFFFF;
+      background: #ffffff;
       border: 1px solid var(--border);
       color: var(--primary);
       display: flex;
@@ -1280,10 +1583,18 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       flex-shrink: 0;
     }
 
-    .summary-card--stage .summary-card__icon { color: var(--primary); }
-    .summary-card--value .summary-card__icon { color: #059669; }
-    .summary-card--time .summary-card__icon { color: #D97706; }
-    .summary-card--owner .summary-card__icon { color: #7C3AED; }
+    .summary-card--stage .summary-card__icon {
+      color: var(--primary);
+    }
+    .summary-card--value .summary-card__icon {
+      color: #059669;
+    }
+    .summary-card--time .summary-card__icon {
+      color: #d97706;
+    }
+    .summary-card--owner .summary-card__icon {
+      color: #7c3aed;
+    }
 
     .summary-card__body {
       display: flex;
@@ -1351,7 +1662,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .tab-btn--active {
-      background: #FFFFFF;
+      background: #ffffff;
       color: var(--primary);
       font-weight: 600;
       box-shadow: 0 1px 3px rgba(16, 27, 48, 0.08);
@@ -1384,7 +1695,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     /* Next Action Recommendation Card */
     .next-action-card {
-      background: linear-gradient(180deg, #FFFFFF 0%, var(--ar-bg-50) 100%);
+      background: linear-gradient(180deg, #ffffff 0%, var(--ar-bg-50) 100%);
       border: 1px solid var(--ar-blue-200);
       border-left: 4px solid var(--primary);
       border-radius: 12px;
@@ -1393,9 +1704,9 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .next-action-card--lost {
-      background: #FEF2F2;
-      border-color: #FECACA;
-      border-left: 4px solid #EF4444;
+      background: #fef2f2;
+      border-color: #fecaca;
+      border-left: 4px solid #ef4444;
     }
 
     .next-action-card__badge-row {
@@ -1422,7 +1733,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       font-weight: 700;
       letter-spacing: 0.04em;
       text-transform: uppercase;
-      color: #DC2626;
+      color: #dc2626;
     }
 
     .target-stage-pill {
@@ -1465,10 +1776,10 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     .btn-loss {
       font-size: var(--ar-fs-sm);
-      color: #64748B;
+      color: #64748b;
 
       &:hover {
-        color: #DC2626;
+        color: #dc2626;
       }
     }
 
@@ -1477,7 +1788,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       padding: 14px;
       border: 1px solid var(--ar-line-200);
       border-radius: 10px;
-      background: #FFFFFF;
+      background: #ffffff;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -1486,18 +1797,18 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     .lostbox__title {
       font-size: var(--ar-fs-sm);
       font-weight: 700;
-      color: #1E293B;
+      color: #1e293b;
       display: block;
     }
 
     .lostbox__sub {
       font-size: var(--ar-fs-xs);
-      color: #64748B;
+      color: #64748b;
     }
 
     /* Pipeline Move Card */
     .pipeline-move-card {
-      background: #FFFFFF;
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 12px 16px;
@@ -1524,7 +1835,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     /* Generic Modern Card Section */
     .sec-card {
-      background: #FFFFFF;
+      background: #ffffff;
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px 20px;
@@ -1558,7 +1869,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .sec-card__icon--score {
-      background: #ECFDF5;
+      background: #ecfdf5;
       color: #059669;
     }
 
@@ -1602,7 +1913,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       margin: 0;
       font-size: var(--ar-fs-md);
       line-height: 1.6;
-      color: #1E293B;
+      color: #1e293b;
       white-space: pre-wrap;
     }
 
@@ -1620,13 +1931,13 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .empty-state__icon {
-      color: #94A3B8;
+      color: #94a3b8;
     }
 
     .empty-state__msg {
       margin: 0;
       font-size: var(--ar-fs-sm);
-      color: #64748B;
+      color: #64748b;
     }
 
     .empty-state__btn {
@@ -1637,8 +1948,8 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     /* Win Probability & Scoring Panel */
     .score-panel {
-      border-color: #D1FAE5;
-      background: linear-gradient(180deg, #FFFFFF 0%, #F9FDFB 100%);
+      border-color: #d1fae5;
+      background: linear-gradient(180deg, #ffffff 0%, #f9fdfb 100%);
     }
 
     .score-status-badge {
@@ -1649,20 +1960,20 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .score-status-badge--hot {
-      background: #ECFDF5;
-      color: #065F46;
-      border: 1px solid #A7F3D0;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
     }
 
     .score-status-badge--warm {
-      background: #FFFBEB;
-      color: #92400E;
-      border: 1px solid #FDE68A;
+      background: #fffbeb;
+      color: #92400e;
+      border: 1px solid #fde68a;
     }
 
     .score-status-badge--cold {
       background: var(--ar-blue-100);
-      color: #1E40AF;
+      color: #1e40af;
       border: 1px solid var(--ar-blue-200);
     }
 
@@ -1671,7 +1982,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       align-items: center;
       gap: 20px;
       padding: 14px 16px;
-      background: #FFFFFF;
+      background: #ffffff;
       border: 1px solid var(--ar-line-200);
       border-radius: 10px;
       margin-bottom: 16px;
@@ -1692,7 +2003,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     .score-dial__denom {
       font-size: var(--ar-fs-xs);
       font-weight: 600;
-      fill: #94A3B8;
+      fill: #94a3b8;
     }
 
     .score-hero__summary {
@@ -1720,7 +2031,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       align-items: center;
       gap: 12px;
       font-size: var(--ar-fs-xs);
-      color: #64748B;
+      color: #64748b;
     }
 
     .legend-item {
@@ -1735,16 +2046,22 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       border-radius: 50%;
     }
 
-    .legend-dot--hot { background: #10B981; }
-    .legend-dot--warm { background: #F59E0B; }
-    .legend-dot--cold { background: #3B82F6; }
+    .legend-dot--hot {
+      background: #10b981;
+    }
+    .legend-dot--warm {
+      background: #f59e0b;
+    }
+    .legend-dot--cold {
+      background: #3b82f6;
+    }
 
     .score-factors__head {
       font-size: var(--ar-fs-xs);
       font-weight: 700;
       letter-spacing: 0.03em;
       text-transform: uppercase;
-      color: #64748B;
+      color: #64748b;
       margin-bottom: 8px;
     }
 
@@ -1763,7 +2080,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       align-items: center;
       gap: 12px;
       padding: 8px 12px;
-      background: #FFFFFF;
+      background: #ffffff;
       border: 1px solid var(--ar-line-200);
       border-radius: 8px;
       font-size: var(--ar-fs-sm);
@@ -1778,13 +2095,13 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     .score-factor-row__key {
       font-weight: 600;
-      color: #1E293B;
+      color: #1e293b;
       text-transform: capitalize;
     }
 
     .score-factor-row__note {
       font-size: var(--ar-fs-xs);
-      color: #64748B;
+      color: #64748b;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -1799,13 +2116,13 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       span {
         display: block;
         height: 100%;
-        background: #10B981;
+        background: #10b981;
         border-radius: 999px;
         transition: width 0.3s ease;
       }
 
       .score-bar-neg {
-        background: #EF4444;
+        background: #ef4444;
       }
     }
 
@@ -1818,15 +2135,15 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .pts-neg {
-      color: #DC2626;
+      color: #dc2626;
     }
 
     /* RFQ Specifications Section */
     .rfq-badge {
       font-size: var(--ar-fs-xs);
       font-weight: 600;
-      color: #0F766E;
-      background: #CCFBF1;
+      color: #0f766e;
+      background: #ccfbf1;
       padding: 2.5px 8px;
       border-radius: 999px;
     }
@@ -1842,7 +2159,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     .rfq-progress-fill {
       display: block;
       height: 100%;
-      background: linear-gradient(90deg, #0D9488 0%, #10B981 100%);
+      background: linear-gradient(90deg, #0d9488 0%, #10b981 100%);
       border-radius: 999px;
       transition: width 0.3s ease;
     }
@@ -1867,7 +2184,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     .rfq-grid__label {
       font-size: var(--ar-fs-xs);
       font-weight: 600;
-      color: #64748B;
+      color: #64748b;
       text-transform: uppercase;
       letter-spacing: 0.03em;
     }
@@ -1887,7 +2204,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     .missing-tag {
       font-size: var(--ar-fs-xs);
       font-style: italic;
-      color: #94A3B8;
+      color: #94a3b8;
     }
 
     /* Quotations Sent */
@@ -1918,7 +2235,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       transition: all 0.15s ease;
 
       &:hover {
-        background: #FFFFFF;
+        background: #ffffff;
         box-shadow: 0 2px 6px rgba(16, 27, 48, 0.05);
       }
     }
@@ -2003,7 +2320,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       transition: all 0.15s ease;
 
       &:focus {
-        background: #FFFFFF;
+        background: #ffffff;
         border-color: var(--primary);
         box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
       }
@@ -2018,7 +2335,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
 
     .note-hint {
       font-size: var(--ar-fs-xs);
-      color: #64748B;
+      color: #64748b;
     }
 
     /* History Timeline */
@@ -2052,7 +2369,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       width: 14px;
       height: 14px;
       border-radius: 50%;
-      background: #FFFFFF;
+      background: #ffffff;
       border: 3px solid var(--primary);
       flex-shrink: 0;
       margin-top: 3px;
@@ -2079,13 +2396,13 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     .timeline__by {
-      color: #64748B;
+      color: #64748b;
     }
 
     .timeline__at {
       margin-left: auto;
       font-size: var(--ar-fs-xs);
-      color: #94A3B8;
+      color: #94a3b8;
     }
 
     .timeline__summary {
@@ -2117,7 +2434,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
       align-items: center;
       justify-content: center;
       gap: 12px;
-      color: #64748B;
+      color: #64748b;
       font-size: var(--ar-fs-md);
     }
 
@@ -2131,7 +2448,9 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
     }
 
     @keyframes spin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     /* Responsive Breakpoints */
@@ -2351,11 +2670,16 @@ export class ArEnquiryDrawer {
 
   protected nextActionDesc(d: EnquiryDetail, nextLabel: string): string {
     const s = (d.stageName ?? d.stage ?? '').toLowerCase();
-    if (s.includes('qualif')) return `Review client budget and technical fit, then transition this opportunity to ${nextLabel}.`;
-    if (s.includes('new')) return `Verify RFQ details and customer contact information, then move to ${nextLabel}.`;
-    if (s.includes('quot')) return `Prepare the quotation or commercial proposal and transition to ${nextLabel}.`;
-    if (s.includes('negot')) return `Address pricing discussions, finalize agreement terms and move to ${nextLabel}.`;
-    if (s.includes('visit') || s.includes('site')) return `Complete customer site inspection and advance to ${nextLabel}.`;
+    if (s.includes('qualif'))
+      return `Review client budget and technical fit, then transition this opportunity to ${nextLabel}.`;
+    if (s.includes('new'))
+      return `Verify RFQ details and customer contact information, then move to ${nextLabel}.`;
+    if (s.includes('quot'))
+      return `Prepare the quotation or commercial proposal and transition to ${nextLabel}.`;
+    if (s.includes('negot'))
+      return `Address pricing discussions, finalize agreement terms and move to ${nextLabel}.`;
+    if (s.includes('visit') || s.includes('site'))
+      return `Complete customer site inspection and advance to ${nextLabel}.`;
     return `When requirements for this stage are satisfied, move this deal forward to ${nextLabel}.`;
   }
 

@@ -51,7 +51,7 @@ const SF_CLASSES: Record<ButtonVariant, string> = {
       gap: 7px;
       height: var(--ar-control-h);
       padding: 0 13px;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       line-height: 1;
       white-space: nowrap;
       text-transform: none;

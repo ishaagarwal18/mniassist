@@ -59,7 +59,8 @@ function localInput(utc?: string | null): string {
     @if (isPage) {
       <ar-topbar
         help="What customers see on the public status page: open incidents, planned maintenance and recent history."
-        [title]="pageTitle()">
+        [title]="pageTitle()"
+      >
         <button ar-button type="button" variant="ghost" (click)="close()">
           Back to Status page
         </button>

@@ -148,10 +148,14 @@ import { ArGrid } from '../../../ui/grid';
 
       <!-- Bills Table -->
       <section class="table-card">
-        <ejs-grid arGrid="vendor-bills"
+        <ejs-grid
+          arGrid="vendor-bills"
           [arGridError]="loadError()"
           (arGridRetry)="loadData()"
-          arGridEmpty="No supplier bills yet. Press “Record supplier bill” when a supplier’s invoice arrives." [dataSource]="filteredBills()" aria-label="Vendor Bills">
+          arGridEmpty="No supplier bills yet. Press “Record supplier bill” when a supplier’s invoice arrives."
+          [dataSource]="filteredBills()"
+          aria-label="Vendor Bills"
+        >
           <e-columns>
             <e-column field="billNumber" headerText="Bill & Invoice #" width="180">
               <ng-template #template let-b>
@@ -522,7 +526,9 @@ import { ArGrid } from '../../../ui/grid';
         gap: 1rem;
       }
       @include bp.small {
-        .grid-details { grid-template-columns: minmax(0, 1fr); }
+        .grid-details {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
 
       .info-card {
@@ -609,7 +615,9 @@ import { ArGrid } from '../../../ui/grid';
         gap: 0.75rem;
       }
       @include bp.small {
-        .form-grid { grid-template-columns: minmax(0, 1fr); }
+        .form-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
 
       .form-group {

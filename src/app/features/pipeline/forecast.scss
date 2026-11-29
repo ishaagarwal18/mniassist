@@ -95,7 +95,7 @@
   box-sizing: border-box;
   animation: fcFadeIn 0.2s ease-out;
 
-  >* {
+  > * {
     flex-shrink: 0;
   }
 }
@@ -1492,7 +1492,9 @@
   border-radius: 6px;
   overflow: hidden;
   height: 32px;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
 
   &:hover {
     border-color: #94a3b8;
@@ -1601,7 +1603,9 @@
   background: #ffffff;
   border: 1px solid var(--ar-line-200);
   border-radius: 6px;
-  transition: background 0.12s ease, border-color 0.12s ease;
+  transition:
+    background 0.12s ease,
+    border-color 0.12s ease;
 
   &:hover {
     background: var(--ar-bg-50);
@@ -1727,7 +1731,9 @@
     font-weight: 500;
     appearance: auto;
     cursor: pointer;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
 
     &:hover {
       border-color: #94a3b8;
@@ -1952,7 +1958,9 @@
     overflow: hidden;
     height: 28px;
     width: 76px;
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    transition:
+      border-color 0.15s ease,
+      box-shadow 0.15s ease;
 
     &:hover {
       border-color: #94a3b8;

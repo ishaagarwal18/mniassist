@@ -33,21 +33,24 @@ type Mode = 'confirm' | 'unsubscribe';
             @if (mode === 'confirm') {
               <h1>You're subscribed</h1>
               <p>
-                <strong translate="no">{{ email() }}</strong> will receive the MNI Assist newsletter. Every
-                issue has an unsubscribe link at the bottom.
+                <strong translate="no">{{ email() }}</strong> will receive the MNI Assist
+                newsletter. Every issue has an unsubscribe link at the bottom.
               </p>
             } @else {
               <h1>You're unsubscribed</h1>
               <p>
-                <strong translate="no">{{ email() }}</strong> won't receive the MNI Assist newsletter any more.
-                Changed your mind? Sign up again at the bottom of our home page.
+                <strong translate="no">{{ email() }}</strong> won't receive the MNI Assist
+                newsletter any more. Changed your mind? Sign up again at the bottom of our home
+                page.
               </p>
             }
             <a class="nlp__btn" routerLink="/">Go to mniassist.com</a>
           }
           @case ('error') {
             <span class="nlp__icon nlp__icon--bad" aria-hidden="true">!</span>
-            <h1>{{ mode === 'confirm' ? 'We couldn’t confirm that' : 'We couldn’t unsubscribe you' }}</h1>
+            <h1>
+              {{ mode === 'confirm' ? 'We couldn’t confirm that' : 'We couldn’t unsubscribe you' }}
+            </h1>
             <p>{{ error() }}</p>
             <a class="nlp__btn" routerLink="/">Back to the home page</a>
           }
@@ -150,7 +153,8 @@ export class ArNewsletterLinkPage implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly api = inject(NewsletterPublicService);
 
-  protected readonly mode: Mode = this.route.snapshot.data['mode'] === 'unsubscribe' ? 'unsubscribe' : 'confirm';
+  protected readonly mode: Mode =
+    this.route.snapshot.data['mode'] === 'unsubscribe' ? 'unsubscribe' : 'confirm';
   protected readonly state = signal<'working' | 'done' | 'error'>('working');
   protected readonly email = signal('');
   protected readonly error = signal('');
@@ -158,12 +162,17 @@ export class ArNewsletterLinkPage implements OnInit {
   async ngOnInit(): Promise<void> {
     const token = this.route.snapshot.queryParamMap.get('token')?.trim() ?? '';
     if (!token) {
-      this.fail('This link is missing its code. Open it again from the email, or copy the whole link.');
+      this.fail(
+        'This link is missing its code. Open it again from the email, or copy the whole link.',
+      );
       return;
     }
 
     try {
-      const call = this.mode === 'confirm' ? this.api.confirm(token, { skipHandleError: true }) : this.api.unsubscribe(token, { skipHandleError: true });
+      const call =
+        this.mode === 'confirm'
+          ? this.api.confirm(token, { skipHandleError: true })
+          : this.api.unsubscribe(token, { skipHandleError: true });
       const result = await firstValueFrom(call);
       this.email.set(result.email);
       this.state.set('done');

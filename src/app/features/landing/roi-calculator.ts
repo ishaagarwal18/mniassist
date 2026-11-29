@@ -179,9 +179,15 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
                 [class.roi-result-banner--negative]="e.monthlySaving < 0"
               >
                 <p class="roi-result-banner__label">Estimated Net Monthly Impact</p>
-                <p class="roi-result-banner__figure roi__big" [class.roi__loss]="e.monthlySaving < 0">
+                <p
+                  class="roi-result-banner__figure roi__big"
+                  [class.roi__loss]="e.monthlySaving < 0"
+                >
                   {{ e.monthlySaving < 0 ? 'Costs' : 'Saves' }}
-                  <strong class="roi-result-banner__amount">{{ money(abs(e.monthlySaving)) }}</strong> a month
+                  <strong class="roi-result-banner__amount">{{
+                    money(abs(e.monthlySaving))
+                  }}</strong>
+                  a month
                 </p>
 
                 @if (e.returnMultiple !== null && e.monthlySaving >= 0) {
@@ -264,7 +270,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
     :host {
       display: block;
       width: 100%;
-      color: #0F172A;
+      color: #0f172a;
       font-family: var(--ar-font-sans, system-ui, -apple-system, sans-serif);
       -webkit-font-smoothing: antialiased;
     }
@@ -288,7 +294,12 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       left: 10%;
       width: 460px;
       height: 280px;
-      background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, rgba(13, 148, 136, 0.08) 50%, transparent 70%);
+      background: radial-gradient(
+        circle,
+        rgba(37, 99, 235, 0.12) 0%,
+        rgba(13, 148, 136, 0.08) 50%,
+        transparent 70%
+      );
       filter: blur(50px);
       pointer-events: none;
       z-index: 0;
@@ -304,7 +315,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       border-radius: 9999px;
       background: var(--ar-blue-100);
       border: 1px solid rgba(37, 99, 235, 0.25);
-      color: #2563EB;
+      color: #2563eb;
       font-size: var(--ar-fs-xs);
       font-weight: 700;
       letter-spacing: 0.08em;
@@ -313,7 +324,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
     }
 
     .roi-hero__badge-icon {
-      color: #2563EB;
+      color: #2563eb;
       width: 13px;
       height: 13px;
     }
@@ -326,7 +337,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       line-height: 1.2;
       font-weight: 800;
       letter-spacing: -0.025em;
-      color: #0F172A;
+      color: #0f172a;
       max-width: 28ch;
       text-wrap: balance;
     }
@@ -358,7 +369,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
 
     /* Cards */
     .roi-card {
-      background: #FFFFFF;
+      background: #ffffff;
       border: 1px solid var(--ar-line-200);
       border-radius: 16px;
       padding: 30px 28px;
@@ -380,14 +391,14 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       width: 4px;
       height: 20px;
       border-radius: 2px;
-      background: linear-gradient(180deg, #2563EB 0%, #0D9488 100%);
+      background: linear-gradient(180deg, #2563eb 0%, #0d9488 100%);
     }
 
     .roi-card__title {
       margin: 0;
       font-size: var(--ar-fs-xl);
       font-weight: 700;
-      color: #0F172A;
+      color: #0f172a;
     }
 
     /* Form & Fields */
@@ -414,7 +425,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
     .ar-field__icon {
       width: 14px;
       height: 14px;
-      color: #64748B;
+      color: #64748b;
     }
 
     .ar-field__input {
@@ -426,20 +437,23 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       border-radius: 8px;
       font-size: var(--ar-fs-md);
       font-family: inherit;
-      color: #0F172A;
+      color: #0f172a;
       box-sizing: border-box;
-      transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+      transition:
+        border-color 180ms ease,
+        box-shadow 180ms ease,
+        background-color 180ms ease;
     }
 
     .ar-field__input:hover {
-      border-color: #94A3B8;
-      background: #FFFFFF;
+      border-color: #94a3b8;
+      background: #ffffff;
     }
 
     .ar-field__input:focus {
       outline: none;
-      background: #FFFFFF;
-      border-color: #2563EB;
+      background: #ffffff;
+      border-color: #2563eb;
       box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }
 
@@ -449,7 +463,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
 
     /* Results Card */
     .roi-card--result {
-      background: #FFFFFF;
+      background: #ffffff;
       border: 1px solid var(--ar-line-200);
       position: sticky;
       top: 24px;
@@ -472,21 +486,21 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
     }
 
     .roi-result-banner--positive {
-      background: #F0FDF4;
+      background: #f0fdf4;
       border-color: rgba(22, 163, 74, 0.25);
     }
 
     .roi-result-banner--positive .roi-result-banner__amount {
-      color: #15803D;
+      color: #15803d;
     }
 
     .roi-result-banner--negative {
-      background: #FEF2F2;
+      background: #fef2f2;
       border-color: rgba(239, 68, 68, 0.25);
     }
 
     .roi-result-banner--negative .roi-result-banner__amount {
-      color: #DC2626;
+      color: #dc2626;
     }
 
     .roi-result-banner__label {
@@ -495,7 +509,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #64748B;
+      color: #64748b;
     }
 
     .roi-result-banner__figure {
@@ -509,7 +523,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
     .roi-result-banner__type {
       font-size: var(--ar-fs-xl);
       font-weight: 700;
-      color: #0F172A;
+      color: #0f172a;
     }
 
     .roi-result-banner__amount {
@@ -522,7 +536,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
     .roi-result-banner__period {
       font-size: var(--ar-fs-lg);
       font-weight: 500;
-      color: #64748B;
+      color: #64748b;
     }
 
     .roi-multiple-pill {
@@ -531,9 +545,9 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       gap: 6px;
       padding: 4px 12px;
       border-radius: 9999px;
-      background: #FFFFFF;
+      background: #ffffff;
       border: 1px solid rgba(22, 163, 74, 0.25);
-      color: #15803D;
+      color: #15803d;
       font-size: var(--ar-fs-xs);
       font-weight: 700;
       margin-top: 4px;
@@ -578,9 +592,9 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
     .roi-table td {
       text-align: right;
       font-weight: 600;
-      color: #0F172A;
+      color: #0f172a;
       font-variant-numeric: tabular-nums;
-      background: #FFFFFF;
+      background: #ffffff;
     }
 
     /* Note Box */
@@ -595,7 +609,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       margin: 0;
       font-size: var(--ar-fs-xs);
       line-height: 1.55;
-      color: #1E3A8A;
+      color: #1e3a8a;
     }
 
     /* Empty state */
@@ -616,7 +630,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       height: 44px;
       border-radius: 50%;
       background: var(--ar-blue-100);
-      color: #2563EB;
+      color: #2563eb;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -631,14 +645,14 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       margin: 0;
       font-size: var(--ar-fs-lg);
       font-weight: 700;
-      color: #0F172A;
+      color: #0f172a;
     }
 
     .roi-empty-state__text {
       margin: 0;
       font-size: var(--ar-fs-sm);
       line-height: 1.55;
-      color: #64748B;
+      color: #64748b;
       max-width: 32ch;
     }
 
@@ -675,27 +689,27 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
     }
 
     .roi-btn--primary {
-      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
-      color: #FFFFFF;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.15);
       box-shadow: 0 4px 12px rgba(37, 99, 235, 0.28);
     }
 
     .roi-btn--primary:hover {
-      background: linear-gradient(135deg, #1D4ED8 0%, #1E40AF 100%);
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
       box-shadow: 0 6px 16px rgba(37, 99, 235, 0.4);
       transform: translateY(-2px);
     }
 
     .roi-btn--secondary {
-      background: #FFFFFF;
-      color: #0F172A;
+      background: #ffffff;
+      color: #0f172a;
       border: 1px solid var(--ar-line-300);
     }
 
     .roi-btn--secondary:hover {
       background: var(--ar-bg-50);
-      border-color: #94A3B8;
+      border-color: #94a3b8;
       transform: translateY(-2px);
     }
 

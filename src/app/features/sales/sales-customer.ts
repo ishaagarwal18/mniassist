@@ -296,7 +296,10 @@ export class ArSalesCustomer {
   private partySeq = 0;
 
   protected onDocumentClick(event: MouseEvent): void {
-    if (this.accountResults().length && !this.elementRef.nativeElement.contains(event.target as Node)) {
+    if (
+      this.accountResults().length &&
+      !this.elementRef.nativeElement.contains(event.target as Node)
+    ) {
       this.accountResults.set([]);
     }
   }

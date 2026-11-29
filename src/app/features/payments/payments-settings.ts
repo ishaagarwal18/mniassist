@@ -37,7 +37,11 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     <ar-topbar
       title="Payments"
       [subtitle]="
-        !enabled() ? 'Not collecting yet' : testMode() ? 'Collecting through Razorpay (test mode)' : 'Collecting through Razorpay'
+        !enabled()
+          ? 'Not collecting yet'
+          : testMode()
+            ? 'Collecting through Razorpay (test mode)'
+            : 'Collecting through Razorpay'
       "
       help="Send a customer a payment link from their conversation in the inbox. They pay in Razorpay's window by UPI, card, net banking or wallet, into your own Razorpay account. A request is marked paid only when Razorpay confirms the payment, captured, for exactly the amount asked. Use test mode to try the whole flow without real money."
     />
@@ -54,14 +58,26 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
 
           <div class="pm__mode" role="radiogroup" aria-label="Which keys to use">
             <label class="pm__mode-opt" [class.pm__mode-opt--on]="testMode()">
-              <input type="radio" name="pm-mode" [checked]="testMode()" (change)="testMode.set(true)" />
+              <input
+                type="radio"
+                name="pm-mode"
+                [checked]="testMode()"
+                (change)="testMode.set(true)"
+              />
               <span>
                 <strong>Test</strong>
-                <small>Simulated payments with Razorpay's test cards and UPI ids. No real money.</small>
+                <small
+                  >Simulated payments with Razorpay's test cards and UPI ids. No real money.</small
+                >
               </span>
             </label>
             <label class="pm__mode-opt" [class.pm__mode-opt--on]="!testMode()">
-              <input type="radio" name="pm-mode" [checked]="!testMode()" (change)="testMode.set(false)" />
+              <input
+                type="radio"
+                name="pm-mode"
+                [checked]="!testMode()"
+                (change)="testMode.set(false)"
+              />
               <span>
                 <strong>Live</strong>
                 <small>Real payments into your Razorpay account.</small>
@@ -162,16 +178,16 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
             </fieldset>
           </div>
           <p class="pm__hint">
-            Find both pairs in the Razorpay Dashboard under Account &amp; Settings › API keys. Switch the
-            dashboard to test mode to see the test pair.
+            Find both pairs in the Razorpay Dashboard under Account &amp; Settings › API keys.
+            Switch the dashboard to test mode to see the test pair.
           </p>
           @if (webhookUrl(); as url) {
             <div class="pm__hook">
               <p class="pm__hint">
-                In the Razorpay Dashboard, add a webhook in each mode (Account &amp; Settings › Webhooks)
-                with this URL, the events payment.captured, payment.failed and order.paid, and a secret
-                of your choice. Enter the same secret here. Payments are then confirmed even when the
-                customer closes the window early.
+                In the Razorpay Dashboard, add a webhook in each mode (Account &amp; Settings ›
+                Webhooks) with this URL, the events payment.captured, payment.failed and order.paid,
+                and a secret of your choice. Enter the same secret here. Payments are then confirmed
+                even when the customer closes the window early.
               </p>
               <div class="pm__hook-row">
                 <code class="ar-mono">{{ url }}</code>
@@ -189,7 +205,13 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
             <span>Let the team send payment requests</span>
           </label>
           <div class="pm__actions">
-            <button ar-button type="button" variant="ghost" [disabled]="checkingKeys()" (click)="checkKeys()">
+            <button
+              ar-button
+              type="button"
+              variant="ghost"
+              [disabled]="checkingKeys()"
+              (click)="checkKeys()"
+            >
               {{ checkingKeys() ? 'Checking…' : 'Check keys' }}
             </button>
             <button

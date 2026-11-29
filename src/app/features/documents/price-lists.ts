@@ -34,7 +34,8 @@ interface ItemRow {
     @if (isPage) {
       <ar-topbar
         help="Price lists for regions and distributor tiers, used when quoting to customers on them."
-        title="Price lists">
+        title="Price lists"
+      >
         <button ar-button type="button" variant="ghost" (click)="close()">
           Back to price lists
         </button>
@@ -238,7 +239,9 @@ interface ItemRow {
       margin-bottom: 6px;
     }
     @include bp.small {
-      .pl__row { grid-template-columns: minmax(0, 1fr) 24px; }
+      .pl__row {
+        grid-template-columns: minmax(0, 1fr) 24px;
+      }
     }
     .pl__link {
       grid-column: 1 / -1;

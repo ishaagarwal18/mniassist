@@ -35,7 +35,9 @@ import { PORTAL_MODES } from './gst-portal.logic';
   template: `
     <ar-topbar
       help="Connect to the GST portal through your provider, and choose test or live for e-invoices and e-way bills."
-      title="GST portal connection" subtitle="E-invoices and e-way bills">
+      title="GST portal connection"
+      subtitle="E-invoices and e-way bills"
+    >
       <a ar-button variant="ghost" routerLink="/finance/gst-compliance">Back to GST compliance</a>
     </ar-topbar>
 

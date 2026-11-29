@@ -149,23 +149,46 @@ export function debitStatusChip(s: VendorDebitNoteStatus): { label: string; tone
                   </ng-template>
                 </e-column>
                 <e-column field="description" headerText="Description" width="240"></e-column>
-                <e-column field="quantity" headerText="Qty" width="90" [textAlign]="'Right'"></e-column>
-                <e-column field="unitPriceInPaise" headerText="Rate" width="120" [textAlign]="'Right'">
+                <e-column
+                  field="quantity"
+                  headerText="Qty"
+                  width="90"
+                  [textAlign]="'Right'"
+                ></e-column>
+                <e-column
+                  field="unitPriceInPaise"
+                  headerText="Rate"
+                  width="120"
+                  [textAlign]="'Right'"
+                >
                   <ng-template #template let-l>
                     {{ inr(l.unitPriceInPaise) }}
                   </ng-template>
                 </e-column>
-                <e-column field="taxableAmountInPaise" headerText="Taxable" width="120" [textAlign]="'Right'">
+                <e-column
+                  field="taxableAmountInPaise"
+                  headerText="Taxable"
+                  width="120"
+                  [textAlign]="'Right'"
+                >
                   <ng-template #template let-l>
                     {{ inr(l.taxableAmountInPaise) }}
                   </ng-template>
                 </e-column>
-                <e-column field="taxRateBasisPoints" headerText="GST" width="100" [textAlign]="'Right'">
-                  <ng-template #template let-l>
-                    {{ l.taxRateBasisPoints / 100 }}%
-                  </ng-template>
+                <e-column
+                  field="taxRateBasisPoints"
+                  headerText="GST"
+                  width="100"
+                  [textAlign]="'Right'"
+                >
+                  <ng-template #template let-l> {{ l.taxRateBasisPoints / 100 }}% </ng-template>
                 </e-column>
-                <e-column field="lineTotalInPaise" headerText="Total" width="130" [textAlign]="'Right'">
+                <e-column
+                  field="lineTotalInPaise"
+                  headerText="Total"
+                  width="130"
+                  [textAlign]="'Right'"
+                >
                   <ng-template #template let-l>
                     <strong>{{ inr(l.lineTotalInPaise) }}</strong>
                   </ng-template>
@@ -371,7 +394,8 @@ export class ArDebitNoteDetailPage {
       cancelText: 'Keep it',
       tone: 'danger',
     });
-    if (ok) await this.run(() => this.api.cancel(n.id!, { skipHandleError: true }), '{0} cancelled.');
+    if (ok)
+      await this.run(() => this.api.cancel(n.id!, { skipHandleError: true }), '{0} cancelled.');
   }
 
   private async run(call: () => Observable<VendorDebitNoteDto>, what: string): Promise<void> {

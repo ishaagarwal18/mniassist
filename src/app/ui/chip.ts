@@ -42,7 +42,7 @@ const SF_TONE: Record<ChipTone, string> = {
       margin: 0;
       padding: 2px 8px;
       border-radius: 999px;
-      font: 500 11px/1.5 var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
       letter-spacing: 0.02em;
       white-space: nowrap;
       cursor: default;

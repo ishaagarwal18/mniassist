@@ -260,7 +260,9 @@ export class ArPayPage {
         }
       }
     } catch (e: unknown) {
-      this.error.set(apiMessage(e, 'Your payment could not be confirmed yet. Refresh this page in a minute.'));
+      this.error.set(
+        apiMessage(e, 'Your payment could not be confirmed yet. Refresh this page in a minute.'),
+      );
     } finally {
       this.checking.set(false);
       this.busy.set(false);

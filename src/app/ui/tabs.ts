@@ -37,7 +37,7 @@ import { ensureSyncfusionTheme } from '../core/ui/syncfusion-theme';
       display: none;
     }
     :host ::ng-deep .e-tab.ar-tabs .e-tab-header .e-tab-text {
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       text-transform: none;
     }
   `,

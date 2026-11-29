@@ -1,6 +1,11 @@
 <ar-topbar
   title="Quotations"
-  [subtitle]="awaitingDecision() + ' awaiting customer decision · ' + money(awaitingDecisionValue()) + ' pipeline value'"
+  [subtitle]="
+    awaitingDecision() +
+    ' awaiting customer decision · ' +
+    money(awaitingDecisionValue()) +
+    ' pipeline value'
+  "
   help="Enterprise quotation management dashboard. Track pending approvals, monitor deal values, review follow-up cadence, and issue, revise or download commercial quotations."
 >
   <div actions class="quotations-topbar-actions">
@@ -23,7 +28,12 @@
       </a>
     }
     @if (canCreate()) {
-      <a ar-button variant="primary" class="topbar-btn topbar-btn--primary" routerLink="/quotations/new">
+      <a
+        ar-button
+        variant="primary"
+        class="topbar-btn topbar-btn--primary"
+        routerLink="/quotations/new"
+      >
         <ar-icon name="plus" [size]="14" />
         <span>New quotation</span>
       </a>
@@ -358,7 +368,9 @@
                   {{ q.reference }}
                 </a>
                 @if (q.revision > 0) {
-                  <span class="rev-pill" title="Revision {{ q.revision }}">rev {{ q.revision }}</span>
+                  <span class="rev-pill" title="Revision {{ q.revision }}"
+                    >rev {{ q.revision }}</span
+                  >
                 }
               </div>
             </ng-template>

@@ -23,7 +23,9 @@ describe('stateOf', () => {
     expect(stateOf(src({ error: new Error('x') }), false, false, false)).toBe('error');
   });
   it('shows loading again while Retry runs after an error', () => {
-    expect(stateOf(src({ loading: true, error: new Error('x') }), false, false, false)).toBe('loading');
+    expect(stateOf(src({ loading: true, error: new Error('x') }), false, false, false)).toBe(
+      'loading',
+    );
   });
   it('shows empty when loaded with nothing', () => {
     expect(stateOf(src({ value: true }), false, false, true)).toBe('empty');

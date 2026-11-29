@@ -1,7 +1,15 @@
 import { grantedPolicy } from '../../../core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import { CommonModule, DatePipe, DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { documentLink } from './document-ref-picker';
@@ -45,7 +53,8 @@ import { ReportPeriodStore } from '../../../core/services/report-period.store';
   template: `
     <ar-topbar
       help="Journal vouchers for adjustments, transfers and other entries that are not invoices or bills."
-      title="Journal Vouchers (Double-Entry General Ledger)">
+      title="Journal Vouchers (Double-Entry General Ledger)"
+    >
       <div actions class="topbar-actions">
         <ar-period-picker [comparable]="false" />
         <a *ngIf="canCreate()" ar-button="primary" routerLink="/finance/journal-entries/new"
@@ -172,7 +181,10 @@ import { ReportPeriodStore } from '../../../core/services/report-period.store';
           </ejs-grid>
           @if (journalEntries().length < totalCount()) {
             <div class="load-more">
-              <span>Showing {{ journalEntries().length }} of {{ totalCount() }} vouchers in this period.</span>
+              <span
+                >Showing {{ journalEntries().length }} of {{ totalCount() }} vouchers in this
+                period.</span
+              >
               <button ar-button="ghost" type="button" [disabled]="isLoading()" (click)="loadMore()">
                 Load more
               </button>
@@ -828,24 +840,24 @@ export class JournalEntriesComponent {
         maxResultCount: JournalEntriesComponent.PAGE,
       })
       .subscribe({
-      next: (res) => {
-        const items = res.items ?? [];
-        this.totalCount.set(res.totalCount ?? items.length);
-        if (append) {
-          this.journalEntries.update((list) => [...list, ...items]);
-        } else {
-          this.journalEntries.set(items);
-          this.selectedEntry.set(items[0] ?? null);
-        }
-        this.isLoading.set(false);
-      },
-      error: (e: unknown) => {
-        this.journalEntries.set([]);
-        this.selectedEntry.set(null);
-        this.loadError.set(readApiError(e, 'The journal vouchers could not be loaded.'));
-        this.isLoading.set(false);
-      },
-    });
+        next: (res) => {
+          const items = res.items ?? [];
+          this.totalCount.set(res.totalCount ?? items.length);
+          if (append) {
+            this.journalEntries.update((list) => [...list, ...items]);
+          } else {
+            this.journalEntries.set(items);
+            this.selectedEntry.set(items[0] ?? null);
+          }
+          this.isLoading.set(false);
+        },
+        error: (e: unknown) => {
+          this.journalEntries.set([]);
+          this.selectedEntry.set(null);
+          this.loadError.set(readApiError(e, 'The journal vouchers could not be loaded.'));
+          this.isLoading.set(false);
+        },
+      });
   }
 
   loadMore(): void {

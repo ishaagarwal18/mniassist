@@ -339,7 +339,9 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  transition: border-color var(--ar-ease), box-shadow var(--ar-ease);
+  transition:
+    border-color var(--ar-ease),
+    box-shadow var(--ar-ease);
 }
 .composer__box:focus-within {
   border-color: var(--ar-blue-500);

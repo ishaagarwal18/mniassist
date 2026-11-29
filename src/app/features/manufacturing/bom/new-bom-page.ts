@@ -48,7 +48,8 @@ import { ArButton, ArCard } from '../../../ui';
                   <span class="ar-field__opt">blank: next in sequence</span>
                 }
               </label>
-              <input id="bom-bomNumber"
+              <input
+                id="bom-bomNumber"
                 type="text"
                 class="ar-field__input"
                 placeholder="Assigned on save, e.g. BOM-2026-0007"
@@ -59,8 +60,11 @@ import { ArButton, ArCard } from '../../../ui';
             </div>
 
             <div class="form-group">
-              <label class="form-label" for="bom-revisionCode">Revision Code <span class="required">*</span></label>
-              <input id="bom-revisionCode"
+              <label class="form-label" for="bom-revisionCode"
+                >Revision Code <span class="required">*</span></label
+              >
+              <input
+                id="bom-revisionCode"
                 type="text"
                 class="ar-field__input"
                 required
@@ -74,7 +78,8 @@ import { ArButton, ArCard } from '../../../ui';
               <label class="form-label" for="bom-finishedGoodPartNumber"
                 >Finished Good Part Number <span class="required">*</span></label
               >
-              <input id="bom-finishedGoodPartNumber"
+              <input
+                id="bom-finishedGoodPartNumber"
                 type="text"
                 class="ar-field__input"
                 required
@@ -89,7 +94,8 @@ import { ArButton, ArCard } from '../../../ui';
               <label class="form-label" for="bom-finishedGoodDescription"
                 >Finished Good Description <span class="required">*</span></label
               >
-              <input id="bom-finishedGoodDescription"
+              <input
+                id="bom-finishedGoodDescription"
                 type="text"
                 class="ar-field__input"
                 required
@@ -101,7 +107,8 @@ import { ArButton, ArCard } from '../../../ui';
 
             <div class="form-group">
               <label class="form-label" for="bom-finishedGoodUom">Unit of Measure (UOM)</label>
-              <input id="bom-finishedGoodUom"
+              <input
+                id="bom-finishedGoodUom"
                 type="text"
                 class="ar-field__input"
                 [(ngModel)]="newBom.finishedGoodUom"
@@ -111,7 +118,8 @@ import { ArButton, ArCard } from '../../../ui';
 
             <div class="form-group">
               <label class="form-label" for="bom-baseQuantity">Base Quantity</label>
-              <input id="bom-baseQuantity"
+              <input
+                id="bom-baseQuantity"
                 type="number"
                 min="1"
                 class="ar-field__input"
@@ -122,7 +130,8 @@ import { ArButton, ArCard } from '../../../ui';
 
             <div class="form-group">
               <label class="form-label" for="bom-bomType">BOM Classification</label>
-              <select id="bom-bomType"
+              <select
+                id="bom-bomType"
                 class="ar-field__input"
                 [(ngModel)]="newBom.bomType"
                 [disabled]="!!editingId"
@@ -136,8 +145,11 @@ import { ArButton, ArCard } from '../../../ui';
           </div>
 
           <div class="form-group full-width mt-3">
-            <label class="form-label" for="bom-remarks">Engineering Notes / Assembly Instructions</label>
-            <textarea id="bom-remarks"
+            <label class="form-label" for="bom-remarks"
+              >Engineering Notes / Assembly Instructions</label
+            >
+            <textarea
+              id="bom-remarks"
               class="ar-field__input"
               rows="2"
               [(ngModel)]="newBom.remarks"
@@ -311,13 +323,7 @@ import { ArButton, ArCard } from '../../../ui';
 
         <div class="page-footer-actions">
           <button ar-button variant="ghost" type="button" (click)="cancel()">Cancel</button>
-          <button
-            ar-button
-            variant="primary"
-            type="submit"
-            arSubmit
-            [disabled]="busy()"
-          >
+          <button ar-button variant="primary" type="submit" arSubmit [disabled]="busy()">
             {{ busy() ? 'Saving BOM…' : editingId ? 'Save changes' : 'Save & Register BOM' }}
           </button>
         </div>
@@ -576,7 +582,11 @@ export class ArNewBomPage {
   }
 
   submit(): void {
-    if (!this.newBom.finishedGoodPartNumber.trim() || !this.newBom.finishedGoodDescription.trim() || this.busy()) {
+    if (
+      !this.newBom.finishedGoodPartNumber.trim() ||
+      !this.newBom.finishedGoodDescription.trim() ||
+      this.busy()
+    ) {
       return;
     }
     const selfLink = this.newBom.items.find(
@@ -623,7 +633,12 @@ export class ArNewBomPage {
       },
       error: (err) => {
         this.busy.set(false);
-        this.error.set(readApiError(err, 'The bill of materials was not saved. Check that every line has a part and a quantity.'));
+        this.error.set(
+          readApiError(
+            err,
+            'The bill of materials was not saved. Check that every line has a part and a quantity.',
+          ),
+        );
       },
     });
   }

@@ -25,7 +25,9 @@ import { ArButton, ArCard } from '../../ui';
       <ar-card [heading]="isEdit() ? 'Edit Prompt Details' : 'Prompt Definition'">
         <form class="prompt-form" (submit)="$event.preventDefault(); save()">
           <label class="ar-field">
-            <span class="ar-field__label">Internal Prompt Name <span class="required">*</span></span>
+            <span class="ar-field__label"
+              >Internal Prompt Name <span class="required">*</span></span
+            >
             <input
               class="ar-field__input"
               required
@@ -34,13 +36,13 @@ import { ArButton, ArCard } from '../../ui';
               [(ngModel)]="name"
               name="promptName"
             />
-            <span class="ar-field__hint">
-              Used in the prompt list and branching dropdowns.
-            </span>
+            <span class="ar-field__hint"> Used in the prompt list and branching dropdowns. </span>
           </label>
 
           <label class="ar-field">
-            <span class="ar-field__label">Spoken Text (Text-to-Speech) <span class="required">*</span></span>
+            <span class="ar-field__label"
+              >Spoken Text (Text-to-Speech) <span class="required">*</span></span
+            >
             <textarea
               class="ar-field__input"
               required
@@ -84,11 +86,7 @@ import { ArButton, ArCard } from '../../ui';
           </div>
 
           <label class="entry-point-check">
-            <input
-              type="checkbox"
-              [(ngModel)]="isEntryPoint"
-              name="isEntryPoint"
-            />
+            <input type="checkbox" [(ngModel)]="isEntryPoint" name="isEntryPoint" />
             <span>Make this prompt the entry point (first message played on incoming call)</span>
           </label>
 
@@ -97,16 +95,14 @@ import { ArButton, ArCard } from '../../ui';
           }
 
           <div class="form-actions">
-            <button ar-button type="button" variant="ghost" (click)="cancel()">
-              Cancel
-            </button>
+            <button ar-button type="button" variant="ghost" (click)="cancel()">Cancel</button>
             <button
               ar-button
               type="submit"
               variant="primary"
               [disabled]="busy() || !name().trim() || !sayText().trim()"
             >
-              {{ busy() ? 'Saving prompt…' : (isEdit() ? 'Update Prompt' : 'Create Prompt') }}
+              {{ busy() ? 'Saving prompt…' : isEdit() ? 'Update Prompt' : 'Create Prompt' }}
             </button>
           </div>
         </form>
@@ -224,7 +220,9 @@ export class ArIvrPromptPage implements OnInit {
           this.toasts.success(`Prompt "${nameVal}" updated.`);
           void this.router.navigateByUrl('/channels/voice-ivr');
         } else {
-          this.error.set('The prompt was not updated. Check the name and the recording, then try again.');
+          this.error.set(
+            'The prompt was not updated. Check the name and the recording, then try again.',
+          );
         }
       } else {
         const ok = await this.store.createPrompt({
@@ -238,7 +236,9 @@ export class ArIvrPromptPage implements OnInit {
           this.toasts.success(`Prompt "${nameVal}" created.`);
           void this.router.navigateByUrl('/channels/voice-ivr');
         } else {
-          this.error.set('The prompt was not created. Check the name and the recording, then try again.');
+          this.error.set(
+            'The prompt was not created. Check the name and the recording, then try again.',
+          );
         }
       }
     } catch {

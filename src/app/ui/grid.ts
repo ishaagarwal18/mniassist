@@ -204,11 +204,11 @@ export class ArGrid implements OnInit, DoCheck {
     if (grid.filterSettings?.columns?.length) grid.clearFiltering();
     grid.filterSettings = on
       ? {
-        type: 'FilterBar',
-        mode: 'Immediate',
-        immediateModeDelay: 400,
-        showFilterBarStatus: false,
-      }
+          type: 'FilterBar',
+          mode: 'Immediate',
+          immediateModeDelay: 400,
+          showFilterBarStatus: false,
+        }
       : { type: 'Excel' };
   }
 

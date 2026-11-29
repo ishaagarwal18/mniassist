@@ -71,7 +71,7 @@ function loadTurnstile(): Promise<void> {
     }
     .ar-captcha__err {
       margin: 0 0 12px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-red-600);
     }
   `,

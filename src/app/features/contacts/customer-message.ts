@@ -212,7 +212,9 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
               <label class="ar-field"
                 ><span class="ar-field__label msg__label-row"
                   >Message
-                  <span class="ar-field__opt" aria-hidden="true">{{ text.length }} / 4096</span></span
+                  <span class="ar-field__opt" aria-hidden="true"
+                    >{{ text.length }} / 4096</span
+                  ></span
                 ><textarea
                   class="ar-field__input msg__text"
                   name="text"
@@ -291,7 +293,9 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
                       <strong translate="no">{{ d.number }}</strong>
                       <span class="docs__meta">{{ d.date | date: 'dd MMM yyyy' }}</span>
                       @if (d.amountInPaise != null) {
-                        <span class="docs__meta">₹{{ d.amountInPaise / 100 | number: '1.2-2' }}</span>
+                        <span class="docs__meta"
+                          >₹{{ d.amountInPaise / 100 | number: '1.2-2' }}</span
+                        >
                       }
                       <span class="msg__spacer"></span>
                       <button ar-button type="button" variant="ghost" (click)="previewDocument()">
@@ -998,25 +1002,25 @@ export class ArCustomerMessage {
       const list: MessageTemplate[] =
         this.channel === 2
           ? (await firstValueFrom(this.smsApi.getTemplates()))
-            .filter((t) => t.status === SmsTemplateStatus.Approved)
-            .map((t) => ({ id: t.id, name: t.name, text: t.content, variables: t.variableNames }))
+              .filter((t) => t.status === SmsTemplateStatus.Approved)
+              .map((t) => ({ id: t.id, name: t.name, text: t.content, variables: t.variableNames }))
           : ((
-            await firstValueFrom(
-              this.templateApi.getList({
-                channelId: this.channelId,
-                status: TemplateStatus.Approved,
-                maxResultCount: 200,
-              }),
-            )
-          ).items?.map((t) => ({
-            id: t.id!,
-            name: t.name ?? '',
-            text: t.components?.map((c) => c.text ?? '').join('\n') ?? '',
-            variables: Array.from(
-              { length: t.components?.find((c) => c.kind === 1)?.variableCount ?? 0 },
-              (_, i) => String(i + 1),
-            ),
-          })) ?? []);
+              await firstValueFrom(
+                this.templateApi.getList({
+                  channelId: this.channelId,
+                  status: TemplateStatus.Approved,
+                  maxResultCount: 200,
+                }),
+              )
+            ).items?.map((t) => ({
+              id: t.id!,
+              name: t.name ?? '',
+              text: t.components?.map((c) => c.text ?? '').join('\n') ?? '',
+              variables: Array.from(
+                { length: t.components?.find((c) => c.kind === 1)?.variableCount ?? 0 },
+                (_, i) => String(i + 1),
+              ),
+            })) ?? []);
       if (sequence === this.templateSequence) this.templates.set(list);
     } catch (e) {
       if (sequence === this.templateSequence)

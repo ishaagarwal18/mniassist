@@ -59,7 +59,9 @@ ol {
   background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
 }
 
 .btn--primary:hover {
@@ -161,8 +163,7 @@ ol {
   background:
     radial-gradient(circle at 50% 0%, rgba(30, 64, 175, 0.3) 0%, transparent 55%),
     radial-gradient(circle at 85% 28%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 15% 72%, rgba(99, 102, 241, 0.16) 0%, transparent 50%),
-    #060b1c;
+    radial-gradient(circle at 15% 72%, rgba(99, 102, 241, 0.16) 0%, transparent 50%), #060b1c;
   color: #fff;
   padding: 68px 0 44px;
 }
@@ -179,10 +180,21 @@ ol {
   pointer-events: none;
   z-index: 0;
   background:
-    radial-gradient(ellipse 65% 55% at 50% 38%, rgba(29, 78, 216, 0.38) 0%, rgba(30, 58, 138, 0.22) 38%, rgba(6, 11, 28, 0.05) 70%, transparent 100%),
+    radial-gradient(
+      ellipse 65% 55% at 50% 38%,
+      rgba(29, 78, 216, 0.38) 0%,
+      rgba(30, 58, 138, 0.22) 38%,
+      rgba(6, 11, 28, 0.05) 70%,
+      transparent 100%
+    ),
     radial-gradient(circle at 75% 25%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
     radial-gradient(circle at 20% 65%, rgba(67, 56, 202, 0.18) 0%, transparent 55%),
-    radial-gradient(ellipse 95% 85% at 50% 45%, transparent 35%, rgba(4, 7, 20, 0.65) 75%, #050814 100%);
+    radial-gradient(
+      ellipse 95% 85% at 50% 45%,
+      transparent 35%,
+      rgba(4, 7, 20, 0.65) 75%,
+      #050814 100%
+    );
   animation: movingGradient 18s ease-in-out infinite alternate;
   will-change: transform, opacity;
 }
@@ -220,8 +232,18 @@ ol {
     linear-gradient(to bottom, rgba(96, 165, 250, 0.07) 1px, transparent 1px);
   background-size: 46px 46px;
   background-position: center top;
-  mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0.35) 65%, transparent 95%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 40%, rgba(0, 0, 0, 1) 25%, rgba(0, 0, 0, 0.35) 65%, transparent 95%);
+  mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 40%,
+    rgba(0, 0, 0, 1) 25%,
+    rgba(0, 0, 0, 0.35) 65%,
+    transparent 95%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 85% 75% at 50% 40%,
+    rgba(0, 0, 0, 1) 25%,
+    rgba(0, 0, 0, 0.35) 65%,
+    transparent 95%
+  );
   transform: translate3d(var(--grid-px, 0px), var(--grid-py, 0px), 0);
   animation: gridSoftDrift 22s ease-in-out infinite alternate;
   will-change: transform, background-position;
@@ -242,7 +264,6 @@ ol {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .hero__glow,
   .hero__bg-grid {
     animation: none;
@@ -459,8 +480,7 @@ h1 {
   scroll-margin-top: 60px;
   background:
     radial-gradient(ellipse 70% 50% at 50% 0%, rgba(239, 246, 255, 0.85) 0%, transparent 70%),
-    radial-gradient(circle at 90% 80%, rgba(240, 249, 255, 0.6) 0%, transparent 50%),
-    #ffffff;
+    radial-gradient(circle at 90% 80%, rgba(240, 249, 255, 0.6) 0%, transparent 50%), #ffffff;
 }
 
 .band--alt {
@@ -534,10 +554,22 @@ h3 {
 .pillar:hover li ar-icon {
   transform: scale(1.15);
 }
-.pillar:nth-child(1), .trust__item:nth-child(1) { animation-delay: 0s; }
-.pillar:nth-child(2), .trust__item:nth-child(2) { animation-delay: 1.5s; }
-.pillar:nth-child(3), .trust__item:nth-child(3) { animation-delay: 3s; }
-.pillar:nth-child(4), .trust__item:nth-child(4) { animation-delay: 4.5s; }
+.pillar:nth-child(1),
+.trust__item:nth-child(1) {
+  animation-delay: 0s;
+}
+.pillar:nth-child(2),
+.trust__item:nth-child(2) {
+  animation-delay: 1.5s;
+}
+.pillar:nth-child(3),
+.trust__item:nth-child(3) {
+  animation-delay: 3s;
+}
+.pillar:nth-child(4),
+.trust__item:nth-child(4) {
+  animation-delay: 4.5s;
+}
 
 @keyframes cardFloat {
   0% {
@@ -696,13 +728,11 @@ h3 {
 }
 
 @include bp.tablet {
-
   .pillars,
   .trust {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
   }
-
 }
 
 @include bp.tablet {
@@ -761,7 +791,9 @@ h3 {
     color: var(--ar-nav-text);
     text-align: left;
     cursor: pointer;
-    transition: color 0.15s, background-color 0.15s;
+    transition:
+      color 0.15s,
+      background-color 0.15s;
   }
 
   .nav__mobile-item:hover {
@@ -881,7 +913,6 @@ h3 {
   h2 {
     font-size: clamp(21px, 5.5vw, 26px);
   }
-
 }
 
 @media (max-width: 420px) {
@@ -1140,7 +1171,13 @@ h3 {
   width: min(900px, 90%);
   height: 1px;
   transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, rgba(127, 176, 255, 0.7), rgba(94, 234, 212, 0.7), transparent);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(127, 176, 255, 0.7),
+    rgba(94, 234, 212, 0.7),
+    transparent
+  );
   box-shadow: 0 0 60px 20px rgba(23, 105, 255, 0.18);
 }
 .sf__newsletter {

@@ -573,7 +573,9 @@
   gap: 12px;
 }
 @include bp.small {
-  .form-grid { grid-template-columns: minmax(0, 1fr); }
+  .form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .form-subtitle {
@@ -652,7 +654,9 @@
   border-radius: 6px;
 }
 @include bp.small {
-  .audit-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .audit-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .audit-kpi {

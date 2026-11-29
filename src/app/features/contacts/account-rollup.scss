@@ -835,7 +835,12 @@
 .roll-skeleton-hero {
   height: 120px;
   border-radius: 16px;
-  background: linear-gradient(90deg, var(--ar-line-200) 25%, var(--ar-bg-100) 50%, var(--ar-line-200) 75%);
+  background: linear-gradient(
+    90deg,
+    var(--ar-line-200) 25%,
+    var(--ar-bg-100) 50%,
+    var(--ar-line-200) 75%
+  );
   background-size: 200% 100%;
   animation: rollShimmer 1.5s infinite;
 }
@@ -849,7 +854,12 @@
 .roll-skeleton-card {
   height: 90px;
   border-radius: 14px;
-  background: linear-gradient(90deg, var(--ar-line-200) 25%, var(--ar-bg-100) 50%, var(--ar-line-200) 75%);
+  background: linear-gradient(
+    90deg,
+    var(--ar-line-200) 25%,
+    var(--ar-bg-100) 50%,
+    var(--ar-line-200) 75%
+  );
   background-size: 200% 100%;
   animation: rollShimmer 1.5s infinite;
 }
@@ -863,7 +873,12 @@
 .roll-skeleton-block {
   height: 240px;
   border-radius: 16px;
-  background: linear-gradient(90deg, var(--ar-line-200) 25%, var(--ar-bg-100) 50%, var(--ar-line-200) 75%);
+  background: linear-gradient(
+    90deg,
+    var(--ar-line-200) 25%,
+    var(--ar-bg-100) 50%,
+    var(--ar-line-200) 75%
+  );
   background-size: 200% 100%;
   animation: rollShimmer 1.5s infinite;
 }

@@ -267,7 +267,9 @@
   gap: 0.5rem;
   position: relative;
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 
   &:hover {
     transform: translateY(-2px);
@@ -1311,7 +1313,9 @@
   height: 44px;
   min-width: 160px;
   padding: 0 36px 0 14px;
-  background: #f8fafc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+  background: #f8fafc
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 12px center;
   border: 1px solid var(--ar-line-300);
   border-radius: 10px;
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -1363,7 +1367,12 @@
   width: 48px;
   height: 48px;
   border-radius: 12px;
-  background: linear-gradient(90deg, var(--ar-bg-100) 25%, var(--ar-line-200) 50%, var(--ar-bg-100) 75%);
+  background: linear-gradient(
+    90deg,
+    var(--ar-bg-100) 25%,
+    var(--ar-line-200) 50%,
+    var(--ar-bg-100) 75%
+  );
   background-size: 200% 100%;
   animation: c360Shimmer 1.5s infinite;
   flex-shrink: 0;
@@ -1378,7 +1387,12 @@
 
 .c360-skeleton-line {
   border-radius: 6px;
-  background: linear-gradient(90deg, var(--ar-bg-100) 25%, var(--ar-line-200) 50%, var(--ar-bg-100) 75%);
+  background: linear-gradient(
+    90deg,
+    var(--ar-bg-100) 25%,
+    var(--ar-line-200) 50%,
+    var(--ar-bg-100) 75%
+  );
   background-size: 200% 100%;
   animation: c360Shimmer 1.5s infinite;
 
@@ -1760,7 +1774,6 @@
     transition: none !important;
   }
 }
-
 
 /* A person's page: where their company's orders and invoices are */
 .c360-account-note {

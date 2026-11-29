@@ -154,16 +154,22 @@ import { ArIcon } from '../../ui';
       background: var(--ar-ai-100);
       font-size: var(--ar-fs-sm);
       line-height: 1.5;
-      box-shadow: 0 0 14px rgba(0, 184, 169, 0.22), inset 0 0 8px rgba(0, 184, 169, 0.05);
+      box-shadow:
+        0 0 14px rgba(0, 184, 169, 0.22),
+        inset 0 0 8px rgba(0, 184, 169, 0.05);
       animation: tealGlowPulse 4s ease-in-out infinite alternate;
     }
     @keyframes tealGlowPulse {
       0% {
-        box-shadow: 0 0 10px rgba(0, 184, 169, 0.16), inset 0 0 6px rgba(0, 184, 169, 0.03);
+        box-shadow:
+          0 0 10px rgba(0, 184, 169, 0.16),
+          inset 0 0 6px rgba(0, 184, 169, 0.03);
         border-color: rgba(0, 184, 169, 0.28);
       }
       100% {
-        box-shadow: 0 0 20px rgba(0, 184, 169, 0.38), inset 0 0 12px rgba(0, 184, 169, 0.08);
+        box-shadow:
+          0 0 20px rgba(0, 184, 169, 0.38),
+          inset 0 0 12px rgba(0, 184, 169, 0.08);
         border-color: rgba(0, 184, 169, 0.6);
       }
     }

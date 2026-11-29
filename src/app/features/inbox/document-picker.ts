@@ -72,7 +72,11 @@ interface Row {
         } @empty {
           @if (!resource.isLoading() && !resource.error()) {
             <li class="dp__none">
-              {{ query().trim() ? 'Nothing matches “' + query() + '”.' : 'No documents in the library yet.' }}
+              {{
+                query().trim()
+                  ? 'Nothing matches “' + query() + '”.'
+                  : 'No documents in the library yet.'
+              }}
             </li>
           }
         }

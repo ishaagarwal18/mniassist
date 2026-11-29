@@ -196,7 +196,9 @@ interface PartHit {
                       (input)="patchLine(i, { cost: $any($event.target).value })"
                     />
                   </span>
-                  <span role="cell" data-label="Amount" class="pf__cell-value">{{ inr(lineAmount(l)) }}</span>
+                  <span role="cell" data-label="Amount" class="pf__cell-value">{{
+                    inr(lineAmount(l))
+                  }}</span>
                   <span role="cell">
                     <button
                       type="button"

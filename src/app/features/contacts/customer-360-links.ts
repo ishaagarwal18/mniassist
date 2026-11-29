@@ -18,7 +18,10 @@ import { customerLinkGroups } from './customer-360-links.logic';
       <div class="cl__head">
         <div class="cl__head-info">
           <h2 class="cl__title">Everything about this customer</h2>
-          <p class="cl__sub">Operational directory of customer records, active deals, service assets, and financial ledgers</p>
+          <p class="cl__sub">
+            Operational directory of customer records, active deals, service assets, and financial
+            ledgers
+          </p>
         </div>
         @if (customer().accountId && canBuyers()) {
           <a
@@ -250,7 +253,9 @@ import { customerLinkGroups } from './customer-360-links.logic';
     .cl__go {
       font-size: 0.75rem;
       color: #94a3b8;
-      transition: transform 0.14s ease, color 0.14s ease;
+      transition:
+        transform 0.14s ease,
+        color 0.14s ease;
     }
 
     @include bp.tablet {

@@ -317,7 +317,9 @@
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   text-align: left;
   cursor: pointer;
-  transition: background 0.15s, color 0.15s;
+  transition:
+    background 0.15s,
+    color 0.15s;
 }
 .sx-rail__item:hover {
   background: var(--ar-bg-100);
@@ -500,7 +502,9 @@
 .sx-row__chev {
   flex: none;
   color: var(--ar-ink-400);
-  transition: transform 0.15s, color 0.15s;
+  transition:
+    transform 0.15s,
+    color 0.15s;
 }
 .sx-empty {
   display: flex;

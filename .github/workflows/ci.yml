@@ -30,6 +30,11 @@ jobs:
       - name: Proxy routes
         run: node scripts/check-proxy-routes.mjs
 
+      # Raw font sizes / breakpoints that the shared tokens and mixins cover (src/styles/_tokens.scss,
+      # src/styles/_breakpoints.scss). Display sizes over 20px and uncovered widths are allowed.
+      - name: Style tokens
+        run: node scripts/check-style-tokens.mjs
+
       - name: Build
         run: npx ng build --configuration production
 

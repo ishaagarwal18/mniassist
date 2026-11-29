@@ -53,11 +53,7 @@ interface PayUForm {
 }
 
 type SecretField =
-  | 'keySecret'
-  | 'webhookSecret'
-  | 'testKeySecret'
-  | 'testWebhookSecret'
-  | 'merchantSalt';
+  'keySecret' | 'webhookSecret' | 'testKeySecret' | 'testWebhookSecret' | 'merchantSalt';
 
 const SECRET_LABEL: Record<SecretField, string> = {
   keySecret: 'live Razorpay key secret',
@@ -129,127 +125,170 @@ const SECRET_LABEL: Record<SecretField, string> = {
               </label>
               <div class="mode" role="radiogroup" aria-label="Which Razorpay keys to use">
                 <label class="mode__opt" [class.mode__opt--on]="rzp.testMode">
-                  <input type="radio" name="rzpMode" [value]="true" [(ngModel)]="rzp.testMode" [disabled]="busy()" />
-                  <span><strong>Test</strong> <small>Simulated payments. No real money.</small></span>
+                  <input
+                    type="radio"
+                    name="rzpMode"
+                    [value]="true"
+                    [(ngModel)]="rzp.testMode"
+                    [disabled]="busy()"
+                  />
+                  <span
+                    ><strong>Test</strong> <small>Simulated payments. No real money.</small></span
+                  >
                 </label>
                 <label class="mode__opt" [class.mode__opt--on]="!rzp.testMode">
-                  <input type="radio" name="rzpMode" [value]="false" [(ngModel)]="rzp.testMode" [disabled]="busy()" />
-                  <span><strong>Live</strong> <small>Real payments into the platform's account.</small></span>
+                  <input
+                    type="radio"
+                    name="rzpMode"
+                    [value]="false"
+                    [(ngModel)]="rzp.testMode"
+                    [disabled]="busy()"
+                  />
+                  <span
+                    ><strong>Live</strong>
+                    <small>Real payments into the platform's account.</small></span
+                  >
                 </label>
               </div>
               <fieldset class="pair" [class.pair--active]="rzp.testMode">
                 <legend>Test keys</legend>
-              <label class="ar-field">
-                <span>Key id</span>
-                <input
-                  class="ar-field__input"
-                  name="rzpTestKeyId"
-                  autocomplete="off"
-                  spellcheck="false"
-                  translate="no"
-                  placeholder="rzp_test_…"
-                  [(ngModel)]="rzp.testKeyId"
-                  [disabled]="busy()"
-                />
-                <small>{{ sourceText(c.razorpay.testKeyIdSource, 'test key id') }}</small>
-              </label>
-              <label class="ar-field">
-                <span>Key secret</span>
-                <input
-                  class="ar-field__input"
-                  type="password"
-                  name="rzpTestKeySecret"
-                  autocomplete="new-password"
-                  [placeholder]="secretPlaceholder(c.razorpay.testKeySecretSource)"
-                  [(ngModel)]="rzp.testKeySecret"
-                  [disabled]="busy()"
-                />
-                <small>{{ sourceText(c.razorpay.testKeySecretSource, 'key secret') }}</small>
-              </label>
-              @if (c.razorpay.testKeySecretSource === 'saved') {
-                <div class="inline">
-                  <button ar-button variant="quiet" type="button" [disabled]="busy()" (click)="clearSecret('testKeySecret')">
-                    Remove saved key secret
-                  </button>
-                </div>
-              }
-              <label class="ar-field">
-                <span>Webhook secret</span>
-                <input
-                  class="ar-field__input"
-                  type="password"
-                  name="rzpTestWebhookSecret"
-                  autocomplete="new-password"
-                  [placeholder]="secretPlaceholder(c.razorpay.testWebhookSecretSource)"
-                  [(ngModel)]="rzp.testWebhookSecret"
-                  [disabled]="busy()"
-                />
-                <small>{{ sourceText(c.razorpay.testWebhookSecretSource, 'webhook secret') }}</small>
-              </label>
-              @if (c.razorpay.testWebhookSecretSource === 'saved') {
-                <div class="inline">
-                  <button ar-button variant="quiet" type="button" [disabled]="busy()" (click)="clearSecret('testWebhookSecret')">
-                    Remove saved webhook secret
-                  </button>
-                </div>
-              }
+                <label class="ar-field">
+                  <span>Key id</span>
+                  <input
+                    class="ar-field__input"
+                    name="rzpTestKeyId"
+                    autocomplete="off"
+                    spellcheck="false"
+                    translate="no"
+                    placeholder="rzp_test_…"
+                    [(ngModel)]="rzp.testKeyId"
+                    [disabled]="busy()"
+                  />
+                  <small>{{ sourceText(c.razorpay.testKeyIdSource, 'test key id') }}</small>
+                </label>
+                <label class="ar-field">
+                  <span>Key secret</span>
+                  <input
+                    class="ar-field__input"
+                    type="password"
+                    name="rzpTestKeySecret"
+                    autocomplete="new-password"
+                    [placeholder]="secretPlaceholder(c.razorpay.testKeySecretSource)"
+                    [(ngModel)]="rzp.testKeySecret"
+                    [disabled]="busy()"
+                  />
+                  <small>{{ sourceText(c.razorpay.testKeySecretSource, 'key secret') }}</small>
+                </label>
+                @if (c.razorpay.testKeySecretSource === 'saved') {
+                  <div class="inline">
+                    <button
+                      ar-button
+                      variant="quiet"
+                      type="button"
+                      [disabled]="busy()"
+                      (click)="clearSecret('testKeySecret')"
+                    >
+                      Remove saved key secret
+                    </button>
+                  </div>
+                }
+                <label class="ar-field">
+                  <span>Webhook secret</span>
+                  <input
+                    class="ar-field__input"
+                    type="password"
+                    name="rzpTestWebhookSecret"
+                    autocomplete="new-password"
+                    [placeholder]="secretPlaceholder(c.razorpay.testWebhookSecretSource)"
+                    [(ngModel)]="rzp.testWebhookSecret"
+                    [disabled]="busy()"
+                  />
+                  <small>{{
+                    sourceText(c.razorpay.testWebhookSecretSource, 'webhook secret')
+                  }}</small>
+                </label>
+                @if (c.razorpay.testWebhookSecretSource === 'saved') {
+                  <div class="inline">
+                    <button
+                      ar-button
+                      variant="quiet"
+                      type="button"
+                      [disabled]="busy()"
+                      (click)="clearSecret('testWebhookSecret')"
+                    >
+                      Remove saved webhook secret
+                    </button>
+                  </div>
+                }
               </fieldset>
               <fieldset class="pair" [class.pair--active]="!rzp.testMode">
                 <legend>Live keys</legend>
-              <label class="ar-field">
-                <span>Key id</span>
-                <input
-                  class="ar-field__input"
-                  name="rzpKeyId"
-                  autocomplete="off"
-                  spellcheck="false"
-                  translate="no"
-                  placeholder="rzp_live_…"
-                  [(ngModel)]="rzp.keyId"
-                  [disabled]="busy()"
-                />
-                <small>{{ sourceText(c.razorpay.keyIdSource, 'key id') }}</small>
-              </label>
-              <label class="ar-field">
-                <span>Key secret</span>
-                <input
-                  class="ar-field__input"
-                  type="password"
-                  name="rzpKeySecret"
-                  autocomplete="new-password"
-                  [placeholder]="secretPlaceholder(c.razorpay.keySecretSource)"
-                  [(ngModel)]="rzp.keySecret"
-                  [disabled]="busy()"
-                />
-                <small>{{ sourceText(c.razorpay.keySecretSource, 'key secret') }}</small>
-              </label>
-              @if (c.razorpay.keySecretSource === 'saved') {
-                <div class="inline">
-                  <button ar-button variant="quiet" type="button" [disabled]="busy()" (click)="clearSecret('keySecret')">
-                    Remove saved key secret
-                  </button>
-                </div>
-              }
-              <label class="ar-field">
-                <span>Webhook secret</span>
-                <input
-                  class="ar-field__input"
-                  type="password"
-                  name="rzpWebhookSecret"
-                  autocomplete="new-password"
-                  [placeholder]="secretPlaceholder(c.razorpay.webhookSecretSource)"
-                  [(ngModel)]="rzp.webhookSecret"
-                  [disabled]="busy()"
-                />
-                <small>{{ sourceText(c.razorpay.webhookSecretSource, 'webhook secret') }}</small>
-              </label>
-              @if (c.razorpay.webhookSecretSource === 'saved') {
-                <div class="inline">
-                  <button ar-button variant="quiet" type="button" [disabled]="busy()" (click)="clearSecret('webhookSecret')">
-                    Remove saved webhook secret
-                  </button>
-                </div>
-              }
+                <label class="ar-field">
+                  <span>Key id</span>
+                  <input
+                    class="ar-field__input"
+                    name="rzpKeyId"
+                    autocomplete="off"
+                    spellcheck="false"
+                    translate="no"
+                    placeholder="rzp_live_…"
+                    [(ngModel)]="rzp.keyId"
+                    [disabled]="busy()"
+                  />
+                  <small>{{ sourceText(c.razorpay.keyIdSource, 'key id') }}</small>
+                </label>
+                <label class="ar-field">
+                  <span>Key secret</span>
+                  <input
+                    class="ar-field__input"
+                    type="password"
+                    name="rzpKeySecret"
+                    autocomplete="new-password"
+                    [placeholder]="secretPlaceholder(c.razorpay.keySecretSource)"
+                    [(ngModel)]="rzp.keySecret"
+                    [disabled]="busy()"
+                  />
+                  <small>{{ sourceText(c.razorpay.keySecretSource, 'key secret') }}</small>
+                </label>
+                @if (c.razorpay.keySecretSource === 'saved') {
+                  <div class="inline">
+                    <button
+                      ar-button
+                      variant="quiet"
+                      type="button"
+                      [disabled]="busy()"
+                      (click)="clearSecret('keySecret')"
+                    >
+                      Remove saved key secret
+                    </button>
+                  </div>
+                }
+                <label class="ar-field">
+                  <span>Webhook secret</span>
+                  <input
+                    class="ar-field__input"
+                    type="password"
+                    name="rzpWebhookSecret"
+                    autocomplete="new-password"
+                    [placeholder]="secretPlaceholder(c.razorpay.webhookSecretSource)"
+                    [(ngModel)]="rzp.webhookSecret"
+                    [disabled]="busy()"
+                  />
+                  <small>{{ sourceText(c.razorpay.webhookSecretSource, 'webhook secret') }}</small>
+                </label>
+                @if (c.razorpay.webhookSecretSource === 'saved') {
+                  <div class="inline">
+                    <button
+                      ar-button
+                      variant="quiet"
+                      type="button"
+                      [disabled]="busy()"
+                      (click)="clearSecret('webhookSecret')"
+                    >
+                      Remove saved webhook secret
+                    </button>
+                  </div>
+                }
               </fieldset>
               @if (c.razorpayWebhookUrl) {
                 <p class="hook">
@@ -403,7 +442,6 @@ const SECRET_LABEL: Record<SecretField, string> = {
               </p>
             }
           </section>
-
         }
       } @else if (activeTab() === 'Payment requests') {
         <section class="card card--full">

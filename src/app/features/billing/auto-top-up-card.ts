@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, inject, output, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  inject,
+  output,
+  signal,
+} from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
 import { PlatformCheckoutRunner } from '../../core/services/platform-checkout';
@@ -93,7 +100,13 @@ export function autoTopUpProblem(
               <ar-chip tone="teal" [dot]="true">Charge waiting for the bank</ar-chip>
             }
             <span class="atu__grow"></span>
-            <button ar-button type="button" variant="quiet" [disabled]="busy()" (click)="removeCard()">
+            <button
+              ar-button
+              type="button"
+              variant="quiet"
+              [disabled]="busy()"
+              (click)="removeCard()"
+            >
               Remove card
             </button>
           </div>
@@ -104,9 +117,8 @@ export function autoTopUpProblem(
               </p>
             } @else {
               <p class="wp__error" role="alert">
-                Automatic top-up paused after {{ w.autoTopUpFailures }} failed charges: {{
-                  w.autoTopUpLastError
-                }}
+                Automatic top-up paused after {{ w.autoTopUpFailures }} failed charges:
+                {{ w.autoTopUpLastError }}
               </p>
             }
           }
@@ -140,8 +152,8 @@ export function autoTopUpProblem(
           </p>
         } @else {
           <p class="wp__muted">
-            Automatic top-up needs Razorpay, which a platform administrator turns on under Platform ›
-            Payment gateways.
+            Automatic top-up needs Razorpay, which a platform administrator turns on under Platform
+            › Payment gateways.
           </p>
         }
       }
@@ -218,7 +230,9 @@ export class ArAutoTopUpCard {
   protected readonly busy = signal(false);
   protected readonly rupeesToPaise = rupeesToPaise;
 
-  protected readonly maxRupees = computed(() => (this.wallet()?.maxAutoTopUpInPaise ?? 0) / 100 || null);
+  protected readonly maxRupees = computed(
+    () => (this.wallet()?.maxAutoTopUpInPaise ?? 0) / 100 || null,
+  );
   protected readonly problem = computed(() =>
     autoTopUpProblem(
       this.enabled(),

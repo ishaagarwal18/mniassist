@@ -48,7 +48,8 @@ import { ArWorkspaceManageDialog } from './workspace-manage-dialog';
     @if (isPage) {
       <ar-topbar
         help="Every customer workspace on this installation: its plan, status and usage, with tools to manage features, billing and access."
-        [title]="pageTitle()">
+        [title]="pageTitle()"
+      >
         <button ar-button type="button" variant="ghost" (click)="close()">
           Back to Workspaces
         </button>

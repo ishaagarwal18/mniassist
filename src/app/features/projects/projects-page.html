@@ -45,7 +45,12 @@
       </a>
     }
     @if (canCreate()) {
-      <a ar-button variant="primary" class="topbar-action-btn topbar-action-btn--primary" routerLink="/projects/new">
+      <a
+        ar-button
+        variant="primary"
+        class="topbar-action-btn topbar-action-btn--primary"
+        routerLink="/projects/new"
+      >
         <ar-icon name="plus" [size]="14" />
         <span>New project</span>
       </a>
@@ -101,7 +106,9 @@
     <!-- Card 3: Active Projects -->
     <div
       class="kpi-card"
-      [class.kpi-card--active]="stage() === ProjectStage.Design || stage() === ProjectStage.Specified"
+      [class.kpi-card--active]="
+        stage() === ProjectStage.Design || stage() === ProjectStage.Specified
+      "
       (click)="filterByStage(ProjectStage.Design)"
       role="button"
       tabindex="0"
@@ -209,7 +216,10 @@
             id="filter-stage"
             class="filter-select"
             [value]="stage() ?? ''"
-            (change)="stage.set($any($event.target).value === '' ? null : +$any($event.target).value); load()"
+            (change)="
+              stage.set($any($event.target).value === '' ? null : +$any($event.target).value);
+              load()
+            "
           >
             <option value="">All stages</option>
             @for (s of STAGES; track s) {
@@ -270,12 +280,7 @@
           </button>
         }
 
-        <button
-          type="button"
-          class="apply-btn"
-          title="Apply search and filters"
-          (click)="load()"
-        >
+        <button type="button" class="apply-btn" title="Apply search and filters" (click)="load()">
           <ar-icon name="search" [size]="12" />
           <span>Apply</span>
         </button>
@@ -290,7 +295,9 @@
         <div class="tender-strip__title">
           <span class="sparkle-icon"><ar-icon name="sparkle" [size]="14" /></span>
           <strong>{{ suggestions().length }} Tender Alerts Matched</strong>
-          <span class="tender-strip__hint">High-value industrial opportunities matching your project keywords</span>
+          <span class="tender-strip__hint"
+            >High-value industrial opportunities matching your project keywords</span
+          >
         </div>
         <div class="tender-strip__toggle">
           <span>{{ suggestionsExpanded() ? 'Hide alerts' : 'Review alerts' }}</span>
@@ -303,9 +310,13 @@
           @for (t of suggestions(); track t.id) {
             <div class="tender-card">
               <div class="tender-card__title">{{ t.title || t.subject }}</div>
-              <div class="tender-card__buyer">{{ t.buyer }}{{ t.location ? ' · ' + t.location : '' }}</div>
+              <div class="tender-card__buyer">
+                {{ t.buyer }}{{ t.location ? ' · ' + t.location : '' }}
+              </div>
               <div class="tender-card__meta">
-                <span class="tender-val">{{ t.estimatedValueInPaise ? rupees(t.estimatedValueInPaise) : 'Value pending' }}</span>
+                <span class="tender-val">{{
+                  t.estimatedValueInPaise ? rupees(t.estimatedValueInPaise) : 'Value pending'
+                }}</span>
                 @if (t.closingOn) {
                   <span class="tender-closing">Closes {{ t.closingOn | date: 'd MMM' }}</span>
                 }
@@ -381,7 +392,9 @@
                 </div>
                 <div class="stage-col__value-row">
                   <span class="stage-value">{{ rupees(c.totalValueInPaise) }}</span>
-                  <span class="stage-decider" [title]="'Decider: ' + STAGE_DECIDER[c.stage]">{{ STAGE_DECIDER[c.stage] }}</span>
+                  <span class="stage-decider" [title]="'Decider: ' + STAGE_DECIDER[c.stage]">{{
+                    STAGE_DECIDER[c.stage]
+                  }}</span>
                 </div>
               </header>
 
@@ -436,7 +449,10 @@
                         <span class="val-amount">{{ rupees(p.ourScopeValueInPaise) }}</span>
                       </div>
                       @if (p.nextKeyDate) {
-                        <div class="key-date-chip" [title]="p.nextKeyDateWhat || 'Next Key Milestone'">
+                        <div
+                          class="key-date-chip"
+                          [title]="p.nextKeyDateWhat || 'Next Key Milestone'"
+                        >
                           <ar-icon name="clock" [size]="10" />
                           <span>{{ p.nextKeyDate | date: 'd MMM' }}</span>
                         </div>
@@ -446,7 +462,10 @@
                     <!-- Status Chips & Indicators -->
                     <div class="project-card__chips">
                       @if (p.specSummary) {
-                        <ar-chip [tone]="(p.specifiedInRate ?? 0) >= 0.5 ? 'good' : 'amber'" class="card-chip">
+                        <ar-chip
+                          [tone]="(p.specifiedInRate ?? 0) >= 0.5 ? 'good' : 'amber'"
+                          class="card-chip"
+                        >
                           {{ p.specSummary }}
                         </ar-chip>
                       }
@@ -460,7 +479,10 @@
                         <ar-chip tone="amber" class="card-chip">Going cold</ar-chip>
                       }
                       @if (p.outcome !== Outcome.None) {
-                        <ar-chip [tone]="p.outcome === Outcome.Won ? 'good' : 'neutral'" class="card-chip">
+                        <ar-chip
+                          [tone]="p.outcome === Outcome.Won ? 'good' : 'neutral'"
+                          class="card-chip"
+                        >
                           {{ OUTCOME_TEXT[p.outcome] }}
                         </ar-chip>
                       }
@@ -591,7 +613,12 @@
           </e-column>
 
           <!-- 7. Estimated Scope Value -->
-          <e-column field="ourScopeValueInPaise" headerText="Estimated Scope" width="130" textAlign="Right">
+          <e-column
+            field="ourScopeValueInPaise"
+            headerText="Estimated Scope"
+            width="130"
+            textAlign="Right"
+          >
             <ng-template #template let-p>
               <span class="scope-val-num">{{ rupees(p.ourScopeValueInPaise) }}</span>
             </ng-template>
@@ -639,11 +666,7 @@
           <e-column headerText="Actions" width="160" textAlign="Right">
             <ng-template #template let-p>
               <div class="grid-actions">
-                <a
-                  class="tbl-act-btn"
-                  [routerLink]="['/projects', p.id]"
-                  title="View workspace"
-                >
+                <a class="tbl-act-btn" [routerLink]="['/projects', p.id]" title="View workspace">
                   <ar-icon name="document" [size]="12" />
                   <span>View</span>
                 </a>

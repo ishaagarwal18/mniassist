@@ -194,7 +194,9 @@
   gap: 6px 12px;
 }
 @include bp.small {
-  .intg__events { grid-template-columns: minmax(0, 1fr); }
+  .intg__events {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .intg__event {
   display: flex;
@@ -288,7 +290,9 @@
   gap: 10px 12px;
 }
 @include bp.small {
-  .crm__mapping-grid { grid-template-columns: minmax(0, 1fr); }
+  .crm__mapping-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .crm__sandbox {

@@ -72,7 +72,9 @@ interface CreditForm {
       display: flex;
       flex-direction: column;
       gap: 1.25rem;
-      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+      transition:
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
     }
 
     .bc-card:hover {
@@ -607,7 +609,9 @@ interface CreditForm {
         @if (selectedAccount(); as acc) {
           <div class="bc-selected-banner">
             <ar-icon name="accounts" [size]="15" />
-            <span>Selected account: <strong>{{ acc.name }}</strong></span>
+            <span
+              >Selected account: <strong>{{ acc.name }}</strong></span
+            >
             @if (acc.city) {
               <span>· {{ acc.city }}{{ acc.state ? ', ' + acc.state : '' }}</span>
             }
@@ -904,9 +908,7 @@ interface CreditForm {
 
       <!-- 4. Action Footer -->
       <footer class="bc-footer">
-        <button ar-button type="button" variant="ghost" (click)="closed.emit()">
-          Cancel
-        </button>
+        <button ar-button type="button" variant="ghost" (click)="closed.emit()">Cancel</button>
 
         <div class="bc-footer-right">
           @if (creditSaved()) {
@@ -929,9 +931,7 @@ interface CreditForm {
               }
             </button>
           }
-          <button ar-button type="button" variant="ghost" (click)="closed.emit()">
-            Done
-          </button>
+          <button ar-button type="button" variant="ghost" (click)="closed.emit()">Done</button>
         </div>
       </footer>
     </div>

@@ -249,7 +249,9 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
         padding: 1rem 1.25rem;
       }
       @include bp.small {
-        .cost-summary-box { grid-template-columns: minmax(0, 1fr); }
+        .cost-summary-box {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
       .box-label {
         display: block;

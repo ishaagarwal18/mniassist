@@ -50,7 +50,7 @@ const SF_SEVERITY: Record<BannerTone, string> = {
       gap: 9px;
       padding: 11px 14px;
       border-radius: var(--ar-radius-card);
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
     }
     .ar-banner__hazard {
       position: absolute;

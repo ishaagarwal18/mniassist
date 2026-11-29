@@ -83,10 +83,18 @@ interface Industry {
     .card:hover li ar-icon {
       transform: scale(1.15);
     }
-    .card:nth-child(1) { animation-delay: 0s; }
-    .card:nth-child(2) { animation-delay: 1.8s; }
-    .card:nth-child(3) { animation-delay: 3.6s; }
-    .card:nth-child(4) { animation-delay: 5.4s; }
+    .card:nth-child(1) {
+      animation-delay: 0s;
+    }
+    .card:nth-child(2) {
+      animation-delay: 1.8s;
+    }
+    .card:nth-child(3) {
+      animation-delay: 3.6s;
+    }
+    .card:nth-child(4) {
+      animation-delay: 5.4s;
+    }
     @keyframes cardFloat {
       0% {
         transform: translateY(0);

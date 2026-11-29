@@ -32,14 +32,16 @@ export const INDUSTRY_LINKS = [
             [class.is-active]="isLinkActive('/roi')"
             routerLinkActive="is-active"
             [routerLinkActiveOptions]="{ exact: false }"
-          >ROI calculator</a>
+            >ROI calculator</a
+          >
           @for (i of industries; track i.slug) {
             <a
               [routerLink]="['/industries', i.slug]"
               [class.is-active]="isLinkActive('/industries/' + i.slug)"
               routerLinkActive="is-active"
               [routerLinkActiveOptions]="{ exact: false }"
-            >{{ i.label }}</a>
+              >{{ i.label }}</a
+            >
           }
         </nav>
         <div class="pf-nav__cta">
@@ -47,7 +49,9 @@ export const INDUSTRY_LINKS = [
             <a class="pf-btn pf-btn--primary" routerLink="/home">Open MNI Assist</a>
           } @else {
             <a class="pf-btn pf-btn--ghost" routerLink="/login">Log in</a>
-            <a class="pf-btn pf-btn--primary pf-nav__signup" routerLink="/signup">Create a workspace</a>
+            <a class="pf-btn pf-btn--primary pf-nav__signup" routerLink="/signup"
+              >Create a workspace</a
+            >
           }
         </div>
         <button
@@ -63,7 +67,11 @@ export const INDUSTRY_LINKS = [
 
       @if (mobileMenuOpen()) {
         <div class="pf-nav__mobile" (click)="closeMobileMenu()">
-          <nav class="pf-nav__mobile-links" aria-label="Mobile pages" (click)="$event.stopPropagation()">
+          <nav
+            class="pf-nav__mobile-links"
+            aria-label="Mobile pages"
+            (click)="$event.stopPropagation()"
+          >
             <a
               routerLink="/roi"
               [class.is-active]="isLinkActive('/roi')"
@@ -71,7 +79,8 @@ export const INDUSTRY_LINKS = [
               [routerLinkActiveOptions]="{ exact: false }"
               class="pf-nav__mobile-item"
               (click)="closeMobileMenu()"
-            >ROI calculator</a>
+              >ROI calculator</a
+            >
             @for (i of industries; track i.slug) {
               <a
                 [routerLink]="['/industries', i.slug]"
@@ -80,21 +89,39 @@ export const INDUSTRY_LINKS = [
                 [routerLinkActiveOptions]="{ exact: false }"
                 class="pf-nav__mobile-item"
                 (click)="closeMobileMenu()"
-              >{{ i.label }}</a>
+                >{{ i.label }}</a
+              >
             }
             <div class="pf-nav__mobile-cta">
               @if (signedIn()) {
-                <a class="pf-btn pf-btn--primary pf-btn--lg" routerLink="/home" (click)="closeMobileMenu()">Open MNI Assist</a>
+                <a
+                  class="pf-btn pf-btn--primary pf-btn--lg"
+                  routerLink="/home"
+                  (click)="closeMobileMenu()"
+                  >Open MNI Assist</a
+                >
               } @else {
-                <a class="pf-btn pf-btn--primary pf-btn--lg" routerLink="/signup" (click)="closeMobileMenu()">Create a workspace</a>
-                <a class="pf-btn pf-btn--ghost pf-btn--lg" routerLink="/login" (click)="closeMobileMenu()">Log in</a>
+                <a
+                  class="pf-btn pf-btn--primary pf-btn--lg"
+                  routerLink="/signup"
+                  (click)="closeMobileMenu()"
+                  >Create a workspace</a
+                >
+                <a
+                  class="pf-btn pf-btn--ghost pf-btn--lg"
+                  routerLink="/login"
+                  (click)="closeMobileMenu()"
+                  >Log in</a
+                >
               }
             </div>
           </nav>
         </div>
       }
     </header>
-    <main [class.pf-wrap]="!bleed()" [class.pf-main]="true" [class.pf-main--bleed]="bleed()"><ng-content /></main>
+    <main [class.pf-wrap]="!bleed()" [class.pf-main]="true" [class.pf-main--bleed]="bleed()">
+      <ng-content />
+    </main>
     <footer class="pf-foot">
       <div class="pf-wrap pf-foot__row">
         <span>© {{ year }} Emnisoft Pvt Ltd. MNI Assist is a product of Emnisoft Pvt Ltd.</span>
@@ -252,14 +279,14 @@ export const INDUSTRY_LINKS = [
       display: none;
       border: 0;
       background: none;
-      color: var(--ar-nav-text, #94A3B8);
+      color: var(--ar-nav-text, #94a3b8);
       padding: 8px;
       border-radius: var(--ar-radius-control, 6px);
       cursor: pointer;
       margin-left: auto;
     }
     .pf-nav__toggle:hover {
-      color: #FFFFFF;
+      color: #ffffff;
       background: rgba(255, 255, 255, 0.08);
     }
 
@@ -288,19 +315,19 @@ export const INDUSTRY_LINKS = [
       padding: 12px 16px;
       border-radius: var(--ar-radius-control, 6px);
       font: 500 var(--ar-fs-lg) var(--ar-font-sans);
-      color: var(--ar-nav-text, #94A3B8);
+      color: var(--ar-nav-text, #94a3b8);
       text-decoration: none;
       border: 1px solid transparent;
       transition: all 180ms ease;
     }
     .pf-nav__mobile-item:hover {
-      color: #FFFFFF;
+      color: #ffffff;
       background: rgba(255, 255, 255, 0.08);
       border-color: rgba(255, 255, 255, 0.14);
     }
     .pf-nav__mobile-item.is-active {
-      color: #FFFFFF;
-      background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+      color: #ffffff;
+      background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
       font-weight: 600;
       box-shadow: 0 2px 8px rgba(37, 99, 235, 0.35);
     }

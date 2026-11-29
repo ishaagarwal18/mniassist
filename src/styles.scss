@@ -407,7 +407,9 @@ ejs-grid.ar-grid--phone {
 .e-dialog.ar-contact-dialog-modal {
   border-radius: 12px !important;
   border: 1px solid #e2e8f0 !important;
-  box-shadow: 0 20px 48px -10px rgba(15, 23, 42, 0.22), 0 10px 24px -5px rgba(15, 23, 42, 0.12) !important;
+  box-shadow:
+    0 20px 48px -10px rgba(15, 23, 42, 0.22),
+    0 10px 24px -5px rgba(15, 23, 42, 0.12) !important;
   max-height: min(90vh, 820px) !important;
   display: flex !important;
   flex-direction: column !important;
@@ -877,7 +879,8 @@ input:is([type='checkbox'], [type='radio']):not(.e-control) {
 input[type='checkbox']:not(.e-control) {
   &::after {
     background: #fff;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2 4 7.6l4.6-5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 5.2 4 7.6l4.6-5' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+      center / contain no-repeat;
   }
 
   &:indeterminate::after {
@@ -935,7 +938,15 @@ ejs-grid[arGrid] {
   flex-direction: column !important;
   height: 100% !important;
   width: 100% !important;
-  font-family: var(--ar-font-sans, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+  font-family: var(
+    --ar-font-sans,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif
+  ) !important;
   background: #ffffff !important;
   border: 1px solid var(--ar-line-200, #e2e8f0) !important;
   border-radius: var(--ar-radius-card, 12px) !important;
@@ -979,7 +990,9 @@ ejs-grid[arGrid] {
       color: #64748b !important;
       font-size: 11px !important;
       opacity: 0.8;
-      transition: color 0.15s ease, opacity 0.15s ease;
+      transition:
+        color 0.15s ease,
+        opacity 0.15s ease;
 
       &:hover {
         color: #2563eb !important;
@@ -1254,7 +1267,9 @@ ejs-grid[arGrid] {
     background: #eff6ff;
     color: #1d4ed8;
     border: 1px solid #dbeafe;
-    .status-dot { background: #3b82f6; }
+    .status-dot {
+      background: #3b82f6;
+    }
   }
 
   &--confirmed,
@@ -1264,7 +1279,9 @@ ejs-grid[arGrid] {
     background: #ecfdf5;
     color: #047857;
     border: 1px solid #a7f3d0;
-    .status-dot { background: #10b981; }
+    .status-dot {
+      background: #10b981;
+    }
   }
 
   &--draft,
@@ -1273,7 +1290,9 @@ ejs-grid[arGrid] {
     background: #f1f5f9;
     color: #475569;
     border: 1px solid #e2e8f0;
-    .status-dot { background: #94a3b8; }
+    .status-dot {
+      background: #94a3b8;
+    }
   }
 
   &--dispatched,
@@ -1282,7 +1301,9 @@ ejs-grid[arGrid] {
     background: #fffbeb;
     color: #b45309;
     border: 1px solid #fde68a;
-    .status-dot { background: #f59e0b; }
+    .status-dot {
+      background: #f59e0b;
+    }
   }
 
   &--cancelled,
@@ -1291,7 +1312,9 @@ ejs-grid[arGrid] {
     background: #fef2f2;
     color: #b91c1c;
     border: 1px solid #fecaca;
-    .status-dot { background: #ef4444; }
+    .status-dot {
+      background: #ef4444;
+    }
   }
 }
 
@@ -1355,21 +1378,28 @@ ejs-grid[arGrid] {
   border-top: 1px solid #e2e8f0 !important;
   border-radius: 0 0 var(--ar-radius-card, 12px) var(--ar-radius-card, 12px);
   font-size: 12px !important;
-  font-family: var(--ar-font-sans, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif) !important;
+  font-family: var(
+    --ar-font-sans,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif
+  ) !important;
   box-sizing: border-box !important;
   width: 100% !important;
   overflow-x: hidden !important;
 
   // STRICTLY hide any loose navigation buttons or icons outside the bordered container
   > :not(.e-pagercontainer):not(.e-pagesizes):not(.e-parentmsgbar),
-  > div[class*="e-first"],
-  > div[class*="e-prev"],
-  > div[class*="e-next"],
-  > div[class*="e-last"],
-  > div[class*="e-mfirst"],
-  > div[class*="e-mprev"],
-  > div[class*="e-mnext"],
-  > div[class*="e-mlast"],
+  > div[class*='e-first'],
+  > div[class*='e-prev'],
+  > div[class*='e-next'],
+  > div[class*='e-last'],
+  > div[class*='e-mfirst'],
+  > div[class*='e-mprev'],
+  > div[class*='e-mnext'],
+  > div[class*='e-mlast'],
   > .e-firstpage,
   > .e-prevpage,
   > .e-nextpage,
@@ -1436,12 +1466,12 @@ ejs-grid[arGrid] {
         border-right: none !important;
       }
 
-      &:hover:not([class*="disabled"]):not(.e-disable) {
+      &:hover:not([class*='disabled']):not(.e-disable) {
         background: #f1f5f9 !important;
         color: #0f172a !important;
       }
 
-      &[class*="disabled"],
+      &[class*='disabled'],
       &.e-disable {
         opacity: 0.45 !important;
         cursor: default !important;
@@ -1471,7 +1501,7 @@ ejs-grid[arGrid] {
       border-radius: 0 !important;
       text-decoration: none !important;
 
-      &:not([style*="display: none"]):not([style*="display:none"]):not(.e-hide) {
+      &:not([style*='display: none']):not([style*='display:none']):not(.e-hide) {
         display: inline-grid !important;
         place-items: center !important;
       }
@@ -1492,15 +1522,15 @@ ejs-grid[arGrid] {
       }
 
       &.e-hide,
-      &[style*="display: none"],
-      &[style*="display:none"] {
+      &[style*='display: none'],
+      &[style*='display:none'] {
         display: none !important;
       }
     }
 
     .e-hide,
-    [style*="display: none"],
-    [style*="display:none"] {
+    [style*='display: none'],
+    [style*='display:none'] {
       display: none !important;
     }
   }
@@ -1546,8 +1576,8 @@ ejs-grid[arGrid] {
 
     .e-icons,
     .e-link,
-    [class*="e-next"],
-    [class*="e-last"] {
+    [class*='e-next'],
+    [class*='e-last'] {
       display: none !important;
     }
   }
@@ -1751,8 +1781,10 @@ ejs-grid[arGrid] {
  * what must be filled before pressing Save. Labels that already draw their own * (any class
  * with "req" in it) are left alone.
  */
-label:has(> :is(input, select, textarea):required):not(:has([class*='req']))> :is(.ar-field__label, .fld__k)::after,
-.ar-field:has(:is(input, select, textarea):required):not(:has([class*='req']))>.ar-field__label::after {
+label:has(> :is(input, select, textarea):required):not(:has([class*='req']))
+  > :is(.ar-field__label, .fld__k)::after,
+.ar-field:has(:is(input, select, textarea):required):not(:has([class*='req']))
+  > .ar-field__label::after {
   content: ' *';
   color: var(--ar-bad-600, #b42318);
   font-weight: 600;
@@ -1764,7 +1796,7 @@ label:has(> :is(input, select, textarea):required):not(:has([class*='req']))> :i
  * around a screen's actions is unwrapped so its contents follow the same rule.
  */
 @media (max-width: 1280px) {
-  ar-topbar .tb__actions>div:only-child {
+  ar-topbar .tb__actions > div:only-child {
     display: contents;
   }
 
@@ -1782,8 +1814,8 @@ label:has(> :is(input, select, textarea):required):not(:has([class*='req']))> :i
   }
 
   /* Only the header's own items move; the parts inside a picker keep their places. */
-  ar-topbar .tb__actions .e-input-group>*,
-  ar-topbar .tb__actions label>* {
+  ar-topbar .tb__actions .e-input-group > *,
+  ar-topbar .tb__actions label > * {
     order: 0;
   }
 }
@@ -1791,7 +1823,8 @@ label:has(> :is(input, select, textarea):required):not(:has([class*='req']))> :i
    the screen (title, buttons, totals) stays put. Syncfusion's own tables (grids, calendars, editors) are left
    alone. A block-level table keeps its rows laid out as a table inside an anonymous table box. */
 @media (max-width: 720px) {
-  .shell__content table:not([class*='e-']):not(:where(.e-control, .e-control-wrapper, .e-popup) table) {
+  .shell__content
+    table:not([class*='e-']):not(:where(.e-control, .e-control-wrapper, .e-popup) table) {
     display: block;
     max-width: 100%;
     overflow-x: auto;

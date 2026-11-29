@@ -291,7 +291,9 @@ const BLANK_LINE: VoucherLineVM = {
       padding: 0.5rem 0;
     }
     @include bp.small {
-      .form-grid { grid-template-columns: minmax(0, 1fr); }
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
     .ar-field {
       display: flex;

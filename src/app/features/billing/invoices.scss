@@ -114,7 +114,9 @@
   border-bottom: 1px solid var(--ar-line-200);
 }
 @include bp.small {
-  .parties { grid-template-columns: minmax(0, 1fr); }
+  .parties {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 .parties dt {
   font: 500 var(--ar-fs-xs) var(--ar-font-mono);

@@ -38,7 +38,8 @@ import { ArGrid } from '../../../ui/grid';
   template: `
     <ar-topbar
       help="The ledger accounts every voucher, invoice and statement posts to, grouped as assets, liabilities, income and expenses."
-      title="Chart of Accounts (General Ledger)">
+      title="Chart of Accounts (General Ledger)"
+    >
       <div actions class="topbar-actions">
         @if (canCreate()) {
           <button ar-button="ghost" (click)="seedStandardAccounts()">
@@ -549,7 +550,9 @@ import { ArGrid } from '../../../ui/grid';
         gap: 1rem;
       }
       @include bp.small {
-        .form-grid { grid-template-columns: minmax(0, 1fr); }
+        .form-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
 
       .form-group {

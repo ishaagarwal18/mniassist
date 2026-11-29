@@ -79,18 +79,18 @@ import { ArMeter } from './meter';
       box-shadow: 0 0 0 3px var(--ar-red-100);
     }
     .chs__quality {
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .chs__tier {
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .chs__meter {
       width: 64px;
     }
     .chs__usage {
-      font: 500 11px var(--ar-font-mono);
+      font: 500 var(--ar-fs-xs) var(--ar-font-mono);
       color: var(--ar-ink-500);
       white-space: nowrap;
     }

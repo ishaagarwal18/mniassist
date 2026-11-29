@@ -52,7 +52,7 @@ import { ensureSyncfusionTheme } from '../core/ui/syncfusion-theme';
     }
     .ar-card__title {
       margin: 0;
-      font: 600 15px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       letter-spacing: -0.01em;
       color: var(--ar-ink-900);
     }

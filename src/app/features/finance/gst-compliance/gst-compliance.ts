@@ -71,7 +71,8 @@ export function recentReturnPeriods(
   template: `
     <ar-topbar
       help="GSTR-1 and GSTR-3B prepared from your invoices and bills, with input credit matching, e-invoices and e-way bills."
-      title="GST Compliance & Statutory Auditor (GSTR-1, GSTR-3B, E-Way Bill)">
+      title="GST Compliance & Statutory Auditor (GSTR-1, GSTR-3B, E-Way Bill)"
+    >
       <div actions class="topbar-actions">
         <a ar-button="ghost" routerLink="/finance/gst-compliance/connection"
           >GST portal: {{ portalLabel() }}</a
@@ -846,7 +847,9 @@ export function recentReturnPeriods(
         gap: 1rem;
       }
       @include bp.small {
-        .form-grid { grid-template-columns: minmax(0, 1fr); }
+        .form-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
 
       .form-group {

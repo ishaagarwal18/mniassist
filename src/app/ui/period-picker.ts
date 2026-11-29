@@ -71,7 +71,7 @@ import { ArSelect } from './select';
       min-width: 128px;
       height: 32px;
       padding: 0 8px;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-md, 6px);
@@ -92,7 +92,7 @@ import { ArSelect } from './select';
       width: 105px;
       height: 26px;
       padding: 0 4px;
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       border: 1px solid transparent;
       background: transparent;
       color: var(--ar-ink-800);
@@ -104,7 +104,7 @@ import { ArSelect } from './select';
       outline: none;
     }
     .pp__to {
-      font: 500 11px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400, #94a3b8);
       padding: 0 1px;
     }
@@ -112,7 +112,7 @@ import { ArSelect } from './select';
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font: 500 11.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
       cursor: pointer;
       white-space: nowrap;

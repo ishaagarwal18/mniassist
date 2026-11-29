@@ -147,7 +147,9 @@
   &--active {
     border-color: #3b82f6 !important;
     background: var(--ar-blue-100);
-    box-shadow: 0 0 0 1px #3b82f6, 0 3px 8px rgba(59, 130, 246, 0.12) !important;
+    box-shadow:
+      0 0 0 1px #3b82f6,
+      0 3px 8px rgba(59, 130, 246, 0.12) !important;
   }
 
   &__top {
@@ -317,7 +319,9 @@
   padding: 0 22px 0 8px;
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   color: #1e293b;
-  background: #f8fafc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 6px center;
+  background: #f8fafc
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 6px center;
   border: 1px solid var(--ar-line-300);
   border-radius: 6px;
   cursor: pointer;
@@ -647,32 +651,38 @@
   }
 
   // Stage Specific Accents
-  &--0 { // Identified
+  &--0 {
+    // Identified
     .stage-accent-dot {
       background: #64748b;
     }
   }
-  &--1 { // Design
+  &--1 {
+    // Design
     .stage-accent-dot {
       background: #0284c7;
     }
   }
-  &--2 { // Specified
+  &--2 {
+    // Specified
     .stage-accent-dot {
       background: #6366f1;
     }
   }
-  &--3 { // Tender
+  &--3 {
+    // Tender
     .stage-accent-dot {
       background: #d97706;
     }
   }
-  &--4 { // Awarded
+  &--4 {
+    // Awarded
     .stage-accent-dot {
       background: #16a34a;
     }
   }
-  &--5 { // Closed
+  &--5 {
+    // Closed
     .stage-accent-dot {
       background: #71717a;
     }

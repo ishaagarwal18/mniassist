@@ -124,7 +124,8 @@ export function bankDetailsJson(v: {
     @if (isPage) {
       <ar-topbar
         help="Agencies and distributors that sell MNI Assist under their own brand and domain, with their workspaces and margins."
-        [title]="pageTitle()">
+        [title]="pageTitle()"
+      >
         <button ar-button type="button" variant="ghost" (click)="close()">
           Back to Reseller programme
         </button>

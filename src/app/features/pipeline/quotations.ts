@@ -116,7 +116,10 @@ export class ArQuotations {
 
   // ---- Enquiry & Contact Mapping ---------------------------------------
   private readonly enquiryMap = computed(() => {
-    const map = new Map<string, { reference: string; title: string; contact: string; company?: string }>();
+    const map = new Map<
+      string,
+      { reference: string; title: string; contact: string; company?: string }
+    >();
     for (const col of this.store.board()) {
       for (const card of col.cards) {
         map.set(card.id, {
@@ -202,7 +205,12 @@ export class ArQuotations {
         const cust = this.customerName(q).toLowerCase();
         const comp = this.companyName(q).toLowerCase();
         const enq = this.enquiryRef(q).toLowerCase();
-        return ref.includes(search) || cust.includes(search) || comp.includes(search) || enq.includes(search);
+        return (
+          ref.includes(search) ||
+          cust.includes(search) ||
+          comp.includes(search) ||
+          enq.includes(search)
+        );
       });
     }
 
@@ -502,7 +510,8 @@ export class ArQuotations {
     if (
       !(await this.dialogs.confirm({
         title: `Mark ${q.reference} as accepted?`,
-        message: 'This records the quotation as accepted/won by the customer and advances its status.',
+        message:
+          'This records the quotation as accepted/won by the customer and advances its status.',
       }))
     ) {
       return;

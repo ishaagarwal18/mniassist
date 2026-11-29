@@ -140,7 +140,9 @@ import { ArButton, ArCard } from '../../../ui';
         margin-bottom: 1.5rem;
       }
       @include bp.small {
-        .contract-banner { grid-template-columns: minmax(0, 1fr); }
+        .contract-banner {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
       .banner-label {
         display: block;
@@ -161,7 +163,9 @@ import { ArButton, ArCard } from '../../../ui';
         gap: 1rem;
       }
       @include bp.small {
-        .form-grid { grid-template-columns: minmax(0, 1fr); }
+        .form-grid {
+          grid-template-columns: minmax(0, 1fr);
+        }
       }
       .form-group {
         display: flex;
@@ -253,7 +257,12 @@ export class ArRenewAmcContractPage implements OnInit {
       },
       error: (err: any) => {
         this.busy.set(false);
-        this.error.set(readApiError(err, 'The contract was not renewed. Check the new dates and amount, then try again.'));
+        this.error.set(
+          readApiError(
+            err,
+            'The contract was not renewed. Check the new dates and amount, then try again.',
+          ),
+        );
       },
     });
   }

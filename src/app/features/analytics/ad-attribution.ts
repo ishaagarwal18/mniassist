@@ -211,8 +211,8 @@ function when(utc: string | null | undefined): string {
             <e-column field="lastSeen" headerText="Last activity" width="110" />
           </e-columns>
           <ng-template #emptyRecordTemplate
-            >No ad activity in this period. Chats opened from a WhatsApp or Messenger ad, leads from a
-            lead form, and spend from a connected ad account appear here by ad.</ng-template
+            >No ad activity in this period. Chats opened from a WhatsApp or Messenger ad, leads from
+            a lead form, and spend from a connected ad account appear here by ad.</ng-template
           >
         </ejs-grid>
       </ar-card>

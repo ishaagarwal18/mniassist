@@ -44,7 +44,8 @@ const PREVIEW_DELAY_MS = 600;
     @if (isPage) {
       <ar-topbar
         help="The emails MNI Assist sends for you, such as invitations, password resets and quotations, in your own words."
-        [title]="pageTitle()">
+        [title]="pageTitle()"
+      >
         <button ar-button type="button" variant="ghost" (click)="close()">
           Back to Email templates
         </button>

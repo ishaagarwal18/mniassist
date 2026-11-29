@@ -180,16 +180,14 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
               <button type="button" [class.on]="isInternal()" (click)="isInternal.set(true)">
                 Internal note
               </button>
-              <button
-                type="button"
-                [class.on]="!isInternal()"
-                (click)="isInternal.set(false)"
-              >
+              <button type="button" [class.on]="!isInternal()" (click)="isInternal.set(false)">
                 Reply to customer
               </button>
             </div>
             @if (!isInternal() && !t.conversationId) {
-              <p class="td__hint">Not linked to a conversation yet: the reply goes to the customer's email address.</p>
+              <p class="td__hint">
+                Not linked to a conversation yet: the reply goes to the customer's email address.
+              </p>
             }
             <textarea
               class="ar-field__input"

@@ -34,7 +34,7 @@ import { ensureSyncfusionTheme } from '../core/ui/syncfusion-theme';
     :host ::ng-deep .e-input-group.ar-search {
       height: var(--ar-control-h);
       margin: 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     :host ::ng-deep .e-input-group.ar-search input.e-input {
       height: 100%;

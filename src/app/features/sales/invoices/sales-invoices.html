@@ -11,7 +11,14 @@
         label="Export "
         hint="Every invoice the filters show"
       />
-      <button ar-button type="button" variant="primary" icon="plus" class="btn-new-invoice" (click)="newInvoice()">
+      <button
+        ar-button
+        type="button"
+        variant="primary"
+        icon="plus"
+        class="btn-new-invoice"
+        (click)="newInvoice()"
+      >
         New sales invoice
       </button>
     }
@@ -25,7 +32,8 @@
       <div class="si-scope-bar__content">
         <ar-icon name="contacts" [size]="16" class="si-scope-bar__icon" />
         <span>
-          Showing only invoices for <strong translate="no">{{ sc.name || 'this customer' }}</strong>.
+          Showing only invoices for <strong translate="no">{{ sc.name || 'this customer' }}</strong
+          >.
         </span>
       </div>
       <button type="button" class="si-scope-bar__btn" (click)="clearScope()">
@@ -65,7 +73,9 @@
         </div>
       </div>
       <div class="si-kpi-card__body">
-        <span class="si-kpi-card__value font-mono">₹{{ totalBilled() / 100 | number: '1.2-2' }}</span>
+        <span class="si-kpi-card__value font-mono"
+          >₹{{ totalBilled() / 100 | number: '1.2-2' }}</span
+        >
         <span class="si-kpi-card__sub">{{ invoices().length }} total commercial invoices</span>
       </div>
       <div class="si-kpi-card__indicator si-kpi-card__indicator--billed"></div>
@@ -89,7 +99,9 @@
         </div>
       </div>
       <div class="si-kpi-card__body">
-        <span class="si-kpi-card__value si-kpi-card__value--success font-mono">₹{{ totalCollected() / 100 | number: '1.2-2' }}</span>
+        <span class="si-kpi-card__value si-kpi-card__value--success font-mono"
+          >₹{{ totalCollected() / 100 | number: '1.2-2' }}</span
+        >
         <span class="si-kpi-card__sub">{{ paidCount() }} fully settled payments</span>
       </div>
       <div class="si-kpi-card__indicator si-kpi-card__indicator--collected"></div>
@@ -98,7 +110,10 @@
     <!-- Card 3: Outstanding Balance -->
     <div
       class="si-kpi-card"
-      [class.si-kpi-card--active]="selectedStatus() === SalesInvoiceStatus.Issued || selectedStatus() === SalesInvoiceStatus.PartiallyPaid"
+      [class.si-kpi-card--active]="
+        selectedStatus() === SalesInvoiceStatus.Issued ||
+        selectedStatus() === SalesInvoiceStatus.PartiallyPaid
+      "
       role="button"
       tabindex="0"
       (click)="setStatusFilter(SalesInvoiceStatus.Issued)"
@@ -113,10 +128,13 @@
         </div>
       </div>
       <div class="si-kpi-card__body">
-        <span class="si-kpi-card__value si-kpi-card__value--danger font-mono">₹{{ totalOutstanding() / 100 | number: '1.2-2' }}</span>
+        <span class="si-kpi-card__value si-kpi-card__value--danger font-mono"
+          >₹{{ totalOutstanding() / 100 | number: '1.2-2' }}</span
+        >
         <span class="si-kpi-card__sub">
           @if (overdueCount() > 0) {
-            <strong class="text-danger">{{ overdueCount() }} overdue</strong> · {{ issuedCount() + partiallyPaidCount() }} pending collections
+            <strong class="text-danger">{{ overdueCount() }} overdue</strong> ·
+            {{ issuedCount() + partiallyPaidCount() }} pending collections
           } @else {
             {{ issuedCount() + partiallyPaidCount() }} awaiting client payment
           }
@@ -156,7 +174,8 @@
       <!-- Quick summary indicator -->
       <div class="si-controls-card__meta">
         <span class="si-meta-count">
-          Showing <strong>{{ filteredInvoices().length }}</strong> of <strong>{{ invoices().length }}</strong> invoices
+          Showing <strong>{{ filteredInvoices().length }}</strong> of
+          <strong>{{ invoices().length }}</strong> invoices
         </span>
       </div>
     </div>

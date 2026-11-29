@@ -133,7 +133,9 @@
   &--active {
     border-color: #3b82f6 !important;
     background: var(--ar-blue-100);
-    box-shadow: 0 0 0 1px #3b82f6, 0 3px 8px rgba(59, 130, 246, 0.12) !important;
+    box-shadow:
+      0 0 0 1px #3b82f6,
+      0 3px 8px rgba(59, 130, 246, 0.12) !important;
   }
 
   &--alert {
@@ -314,7 +316,9 @@
   padding: 0 24px 0 9px;
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   color: #1e293b;
-  background: #f8fafc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 7px center;
+  background: #f8fafc
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 7px center;
   border: 1px solid var(--ar-line-300);
   border-radius: 6px;
   cursor: pointer;
@@ -478,7 +482,6 @@
 // Syncfusion Grid Overrides (High-density, independent scroll, fixed footer)
 // ---------------------------------------------------------------------------
 ::ng-deep .grid-wrapper {
-
   // Hide Syncfusion duplicate toolbar
   .e-toolbar {
     display: none !important;
@@ -576,22 +579,22 @@
     align-items: center !important;
 
     // Hide any loose navigation buttons outside the bordered container
-    >.e-firstpage,
-    >.e-prevpage,
-    >.e-nextpage,
-    >.e-lastpage,
-    >.e-firstpagedisabled,
-    >.e-prevpagedisabled,
-    >.e-nextpagedisabled,
-    >.e-lastpagedisabled,
-    >.e-first,
-    >.e-prev,
-    >.e-next,
-    >.e-last,
-    >.e-mfirst,
-    >.e-mprev,
-    >.e-mnext,
-    >.e-mlast,
+    > .e-firstpage,
+    > .e-prevpage,
+    > .e-nextpage,
+    > .e-lastpage,
+    > .e-firstpagedisabled,
+    > .e-prevpagedisabled,
+    > .e-nextpagedisabled,
+    > .e-lastpagedisabled,
+    > .e-first,
+    > .e-prev,
+    > .e-next,
+    > .e-last,
+    > .e-mfirst,
+    > .e-mprev,
+    > .e-mnext,
+    > .e-mlast,
     .e-mfirst,
     .e-mprev,
     .e-mnext,

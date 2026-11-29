@@ -1,5 +1,13 @@
 import { CommonModule, DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  signal,
+  untracked,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ArTopbar } from '../../../layout/topbar';
 import {
@@ -71,7 +79,8 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
   template: `
     <ar-topbar
       help="Trial balance, profit and loss, and balance sheet from your posted entries, ready to export or print."
-      title="Financial Statements (Statutory Ledger)">
+      title="Financial Statements (Statutory Ledger)"
+    >
       <div actions class="topbar-actions">
         <ar-period-picker [comparable]="false" />
         <button ar-button="ghost" (click)="exportToExcel()">📊 Export to Excel</button>
