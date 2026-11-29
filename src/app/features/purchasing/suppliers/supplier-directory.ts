@@ -224,7 +224,7 @@ import {
       gap: 6px;
     }
     .sd__label {
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .sd__seg {
@@ -237,7 +237,7 @@ import {
       background: var(--ar-white);
       border-radius: 999px;
       padding: 4px 10px;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
       cursor: pointer;
     }
@@ -255,16 +255,16 @@ import {
       display: flex;
       align-items: center;
       gap: 6px;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .sd__hint {
       margin: 0;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .sd__err {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
     .sd__black {
@@ -275,7 +275,7 @@ import {
       align-items: center;
       justify-content: flex-end;
       gap: 10px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .sd__count {
@@ -293,7 +293,7 @@ import {
     table {
       width: 100%;
       border-collapse: collapse;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     th,
     td {
@@ -304,7 +304,7 @@ import {
     }
     thead th {
       border-top: 0;
-      font: 600 11.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -317,7 +317,7 @@ import {
     .sub {
       display: block;
       color: var(--ar-ink-500);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .off {
       opacity: 0.6;
@@ -330,7 +330,7 @@ import {
       border: 0;
       background: none;
       color: var(--ar-teal-700, #0f766e);
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       cursor: pointer;
       padding: 2px 6px;
       text-decoration: none;

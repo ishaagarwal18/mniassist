@@ -279,7 +279,7 @@ interface PartHit {
         padding: 0.9rem;
         border: 1px dashed var(--ar-line-300);
         border-radius: var(--ar-radius-inset);
-        font: 400 13px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
         color: var(--ar-ink-500);
         text-align: center;
       }
@@ -295,7 +295,7 @@ interface PartHit {
         border-radius: var(--ar-radius-inset);
         background: var(--ar-amber-50);
         color: var(--ar-amber-800);
-        font: 500 12.5px var(--ar-font-sans);
+        font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       }
       .po-suggest span {
         flex: 1;

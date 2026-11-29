@@ -622,12 +622,13 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
   styles: [
     PURCHASE_FORM_STYLES,
     `
+      @use 'breakpoints' as bp;
       .pf__line--bill {
         grid-template-columns: 1.6fr 1fr 1.6fr 0.8fr 0.6fr 0.8fr 0.6fr 0.7fr 0.8fr 32px;
       }
       .vb-new__note {
         margin: 0 0 12px;
-        font: 400 12.5px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
         color: var(--ar-ink-500);
       }
       .vb-new__row {
@@ -635,7 +636,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
         grid-template-columns: 1fr 1fr;
         gap: 0 12px;
       }
-      @media (max-width: 640px) {
+      @include bp.small {
         .vb-new__row { grid-template-columns: minmax(0, 1fr); }
       }
       .vb-up {
@@ -665,12 +666,12 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
       }
       .vb-up__text h2 {
         margin: 0;
-        font: 600 14px var(--ar-font-sans);
+        font: 600 var(--ar-fs-md) var(--ar-font-sans);
         color: var(--ar-ink-900);
       }
       .vb-up__text p {
         margin: 2px 0 0;
-        font: 400 12.5px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
         color: var(--ar-ink-600);
       }
       .vb-up__text a {
@@ -687,7 +688,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
         border: 1px solid var(--ar-amber-200);
         background: var(--ar-amber-50);
         color: var(--ar-amber-800);
-        font: 500 12.5px var(--ar-font-sans);
+        font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       }
       .pf-check {
         flex-direction: row;
@@ -695,7 +696,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
         gap: 8px;
         align-self: end;
         height: 36px;
-        font: 400 13px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
         color: var(--ar-ink-700);
       }
     `,

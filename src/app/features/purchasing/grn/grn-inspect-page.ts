@@ -224,7 +224,7 @@ import { qcChip } from './grn-labels';
       }
       .qi-muted {
         color: var(--ar-ink-500);
-        font: 400 12.5px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       }
       .qi-result {
         height: 36px;

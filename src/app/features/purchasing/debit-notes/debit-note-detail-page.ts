@@ -226,10 +226,10 @@ export function debitStatusChip(s: VendorDebitNoteStatus): { label: string; tone
     `
       .dd-muted {
         color: var(--ar-ink-500);
-        font: 400 12.5px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       }
       .dd-label {
-        font: 600 10.5px var(--ar-font-sans);
+        font: 600 var(--ar-fs-xs) var(--ar-font-sans);
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: var(--ar-ink-500);
@@ -243,11 +243,11 @@ export function debitStatusChip(s: VendorDebitNoteStatus): { label: string; tone
       }
       .dd-head h2 {
         margin: 2px 0;
-        font: 600 18px var(--ar-font-sans);
+        font: 600 var(--ar-fs-xl) var(--ar-font-sans);
       }
       .dd-reason p {
         margin: 4px 0 0;
-        font: 500 14px var(--ar-font-sans);
+        font: 500 var(--ar-fs-md) var(--ar-font-sans);
       }
       .dd-facts {
         display: grid;
@@ -262,7 +262,7 @@ export function debitStatusChip(s: VendorDebitNoteStatus): { label: string; tone
       }
       .dd-box h3 {
         margin: 0 0 8px;
-        font: 600 10.5px var(--ar-font-sans);
+        font: 600 var(--ar-fs-xs) var(--ar-font-sans);
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: var(--ar-ink-500);
@@ -272,7 +272,7 @@ export function debitStatusChip(s: VendorDebitNoteStatus): { label: string; tone
         display: grid;
         grid-template-columns: auto 1fr;
         gap: 4px 16px;
-        font: 400 13px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       }
       .dd-box dt {
         color: var(--ar-ink-500);
@@ -290,14 +290,14 @@ export function debitStatusChip(s: VendorDebitNoteStatus): { label: string; tone
       .dd-table table {
         width: 100%;
         border-collapse: collapse;
-        font: 400 13px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       }
       .dd-table th {
         padding: 0.55rem 0.8rem;
         text-align: left;
         background: var(--ar-bg-50);
         border-bottom: 1px solid var(--ar-line-200);
-        font: 600 11px var(--ar-font-sans);
+        font: 600 var(--ar-fs-xs) var(--ar-font-sans);
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: var(--ar-ink-500);

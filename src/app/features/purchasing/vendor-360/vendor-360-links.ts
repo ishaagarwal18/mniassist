@@ -67,7 +67,7 @@ import { vendorLinkGroups, visibleVendorLinkGroups } from './vendor-360-links.lo
     }
     .vl__none {
       margin: 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .vl__grid {
@@ -119,7 +119,7 @@ import { vendorLinkGroups, visibleVendorLinkGroups } from './vendor-360-links.lo
       border-radius: 999px;
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
-      font: 600 11px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-align: center;
     }
     .vl__go {
@@ -128,7 +128,7 @@ import { vendorLinkGroups, visibleVendorLinkGroups } from './vendor-360-links.lo
     .vl__hint {
       display: block;
       padding: 0 6px 2px;
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
   `,

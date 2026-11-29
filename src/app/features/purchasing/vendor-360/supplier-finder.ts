@@ -75,6 +75,7 @@ import { supplierMatchDetail } from './supplier-finder.logic';
     }
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       position: relative;
       display: block;
@@ -106,7 +107,7 @@ import { supplierMatchDetail } from './supplier-finder.logic';
       padding: 7px 8px;
       border-radius: var(--ar-radius-control);
       cursor: pointer;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
     }
     .sf__item--on {
@@ -122,16 +123,16 @@ import { supplierMatchDetail } from './supplier-finder.logic';
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-500);
     }
     .sf__note {
       margin: 0;
       padding: 8px;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
-    @media (max-width: 560px) {
+    @include bp.phone {
       :host {
         width: 100%;
       }

@@ -228,10 +228,10 @@ import { grnStatusChip, qcChip } from './grn-labels';
     `
       .gd-muted {
         color: var(--ar-ink-500);
-        font: 400 12.5px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       }
       .gd-label {
-        font: 600 10.5px var(--ar-font-sans);
+        font: 600 var(--ar-fs-xs) var(--ar-font-sans);
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: var(--ar-ink-500);
@@ -245,7 +245,7 @@ import { grnStatusChip, qcChip } from './grn-labels';
       }
       .gd-head h2 {
         margin: 2px 0;
-        font: 600 18px var(--ar-font-sans);
+        font: 600 var(--ar-fs-xl) var(--ar-font-sans);
       }
       .gd-chips {
         display: flex;
@@ -264,7 +264,7 @@ import { grnStatusChip, qcChip } from './grn-labels';
       }
       .gd-box h3 {
         margin: 0 0 8px;
-        font: 600 10.5px var(--ar-font-sans);
+        font: 600 var(--ar-fs-xs) var(--ar-font-sans);
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: var(--ar-ink-500);
@@ -274,7 +274,7 @@ import { grnStatusChip, qcChip } from './grn-labels';
         display: grid;
         grid-template-columns: auto 1fr;
         gap: 4px 16px;
-        font: 400 13px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       }
       .gd-box dt {
         color: var(--ar-ink-500);
@@ -289,14 +289,14 @@ import { grnStatusChip, qcChip } from './grn-labels';
       .gd-table table {
         width: 100%;
         border-collapse: collapse;
-        font: 400 13px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       }
       .gd-table th {
         padding: 0.55rem 0.8rem;
         text-align: left;
         background: var(--ar-bg-50);
         border-bottom: 1px solid var(--ar-line-200);
-        font: 600 11px var(--ar-font-sans);
+        font: 600 var(--ar-fs-xs) var(--ar-font-sans);
         text-transform: uppercase;
         letter-spacing: 0.05em;
         color: var(--ar-ink-500);
@@ -322,7 +322,7 @@ import { grnStatusChip, qcChip } from './grn-labels';
         border-radius: 4px;
         background: var(--ar-blue-100);
         color: var(--ar-blue-700);
-        font: 600 12px var(--ar-font-mono);
+        font: 600 var(--ar-fs-xs) var(--ar-font-mono);
       }
     `,
   ],

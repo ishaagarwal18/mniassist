@@ -646,6 +646,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     </ng-template>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -682,7 +683,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       border-radius: var(--ar-radius-card);
       background: var(--ar-red-100);
       color: var(--ar-bad-600);
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .v3-muted {
       color: var(--ar-ink-500);
@@ -690,7 +691,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     }
     .v3-block {
       display: block;
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
     }
 
     /* Profile */
@@ -718,7 +719,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       place-items: center;
       background: var(--ar-blue-100);
       color: var(--ar-blue-700);
-      font: 700 18px var(--ar-font-sans);
+      font: 700 var(--ar-fs-xl) var(--ar-font-sans);
     }
     .v3-profile__text {
       display: flex;
@@ -734,7 +735,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     }
     .v3-profile__name h2 {
       margin: 0;
-      font: 600 19px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xl) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .v3-ids {
@@ -753,21 +754,21 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       border: 1px solid var(--ar-line-100);
     }
     .v3-ids dt {
-      font: 600 10.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ar-ink-500);
     }
     .v3-ids dd {
       margin: 0;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       color: var(--ar-ink-900);
     }
     .v3-contact {
       display: flex;
       flex-wrap: wrap;
       gap: 6px 16px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
     .v3-contact > * {
@@ -793,7 +794,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       border: 1px solid var(--ar-line-100);
     }
     .v3-terms__label {
-      font: 600 10.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ar-ink-500);
@@ -802,7 +803,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       display: flex;
       justify-content: space-between;
       gap: 12px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
     .v3-terms__row strong {
@@ -825,7 +826,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       padding: 0.75rem 1.1rem;
     }
     .v3-create__label {
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
     .v3-create__label strong {
@@ -847,7 +848,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       border: 1px solid var(--ar-red-200);
       background: var(--ar-red-100);
       color: var(--ar-bad-600);
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .v3-black div {
       display: flex;
@@ -871,10 +872,10 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       display: flex;
       flex-direction: column;
       gap: 2px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .v3-warn__text strong {
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
     }
 
     /* KPIs */
@@ -901,7 +902,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       border-left-color: var(--ar-good-600);
     }
     .v3-kpi__label {
-      font: 600 11px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ar-ink-500);
@@ -912,7 +913,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       font-variant-numeric: tabular-nums;
     }
     .v3-kpi__sub {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
 
@@ -935,7 +936,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       border: 0;
       border-bottom: 2px solid transparent;
       background: none;
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
       cursor: pointer;
       white-space: nowrap;
@@ -956,7 +957,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       padding: 1px 6px;
       border-radius: 999px;
       background: var(--ar-bg-100);
-      font: 600 11px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
       text-align: center;
     }
@@ -970,14 +971,14 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     .v3-table {
       width: 100%;
       border-collapse: collapse;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .v3-table th {
       padding: 0.6rem 1rem;
       text-align: left;
       background: var(--ar-bg-50);
       border-bottom: 1px solid var(--ar-line-200);
-      font: 600 11px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ar-ink-500);
@@ -1006,7 +1007,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       gap: 2px;
     }
     .v3-cell .v3-muted {
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
     }
     .v3-reason {
       max-width: 360px;
@@ -1029,7 +1030,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       border: 0;
       background: none;
       color: var(--ar-blue-600);
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       cursor: pointer;
       text-decoration: none;
     }
@@ -1042,7 +1043,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       align-items: center;
       gap: 12px;
       padding: 0.6rem 1rem;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .v3-stats a {
@@ -1063,11 +1064,11 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       gap: 8px;
       text-align: center;
       color: var(--ar-ink-500);
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .v3-blank strong {
       color: var(--ar-ink-900);
-      font-size: 15px;
+      font-size: var(--ar-fs-lg);
     }
     .v3-skeleton {
       padding: 1.25rem;
@@ -1111,7 +1112,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       clip: rect(0 0 0 0);
       white-space: nowrap;
     }
-    @media (max-width: 720px) {
+    @include bp.small {
       .v3 {
         padding: 1rem;
       }

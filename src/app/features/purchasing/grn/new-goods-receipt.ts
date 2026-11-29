@@ -410,7 +410,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
       }
       .pf-foot {
         margin: 0 0 1.25rem;
-        font: 400 12.5px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
         color: var(--ar-ink-500);
       }
       .pf-foot a {

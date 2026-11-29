@@ -293,6 +293,7 @@ import { ArGrid } from '../../../ui/grid';
   `,
   styles: [
     `
+      @use 'breakpoints' as bp;
       :host {
         display: flex;
         flex-direction: column;
@@ -520,7 +521,7 @@ import { ArGrid } from '../../../ui/grid';
         grid-template-columns: 1fr 1fr;
         gap: 1rem;
       }
-      @media (max-width: 640px) {
+      @include bp.small {
         .grid-details { grid-template-columns: minmax(0, 1fr); }
       }
 
@@ -607,7 +608,7 @@ import { ArGrid } from '../../../ui/grid';
         grid-template-columns: repeat(2, 1fr);
         gap: 0.75rem;
       }
-      @media (max-width: 640px) {
+      @include bp.small {
         .form-grid { grid-template-columns: minmax(0, 1fr); }
       }
 

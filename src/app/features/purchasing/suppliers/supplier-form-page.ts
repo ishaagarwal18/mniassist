@@ -390,14 +390,14 @@ import {
     `
       .sf-muted {
         color: var(--ar-ink-500);
-        font: 400 13px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       }
       .sf-check {
         display: flex;
         flex-direction: row;
         align-items: center;
         gap: 8px;
-        font: 400 13px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
         color: var(--ar-ink-700);
         cursor: pointer;
       }
@@ -412,7 +412,7 @@ import {
       }
       .sf-black p {
         margin: 0;
-        font: 400 12.5px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
         color: var(--ar-ink-500);
       }
       .sf-black--on {
@@ -424,7 +424,7 @@ import {
         border-radius: 999px;
         background: var(--ar-red-100);
         color: var(--ar-bad-600);
-        font: 600 12px var(--ar-font-sans);
+        font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       }
     `,
   ],

@@ -90,7 +90,7 @@ export class SupplierOptionsService {
       color: var(--ar-bad-600);
     }
     .pf-err {
-      font: 500 11.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     }
     .pf-locked {
       height: 36px;
@@ -102,14 +102,14 @@ export class SupplierOptionsService {
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       background: var(--ar-bg-50);
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .pf-link {
       background: none;
       border: 0;
       padding: 0;
       color: var(--ar-blue-600);
-      font: 600 12.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       cursor: pointer;
     }
   `,
@@ -148,6 +148,7 @@ export function gstRateOptions(lists: {
  * second, full-height scrollbar), numbered section cards, line grids, a totals box and a sticky Save bar.
  */
 export const PURCHASE_FORM_STYLES = `
+  @use 'breakpoints' as bp;
   :host {
     display: flex;
     flex-direction: column;
@@ -182,12 +183,12 @@ export const PURCHASE_FORM_STYLES = `
   }
   .pf__head h2 {
     margin: 0;
-    font: 600 14px var(--ar-font-sans);
+    font: 600 var(--ar-fs-md) var(--ar-font-sans);
     color: var(--ar-ink-900);
   }
   .pf__head p {
     margin: 2px 0 0;
-    font: 400 12.5px var(--ar-font-sans);
+    font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     color: var(--ar-ink-500);
   }
   .pf__step {
@@ -199,7 +200,7 @@ export const PURCHASE_FORM_STYLES = `
     place-items: center;
     background: var(--ar-blue-100);
     color: var(--ar-blue-700);
-    font: 700 12px var(--ar-font-sans);
+    font: 700 var(--ar-fs-xs) var(--ar-font-sans);
   }
   .pf__grid {
     display: grid;
@@ -218,7 +219,7 @@ export const PURCHASE_FORM_STYLES = `
     color: var(--ar-bad-600);
   }
   .pf__err {
-    font: 500 11.5px var(--ar-font-sans);
+    font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   }
   .pf__chips {
     display: flex;
@@ -230,7 +231,7 @@ export const PURCHASE_FORM_STYLES = `
     border: 1px solid var(--ar-line-300);
     border-radius: 999px;
     background: var(--ar-white);
-    font: 500 12px var(--ar-font-sans);
+    font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     color: var(--ar-ink-700);
     cursor: pointer;
   }
@@ -255,7 +256,7 @@ export const PURCHASE_FORM_STYLES = `
     min-width: 0;
   }
   .pf__line--head {
-    font: 600 11px var(--ar-font-sans);
+    font: 600 var(--ar-fs-xs) var(--ar-font-sans);
     color: var(--ar-ink-500);
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -273,16 +274,16 @@ export const PURCHASE_FORM_STYLES = `
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    font: 600 13px var(--ar-font-sans);
+    font: 600 var(--ar-fs-sm) var(--ar-font-sans);
     font-variant-numeric: tabular-nums;
     color: var(--ar-ink-900);
   }
   .pf__sub {
-    font: 400 11px var(--ar-font-sans);
+    font: 400 var(--ar-fs-xs) var(--ar-font-sans);
     color: var(--ar-ink-500);
   }
   .pf__warn {
-    font: 600 11px var(--ar-font-sans);
+    font: 600 var(--ar-fs-xs) var(--ar-font-sans);
     color: var(--ar-amber-700);
   }
   .pf__x {
@@ -310,7 +311,7 @@ export const PURCHASE_FORM_STYLES = `
     border: 1px dashed var(--ar-line-300);
     border-radius: var(--ar-radius-control);
     padding: 7px 12px;
-    font: 600 12.5px var(--ar-font-sans);
+    font: 600 var(--ar-fs-sm) var(--ar-font-sans);
     color: var(--ar-blue-600);
     cursor: pointer;
   }
@@ -328,7 +329,7 @@ export const PURCHASE_FORM_STYLES = `
     border-radius: var(--ar-radius-inset);
     background: var(--ar-bg-50);
     border: 1px solid var(--ar-line-100);
-    font: 400 12.5px var(--ar-font-sans);
+    font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     color: var(--ar-ink-600);
   }
   .pf__totals dd {
@@ -340,7 +341,7 @@ export const PURCHASE_FORM_STYLES = `
   .pf__totals .pf__grand {
     padding-top: 6px;
     border-top: 1px solid var(--ar-line-200);
-    font: 700 14px var(--ar-font-sans);
+    font: 700 var(--ar-fs-md) var(--ar-font-sans);
     color: var(--ar-ink-900);
   }
   .pf__alert {
@@ -350,7 +351,7 @@ export const PURCHASE_FORM_STYLES = `
     border-radius: var(--ar-radius-card);
     background: var(--ar-red-100);
     color: var(--ar-bad-600);
-    font: 500 13px var(--ar-font-sans);
+    font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   }
   .pf__bar {
     position: sticky;
@@ -368,7 +369,7 @@ export const PURCHASE_FORM_STYLES = `
   }
   .pf__summary {
     flex: 1;
-    font: 500 12.5px var(--ar-font-sans);
+    font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     color: var(--ar-ink-600);
   }
   .pf__denied {
@@ -382,7 +383,7 @@ export const PURCHASE_FORM_STYLES = `
   }
   .pf__denied p {
     margin: 2px 0 0;
-    font: 400 12.5px var(--ar-font-sans);
+    font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     color: var(--ar-ink-500);
   }
   .pf__pick {
@@ -405,13 +406,13 @@ export const PURCHASE_FORM_STYLES = `
     border-radius: 6px;
     background: none;
     text-align: left;
-    font: 400 13px var(--ar-font-sans);
+    font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     cursor: pointer;
   }
   .pf__pick button:hover {
     background: var(--ar-blue-100);
   }
-  @media (max-width: 960px) {
+  @include bp.tablet {
     .pf__grid {
       grid-template-columns: 1fr 1fr;
     }
@@ -432,7 +433,7 @@ export const PURCHASE_FORM_STYLES = `
       color: var(--ar-ink-500);
     }
   }
-  @media (max-width: 560px) {
+  @include bp.phone {
     .pf {
       padding-inline: 1rem;
     }
