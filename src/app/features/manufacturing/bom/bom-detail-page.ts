@@ -247,6 +247,9 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
         border-radius: var(--ar-radius-md);
         padding: 1rem 1.25rem;
       }
+      @media (max-width: 640px) {
+        .cost-summary-box { grid-template-columns: minmax(0, 1fr); }
+      }
       .box-label {
         display: block;
         font-size: 0.75rem;

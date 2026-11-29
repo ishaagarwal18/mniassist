@@ -16,7 +16,7 @@ import {
 } from '../../proxy/analytics';
 import { CurrentUserService } from '../../core/services/current-user.service';
 import { ArTopbar } from '../../layout/topbar';
-import { ArBanner, ArButton, ArChip, ArDialog } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { ConfirmService } from '../../core/ui/confirm.service';
 import { readApiError } from '../../core/util/api-error';
@@ -61,7 +61,7 @@ function sparkPath(points: readonly { value: number }[]): { line: string; area: 
 
 @Component({
   selector: 'ar-custom-dashboards',
-  imports: [ArTopbar, ArButton, ArBanner, ArChip, ArDialog, ArSelect],
+  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArSelect, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './dashboards.html',
   styleUrl: './dashboards.scss',
@@ -83,7 +83,7 @@ export class ArCustomDashboards {
   protected readonly ranges = RANGES;
   protected readonly widths = WIDTHS;
 
-  private readonly listResource = rxResource({
+  protected readonly listResource = rxResource({
     params: () => ({ tick: this.tick() }),
     stream: () => this.api.getList(),
     defaultValue: { items: [] as CustomDashboardDto[], totalCount: 0 },
@@ -93,10 +93,6 @@ export class ArCustomDashboards {
     this.listResource.error() ? [] : (this.listResource.value().items ?? []),
   );
   /** The dashboards could not be read: say so instead of showing an empty page. */
-  protected readonly loadError = computed(() =>
-    this.listResource.error() ? 'The dashboards could not be loaded. Try again in a moment.' : null,
-  );
-
   private readonly catalogueResource = rxResource({
     params: () => ({}),
     stream: () => this.api.metricCatalog(),
@@ -132,7 +128,7 @@ export class ArCustomDashboards {
     return !!d && (!d.ownerUserId || d.ownerUserId === this.me());
   });
 
-  private readonly renderResource = rxResource({
+  protected readonly renderResource = rxResource({
     params: () => ({ id: this.current()?.id, tick: this.tick() }),
     stream: ({ params }) =>
       params.id ? this.api.render(params.id) : of(null as DashboardRenderDto | null),

@@ -359,8 +359,15 @@ import { ContactService as ContactApi } from '../../proxy/contacts/contact.servi
       transition: opacity 0.12s ease;
     }
 
-    .cp__row:hover .cp__row-select-pill {
+    .cp__row:hover .cp__row-select-pill,
+    .cp__row:focus-visible .cp__row-select-pill {
       opacity: 1;
+    }
+    /* Touch screens have no hover, so the "Select" hint is always shown there. */
+    @media (hover: none) {
+      .cp__row-select-pill {
+        opacity: 1;
+      }
     }
 
     /* Empty and Add States */

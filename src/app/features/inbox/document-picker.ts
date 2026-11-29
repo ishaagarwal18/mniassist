@@ -112,6 +112,10 @@ interface Row {
       font: 400 13px var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
+    .dp__search:focus-visible {
+      border-radius: var(--ar-radius-control);
+      box-shadow: var(--ar-focus-ring);
+    }
     .dp__x {
       background: none;
       border: 0;

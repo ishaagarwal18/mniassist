@@ -514,6 +514,10 @@ const MAX_BYTES = 8 * 1024 * 1024;
       font: 400 12.5px var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
+    @media (max-width: 640px) {
+      .im__map-head, .im__map-row { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+      .im__map-head { display: none; }
+    }
     .im__map-head {
       position: sticky;
       top: 0;
@@ -544,6 +548,9 @@ const MAX_BYTES = 8 * 1024 * 1024;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
+    }
+    @media (max-width: 640px) {
+      .im__tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     .im__tiles div {
       display: flex;

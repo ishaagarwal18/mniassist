@@ -271,7 +271,12 @@ textarea.ar-field__input {
 }
 
 .e-dialog.ar-dialog {
+  /* 100vh counts the phone browser's address bar, which can push the footer (Save / Cancel) off-screen;
+     dvh is the height actually visible. The vh line is the fallback for older browsers. */
   max-height: calc(100vh - 64px);
+  max-height: calc(100dvh - 64px);
+  display: flex !important;
+  flex-direction: column;
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-modal);
   background: var(--ar-white);
@@ -295,9 +300,105 @@ textarea.ar-field__input {
     color: var(--ar-ink-900);
   }
 
+  /* Only the body scrolls; header and footer stay in view so the actions are always reachable. */
+  .e-dlg-header-content,
+  .e-footer-content {
+    flex: none;
+  }
+
+  .e-dlg-content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
   .e-footer-content {
     padding: 14px 20px;
     border-top: 1px solid var(--ar-line-200);
+  }
+}
+
+/* Phones: a dialog becomes a full-screen sheet, so long forms get the whole screen and the footer sits at
+   the bottom edge (above the home indicator). Syncfusion writes width/height/position inline, hence !important. */
+@media (max-width: 560px) {
+  body .e-dialog.ar-dialog,
+  body .e-dialog.ar-dialog.ar-voice-agent-dialog,
+  body .e-dialog.ar-contact-dialog-modal {
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100vh !important;
+    height: 100dvh !important;
+    max-height: 100vh !important;
+    max-height: 100dvh !important;
+    border: 0;
+    border-radius: 0;
+    transform: none !important;
+
+    .e-dlg-header-content {
+      border-radius: 0;
+      padding: calc(12px + env(safe-area-inset-top, 0px)) 16px 12px;
+    }
+
+    .e-dlg-content {
+      padding: 16px;
+    }
+
+    .e-footer-content {
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+    }
+
+    /* Inputs under 16px make iOS zoom the page when one is tapped. */
+    input,
+    select,
+    textarea {
+      font-size: 16px;
+    }
+  }
+}
+
+/* Grids on phones (ui/grid.ts switches to Syncfusion's stacked rows below 640px): each row is a card of
+   "Column  value" lines, so nothing needs sideways scrolling. */
+ejs-grid.ar-grid--phone {
+  .e-gridheader {
+    display: none !important;
+  }
+
+  .e-row {
+    display: block;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--ar-line-200);
+  }
+
+  .e-row td.e-rowcell {
+    display: flex !important;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    width: auto !important;
+    padding: 4px 0 !important;
+    border: 0 !important;
+    text-align: right !important;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+  }
+
+  .e-row td.e-rowcell::before {
+    content: attr(data-cell);
+    flex: none;
+    max-width: 45%;
+    text-align: left;
+    font: 500 12px var(--ar-font-sans);
+    color: var(--ar-ink-500);
+  }
+
+  .e-row td.e-rowcell[data-cell='']::before {
+    content: none;
+  }
+
+  .e-row td.e-hide {
+    display: none !important;
   }
 }
 
@@ -1659,4 +1760,50 @@ label:has(> :is(input, select, textarea):required):not(:has([class*='req']))> :i
   ar-topbar .tb__actions label>* {
     order: 0;
   }
+}
+/* Plain tables on narrow screens: the table scrolls on its own instead of widening the page, so the rest of
+   the screen (title, buttons, totals) stays put. Syncfusion's own tables (grids, calendars, editors) are left
+   alone. A block-level table keeps its rows laid out as a table inside an anonymous table box. */
+@media (max-width: 720px) {
+  .shell__content table:not([class*='e-']):not(:where(.e-control, .e-control-wrapper, .e-popup) table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Touch screens (phones, tablets): controls get a 44px target so they can be hit with a finger. A mouse and
+   trackpad keep the compact 32px density. :root:root outranks the token sheet's own :root. */
+@media (pointer: coarse) {
+  :root:root {
+    --ar-control-h: var(--ar-control-h-touch);
+  }
+
+  /* Icon-only buttons (close, remove, menu, utilities, row actions): min-size grows the hit area without
+     changing the icon; component widths of 26–34px are overridden by the min values. */
+  button:has(> ar-icon:only-child),
+  a:has(> ar-icon:only-child),
+  [role='button']:has(> ar-icon:only-child),
+  button[class$='__x'],
+  button[class*='__x '],
+  button[class$='__close'],
+  button[class*='__close '],
+  .e-dialog .e-dlg-closeicon-btn {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+/* Text for screen readers only (live announcements, extra labels): kept in the page, not shown. */
+.ar-sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0 0 0 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
 }

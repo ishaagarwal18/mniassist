@@ -236,6 +236,9 @@
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+@media (max-width: 640px) {
+  .sched__row { grid-template-columns: minmax(0, 1fr); }
+}
 
 .sched__days {
   display: flex;

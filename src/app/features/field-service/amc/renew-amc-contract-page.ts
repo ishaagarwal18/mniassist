@@ -138,6 +138,9 @@ import { ArButton, ArCard } from '../../../ui';
         border-radius: var(--ar-radius-md);
         margin-bottom: 1.5rem;
       }
+      @media (max-width: 640px) {
+        .contract-banner { grid-template-columns: minmax(0, 1fr); }
+      }
       .banner-label {
         display: block;
         font-size: 0.75rem;
@@ -155,6 +158,9 @@ import { ArButton, ArCard } from '../../../ui';
         display: grid;
         grid-template-columns: 1fr 1fr;
         gap: 1rem;
+      }
+      @media (max-width: 640px) {
+        .form-grid { grid-template-columns: minmax(0, 1fr); }
       }
       .form-group {
         display: flex;

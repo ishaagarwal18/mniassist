@@ -125,6 +125,33 @@ export class ArInbox {
     );
   });
   protected readonly selected = this.inbox.selected;
+
+  /**
+   * What a screen reader hears when a customer's message arrives in the open conversation. Opening a
+   * conversation announces nothing (the whole thread would be read out); only new incoming messages do.
+   */
+  protected readonly liveAnnouncement = signal('');
+  private lastSeen: { id: string; count: number } | null = null;
+  private readonly announceNewMessages = effect(() => {
+    const t = this.selected();
+    if (!t) {
+      this.lastSeen = null;
+      return;
+    }
+    const count = t.messages.length;
+    const prev = this.lastSeen;
+    this.lastSeen = { id: t.id, count };
+    if (!prev || prev.id !== t.id || count <= prev.count) return;
+    const fresh = t.messages.slice(prev.count).filter((m) => m.direction === 'in');
+    if (!fresh.length) return;
+    const last = fresh[fresh.length - 1];
+    const text = (last.body ?? '').trim().slice(0, 140);
+    untracked(() =>
+      this.liveAnnouncement.set(
+        `New message from ${t.contactName}${text ? ': ' + text : ''}`,
+      ),
+    );
+  });
   protected readonly unassigned = computed(() => this.inbox.unassignedCount() ?? 0);
 
   // ---- Filters ---------------------------------------------------------------------------
@@ -263,8 +290,19 @@ export class ArInbox {
     });
   });
 
+  /**
+   * Phones show one pane at a time: the conversation list, or the open conversation with a Back button.
+   * Wider screens show both and ignore this.
+   */
+  protected readonly phonePane = signal<'list' | 'thread'>('list');
+
   protected select(id: string): void {
     this.inbox.select(id);
+    this.phonePane.set('thread');
+  }
+
+  protected backToList(): void {
+    this.phonePane.set('list');
   }
 
   // ---- Composer -----------------------------------------------------------
@@ -372,6 +410,7 @@ ${text}`
   protected openMention(conversationId: string): void {
     this.mentionsOpen.set(false);
     this.inbox.select(conversationId);
+    this.phonePane.set('thread');
   }
 
   private async threadAction(key: string, work: () => Promise<void>): Promise<void> {

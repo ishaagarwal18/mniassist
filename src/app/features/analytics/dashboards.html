@@ -8,30 +8,32 @@
   </button>
 </ar-topbar>
 
-@if (loadError(); as e) {
-  <ar-banner tone="bad">{{ e }}</ar-banner>
-}
-
 <div class="cd">
   <aside class="cd__list ar-scroll" aria-label="Dashboards">
-    @for (d of dashboards(); track d.id) {
-      <button
-        class="cd__item"
-        type="button"
-        [class.cd__item--on]="d.id === current()?.id"
-        (click)="select(d.id)"
-      >
-        <span class="cd__item-name">{{ d.name }}</span>
-        @if (d.isShared) {
-          <ar-chip tone="neutral">Shared</ar-chip>
-        }
-        <span class="cd__item-meta"
-          >{{ d.widgets.length }} tile{{ d.widgets.length === 1 ? '' : 's' }}</span
+    <ar-state
+      [for]="listResource"
+      what="dashboards"
+      [empty]="!dashboards().length"
+      emptyTitle="No dashboards yet"
+      emptyHint="Press New dashboard to make your first one."
+    >
+      @for (d of dashboards(); track d.id) {
+        <button
+          class="cd__item"
+          type="button"
+          [class.cd__item--on]="d.id === current()?.id"
+          (click)="select(d.id)"
         >
-      </button>
-    } @empty {
-      <p class="cd__empty">No dashboards yet.</p>
-    }
+          <span class="cd__item-name">{{ d.name }}</span>
+          @if (d.isShared) {
+            <ar-chip tone="neutral">Shared</ar-chip>
+          }
+          <span class="cd__item-meta"
+            >{{ d.widgets.length }} tile{{ d.widgets.length === 1 ? '' : 's' }}</span
+          >
+        </button>
+      }
+    </ar-state>
   </aside>
 
   <section class="cd__view ar-scroll">
@@ -53,12 +55,14 @@
         }
       </header>
 
-      @if (rendering() && !rendered()) {
-        <p class="cd__empty">Loading…</p>
-      } @else if (rendered()) {
-        @if (tiles().length === 0) {
-          <p class="cd__empty">This dashboard has no tiles. Edit it to add some.</p>
-        } @else {
+      <ar-state
+        [for]="renderResource"
+        what="this dashboard"
+        [empty]="tiles().length === 0"
+        emptyTitle="This dashboard has no tiles"
+        emptyHint="Edit it to add some."
+      >
+        @if (tiles().length) {
           <div class="cd__grid" (drop)="onTileDrop($event)">
             @for (w of tiles(); track w.id) {
               <article
@@ -111,7 +115,7 @@
             }
           </div>
         }
-      }
+      </ar-state>
     } @else {
       <p class="cd__empty">Create a dashboard to get started.</p>
     }

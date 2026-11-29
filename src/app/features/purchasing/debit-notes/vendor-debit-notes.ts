@@ -474,6 +474,9 @@ import { ArGrid } from '../../../ui/grid';
         grid-template-columns: 1fr 1fr;
         gap: 1rem;
       }
+      @media (max-width: 640px) {
+        .grid-details { grid-template-columns: minmax(0, 1fr); }
+      }
 
       .info-card {
         background: var(--ar-bg-50);
@@ -536,6 +539,9 @@ import { ArGrid } from '../../../ui/grid';
         display: grid;
         grid-template-columns: repeat(2, 1fr);
         gap: 0.75rem;
+      }
+      @media (max-width: 640px) {
+        .form-grid { grid-template-columns: minmax(0, 1fr); }
       }
 
       .form-group {

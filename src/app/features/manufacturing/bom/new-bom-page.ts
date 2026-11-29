@@ -1,4 +1,5 @@
 import { readApiError } from '../../../core/util/api-error';
+import { ArForm } from '../../../ui/form-validation';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -23,7 +24,7 @@ import { ArButton, ArCard } from '../../../ui';
 
 @Component({
   selector: 'ar-new-bom-page',
-  imports: [CommonModule, FormsModule, DecimalPipe, ArTopbar, ArButton, ArCard],
+  imports: [CommonModule, FormsModule, DecimalPipe, ArTopbar, ArButton, ArCard, ArForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -37,7 +38,7 @@ import { ArButton, ArCard } from '../../../ui';
     </ar-topbar>
 
     <div class="page-container ar-scroll">
-      <form (submit)="$event.preventDefault(); submit()">
+      <form arForm (submit)="$event.preventDefault(); submit()">
         <ar-card heading="Finished Assembly Header">
           <div class="form-grid">
             <div class="form-group">
@@ -314,7 +315,8 @@ import { ArButton, ArCard } from '../../../ui';
             ar-button
             variant="primary"
             type="submit"
-            [disabled]="busy() || !newBom.finishedGoodPartNumber.trim()"
+            arSubmit
+            [disabled]="busy()"
           >
             {{ busy() ? 'Saving BOM…' : editingId ? 'Save changes' : 'Save & Register BOM' }}
           </button>
@@ -574,7 +576,7 @@ export class ArNewBomPage {
   }
 
   submit(): void {
-    if (!this.newBom.finishedGoodPartNumber.trim() || this.busy()) {
+    if (!this.newBom.finishedGoodPartNumber.trim() || !this.newBom.finishedGoodDescription.trim() || this.busy()) {
       return;
     }
     const selfLink = this.newBom.items.find(

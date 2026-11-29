@@ -547,6 +547,9 @@ import { ArGrid } from '../../../ui/grid';
         grid-template-columns: 1fr 1fr;
         gap: 1rem;
       }
+      @media (max-width: 640px) {
+        .form-grid { grid-template-columns: minmax(0, 1fr); }
+      }
 
       .form-group {
         display: flex;

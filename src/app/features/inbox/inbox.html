@@ -105,7 +105,7 @@
   </span>
 </ar-topbar>
 
-<div class="inbox">
+<div class="inbox" [class.inbox--phone-thread]="phonePane() === 'thread'">
   <section class="list" [class.list--collapsed]="listCollapsed()" aria-label="Conversations">
     <div class="list__search">
       @if (!listCollapsed()) {
@@ -226,9 +226,18 @@
   </section>
 
   <section class="thread" aria-label="Conversation">
+    <p class="ar-sr-only" aria-live="polite" aria-atomic="true">{{ liveAnnouncement() }}</p>
     @if (selected(); as thread) {
       <header class="thread__head">
         <div class="thread__top">
+          <button
+            type="button"
+            class="thread__back"
+            aria-label="Back to conversations"
+            (click)="backToList()"
+          >
+            <ar-icon name="chevron" [size]="18" style="transform: rotate(180deg)" />
+          </button>
           <ar-avatar [name]="thread.contactName" [size]="40" />
           <div class="thread__who">
             <div class="thread__title">

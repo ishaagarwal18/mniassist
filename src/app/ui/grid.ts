@@ -1,5 +1,6 @@
 import {
   Directive,
+  DestroyRef,
   DoCheck,
   ElementRef,
   inject,
@@ -91,6 +92,11 @@ export class ArGrid implements OnInit, DoCheck {
    * A first-time user then knows what the page is for and the one thing to do next.
    */
   readonly arGridEmpty = input<string | null>(null);
+  /**
+   * On a phone (≤ 640px wide) each row is shown as a stacked card of "Column: value" lines instead of a
+   * wide table the user has to scroll sideways. Pass false for a grid that is already narrow enough.
+   */
+  readonly arGridPhone = input(true);
 
   private readonly grid = inject(GridComponent);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -126,6 +132,7 @@ export class ArGrid implements OnInit, DoCheck {
       pageCount: this.arGridPageCount(),
       pageSizes: [10, 20, 50, 100],
     };
+    this.watchPhoneWidth();
     if (!this.arGridTools()) {
       grid.allowPaging = false;
     } else {
@@ -136,6 +143,26 @@ export class ArGrid implements OnInit, DoCheck {
         'CsvExport',
       ];
     }
+  }
+
+  private readonly destroyRef = inject(DestroyRef);
+
+  /** Switches the grid to Syncfusion's stacked (vertical) rows while the screen is phone-sized. */
+  private watchPhoneWidth(): void {
+    if (!this.arGridPhone() || typeof window === 'undefined' || !window.matchMedia) return;
+    const query = window.matchMedia(PHONE_QUERY);
+    const apply = (phone: boolean, refresh: boolean) => {
+      const grid = this.grid;
+      if (grid.enableAdaptiveUI === phone) return;
+      grid.enableAdaptiveUI = phone;
+      grid.rowRenderingMode = phone ? 'Vertical' : 'Horizontal';
+      this.host.classList.toggle('ar-grid--phone', phone);
+      if (refresh) grid.refresh();
+    };
+    apply(query.matches, false);
+    const onChange = (e: MediaQueryListEvent) => apply(e.matches, true);
+    query.addEventListener('change', onChange);
+    this.destroyRef.onDestroy(() => query.removeEventListener('change', onChange));
   }
 
   private fillEmptyRow(): void {
@@ -201,6 +228,9 @@ export class ArGrid implements OnInit, DoCheck {
     }
   }
 }
+
+/** The width below which grids show stacked rows; matches the phone breakpoint used across the app. */
+export const PHONE_QUERY = '(max-width: 640px)';
 
 const escapeHtml = (s: string) =>
   s.replace(

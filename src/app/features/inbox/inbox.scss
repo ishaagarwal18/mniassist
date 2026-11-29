@@ -1206,3 +1206,49 @@
     width: 280px;
   }
 }
+
+/* Phones: one pane at a time. The list fills the screen; tapping a conversation shows it full screen with a
+   Back button (inbox.ts phonePane). The customer panel becomes a full-width slide-over. */
+.thread__back {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .list,
+  .list--collapsed {
+    width: 100%;
+    border-right: 0;
+  }
+
+  .inbox:not(.inbox--phone-thread) .thread,
+  .inbox:not(.inbox--phone-thread) .info-panel {
+    display: none;
+  }
+
+  .inbox--phone-thread .list {
+    display: none;
+  }
+
+  .thread {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .thread__back {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid var(--ar-line-200);
+    border-radius: var(--ar-radius-control);
+    background: var(--ar-white);
+    color: var(--ar-ink-700);
+    cursor: pointer;
+  }
+
+  .info-panel {
+    width: 100%;
+  }
+}

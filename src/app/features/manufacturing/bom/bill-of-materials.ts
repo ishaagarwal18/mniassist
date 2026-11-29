@@ -454,9 +454,12 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
       }
+      @media (max-width: 640px) {
+        .form-grid { grid-template-columns: minmax(0, 1fr); }
+      }
 
       .full-width {
-        grid-column: span 2;
+        grid-column: 1 / -1;
       }
 
       .uom-field-group {
@@ -721,7 +724,6 @@ export class BillOfMaterialsComponent {
 
   saveNewBom() {
     if (!this.newBom.finishedGoodPartNumber || !this.newBom.finishedGoodDescription) {
-      alert('Part number and description are required.');
       return;
     }
 

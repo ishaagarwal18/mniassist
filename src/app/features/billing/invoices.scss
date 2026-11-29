@@ -112,6 +112,9 @@
   border-top: 1px solid var(--ar-line-200);
   border-bottom: 1px solid var(--ar-line-200);
 }
+@media (max-width: 640px) {
+  .parties { grid-template-columns: minmax(0, 1fr); }
+}
 .parties dt {
   font: 500 10.5px var(--ar-font-mono);
   letter-spacing: 0.09em;

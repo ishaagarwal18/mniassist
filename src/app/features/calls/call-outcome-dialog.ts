@@ -80,6 +80,9 @@ import { OUTCOME_CHOICES, OUTCOME_LABEL, callHeadline, outcomeToOffer } from './
       grid-template-columns: 1fr 1fr;
       gap: 6px;
     }
+    @media (max-width: 640px) {
+      .co__choices { grid-template-columns: minmax(0, 1fr); }
+    }
     .co__choices legend {
       grid-column: 1 / -1;
       padding: 0;

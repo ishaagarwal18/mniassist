@@ -236,6 +236,9 @@ interface ItemRow {
       gap: 6px;
       margin-bottom: 6px;
     }
+    @media (max-width: 640px) {
+      .pl__row { grid-template-columns: minmax(0, 1fr) 24px; }
+    }
     .pl__link {
       grid-column: 1 / -1;
       margin-top: -2px;

@@ -56,7 +56,7 @@ const escape = (s: string) =>
       #toast
       id="ar-toasts"
       cssClass="ar-toast"
-      width="360px"
+      width="min(360px, calc(100vw - 32px))"
       [position]="{ X: 'Right', Y: 'Top' }"
       [newestOnTop]="true"
       [showCloseButton]="true"

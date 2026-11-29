@@ -289,6 +289,9 @@ const BLANK_LINE: VoucherLineVM = {
       gap: 1rem 1.25rem;
       padding: 0.5rem 0;
     }
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: minmax(0, 1fr); }
+    }
     .ar-field {
       display: flex;
       flex-direction: column;

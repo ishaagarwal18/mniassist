@@ -635,6 +635,9 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
         grid-template-columns: 1fr 1fr;
         gap: 0 12px;
       }
+      @media (max-width: 640px) {
+        .vb-new__row { grid-template-columns: minmax(0, 1fr); }
+      }
       .vb-up {
         border-style: dashed;
         border-color: var(--ar-ai-200, var(--ar-line-300));
