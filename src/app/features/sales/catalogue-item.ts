@@ -129,7 +129,7 @@ export class CatalogueSearch {
       border: 0;
       cursor: pointer;
       border-radius: var(--ar-radius-control);
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
     }
     .ci__item:hover,
@@ -157,7 +157,7 @@ export class CatalogueSearch {
     .ci__note {
       margin: 0;
       padding: 8px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
   `,

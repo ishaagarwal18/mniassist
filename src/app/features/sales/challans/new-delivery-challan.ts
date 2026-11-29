@@ -570,6 +570,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: block;
       width: 100%;
@@ -604,7 +605,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
     }
     .nc__sub {
       margin: 4px 0 0;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       color: var(--ar-ink-500);
     }
     .nc__status {
@@ -616,7 +617,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       background: var(--ar-blue-100);
       border: 1px solid var(--ar-blue-200);
       color: var(--ar-blue-700);
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
     }
     .nc__dot {
       width: 7px;
@@ -696,20 +697,20 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
     }
     .nc__h {
       margin: 0;
-      font-size: 15px;
+      font-size: var(--ar-fs-lg);
       font-weight: 650;
       color: var(--ar-ink-900);
     }
     .nc__hint {
       margin: 2px 0 0;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       color: var(--ar-ink-500);
     }
     .nc__req {
       color: var(--ar-red-600);
     }
     .nc .ar-field__label {
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .nc__fixed,
     .nc__empty,
@@ -719,7 +720,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       border-radius: 8px;
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       color: var(--ar-ink-700);
     }
     .nc__empty {
@@ -738,14 +739,14 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       border: 1px solid var(--ar-blue-200);
     }
     .nc__facts dt {
-      font: 600 11px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--ar-ink-500);
     }
     .nc__facts dd {
       margin: 2px 0 0;
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
       font-weight: 600;
       color: var(--ar-ink-900);
       overflow-wrap: anywhere;
@@ -809,7 +810,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       border-radius: 50%;
       background: var(--ar-primary);
       color: #fff;
-      font: 700 12.5px var(--ar-font-sans);
+      font: 700 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .nc__item-name {
       flex: 1;
@@ -835,7 +836,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       border-radius: 8px;
       background: var(--ar-white);
       color: var(--ar-red-600);
-      font: 600 12.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       cursor: pointer;
     }
     .nc__x:hover:not(:disabled) {
@@ -860,7 +861,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       border-radius: 8px;
       background: var(--ar-blue-100);
       color: var(--ar-blue-700);
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       cursor: pointer;
       transition: background 0.15s ease;
     }
@@ -890,7 +891,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       font-family: inherit;
     }
     .nc__ov-title {
-      font: 700 11px var(--ar-font-sans);
+      font: 700 var(--ar-fs-xs) var(--ar-font-sans);
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--ar-ink-500);
@@ -922,14 +923,14 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
     }
     .nc__dl dt {
       flex: none;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       color: var(--ar-ink-500);
     }
     .nc__dl dd {
       margin: 0;
       min-width: 0;
       text-align: right;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       font-weight: 600;
       color: var(--ar-ink-900);
       overflow-wrap: anywhere;
@@ -956,13 +957,13 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       align-items: center;
       gap: 8px;
       margin: 0;
-      font: 650 13px var(--ar-font-sans);
+      font: 650 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .nc__ready-list {
       margin: 8px 0 0;
       padding-left: 22px;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       line-height: 1.5;
       color: var(--ar-ink-700);
     }
@@ -994,7 +995,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
     .nc__err {
       flex: 1 1 260px;
       margin: 0;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-red-600);
     }
 
@@ -1018,7 +1019,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
     }
 
     /* Tablets and below: one column; the overview follows the form and folds away */
-    @media (max-width: 1199px) {
+    @include bp.tablet {
       .nc__layout {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -1035,7 +1036,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
         flex: 1;
         min-width: 0;
         text-align: right;
-        font-size: 12.5px;
+        font-size: var(--ar-fs-sm);
         color: var(--ar-ink-500);
         white-space: nowrap;
         overflow: hidden;
@@ -1067,7 +1068,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
     }
 
     /* Large phones and small tablets */
-    @media (max-width: 767px) {
+    @include bp.small {
       .nc__compact,
       .nc__fields {
         grid-template-columns: minmax(0, 1fr);

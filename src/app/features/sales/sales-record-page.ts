@@ -148,12 +148,13 @@ export abstract class SalesRecordPage<T extends { id?: string }> {
 export const SALES_RECORD_STYLES = [
   PURCHASE_FORM_STYLES,
   `
+    @use 'breakpoints' as bp;
     .sr-muted {
       color: var(--ar-ink-500);
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .sr-label {
-      font: 600 10.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ar-ink-500);
@@ -167,7 +168,7 @@ export const SALES_RECORD_STYLES = [
     }
     .sr-head h2 {
       margin: 2px 0;
-      font: 600 18px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xl) var(--ar-font-sans);
     }
     .sr-money {
       display: grid;
@@ -184,13 +185,13 @@ export const SALES_RECORD_STYLES = [
       border-left: 4px solid var(--ar-line-200);
     }
     .sr-money span {
-      font: 600 10.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ar-ink-500);
     }
     .sr-money strong {
-      font: 700 18px var(--ar-font-sans);
+      font: 700 var(--ar-fs-xl) var(--ar-font-sans);
       font-variant-numeric: tabular-nums;
     }
     .sr-money .sr-due {
@@ -212,7 +213,7 @@ export const SALES_RECORD_STYLES = [
     }
     .sr-box h3 {
       margin: 0 0 8px;
-      font: 600 10.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ar-ink-500);
@@ -222,7 +223,7 @@ export const SALES_RECORD_STYLES = [
       display: grid;
       grid-template-columns: auto 1fr;
       gap: 4px 16px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .sr-box dt {
       color: var(--ar-ink-500);
@@ -237,14 +238,14 @@ export const SALES_RECORD_STYLES = [
     .sr-table table {
       width: 100%;
       border-collapse: collapse;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .sr-table th {
       padding: 0.55rem 0.8rem;
       text-align: left;
       background: var(--ar-bg-50);
       border-bottom: 1px solid var(--ar-line-200);
-      font: 600 11px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ar-ink-500);
@@ -257,7 +258,7 @@ export const SALES_RECORD_STYLES = [
     .sr-table .sr-sub {
       display: block;
       color: var(--ar-ink-500);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .num {
       text-align: right;
@@ -278,7 +279,7 @@ export const SALES_RECORD_STYLES = [
       justify-content: flex-end;
       gap: 8px;
     }
-    @media (max-width: 760px) {
+    @include bp.small {
       .pf__grid {
         grid-template-columns: minmax(0, 1fr);
       }

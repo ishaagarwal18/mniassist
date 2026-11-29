@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 // ===========================================================================
 // Commercial Sales Invoices — Enterprise Financial Dashboard Styling
 // ===========================================================================
@@ -66,7 +67,7 @@
   border-radius: 10px;
   background: #eff6ff;
   color: #1e40af;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
 
   &__content {
     display: flex;
@@ -86,7 +87,7 @@
     font-weight: 600;
     cursor: pointer;
     text-decoration: underline;
-    font-size: 13px;
+    font-size: var(--ar-fs-sm);
 
     &:hover {
       color: #1d4ed8;
@@ -104,7 +105,7 @@
   border-radius: 10px;
   background: #fef2f2;
   color: #991b1b;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
 
   &__content {
     display: flex;
@@ -171,7 +172,7 @@
   }
 
   &__label {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     font-weight: 600;
     color: var(--ar-ink-500, #64748b);
     text-transform: uppercase;
@@ -209,7 +210,7 @@
   }
 
   &__value {
-    font-size: 20px;
+    font-size: var(--ar-fs-xl);
     font-weight: 700;
     line-height: 1.15;
     color: var(--ar-ink-900, #0f172a);
@@ -225,7 +226,7 @@
   }
 
   &__sub {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     color: var(--ar-ink-400, #94a3b8);
     white-space: nowrap;
     overflow: hidden;
@@ -281,7 +282,7 @@
   }
 
   &__meta {
-    font-size: 12.5px;
+    font-size: var(--ar-fs-sm);
     color: var(--ar-ink-500, #64748b);
   }
 }
@@ -308,7 +309,7 @@
     background: #ffffff;
     border: 1px solid var(--ar-line-300, #cbd5e1);
     border-radius: 8px;
-    font-size: 13.5px;
+    font-size: var(--ar-fs-md);
     color: var(--ar-ink-900, #0f172a);
     box-sizing: border-box;
     transition: all 0.15s ease;
@@ -365,7 +366,7 @@
   border: 1px solid var(--ar-line-200, #e2e8f0);
   background: var(--ar-bg-100, #f1f5f9);
   color: var(--ar-ink-600, #475569);
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -397,7 +398,7 @@
     border-radius: 9999px;
     background: #e2e8f0;
     color: #475569;
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     font-weight: 600;
   }
 }
@@ -443,7 +444,7 @@
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(2px);
   color: #64748b;
-  font-size: 13.5px;
+  font-size: var(--ar-fs-md);
 }
 
 .si-spinner {
@@ -498,13 +499,13 @@
 }
 
 .si-cust-sub {
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   color: var(--ar-ink-500, #64748b);
   letter-spacing: 0.02em;
 }
 
 .si-date-cell {
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-ink-700, #334155);
 }
 
@@ -512,14 +513,14 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-ink-700, #334155);
 }
 
 .si-overdue-pill {
   display: inline-block;
   padding: 1px 6px;
-  font-size: 10px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -531,7 +532,7 @@
 
 .si-amount-col {
   display: block;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-ink-800, #1e293b);
   text-align: right;
   font-feature-settings: 'tnum';
@@ -558,7 +559,7 @@
   align-items: center;
   justify-content: center;
   padding: 4px 10px;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   font-weight: 500;
   border-radius: 6px;
   border: 1px solid var(--ar-line-300, #cbd5e1);
@@ -616,7 +617,7 @@
 // 7. Responsive Media Queries
 // ---------------------------------------------------------------------------
 
-@media (max-width: 1024px) {
+@include bp.tablet {
   .si-kpi-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: 8px;
@@ -626,12 +627,12 @@
     padding: 8px 12px;
 
     &__value {
-      font-size: 18px;
+      font-size: var(--ar-fs-xl);
     }
   }
 }
 
-@media (max-width: 768px) {
+@include bp.small {
   .si-shell {
     padding: 10px 12px 18px;
   }

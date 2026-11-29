@@ -50,7 +50,7 @@
   min-width: 0;
 }
 .sc__name {
-  font: 600 13px var(--ar-font-sans);
+  font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-900, inherit);
 }
 a.sc__name {
@@ -59,7 +59,7 @@ a.sc__name {
   text-underline-offset: 2px;
 }
 .sc__state {
-  font: 400 11.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 
@@ -90,7 +90,7 @@ a.sc__name {
   padding: 8px 10px;
   border-radius: var(--ar-radius-inset, 6px);
   background: color-mix(in srgb, var(--ar-blue-500) 8%, transparent);
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .sc__next--done {
   background: color-mix(in srgb, var(--ar-good-600, #067647) 10%, transparent);

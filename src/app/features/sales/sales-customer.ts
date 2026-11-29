@@ -145,6 +145,7 @@ interface AccountOption {
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -164,7 +165,7 @@ interface AccountOption {
       background: transparent;
       border: 0;
       cursor: pointer;
-      font: 500 12.5px var(--ar-font-sans, system-ui, sans-serif);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
       color: var(--ar-ink-500);
       border-radius: 6px;
       transition: all 0.15s ease;
@@ -196,14 +197,14 @@ interface AccountOption {
       align-items: center;
       gap: 10px;
       min-height: 36px;
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .sc__link {
       padding: 0;
       background: none;
       border: 0;
       cursor: pointer;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
       text-decoration: underline;
     }
@@ -240,7 +241,7 @@ interface AccountOption {
       border: 0;
       cursor: pointer;
       border-radius: var(--ar-radius-control);
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
     }
     .sc__opt small {
@@ -251,7 +252,7 @@ interface AccountOption {
       background: var(--ar-bg-100);
       outline: none;
     }
-    @media (max-width: 760px) {
+    @include bp.small {
       .sc__grid {
         grid-template-columns: minmax(0, 1fr);
       }

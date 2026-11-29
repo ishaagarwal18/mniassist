@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 // ===========================================================================
 // Delivery Challans Management — Enterprise SaaS ERP Dashboard Styling
 // ===========================================================================
@@ -64,7 +65,7 @@
   border-radius: 10px;
   background: var(--ar-blue-100);
   color: #1e40af;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
 
   &__content {
     display: flex;
@@ -84,7 +85,7 @@
     font-weight: 600;
     cursor: pointer;
     text-decoration: underline;
-    font-size: 13px;
+    font-size: var(--ar-fs-sm);
 
     &:hover {
       color: #1d4ed8;
@@ -102,7 +103,7 @@
   border-radius: 10px;
   background: #fef2f2;
   color: #991b1b;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
 
   &__content {
     display: flex;
@@ -167,7 +168,7 @@
   }
 
   &__label {
-    font-size: 12px;
+    font-size: var(--ar-fs-xs);
     font-weight: 600;
     color: var(--ar-ink-500, #64748b);
     text-transform: uppercase;
@@ -223,7 +224,7 @@
   }
 
   &__sub {
-    font-size: 11.5px;
+    font-size: var(--ar-fs-xs);
     color: var(--ar-ink-400, #94a3b8);
     white-space: nowrap;
     overflow: hidden;
@@ -285,7 +286,7 @@
   }
 
   &__meta {
-    font-size: 12.5px;
+    font-size: var(--ar-fs-sm);
     color: var(--ar-ink-500, #64748b);
   }
 }
@@ -312,7 +313,7 @@
     background: #ffffff;
     border: 1px solid var(--ar-line-300, #cbd5e1);
     border-radius: 8px;
-    font-size: 13.5px;
+    font-size: var(--ar-fs-md);
     color: var(--ar-ink-900, #0f172a);
     transition: all 0.15s ease;
 
@@ -367,7 +368,7 @@
   background: var(--ar-bg-100, #f1f5f9);
   border: 1px solid var(--ar-line-200, #e2e8f0);
   border-radius: 20px;
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   font-weight: 500;
   color: var(--ar-ink-600, #475569);
   cursor: pointer;
@@ -385,7 +386,7 @@
     padding: 1px 6px;
     border-radius: 10px;
     background: rgba(15, 23, 42, 0.06);
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     font-weight: 600;
     color: var(--ar-ink-500, #64748b);
     transition: all 0.15s ease;
@@ -460,7 +461,7 @@
 
   .challan-num-link {
     font-weight: 700;
-    font-size: 13px;
+    font-size: var(--ar-fs-sm);
     color: var(--ar-primary, #0284c7);
     cursor: pointer;
     transition: color 0.15s ease;
@@ -472,7 +473,7 @@
   }
 
   .eway-tag {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     color: #475569;
     background: var(--ar-bg-100);
     padding: 1px 5px;
@@ -491,7 +492,7 @@
 
   .cust-title {
     font-weight: 600;
-    font-size: 13px;
+    font-size: var(--ar-fs-sm);
     color: var(--ar-ink-900, #0f172a);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -499,7 +500,7 @@
   }
 
   .cust-sub {
-    font-size: 11.5px;
+    font-size: var(--ar-fs-xs);
     color: var(--ar-ink-500, #64748b);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -518,7 +519,7 @@
     background: var(--ar-bg-100);
     border: 1px solid var(--ar-line-200);
     border-radius: 5px;
-    font-size: 11.5px;
+    font-size: var(--ar-fs-xs);
     font-weight: 600;
     color: #334155;
     white-space: nowrap;
@@ -540,7 +541,7 @@
 }
 
 .direct-tag {
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   color: var(--ar-ink-400, #94a3b8);
   font-style: italic;
 }
@@ -551,7 +552,7 @@
   align-items: center;
 
   .purpose-tag {
-    font-size: 11.5px;
+    font-size: var(--ar-fs-xs);
     font-weight: 500;
     background: var(--ar-bg-100);
     color: #334155;
@@ -572,12 +573,12 @@
   gap: 2px;
 
   .date-val {
-    font-size: 13px;
+    font-size: var(--ar-fs-sm);
     color: var(--ar-ink-700, #334155);
   }
 
   .delivered-date {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     color: #059669;
     font-weight: 500;
   }
@@ -590,7 +591,7 @@
   gap: 2px;
 
   .vehicle-badge {
-    font-size: 11.5px;
+    font-size: var(--ar-fs-xs);
     font-weight: 700;
     color: #0f172a;
     background: var(--ar-bg-50);
@@ -601,12 +602,12 @@
   }
 
   .lr-text {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     color: #475569;
   }
 
   .transporter-text {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     color: #64748b;
     white-space: nowrap;
     overflow: hidden;
@@ -615,7 +616,7 @@
 }
 
 .pending-logistics {
-  font-size: 11.5px;
+  font-size: var(--ar-fs-xs);
   color: var(--ar-ink-400, #94a3b8);
   font-style: italic;
 }
@@ -630,7 +631,7 @@
   gap: 6px;
   padding: 3px 9px;
   border-radius: 12px;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   white-space: nowrap;
 
@@ -714,7 +715,7 @@
   background: #ffffff;
   border: 1px solid var(--ar-line-300, #cbd5e1);
   border-radius: 6px;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   color: var(--ar-ink-700, #334155);
   cursor: pointer;
@@ -793,7 +794,7 @@
   background: transparent;
   border: none;
   border-radius: 6px;
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   font-weight: 500;
   color: var(--ar-ink-700, #334155);
   text-align: left;
@@ -876,13 +877,13 @@
 // 9. Responsive Layout
 // ---------------------------------------------------------------------------
 
-@media (max-width: 1200px) {
+@include bp.tablet {
   .dc-kpi-grid {
     grid-template-columns: repeat(3, 1fr);
   }
 }
 
-@media (max-width: 768px) {
+@include bp.small {
   .dc-shell {
     padding: 14px 16px 24px;
     gap: 12px;

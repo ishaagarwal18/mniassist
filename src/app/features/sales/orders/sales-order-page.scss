@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 // ===========================================================================
 // Sales Order Details Page — Modern Enterprise ERP Styling
 // ===========================================================================
@@ -56,7 +57,7 @@
 }
 
 .sod-loading-text {
-  font-size: 14px;
+  font-size: var(--ar-fs-md);
   color: #64748b;
   margin: 0;
 }
@@ -84,14 +85,14 @@
 
 .sod-error-title {
   margin: 0 0 4px;
-  font-size: 15px;
+  font-size: var(--ar-fs-lg);
   font-weight: 600;
   color: #991b1b;
 }
 
 .sod-error-msg {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: #b91c1c;
 }
 
@@ -117,7 +118,7 @@
 }
 
 .sod-section-kicker {
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -125,7 +126,7 @@
 }
 
 .sod-tracker-current {
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   color: #475569;
 
   strong {
@@ -170,7 +171,7 @@
     border: 2px solid var(--ar-line-300);
     background: #ffffff;
     color: #64748b;
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     font-weight: 700;
     z-index: 2;
     transition: all 0.2s ease;
@@ -201,7 +202,7 @@
   }
 
   &__name {
-    font-size: 13px;
+    font-size: var(--ar-fs-sm);
     font-weight: 600;
     color: #334155;
     white-space: nowrap;
@@ -220,7 +221,7 @@
     display: flex;
     align-items: center;
     gap: 4px;
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     color: #64748b;
   }
 
@@ -294,7 +295,7 @@
   border-radius: 8px;
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: #1e40af;
 
   .sod-next-icon {
@@ -361,7 +362,7 @@
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
   color: #2165f5;
-  font-size: 17px;
+  font-size: var(--ar-fs-lg);
   font-weight: 700;
   flex-shrink: 0;
 }
@@ -373,7 +374,7 @@
 }
 
 .sod-customer-kicker {
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -382,13 +383,13 @@
 
 .sod-customer-name {
   margin: 0;
-  font-size: 20px;
+  font-size: var(--ar-fs-xl);
   font-weight: 700;
   color: #0f172a;
 }
 
 .sod-customer-account {
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   color: #64748b;
 }
 
@@ -399,7 +400,7 @@
   gap: 7px;
   padding: 5px 12px;
   border-radius: 20px;
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   font-weight: 600;
   white-space: nowrap;
 
@@ -500,7 +501,7 @@
   }
 
   &__label {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -508,7 +509,7 @@
   }
 
   &__val {
-    font-size: 16px;
+    font-size: var(--ar-fs-lg);
     font-weight: 700;
     color: #0f172a;
   }
@@ -529,7 +530,7 @@
 
     .sod-metric__val {
       color: #1d4ed8;
-      font-size: 18px;
+      font-size: var(--ar-fs-xl);
     }
   }
 }
@@ -557,7 +558,7 @@
 
     h3 {
       margin: 0;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -575,7 +576,7 @@
   grid-template-columns: 140px 1fr;
   gap: 8px 14px;
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
 
   dt {
     color: #64748b;
@@ -627,7 +628,7 @@
   border-radius: 8px;
 
   .sod-note-label {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.05em;
@@ -636,7 +637,7 @@
 
   .sod-note-body {
     margin: 0;
-    font-size: 13px;
+    font-size: var(--ar-fs-sm);
     color: #1e293b;
     line-height: 1.45;
   }
@@ -676,14 +677,14 @@
 
 .sod-items-title {
   margin: 2px 0 0;
-  font-size: 18px;
+  font-size: var(--ar-fs-xl);
   font-weight: 700;
   color: #0f172a;
 }
 
 .sod-items-sub {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: #64748b;
 }
 
@@ -692,7 +693,7 @@
 }
 
 .sod-line-num {
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   color: #64748b;
 }
 
@@ -703,26 +704,26 @@
 }
 
 .sod-part-num {
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   font-weight: 700;
   color: #0f172a;
 }
 
 .sod-part-desc {
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   color: #64748b;
   line-height: 1.35;
 }
 
 .sod-hsn-badge {
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   color: #475569;
 }
 
 .sod-qty-val,
 .sod-price-val,
 .sod-line-total {
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
 }
 
 .sod-line-total {
@@ -731,7 +732,7 @@
 }
 
 .sod-progress-ratio {
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   color: #475569;
 
   &--done {
@@ -767,7 +768,7 @@
 
 .sod-summary-title {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -784,7 +785,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 13.5px;
+  font-size: var(--ar-fs-md);
   color: #334155;
 
   &--discount {
@@ -807,18 +808,18 @@
 }
 
 .sod-grand-label {
-  font-size: 14px;
+  font-size: var(--ar-fs-md);
   font-weight: 700;
   color: #1e40af;
 }
 
 .sod-grand-sub {
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   color: #3b82f6;
 }
 
 .sod-grand-amount {
-  font-size: 19px;
+  font-size: var(--ar-fs-xl);
   font-weight: 800;
   color: #1d4ed8;
   letter-spacing: -0.01em;
@@ -960,7 +961,7 @@
       .e-tbar-btn-text,
       .e-icons {
         color: #334155 !important;
-        font-size: 12px !important;
+        font-size: var(--ar-fs-xs) !important;
         font-weight: 500 !important;
       }
     }
@@ -978,7 +979,7 @@
         }
 
         input {
-          font-size: 12.5px !important;
+          font-size: var(--ar-fs-sm) !important;
           padding-left: 8px !important;
         }
       }
@@ -998,7 +999,7 @@
 
       .e-headertext {
         font-weight: 600 !important;
-        font-size: 11px !important;
+        font-size: var(--ar-fs-xs) !important;
         letter-spacing: 0.05em !important;
         text-transform: uppercase !important;
         color: #475569 !important;
@@ -1024,7 +1025,7 @@
       .e-rowcell {
         padding: 8px 14px !important;
         border-bottom: 1px solid var(--ar-line-200) !important;
-        font-size: 13px !important;
+        font-size: var(--ar-fs-sm) !important;
         color: #0f172a !important;
         vertical-align: middle !important;
       }
@@ -1042,7 +1043,7 @@
     background: var(--ar-bg-50) !important;
     border-top: 1px solid var(--ar-line-200) !important;
     border-radius: 0 0 12px 12px;
-    font-size: 12px !important;
+    font-size: var(--ar-fs-xs) !important;
 
     .e-pagercontainer {
       display: inline-flex !important;
@@ -1076,7 +1077,7 @@
       min-width: 28px !important;
       display: inline-grid !important;
       place-items: center !important;
-      font-size: 12px !important;
+      font-size: var(--ar-fs-xs) !important;
       font-weight: 500 !important;
       color: #475569 !important;
       text-decoration: none !important;
@@ -1137,7 +1138,7 @@
       }
 
       .e-pagerconstant {
-        font-size: 12px !important;
+        font-size: var(--ar-fs-xs) !important;
         color: #475569 !important;
         font-weight: 400 !important;
         margin: 0 !important;
@@ -1147,7 +1148,7 @@
 
     .e-parentmsgbar {
       margin-left: auto !important;
-      font-size: 12px !important;
+      font-size: var(--ar-fs-xs) !important;
       color: #64748b !important;
       font-weight: 500 !important;
       text-align: right !important;
@@ -1163,7 +1164,7 @@
 // 7. Responsive Breakpoints
 // ---------------------------------------------------------------------------
 
-@media (max-width: 960px) {
+@include bp.tablet {
   .sod-shell {
     padding: 16px 16px 120px;
   }
@@ -1197,7 +1198,7 @@
   }
 }
 
-@media (max-width: 640px) {
+@include bp.small {
   .sod-metrics-bar {
     grid-template-columns: 1fr;
   }
