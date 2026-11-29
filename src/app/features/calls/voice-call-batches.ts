@@ -438,6 +438,7 @@ const toMinute = (clock: string) => {
     </main>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .batches {
       padding: 24px 32px;
       display: grid;
@@ -500,7 +501,7 @@ const toMinute = (clock: string) => {
       align-items: flex-start;
     }
 
-    @media (max-width: 1024px) {
+    @include bp.tablet {
       .cockpit-layout {
         grid-template-columns: 1fr;
       }
@@ -738,14 +739,14 @@ const toMinute = (clock: string) => {
       padding: 2px 8px;
       border-radius: 999px;
       background: var(--ar-bg-100);
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
     }
     .add-contacts__x {
       border: 0;
       background: none;
       cursor: pointer;
       color: var(--ar-ink-500);
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       line-height: 1;
     }
 
@@ -896,7 +897,7 @@ const toMinute = (clock: string) => {
       gap: 12px;
     }
 
-    @media (max-width: 600px) {
+    @include bp.phone {
       .dialog-grid,
       .dialog-grid-3 {
         grid-template-columns: 1fr;

@@ -423,6 +423,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     </main>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .ww {
       padding: 24px 32px;
       display: grid;
@@ -482,7 +483,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       align-items: flex-start;
     }
 
-    @media (max-width: 960px) {
+    @include bp.tablet {
       .form-layout {
         grid-template-columns: 1fr;
       }

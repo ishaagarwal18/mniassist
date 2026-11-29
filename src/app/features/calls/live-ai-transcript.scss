@@ -14,7 +14,7 @@
 
 .lt__title {
   margin: 0;
-  font: 600 14px var(--ar-font-sans);
+  font: 600 var(--ar-fs-md) var(--ar-font-sans);
   color: var(--ar-ink-900);
   display: inline-flex;
   align-items: center;
@@ -68,18 +68,18 @@
 }
 
 .lt__who {
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   color: var(--ar-ink-500);
 }
 
 .lt__text {
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-ink-900);
 }
 
 .lt__note {
   margin: 8px 0 0;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-ink-500);
 }

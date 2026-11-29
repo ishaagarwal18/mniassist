@@ -70,7 +70,7 @@ import { OUTCOME_CHOICES, OUTCOME_LABEL, callHeadline, outcomeToOffer } from './
     @use 'breakpoints' as bp;
     .co__what {
       margin: 0 0 12px;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .co__choices {
@@ -96,7 +96,7 @@ import { OUTCOME_CHOICES, OUTCOME_LABEL, callHeadline, outcomeToOffer } from './
       padding: 8px 10px;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
       cursor: pointer;
     }
@@ -110,7 +110,7 @@ import { OUTCOME_CHOICES, OUTCOME_LABEL, callHeadline, outcomeToOffer } from './
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     }
   `,
 })

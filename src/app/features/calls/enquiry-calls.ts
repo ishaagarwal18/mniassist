@@ -111,7 +111,7 @@ import { ArLogCallDialog } from './log-call-dialog';
     }
     .ec__t {
       margin: 0 0 8px;
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ar-ink-500);
@@ -122,7 +122,7 @@ import { ArLogCallDialog } from './log-call-dialog';
       justify-content: space-between;
       gap: 10px;
       padding: 5px 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .ec__main {
@@ -132,11 +132,11 @@ import { ArLogCallDialog } from './log-call-dialog';
       overflow-wrap: anywhere;
     }
     .ec__out {
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-600);
     }
     .ec__when {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
       white-space: nowrap;
     }
@@ -146,12 +146,12 @@ import { ArLogCallDialog } from './log-call-dialog';
       border: 0;
       padding: 0;
       cursor: pointer;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
     }
     .ec__empty {
       margin: 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .ec__add {
@@ -166,7 +166,7 @@ import { ArLogCallDialog } from './log-call-dialog';
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     }
   `,
 })

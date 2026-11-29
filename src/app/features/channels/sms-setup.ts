@@ -99,7 +99,7 @@ const PROVIDERS: { value: SmsProvider; label: string; note: string }[] = [
       border-radius: var(--ar-radius-chip);
       background: var(--ar-bg-50);
       color: var(--ar-ink-500);
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       font-weight: 600;
     }
   `,

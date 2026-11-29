@@ -47,12 +47,12 @@
 }
 
 .mm__who {
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   color: var(--ar-ink-500);
 }
 
 .mm__body {
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-ink-900);
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -62,6 +62,6 @@
 
 .mm__empty {
   padding: 8px;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-ink-500);
 }

@@ -72,16 +72,16 @@ import { ArButton } from '../../ui';
     }
     .sms__title {
       margin: 0;
-      font: 600 14px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .sms__sender {
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-400);
     }
     .sms__hint {
       margin: 0;
-      font: 400 12px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
       overflow-wrap: anywhere;
     }
@@ -97,12 +97,12 @@ import { ArButton } from '../../ui';
     }
     .sms__ok {
       margin: 0;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
     }
     .sms__err {
       margin: 0;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-warn-600);
     }
   `,

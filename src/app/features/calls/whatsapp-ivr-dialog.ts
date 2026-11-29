@@ -446,18 +446,19 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
     </ng-template>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .ivr__script {
       margin: 0 0 8px;
       padding: 8px 10px;
       white-space: pre-line;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
       background: var(--ar-bg-100);
       border-radius: 6px;
     }
     .ivr__hint {
       margin: 0 0 8px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .ivr__warn {
@@ -466,7 +467,7 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
     }
     .ivr__heard {
       margin: 4px 0 0;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .ivr__words {
       white-space: pre-line;
@@ -474,7 +475,7 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
     }
     .ivr__err {
       margin: 8px 0 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
     .ivr__list {
@@ -486,7 +487,7 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
     }
     .ivr__h {
       margin: 0 0 6px;
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .ivr__level {
@@ -536,13 +537,13 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
       gap: 6px;
       align-items: center;
       margin-top: 16px;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     audio {
       height: 32px;
       max-width: 100%;
     }
-    @media (max-width: 600px) {
+    @include bp.phone {
       .ivr__row,
       .ivr__row--more {
         grid-template-columns: 1fr 1fr;

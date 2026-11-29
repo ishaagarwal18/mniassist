@@ -286,6 +286,7 @@ import { ArGrid } from '../../ui/grid';
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -379,7 +380,7 @@ import { ArGrid } from '../../ui/grid';
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .wa__bulk-count {
       font-weight: 600;
@@ -393,7 +394,7 @@ import { ArGrid } from '../../ui/grid';
       display: flex;
       gap: 6px;
       align-items: center;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
       cursor: pointer;
     }
@@ -411,7 +412,7 @@ import { ArGrid } from '../../ui/grid';
       width: 100%;
       border-collapse: separate;
       border-spacing: 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .tbl thead {
       position: sticky;
@@ -420,7 +421,7 @@ import { ArGrid } from '../../ui/grid';
     }
     .tbl th {
       text-align: left;
-      font: 600 11.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -451,14 +452,14 @@ import { ArGrid } from '../../ui/grid';
     }
     .wa__muted {
       color: var(--ar-ink-500);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       margin-left: 4px;
     }
     .wa__hint {
       margin: 0;
       padding: 2.5rem;
       text-align: center;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-400);
       font-style: italic;
     }
@@ -468,10 +469,10 @@ import { ArGrid } from '../../ui/grid';
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       border: 1px solid var(--ar-red-200);
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-red-600);
     }
-    @media (max-width: 560px) {
+    @include bp.phone {
       .wa {
         padding-inline: 12px;
       }

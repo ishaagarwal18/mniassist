@@ -195,6 +195,7 @@ function toMinute(time: string): number {
   `,
   styles: [
     `
+      @use 'breakpoints' as bp;
       .page-container {
         padding: 1.5rem 2rem 3rem;
         max-width: 800px;
@@ -246,7 +247,7 @@ function toMinute(time: string): number {
         padding-top: 1rem;
         border-top: 1px solid var(--ar-line-200);
       }
-      @media (max-width: 640px) {
+      @include bp.small {
         .form-grid,
         .form-grid-3 {
           grid-template-columns: 1fr;

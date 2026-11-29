@@ -114,7 +114,7 @@ interface Row {
       border: 0;
       outline: none;
       background: none;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .dp__search:focus-visible {
@@ -124,7 +124,7 @@ interface Row {
     .dp__x {
       background: none;
       border: 0;
-      font-size: 18px;
+      font-size: var(--ar-fs-xl);
       line-height: 1;
       cursor: pointer;
       color: var(--ar-ink-400);
@@ -157,19 +157,19 @@ interface Row {
       min-width: 0;
     }
     .dp__title {
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .dp__sub {
-      font: 400 11px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .dp__none {
       padding: 18px 12px;
       text-align: center;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
   `,

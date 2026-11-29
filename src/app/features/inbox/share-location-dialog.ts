@@ -99,12 +99,12 @@ function readLast(): { name: string; address: string; where: string } | null {
   styles: `
     .loc__or {
       margin: 12px 0 4px;
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .loc__warn {
       margin: 6px 0 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-warn-700, #b54708);
     }
   `,

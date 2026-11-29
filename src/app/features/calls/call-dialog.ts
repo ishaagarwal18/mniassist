@@ -150,7 +150,7 @@ import { displayNumber, looksLikeNumber, toE164Digits } from './call-logic';
   styles: `
     .cd__hint {
       margin: 0 0 10px;
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
     .cd__ok {
@@ -158,7 +158,7 @@ import { displayNumber, looksLikeNumber, toE164Digits } from './call-logic';
       padding: 10px 12px;
       border-radius: var(--ar-radius-control);
       background: var(--ar-bg-100);
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-800);
     }
     .cd__err {
@@ -167,14 +167,14 @@ import { displayNumber, looksLikeNumber, toE164Digits } from './call-logic';
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     }
     .cd__chk {
       display: flex;
       align-items: center;
       gap: 8px;
       margin: 6px 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .cd__seg {
@@ -189,7 +189,7 @@ import { displayNumber, looksLikeNumber, toE164Digits } from './call-logic';
       background: var(--ar-white);
       border: 0;
       cursor: pointer;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
     .cd__seg button.on {

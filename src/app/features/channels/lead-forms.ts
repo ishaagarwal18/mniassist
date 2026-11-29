@@ -206,6 +206,7 @@ function when(utc: string | null | undefined): string {
     }
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .lf {
       display: grid;
       gap: 14px;
@@ -227,21 +228,21 @@ function when(utc: string | null | undefined): string {
       display: grid;
       gap: 2px;
       min-width: 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .lf__muted {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .lf__error {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-red-600);
     }
     .lf__toggle {
       display: flex;
       gap: 6px;
       align-items: center;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .lf__act {
       display: flex;
@@ -253,7 +254,7 @@ function when(utc: string | null | undefined): string {
     table {
       width: 100%;
       border-collapse: collapse;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     th,
     td {
@@ -263,12 +264,12 @@ function when(utc: string | null | undefined): string {
       border-bottom: 1px solid var(--ar-line-200);
     }
     th {
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .lf__ref {
       margin-left: 6px;
-      font: 500 12px var(--ar-font-mono);
+      font: 500 var(--ar-fs-xs) var(--ar-font-mono);
     }
     .lf__choices {
       display: grid;
@@ -278,12 +279,12 @@ function when(utc: string | null | undefined): string {
       display: flex;
       gap: 10px;
       align-items: flex-start;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .lf__choice span {
       display: grid;
     }
-    @media (max-width: 760px) {
+    @include bp.small {
       .lf__page {
         grid-template-columns: minmax(0, 1fr);
       }

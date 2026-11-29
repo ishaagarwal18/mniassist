@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: flex;
   flex-direction: column;
@@ -12,7 +13,7 @@
   padding: 20px 24px 32px;
 }
 
-@media (max-width: 560px) {
+@include bp.phone {
   .cr {
     padding-inline: 16px;
   }
@@ -41,7 +42,7 @@
 
 .cr__folder {
   margin: 0 0 6px;
-  font: 600 12px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--ar-ink-500);
@@ -69,12 +70,12 @@
 }
 
 .cr__title {
-  font: 600 13.5px var(--ar-font-sans);
+  font: 600 var(--ar-fs-md) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 
 .cr__shortcut {
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   color: var(--ar-ink-500);
 }
 
@@ -86,7 +87,7 @@
 
 .cr__body {
   margin: 4px 0 0;
-  font: 400 13px/1.5 var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
   color: var(--ar-ink-700);
   white-space: pre-wrap;
   display: -webkit-box;
@@ -98,7 +99,7 @@
 .cr__empty {
   margin: 0;
   padding: 24px 0;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 
@@ -114,7 +115,7 @@
   gap: 12px;
 }
 
-@media (max-width: 480px) {
+@include bp.phone {
   .crd__row {
     grid-template-columns: 1fr;
   }

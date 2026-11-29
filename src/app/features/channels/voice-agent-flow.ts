@@ -161,6 +161,7 @@ import { VoiceAgentFlow, VoiceFlowStage } from './voice-agent.service';
     }
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .flow {
       list-style: none;
       padding: 0;
@@ -230,7 +231,7 @@ import { VoiceAgentFlow, VoiceFlowStage } from './voice-agent.service';
       gap: 4px 12px;
       overflow-wrap: anywhere;
     }
-    @media (max-width: 520px) {
+    @include bp.phone {
       .transition {
         grid-template-columns: minmax(0, 1fr) auto;
       }

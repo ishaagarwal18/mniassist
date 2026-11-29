@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: flex;
   flex-direction: column;
@@ -14,7 +15,7 @@
 }
 .ch__empty {
   color: var(--ar-ink-400);
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 
 .chan {
@@ -36,13 +37,13 @@
 }
 .chan__phone {
   margin: 0;
-  font: 600 16px var(--ar-font-mono);
+  font: 600 var(--ar-fs-lg) var(--ar-font-mono);
   color: var(--ar-ink-900);
   letter-spacing: -0.01em;
 }
 .chan__name {
   margin: 3px 0 0;
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .chan__chips {
@@ -58,7 +59,7 @@
   gap: 24px;
   padding-top: 15px;
 }
-@media (max-width: 760px) {
+@include bp.small {
   .chan__body {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -76,12 +77,12 @@
   gap: 12px;
 }
 .chan__facts dt {
-  font: 500 11px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 .chan__facts dd {
   margin: 0;
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-800);
   text-transform: capitalize;
 }

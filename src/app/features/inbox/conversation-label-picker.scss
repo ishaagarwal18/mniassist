@@ -13,7 +13,7 @@
   padding: 2px 8px;
   border: 1px solid var(--ar-line-200);
   border-radius: 999px;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   color: var(--ar-ink-700);
 }
 
@@ -31,7 +31,7 @@
   border-radius: 999px;
   background: none;
   font: inherit;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   color: var(--ar-ink-500);
   cursor: pointer;
 }
@@ -60,7 +60,7 @@
   gap: 8px;
   padding: 6px 8px;
   border-radius: 6px;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   cursor: pointer;
 }
 
@@ -70,6 +70,6 @@
 
 .clp__empty {
   padding: 6px 8px;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-ink-500);
 }

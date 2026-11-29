@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: flex;
   flex-direction: column;
@@ -17,7 +18,7 @@
 
 .vi__loading {
   padding: 24px 0;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 
@@ -27,7 +28,7 @@
   background: var(--ar-red-100);
   color: var(--ar-red-600);
   border-radius: var(--ar-radius-control);
-  font: 500 13px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
 }
 
 /* ---------- status tiles ---------- */
@@ -84,11 +85,11 @@
   min-width: 0;
 }
 .vi__tile-label {
-  font: 400 11.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .vi__tile-value {
-  font: 600 13px var(--ar-font-sans);
+  font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-900);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -107,24 +108,24 @@
 }
 .vi__section-title {
   margin: 0;
-  font: 600 14.5px var(--ar-font-sans);
+  font: 600 var(--ar-fs-md) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .vi__sub {
   margin: 8px 0 0;
-  font: 600 13px var(--ar-font-sans);
+  font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .vi__once {
   margin-left: 6px;
-  font: 500 11px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 .vi__hint {
   margin: 0;
-  font: 400 12.5px/1.55 var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm)/1.55 var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .vi__hint--warn {
@@ -132,7 +133,7 @@
 }
 .vi__meta {
   margin: 0;
-  font: 400 11.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 .vi__ok {
@@ -140,7 +141,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  font: 500 13px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-green-600);
 }
 .vi__row {
@@ -157,7 +158,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .vi__form {
@@ -180,7 +181,7 @@
   gap: 18px;
   align-items: start;
 
-  @media (max-width: 980px) {
+  @include bp.tablet {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -197,7 +198,7 @@
   position: sticky;
   top: 0;
 
-  @media (max-width: 980px) {
+  @include bp.tablet {
     position: static;
   }
 }
@@ -215,7 +216,7 @@
   border-left: 2px solid var(--ar-teal-100);
 }
 .vi__via {
-  font: 500 11.5px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-teal-600);
 }
 
@@ -241,7 +242,7 @@
 
   h3 {
     margin: 0;
-    font: 600 14px var(--ar-font-sans);
+    font: 600 var(--ar-fs-md) var(--ar-font-sans);
     color: var(--ar-ink-900);
   }
 }
@@ -253,7 +254,7 @@
   min-width: 0;
 }
 .vi__level {
-  font: 500 10.5px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--ar-ink-400);
@@ -280,7 +281,7 @@
   padding: 10px 12px;
   background: var(--ar-bg-100);
   border-radius: var(--ar-radius-inset);
-  font: 400 13px/1.5 var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
   color: var(--ar-ink-700);
   font-style: italic;
 
@@ -306,7 +307,7 @@
   min-height: 34px;
 }
 .vi__branch--none {
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 .vi__key-cap {
@@ -320,11 +321,11 @@
   border-bottom-width: 3px;
   border-radius: 7px;
   background: var(--ar-white);
-  font: 600 14px var(--ar-font-mono, monospace);
+  font: 600 var(--ar-fs-md) var(--ar-font-mono, monospace);
   color: var(--ar-ink-900);
 }
 .vi__key-cap--wide {
-  font: 500 11.5px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .vi__branch-text {
   flex: 1;
@@ -333,7 +334,7 @@
   gap: 6px;
   align-items: baseline;
   flex-wrap: wrap;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .vi__branch-action {
   color: var(--ar-ink-500);
@@ -360,11 +361,11 @@
   border: 1px dashed var(--ar-line-300);
   border-radius: var(--ar-radius-card);
   color: var(--ar-ink-500);
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 
   strong {
     color: var(--ar-ink-900);
-    font-size: 14px;
+    font-size: var(--ar-fs-md);
   }
   p {
     margin: 0;
@@ -388,13 +389,13 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font: 400 11.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .vi__key {
   width: 56px;
   text-align: center;
-  font: 600 16px var(--ar-font-mono, monospace);
+  font: 600 var(--ar-fs-lg) var(--ar-font-mono, monospace);
 }
 .vi__sim {
   margin: 4px 0 0;
@@ -431,7 +432,7 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  font: 400 13px/1.5 var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
   color: var(--ar-ink-700);
 
   li {
@@ -476,7 +477,7 @@
   border-radius: 50%;
   border: 2px solid var(--ar-line-300);
   background: var(--ar-white);
-  font: 600 13px var(--ar-font-sans);
+  font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
 .vi__step--done .vi__step-num {
@@ -525,12 +526,12 @@
     border-top: 1px solid var(--ar-line-200);
   }
   code {
-    font-size: 11.5px;
+    font-size: var(--ar-fs-xs);
     overflow-wrap: anywhere;
     color: var(--ar-ink-700);
   }
 
-  @media (max-width: 640px) {
+  @include bp.small {
     grid-template-columns: minmax(0, 1fr) auto;
     code {
       grid-column: 1 / -1;
@@ -539,15 +540,15 @@
   }
 }
 .vi__applet-name {
-  font: 600 12.5px var(--ar-font-sans);
+  font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .vi__applet-note {
   grid-column: 2 / -1;
-  font: 400 11.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 
-  @media (max-width: 640px) {
+  @include bp.small {
     grid-column: 1 / -1;
   }
 }
@@ -555,11 +556,11 @@
 .vi__numbers {
   width: 100%;
   border-collapse: collapse;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 
   th {
     text-align: left;
-    font: 500 11.5px var(--ar-font-sans);
+    font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     color: var(--ar-ink-500);
     padding: 6px 8px;
     border-bottom: 1px solid var(--ar-line-200);

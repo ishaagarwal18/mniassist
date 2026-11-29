@@ -435,6 +435,7 @@ export function shareOf(part: number, whole: number): number {
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .vi {
       flex: 1;
       min-height: 0;
@@ -451,7 +452,7 @@ export function shareOf(part: number, whole: number): number {
       width: auto;
       max-width: 240px;
       height: 32px;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
     }
     .vi__alert {
       display: flex;
@@ -462,14 +463,14 @@ export function shareOf(part: number, whole: number): number {
       border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-control);
       color: var(--ar-bad-600);
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .vi__retry {
       margin-left: auto;
       background: none;
       border: 0;
       cursor: pointer;
-      font: 600 12.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-bad-600);
       text-decoration: underline;
     }
@@ -509,7 +510,7 @@ export function shareOf(part: number, whole: number): number {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .vi__sum-row {
@@ -533,7 +534,7 @@ export function shareOf(part: number, whole: number): number {
       color: var(--ar-ink-900);
     }
     .vi__sum-row--total strong {
-      font-size: 20px;
+      font-size: var(--ar-fs-xl);
       color: var(--ar-good-700);
     }
     .vi__sum-row--loss strong {
@@ -562,7 +563,7 @@ export function shareOf(part: number, whole: number): number {
     }
     .vi__hint {
       margin: 10px 0 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       line-height: 1.45;
     }
@@ -583,7 +584,7 @@ export function shareOf(part: number, whole: number): number {
       grid-template-columns: 140px minmax(0, 1fr) 48px 40px;
       gap: 10px;
       align-items: center;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .vi__bar-track {
@@ -646,7 +647,7 @@ export function shareOf(part: number, whole: number): number {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .vi__legend li {
@@ -700,13 +701,13 @@ export function shareOf(part: number, whole: number): number {
       color: var(--ar-blue-700);
     }
     .vi__action strong {
-      font: 600 18px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xl) var(--ar-font-sans);
       color: var(--ar-ink-900);
       line-height: 1.1;
       font-variant-numeric: tabular-nums;
     }
     .vi__action span:last-child {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
 
@@ -723,7 +724,7 @@ export function shareOf(part: number, whole: number): number {
     .vi__goal small,
     .vi__muted {
       color: var(--ar-ink-400);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .vi__num {
       font-variant-numeric: tabular-nums;
@@ -740,22 +741,22 @@ export function shareOf(part: number, whole: number): number {
     }
     .vi__empty h2 {
       margin: 6px 0 0;
-      font: 600 15px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .vi__empty p {
       margin: 0;
       max-width: 420px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
 
-    @media (max-width: 960px) {
+    @include bp.tablet {
       .vi__cols {
         grid-template-columns: minmax(0, 1fr);
       }
     }
-    @media (max-width: 640px) {
+    @include bp.small {
       .vi {
         padding: 14px 16px 24px;
       }

@@ -221,13 +221,13 @@ const PROVIDER_LABELS: readonly string[] = [
   styles: `
     .cn__p {
       margin: 0 0 12px;
-      font: 400 13px/1.6 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.6 var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .cn__steps {
       margin: 0 0 12px;
       padding-left: 20px;
-      font: 400 13px/1.7 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.7 var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     ar-tabs {
@@ -235,23 +235,23 @@ const PROVIDER_LABELS: readonly string[] = [
     }
     .cn__status {
       margin: 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .cn__err {
       margin: 6px 0 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-warn-600);
     }
     .cn__field {
       display: grid;
       gap: 4px;
       margin: 12px 0 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .cn__field small {
-      font: 400 12px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .cn__pin {
