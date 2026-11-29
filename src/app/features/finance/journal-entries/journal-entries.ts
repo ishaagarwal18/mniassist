@@ -302,6 +302,7 @@ import { ReportPeriodStore } from '../../../core/services/report-period.store';
   `,
   styles: [
     `
+      @use 'breakpoints' as bp;
       .load-more {
         display: flex;
         align-items: center;
@@ -309,7 +310,7 @@ import { ReportPeriodStore } from '../../../core/services/report-period.store';
         gap: 12px;
         padding: 10px 12px;
         color: var(--ar-text-muted, #5b6b7c);
-        font-size: 13px;
+        font-size: var(--ar-fs-sm);
       }
       :host {
         display: block;
@@ -421,7 +422,7 @@ import { ReportPeriodStore } from '../../../core/services/report-period.store';
         gap: 1.5rem;
         align-items: start;
 
-        @media (max-width: 1200px) {
+        @include bp.tablet {
           grid-template-columns: 1fr;
         }
       }

@@ -325,6 +325,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
   `,
   styles: [
     `
+      @use 'breakpoints' as bp;
       :host {
         display: block;
         padding-bottom: 3rem;
@@ -510,7 +511,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
         grid-template-columns: 1fr 1fr;
         gap: 1.5rem;
 
-        @media (max-width: 1024px) {
+        @include bp.tablet {
           grid-template-columns: 1fr;
         }
       }
@@ -823,7 +824,7 @@ export class FinancialStatementsComponent {
         .join('');
 
       bodyHtml = `
-        <table style="width:100%; border-collapse:collapse; font-size:12px; margin-top:16px;">
+        <table style="width:100%; border-collapse:collapse; font-size:var(--ar-fs-xs); margin-top:16px;">
           <thead>
             <tr style="background:var(--ar-bg-100); border-bottom:2px solid var(--ar-line-300);">
               <th style="padding:8px; text-align:left;">Code</th>
@@ -864,7 +865,7 @@ export class FinancialStatementsComponent {
                 : '';
           return `
           <tr style="${bg} border-bottom:1px solid var(--ar-line-200);">
-            <td style="padding:8px 10px; ${isHeader ? 'font-size:13px; text-transform:uppercase;' : ''}">${r.schedule}</td>
+            <td style="padding:8px 10px; ${isHeader ? 'font-size:var(--ar-fs-sm); text-transform:uppercase;' : ''}">${r.schedule}</td>
             <td style="padding:8px 10px; text-align:right; font-family:monospace; font-weight:600;">
               ${r.amount !== null ? '₹' + r.amount.toLocaleString('en-IN', { minimumFractionDigits: 2 }) : ''}
             </td>
@@ -874,7 +875,7 @@ export class FinancialStatementsComponent {
         .join('');
 
       bodyHtml = `
-        <table style="width:100%; border-collapse:collapse; font-size:12px; margin-top:16px;">
+        <table style="width:100%; border-collapse:collapse; font-size:var(--ar-fs-xs); margin-top:16px;">
           <thead>
             <tr style="background:var(--ar-bg-100); border-bottom:2px solid var(--ar-line-300);">
               <th style="padding:8px 10px; text-align:left;">Schedule / Particulars</th>
@@ -919,7 +920,7 @@ export class FinancialStatementsComponent {
       sectionsHtml += `<tr style="background:#15803d; color:#fff; font-weight:bold;"><td style="padding:8px 10px;">TOTAL LIABILITIES & EQUITY</td><td style="padding:8px 10px; text-align:right; font-family:monospace;">₹${(bs.totalLiabilitiesAndEquityInPaise / 100).toLocaleString('en-IN', { minimumFractionDigits: 2 })}</td></tr>`;
 
       bodyHtml = `
-        <table style="width:100%; border-collapse:collapse; font-size:12px; margin-top:16px;">
+        <table style="width:100%; border-collapse:collapse; font-size:var(--ar-fs-xs); margin-top:16px;">
           <thead>
             <tr style="background:var(--ar-bg-100); border-bottom:2px solid var(--ar-line-300);">
               <th style="padding:8px 10px; text-align:left;">Category / Line Item</th>
@@ -947,8 +948,8 @@ export class FinancialStatementsComponent {
           <style>
             body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1e293b; padding: 24px; margin: 0; }
             .report-header { border-bottom: 2px solid #0284c7; padding-bottom: 12px; margin-bottom: 16px; }
-            .report-title { font-size: 20px; font-weight: bold; margin: 0 0 4px 0; color: #0f172a; }
-            .report-meta { font-size: 12px; color: #64748b; margin: 0; }
+            .report-title { font-size: var(--ar-fs-xl); font-weight: bold; margin: 0 0 4px 0; color: #0f172a; }
+            .report-meta { font-size: var(--ar-fs-xs); color: #64748b; margin: 0; }
             @media print {
               body { padding: 0; }
               @page { size: auto; margin: 15mm; }

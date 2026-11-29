@@ -154,7 +154,7 @@ export function otpProblem(otp: string): string | null {
     .pp__muted {
       margin: 0;
       color: var(--ar-ink-500);
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
     }
   `,
 })

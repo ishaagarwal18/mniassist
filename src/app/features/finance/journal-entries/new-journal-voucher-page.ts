@@ -271,6 +271,7 @@ const BLANK_LINE: VoucherLineVM = {
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .page-container {
       padding: 1.5rem 2rem 3rem;
       max-width: 1080px;
@@ -289,7 +290,7 @@ const BLANK_LINE: VoucherLineVM = {
       gap: 1rem 1.25rem;
       padding: 0.5rem 0;
     }
-    @media (max-width: 640px) {
+    @include bp.small {
       .form-grid { grid-template-columns: minmax(0, 1fr); }
     }
     .ar-field {

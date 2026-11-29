@@ -569,6 +569,7 @@ export function recentReturnPeriods(
   `,
   styles: [
     `
+      @use 'breakpoints' as bp;
       :host {
         display: block;
         padding-bottom: 3rem;
@@ -743,7 +744,7 @@ export function recentReturnPeriods(
         border-radius: var(--ar-radius-control);
         background: var(--ar-bg-50);
         border: 1px solid var(--ar-line-200);
-        font: 400 13px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
         color: var(--ar-ink-600);
       }
       .register-note--bad {
@@ -844,7 +845,7 @@ export function recentReturnPeriods(
         grid-template-columns: 1fr 1fr;
         gap: 1rem;
       }
-      @media (max-width: 640px) {
+      @include bp.small {
         .form-grid { grid-template-columns: minmax(0, 1fr); }
       }
 

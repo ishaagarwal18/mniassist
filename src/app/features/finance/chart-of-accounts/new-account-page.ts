@@ -182,6 +182,7 @@ import { ArButton, ArCard } from '../../../ui';
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .page-container {
       padding: 1.5rem 2rem 3rem;
       max-width: 860px;
@@ -213,14 +214,14 @@ import { ArButton, ArCard } from '../../../ui';
       border-radius: var(--ar-radius-control, 6px);
       background: var(--ar-red-100, #fee2e2);
       color: var(--ar-bad-600, #b42318);
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .form-actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
     }
-    @media (max-width: 640px) {
+    @include bp.small {
       .form-grid {
         grid-template-columns: 1fr;
       }

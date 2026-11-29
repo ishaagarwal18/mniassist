@@ -418,13 +418,13 @@ const STATUS: Record<Status, { label: string; tone: ChipTone }> = {
       border: 1px solid var(--ar-line-300);
       border-radius: 999px;
       background: var(--ar-white);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-600, var(--ar-ink-500));
       cursor: pointer;
     }
     .sp__filter span {
       color: var(--ar-ink-400);
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
     }
     .sp__filter--on {
       background: var(--ar-inverse-bg);
@@ -437,20 +437,20 @@ const STATUS: Record<Status, { label: string; tone: ChipTone }> = {
     }
     .sp__part {
       display: block;
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-900);
     }
     .sp__name,
     .sp__sub {
       display: block;
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
       overflow: hidden;
       text-overflow: ellipsis;
     }
     .sp__trend {
       display: block;
-      font: 500 10.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-green-500);
     }
     .sp__trend--up {
@@ -463,7 +463,7 @@ const STATUS: Record<Status, { label: string; tone: ChipTone }> = {
     .sp__explain,
     .sp__hint {
       margin: 0 0 8px;
-      font: 400 12.5px/1.55 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.55 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
   `,

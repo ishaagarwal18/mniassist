@@ -182,6 +182,7 @@ const rupees = (paise: number) =>
     </ar-dialog>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .re {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -190,7 +191,7 @@ const rupees = (paise: number) =>
     .re__wide {
       grid-column: 1 / -1;
     }
-    @media (max-width: 520px) {
+    @include bp.phone {
       .re {
         grid-template-columns: 1fr;
       }
@@ -198,7 +199,7 @@ const rupees = (paise: number) =>
     .re__note,
     .re__tax {
       margin: 0 0 10px;
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .re__tax {
@@ -209,12 +210,12 @@ const rupees = (paise: number) =>
       display: inline-flex;
       gap: 8px;
       align-items: center;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .re__err {
       margin: 8px 0 0;
       color: var(--ar-bad-600);
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
   `,
 })

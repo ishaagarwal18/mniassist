@@ -297,6 +297,7 @@ import { ArGrid } from '../../../ui/grid';
   `,
   styles: [
     `
+      @use 'breakpoints' as bp;
       :host {
         display: block;
         padding-bottom: 3rem;
@@ -309,7 +310,7 @@ import { ArGrid } from '../../../ui/grid';
         border: 0;
         background: transparent;
         color: var(--ar-primary);
-        font: 500 13px var(--ar-font-sans);
+        font: 500 var(--ar-fs-sm) var(--ar-font-sans);
         cursor: pointer;
         padding: 0;
       }
@@ -326,17 +327,17 @@ import { ArGrid } from '../../../ui/grid';
         display: inline-flex;
         gap: 8px;
         align-items: center;
-        font: 400 13px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       }
       .coa-note {
         margin: 0;
-        font: 400 12px/1.5 var(--ar-font-sans);
+        font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
         color: var(--ar-ink-500);
       }
       .coa-err {
         margin: 0;
         color: var(--ar-bad-600);
-        font: 500 12.5px var(--ar-font-sans);
+        font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       }
 
       .page-content {
@@ -547,7 +548,7 @@ import { ArGrid } from '../../../ui/grid';
         grid-template-columns: 1fr 1fr;
         gap: 1rem;
       }
-      @media (max-width: 640px) {
+      @include bp.small {
         .form-grid { grid-template-columns: minmax(0, 1fr); }
       }
 

@@ -481,6 +481,7 @@ interface ReceiveRow {
     }
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -497,18 +498,18 @@ interface ReceiveRow {
     }
     .pu__hint {
       margin: 0;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
       max-width: 75ch;
     }
     .pu__err {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
     .pu__ok {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-good-600, #067647);
     }
     .tabs {
@@ -520,7 +521,7 @@ interface ReceiveRow {
       border: 0;
       background: none;
       padding: 8px 12px;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
       cursor: pointer;
       border-bottom: 2px solid transparent;
@@ -531,7 +532,7 @@ interface ReceiveRow {
     }
     .tab__n {
       margin-left: 4px;
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       padding: 0 6px;
       border-radius: 999px;
       background: var(--ar-blue-100);
@@ -546,7 +547,7 @@ interface ReceiveRow {
     table {
       width: 100%;
       border-collapse: collapse;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     th,
     td {
@@ -557,7 +558,7 @@ interface ReceiveRow {
     }
     thead th {
       border-top: 0;
-      font: 600 11.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       text-transform: uppercase;
       letter-spacing: 0.03em;
@@ -570,7 +571,7 @@ interface ReceiveRow {
     .sub {
       display: block;
       color: var(--ar-ink-500);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .off {
       opacity: 0.6;
@@ -583,7 +584,7 @@ interface ReceiveRow {
       border: 0;
       background: none;
       color: var(--ar-teal-700, #0f766e);
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       cursor: pointer;
       padding: 2px 6px;
     }
@@ -632,16 +633,16 @@ interface ReceiveRow {
     }
     .pu__total {
       margin: 0;
-      font: 600 14px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       font-variant-numeric: tabular-nums;
     }
     .pu__check {
       display: flex;
       gap: 8px;
       align-items: center;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
-    @media (max-width: 640px) {
+    @include bp.small {
       .pu {
         padding-inline: 12px;
       }

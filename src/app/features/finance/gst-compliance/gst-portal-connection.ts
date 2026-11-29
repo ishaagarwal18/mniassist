@@ -167,6 +167,7 @@ import { PORTAL_MODES } from './gst-portal.logic';
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -187,7 +188,7 @@ import { PORTAL_MODES } from './gst-portal.logic';
     }
     .gpc__muted {
       margin: 0 0 12px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .gpc__facts {
@@ -197,12 +198,12 @@ import { PORTAL_MODES } from './gst-portal.logic';
       gap: 12px 16px;
     }
     .gpc__facts dt {
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .gpc__facts dd {
       margin: 2px 0 0;
-      font: 500 13.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .gpc__modes {
@@ -225,11 +226,11 @@ import { PORTAL_MODES } from './gst-portal.logic';
     }
     .gpc__mode strong {
       display: block;
-      font: 600 13.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .gpc__mode small {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .gpc__form {
@@ -249,14 +250,14 @@ import { PORTAL_MODES } from './gst-portal.logic';
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-bad-600);
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .gpc__actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
     }
-    @media (max-width: 760px) {
+    @include bp.small {
       .gpc {
         padding: 14px 16px 24px;
       }

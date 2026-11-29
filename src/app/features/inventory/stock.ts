@@ -952,6 +952,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
     }
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -966,13 +967,13 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
     }
     .st__hint {
       margin: 0;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
       max-width: 75ch;
     }
     .st__err {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
     .off {
@@ -988,11 +989,11 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
       display: flex;
       gap: 8px;
       align-items: center;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .st__ok {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-good-600, #067647);
     }
     .setup {
@@ -1007,7 +1008,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
     }
     .setup h2 {
       margin: 0;
-      font: 600 15px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
     }
     .bar {
       display: flex;
@@ -1023,7 +1024,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
       display: flex;
       gap: 8px;
       align-items: center;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .tbl {
       overflow-x: auto;
@@ -1038,7 +1039,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
     table {
       width: 100%;
       border-collapse: collapse;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     th,
     td {
@@ -1049,7 +1050,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
     }
     thead th {
       border-top: 0;
-      font: 600 11.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -1071,12 +1072,12 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
     .sub {
       display: block;
       color: var(--ar-ink-500);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .loc {
       display: inline-block;
       margin: 0 8px 2px 0;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-600, #475467);
     }
     .loc--low {
@@ -1090,7 +1091,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
       border: 0;
       background: none;
       padding: 2px 4px;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-teal-700, #0f766e);
       cursor: pointer;
     }
@@ -1120,10 +1121,10 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font: 400 13px/1.45 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
     }
     .radio legend {
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       margin-bottom: 4px;
     }
     .radio label {
@@ -1141,7 +1142,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
       border-radius: var(--ar-radius-control);
       background: var(--ar-amber-100, #fef3c7);
       color: var(--ar-amber-800, #92400e);
-      font: 500 12.5px/1.45 var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
     }
     .locs {
       display: flex;
@@ -1166,7 +1167,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
       flex: 1;
       min-width: 140px;
     }
-    @media (max-width: 560px) {
+    @include bp.phone {
       .st {
         padding-inline: 12px;
       }

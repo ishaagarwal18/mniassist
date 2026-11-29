@@ -116,7 +116,7 @@ export function toPaise(text: string): number | null {
       margin: 0;
       max-width: 72ch;
       color: var(--ar-ink-500);
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
     }
     .co__grid {
       display: grid;

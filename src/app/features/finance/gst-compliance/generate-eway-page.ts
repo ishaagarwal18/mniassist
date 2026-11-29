@@ -327,6 +327,7 @@ import {
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -352,12 +353,12 @@ import {
       gap: 12px 16px;
     }
     .ewb__facts dt {
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .ewb__facts dd {
       margin: 2px 0 0;
-      font: 500 13.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .ewb__strong {
@@ -365,7 +366,7 @@ import {
     }
     .ewb__muted {
       margin: 0 0 12px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .ewb__list {
@@ -378,7 +379,7 @@ import {
       align-items: center;
       gap: 10px;
       margin-bottom: 8px;
-      font: 400 13.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-md) var(--ar-font-sans);
     }
     .ewb__form {
       display: grid;
@@ -400,7 +401,7 @@ import {
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-bad-600);
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .ewb__actions {
       display: flex;
@@ -416,10 +417,10 @@ import {
       gap: 12px;
       padding: 24px;
       text-align: center;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
-    @media (max-width: 760px) {
+    @include bp.small {
       .ewb {
         padding: 14px 16px 24px;
       }

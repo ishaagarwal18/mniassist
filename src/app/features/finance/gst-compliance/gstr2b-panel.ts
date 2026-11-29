@@ -330,12 +330,12 @@ export function lineTax(l: Gstr2bLineDto): number {
     }
     .g2b__line {
       margin: 0 0 4px;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .g2b__muted {
       margin: 0 0 12px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .g2b__actions {
@@ -372,7 +372,7 @@ export function lineTax(l: Gstr2bLineDto): number {
       border: 1px solid var(--ar-line-200);
       border-radius: 999px;
       background: transparent;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
       cursor: pointer;
     }
@@ -387,7 +387,7 @@ export function lineTax(l: Gstr2bLineDto): number {
     .g2b__table {
       width: 100%;
       border-collapse: collapse;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .g2b__table th {
       text-align: left;
@@ -420,7 +420,7 @@ export function lineTax(l: Gstr2bLineDto): number {
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-bad-600);
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
   `,
 })
