@@ -145,10 +145,30 @@
                           (change)="setRow(i, { dueOn: $any($event.target).value })"
                         />
                       </label>
+                      @if (people.users().length) {
+                        <label class="at__due">
+                          Owner
+                          <select
+                            class="ar-field__input"
+                            aria-label="Punch owner"
+                            (change)="setRow(i, { ownerUserId: $any($event.target).value })"
+                          >
+                            <option value="" [selected]="!r.ownerUserId">Nobody yet</option>
+                            @for (u of people.users(); track u.userId) {
+                              <option [value]="u.userId" [selected]="u.userId === r.ownerUserId">
+                                {{ u.name }}
+                              </option>
+                            }
+                          </select>
+                        </label>
+                      }
                     } @else {
                       <span [class.at__crit]="r.critical">{{ r.critical ? 'Critical' : 'Non-critical' }}</span>
                       @if (r.dueOn) {
                         <span class="at__muted">due {{ r.dueOn | date: 'd MMM y' }}</span>
+                      }
+                      @if (r.ownerUserId) {
+                        <span class="at__muted">owner {{ people.nameOf(r.ownerUserId) }}</span>
                       }
                     }
                     @if (canPlan() && !r.closedOn && !dirty() && t.status !== Status.Reissued) {

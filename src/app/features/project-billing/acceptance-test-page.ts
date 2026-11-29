@@ -17,6 +17,7 @@ import {
   TestSigningLinkDto,
 } from '../../proxy/project-billing/acceptance-test.service';
 import { ArBanner, ArButton, ArChip } from '../../ui';
+import { ActivityDirectory } from '../activities/activity-directory';
 import {
   ResultRow,
   TEST_KIND_TEXT,
@@ -44,6 +45,8 @@ export class ArAcceptanceTestPage {
   private readonly toasts = inject(ToastService);
   private readonly dialogs = inject(ConfirmService);
   private readonly permissions = inject(PermissionService);
+  /** Workspace members, to give each punch item an owner. */
+  protected readonly people = inject(ActivityDirectory);
 
   protected readonly canPlan = grantedPolicy('AutoReach.ProjectBilling.Plans', this.permissions);
   protected readonly test = signal<AcceptanceTestDto | null>(null);
@@ -107,6 +110,7 @@ export class ArAcceptanceTestPage {
   }
 
   constructor() {
+    void this.people.load().catch(() => undefined);
     void this.load();
   }
 
@@ -174,6 +178,8 @@ export class ArAcceptanceTestPage {
               remark: r.remark.trim() || null,
               punchCritical: r.result === TestItemResult.Fail && r.critical,
               punchDueOn: r.result === TestItemResult.Fail && r.dueOn ? r.dueOn : null,
+              punchOwnerUserId:
+                r.result === TestItemResult.Fail && r.ownerUserId ? r.ownerUserId : null,
             })),
           }),
         ),

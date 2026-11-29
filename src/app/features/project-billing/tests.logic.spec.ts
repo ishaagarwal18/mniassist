@@ -14,6 +14,7 @@ const row = (
   remark: '',
   critical,
   dueOn: '',
+  ownerUserId: '',
   closedOn,
 });
 

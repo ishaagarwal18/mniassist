@@ -36,6 +36,8 @@ export interface ResultRow {
   remark: string;
   critical: boolean;
   dueOn: string;
+  /** Who must fix the punch item; empty for nobody yet. */
+  ownerUserId: string;
   closedOn: string | null;
 }
 
@@ -47,6 +49,7 @@ export function resultRowOf(i: AcceptanceTestItemDto): ResultRow {
     remark: i.remark ?? '',
     critical: i.punchCritical,
     dueOn: i.punchDueOn ? i.punchDueOn.slice(0, 10) : '',
+    ownerUserId: i.punchOwnerUserId ?? '',
     closedOn: i.punchClosedOn ?? null,
   };
 }

@@ -1,5 +1,5 @@
 import { CommonModule, DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ArTopbar } from '../../../layout/topbar';
 import {
@@ -12,6 +12,8 @@ import { ArBanner, ArButton } from '../../../ui';
 import { readApiError } from '../../../core/util/api-error';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '../../../ui/grid';
+import { ArPeriodPicker } from '../../../ui/period-picker';
+import { ReportPeriodStore } from '../../../core/services/report-period.store';
 
 const EMPTY_TRIAL_BALANCE: TrialBalanceResultDto = {
   items: [],
@@ -64,12 +66,14 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
     ArButton,
     ArGrid,
     GridModule,
+    ArPeriodPicker,
   ],
   template: `
     <ar-topbar
       help="Trial balance, profit and loss, and balance sheet from your posted entries, ready to export or print."
       title="Financial Statements (Statutory Ledger)">
       <div actions class="topbar-actions">
+        <ar-period-picker [comparable]="false" />
         <button ar-button="ghost" (click)="exportToExcel()">📊 Export to Excel</button>
         <button ar-button="ghost" (click)="exportToPdf()">📄 Export to PDF</button>
         <button ar-button="ghost" (click)="printStatement()">🖨 Print</button>
@@ -112,7 +116,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
         <div class="statement-header-box">
           <div>
             <h3>Trial Balance</h3>
-            <p>Comprehensive ledger debit/credit balances as of current period close.</p>
+            <p>Opening balances, movements in {{ period.label() }}, and closing balances.</p>
           </div>
           <div>
             <span class="badge-balanced" *ngIf="trialBalance().isBalanced">
@@ -240,7 +244,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
         <div class="statement-header-box">
           <div>
             <h3>Balance Sheet (Financial Position)</h3>
-            <p>Assets vs Liabilities & Shareholders' Equity as of period closing.</p>
+            <p>Assets vs Liabilities & Shareholders' Equity as at {{ asAtLabel() }}.</p>
           </div>
           <div>
             <span class="badge-balanced" *ngIf="balanceSheet().isBalanced">
@@ -676,24 +680,44 @@ export class FinancialStatementsComponent {
     ];
   });
 
+  protected readonly period = inject(ReportPeriodStore);
+
+  /** The balance sheet is as at the last day of the period. */
+  protected readonly asAtLabel = computed(() => {
+    const [y, m, d] = this.period.dates().to.split('-').map(Number);
+    return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    });
+  });
+
   constructor() {
-    this.loadStatements();
+    // Trial balance and P&L cover the shared reporting period; the balance sheet stands at its end.
+    effect(() => {
+      this.period.range();
+      untracked(() => this.loadStatements());
+    });
   }
 
   loadStatements(): void {
     const failed = (e: unknown) =>
       this.loadError.set(readApiError(e, 'The financial statements could not be loaded.'));
-    this.statementService.getTrialBalance({}).subscribe({
+    const { fromUtc, toUtc } = this.period.range();
+    const input = { fromDateUtc: fromUtc, toDateUtc: toUtc };
+    this.loadError.set(null);
+    this.statementService.getTrialBalance(input).subscribe({
       next: (res) => this.trialBalance.set(res),
       error: failed,
     });
 
-    this.statementService.getProfitAndLoss({}).subscribe({
+    this.statementService.getProfitAndLoss(input).subscribe({
       next: (res) => this.pnl.set(res),
       error: failed,
     });
 
-    this.statementService.getBalanceSheet({}).subscribe({
+    this.statementService.getBalanceSheet({ toDateUtc: toUtc }).subscribe({
       next: (res) => this.balanceSheet.set(res),
       error: failed,
     });
@@ -711,7 +735,7 @@ export class FinancialStatementsComponent {
     if (tab === 'trial-balance') {
       fileName = 'Trial_Balance_Report';
       csvContent += 'AutoReach MNI Assist - Financial Statements: Trial Balance\r\n';
-      csvContent += `Generated At: ${new Date().toLocaleString()}\r\n\r\n`;
+      csvContent += `Period: ${this.period.label()}\r\nGenerated At: ${new Date().toLocaleString()}\r\n\r\n`;
       csvContent +=
         'Account Code,Account Name,Opening Debit (INR),Period Debit (INR),Period Credit (INR),Closing Debit (INR),Closing Credit (INR)\r\n';
       const tb = this.trialBalance();
@@ -722,7 +746,7 @@ export class FinancialStatementsComponent {
     } else if (tab === 'pnl') {
       fileName = 'Profit_and_Loss_Statement';
       csvContent += 'AutoReach MNI Assist - Financial Statements: Profit & Loss Statement\r\n';
-      csvContent += `Generated At: ${new Date().toLocaleString()}\r\n\r\n`;
+      csvContent += `Period: ${this.period.label()}\r\nGenerated At: ${new Date().toLocaleString()}\r\n\r\n`;
       csvContent += 'Schedule / Account Line Item,Amount (INR)\r\n';
       for (const row of this.pnlStatementRows()) {
         const amt = row.amount !== null ? row.amount.toFixed(2) : '';
@@ -732,7 +756,7 @@ export class FinancialStatementsComponent {
       fileName = 'Balance_Sheet_Report';
       const bs = this.balanceSheet();
       csvContent += 'AutoReach MNI Assist - Financial Statements: Balance Sheet\r\n';
-      csvContent += `Generated At: ${new Date().toLocaleString()}\r\n\r\n`;
+      csvContent += `Period: ${this.period.label()}\r\nGenerated At: ${new Date().toLocaleString()}\r\n\r\n`;
       csvContent += 'Classification,Account Code & Name,Amount (INR)\r\n';
 
       csvContent += '"ASSETS","",""\r\n';

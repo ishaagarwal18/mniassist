@@ -14,6 +14,11 @@ describe('Reporting period', () => {
     expect(presetDates('thisMonth', today)).toEqual({ from: '2026-10-01', to: today });
     expect(presetDates('lastMonth', today)).toEqual({ from: '2026-09-01', to: '2026-09-30' });
     expect(presetDates('thisQuarter', today)).toEqual({ from: '2026-10-01', to: today });
+    // Indian financial year, April to March, on both sides of 1 April.
+    expect(presetDates('thisFy', today)).toEqual({ from: '2026-04-01', to: today });
+    expect(presetDates('lastFy', today)).toEqual({ from: '2025-04-01', to: '2026-03-31' });
+    expect(presetDates('thisFy', '2027-02-10')).toEqual({ from: '2026-04-01', to: '2027-02-10' });
+    expect(presetDates('lastFy', '2027-02-10')).toEqual({ from: '2025-04-01', to: '2026-03-31' });
     expect(presetDates('lastMonth', '2026-01-15')).toEqual({
       from: '2025-12-01',
       to: '2025-12-31',

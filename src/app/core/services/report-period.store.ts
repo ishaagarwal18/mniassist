@@ -10,6 +10,8 @@ export type PeriodPreset =
   | 'thisMonth'
   | 'lastMonth'
   | 'thisQuarter'
+  | 'thisFy'
+  | 'lastFy'
   | 'custom';
 
 export const PERIOD_PRESETS: readonly { value: PeriodPreset; label: string }[] = [
@@ -21,6 +23,8 @@ export const PERIOD_PRESETS: readonly { value: PeriodPreset; label: string }[] =
   { value: 'thisMonth', label: 'This month' },
   { value: 'lastMonth', label: 'Last month' },
   { value: 'thisQuarter', label: 'This quarter' },
+  { value: 'thisFy', label: 'This financial year' },
+  { value: 'lastFy', label: 'Last financial year' },
   { value: 'custom', label: 'Custom dates' },
 ];
 
@@ -81,6 +85,15 @@ export function presetDates(
       return { from: iso(y, m - 1, 1), to: iso(y, m, 0) };
     case 'thisQuarter':
       return { from: iso(y, Math.floor((m - 1) / 3) * 3 + 1, 1), to: today };
+    case 'thisFy': {
+      // Indian financial year: 1 April to 31 March.
+      const start = m >= 4 ? y : y - 1;
+      return { from: iso(start, 4, 1), to: today };
+    }
+    case 'lastFy': {
+      const start = (m >= 4 ? y : y - 1) - 1;
+      return { from: iso(start, 4, 1), to: iso(start + 1, 3, 31) };
+    }
     default:
       return { from: addDays(today, -29), to: today };
   }

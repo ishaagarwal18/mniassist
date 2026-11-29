@@ -1,7 +1,7 @@
 import { grantedPolicy } from '../../../core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import { CommonModule, DatePipe, DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { documentLink } from './document-ref-picker';
@@ -22,6 +22,8 @@ import {
 } from '../../../proxy/finance';
 import { ArBanner, ArButton, ArChip, ChipTone } from '../../../ui';
 import { ArGrid } from '../../../ui/grid';
+import { ArPeriodPicker } from '../../../ui/period-picker';
+import { ReportPeriodStore } from '../../../core/services/report-period.store';
 
 @Component({
   selector: 'app-journal-entries',
@@ -38,12 +40,14 @@ import { ArGrid } from '../../../ui/grid';
     ArGrid,
     GridModule,
     RouterLink,
+    ArPeriodPicker,
   ],
   template: `
     <ar-topbar
       help="Journal vouchers for adjustments, transfers and other entries that are not invoices or bills."
       title="Journal Vouchers (Double-Entry General Ledger)">
       <div actions class="topbar-actions">
+        <ar-period-picker [comparable]="false" />
         <a *ngIf="canCreate()" ar-button="primary" routerLink="/finance/journal-entries/new"
           >+ New Journal Voucher</a
         >
@@ -166,6 +170,14 @@ import { ArGrid } from '../../../ui/grid';
               </e-column>
             </e-columns>
           </ejs-grid>
+          @if (journalEntries().length < totalCount()) {
+            <div class="load-more">
+              <span>Showing {{ journalEntries().length }} of {{ totalCount() }} vouchers in this period.</span>
+              <button ar-button="ghost" type="button" [disabled]="isLoading()" (click)="loadMore()">
+                Load more
+              </button>
+            </div>
+          }
         </section>
 
         <!-- Right Cockpit: Voucher Details & Double-Entry Lines -->
@@ -290,6 +302,15 @@ import { ArGrid } from '../../../ui/grid';
   `,
   styles: [
     `
+      .load-more {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 12px;
+        color: var(--ar-text-muted, #5b6b7c);
+        font-size: 13px;
+      }
       :host {
         display: block;
         padding-bottom: 3rem;
@@ -741,6 +762,9 @@ export class JournalEntriesComponent {
   readonly journalEntries = signal<JournalEntryDto[]>([]);
   readonly selectedEntry = signal<JournalEntryDto | null>(null);
   readonly isLoading = signal<boolean>(false);
+  /** Vouchers in the chosen period on the server; more than are loaded when the period is busy. */
+  readonly totalCount = signal(0);
+  private readonly period = inject(ReportPeriodStore);
   readonly loadError = signal<string | null>(null);
 
   // Filters
@@ -782,17 +806,36 @@ export class JournalEntriesComponent {
   readonly JournalVoucherStatus = JournalVoucherStatus;
 
   constructor() {
-    this.loadEntries();
+    // The shared reporting period: changing it reloads the vouchers for that period.
+    effect(() => {
+      this.period.range();
+      untracked(() => this.loadEntries());
+    });
   }
 
-  loadEntries(): void {
+  private static readonly PAGE = 100;
+
+  loadEntries(append = false): void {
     this.isLoading.set(true);
     this.loadError.set(null);
-    this.journalService.getList({ maxResultCount: 100 }).subscribe({
+    const { fromUtc, toUtc } = this.period.range();
+    this.journalService
+      .getList({
+        fromDateUtc: fromUtc,
+        toDateUtc: toUtc,
+        skipCount: append ? this.journalEntries().length : 0,
+        maxResultCount: JournalEntriesComponent.PAGE,
+      })
+      .subscribe({
       next: (res) => {
         const items = res.items ?? [];
-        this.journalEntries.set(items);
-        this.selectedEntry.set(items[0] ?? null);
+        this.totalCount.set(res.totalCount ?? items.length);
+        if (append) {
+          this.journalEntries.update((list) => [...list, ...items]);
+        } else {
+          this.journalEntries.set(items);
+          this.selectedEntry.set(items[0] ?? null);
+        }
         this.isLoading.set(false);
       },
       error: (e: unknown) => {
@@ -802,6 +845,10 @@ export class JournalEntriesComponent {
         this.isLoading.set(false);
       },
     });
+  }
+
+  loadMore(): void {
+    this.loadEntries(true);
   }
 
   selectEntry(j: JournalEntryDto): void {

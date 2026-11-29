@@ -23,6 +23,7 @@ import {
   SpecStatus,
 } from '../../proxy/projects/project.service';
 import { EnquiryService } from '../../proxy/pipeline/enquiry.service';
+import { CompetitorBrandDto, CompetitorBrandService } from '../../proxy/projects/competitor-brand.service';
 import { EnquiryStage } from '../../proxy/pipeline';
 import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '../../ui';
 import { ArAccountSearch, PickedAccount } from './account-search';
@@ -114,6 +115,19 @@ export class ArProjectPage {
   protected readonly moveTo = signal<ProjectStage | null>(null);
   protected readonly winner = signal('');
   protected readonly outcome = signal<ProjectOutcome>(ProjectOutcome.None);
+  /** For a project closed as Lost: the competitor brand that won, for the project reports. */
+  protected readonly lostTo = signal('');
+  protected readonly brands = signal<CompetitorBrandDto[]>([]);
+  private readonly brandsApi = inject(CompetitorBrandService);
+
+  protected async loadBrands(): Promise<void> {
+    if (this.brands().length) return;
+    try {
+      this.brands.set(await firstValueFrom(this.brandsApi.getActive()));
+    } catch {
+      // Without the list the field is simply not offered; closing still works.
+    }
+  }
   protected readonly moveNote = signal('');
 
   // parties
@@ -306,6 +320,10 @@ export class ArProjectPage {
           note: this.moveNote().trim() || null,
           awardedToAccountId: stage === ProjectStage.Awarded ? this.winner() || null : null,
           outcome: stage === ProjectStage.Closed ? this.outcome() : ProjectOutcome.None,
+          lostToCompetitorBrandId:
+            stage === ProjectStage.Closed && this.outcome() === ProjectOutcome.Lost
+              ? this.lostTo() || null
+              : null,
         }),
       `Moved to ${STAGE_TEXT[stage]}.`,
     );

@@ -126,13 +126,29 @@
           @if (moveTo() === Stage.Closed) {
             <label class="ar-field">
               <span class="ar-field__label">How did it end?</span>
-              <select class="ar-field__input" (change)="outcome.set(+$any($event.target).value)">
+              <select
+                class="ar-field__input"
+                (change)="outcome.set(+$any($event.target).value); loadBrands()"
+              >
                 <option [value]="Outcome.None">Choose…</option>
                 <option [value]="Outcome.Won">Won: ordered from us</option>
                 <option [value]="Outcome.Lost">Lost</option>
                 <option [value]="Outcome.Dropped">Dropped</option>
               </select>
             </label>
+            @if (outcome() === Outcome.Lost && brands().length) {
+              <label class="ar-field">
+                <span class="ar-field__label"
+                  >Lost to which brand? <span class="ar-field__opt">optional</span></span
+                >
+                <select class="ar-field__input" (change)="lostTo.set($any($event.target).value)">
+                  <option value="" [selected]="!lostTo()">Not known</option>
+                  @for (b of brands(); track b.id) {
+                    <option [value]="b.id" [selected]="b.id === lostTo()">{{ b.name }}</option>
+                  }
+                </select>
+              </label>
+            }
           }
           <label class="ar-field">
             <span class="ar-field__label">Note <span class="ar-field__opt">optional</span></span>
