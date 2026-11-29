@@ -102,7 +102,7 @@ import { errorMessage } from '../activities/activity-logic';
         display: flex;
         align-items: center;
         gap: 8px;
-        font: 400 13px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
         color: var(--ar-ink-700);
       }
       .ticket-form {

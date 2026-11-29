@@ -188,7 +188,7 @@ function problem(e: unknown, fallback: string): string {
       margin: 0;
     }
     .sh__rates legend {
-      font: 600 12.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       padding: 0 4px;
     }
     .sh__rate {
@@ -196,19 +196,19 @@ function problem(e: unknown, fallback: string): string {
       grid-template-columns: auto minmax(0, 1fr) auto;
       gap: 8px;
       align-items: center;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .sh__num {
       font-variant-numeric: tabular-nums;
     }
     .sh__hint {
       margin: 0;
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .sh__err {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
   `,

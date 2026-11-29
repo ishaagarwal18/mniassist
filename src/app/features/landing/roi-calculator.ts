@@ -260,6 +260,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
     </ar-public-frame>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: block;
       width: 100%;
@@ -304,7 +305,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       background: var(--ar-blue-100);
       border: 1px solid rgba(37, 99, 235, 0.25);
       color: #2563EB;
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -336,7 +337,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       margin: 0;
       max-width: 68ch;
       color: #475569;
-      font-size: 16px;
+      font-size: var(--ar-fs-lg);
       line-height: 1.6;
     }
 
@@ -349,7 +350,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       margin-top: 24px;
     }
 
-    @media (max-width: 860px) {
+    @include bp.tablet {
       .roi-grid {
         grid-template-columns: 1fr;
       }
@@ -384,7 +385,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
 
     .roi-card__title {
       margin: 0;
-      font-size: 19px;
+      font-size: var(--ar-fs-xl);
       font-weight: 700;
       color: #0F172A;
     }
@@ -405,7 +406,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       font-weight: 600;
       color: #334155;
     }
@@ -423,7 +424,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-300);
       border-radius: 8px;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       font-family: inherit;
       color: #0F172A;
       box-sizing: border-box;
@@ -490,7 +491,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
 
     .roi-result-banner__label {
       margin: 0;
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -506,7 +507,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
     }
 
     .roi-result-banner__type {
-      font-size: 20px;
+      font-size: var(--ar-fs-xl);
       font-weight: 700;
       color: #0F172A;
     }
@@ -519,7 +520,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
     }
 
     .roi-result-banner__period {
-      font-size: 15px;
+      font-size: var(--ar-fs-lg);
       font-weight: 500;
       color: #64748B;
     }
@@ -533,7 +534,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       background: #FFFFFF;
       border: 1px solid rgba(22, 163, 74, 0.25);
       color: #15803D;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       font-weight: 700;
       margin-top: 4px;
     }
@@ -553,7 +554,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
     .roi-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
     }
 
     .roi-table th,
@@ -592,7 +593,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
 
     .roi-note-box__text {
       margin: 0;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       line-height: 1.55;
       color: #1E3A8A;
     }
@@ -628,14 +629,14 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
 
     .roi-empty-state__title {
       margin: 0;
-      font-size: 16px;
+      font-size: var(--ar-fs-lg);
       font-weight: 700;
       color: #0F172A;
     }
 
     .roi-empty-state__text {
       margin: 0;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       line-height: 1.55;
       color: #64748B;
       max-width: 32ch;
@@ -657,7 +658,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       height: 42px;
       padding: 0 20px;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -698,7 +699,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       transform: translateY(-2px);
     }
 
-    @media (max-width: 640px) {
+    @include bp.small {
       .roi-hero__title {
         font-size: 28px;
       }

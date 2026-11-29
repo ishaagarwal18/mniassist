@@ -64,6 +64,7 @@ import { ArIcon } from '../../ui';
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: block;
     }
@@ -78,7 +79,7 @@ import { ArIcon } from '../../ui';
       align-items: center;
       gap: 6px;
       margin: 0 0 14px;
-      font: 600 11.5px var(--ar-font-mono);
+      font: 600 var(--ar-fs-xs) var(--ar-font-mono);
       letter-spacing: 0.08em;
       text-transform: uppercase;
       color: #0a776f;
@@ -93,7 +94,7 @@ import { ArIcon } from '../../ui';
     .ai__lede {
       margin: 14px 0 0;
       max-width: 52ch;
-      font-size: 15px;
+      font-size: var(--ar-fs-lg);
       line-height: 1.6;
       color: #475467;
     }
@@ -103,7 +104,7 @@ import { ArIcon } from '../../ui';
       margin: 24px 0 0;
       padding: 0;
       list-style: none;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       line-height: 1.5;
       color: #475467;
     }
@@ -137,7 +138,7 @@ import { ArIcon } from '../../ui';
       box-shadow:
         0 28px 68px -14px rgba(15, 23, 42, 0.09),
         0 12px 28px -8px rgba(15, 23, 42, 0.04);
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       line-height: 1.5;
       color: #17202a;
       transition:
@@ -171,7 +172,7 @@ import { ArIcon } from '../../ui';
     }
     .demo__head small {
       display: block;
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       color: #5f6b7c;
     }
     .demo__avatar {
@@ -183,7 +184,7 @@ import { ArIcon } from '../../ui';
       background: #ebf2ff;
       color: #0e47b8;
       font-weight: 700;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .demo__summary {
       padding: 10px 12px;
@@ -200,7 +201,7 @@ import { ArIcon } from '../../ui';
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font: 600 11px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: #0a776f;
     }
     .demo__msg {
@@ -221,21 +222,21 @@ import { ArIcon } from '../../ui';
       border: 1px solid #a6ebe4;
       border-radius: 8px;
       background: #f3fcfb;
-      font: 400 12.5px/1.45 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
       color: #17202a;
       cursor: default;
     }
     figcaption {
-      font: 400 11px var(--ar-font-mono);
+      font: 400 var(--ar-fs-xs) var(--ar-font-mono);
       color: #5f6b7c;
     }
-    @media (max-width: 960px) {
+    @include bp.tablet {
       .ai {
         grid-template-columns: minmax(0, 1fr);
         gap: 32px;
       }
     }
-    @media (max-width: 480px) {
+    @include bp.phone {
       .demo {
         padding: 12px;
       }

@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 // Shared layout for the plain set-up pages (social channels, SMS, A/B test, number health, support sign-in…).
 :host {
   display: flex;
@@ -25,13 +26,13 @@
 
 .wp__title {
   margin: 0 0 4px;
-  font: 600 15px var(--ar-font-sans);
+  font: 600 var(--ar-fs-lg) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 
 .wp__muted {
   margin: 0 0 12px;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-ink-500);
 }
 
@@ -52,7 +53,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-ink-700);
 }
 
@@ -93,19 +94,19 @@
 
 .wp__sub {
   display: block;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   color: var(--ar-ink-500);
 }
 
 .wp__error {
   margin: 8px 0 0;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-red-600);
 }
 
 .wp__empty {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-ink-500);
 }
 
@@ -119,7 +120,7 @@
 .wp__table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
 }
 
 .wp__table th,
@@ -135,7 +136,7 @@
   border-top: 0;
 }
 
-@media (max-width: 640px) {
+@include bp.small {
   .wp {
     padding: 14px 16px 24px;
   }

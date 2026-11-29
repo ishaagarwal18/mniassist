@@ -22,7 +22,7 @@
   padding: 6px 10px;
   border: 0;
   background: none;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   text-align: left;
   cursor: pointer;
 }
@@ -31,7 +31,7 @@
 }
 .as__muted {
   color: var(--ar-ink-400);
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .as__none {
   margin: 4px 0 0;

@@ -453,6 +453,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
     </ng-template>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: block;
       min-height: 100vh;
@@ -468,7 +469,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       --rp-bad: var(--ar-red-600);
       color: var(--rp-ink);
       font:
-        400 15px/1.5 system-ui,
+        400 var(--ar-fs-lg)/1.5 system-ui,
         -apple-system,
         'Segoe UI',
         Roboto,
@@ -499,7 +500,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
     }
     .rp__eyebrow {
       margin: 0;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -518,7 +519,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
     }
     h2 {
       margin: 0;
-      font-size: 16px;
+      font-size: var(--ar-fs-lg);
       display: flex;
       gap: 8px;
       align-items: baseline;
@@ -531,15 +532,15 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       color: var(--rp-soft);
     }
     .rp__small {
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
     }
     .rp__site {
       margin-top: -6px;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
     }
     .rp__mono {
       font-family: ui-monospace, Consolas, monospace;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
     }
     .rp__note {
       text-align: center;
@@ -605,7 +606,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       background: none;
       padding: 0;
       font: inherit;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       color: var(--rp-accent);
       text-decoration: underline;
       cursor: pointer;
@@ -628,7 +629,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       box-sizing: border-box;
     }
     label {
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       font-weight: 500;
     }
     .rp__code {
@@ -661,7 +662,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       display: flex;
       gap: 10px;
       flex-wrap: wrap;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       color: var(--rp-soft);
     }
     .rp__due {
@@ -684,7 +685,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       gap: 4px;
     }
     .rp__price {
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       font-variant-numeric: tabular-nums;
     }
     .rp__qty input {
@@ -705,7 +706,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
     }
     .rp__lines li {
       display: flex;
@@ -722,7 +723,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       grid-template-columns: 1fr auto;
       gap: 2px 16px;
       margin: 4px 0;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
     }
     .rp__totals dd {
       margin: 0;

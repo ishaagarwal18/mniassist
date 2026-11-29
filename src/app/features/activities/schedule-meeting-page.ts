@@ -69,7 +69,7 @@ import { ArIcon } from '../../ui';
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       font-weight: 600;
       color: var(--ar-ink-600, #475569);
       text-decoration: none;
@@ -115,7 +115,7 @@ import { ArIcon } from '../../ui';
 
     .smp-desc {
       margin: 0;
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
       color: var(--ar-ink-500, #64748b);
       line-height: 1.45;
     }

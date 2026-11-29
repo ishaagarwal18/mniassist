@@ -125,7 +125,7 @@ export class VoiceComplianceService {
     }
     .card__h {
       margin: 0 0 12px;
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       letter-spacing: 0.03em;
       text-transform: uppercase;
@@ -140,7 +140,7 @@ export class VoiceComplianceService {
       display: inline-flex;
       gap: 8px;
       align-items: center;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       padding-bottom: 6px;
     }
     .ac__text {
@@ -152,13 +152,13 @@ export class VoiceComplianceService {
       padding-left: 18px;
       display: grid;
       gap: 6px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .ac__note,
     .ac__err {
       margin: 8px 0 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
     }
   `,
 })

@@ -114,12 +114,12 @@ import { place, title } from './network-logic';
     .rl__facts,
     .rl__hint {
       margin: 0;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-600, #475467);
     }
     .rl__hint {
       color: var(--ar-ink-500);
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
     }
     .rl__list {
       border: 1px solid var(--ar-line-200);
@@ -131,7 +131,7 @@ import { place, title } from './network-logic';
       gap: 6px;
     }
     .rl__list legend {
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       padding: 0 4px;
     }
@@ -140,13 +140,13 @@ import { place, title } from './network-logic';
       display: flex;
       gap: 8px;
       align-items: flex-start;
-      font: 400 13px/1.45 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
     }
     .rl__opt small,
     .rl__consent small {
       display: block;
       color: var(--ar-ink-500);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .rl__opt input,
     .rl__consent input {
@@ -154,7 +154,7 @@ import { place, title } from './network-logic';
     }
     .rl__err {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
   `,

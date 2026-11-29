@@ -118,10 +118,10 @@ import {
       border: 1px solid var(--ar-line-200);
       border-radius: 999px;
       background: var(--ar-bg-50);
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .al__kind {
-      font: 600 10.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.03em;
       color: var(--ar-ink-400);
@@ -142,7 +142,7 @@ import {
       background: none;
       cursor: pointer;
       color: var(--ar-ink-400);
-      font-size: 15px;
+      font-size: var(--ar-fs-lg);
       line-height: 1;
       padding: 0 4px;
     }
@@ -178,7 +178,7 @@ import {
       border: 0;
       cursor: pointer;
       border-radius: var(--ar-radius-control);
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
     }
     .al__opt:hover,
@@ -189,7 +189,7 @@ import {
     .al__note {
       margin: 0;
       padding: 8px;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
   `,

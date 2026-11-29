@@ -40,6 +40,7 @@ import { ArIcon } from '../../ui';
     </figure>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: block;
       min-width: 0;
@@ -84,7 +85,7 @@ import { ArIcon } from '../../ui';
       padding: 12px 14px;
       background: var(--ar-white);
       border-bottom: 1px solid var(--ar-line-200);
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
     }
     .chat__who {
       flex: 1;
@@ -92,7 +93,7 @@ import { ArIcon } from '../../ui';
     }
     .chat__who small {
       display: block;
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-400);
     }
     .chat__avatar {
@@ -105,7 +106,7 @@ import { ArIcon } from '../../ui';
       background: var(--ar-blue-100);
       color: var(--ar-blue-700);
       font-weight: 700;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .chat__ctx {
       flex: none;
@@ -114,7 +115,7 @@ import { ArIcon } from '../../ui';
       border-radius: 999px;
       background: var(--ar-green-100);
       color: var(--ar-green-600);
-      font: 500 11px var(--ar-font-mono);
+      font: 500 var(--ar-fs-xs) var(--ar-font-mono);
     }
     .chat__body {
       display: flex;
@@ -127,7 +128,7 @@ import { ArIcon } from '../../ui';
       max-width: 88%;
       padding: 8px 10px;
       border-radius: var(--ar-radius-inset);
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       line-height: 1.5;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
@@ -140,7 +141,7 @@ import { ArIcon } from '../../ui';
     .msg__meta {
       display: block;
       text-align: right;
-      font-size: 10.5px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-400);
     }
     .ai {
@@ -151,7 +152,7 @@ import { ArIcon } from '../../ui';
       border-left: 3px solid var(--ar-ai-500);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-ai-100);
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       line-height: 1.5;
       box-shadow: 0 0 14px rgba(0, 184, 169, 0.22), inset 0 0 8px rgba(0, 184, 169, 0.05);
       animation: tealGlowPulse 4s ease-in-out infinite alternate;
@@ -180,12 +181,12 @@ import { ArIcon } from '../../ui';
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font: 600 11px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ai-700);
     }
     figcaption {
       padding: 0 14px 10px;
-      font: 400 11px var(--ar-font-mono);
+      font: 400 var(--ar-fs-xs) var(--ar-font-mono);
       color: var(--ar-ink-400);
     }
     @media (max-width: 420px) {
@@ -194,12 +195,12 @@ import { ArIcon } from '../../ui';
         gap: 8px;
       }
       .chat__ctx {
-        font-size: 10px;
+        font-size: var(--ar-fs-xs);
         padding: 2px 6px;
       }
       .msg {
         max-width: 95%;
-        font-size: 12.5px;
+        font-size: var(--ar-fs-sm);
       }
     }
   `,

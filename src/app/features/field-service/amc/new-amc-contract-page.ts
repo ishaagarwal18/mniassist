@@ -221,6 +221,7 @@ const localToday = () => addToDate(new Date().toLocaleDateString('en-CA'), 0);
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .na {
       flex: 1;
       min-height: 0;
@@ -263,7 +264,7 @@ const localToday = () => addToDate(new Date().toLocaleDateString('en-CA'), 0);
       align-items: center;
       gap: 8px;
       margin-top: 14px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
       cursor: pointer;
     }
@@ -281,19 +282,19 @@ const localToday = () => addToDate(new Date().toLocaleDateString('en-CA'), 0);
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-bad-600);
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .na__actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
     }
-    @media (max-width: 760px) {
+    @include bp.small {
       .na__grid--3 {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
-    @media (max-width: 560px) {
+    @include bp.phone {
       .na {
         padding: 14px 16px 24px;
       }

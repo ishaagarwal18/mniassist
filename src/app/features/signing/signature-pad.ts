@@ -67,7 +67,7 @@ const HEIGHT = 200;
       pointer-events: none;
       color: #8a94a3;
       font:
-        400 13px system-ui,
+        400 var(--ar-fs-sm) system-ui,
         sans-serif;
     }
     .pad__clear {
@@ -77,7 +77,7 @@ const HEIGHT = 200;
       border: 0;
       cursor: pointer;
       font:
-        500 12px system-ui,
+        500 var(--ar-fs-xs) system-ui,
         sans-serif;
       color: var(--sg-accent, var(--ar-blue-600));
       text-decoration: underline;

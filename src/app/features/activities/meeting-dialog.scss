@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 /* Meeting Dialog & Page Component Styling */
 :host {
   display: block;
@@ -60,7 +61,7 @@
 
   &__title {
     margin: 0;
-    font-size: 14.5px;
+    font-size: var(--ar-fs-md);
     font-weight: 700;
     color: var(--ar-ink-950, #0f172a);
     line-height: 1.25;
@@ -68,12 +69,12 @@
 
   &__sub {
     margin: 0;
-    font-size: 12px;
+    font-size: var(--ar-fs-xs);
     color: var(--ar-ink-500, #64748b);
   }
 
   &__badge {
-    font-size: 11.5px;
+    font-size: var(--ar-fs-xs);
     font-weight: 600;
     color: var(--ar-primary, #2563eb);
     background: var(--ar-blue-50, #eff6ff);
@@ -90,7 +91,7 @@
   gap: 14px;
 }
 
-@media (max-width: 640px) {
+@include bp.small {
   .mt-grid-2 {
     grid-template-columns: 1fr;
   }
@@ -115,7 +116,7 @@
   }
 
   &__label {
-    font-size: 12px;
+    font-size: var(--ar-fs-xs);
     font-weight: 600;
     color: var(--ar-ink-700, #334155);
     text-transform: uppercase;
@@ -133,7 +134,7 @@
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    font-size: 12px;
+    font-size: var(--ar-fs-xs);
     font-weight: 500;
     background: var(--ar-white, #ffffff);
     border: 1px solid var(--ar-line-300, #cbd5e1);
@@ -152,7 +153,7 @@
 
   &__note {
     margin: 0;
-    font-size: 11.5px;
+    font-size: var(--ar-fs-xs);
     color: var(--ar-ink-500, #64748b);
     line-height: 1.4;
   }
@@ -181,7 +182,7 @@
   color: var(--ar-primary, #1e40af);
   padding: 3px 8px 3px 6px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   font-weight: 500;
 
   &__avatar {
@@ -190,7 +191,7 @@
     border-radius: 50%;
     background: var(--ar-primary, #2563eb);
     color: var(--ar-white, #ffffff);
-    font-size: 10px;
+    font-size: var(--ar-fs-xs);
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -198,7 +199,7 @@
   }
 
   &__you {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     color: var(--ar-ink-500, #64748b);
     font-style: normal;
   }
@@ -208,7 +209,7 @@
     background: transparent;
     color: var(--ar-primary, #1e40af);
     cursor: pointer;
-    font-size: 14px;
+    font-size: var(--ar-fs-md);
     line-height: 1;
     padding: 0 2px;
     font-weight: 700;
@@ -275,7 +276,7 @@
     border-radius: 50%;
     background: var(--ar-bg-100, #f1f5f9);
     color: var(--ar-ink-700, #334155);
-    font-size: 10.5px;
+    font-size: var(--ar-fs-xs);
     font-weight: 700;
     display: flex;
     align-items: center;
@@ -283,13 +284,13 @@
   }
 
   &__name {
-    font-size: 13px;
+    font-size: var(--ar-fs-sm);
     font-weight: 500;
     color: var(--ar-ink-900, #0f172a);
   }
 
   &__email {
-    font-size: 11.5px;
+    font-size: var(--ar-fs-xs);
     color: var(--ar-ink-400, #94a3b8);
   }
 }
@@ -319,7 +320,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  font-size: 16px;
+  font-size: var(--ar-fs-lg);
   line-height: 1;
   transition: all 0.15s ease;
 
@@ -337,7 +338,7 @@
   gap: 6px;
   background: transparent;
   border: none;
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   font-weight: 600;
   color: var(--ar-primary, #2563eb);
   cursor: pointer;
@@ -357,7 +358,7 @@
   background: var(--ar-amber-50, #fffbeb);
   border: 1px solid var(--ar-amber-200, #fef3c7);
   color: var(--ar-amber-800, #92400e);
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   display: flex;
   flex-direction: column;
   gap: 4px;
@@ -365,7 +366,7 @@
   ul {
     margin: 4px 0 0;
     padding-left: 18px;
-    font-size: 12.5px;
+    font-size: var(--ar-fs-sm);
   }
 }
 
@@ -388,7 +389,7 @@
   border: 1px solid var(--ar-line-200, #e2e8f0);
   border-radius: 20px;
   cursor: pointer;
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-800, #1e293b);
   transition: all 0.15s ease;
 
@@ -405,7 +406,7 @@
   display: flex;
   gap: 8px;
   align-items: center;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-800, #1e293b);
   cursor: pointer;
   margin-top: 4px;
@@ -424,7 +425,7 @@
   background: var(--ar-red-100, #fee2e2);
   border: 1px solid var(--ar-red-200, #fca5a5);
   color: var(--ar-red-600, #dc2626);
-  font: 500 13px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
 }
 
 /* Sticky Footer Actions */
@@ -455,7 +456,7 @@
   align-items: center;
   gap: 8px 16px;
   margin-top: 8px;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
 }
 
 .mt-slot-opt {

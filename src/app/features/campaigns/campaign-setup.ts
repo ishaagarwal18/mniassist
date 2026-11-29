@@ -136,7 +136,7 @@ import { SmsChannelService } from '../../proxy/sms/sms-channel.service';
       display: flex;
       gap: 8px;
       align-items: center;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     section {
       display: grid;

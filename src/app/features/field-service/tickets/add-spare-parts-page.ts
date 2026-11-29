@@ -177,6 +177,7 @@ interface SpareLineItem {
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .sp {
       flex: 1;
       min-height: 0;
@@ -367,7 +368,7 @@ interface SpareLineItem {
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-bad-600);
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .sp__actions {
       display: flex;
@@ -375,7 +376,7 @@ interface SpareLineItem {
       gap: 8px;
       padding-top: 8px;
     }
-    @media (max-width: 900px) {
+    @include bp.tablet {
       .sp__layout {
         grid-template-columns: minmax(0, 1fr);
       }

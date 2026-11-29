@@ -219,6 +219,7 @@ const plusDaysLocal = (days: number) =>
   `,
   styles: [
     `
+      @use 'breakpoints' as bp;
       :host {
         display: block;
         padding-bottom: 3rem;
@@ -296,7 +297,7 @@ const plusDaysLocal = (days: number) =>
         gap: 1.25rem;
         padding: 0.5rem 0;
 
-        @media (max-width: 768px) {
+        @include bp.small {
           grid-template-columns: 1fr;
         }
       }

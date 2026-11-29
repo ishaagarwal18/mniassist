@@ -328,6 +328,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
   `,
   styles: [
     `
+      @use 'breakpoints' as bp;
       .page-container {
         padding: 1.5rem 2rem 3rem;
         max-width: 1300px;
@@ -336,7 +337,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       .loading-state,
       .empty-hint {
         color: var(--ar-ink-500);
-        font: 400 13px var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans);
         margin: 1rem 0;
       }
       .ticket-layout {
@@ -367,7 +368,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
         color: var(--ar-primary-600);
       }
       .ticket-due {
-        font: 500 12px var(--ar-font-sans);
+        font: 500 var(--ar-fs-xs) var(--ar-font-sans);
         color: var(--ar-ink-500);
       }
       .ticket-due--bad {
@@ -386,7 +387,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
         gap: 1.25rem;
         padding-bottom: 0.75rem;
         border-bottom: 1px solid var(--ar-line-200);
-        font-size: 13px;
+        font-size: var(--ar-fs-sm);
         color: var(--ar-ink-700);
       }
       .meta-label {
@@ -398,13 +399,13 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       }
       .desc-heading {
         margin: 0 0 0.5rem;
-        font-size: 13px;
+        font-size: var(--ar-fs-sm);
         font-weight: 600;
         color: var(--ar-ink-700);
       }
       .desc-body {
         margin: 0;
-        font-size: 13.5px;
+        font-size: var(--ar-fs-md);
         line-height: 1.6;
         color: var(--ar-ink-800);
         white-space: pre-wrap;
@@ -438,16 +439,16 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        font-size: 13px;
+        font-size: var(--ar-fs-sm);
         color: var(--ar-ink-800);
       }
       .thread-time {
-        font-size: 11.5px;
+        font-size: var(--ar-fs-xs);
         color: var(--ar-ink-400);
       }
       .thread-body {
         margin: 0;
-        font-size: 13px;
+        font-size: var(--ar-fs-sm);
         line-height: 1.5;
         color: var(--ar-ink-900);
         white-space: pre-wrap;
@@ -472,7 +473,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
         background: var(--ar-white);
         border: 0;
         cursor: pointer;
-        font: 500 12.5px var(--ar-font-sans);
+        font: 500 var(--ar-fs-sm) var(--ar-font-sans);
         color: var(--ar-ink-600);
       }
       .composer-tabs button.active {
@@ -485,12 +486,12 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       }
       .composer-hint {
         margin: 0;
-        font-size: 12px;
+        font-size: var(--ar-fs-xs);
         color: var(--ar-ink-500);
       }
       .composer-textarea {
         resize: vertical;
-        font-size: 13px;
+        font-size: var(--ar-fs-sm);
       }
       .composer-actions {
         display: flex;
@@ -525,12 +526,12 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
         border: 1px solid var(--ar-line-200);
         border-radius: var(--ar-radius-control);
         cursor: pointer;
-        font: 600 12px var(--ar-font-sans);
+        font: 600 var(--ar-fs-xs) var(--ar-font-sans);
         color: var(--ar-amber-600);
       }
       .rated-text {
         margin: 0;
-        font-size: 14px;
+        font-size: var(--ar-fs-md);
         font-weight: 600;
         color: var(--ar-ink-800);
       }
@@ -540,9 +541,9 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
         border-radius: var(--ar-radius-control);
         background: var(--ar-red-100);
         color: var(--ar-red-600);
-        font: 500 12px var(--ar-font-sans);
+        font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       }
-      @media (max-width: 900px) {
+      @include bp.tablet {
         .ticket-layout {
           grid-template-columns: 1fr;
         }

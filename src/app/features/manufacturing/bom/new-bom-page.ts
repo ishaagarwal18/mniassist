@@ -439,7 +439,7 @@ import { ArButton, ArCard } from '../../../ui';
         display: block;
         margin-top: 4px;
         min-width: 140px;
-        font-size: 12px;
+        font-size: var(--ar-fs-xs);
       }
     `,
   ],

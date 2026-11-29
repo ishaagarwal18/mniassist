@@ -366,7 +366,7 @@ import {
       align-items: center;
       gap: 8px;
       margin: 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .ar__text {
@@ -406,7 +406,7 @@ import {
     }
     .ar__to,
     .ar__closed {
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .ar__hol {
@@ -434,7 +434,7 @@ import {
     }
     .ar__muted {
       margin: 8px 0 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .fld {
@@ -443,21 +443,21 @@ import {
     .fld__k {
       display: block;
       margin-bottom: 4px;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .chk {
       display: flex;
       align-items: center;
       gap: 7px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .link {
       border: 0;
       background: none;
       cursor: pointer;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
     }
     .link--danger {

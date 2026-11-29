@@ -167,6 +167,7 @@ function totals(items: readonly CampaignResultDto[]): Totals {
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -199,7 +200,7 @@ function totals(items: readonly CampaignResultDto[]): Totals {
     }
     .cr__note {
       margin: 10px 0 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .cr__link {
@@ -220,7 +221,7 @@ function totals(items: readonly CampaignResultDto[]): Totals {
       grid-template-columns: 110px 1fr 90px 56px;
       align-items: center;
       gap: 10px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .funnel__label {
       color: var(--ar-ink-700);
@@ -246,7 +247,7 @@ function totals(items: readonly CampaignResultDto[]): Totals {
       text-align: right;
       color: var(--ar-ink-500);
     }
-    @media (max-width: 600px) {
+    @include bp.phone {
       .cr {
         padding: 14px 16px 24px;
       }

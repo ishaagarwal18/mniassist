@@ -124,6 +124,7 @@ import { ArButton, ArCard } from '../../../ui';
   `,
   styles: [
     `
+      @use 'breakpoints' as bp;
       .page-container {
         padding: 1.5rem 2rem 3rem;
         max-width: 800px;
@@ -138,7 +139,7 @@ import { ArButton, ArCard } from '../../../ui';
         border-radius: var(--ar-radius-md);
         margin-bottom: 1.5rem;
       }
-      @media (max-width: 640px) {
+      @include bp.small {
         .contract-banner { grid-template-columns: minmax(0, 1fr); }
       }
       .banner-label {
@@ -159,7 +160,7 @@ import { ArButton, ArCard } from '../../../ui';
         grid-template-columns: 1fr 1fr;
         gap: 1rem;
       }
-      @media (max-width: 640px) {
+      @include bp.small {
         .form-grid { grid-template-columns: minmax(0, 1fr); }
       }
       .form-group {

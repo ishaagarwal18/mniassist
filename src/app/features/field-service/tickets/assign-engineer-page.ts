@@ -92,6 +92,7 @@ import { ArButton, ArCard } from '../../../ui';
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .ae {
       flex: 1;
       min-height: 0;
@@ -151,14 +152,14 @@ import { ArButton, ArCard } from '../../../ui';
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-bad-600);
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .ae__actions {
       display: flex;
       justify-content: flex-end;
       gap: 8px;
     }
-    @media (max-width: 640px) {
+    @include bp.small {
       .ae {
         padding: 14px 16px 24px;
       }

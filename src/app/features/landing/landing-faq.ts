@@ -54,6 +54,7 @@ import { RouterLink } from '@angular/router';
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: block;
     }
@@ -72,7 +73,7 @@ import { RouterLink } from '@angular/router';
       border-radius: 999px;
       background: #ebf2ff;
       color: #1258e0;
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       letter-spacing: 0.08em;
       text-transform: uppercase;
     }
@@ -91,7 +92,7 @@ import { RouterLink } from '@angular/router';
     .faq__lede {
       margin: 0;
       max-width: 60ch;
-      font-size: 16px;
+      font-size: var(--ar-fs-lg);
       line-height: 1.6;
       color: #475467;
     }
@@ -118,11 +119,11 @@ import { RouterLink } from '@angular/router';
       border-radius: 12px;
       background: linear-gradient(135deg, #1769ff, #0ea5a4);
       color: #fff;
-      font: 700 18px var(--ar-font-sans);
+      font: 700 var(--ar-fs-xl) var(--ar-font-sans);
     }
     .faq__card strong {
       display: block;
-      font: 600 15px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       color: #0b1220;
     }
     .faq__card-text {
@@ -131,7 +132,7 @@ import { RouterLink } from '@angular/router';
     }
     .faq__card p {
       margin: 2px 0 0;
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
       line-height: 1.55;
       color: #475467;
     }
@@ -149,7 +150,7 @@ import { RouterLink } from '@angular/router';
       border-radius: 999px;
       background: #1769ff;
       color: #fff;
-      font: 600 14px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       text-decoration: none;
       transition: transform 200ms ease, background 200ms ease;
     }
@@ -212,7 +213,7 @@ import { RouterLink } from '@angular/router';
       background: none;
       cursor: pointer;
       text-align: left;
-      font: 600 16px/1.4 var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg)/1.4 var(--ar-font-sans);
       color: #0b1220;
       border-radius: 18px;
     }
@@ -222,7 +223,7 @@ import { RouterLink } from '@angular/router';
     }
     .faq__n {
       flex: none;
-      font: 600 12px var(--ar-font-mono, ui-monospace, monospace);
+      font: 600 var(--ar-fs-xs) var(--ar-font-mono, ui-monospace, monospace);
       color: #98a2b3;
       transition: color 240ms ease;
     }
@@ -285,27 +286,27 @@ import { RouterLink } from '@angular/router';
       margin: 0;
       padding: 0 22px 22px 58px;
       max-width: 68ch;
-      font-size: 15px;
+      font-size: var(--ar-fs-lg);
       line-height: 1.7;
       color: #475467;
     }
-    @media (max-width: 900px) {
+    @include bp.tablet {
       .faq__list {
         grid-template-columns: 1fr;
       }
     }
-    @media (max-width: 640px) {
+    @include bp.small {
       .faq__head {
         margin-bottom: 28px;
       }
       .faq__q {
         padding: 16px 16px;
         gap: 12px;
-        font-size: 15px;
+        font-size: var(--ar-fs-lg);
       }
       .faq__a p {
         padding: 0 16px 18px;
-        font-size: 14.5px;
+        font-size: var(--ar-fs-md);
       }
       .faq__card {
         flex-direction: column;

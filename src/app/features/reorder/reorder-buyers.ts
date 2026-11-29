@@ -37,6 +37,7 @@ interface CreditForm {
   imports: [ArButton, ArIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: block;
       animation: bcFadeIn 0.25s ease-out;

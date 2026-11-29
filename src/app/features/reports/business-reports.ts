@@ -564,11 +564,11 @@ type Tab = (typeof TABS)[number];
     }
     .br__note {
       margin: 6px 0 0;
-      font: 400 12px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .br__link {
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-primary);
       text-decoration: none;
     }
@@ -587,7 +587,7 @@ type Tab = (typeof TABS)[number];
       grid-template-columns: 30px 1fr;
       gap: 4px 10px;
       align-items: center;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .abc__bar,
@@ -609,7 +609,7 @@ type Tab = (typeof TABS)[number];
       width: 24px;
       height: 24px;
       border-radius: 6px;
-      font: 700 12px var(--ar-font-sans);
+      font: 700 var(--ar-fs-xs) var(--ar-font-sans);
       color: #fff;
       background: var(--ar-ink-400);
     }
@@ -624,7 +624,7 @@ type Tab = (typeof TABS)[number];
       grid-template-columns: 110px 1fr 100px 60px;
       gap: 10px;
       align-items: center;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .age__bar {

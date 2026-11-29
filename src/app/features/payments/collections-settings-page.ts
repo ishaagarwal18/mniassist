@@ -121,6 +121,7 @@ import { ArSelect } from '../../ui/select';
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -134,20 +135,20 @@ import { ArSelect } from '../../ui/select';
     }
     .cl__hint {
       margin: 0;
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
       max-width: 75ch;
     }
     .cl__err {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
     .cl__check {
       display: flex;
       gap: 8px;
       align-items: center;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .cl__check--off {
       color: var(--ar-ink-500);
@@ -155,7 +156,7 @@ import { ArSelect } from '../../ui/select';
     .cl__hint a {
       color: var(--ar-blue-600);
     }
-    @media (max-width: 560px) {
+    @include bp.phone {
       .cs {
         padding-inline: 12px;
       }

@@ -57,7 +57,7 @@ import { ArRouteLeadDialog } from './route-lead-dialog';
     }
     .en__t {
       margin: 0;
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -68,16 +68,16 @@ import { ArRouteLeadDialog } from './route-lead-dialog';
       gap: 8px;
       align-items: center;
       flex-wrap: wrap;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .en__row small,
     .en__hint {
       color: var(--ar-ink-500);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       margin: 0;
     }
     .en__row a {
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-700, #0f766e);
     }
   `,

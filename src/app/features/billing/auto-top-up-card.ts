@@ -58,7 +58,7 @@ export function autoTopUpProblem(
       background: var(--ar-bg-50);
     }
     .atu__card strong {
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .atu__grow {

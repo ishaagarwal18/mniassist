@@ -95,7 +95,7 @@ type Mode = 'confirm' | 'unsubscribe';
     p {
       margin: 0;
       max-width: 42ch;
-      font-size: 15px;
+      font-size: var(--ar-fs-lg);
       line-height: 1.65;
       color: #475467;
     }
@@ -138,7 +138,7 @@ type Mode = 'confirm' | 'unsubscribe';
       border-radius: 999px;
       background: #1769ff;
       color: #fff;
-      font: 600 14.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       text-decoration: none;
     }
     .nlp__btn:hover {

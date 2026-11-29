@@ -204,9 +204,10 @@ import { ServiceTicketGateway } from './ticket-gateway';
     </ar-dialog>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .ts__hint {
       margin: 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .ts__section {
@@ -216,7 +217,7 @@ import { ServiceTicketGateway } from './ticket-gateway';
     }
     .ts__h {
       margin: 0;
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .ts__grid {
@@ -228,7 +229,7 @@ import { ServiceTicketGateway } from './ticket-gateway';
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
       cursor: pointer;
     }
@@ -251,7 +252,7 @@ import { ServiceTicketGateway } from './ticket-gateway';
       border-radius: var(--ar-radius-control);
       background: var(--ar-teal-100);
       color: var(--ar-teal-700);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     }
     .ts__err {
       margin: 0;
@@ -259,10 +260,10 @@ import { ServiceTicketGateway } from './ticket-gateway';
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     }
 
-    @media (max-width: 480px) {
+    @include bp.phone {
       .ts__grid {
         grid-template-columns: repeat(2, 1fr);
       }

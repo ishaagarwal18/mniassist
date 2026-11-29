@@ -178,6 +178,7 @@ export const REPORT_GROUPS: readonly ReportGroup[] = [
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -195,7 +196,7 @@ export const REPORT_GROUPS: readonly ReportGroup[] = [
     }
     .rh__h {
       margin: 0 0 10px;
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       letter-spacing: 0.03em;
       text-transform: uppercase;
       color: var(--ar-ink-500);
@@ -238,18 +239,18 @@ export const REPORT_GROUPS: readonly ReportGroup[] = [
       min-width: 0;
     }
     .rh__title {
-      font: 600 13.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .rh__desc {
-      font: 400 12px/1.45 var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs)/1.45 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .rh__empty {
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
-    @media (max-width: 600px) {
+    @include bp.phone {
       .rh {
         padding: 14px 16px 24px;
       }

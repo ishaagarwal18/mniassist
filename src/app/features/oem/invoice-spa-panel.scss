@@ -10,24 +10,24 @@
 }
 .spa__head h2 {
   margin: 0;
-  font: 600 14px var(--ar-font-sans);
+  font: 600 var(--ar-fs-md) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .spa__head p {
   margin: 2px 0 0;
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .spa__table {
   width: 100%;
   border-collapse: collapse;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .spa__table th {
   text-align: left;
   padding: 6px 8px;
   border-bottom: 1px solid var(--ar-line-200);
-  font: 600 11px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 .spa__table td {
@@ -41,11 +41,11 @@
 }
 .spa__muted {
   color: var(--ar-ink-400);
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .spa__bad {
   color: var(--ar-red-600);
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .spa__card--warn {
   border-color: var(--ar-amber-600);

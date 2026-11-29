@@ -96,7 +96,7 @@ class StepEmbedding implements ArEmbeddedPage {
     .wait {
       margin: 0;
       padding: 18px 4px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
   `,

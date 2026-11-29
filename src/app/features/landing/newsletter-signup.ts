@@ -65,6 +65,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: block;
     }
@@ -86,7 +87,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     }
     .nl__sub {
       margin: 6px 0 0;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       line-height: 1.6;
       color: #b4c0d6;
     }
@@ -115,7 +116,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       border: 0;
       outline: none;
       background: none;
-      font: 400 15px var(--ar-font-sans);
+      font: 400 var(--ar-fs-lg) var(--ar-font-sans);
       color: #fff;
     }
     .nl__input::placeholder {
@@ -129,7 +130,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       border-radius: 999px;
       background: #fff;
       color: #070d1c;
-      font: 600 14.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       cursor: pointer;
       transition: transform 200ms ease, box-shadow 200ms ease;
     }
@@ -150,7 +151,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       align-items: flex-start;
       gap: 10px;
       padding: 0 6px;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       line-height: 1.5;
       color: #98a6bf;
       cursor: pointer;
@@ -169,7 +170,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       margin: 0;
       min-height: 0;
       padding: 0 6px;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: #fda29b;
     }
     .nl__error:empty {
@@ -184,7 +185,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       border-radius: 16px;
       background: rgba(34, 197, 94, 0.12);
       border: 1px solid rgba(34, 197, 94, 0.3);
-      font-size: 14.5px;
+      font-size: var(--ar-fs-md);
       line-height: 1.5;
       color: #d1fadf;
     }
@@ -210,7 +211,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       clip: rect(0 0 0 0);
       white-space: nowrap;
     }
-    @media (max-width: 860px) {
+    @include bp.tablet {
       .nl {
         grid-template-columns: 1fr;
         padding: 24px 20px;

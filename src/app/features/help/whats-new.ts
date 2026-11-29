@@ -256,6 +256,7 @@ export const RELEASES: Release[] = [
     </main>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     /* The shell is one screen tall; this page scrolls inside it. */
     :host {
       display: flex;
@@ -285,11 +286,11 @@ export const RELEASES: Release[] = [
     .wn__date {
       margin: 0;
       color: var(--ar-ink-500);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     h2 {
       margin: 4px 0 10px;
-      font: 600 16px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
     }
     ul {
       margin: 0;
@@ -302,10 +303,10 @@ export const RELEASES: Release[] = [
     }
     li a {
       margin-left: 6px;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       white-space: nowrap;
     }
-    @media (max-width: 600px) {
+    @include bp.phone {
       .wn {
         gap: 14px;
         padding: 12px 12px 24px;
@@ -314,10 +315,10 @@ export const RELEASES: Release[] = [
         padding: 12px 14px;
       }
       h2 {
-        font-size: 15px;
+        font-size: var(--ar-fs-lg);
       }
       li {
-        font-size: 13.5px;
+        font-size: var(--ar-fs-md);
       }
     }
   `,

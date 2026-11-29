@@ -41,7 +41,7 @@ const PAGE = 50;
     .cr__table {
       width: 100%;
       border-collapse: collapse;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .cr__table th,
     .cr__table td {

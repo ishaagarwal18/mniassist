@@ -62,7 +62,7 @@ import { ArButton, ArDialog } from '../../ui';
   styles: `
     .sl__hint {
       margin: 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .sl__ok,
@@ -70,7 +70,7 @@ import { ArButton, ArDialog } from '../../ui';
       margin: 0;
       padding: 8px 10px;
       border-radius: var(--ar-radius-control);
-      font: 500 12.5px/1.45 var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
     }
     .sl__ok {
       background: var(--ar-teal-100);

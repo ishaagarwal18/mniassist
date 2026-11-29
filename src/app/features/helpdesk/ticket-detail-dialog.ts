@@ -233,7 +233,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
   styles: `
     .td__hint {
       margin: 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .td__head {
@@ -242,7 +242,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       gap: 6px;
     }
     .td__subject {
-      font: 600 15px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       color: var(--ar-ink-900);
       overflow-wrap: anywhere;
     }
@@ -253,7 +253,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       gap: 6px;
     }
     .td__due {
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .td__due--bad {
@@ -261,12 +261,12 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
     }
     .td__who {
       margin: 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
     .td__desc {
       margin: 0;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-800);
       white-space: pre-wrap;
       overflow-wrap: anywhere;
@@ -287,12 +287,12 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       cursor: pointer;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-amber-600);
     }
     .td__rated {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
 
@@ -315,7 +315,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       display: flex;
       justify-content: space-between;
       gap: 8px;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .td__c-when {
@@ -325,7 +325,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
     }
     .td__c-body {
       margin: 4px 0 0;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-900);
       white-space: pre-wrap;
       overflow-wrap: anywhere;
@@ -348,7 +348,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       background: var(--ar-white);
       border: 0;
       cursor: pointer;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
     .td__seg button.on {
@@ -369,7 +369,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     }
   `,
 })

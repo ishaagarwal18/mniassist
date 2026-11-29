@@ -17,7 +17,7 @@
 }
 .dl__empty {
   color: var(--ar-ink-400);
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 
 .doc {
@@ -32,7 +32,7 @@
 }
 .doc__title {
   margin: 0;
-  font: 600 14px var(--ar-font-sans);
+  font: 600 var(--ar-fs-md) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .doc__meta {
@@ -41,7 +41,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  font: 400 11px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 .doc__parts {
@@ -54,7 +54,7 @@
   padding: 2px 6px;
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-100);
-  font: 500 10px var(--ar-font-mono);
+  font: 500 var(--ar-fs-xs) var(--ar-font-mono);
   color: var(--ar-ink-600);
 }
 .doc__actions {
@@ -70,7 +70,7 @@
   table {
     width: 100%;
     border-collapse: collapse;
-    font: 400 13px var(--ar-font-sans);
+    font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   }
 
   th,
@@ -82,7 +82,7 @@
 
   th {
     border-top: 0;
-    font: 600 11.5px var(--ar-font-sans);
+    font: 600 var(--ar-fs-xs) var(--ar-font-sans);
     color: var(--ar-ink-500);
   }
 }

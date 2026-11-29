@@ -96,7 +96,7 @@ import { ServiceTicketGateway } from './ticket-gateway';
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     }
   `,
 })

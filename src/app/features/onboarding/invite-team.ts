@@ -187,13 +187,13 @@ export function inviteEmailProblem(email: string): string | null {
     }
     .it__sum {
       margin: 0;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .it__k {
       margin: 0;
       padding: 0;
-      font: 600 10.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--ar-ink-400);
@@ -212,7 +212,7 @@ export function inviteEmailProblem(email: string): string | null {
       max-width: 420px;
     }
     .it__err {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-red-500, #c62828);
     }
     .it__roles {
@@ -242,11 +242,11 @@ export function inviteEmailProblem(email: string): string | null {
       box-shadow: 0 0 0 1px var(--ar-primary);
     }
     .it__role-t {
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .it__role-d {
-      font: 400 12px/1.4 var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs)/1.4 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .it__row {
@@ -256,19 +256,19 @@ export function inviteEmailProblem(email: string): string | null {
       gap: 12px;
     }
     .it__n {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .it__note {
       margin: 0;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .it__sent {
       padding: 10px 14px;
       border-radius: var(--ar-radius-control);
       background: color-mix(in srgb, var(--ar-green-500) 12%, transparent);
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .it__sent p {
@@ -280,7 +280,7 @@ export function inviteEmailProblem(email: string): string | null {
       align-items: center;
       gap: 8px;
       word-break: break-all;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .it__pending ul {
       margin: 6px 0 0;
@@ -302,11 +302,11 @@ export function inviteEmailProblem(email: string): string | null {
       border-top: 1px solid var(--ar-line-200);
     }
     .it__who {
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .it__meta {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .it__acts {
@@ -316,7 +316,7 @@ export function inviteEmailProblem(email: string): string | null {
     }
     .it__more {
       margin: 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
   `,

@@ -76,7 +76,7 @@ import { PAYMENT_STATUS_LABEL, payRequestOptions, rupees } from './payment-logic
     .pay {
       padding: 32px 16px 48px;
       font:
-        400 15px/1.5 system-ui,
+        400 var(--ar-fs-lg)/1.5 system-ui,
         -apple-system,
         'Segoe UI',
         Roboto,
@@ -102,7 +102,7 @@ import { PAYMENT_STATUS_LABEL, payRequestOptions, rupees } from './payment-logic
     .pay__payee {
       margin: 0;
       color: var(--ar-ink-500);
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
     }
     .pay__test {
       margin: 0;
@@ -110,7 +110,7 @@ import { PAYMENT_STATUS_LABEL, payRequestOptions, rupees } from './payment-logic
       border-radius: 8px;
       background: var(--ar-amber-100);
       color: var(--ar-amber-700);
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       font-weight: 500;
     }
     .pay__amount {
@@ -124,7 +124,7 @@ import { PAYMENT_STATUS_LABEL, payRequestOptions, rupees } from './payment-logic
     }
     .pay__ref {
       margin: 0;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       color: var(--ar-ink-500);
     }
     .pay__mono {
@@ -133,7 +133,7 @@ import { PAYMENT_STATUS_LABEL, payRequestOptions, rupees } from './payment-logic
     .pay__btn {
       margin-top: 8px;
       padding: 13px 22px;
-      font: 600 16px inherit;
+      font: 600 var(--ar-fs-lg) inherit;
       color: #fff;
       background: var(--ar-blue-600);
       border: 0;
@@ -150,7 +150,7 @@ import { PAYMENT_STATUS_LABEL, payRequestOptions, rupees } from './payment-logic
     }
     .pay__small {
       margin: 0;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       color: var(--ar-ink-500);
     }
     .pay__note {
@@ -170,7 +170,7 @@ import { PAYMENT_STATUS_LABEL, payRequestOptions, rupees } from './payment-logic
       border-radius: 8px;
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
     }
   `,
 })

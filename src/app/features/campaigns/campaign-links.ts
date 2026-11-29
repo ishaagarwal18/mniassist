@@ -101,7 +101,7 @@ import { campaignLinkGroups } from './campaign-links.logic';
     .cl__hint {
       display: block;
       padding: 0 6px 2px;
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
   `,

@@ -93,7 +93,7 @@ const STATUS_TONE: Record<TicketStatus, ChipTone> = {
     }
     .et__t {
       margin: 0 0 8px;
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ar-ink-500);
@@ -114,24 +114,24 @@ const STATUS_TONE: Record<TicketStatus, ChipTone> = {
       gap: 8px;
     }
     .et__ref {
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-400);
     }
     .et__bad {
-      font: 500 11px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-red-600);
     }
     .et__bad--ok {
       color: var(--ar-ink-400);
     }
     .et__subject {
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
       overflow-wrap: anywhere;
     }
     .et__empty {
       margin: 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .et__add {
@@ -146,7 +146,7 @@ const STATUS_TONE: Record<TicketStatus, ChipTone> = {
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     }
   `,
 })

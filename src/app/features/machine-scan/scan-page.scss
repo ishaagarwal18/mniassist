@@ -17,7 +17,7 @@
   flex-direction: column;
   gap: 12px;
   font:
-    400 15px/1.5 system-ui,
+    400 var(--ar-fs-lg)/1.5 system-ui,
     -apple-system,
     'Segoe UI',
     Roboto,
@@ -62,7 +62,7 @@
 
 .ms__eyebrow {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -76,12 +76,12 @@
 }
 .ms__h2 {
   margin: 0;
-  font-size: 18px;
+  font-size: var(--ar-fs-xl);
 }
 .ms__soft {
   margin: 0;
   color: var(--ms-soft);
-  font-size: 14px;
+  font-size: var(--ar-fs-md);
 }
 .ms__done,
 .ms__ref {
@@ -180,7 +180,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 14px;
+  font-size: var(--ar-fs-md);
   font-weight: 500;
 }
 .ms__field input,
@@ -226,7 +226,7 @@
 
 .ms__safety {
   margin: 4px 0 0;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--ms-soft);
   text-align: center;
 }
@@ -240,7 +240,7 @@
 }
 .ms__answer-title {
   margin: 0;
-  font-size: 17px;
+  font-size: var(--ar-fs-lg);
 }
 .ms__answer-text {
   margin: 0;

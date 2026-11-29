@@ -34,7 +34,7 @@ import { ArButton, ArChip } from '../../ui';
     pre {
       max-height: 140px;
       overflow: auto;
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       background: var(--ar-bg-100);
       padding: 8px;
       border-radius: 6px;

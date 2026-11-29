@@ -48,7 +48,7 @@ import { CHANNELS, hasChannel, toggleChannel } from './activity-links.logic';
       flex-wrap: wrap;
       gap: 6px 16px;
       align-items: center;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .rc__fixed {
       color: var(--ar-ink-400);
@@ -61,7 +61,7 @@ import { CHANNELS, hasChannel, toggleChannel } from './activity-links.logic';
     }
     .rc__hint {
       margin: 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
   `,

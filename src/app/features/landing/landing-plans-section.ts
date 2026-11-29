@@ -72,6 +72,7 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from './landing
     </p>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: block;
       margin-top: 24px;
@@ -95,7 +96,7 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from './landing
       border-radius: 999px;
       padding: 7px 14px;
       background: none;
-      font: 600 12.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
       cursor: pointer;
     }
@@ -174,14 +175,14 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from './landing
       border-radius: 999px;
       background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #fff;
-      font: 600 11px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
     }
     h3 {
-      font-size: 17px;
+      font-size: var(--ar-fs-lg);
     }
     .plan__blurb {
       min-height: 3em;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       line-height: 1.5;
       color: var(--ar-ink-500);
     }
@@ -192,7 +193,7 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from './landing
     }
     .plan__price span {
       margin-left: 4px;
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       color: var(--ar-ink-400);
     }
     .plan__limits {
@@ -200,11 +201,11 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from './landing
       gap: 4px;
       padding: 10px 0;
       border-block: 1px solid rgba(15, 23, 42, 0.06);
-      font: 500 12.5px var(--ar-font-mono);
+      font: 500 var(--ar-fs-sm) var(--ar-font-mono);
       color: var(--ar-ink-700);
     }
     .plan__adds {
-      font: 600 11.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -213,7 +214,7 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from './landing
       display: grid;
       gap: 7px;
       margin-bottom: 14px;
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
       line-height: 1.4;
       color: var(--ar-ink-700);
     }
@@ -234,7 +235,7 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from './landing
       margin-top: auto;
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-control);
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
       text-decoration: none;
       transition:
@@ -267,20 +268,20 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from './landing
     }
     .note {
       margin-top: 20px;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       color: var(--ar-ink-500);
     }
-    @media (max-width: 960px) {
+    @include bp.tablet {
       .plans {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
-    @media (max-width: 640px) {
+    @include bp.small {
       .plans {
         grid-template-columns: minmax(0, 1fr);
       }
     }
-    @media (max-width: 480px) {
+    @include bp.phone {
       .toggle {
         display: flex;
         width: 100%;
@@ -289,7 +290,7 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from './landing
       .toggle button {
         flex: 1;
         padding: 6px 8px;
-        font-size: 11.5px;
+        font-size: var(--ar-fs-xs);
         text-align: center;
         justify-content: center;
       }

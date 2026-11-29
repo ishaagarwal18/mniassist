@@ -156,6 +156,7 @@ interface WalletView {
     </p>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -171,7 +172,7 @@ interface WalletView {
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
     }
-    @media (max-width: 640px) {
+    @include bp.small {
       .af {
         grid-template-columns: 1fr;
       }
@@ -183,7 +184,7 @@ interface WalletView {
     }
     .af__k {
       padding: 0;
-      font: 600 10.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--ar-ink-400);
@@ -196,7 +197,7 @@ interface WalletView {
       color: var(--ar-ink-400);
     }
     .af__n {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .af__why {
@@ -205,7 +206,7 @@ interface WalletView {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .af__form {
@@ -228,7 +229,7 @@ interface WalletView {
       border: 1px solid var(--ar-line-300);
       border-radius: 999px;
       background: var(--ar-white);
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
       cursor: pointer;
     }
@@ -245,7 +246,7 @@ interface WalletView {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .af__custom input {
@@ -269,17 +270,17 @@ interface WalletView {
     }
     .af__err {
       margin: 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-red-500, #c62828);
     }
     .af__note {
       margin: 0;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .af__more {
       margin: 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
   `,

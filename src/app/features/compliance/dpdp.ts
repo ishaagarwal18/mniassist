@@ -176,6 +176,7 @@ const FIELDS: {
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -191,7 +192,7 @@ const FIELDS: {
     }
     .dp__sum {
       margin: 0;
-      font: 400 13.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-700, #344054);
     }
     .dp__sum b {
@@ -214,12 +215,12 @@ const FIELDS: {
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
       padding: 10px 12px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .check p {
       margin: 2px 0 0;
       color: var(--ar-ink-500);
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       line-height: 1.45;
     }
     .card {
@@ -233,7 +234,7 @@ const FIELDS: {
     }
     .card h2 {
       margin: 0;
-      font: 600 14px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .grid {
@@ -259,7 +260,7 @@ const FIELDS: {
       background: var(--ar-white);
       border-radius: 999px;
       padding: 4px 12px;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700, #344054);
       cursor: pointer;
     }
@@ -277,23 +278,23 @@ const FIELDS: {
       padding: 12px;
       background: var(--ar-bg-100);
       border-radius: 6px;
-      font: 400 12.5px/1.55 var(--ar-font-mono, ui-monospace, monospace);
+      font: 400 var(--ar-fs-sm)/1.55 var(--ar-font-mono, ui-monospace, monospace);
       white-space: pre-wrap;
       overflow-x: auto;
       max-height: 420px;
     }
     .dp__hint {
       margin: 0;
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
       max-width: 80ch;
     }
     .dp__err {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
-    @media (max-width: 560px) {
+    @include bp.phone {
       .dp {
         padding-inline: 12px;
       }

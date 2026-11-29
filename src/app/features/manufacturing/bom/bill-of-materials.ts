@@ -223,6 +223,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
   `,
   styles: [
     `
+      @use 'breakpoints' as bp;
       :host {
         display: block;
         padding-bottom: 3rem;
@@ -454,7 +455,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
         grid-template-columns: repeat(2, 1fr);
         gap: 12px;
       }
-      @media (max-width: 640px) {
+      @include bp.small {
         .form-grid { grid-template-columns: minmax(0, 1fr); }
       }
 

@@ -214,6 +214,7 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -228,12 +229,12 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
     }
     .ro__h {
       margin: 6px 0 0;
-      font: 600 14px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .ro__hint {
       margin: 0;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
       max-width: 75ch;
     }
@@ -247,11 +248,11 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
       border-radius: var(--ar-radius-control);
       background: var(--ar-amber-100, #fef3c7);
       color: var(--ar-amber-800, #92400e);
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .ro__err {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
     .tbl {
@@ -263,7 +264,7 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
     table {
       width: 100%;
       border-collapse: collapse;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     th,
     td {
@@ -274,7 +275,7 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
     }
     thead th {
       border-top: 0;
-      font: 600 11.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -290,7 +291,7 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
     .sub {
       display: block;
       color: var(--ar-ink-500);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .ro__acts {
       display: flex;
@@ -303,14 +304,14 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
       background: none;
       padding: 0 4px 0 0;
       color: var(--ar-teal-700, #0f766e);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       cursor: pointer;
     }
     .ro__credit {
       color: var(--ar-amber-800, #92400e);
       max-width: 40ch;
     }
-    @media (max-width: 560px) {
+    @include bp.phone {
       .ro {
         padding-inline: 12px;
       }

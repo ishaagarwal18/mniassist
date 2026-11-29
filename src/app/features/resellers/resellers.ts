@@ -1043,7 +1043,7 @@ export function bankDetailsJson(v: {
     .sub {
       display: inline-block;
       margin-left: 8px;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     td .sub {
@@ -1058,7 +1058,7 @@ export function bankDetailsJson(v: {
       border: 0;
       background: none;
       cursor: pointer;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
       margin-left: 12px;
     }
@@ -1097,7 +1097,7 @@ export function bankDetailsJson(v: {
       margin: 14px 0;
     }
     .facts dt {
-      font: 600 10.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--ar-ink-400);
@@ -1127,7 +1127,7 @@ export function bankDetailsJson(v: {
       border: 1px solid var(--ar-line-200);
     }
     .h3 {
-      font: 600 14px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       margin: 20px 0 6px;
     }
   `,

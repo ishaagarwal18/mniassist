@@ -32,6 +32,7 @@ interface Industry {
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: block;
       margin-top: 40px;
@@ -114,13 +115,13 @@ interface Industry {
     }
     h3 {
       margin: 4px 0 0;
-      font: 650 16px var(--ar-font-sans);
+      font: 650 var(--ar-fs-lg) var(--ar-font-sans);
       color: var(--ar-ink-900);
       transition: color 260ms ease;
     }
     p {
       margin: 0;
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
       line-height: 1.5;
       color: var(--ar-ink-500);
     }
@@ -131,7 +132,7 @@ interface Industry {
       padding: 12px 0 0;
       border-top: 1px solid rgba(15, 23, 42, 0.06);
       list-style: none;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       line-height: 1.4;
       color: var(--ar-ink-700);
     }
@@ -150,7 +151,7 @@ interface Industry {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
-    @media (max-width: 600px) {
+    @include bp.phone {
       .grid {
         grid-template-columns: minmax(0, 1fr);
       }

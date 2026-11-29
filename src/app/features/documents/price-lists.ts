@@ -198,6 +198,7 @@ interface ItemRow {
     </ng-template>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -216,7 +217,7 @@ interface ItemRow {
     }
     .pl__empty {
       margin: 8px 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .pl__err {
@@ -225,7 +226,7 @@ interface ItemRow {
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     }
     .pl__narrow {
       max-width: 180px;
@@ -236,13 +237,13 @@ interface ItemRow {
       gap: 6px;
       margin-bottom: 6px;
     }
-    @media (max-width: 640px) {
+    @include bp.small {
       .pl__row { grid-template-columns: minmax(0, 1fr) 24px; }
     }
     .pl__link {
       grid-column: 1 / -1;
       margin-top: -2px;
-      font: 400 11px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
     }
     .pl__x {
@@ -250,14 +251,14 @@ interface ItemRow {
       border: 0;
       cursor: pointer;
       color: var(--ar-ink-400);
-      font-size: 15px;
+      font-size: var(--ar-fs-lg);
     }
     .pl__addrow {
       background: none;
       border: 0;
       padding: 0;
       cursor: pointer;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
     }
     .pr {
@@ -278,12 +279,12 @@ interface ItemRow {
     }
     .pr__name {
       margin: 0;
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .pr__scope {
       margin: 2px 0 0;
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .pr__act {

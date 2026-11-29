@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: flex;
   flex-direction: column;
@@ -29,7 +30,7 @@
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
-  font: 500 13px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500);
   cursor: pointer;
 }
@@ -50,14 +51,14 @@
 .fc__full {
   grid-column: 1 / -1;
 }
-@media (max-width: 900px) {
+@include bp.tablet {
   .fc__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 .fc__h {
   margin: 12px 0 6px;
-  font: 600 13px var(--ar-font-sans);
+  font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-800);
 }
 .fc__row {
@@ -73,7 +74,7 @@
 .fc__n {
   width: 18px;
   color: var(--ar-ink-400);
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .fc__role {
   width: 170px;
@@ -83,12 +84,12 @@
   display: block;
   margin: 0;
   color: var(--ar-ink-400);
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .fc__problem {
   margin: 8px 0 0;
   color: var(--ar-amber-700);
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .fc__foot {
   display: flex;
@@ -117,14 +118,14 @@
 .fc__table {
   width: 100%;
   border-collapse: collapse;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   background: #fff;
 }
 .fc__table th {
   text-align: left;
   padding: 6px 8px;
   border-bottom: 1px solid var(--ar-line-200);
-  font: 600 11px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -139,7 +140,7 @@
   border: 0;
   background: none;
   color: var(--ar-blue-600);
-  font: 600 13px var(--ar-font-mono, monospace);
+  font: 600 var(--ar-fs-sm) var(--ar-font-mono, monospace);
   cursor: pointer;
 }
 .fc__empty {
@@ -154,7 +155,7 @@
   align-items: flex-start;
   padding: 10px 0;
   border-top: 1px solid var(--ar-line-100);
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .fc__cause {
   margin: 4px 0;
@@ -163,7 +164,7 @@
   margin: 8px 0 0;
   padding: 0;
   list-style: none;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .fc__runs li {
   padding: 6px 0;
@@ -173,9 +174,9 @@
   margin: 10px 0;
   padding-left: 18px;
   color: var(--ar-amber-700);
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
-@media (max-width: 600px) {
+@include bp.phone {
   .fc {
     padding-inline: 12px;
   }

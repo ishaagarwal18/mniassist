@@ -781,6 +781,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     </ng-template>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -803,18 +804,18 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     }
     .nw__hint {
       margin: 0;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
       max-width: 75ch;
     }
     .nw__err {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
     .nw__ok {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-good-600, #067647);
     }
     .filters {
@@ -827,7 +828,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       background: var(--ar-white);
       border-radius: 999px;
       padding: 4px 10px;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700, #344054);
       cursor: pointer;
     }
@@ -856,7 +857,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
       padding: 10px 14px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: inherit;
       cursor: pointer;
     }
@@ -876,12 +877,12 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       flex: 1 1 260px;
     }
     .lead__ref {
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-500);
     }
     .lead__meta,
     .lead__note {
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-500);
     }
     .lead__note {
@@ -892,7 +893,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       flex-direction: column;
       align-items: flex-end;
       gap: 3px;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .lead__side small {
       color: var(--ar-ink-500);
@@ -909,7 +910,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .dealer--ended {
       opacity: 0.6;
@@ -932,7 +933,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       padding: 6px 10px;
       border-radius: 10px;
       background: var(--ar-bg-100);
-      font: 400 13px/1.45 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
       white-space: pre-wrap;
       overflow-wrap: anywhere;
     }
@@ -942,7 +943,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     }
     .chat__m small {
       color: var(--ar-ink-500);
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
     }
     .dealer__head,
     .offer__head {
@@ -953,7 +954,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     }
     .dealer__counts {
       margin-left: auto;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-500);
     }
     .dealer__terr,
@@ -963,7 +964,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     .offer__consent {
       margin: 0;
       color: var(--ar-ink-600, #475467);
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
     }
     .offer__consent small {
       display: block;
@@ -982,7 +983,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       justify-content: flex-end;
     }
     .offer__link {
-      font: 600 12.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-teal-700, #0f766e);
     }
     .join {
@@ -1005,11 +1006,11 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       gap: 8px;
       align-items: center;
       flex-wrap: wrap;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .members__t {
       color: var(--ar-ink-500);
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       flex: 1;
     }
     .bigcode {
@@ -1022,7 +1023,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       display: flex;
       gap: 8px;
       align-items: flex-start;
-      font: 400 13px/1.45 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
     }
     .check small {
       display: block;
@@ -1040,7 +1041,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
       gap: 8px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .snap__facts span {
       display: flex;
@@ -1048,11 +1049,11 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     }
     .snap__facts small {
       color: var(--ar-ink-500);
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
     }
     .quote h3 {
       margin: 0 0 4px;
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .quote h3 small {
       font-weight: 400;
@@ -1064,7 +1065,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     .quote table {
       width: 100%;
       border-collapse: collapse;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .quote th,
     .quote td {
@@ -1088,13 +1089,13 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       padding: 0;
       max-height: 180px;
       overflow: auto;
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
     }
     .act small {
       color: var(--ar-ink-500);
       margin-right: 6px;
     }
-    @media (max-width: 560px) {
+    @include bp.phone {
       .nw {
         padding-inline: 12px;
       }

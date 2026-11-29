@@ -107,7 +107,7 @@ import { ArReminderChannels } from './reminder-channels';
   styles: `
     .sd__what {
       margin: 0 0 10px;
-      font: 600 13.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .sd__people {
@@ -128,11 +128,11 @@ import { ArReminderChannels } from './reminder-channels';
       align-items: center;
       padding: 7px 10px;
       cursor: pointer;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .sd__note {
       padding: 8px 10px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .sd__result {
@@ -141,7 +141,7 @@ import { ArReminderChannels } from './reminder-channels';
       display: flex;
       flex-direction: column;
       gap: 4px;
-      font: 400 13px/1.45 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
       color: var(--ar-good-700, #067647);
     }
     .sd__bad {
@@ -153,7 +153,7 @@ import { ArReminderChannels } from './reminder-channels';
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     }
   `,
 })

@@ -192,6 +192,7 @@ import { ArContactPicker } from '../../pipeline/contact-picker';
   `,
   styles: [
     `
+      @use 'breakpoints' as bp;
       .page-container {
         padding: 1.5rem 2rem 3rem;
         max-width: 840px;
@@ -237,7 +238,7 @@ import { ArContactPicker } from '../../pipeline/contact-picker';
         padding-top: 1rem;
         border-top: 1px solid var(--ar-line-200);
       }
-      @media (max-width: 640px) {
+      @include bp.small {
         .form-grid {
           grid-template-columns: 1fr;
         }

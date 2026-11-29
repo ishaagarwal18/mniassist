@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: flex;
   flex-direction: column;
@@ -18,12 +19,12 @@
 }
 .tf__muted {
   color: var(--ar-ink-400);
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .tf__hint {
   margin: 6px 0 0;
   color: var(--ar-ink-400);
-  font: 400 12px/1.45 var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs)/1.45 var(--ar-font-sans);
 }
 .tf__strong {
   font-weight: 600;
@@ -56,7 +57,7 @@
   gap: 2px;
 }
 .tf__strip-main strong {
-  font: 600 14px var(--ar-font-sans);
+  font: 600 var(--ar-fs-md) var(--ar-font-sans);
   color: var(--ar-ink-800);
 }
 .tf__pulse {
@@ -82,14 +83,14 @@
   min-width: 72px;
 }
 .tf__stats dt {
-  font: 600 11px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   text-transform: uppercase;
   letter-spacing: 0.03em;
   color: var(--ar-ink-400);
 }
 .tf__stats dd {
   margin: 2px 0 0;
-  font: 700 20px var(--ar-font-sans);
+  font: 700 var(--ar-fs-xl) var(--ar-font-sans);
   color: var(--ar-ink-800);
   font-variant-numeric: tabular-nums;
 }
@@ -100,7 +101,7 @@
   color: var(--ar-teal-600);
 }
 .tf__of {
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 .tf__quota {
@@ -147,7 +148,7 @@
     order: -1;
   }
 }
-@media (max-width: 600px) {
+@include bp.phone {
   .tf {
     padding: 12px 16px 24px;
   }
@@ -167,7 +168,7 @@
   padding: 8px 10px;
   margin-bottom: -1px;
   border-bottom: 2px solid transparent;
-  font: 500 13px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500);
   cursor: pointer;
 }
@@ -190,7 +191,7 @@
   margin-left: 4px;
   border-radius: 9px;
   background: var(--ar-bg-100);
-  font: 600 11px/18px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs)/18px var(--ar-font-sans);
   text-align: center;
 }
 .tf__tab.is-on .tf__count {
@@ -240,7 +241,7 @@
   padding: 2px 8px;
   border-radius: 10px;
   background: var(--ar-bg-100);
-  font: 600 11px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-600);
 }
 .tf__close.is-urgent {
@@ -249,14 +250,14 @@
 }
 .tf__title {
   margin: 0;
-  font: 600 15px/1.4 var(--ar-font-sans);
+  font: 600 var(--ar-fs-lg)/1.4 var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .tf__facts {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 0;
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .tf__facts > span:not(:last-child)::after {
@@ -272,7 +273,7 @@
 }
 .tf__score {
   margin-right: 4px;
-  font: 600 12px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
 .tf__word {
@@ -280,7 +281,7 @@
   border-radius: 4px;
   background: var(--ar-teal-50);
   color: var(--ar-teal-700);
-  font: 500 11px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .tf__problem {
   margin: 0;
@@ -288,7 +289,7 @@
   border-radius: 6px;
   background: var(--ar-red-100);
   color: var(--ar-red-600);
-  font: 400 12px/1.45 var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs)/1.45 var(--ar-font-sans);
 }
 .tf__actions {
   display: flex;
@@ -316,7 +317,7 @@
   align-items: center;
   gap: 10px;
   margin-bottom: 16px;
-  font: 500 13px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-800);
   cursor: pointer;
 }
@@ -385,7 +386,7 @@
   padding: 2px 4px 2px 8px;
   border-radius: 6px;
   background: var(--ar-bg-100);
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
 .tf__tag.is-strong {
@@ -397,7 +398,7 @@
   background: transparent;
   padding: 0 4px;
   border-radius: 4px;
-  font: 400 14px/1 var(--ar-font-sans);
+  font: 400 var(--ar-fs-md)/1 var(--ar-font-sans);
   color: inherit;
   opacity: 0.6;
   cursor: pointer;
@@ -407,7 +408,7 @@
   background: rgb(0 0 0 / 0.06);
 }
 .tf__weight {
-  font: 600 10px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   opacity: 0.7;
 }
 .tf__tag-input {
@@ -417,7 +418,7 @@
   outline: 0;
   background: transparent;
   padding: 3px 4px;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-800);
 }
 .tf__foot {
@@ -433,7 +434,7 @@
 }
 .tf__unsaved {
   margin-right: auto;
-  font: 600 12px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-amber-700);
 }
 .tf__address {
@@ -451,7 +452,7 @@
   border-radius: 6px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-100);
-  font: 400 12px var(--ar-font-mono, monospace);
+  font: 400 var(--ar-fs-xs) var(--ar-font-mono, monospace);
 }
 .tf__paste {
   display: flex;
@@ -467,7 +468,7 @@
   min-height: 180px;
   resize: vertical;
   font-family: var(--ar-font-mono, monospace);
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   line-height: 1.5;
 }
 .tf__paste-count {

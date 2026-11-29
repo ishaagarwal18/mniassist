@@ -405,6 +405,7 @@ import { initialSearch } from '../../../core/util/customer-scope';
   `,
   styles: [
     `
+      @use 'breakpoints' as bp;
       :host {
         display: block;
         padding-bottom: 3rem;
@@ -515,7 +516,7 @@ import { initialSearch } from '../../../core/util/customer-scope';
         gap: 1.5rem;
         align-items: start;
 
-        @media (max-width: 1200px) {
+        @include bp.tablet {
           grid-template-columns: 1fr;
         }
       }

@@ -152,6 +152,7 @@ const day = 86_400_000;
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -179,16 +180,16 @@ const day = 86_400_000;
       gap: 2px;
     }
     .kpi__l {
-      font: 500 11.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .kpi__n {
-      font: 600 20px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xl) var(--ar-font-sans);
       color: var(--ar-ink-900);
       font-variant-numeric: tabular-nums;
     }
     .kpi__s {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .kpi--bad .kpi__n {
@@ -206,11 +207,11 @@ const day = 86_400_000;
     .tbl {
       width: 100%;
       border-collapse: collapse;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .tbl th {
       text-align: left;
-      font: 600 11.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -234,27 +235,27 @@ const day = 86_400_000;
     }
     .cl__muted {
       color: var(--ar-ink-500);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .cl__assumed {
       margin-left: 4px;
-      font: 500 11px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .cl__hint {
       margin: 0;
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
       max-width: 75ch;
     }
     .cl__err {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
     .cl__ok {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-good-600, #067647);
     }
     .sr-only {
@@ -264,7 +265,7 @@ const day = 86_400_000;
       overflow: hidden;
       clip: rect(0 0 0 0);
     }
-    @media (max-width: 560px) {
+    @include bp.phone {
       .cl {
         padding-inline: 12px;
       }

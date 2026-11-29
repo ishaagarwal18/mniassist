@@ -261,6 +261,7 @@ function when(utc: string | null | undefined): string {
     }
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -299,18 +300,18 @@ function when(utc: string | null | undefined): string {
       display: grid;
       gap: 2px;
       min-width: 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .aa__muted {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .aa__error {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-red-600);
     }
     .aa__warn {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-amber-700);
     }
     .aa__act {
@@ -327,7 +328,7 @@ function when(utc: string | null | undefined): string {
     }
     .aa__id {
       display: block;
-      font: 400 11px var(--ar-font-mono);
+      font: 400 var(--ar-fs-xs) var(--ar-font-mono);
       color: var(--ar-ink-400);
     }
     .aa__choices {
@@ -338,12 +339,12 @@ function when(utc: string | null | undefined): string {
       display: flex;
       gap: 10px;
       align-items: flex-start;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .aa__choice span {
       display: grid;
     }
-    @media (max-width: 600px) {
+    @include bp.phone {
       .aa {
         padding: 14px 16px 24px;
       }

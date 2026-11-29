@@ -299,7 +299,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     }
     .pm__h {
       margin: 0;
-      font: 600 14px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .pm__head {
@@ -320,7 +320,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       cursor: pointer;
-      font: 400 13px/1.4 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.4 var(--ar-font-sans);
       color: var(--ar-ink-800);
     }
     .pm__mode-opt--on {
@@ -333,7 +333,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
       gap: 2px;
     }
     .pm__mode-opt small {
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-500);
     }
     .pm__pairs {
@@ -357,19 +357,19 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     }
     .pm__pair legend {
       padding: 0 4px;
-      font: 600 12.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .pm__check {
       display: flex;
       gap: 8px;
       align-items: center;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
     }
     .pm__hint {
       margin: 0;
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
       overflow-wrap: anywhere;
     }
@@ -388,7 +388,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
       padding: 3px 6px;
       border-radius: 4px;
       background: var(--ar-bg-100);
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       overflow-wrap: anywhere;
     }
     .pm__actions {
@@ -398,12 +398,12 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     }
     .pm__ok {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-teal-600);
     }
     .pm__err {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-warn-600);
     }
     .pm__table-wrap {
@@ -412,7 +412,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     .pm__table {
       width: 100%;
       border-collapse: collapse;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
     }
     .pm__table th {
@@ -439,7 +439,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     .pm__why {
       display: block;
       margin-top: 3px;
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-warn-600);
     }
     .pm__row-actions {
@@ -449,7 +449,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
       background: none;
       border: 0;
       padding: 0 6px;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
       cursor: pointer;
     }

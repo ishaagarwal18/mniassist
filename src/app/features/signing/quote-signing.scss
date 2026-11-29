@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: block;
   min-height: 100vh;
@@ -10,7 +11,7 @@
   --sg-soft: var(--ar-ink-500);
   padding: 24px 16px 64px;
   font:
-    400 15px/1.5 system-ui,
+    400 var(--ar-fs-lg)/1.5 system-ui,
     -apple-system,
     'Segoe UI',
     Roboto,
@@ -44,7 +45,7 @@
 }
 .sg__from {
   margin: 0;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--sg-soft);
@@ -57,7 +58,7 @@
 }
 .sg__meta {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--sg-soft);
 }
 .sg__note {
@@ -72,7 +73,7 @@
 }
 .sg__card h2 {
   margin: 0 0 6px;
-  font-size: 17px;
+  font-size: var(--ar-fs-lg);
 }
 .sg__card p {
   margin: 0 0 10px;
@@ -92,13 +93,13 @@
 .sg__tbl {
   width: 100%;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: var(--ar-fs-md);
 }
 .sg__tbl th {
   text-align: left;
   padding: 8px;
   border-bottom: 1px solid var(--sg-line);
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--sg-soft);
@@ -115,7 +116,7 @@
 }
 .sg__part {
   display: block;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   color: var(--sg-soft);
   font-family: ui-monospace, Consolas, monospace;
 }
@@ -127,7 +128,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 14px;
+  font-size: var(--ar-fs-md);
 }
 .sg__sum div {
   display: flex;
@@ -145,7 +146,7 @@
   padding-top: 6px;
   border-top: 2px solid var(--sg-ink);
   font-weight: 700;
-  font-size: 16px;
+  font-size: var(--ar-fs-lg);
 }
 .sg__sum-total dt {
   color: var(--sg-ink);
@@ -165,7 +166,7 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   font-weight: 600;
 }
 .sg__field em {
@@ -176,7 +177,7 @@
 .sg__input {
   padding: 10px 12px;
   font:
-    400 16px system-ui,
+    400 var(--ar-fs-lg) system-ui,
     sans-serif;
   color: var(--sg-ink);
   border: 1px solid var(--ar-line-300);
@@ -196,7 +197,7 @@
   display: flex;
   gap: 10px;
   align-items: flex-start;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--sg-soft);
   cursor: pointer;
 }
@@ -214,7 +215,7 @@
   border-radius: 6px;
   background: var(--ar-red-100);
   color: var(--ar-red-600);
-  font-size: 14px;
+  font-size: var(--ar-fs-md);
   font-weight: 500;
 }
 
@@ -227,7 +228,7 @@
   display: inline-block;
   padding: 11px 20px;
   font:
-    600 15px system-ui,
+    600 var(--ar-fs-lg) system-ui,
     sans-serif;
   text-decoration: none;
   cursor: pointer;
@@ -257,7 +258,7 @@
   border-top: 1px solid var(--sg-line);
 }
 
-@media (max-width: 560px) {
+@include bp.phone {
   .sg {
     padding: 12px 8px 48px;
   }
@@ -288,6 +289,6 @@
 .sg__hint {
   display: block;
   margin-top: 4px;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   opacity: 0.75;
 }

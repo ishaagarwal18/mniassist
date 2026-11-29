@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: flex;
   flex-direction: column;
@@ -50,7 +51,7 @@
 
   &__desc {
     margin: 0;
-    font-size: 14px;
+    font-size: var(--ar-fs-md);
     color: var(--ar-ink-500, #64748b);
     line-height: 1.4;
   }
@@ -61,7 +62,7 @@
   align-items: center;
   padding: 2px 10px;
   border-radius: 20px;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   background: var(--ar-blue-50, #eff6ff);
   color: var(--ar-primary, #2563eb);
@@ -85,13 +86,13 @@
   gap: 16px;
 }
 
-@media (max-width: 1100px) {
+@include bp.tablet {
   .tasks-kpi-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 600px) {
+@include bp.phone {
   .tasks-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -142,7 +143,7 @@
   }
 
   &__lbl {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     font-weight: 600;
     color: var(--ar-ink-500, #64748b);
     text-transform: uppercase;
@@ -172,7 +173,7 @@
   }
 
   &__hint {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     font-weight: 500;
     color: var(--ar-ink-400, #94a3b8);
   }
@@ -272,7 +273,7 @@
   min-width: 0;
   border: none;
   background: transparent;
-  font: 400 14.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-md) var(--ar-font-sans);
   color: var(--ar-ink-900, #0f172a);
   outline: none;
 
@@ -284,7 +285,7 @@
 .btn-quick-add {
   flex-shrink: 0;
   padding: 5px 14px;
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
 }
 
 /* 4. Toolbar */
@@ -311,7 +312,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   border: none;
   background: transparent;
   color: var(--ar-ink-500, #64748b);
@@ -342,7 +343,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  font: 500 12.5px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700, #334155);
   cursor: pointer;
   user-select: none;
@@ -363,7 +364,7 @@
   gap: 8px;
   flex-wrap: wrap;
   padding: 2px 4px;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
 
   &__label {
     color: var(--ar-ink-500, #64748b);
@@ -379,14 +380,14 @@
     border: 1px solid var(--ar-blue-200, #bfdbfe);
     padding: 2px 8px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: var(--ar-fs-xs);
 
     button {
       border: none;
       background: transparent;
       color: var(--ar-primary, #1e40af);
       cursor: pointer;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       line-height: 1;
       padding: 0;
       margin-left: 2px;
@@ -402,7 +403,7 @@
     border: none;
     background: transparent;
     color: var(--ar-primary, #2563eb);
-    font-size: 12px;
+    font-size: var(--ar-fs-xs);
     font-weight: 600;
     cursor: pointer;
     text-decoration: underline;
@@ -424,7 +425,7 @@
   background: var(--ar-red-100, #fef2f2);
   border: 1px solid var(--ar-red-200, #fee2e2);
   color: var(--ar-red-600, #dc2626);
-  font: 500 13px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
 }
 
 /* 5. Loading Skeleton & Empty States */
@@ -505,14 +506,14 @@
 
   &__title {
     margin: 0;
-    font-size: 16px;
+    font-size: var(--ar-fs-lg);
     font-weight: 600;
     color: var(--ar-ink-900, #0f172a);
   }
 
   &__desc {
     margin: 0 0 8px;
-    font-size: 13px;
+    font-size: var(--ar-fs-sm);
     color: var(--ar-ink-500, #64748b);
     max-width: 420px;
     line-height: 1.45;
@@ -578,7 +579,7 @@
 
 .task-group-title {
   margin: 0;
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   font-weight: 700;
   color: var(--ar-ink-700, #334155);
   text-transform: uppercase;
@@ -586,7 +587,7 @@
 }
 
 .task-group-count {
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   color: var(--ar-ink-500, #64748b);
   background: var(--ar-bg-100, #f1f5f9);
@@ -717,13 +718,13 @@
 }
 
 .task-title-text {
-  font: 600 14.5px var(--ar-font-sans);
+  font: 600 var(--ar-fs-md) var(--ar-font-sans);
   color: var(--ar-ink-950, #0f172a);
   line-height: 1.35;
 }
 
 .priority-badge {
-  font-size: 10px;
+  font-size: var(--ar-fs-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -742,7 +743,7 @@
   align-items: center;
   gap: 6px;
   flex-wrap: wrap;
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500, #64748b);
 }
 
@@ -754,7 +755,7 @@
   border: 1px solid var(--ar-line-200, #e2e8f0);
   padding: 1px 7px;
   border-radius: 5px;
-  font-size: 11.5px;
+  font-size: var(--ar-fs-xs);
   font-weight: 500;
   color: var(--ar-ink-600, #475569);
 
@@ -784,7 +785,7 @@
   }
 
   &--more {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     color: var(--ar-ink-400, #94a3b8);
   }
 
@@ -794,7 +795,7 @@
 }
 
 .task-notes-snippet {
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500, #64748b);
   line-height: 1.35;
   white-space: nowrap;
@@ -819,7 +820,7 @@
   border: 1px solid var(--ar-line-200, #e2e8f0);
   border-radius: 6px;
   padding: 4px 8px;
-  font-size: 11.5px;
+  font-size: var(--ar-fs-xs);
   font-weight: 500;
   color: var(--ar-ink-600, #475569);
   cursor: pointer;
@@ -911,7 +912,7 @@
 
   &__title {
     margin: 0;
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -920,7 +921,7 @@
 
   &__empty {
     margin: 0;
-    font-size: 12.5px;
+    font-size: var(--ar-fs-sm);
     line-height: 1.45;
     color: var(--ar-ink-500, #64748b);
   }
@@ -949,7 +950,7 @@
     background: transparent;
     cursor: pointer;
     text-align: left;
-    font: 500 12.5px var(--ar-font-sans);
+    font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     color: var(--ar-ink-700, #334155);
     transition: background 0.15s ease, border-color 0.15s ease;
 
@@ -974,7 +975,7 @@
 
   &__num {
     grid-area: num;
-    font: 700 13px var(--ar-font-mono, monospace);
+    font: 700 var(--ar-fs-sm) var(--ar-font-mono, monospace);
     color: var(--ar-ink-900, #0f172a);
   }
 
@@ -1019,11 +1020,11 @@
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    font: 500 12.5px var(--ar-font-sans);
+    font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     color: var(--ar-ink-700, #334155);
 
     strong {
-      font: 700 15px var(--ar-font-mono, monospace);
+      font: 700 var(--ar-fs-lg) var(--ar-font-mono, monospace);
       color: var(--ar-green-600, #16a34a);
     }
   }
@@ -1045,7 +1046,7 @@
 
   &__hint {
     margin: 0;
-    font-size: 11.5px;
+    font-size: var(--ar-fs-xs);
     color: var(--ar-ink-400, #94a3b8);
   }
 }
@@ -1083,7 +1084,7 @@
   }
 
   &__title {
-    font: 600 13px var(--ar-font-sans);
+    font: 600 var(--ar-fs-sm) var(--ar-font-sans);
     color: var(--ar-ink-900, #0f172a);
     overflow: hidden;
     text-overflow: ellipsis;
@@ -1091,7 +1092,7 @@
   }
 
   &__due {
-    font: 500 11.5px var(--ar-font-sans);
+    font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     color: var(--ar-ink-500, #64748b);
 
     &--overdue {
@@ -1147,13 +1148,13 @@
     font-size: 34px;
   }
   .tasks-kpi-card__lbl {
-    font-size: 12px;
+    font-size: var(--ar-fs-xs);
   }
   .task-title-text {
-    font-size: 15.5px;
+    font-size: var(--ar-fs-lg);
   }
   .task-meta-tag {
-    font-size: 12.5px;
+    font-size: var(--ar-fs-sm);
     padding: 2px 9px;
   }
 }
@@ -1168,7 +1169,7 @@
 }
 
 /* Tablets and small laptops */
-@media (max-width: 900px) {
+@include bp.tablet {
   .tasks-toolbar {
     gap: 10px;
   }
@@ -1183,7 +1184,7 @@
 }
 
 /* Phones: stack the row, keep the actions reachable, drop the button words and keep the icons. */
-@media (max-width: 640px) {
+@include bp.small {
   .tk {
     padding: 16px 12px 32px;
     gap: 14px;

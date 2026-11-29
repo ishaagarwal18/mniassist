@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: block;
   min-height: 100vh;
@@ -12,7 +13,7 @@
   --tp-bad: var(--ar-red-600);
   padding: 24px 16px 48px;
   font:
-    400 15px/1.5 system-ui,
+    400 var(--ar-fs-lg)/1.5 system-ui,
     -apple-system,
     'Segoe UI',
     Roboto,
@@ -62,7 +63,7 @@
 }
 .tp__label {
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--ar-fs-md);
 }
 .tp__opt {
   font-weight: 400;
@@ -100,7 +101,7 @@ textarea.tp__input {
 }
 .tp__err {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--tp-bad);
 }
 .tp__fail {
@@ -116,7 +117,7 @@ textarea.tp__input {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 14px;
+  font-size: var(--ar-fs-md);
   cursor: pointer;
 }
 .tp__chk input {
@@ -129,7 +130,7 @@ textarea.tp__input {
 .tp__btn {
   align-self: flex-start;
   padding: 11px 22px;
-  font: 600 15px inherit;
+  font: 600 var(--ar-fs-lg) inherit;
   color: #fff;
   background: var(--tp-accent);
   border: 0;
@@ -151,7 +152,7 @@ textarea.tp__input {
   overflow: hidden;
 }
 
-@media (max-width: 480px) {
+@include bp.phone {
   .tp__card {
     padding: 18px;
   }

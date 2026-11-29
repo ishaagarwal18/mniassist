@@ -387,6 +387,7 @@ import { initialSearch } from '../../../core/util/customer-scope';
   `,
   styles: [
     `
+      @use 'breakpoints' as bp;
       :host {
         display: flex;
         flex-direction: column;
@@ -427,13 +428,13 @@ import { initialSearch } from '../../../core/util/customer-scope';
         min-width: 0;
       }
 
-      @media (max-width: 1024px) {
+      @include bp.tablet {
         .kpi-grid {
           grid-template-columns: repeat(2, minmax(0, 1fr));
         }
       }
 
-      @media (max-width: 560px) {
+      @include bp.phone {
         .kpi-grid {
           grid-template-columns: minmax(0, 1fr);
         }
@@ -558,7 +559,7 @@ import { initialSearch } from '../../../core/util/customer-scope';
         min-width: 0;
       }
 
-      @media (max-width: 1200px) {
+      @include bp.tablet {
         .amc-layout {
           grid-template-columns: minmax(0, 1fr);
         }
@@ -739,7 +740,7 @@ import { initialSearch } from '../../../core/util/customer-scope';
         border: 1px solid var(--ar-line-200);
         min-width: 0;
 
-        @media (max-width: 640px) {
+        @include bp.small {
           grid-template-columns: minmax(0, 1fr);
         }
 

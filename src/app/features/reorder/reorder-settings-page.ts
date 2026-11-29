@@ -268,7 +268,7 @@ import { REORDER_PAGE_STYLES, problem } from './reorder-pages';
         display: flex;
         gap: 8px;
         align-items: center;
-        font: 500 13px var(--ar-font-sans);
+        font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       }
       .mode {
         border: 0;
@@ -277,10 +277,10 @@ import { REORDER_PAGE_STYLES, problem } from './reorder-pages';
         display: flex;
         flex-direction: column;
         gap: 6px;
-        font: 400 13px/1.45 var(--ar-font-sans);
+        font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
       }
       .mode legend {
-        font: 600 13px var(--ar-font-sans);
+        font: 600 var(--ar-fs-sm) var(--ar-font-sans);
         margin-bottom: 4px;
       }
       .mode label {

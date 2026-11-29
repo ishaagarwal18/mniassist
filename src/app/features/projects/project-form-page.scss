@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: flex;
   flex-direction: column;
@@ -34,7 +35,7 @@
     position: static !important;
   }
 }
-@media (max-width: 600px) {
+@include bp.phone {
   .pf {
     padding: 12px 16px 24px;
   }
@@ -55,12 +56,12 @@
 }
 .pf__head h2 {
   margin: 0;
-  font: 600 15px var(--ar-font-sans);
+  font: 600 var(--ar-fs-lg) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .pf__head p {
   margin: 2px 0 0;
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 .pf__step {
@@ -72,7 +73,7 @@
   border-radius: 50%;
   background: var(--ar-blue-100);
   color: var(--ar-blue-700);
-  font: 700 12px var(--ar-font-sans);
+  font: 700 var(--ar-fs-xs) var(--ar-font-sans);
 }
 
 /* Grids */
@@ -112,16 +113,16 @@
 }
 .pf__req {
   margin-left: 4px;
-  font: 500 10.5px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 .pf__hint {
   margin: 0;
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 .pf__err {
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-red-600);
 }
 
@@ -134,7 +135,7 @@
   border: 1px solid var(--ar-line-200);
   border-radius: 8px;
   background: var(--ar-bg-50);
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .pf__picked .pf__link {
   margin-left: auto;
@@ -148,20 +149,20 @@
   border-radius: 50%;
   background: var(--ar-teal-100);
   color: var(--ar-teal-700);
-  font: 700 12px var(--ar-font-sans);
+  font: 700 var(--ar-fs-xs) var(--ar-font-sans);
   text-transform: uppercase;
 }
 .pf__avatar--sm {
   width: 22px;
   height: 22px;
-  font-size: 10px;
+  font-size: var(--ar-fs-xs);
 }
 .pf__link {
   padding: 0;
   border: 0;
   background: none;
   color: var(--ar-blue-600);
-  font: 500 12.5px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   cursor: pointer;
 }
 
@@ -227,7 +228,7 @@
   padding: 4px 10px 4px 4px;
   border: 1px solid var(--ar-line-200);
   border-radius: 999px;
-  font: 500 12.5px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
   cursor: pointer;
   user-select: none;
@@ -265,14 +266,14 @@
   background: var(--ar-surface);
 }
 .pf__eyebrow {
-  font: 600 10.5px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--ar-ink-400);
 }
 .pf__summary h3 {
   margin: 4px 0 2px;
-  font: 600 16px/1.35 var(--ar-font-sans);
+  font: 600 var(--ar-fs-lg)/1.35 var(--ar-font-sans);
   color: var(--ar-ink-900);
   overflow-wrap: anywhere;
 }
@@ -281,7 +282,7 @@
 }
 .pf__sub {
   margin: 0;
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .pf__value {
@@ -292,11 +293,11 @@
   padding: 10px 12px;
   border-radius: 8px;
   background: var(--ar-bg-50);
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .pf__value strong {
-  font: 700 18px var(--ar-font-sans);
+  font: 700 var(--ar-fs-xl) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .pf__progress {
@@ -315,7 +316,7 @@
 }
 .pf__summary h4 {
   margin: 14px 0 6px;
-  font: 600 11px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--ar-ink-400);
@@ -331,7 +332,7 @@
 .pf__tl li {
   display: flex;
   justify-content: space-between;
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
 .pf__tl time {
@@ -340,7 +341,7 @@
 }
 .pf__people {
   margin: 0;
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-600);
 }
 .pf__problem {
@@ -349,7 +350,7 @@
   border-radius: 6px;
   background: var(--ar-amber-50);
   color: var(--ar-amber-800);
-  font: 500 12.5px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .pf__save {
   margin-top: 16px;

@@ -405,13 +405,13 @@ import { ArOnboardingInviteTeam } from './invite-team';
       border: 2px solid var(--ar-line-300);
       background: var(--ar-white);
       color: var(--ar-ink-500);
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       transition:
         transform var(--ar-ease),
         box-shadow var(--ar-ease);
     }
     .rail__label {
-      font: 500 11px/1.3 var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs)/1.3 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .rail__step--done .rail__dot {
@@ -444,7 +444,7 @@ import { ArOnboardingInviteTeam } from './invite-team';
       flex: 1;
     }
     .prog__n {
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
 
@@ -472,7 +472,7 @@ import { ArOnboardingInviteTeam } from './invite-team';
     }
     .card__k {
       margin: 0;
-      font: 600 10.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       letter-spacing: 0.07em;
       text-transform: uppercase;
       color: var(--ar-ink-400);
@@ -484,13 +484,13 @@ import { ArOnboardingInviteTeam } from './invite-team';
     }
     .card__t {
       margin: 0;
-      font: 600 18px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xl) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .card__d {
       margin: 0;
       max-width: 640px;
-      font: 400 13.5px/1.6 var(--ar-font-sans);
+      font: 400 var(--ar-fs-md)/1.6 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .row {
@@ -539,12 +539,12 @@ import { ArOnboardingInviteTeam } from './invite-team';
     }
     .done__t {
       margin: 0;
-      font: 600 16px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .done__p {
       margin: 6px 0 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
   `,

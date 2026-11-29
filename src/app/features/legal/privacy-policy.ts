@@ -287,7 +287,7 @@ import { ArBrand } from '../../layout/brand';
       margin-bottom: 32px;
     }
     .pp__back {
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-teal-600);
       text-decoration: none;
     }
@@ -296,7 +296,7 @@ import { ArBrand } from '../../layout/brand';
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
       padding: 32px 36px 40px;
-      font: 400 14px/1.65 var(--ar-font-sans);
+      font: 400 var(--ar-fs-md)/1.65 var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .pp__doc h1 {
@@ -305,13 +305,13 @@ import { ArBrand } from '../../layout/brand';
       margin: 0 0 6px;
     }
     .pp__doc h2 {
-      font: 600 16px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       color: var(--ar-ink-900);
       margin: 30px 0 10px;
     }
     .pp__meta {
       color: var(--ar-ink-400);
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       margin: 0 0 24px;
     }
     .pp__doc ul {
@@ -325,7 +325,7 @@ import { ArBrand } from '../../layout/brand';
       width: 100%;
       border-collapse: collapse;
       margin: 12px 0 20px;
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
     }
     .pp__table th,
     .pp__table td {

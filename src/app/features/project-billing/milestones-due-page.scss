@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 // ===========================================================================
 // Milestones Due Management — Enterprise ERP Dashboard Styling
 // ===========================================================================
@@ -66,7 +67,7 @@
   border-radius: 10px;
   background: #fef2f2;
   color: #991b1b;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
 
   &__content {
     display: flex;
@@ -133,7 +134,7 @@
   }
 
   &__label {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     font-weight: 600;
     color: var(--ar-ink-500, #64748b);
     text-transform: uppercase;
@@ -176,7 +177,7 @@
   }
 
   &__value {
-    font-size: 20px;
+    font-size: var(--ar-fs-xl);
     font-weight: 700;
     line-height: 1.15;
     color: var(--ar-ink-900, #0f172a);
@@ -196,7 +197,7 @@
   }
 
   &__sub {
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     color: var(--ar-ink-400, #94a3b8);
     white-space: nowrap;
     overflow: hidden;
@@ -256,7 +257,7 @@
   }
 
   &__meta {
-    font-size: 12.5px;
+    font-size: var(--ar-fs-sm);
     color: var(--ar-ink-500, #64748b);
   }
 }
@@ -283,7 +284,7 @@
     background: #ffffff;
     border: 1px solid var(--ar-line-300, #cbd5e1);
     border-radius: 8px;
-    font-size: 13.5px;
+    font-size: var(--ar-fs-md);
     color: var(--ar-ink-900, #0f172a);
     box-sizing: border-box;
     transition: all 0.15s ease;
@@ -342,7 +343,7 @@
   border: 1px solid var(--ar-line-300, #cbd5e1);
   background: #ffffff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
   color: var(--ar-ink-800, #1e293b);
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   cursor: pointer;
   appearance: none;
   transition: all 0.15s ease;
@@ -362,7 +363,7 @@
   background: none;
   border: none;
   padding: 6px 10px;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   color: var(--ar-primary, #0284c7);
   cursor: pointer;
@@ -389,7 +390,7 @@
   border: 1px solid var(--ar-line-200, #e2e8f0);
   background: var(--ar-bg-100, #f1f5f9);
   color: var(--ar-ink-600, #475569);
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -421,7 +422,7 @@
     border-radius: 9999px;
     background: #e2e8f0;
     color: #475569;
-    font-size: 11px;
+    font-size: var(--ar-fs-xs);
     font-weight: 600;
   }
 }
@@ -455,7 +456,7 @@
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   text-align: left;
 
   thead {
@@ -469,7 +470,7 @@
     padding: 10px 14px;
     background: #f8fafc;
     border-bottom: 1px solid var(--ar-line-200, #e2e8f0);
-    font: 600 11px var(--ar-font-sans, system-ui, sans-serif);
+    font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
     color: var(--ar-ink-500, #64748b);
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -539,7 +540,7 @@
 }
 
 .md-amount {
-  font-size: 13.5px;
+  font-size: var(--ar-fs-md);
   font-feature-settings: 'tnum';
   color: var(--ar-ink-900, #0f172a);
 }
@@ -552,14 +553,14 @@
 }
 
 .md-ready-date {
-  font-size: 12.5px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-ink-700, #334155);
 }
 
 .md-days-badge {
   display: inline-block;
   padding: 1px 6px;
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   border-radius: 4px;
   background: #f1f5f9;
@@ -589,7 +590,7 @@
   align-items: center;
   justify-content: center;
   padding: 4px 10px;
-  font-size: 12px;
+  font-size: var(--ar-fs-xs);
   font-weight: 500;
   border-radius: 6px;
   border: 1px solid var(--ar-line-300, #cbd5e1);
@@ -667,7 +668,7 @@
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(2px);
   color: #64748b;
-  font-size: 13.5px;
+  font-size: var(--ar-fs-md);
 }
 
 .md-spinner {
@@ -707,14 +708,14 @@
   }
 
   &__title {
-    font-size: 18px;
+    font-size: var(--ar-fs-xl);
     font-weight: 700;
     color: var(--ar-ink-900, #0f172a);
     margin: 0 0 8px;
   }
 
   &__desc {
-    font-size: 13.5px;
+    font-size: var(--ar-fs-md);
     color: var(--ar-ink-500, #64748b);
     max-width: 520px;
     margin: 0 0 20px;
@@ -734,13 +735,13 @@
 // 7. Responsive Media Queries
 // ---------------------------------------------------------------------------
 
-@media (max-width: 1200px) {
+@include bp.tablet {
   .md-kpi-grid {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
-@media (max-width: 768px) {
+@include bp.small {
   .md-shell {
     padding: 10px 12px 18px;
   }

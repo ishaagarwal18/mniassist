@@ -251,6 +251,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     </ar-public-frame>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: block;
       width: 100%;
@@ -295,7 +296,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       background: var(--ar-blue-100);
       border: 1px solid rgba(37, 99, 235, 0.25);
       color: #2563EB;
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -327,7 +328,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       margin: 0 0 28px;
       max-width: 68ch;
       color: #475569;
-      font-size: 17px;
+      font-size: var(--ar-fs-lg);
       line-height: 1.6;
     }
 
@@ -436,7 +437,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
 
     .ip-problem-card__text {
       margin: 0;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       line-height: 1.55;
       color: #334155;
       font-weight: 500;
@@ -491,14 +492,14 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
 
     .ip-use-card__title {
       margin: 0 0 8px;
-      font-size: 17px;
+      font-size: var(--ar-fs-lg);
       font-weight: 700;
       color: #0F172A;
     }
 
     .ip-use-card__text {
       margin: 0;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       line-height: 1.55;
       color: #475569;
     }
@@ -531,7 +532,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
 
     .ip-ai-card__subtitle {
       margin: 0 0 14px;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       font-weight: 600;
       color: #475569;
     }
@@ -551,7 +552,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       border-radius: 9999px;
       background: #FFFFFF;
       border: 1px solid var(--ar-line-300);
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       font-weight: 600;
       color: #1E293B;
       box-shadow: 0 2px 4px rgba(15, 23, 42, 0.03);
@@ -592,7 +593,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
 
     .ip-plan-box__text {
       margin: 0;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       font-weight: 500;
       color: #1E3A8A;
       line-height: 1.5;
@@ -653,7 +654,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       height: 42px;
       padding: 0 20px;
       border-radius: 8px;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
       font-weight: 600;
       text-decoration: none;
       cursor: pointer;
@@ -724,12 +725,12 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       text-decoration: underline;
     }
 
-    @media (max-width: 640px) {
+    @include bp.small {
       .ip-hero__title {
         font-size: 28px;
       }
       .ip-pitch-banner__quote {
-        font-size: 19px;
+        font-size: var(--ar-fs-xl);
       }
       .ip-pitch-banner {
         padding: 28px 20px;

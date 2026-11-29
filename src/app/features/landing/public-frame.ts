@@ -107,6 +107,7 @@ export const INDUSTRY_LINKS = [
     </footer>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -152,7 +153,7 @@ export const INDUSTRY_LINKS = [
       align-items: center;
       padding: 6px 12px;
       border-radius: var(--ar-radius-control, 6px);
-      font: 500 13px/1.4 var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm)/1.4 var(--ar-font-sans);
       color: var(--ar-nav-text, #cbd5e1);
       text-decoration: none;
       border: 1px solid transparent;
@@ -204,7 +205,7 @@ export const INDUSTRY_LINKS = [
       padding: 0 16px;
       border-radius: var(--ar-radius-control, 6px);
       text-decoration: none;
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       border: 1px solid transparent;
       box-sizing: border-box;
       white-space: nowrap;
@@ -243,7 +244,7 @@ export const INDUSTRY_LINKS = [
     .pf-btn--lg {
       width: 100%;
       height: 42px;
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
     }
 
     /* Mobile toggle */
@@ -286,7 +287,7 @@ export const INDUSTRY_LINKS = [
     .pf-nav__mobile-item {
       padding: 12px 16px;
       border-radius: var(--ar-radius-control, 6px);
-      font: 500 15px var(--ar-font-sans);
+      font: 500 var(--ar-fs-lg) var(--ar-font-sans);
       color: var(--ar-nav-text, #94A3B8);
       text-decoration: none;
       border: 1px solid transparent;
@@ -312,7 +313,7 @@ export const INDUSTRY_LINKS = [
       border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    @media (max-width: 860px) {
+    @include bp.tablet {
       .pf-nav__links {
         display: none;
       }
@@ -339,7 +340,7 @@ export const INDUSTRY_LINKS = [
     .pf-foot {
       padding: 24px 0;
       border-top: 1px solid var(--ar-line-200);
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       color: var(--ar-ink-500);
     }
     .pf-foot__row {

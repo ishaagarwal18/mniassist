@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: block;
   min-height: 100vh;
@@ -15,7 +16,7 @@
   --pf-bad: var(--ar-red-600);
   padding: 24px 16px 48px;
   font:
-    400 15px/1.5 system-ui,
+    400 var(--ar-fs-lg)/1.5 system-ui,
     -apple-system,
     'Segoe UI',
     Roboto,
@@ -70,7 +71,7 @@
 }
 .pf__label {
   font-weight: 600;
-  font-size: 14px;
+  font-size: var(--ar-fs-md);
 }
 .pf__req {
   font-style: normal;
@@ -104,12 +105,12 @@ textarea.pf__input {
 }
 .pf__help {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--pf-soft);
 }
 .pf__err {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--pf-bad);
 }
 .pf__fail {
@@ -125,7 +126,7 @@ textarea.pf__input {
   display: flex;
   align-items: flex-start;
   gap: 10px;
-  font-size: 14px;
+  font-size: var(--ar-fs-md);
   cursor: pointer;
 }
 .pf__chk input {
@@ -138,7 +139,7 @@ textarea.pf__input {
 .pf__btn {
   align-self: flex-start;
   padding: 11px 22px;
-  font: 600 15px inherit;
+  font: 600 var(--ar-fs-lg) inherit;
   color: #fff;
   background: var(--pf-accent);
   border: 0;
@@ -160,7 +161,7 @@ textarea.pf__input {
   overflow: hidden;
 }
 
-@media (max-width: 480px) {
+@include bp.phone {
   .pf__card {
     padding: 18px;
   }

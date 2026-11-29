@@ -157,7 +157,7 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
       background: var(--si-bg);
       color: var(--si-ink);
       font:
-        400 15px/1.5 'IBM Plex Sans',
+        400 var(--ar-fs-lg)/1.5 'IBM Plex Sans',
         system-ui,
         sans-serif;
     }
@@ -190,7 +190,7 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
     .si__eyebrow {
       margin: 0;
       font:
-        600 12px/1 'IBM Plex Mono',
+        600 var(--ar-fs-xs)/1 'IBM Plex Mono',
         monospace;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -206,7 +206,7 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
     .si__soft {
       margin: 0;
       color: var(--si-soft);
-      font-size: 14px;
+      font-size: var(--ar-fs-md);
     }
     .si__form {
       display: flex;
@@ -215,7 +215,7 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
     }
     .si__form label {
       font-weight: 600;
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
       margin-top: 6px;
     }
     .si__form input {
@@ -229,7 +229,7 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
     .si__btn {
       margin-top: 10px;
       font:
-        600 15px 'IBM Plex Sans',
+        600 var(--ar-fs-lg) 'IBM Plex Sans',
         sans-serif;
       padding: 12px;
       border: 0;
@@ -247,7 +247,7 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
       background: none;
       color: var(--si-accent);
       font:
-        500 14px 'IBM Plex Sans',
+        500 var(--ar-fs-md) 'IBM Plex Sans',
         sans-serif;
       cursor: pointer;
       padding: 4px 0;

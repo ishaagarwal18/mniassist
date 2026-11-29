@@ -153,7 +153,7 @@ const REFRESH_MS = 60_000;
     }
     .st__h2 {
       margin: 18px 0 0;
-      font: 600 15px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
     }
     .st__banner {
       display: grid;
@@ -162,10 +162,10 @@ const REFRESH_MS = 60_000;
       border-radius: var(--ar-radius-card, 10px);
       border: 1px solid var(--ar-line-200);
       background: var(--ar-white);
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
     }
     .st__banner strong {
-      font: 600 17px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
     }
     .st__banner--good {
       border-color: var(--ar-green-200, var(--ar-line-200));
@@ -193,7 +193,7 @@ const REFRESH_MS = 60_000;
       justify-content: space-between;
       padding: 12px 16px;
       border-top: 1px solid var(--ar-line-200);
-      font: 400 14px var(--ar-font-sans);
+      font: 400 var(--ar-fs-md) var(--ar-font-sans);
     }
     .st__row:first-child {
       border-top: 0;
@@ -219,18 +219,18 @@ const REFRESH_MS = 60_000;
     .inc h2,
     .inc h3 {
       margin: 0;
-      font: 600 14px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
     }
     .inc__msg {
       margin: 0;
-      font: 400 13.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-md)/1.5 var(--ar-font-sans);
       white-space: pre-line;
     }
     .inc__meta,
     .st__quiet,
     .st__help {
       margin: 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .st__help {

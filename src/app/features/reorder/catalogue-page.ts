@@ -263,7 +263,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
       background: var(--cp-bg);
       color: var(--cp-ink);
       font:
-        400 15px/1.5 'IBM Plex Sans',
+        400 var(--ar-fs-lg)/1.5 'IBM Plex Sans',
         system-ui,
         sans-serif;
     }
@@ -297,7 +297,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
     .cp__eyebrow {
       margin: 0;
       font:
-        600 12px/1 'IBM Plex Mono',
+        600 var(--ar-fs-xs)/1 'IBM Plex Mono',
         monospace;
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -323,7 +323,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
     .cp__card h2 {
       margin: 0;
       font:
-        600 18px 'IBM Plex Sans Condensed',
+        600 var(--ar-fs-xl) 'IBM Plex Sans Condensed',
         'IBM Plex Sans',
         sans-serif;
     }
@@ -332,11 +332,11 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
       color: var(--cp-soft);
     }
     .cp__small {
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
     }
     .cp__mono {
       font-family: 'IBM Plex Mono', monospace;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
     }
     .cp__find {
       display: flex;
@@ -385,7 +385,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
       text-align: right;
     }
     .cp__band {
-      font-size: 12.5px;
+      font-size: var(--ar-fs-sm);
       font-weight: 600;
       color: var(--cp-good);
     }
@@ -406,7 +406,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
     }
     .cp__form label {
       font-weight: 600;
-      font-size: 13.5px;
+      font-size: var(--ar-fs-md);
       margin-top: 4px;
     }
     .cp__pair {
@@ -434,7 +434,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
     }
     .cp__btn {
       font:
-        600 15px 'IBM Plex Sans',
+        600 var(--ar-fs-lg) 'IBM Plex Sans',
         sans-serif;
       padding: 12px;
       border: 0;
@@ -452,7 +452,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
       background: none;
       color: var(--cp-accent);
       font:
-        500 14px 'IBM Plex Sans',
+        500 var(--ar-fs-md) 'IBM Plex Sans',
         sans-serif;
       cursor: pointer;
       padding: 4px 0;

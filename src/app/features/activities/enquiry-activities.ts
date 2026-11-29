@@ -89,7 +89,7 @@ import { ArTaskDialog } from './task-dialog';
     }
     .ea__t {
       margin: 0 0 8px;
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--ar-ink-500);
@@ -99,7 +99,7 @@ import { ArTaskDialog } from './task-dialog';
       align-items: center;
       gap: 8px;
       padding: 5px 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .ea__what {
@@ -108,7 +108,7 @@ import { ArTaskDialog } from './task-dialog';
       overflow-wrap: anywhere;
     }
     .ea__when {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
       white-space: nowrap;
     }
@@ -125,7 +125,7 @@ import { ArTaskDialog } from './task-dialog';
     }
     .ea__empty {
       margin: 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .ea__add {
@@ -140,7 +140,7 @@ import { ArTaskDialog } from './task-dialog';
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     }
   `,
 })

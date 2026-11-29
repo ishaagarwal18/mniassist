@@ -727,6 +727,7 @@ export function progressPercent(
     }
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -759,7 +760,7 @@ export function progressPercent(
       border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-control);
       color: var(--ar-bad-600);
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .wo__alert .wo__link {
       margin-left: auto;
@@ -770,7 +771,7 @@ export function progressPercent(
       background: none;
       border: 0;
       cursor: pointer;
-      font: 600 12.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-blue-600);
       text-decoration: underline;
     }
@@ -802,7 +803,7 @@ export function progressPercent(
       border-radius: 999px;
       background: var(--ar-white);
       cursor: pointer;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .wo__filter span {
@@ -829,7 +830,7 @@ export function progressPercent(
     }
     .wo__ref small,
     .wo__part small {
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       overflow: hidden;
       text-overflow: ellipsis;
@@ -840,7 +841,7 @@ export function progressPercent(
       grid-template-columns: minmax(60px, 1fr) auto;
       gap: 8px;
       align-items: center;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       font-variant-numeric: tabular-nums;
       color: var(--ar-ink-700);
     }
@@ -850,12 +851,12 @@ export function progressPercent(
     }
     .wo__hint {
       margin: 12px 0 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .wo__muted {
       margin: 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .wo__pad {
@@ -887,12 +888,12 @@ export function progressPercent(
     }
     .wo__empty h2 {
       margin: 4px 0 0;
-      font: 600 15px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .wo__empty p {
       margin: 0 0 6px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
 
@@ -912,7 +913,7 @@ export function progressPercent(
     }
     .wo__head-main p {
       margin: 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .wo__title {
@@ -922,7 +923,7 @@ export function progressPercent(
     }
     .wo__title h2 {
       margin: 0;
-      font-size: 17px;
+      font-size: var(--ar-fs-lg);
       font-weight: 600;
       color: var(--ar-ink-900);
     }
@@ -959,12 +960,12 @@ export function progressPercent(
       background: var(--ar-bg-50);
     }
     .wo__facts dt {
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .wo__facts dd {
       margin: 3px 0 0;
-      font: 600 14px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
       font-variant-numeric: tabular-nums;
     }
@@ -980,7 +981,7 @@ export function progressPercent(
       gap: 12px;
       align-items: center;
       margin: 14px 0 16px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
 
@@ -1007,7 +1008,7 @@ export function progressPercent(
       border-radius: 999px;
       border: 2px solid var(--ar-line-300);
       background: var(--ar-white);
-      font: 700 10.5px var(--ar-font-sans);
+      font: 700 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .wo__step--done .wo__dot {
@@ -1043,7 +1044,7 @@ export function progressPercent(
       flex-wrap: wrap;
       gap: 4px 10px;
       align-items: baseline;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .wo__step-top strong {
       font-weight: 600;
@@ -1054,7 +1055,7 @@ export function progressPercent(
       flex-wrap: wrap;
       gap: 6px 12px;
       align-items: center;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
       font-variant-numeric: tabular-nums;
     }
@@ -1069,7 +1070,7 @@ export function progressPercent(
       margin: 16px 0 0;
       padding-top: 12px;
       border-top: 1px solid var(--ar-line-100);
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .wo__remarks strong {
@@ -1096,7 +1097,7 @@ export function progressPercent(
       display: flex;
       gap: 8px;
       align-items: center;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
       cursor: pointer;
     }
@@ -1106,7 +1107,7 @@ export function progressPercent(
       border-radius: var(--ar-radius-control);
       background: var(--ar-blue-100);
       color: var(--ar-blue-700);
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .wo__form-error {
       margin: 0;
@@ -1114,10 +1115,10 @@ export function progressPercent(
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-bad-600);
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
 
-    @media (max-width: 640px) {
+    @include bp.small {
       .wo {
         padding: 14px 16px 24px;
       }

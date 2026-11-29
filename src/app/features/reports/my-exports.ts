@@ -175,11 +175,11 @@ export function fileSize(bytes: number): string {
       display: flex;
       flex-direction: column;
       min-width: 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       overflow-wrap: anywhere;
     }
     .me__muted {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .me__act {
