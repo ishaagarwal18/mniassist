@@ -219,6 +219,8 @@ export class ArPlatformConsole {
   }
 
   protected readonly atRiskOnly = signal(false);
+  /** Only workspaces still on a free trial: the ones to follow up before it ends. */
+  protected readonly trialsOnly = signal(false);
 
   // ---- scheduling a rate (Q2: service and in-window utility are priced only once a row exists) ----
   protected readonly rateCategories = [
@@ -348,7 +350,7 @@ export class ArPlatformConsole {
   }
 
   private readonly resource = rxResource({
-    params: () => ({ atRisk: this.atRiskOnly() }),
+    params: () => ({ atRisk: this.atRiskOnly(), trials: this.trialsOnly() }),
     stream: ({ params }) =>
       forkJoin({
         metrics: this.api.getMetrics(),
@@ -356,6 +358,7 @@ export class ArPlatformConsole {
           skipCount: 0,
           maxResultCount: 100,
           atRiskOnly: params.atRisk || undefined,
+          trialsOnly: params.trials || undefined,
         }),
         rates: this.api.getRateCards(true),
       }).pipe(

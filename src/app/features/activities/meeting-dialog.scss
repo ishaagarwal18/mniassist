@@ -448,3 +448,18 @@
     gap: 12px;
   }
 }
+
+.mt-slot-opts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 8px;
+  font-size: 13px;
+}
+
+.mt-slot-opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}

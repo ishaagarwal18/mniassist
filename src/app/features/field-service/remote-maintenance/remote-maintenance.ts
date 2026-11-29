@@ -704,6 +704,17 @@ type Tab = (typeof TABS)[number];
               placeholder="Who should go"
             />
           </label>
+          <label class="ar-field">
+            <span class="ar-field__label"
+              >Preferred visit date <span class="ar-field__opt">optional</span></span
+            >
+            <input
+              class="ar-field__input"
+              type="date"
+              [min]="todayIso"
+              [(ngModel)]="escalateVisitDate"
+            />
+          </label>
         </div>
         <div dialogActions>
           <button type="button" ar-button variant="ghost" (click)="showEscalateModal.set(false)">
@@ -1331,6 +1342,9 @@ export class ArRemoteMaintenance implements OnInit {
   // Escalate form
   escalateReason = '';
   escalateEngineer = '';
+  /** yyyy-MM-dd, optional: when the customer would like the engineer. */
+  escalateVisitDate = '';
+  protected readonly todayIso = new Date().toISOString().slice(0, 10);
 
   remediationSteps = computed(() => stringList(this.currentSession()?.remediationStepsJson));
   spareParts = computed(() => stringList(this.currentSession()?.recommendedSparePartsJson));
@@ -1480,6 +1494,7 @@ export class ArRemoteMaintenance implements OnInit {
       ? `The fault on ${model} persists after the remote steps. It needs a part replaced and tested on site.`
       : '';
     this.escalateEngineer = '';
+    this.escalateVisitDate = '';
     this.showEscalateModal.set(true);
   }
 
@@ -1492,6 +1507,7 @@ export class ArRemoteMaintenance implements OnInit {
         sessionId: cur.id,
         reason: this.escalateReason.trim(),
         assignedFieldEngineer: this.escalateEngineer.trim() || undefined,
+        preferredVisitDate: this.escalateVisitDate || undefined,
       })
       .subscribe({
         next: (res) => {

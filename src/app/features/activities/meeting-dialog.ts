@@ -493,6 +493,30 @@ const REMINDERS: { label: string; minutes: number }[] = [
             <ar-icon name="calendar" [size]="14" />
             <span>{{ suggesting() ? 'Checking team calendars…' : 'Find a time when everyone is free' }}</span>
           </button>
+          <div class="mt-slot-opts">
+            <label class="mt-slot-opt">
+              Gap between meetings
+              <select
+                class="ar-field__input"
+                aria-label="Gap between meetings"
+                (change)="slotBuffer.set(+$any($event.target).value)"
+              >
+                @for (m of [0, 10, 15, 30]; track m) {
+                  <option [value]="m" [selected]="m === slotBuffer()">
+                    {{ m === 0 ? 'None' : m + ' min' }}
+                  </option>
+                }
+              </select>
+            </label>
+            <label class="mt-slot-opt">
+              <input
+                type="checkbox"
+                [checked]="slotWeekends()"
+                (change)="slotWeekends.set($any($event.target).checked)"
+              />
+              Include weekends
+            </label>
+          </div>
 
           @if (slots() !== null) {
             <div class="mt-slots-wrap">
@@ -690,6 +714,9 @@ export class ArMeetingDialog implements OnInit, OnDestroy {
   protected readonly conflicts = signal<MeetingConflictDto[]>([]);
   protected readonly slots = signal<SlotDto[] | null>(null);
   protected readonly suggesting = signal(false);
+  /** Free time kept either side of other meetings when suggesting a slot. */
+  protected readonly slotBuffer = signal(0);
+  protected readonly slotWeekends = signal(false);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   /** The server refused a clash the check had not shown, and the person has now seen it. */
@@ -863,6 +890,8 @@ export class ArMeetingDialog implements OnInit, OnDestroy {
             toUtc: new Date(day.getTime() + 8 * 86_400_000).toISOString(),
             utcOffsetMinutes: utcOffsetMinutes(),
             excludeMeetingId: this.meeting()?.id ?? null,
+            bufferMinutes: this.slotBuffer(),
+            includeWeekends: this.slotWeekends(),
             max: 8,
           }),
         ),

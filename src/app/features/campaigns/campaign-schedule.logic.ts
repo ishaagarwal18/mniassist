@@ -12,6 +12,8 @@ export interface ScheduleDraft {
   dayOfMonth: string;
   /** yyyy-MM-dd, optional. */
   endsOn: string;
+  /** Stop after this many sends (1–1000); blank for no limit. */
+  maxSends: string;
   quietHours: boolean;
   quietFrom: string;
   quietUntil: string;
@@ -41,6 +43,7 @@ export function defaultScheduleDraft(now = new Date()): ScheduleDraft {
     daysOfWeek: [d.getDay()],
     dayOfMonth: String(Math.min(d.getDate(), 28)),
     endsOn: '',
+    maxSends: '',
     quietHours: true,
     quietFrom: '21:00',
     quietUntil: '08:00',
@@ -64,6 +67,11 @@ export function scheduleProblem(d: ScheduleDraft, now = new Date()): string | nu
   }
   if (d.endsOn && d.recurrence !== RecurrenceKind.Once && d.endsOn < d.date)
     return 'The end date is before the first send.';
+  if (d.recurrence !== RecurrenceKind.Once && d.maxSends.trim()) {
+    const n = Number(d.maxSends);
+    if (!Number.isInteger(n) || n < 1 || n > 1000)
+      return 'Stop after must be a whole number of sends from 1 to 1000.';
+  }
   if (d.quietHours && (!/^\d{2}:\d{2}$/.test(d.quietFrom) || !/^\d{2}:\d{2}$/.test(d.quietUntil)))
     return 'Set when quiet hours start and end.';
   return null;
@@ -84,6 +92,8 @@ export function toScheduleInput(d: ScheduleDraft): ScheduleCampaignInput {
         d.recurrence !== RecurrenceKind.Once && d.endsOn
           ? new Date(`${d.endsOn}T23:59:59`).toISOString()
           : null,
+      maxOccurrences:
+        d.recurrence !== RecurrenceKind.Once && d.maxSends.trim() ? Number(d.maxSends) : null,
       quietHoursEnabled: d.quietHours,
       quietFrom: `${d.quietFrom}:00`,
       quietUntil: `${d.quietUntil}:00`,

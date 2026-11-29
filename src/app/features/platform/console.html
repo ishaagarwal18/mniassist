@@ -144,6 +144,14 @@
           />
           <span>Only those needing attention</span>
         </label>
+        <label class="toggle">
+          <input
+            type="checkbox"
+            [checked]="trialsOnly()"
+            (change)="trialsOnly.set($any($event.target).checked)"
+          />
+          <span>Only trials</span>
+        </label>
       </header>
 
       <table class="tbl">

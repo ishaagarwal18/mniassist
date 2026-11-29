@@ -33,6 +33,8 @@ export class ContactService {
   readonly includeSubsidiaries = signal(true);
   readonly skipCount = signal(0);
   readonly maxResultCount = signal(1000);
+  /** Lowest lead score to load, applied by the server so a list over the page size is filtered whole. */
+  readonly minScore = signal<number | null>(null);
 
   private readonly contactsResource = rxResource({
     params: () => ({
@@ -41,6 +43,7 @@ export class ContactService {
       includeSubsidiaries: this.accountId() ? this.includeSubsidiaries() : undefined,
       skipCount: this.skipCount(),
       maxResultCount: this.maxResultCount(),
+      minScore: this.minScore() ?? undefined,
     }),
     stream: ({ params }) =>
       this.api.getList(params).pipe(

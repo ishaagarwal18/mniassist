@@ -391,6 +391,23 @@
               (change)="patchSchedule({ endsOn: $any($event.target).value })"
             />
           </label>
+          <label class="ar-field" for="sched-max">
+            <span class="ar-field__label"
+              >Stop after <span class="ar-field__opt">sends, optional</span></span
+            >
+            <input
+              id="sched-max"
+              type="number"
+              min="1"
+              max="1000"
+              step="1"
+              inputmode="numeric"
+              class="ar-field__input"
+              placeholder="No limit"
+              [value]="d.maxSends"
+              (input)="patchSchedule({ maxSends: $any($event.target).value })"
+            />
+          </label>
         }
         <label class="sched__check">
           <input

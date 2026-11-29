@@ -50,6 +50,18 @@
           Everyone
         </button>
       </div>
+      @if (scope() === 'everyone' && people.users().length) {
+        <select
+          class="ar-field__input cl__rep"
+          aria-label="Calls by"
+          (change)="rep.set($any($event.target).value)"
+        >
+          <option value="" [selected]="!rep()">All reps</option>
+          @for (u of people.users(); track u.userId) {
+            <option [value]="u.userId" [selected]="u.userId === rep()">{{ u.name }}</option>
+          }
+        </select>
+      }
     }
     <label class="cl__chk" for="cl-waiting">
       <input

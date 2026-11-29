@@ -7,6 +7,7 @@ import {
   Component,
   computed,
   inject,
+  effect,
   signal,
   viewChild,
   ViewChild,
@@ -198,6 +199,11 @@ export class ArContacts {
   constructor() {
     // Consent may have changed in Customer 360 while this singleton store remained alive.
     this.store.reload();
+    // Hot (60+) and warm (25+) set the server's minimum; the band's upper end is applied on screen.
+    effect(() => {
+      const band = this.scoreFilter();
+      this.store.minScore.set(band === '60' ? 60 : band === '25' ? 25 : null);
+    });
   }
   @ViewChild('gridComp') protected gridComp?: GridComponent;
 

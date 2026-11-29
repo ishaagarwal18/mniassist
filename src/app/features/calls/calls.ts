@@ -26,6 +26,7 @@ import { errorMessage } from '../activities/activity-logic';
 import { ArCallOutcomeDialog } from './call-outcome-dialog';
 import { VoiceConversationSnapshotDto } from '../../proxy/messaging/whats-app-call.service';
 import { CallGateway } from './call-gateway';
+import { ActivityDirectory } from '../activities/activity-directory';
 import {
   OUTCOME_LABEL,
   STATUS_LABEL,
@@ -64,6 +65,9 @@ export class ArCalls {
 
   protected readonly canSeeAll = grantedPolicy('AutoReach.Inbox.ViewAll', this.permissions);
   protected readonly scope = signal<'mine' | 'everyone'>('mine');
+  /** With Everyone: one rep's calls, or all when empty. */
+  protected readonly rep = signal('');
+  protected readonly people = inject(ActivityDirectory);
   protected readonly waiting = signal(false);
   /** Starts from `?q=` (Customer 360 links here for one customer). */
   protected readonly search = signal(initialSearch());
@@ -104,8 +108,10 @@ export class ArCalls {
   });
 
   constructor() {
+    void this.people.load().catch(() => undefined);
     effect(() => {
       this.scope();
+      this.rep();
       this.waiting();
       this.limit();
       this.tick();
@@ -124,6 +130,7 @@ export class ArCalls {
       const page = await firstValueFrom(
         this.api.getList({
           mine: this.scope() === 'mine',
+          repUserId: this.scope() === 'everyone' && this.rep() ? this.rep() : null,
           needsOutcome: this.waiting(),
           maxResultCount: this.limit(),
         }),
