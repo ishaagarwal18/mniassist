@@ -8,6 +8,7 @@ import { LanguageService } from '../core/i18n/language.service';
 import { PermissionService } from '@abp/ng.core';
 import { PlanService } from '../core/services/plan.service';
 import { CurrentUserService } from '../core/services/current-user.service';
+import { BrandingStore } from '../core/services/branding.store';
 import { describe, expect, it, beforeEach, vi } from 'vitest';
 
 describe('ArTopbar responsive breadcrumbs with sidebar collapsed state', () => {
@@ -33,6 +34,10 @@ describe('ArTopbar responsive breadcrumbs with sidebar collapsed state', () => {
           useValue: {
             t: (key: string) => key,
           },
+        },
+        {
+          provide: BrandingStore,
+          useValue: { logoDataUrl: signal(null), hasLogo: signal(false), tenantName: signal(null) },
         },
         {
           provide: NavDrawer,
