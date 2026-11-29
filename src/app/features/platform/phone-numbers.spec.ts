@@ -1,10 +1,18 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ArTopbar } from '../../layout/topbar';
 import { PlatformAdminService } from '../../proxy/administration';
 import { ArPhoneNumbers, PhoneNumberPurchaseService } from './phone-numbers';
+import { ArDialog } from '../../ui/dialog';
+
+/** The rent confirmation is an ArDialog; this renders its content inline, as the other dialog specs do. */
+@Component({ selector: 'ar-dialog', template: '<ng-content />' })
+class TestDialog {
+  readonly title = input<string>();
+  readonly dismiss = output<void>();
+}
 
 @Component({ selector: 'ar-topbar', template: '' })
 class TestTopbar {
@@ -47,8 +55,8 @@ describe('Phone numbers', () => {
         },
       ],
     }).overrideComponent(ArPhoneNumbers, {
-      remove: { imports: [ArTopbar] },
-      add: { imports: [TestTopbar] },
+      remove: { imports: [ArTopbar, ArDialog] },
+      add: { imports: [TestTopbar, TestDialog] },
     });
   });
   afterEach(() => TestBed.resetTestingModule());
@@ -76,14 +84,15 @@ describe('Phone numbers', () => {
 
     button(root, 'Rent…').click();
     fixture.detectChanges();
-    expect(button(root, 'Rent this number').disabled).toBe(true); // nothing to confirm with yet
-    const again = [...root.querySelectorAll<HTMLLabelElement>('label')]
+    const page = root;
+    expect(button(page, 'Rent this number').disabled).toBe(true); // nothing to confirm with yet
+    const again = [...page.querySelectorAll<HTMLLabelElement>('label')]
       .find((l) => l.textContent?.includes('Type the number again'))!
       .querySelector('input') as HTMLInputElement;
     again.value = '08069991111';
     again.dispatchEvent(new Event('input'));
     fixture.detectChanges();
-    button(root, 'Rent this number').click();
+    button(page, 'Rent this number').click();
     await fixture.whenStable();
     fixture.detectChanges();
     expect(api.purchase).toHaveBeenCalledWith(

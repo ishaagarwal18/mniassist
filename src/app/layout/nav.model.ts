@@ -143,7 +143,7 @@ export const NAV: readonly NavGroup[] = [
     ],
   },
   {
-    heading: 'Sales Operations',
+    heading: 'Sales',
     items: [
       {
         label: 'Enquiries',
@@ -197,7 +197,7 @@ export const NAV: readonly NavGroup[] = [
     ],
   },
   {
-    heading: 'Sales Orders & invoices',
+    heading: 'Orders & invoices',
     items: [
       {
         label: 'Sales orders',

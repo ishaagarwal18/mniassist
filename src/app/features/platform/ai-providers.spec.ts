@@ -1,3 +1,4 @@
+import { provideRouter } from '@angular/router';
 import { Component, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
@@ -57,7 +58,7 @@ describe('AI providers', () => {
     );
     TestBed.configureTestingModule({
       imports: [ArAiProviders],
-      providers: [{ provide: AiProviderSettingsService, useValue: api }],
+      providers: [provideRouter([]), { provide: AiProviderSettingsService, useValue: api }],
     }).overrideComponent(ArAiProviders, {
       remove: { imports: [ArTopbar] },
       add: { imports: [TestTopbar] },

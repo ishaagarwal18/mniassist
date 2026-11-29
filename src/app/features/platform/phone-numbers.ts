@@ -12,6 +12,7 @@ import { firstValueFrom } from 'rxjs';
 import { ArTopbar } from '../../layout/topbar';
 import { PlatformAdminService } from '../../proxy/administration';
 import { ArButton } from '../../ui/button';
+import { ArDialog } from '../../ui/dialog';
 
 export interface AvailablePhoneNumber {
   phoneNumber: string;
@@ -64,7 +65,7 @@ export class PhoneNumberPurchaseService {
  */
 @Component({
   selector: 'ar-phone-numbers',
-  imports: [FormsModule, ArTopbar, ArButton],
+  imports: [FormsModule, ArTopbar, ArButton, ArDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar title="Phone numbers" help="Find and rent Exotel numbers for a workspace." />
@@ -147,59 +148,57 @@ export class PhoneNumberPurchaseService {
       </section>
 
       @if (chosen(); as n) {
-        <section class="card" aria-labelledby="pn-rent">
-          <h2 id="pn-rent">
-            Rent <span translate="no">{{ n.phoneNumber }}</span>
-          </h2>
+        <!-- A dialog, so the confirmation opens in view: as a card it appeared after the whole results list,
+             where "Rent…" seemed to do nothing. -->
+        <ar-dialog [title]="'Rent ' + n.phoneNumber" (dismiss)="chosen.set(null)">
           <p>
             Exotel charges the workspace's account
             <strong translate="no">{{ n.rentalPrice ?? 'its' }}</strong> a month for this number.
             Type the number again to confirm.
           </p>
-          <div class="row">
-            <label class="ar-field"
-              ><span>Type the number again</span>
-              <input
-                class="ar-field__input"
-                inputmode="tel"
-                [ngModel]="confirm()"
-                (ngModelChange)="confirm.set($event)"
-            /></label>
-            <label class="ar-field"
-              ><span>Name (optional)</span>
-              <input
-                class="ar-field__input"
-                maxlength="64"
-                [ngModel]="name()"
-                (ngModelChange)="name.set($event)"
-            /></label>
-            <label class="ar-field"
-              ><span>Incoming calls go to</span>
-              <select
-                class="ar-field__input"
-                [ngModel]="route()"
-                (ngModelChange)="route.set($event)"
-              >
-                <option value="menu">The line's menu flow</option>
-                <option value="ai">The line's AI call flow</option>
-                <option value="none">Nowhere yet</option>
-              </select></label
-            >
-          </div>
-          <div class="row">
+          @if (error()) {
+            <p class="err" role="alert">{{ error() }}</p>
+          }
+          <label class="ar-field"
+            ><span>Type the number again</span>
+            <input
+              class="ar-field__input"
+              inputmode="tel"
+              [ngModel]="confirm()"
+              (ngModelChange)="confirm.set($event)"
+          /></label>
+          <label class="ar-field"
+            ><span>Name (optional)</span>
+            <input
+              class="ar-field__input"
+              maxlength="64"
+              [ngModel]="name()"
+              (ngModelChange)="name.set($event)"
+          /></label>
+          <label class="ar-field"
+            ><span>Incoming calls go to</span>
+            <select class="ar-field__input" [ngModel]="route()" (ngModelChange)="route.set($event)">
+              <option value="menu">The line's menu flow</option>
+              <option value="ai">The line's AI call flow</option>
+              <option value="none">Nowhere yet</option>
+            </select></label
+          >
+          <div dialogActions>
+            <button ar-button variant="quiet" type="button" (click)="chosen.set(null)">
+              Cancel
+            </button>
             <button
               ar-button
+              variant="primary"
               type="button"
+              data-novalidate
               [disabled]="busy() || !confirm().trim()"
               (click)="rent()"
             >
               {{ busy() ? 'Renting…' : 'Rent this number' }}
             </button>
-            <button ar-button variant="quiet" type="button" (click)="chosen.set(null)">
-              Cancel
-            </button>
           </div>
-        </section>
+        </ar-dialog>
       }
 
       @if (rented(); as r) {
@@ -213,6 +212,10 @@ export class PhoneNumberPurchaseService {
     </main>
   `,
   styles: `
+    .err {
+      margin: 0;
+      color: var(--ar-bad-600);
+    }
     .numbers {
       padding: 16px;
       display: grid;
@@ -238,6 +241,10 @@ export class PhoneNumberPurchaseService {
     .row .ar-field {
       flex: 0 1 200px;
       min-width: 0;
+    }
+    /* Workspace names are long ("Platform's own workspace"): the first field gets more room. */
+    .row .ar-field:first-child {
+      flex-basis: 280px;
     }
     .list {
       list-style: none;

@@ -23,7 +23,7 @@ function rupees(paise: number): string {
   imports: [ArTopbar, ArBanner, ArCard, ArStatTile, RouterLink, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './billing-reports-page.html',
-  styleUrl: './milestones-due-page.scss',
+  styleUrl: './billing-ledger-pages.scss',
 })
 export class ArBillingReportsPage {
   private readonly api = inject(BillingReportService);

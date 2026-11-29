@@ -45,6 +45,13 @@
   margin-top: 0;
 }
 
+/* Fields in a panel are plain blocks: without this, each one's help text ran straight into the next
+   field's label. */
+.panel > :is(.ar-field, .ai__grid, .ai__channels, .ai__ask) + :is(.ar-field, .ai__grid, .ai__ask),
+.panel > .ai__hint + .ar-field {
+  margin-top: 18px;
+}
+
 .ai__grid {
   display: grid;
   grid-template-columns: 1.6fr 1fr;

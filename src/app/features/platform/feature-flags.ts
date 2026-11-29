@@ -3,8 +3,10 @@ import {
   Component,
   OnInit,
   computed,
+  effect,
   inject,
   signal,
+  untracked,
 } from '@angular/core';
 import { CommonModule, NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -339,10 +341,15 @@ export class ArFeatureFlags implements OnInit {
     if (this.mode === 'new') {
       this.openNew();
     } else if (this.mode === 'edit') {
+      // The rules load after the page opens: fill the form once the rule being edited arrives.
       const id = this.route?.snapshot?.paramMap?.get('id');
-      const item = this.flags().find((f: FeatureFlagDto) => f.id === id);
-      if (item) this.openEdit(item);
-      else this.openNew();
+      let filled = false;
+      effect(() => {
+        if (filled || this.resource.isLoading()) return;
+        const item = this.flags().find((f: FeatureFlagDto) => f.id === id);
+        filled = true;
+        untracked(() => (item ? this.openEdit(item) : this.openNew()));
+      });
     }
   }
 
@@ -409,8 +416,9 @@ export class ArFeatureFlags implements OnInit {
     }
   }
 
+  /** From the list, the rule form opens as its own page; the list never renders the editor in place. */
   protected goNew(): void {
-    if (this.router && this.isPage) {
+    if (this.router && !this.isPage) {
       void this.router.navigate(['/platform/feature-flags/new']);
     } else {
       this.openNew();
@@ -418,7 +426,7 @@ export class ArFeatureFlags implements OnInit {
   }
 
   protected goEdit(f: FeatureFlagDto): void {
-    if (this.router && this.isPage && f.id) {
+    if (this.router && !this.isPage && f.id) {
       void this.router.navigate(['/platform/feature-flags', f.id, 'edit']);
     } else {
       this.openEdit(f);

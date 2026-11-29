@@ -4,10 +4,12 @@ import {
   Component,
   Injectable,
   OnInit,
+  computed,
   inject,
   signal,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ArTopbar } from '../../layout/topbar';
 import { ArButton } from '../../ui/button';
@@ -121,7 +123,7 @@ export class AiProviderSettingsService {
  */
 @Component({
   selector: 'ar-ai-providers',
-  imports: [FormsModule, ArTopbar, ArButton, ArState],
+  imports: [FormsModule, RouterLink, ArTopbar, ArButton, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -273,6 +275,7 @@ export class AiProviderSettingsService {
                   <th scope="col">Key</th>
                   <th scope="col">Used for</th>
                   <th scope="col">Setting name</th>
+                  <th scope="col">Status</th>
                 </tr>
               </thead>
               <tbody>
@@ -283,6 +286,27 @@ export class AiProviderSettingsService {
                     <td>{{ usage[p.key] }}{{ p.inUse ? '' : ' (not used yet)' }}</td>
                     <td>
                       <code translate="no">{{ p.configKey }}</code>
+                    </td>
+                    <td class="act">
+                      @if (p.key === 'openai' || p.key === 'anthropic') {
+                        @if (activeAnalysis() === p.key) {
+                          <span class="badge badge--on">Active for analysis</span>
+                        } @else {
+                          <button
+                            ar-button
+                            type="button"
+                            [disabled]="busy() || !p.configured"
+                            [attr.title]="p.configured ? null : 'Set this provider’s key first'"
+                            (click)="useForAnalysis(p.key)"
+                          >
+                            Use for analysis
+                          </button>
+                        }
+                      } @else {
+                        <a routerLink="/calls/ai-agents" class="link">{{
+                          p.configured ? 'Choose per voice agent' : 'Key needed on the relay'
+                        }}</a>
+                      }
                     </td>
                   </tr>
                 }
@@ -335,6 +359,23 @@ export class AiProviderSettingsService {
       gap: 8px 16px;
       margin-bottom: 8px;
     }
+    .act {
+      white-space: nowrap;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: var(--ar-radius-chip);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
+    }
+    .badge--on {
+      background: var(--ar-good-100, #dcfae6);
+      color: var(--ar-good-700, #067647);
+    }
+    .link {
+      color: var(--ar-blue-600, #2563eb);
+      font-size: var(--ar-fs-sm);
+    }
     .rates .ar-field {
       min-width: 0;
     }
@@ -379,6 +420,31 @@ export class ArAiProviders implements OnInit {
   protected readonly rates = signal<Record<string, number | null>>({});
   protected readonly ratesSaved = signal(false);
   protected readonly ratesError = signal('');
+  /**
+   * The provider doing analysis now: the saved choice, or on Automatic, OpenAI when it has a key, else
+   * Anthropic (the server's own rule, AnalysisModelChooser).
+   */
+  protected readonly activeAnalysis = computed<string | null>(() => {
+    const s = this.settings();
+    if (!s) return null;
+    const has = (k: string) => s.providers.some((p) => p.key === k && p.configured);
+    if (s.analysisProvider === 'openai' || s.analysisProvider === 'anthropic')
+      return has(s.analysisProvider)
+        ? s.analysisProvider
+        : has('openai')
+          ? 'openai'
+          : has('anthropic')
+            ? 'anthropic'
+            : null;
+    return has('openai') ? 'openai' : has('anthropic') ? 'anthropic' : null;
+  });
+
+  /** "Use for analysis" in the providers table: the same choice as the Provider list above, saved at once. */
+  protected async useForAnalysis(key: string): Promise<void> {
+    this.choice.set(key);
+    await this.save();
+  }
+
   protected readonly usage: Record<string, string> = {
     openai: 'Voice calls, analysis, voice previews',
     anthropic: 'Analysis, assistant',

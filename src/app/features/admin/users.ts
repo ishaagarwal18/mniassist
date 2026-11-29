@@ -99,7 +99,7 @@ interface Row extends IdentityUserDto {
               </e-column>
               <e-column
                 headerText="Actions"
-                width="140"
+                width="230"
                 textAlign="Right"
                 [allowSorting]="false"
                 [allowFiltering]="false"
@@ -301,7 +301,7 @@ interface Row extends IdentityUserDto {
       padding: 20px;
     }
     .page__col {
-      max-width: 980px;
+      max-width: 1180px;
       display: flex;
       flex-direction: column;
       gap: 16px;

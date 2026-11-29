@@ -69,6 +69,14 @@ button {
   }
 }
 
+/* In a scrolling column, cards keep their natural height and the column scrolls. Flex items shrink by
+   default, which squeezed cards below their content (radar settings, AI assistant) so it spilled over
+   the next card. :where() keeps this at zero specificity: a child the page sets to fill (flex: 1) keeps
+   its own rule. */
+:where(.ar-scroll) > * {
+  flex-shrink: 0;
+}
+
 .ar-scroll {
   overflow-y: auto;
   overflow-x: auto;

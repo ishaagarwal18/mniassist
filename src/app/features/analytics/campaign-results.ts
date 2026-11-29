@@ -101,13 +101,19 @@ function totals(items: readonly CampaignResultDto[]): Totals {
                 </ng-template>
               </e-column>
               <e-column field="started" headerText="Started" width="110" />
-              <e-column field="sent" headerText="Sent" type="number" textAlign="Right" width="90" />
+              <e-column
+                field="sent"
+                headerText="Sent"
+                type="number"
+                textAlign="Right"
+                width="110"
+              />
               <e-column
                 field="readPct"
                 headerText="Read"
                 type="number"
                 textAlign="Right"
-                width="80"
+                width="110"
                 format="P0"
               />
               <e-column
@@ -115,14 +121,14 @@ function totals(items: readonly CampaignResultDto[]): Totals {
                 headerText="Replied"
                 type="number"
                 textAlign="Right"
-                width="90"
+                width="110"
               />
               <e-column
                 field="replyPct"
                 headerText="Reply rate"
                 type="number"
                 textAlign="Right"
-                width="100"
+                width="130"
                 format="P1"
               />
               <e-column
@@ -130,15 +136,15 @@ function totals(items: readonly CampaignResultDto[]): Totals {
                 headerText="Enquiries"
                 type="number"
                 textAlign="Right"
-                width="100"
+                width="110"
               />
-              <e-column field="won" headerText="Won" type="number" textAlign="Right" width="70" />
+              <e-column field="won" headerText="Won" type="number" textAlign="Right" width="110" />
               <e-column
                 field="wonValue"
                 headerText="Won value (₹)"
                 type="number"
                 textAlign="Right"
-                width="130"
+                width="150"
                 format="N0"
               />
               <e-column
@@ -154,7 +160,7 @@ function totals(items: readonly CampaignResultDto[]): Totals {
                 headerText="Cost / enquiry (₹)"
                 type="number"
                 textAlign="Right"
-                width="140"
+                width="170"
                 format="N0"
               />
             </e-columns>
@@ -184,6 +190,11 @@ function totals(items: readonly CampaignResultDto[]): Totals {
       flex-direction: column;
       gap: 14px;
     }
+    /* Cards keep their natural height: in this flex column they shrank, and the funnel's note ran over
+       the card's bottom edge. */
+    .cr > * {
+      flex-shrink: 0;
+    }
     .cr ar-card {
       display: block;
       min-width: 0;
@@ -195,7 +206,8 @@ function totals(items: readonly CampaignResultDto[]): Totals {
     }
     .cr__tiles {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      /* All six figures on one row on a laptop (auto-fill at 180px left "Cost per enquiry" alone). */
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 12px;
     }
     .cr__note {

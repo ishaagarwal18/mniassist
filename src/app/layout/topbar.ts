@@ -87,8 +87,9 @@ import { pathOf } from './cockpit-origin.logic';
           } @else if (groupHeading(); as g) {
             @if (g.toLowerCase() !== title().toLowerCase()) {
               <div class="tb__crumb-group-wrap">
-                @if (sidebarCollapsed() && !underStrip()) {
-                  <!-- COLLAPSED SIDEBAR, no tab strip: Interactive Dropdown Switcher -->
+                @if ((sidebarCollapsed() && !underStrip()) || groupLinkLeadsNowhere()) {
+                  <!-- COLLAPSED SIDEBAR, no tab strip, or a group link that would go nowhere new:
+                       Interactive Dropdown Switcher -->
                   <button
                     type="button"
                     class="tb__crumb-dropdown-btn"
@@ -595,6 +596,15 @@ export class ArTopbar {
   }
 
   protected readonly parentItem = computed(() => this.trail().parentItem);
+  /**
+   * The group crumb links to the group's first page. On that page itself (Administration on /settings),
+   * or when the next crumb already links there (Administration › Settings › Lead forms), the link would
+   * go nowhere new, so it opens the group's page list instead.
+   */
+  protected readonly groupLinkLeadsNowhere = computed(() => {
+    const target = this.groupPrimaryRoute();
+    return target === pathOf(this.currentUrl() ?? '') || target === this.trail().parentItem?.route;
+  });
   protected readonly activeItemRoute = computed(() => this.trail().activeItem?.route ?? null);
 
   constructor() {

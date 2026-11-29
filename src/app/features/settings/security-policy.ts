@@ -247,6 +247,7 @@ type Num = {
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -264,16 +265,23 @@ type Num = {
       flex-direction: column;
       gap: 16px;
     }
-    .sp__grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 12px;
-    }
+    /* Fields and checkboxes share the same two columns, so their edges line up (they used different
+       auto-fill minimums and landed on different column edges). */
+    .sp__grid,
     .sp__checks {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 8px 16px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px 16px;
+    }
+    .sp__checks {
+      row-gap: 8px;
       margin-top: 12px;
+    }
+    @include bp.phone {
+      .sp__grid,
+      .sp__checks {
+        grid-template-columns: minmax(0, 1fr);
+      }
     }
     .sp__gap {
       margin-top: 12px;

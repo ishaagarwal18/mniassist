@@ -71,7 +71,7 @@ interface OrderGroup {
   imports: [ArTopbar, ArBanner, ArButton, ArCard, ArChip, ArStatTile, RouterLink, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './retention-page.html',
-  styleUrl: './milestones-due-page.scss',
+  styleUrl: './billing-ledger-pages.scss',
 })
 export class ArRetentionPage {
   private readonly api = inject(RetentionService);

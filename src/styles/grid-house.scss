@@ -660,3 +660,14 @@ ejs-grid[arGrid] {
     }
   }
 }
+
+/* A grid fills its container (height: 100% above). In an ordinary block card under a title and a
+   description, that is 100% of the card plus the heading, so the pager hung below the card (support
+   access, compliance, campaign results). A container that holds a grid lays its children out as a
+   column instead, so the grid takes what is left. :where() keeps this at zero specificity: any page
+   that sets its own display for the container keeps it. */
+:where(:has(> ejs-grid[arGrid])) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
