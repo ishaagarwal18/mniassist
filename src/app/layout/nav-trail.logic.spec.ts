@@ -47,7 +47,9 @@ describe('resolveNavTrail breadcrumb logic', () => {
 
   it('resolves Calls for /calls and for the IVR set-up', () => {
     expect(resolveNavTrail('/calls', 'Calls').groupHeading).toBe('Phone & calls');
-    expect(resolveNavTrail('/channels/voice-ivr', 'Voice / IVR').groupHeading).toBe('Phone & calls');
+    expect(resolveNavTrail('/channels/voice-ivr', 'Voice / IVR').groupHeading).toBe(
+      'Phone & calls',
+    );
   });
 
   it('resolves Orders & invoices for sales orders, invoices, re-orders and collections', () => {

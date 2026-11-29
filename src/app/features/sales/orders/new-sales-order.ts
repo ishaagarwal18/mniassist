@@ -94,8 +94,7 @@ export class ArNewSalesOrder {
 
   protected readonly itemCount = computed(
     () =>
-      this.lines().filter((l) => l.partNumber.trim() || l.quantity > 0 || l.itemName.trim())
-        .length,
+      this.lines().filter((l) => l.partNumber.trim() || l.quantity > 0 || l.itemName.trim()).length,
   );
 
   protected readonly totalQuantity = computed(() =>

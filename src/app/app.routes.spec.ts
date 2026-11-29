@@ -28,22 +28,32 @@ describe('application route permissions', () => {
     const policies = new Set<string>(grants);
     TestBed.configureTestingModule({
       providers: [
-        provideRouter(routes.map((route) => {
-          if (route.children) {
-            return {
-              ...route,
-              loadComponent: undefined,
-              children: route.children.map((child) =>
-                child.loadComponent ? { ...child, loadComponent: undefined, component: PageStub } : child,
-              ),
-            };
-          }
-          return route.path === 'field'
-            ? { ...route, loadComponent: undefined, component: PageStub }
-            : route;
-        })),
-        { provide: CurrentUserService, useValue: { isAuthenticated: () => true, isHost: () => false, isHostAdmin: () => false } },
-        { provide: PermissionService, useValue: { getGrantedPolicy: (policy: string) => policies.has(policy) } },
+        provideRouter(
+          routes.map((route) => {
+            if (route.children) {
+              return {
+                ...route,
+                loadComponent: undefined,
+                children: route.children.map((child) =>
+                  child.loadComponent
+                    ? { ...child, loadComponent: undefined, component: PageStub }
+                    : child,
+                ),
+              };
+            }
+            return route.path === 'field'
+              ? { ...route, loadComponent: undefined, component: PageStub }
+              : route;
+          }),
+        ),
+        {
+          provide: CurrentUserService,
+          useValue: { isAuthenticated: () => true, isHost: () => false, isHostAdmin: () => false },
+        },
+        {
+          provide: PermissionService,
+          useValue: { getGrantedPolicy: (policy: string) => policies.has(policy) },
+        },
         { provide: PlanService, useValue: {} },
         { provide: ToastService, useValue: { warning: () => {} } },
       ],
@@ -58,22 +68,27 @@ describe('application fallback route', () => {
   function setup(isAuthenticated: boolean) {
     TestBed.configureTestingModule({
       providers: [
-        provideRouter(routes.map((route) =>
-          route.path === 'login' ? { path: 'login', component: LoginStub } : route,
-        )),
+        provideRouter(
+          routes.map((route) =>
+            route.path === 'login' ? { path: 'login', component: LoginStub } : route,
+          ),
+        ),
         { provide: CurrentUserService, useValue: { isAuthenticated: () => isAuthenticated } },
       ],
     });
     return RouterTestingHarness.create();
   }
 
-  it.each([false, true])('shows the 404 for an unknown URL with authenticated=%s', async (signedIn) => {
-    const harness = await setup(signedIn);
-    const url = '/home/unknown-page';
-    await harness.navigateByUrl(url, ArNotFound);
-    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Page not found');
-    expect(TestBed.inject(Router).url).toBe(url);
-  });
+  it.each([false, true])(
+    'shows the 404 for an unknown URL with authenticated=%s',
+    async (signedIn) => {
+      const harness = await setup(signedIn);
+      const url = '/home/unknown-page';
+      await harness.navigateByUrl(url, ArNotFound);
+      expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Page not found');
+      expect(TestBed.inject(Router).url).toBe(url);
+    },
+  );
 
   it('redirects signed-out users to login for a known protected URL', async () => {
     const harness = await setup(false);

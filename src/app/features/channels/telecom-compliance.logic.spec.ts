@@ -7,12 +7,20 @@ describe('telecom compliance', () => {
   it('fails checklist lines that record a gap', () => {
     expect(checkPassed('Telecom Lawful Interception Audit Trail: Active')).toBe(true);
     expect(checkPassed('Telecom Lawful Interception Audit Trail: Inactive')).toBe(false);
-    expect(checkPassed('Hardware SIM-binding & Carrier Anti-Spoofing: Enforced, 5/5 numbers SIM-bound')).toBe(true);
-    expect(checkPassed('Hardware SIM-binding & Carrier Anti-Spoofing: Enforced, 3/5 numbers SIM-bound')).toBe(false);
-    expect(checkPassed('Meta Tech Provider & Cloud API Direct Agreement: Not recorded')).toBe(false);
+    expect(
+      checkPassed('Hardware SIM-binding & Carrier Anti-Spoofing: Enforced, 5/5 numbers SIM-bound'),
+    ).toBe(true);
+    expect(
+      checkPassed('Hardware SIM-binding & Carrier Anti-Spoofing: Enforced, 3/5 numbers SIM-bound'),
+    ).toBe(false);
+    expect(checkPassed('Meta Tech Provider & Cloud API Direct Agreement: Not recorded')).toBe(
+      false,
+    );
     expect(checkPassed('TRAI DLT Principal Entity ID: ')).toBe(false);
     expect(checkPassed('Chief Telecommunication Security Officer (CTSO): A Shah ()')).toBe(false);
-    expect(checkPassed('Chief Telecommunication Security Officer (CTSO): A Shah (a@b.in)')).toBe(true);
+    expect(checkPassed('Chief Telecommunication Security Officer (CTSO): A Shah (a@b.in)')).toBe(
+      true,
+    );
   });
 
   it('is compliant only when every flag holds and every number is KYC verified', () => {

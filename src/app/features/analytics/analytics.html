@@ -1,8 +1,12 @@
 @if (isPage) {
   <ar-topbar
     help="Message volume, delivery and replies, spend, and how your templates, campaigns and agents perform over the period you choose."
-    title="Conversion drill-down" [subtitle]="period.label()">
-    <button ar-button type="button" variant="ghost" (click)="closeDrill()">Back to Analytics</button>
+    title="Conversion drill-down"
+    [subtitle]="period.label()"
+  >
+    <button ar-button type="button" variant="ghost" (click)="closeDrill()">
+      Back to Analytics
+    </button>
   </ar-topbar>
   <div class="ar-form-page ar-scroll">
     <ng-container *ngTemplateOutlet="drillTpl" />
@@ -26,406 +30,431 @@
   </ar-topbar>
 
   <div class="an ar-scroll">
-  @if (notInPlan()) {
-    <ar-banner tone="teal">
-      Spend, template, agent and conversion reports come with full analytics, which your plan does
-      not include. The daily volume chart works on every plan; ask your MNI Assist contact to switch
-      full analytics on.
-    </ar-banner>
-  }
-
-  <div class="an__stats">
-    @for (k of kpis(); track k.key) {
-      <ar-stat-tile [label]="k.label" [value]="k.value" [note]="k.note" [tone]="k.tone" />
-    } @empty {
-      <ar-stat-tile label="Messages" [value]="(totals().messages | number: '1.0-0') ?? '0'" />
-      <ar-stat-tile label="Spend" [value]="inr(totals().spendInPaise)" />
-      <ar-stat-tile
-        label="Free of charge"
-        [value]="(totals().free | number: '1.0-0') ?? '0'"
-        tone="teal"
-        note="Not billed"
-      />
+    @if (notInPlan()) {
+      <ar-banner tone="teal">
+        Spend, template, agent and conversion reports come with full analytics, which your plan does
+        not include. The daily volume chart works on every plan; ask your MNI Assist contact to
+        switch full analytics on.
+      </ar-banner>
     }
-  </div>
 
-  <section class="card ai-sum" aria-live="polite">
-    <div class="ai-sum__head">
-      <h2 class="card__h ai-sum__h"><ar-icon name="sparkle" [size]="14" /> Summary</h2>
-      <button
-        ar-button
-        type="button"
-        variant="ghost"
-        class="ai-sum__btn"
-        [disabled]="narrating()"
-        (click)="summarise()"
-      >
-        {{ narrating() ? 'Writing…' : narrative()?.text ? 'Write again' : 'Summarise this period' }}
-      </button>
+    <div class="an__stats">
+      @for (k of kpis(); track k.key) {
+        <ar-stat-tile [label]="k.label" [value]="k.value" [note]="k.note" [tone]="k.tone" />
+      } @empty {
+        <ar-stat-tile label="Messages" [value]="(totals().messages | number: '1.0-0') ?? '0'" />
+        <ar-stat-tile label="Spend" [value]="inr(totals().spendInPaise)" />
+        <ar-stat-tile
+          label="Free of charge"
+          [value]="(totals().free | number: '1.0-0') ?? '0'"
+          tone="teal"
+          note="Not billed"
+        />
+      }
     </div>
-    @if (narrative(); as n) {
-      @if (n.text) {
-        <p class="ai-sum__text">{{ n.text }}</p>
+
+    <section class="card ai-sum" aria-live="polite">
+      <div class="ai-sum__head">
+        <h2 class="card__h ai-sum__h"><ar-icon name="sparkle" [size]="14" /> Summary</h2>
+        <button
+          ar-button
+          type="button"
+          variant="ghost"
+          class="ai-sum__btn"
+          [disabled]="narrating()"
+          (click)="summarise()"
+        >
+          {{
+            narrating() ? 'Writing…' : narrative()?.text ? 'Write again' : 'Summarise this period'
+          }}
+        </button>
+      </div>
+      @if (narrative(); as n) {
+        @if (n.text) {
+          <p class="ai-sum__text">{{ n.text }}</p>
+          <p class="ai-sum__note">
+            Written by the assistant from this page's figures only. Check anything you act on.
+          </p>
+        } @else if (n.unavailable) {
+          <p class="ai-sum__note">{{ n.unavailable }}</p>
+        }
+      } @else {
         <p class="ai-sum__note">
-          Written by the assistant from this page's figures only. Check anything you act on.
+          A few sentences on what moved most against the period before, and where to look next.
         </p>
-      } @else if (n.unavailable) {
-        <p class="ai-sum__note">{{ n.unavailable }}</p>
       }
-    } @else {
-      <p class="ai-sum__note">
-        A few sentences on what moved most against the period before, and where to look next.
-      </p>
-    }
-  </section>
+    </section>
 
-  <section class="card">
-    <h2 class="card__h">Volume by day</h2>
-    @if (loading()) {
-      <p class="card__empty">Loading…</p>
-    } @else {
-      @defer (on viewport) {
-        <ar-chart
-          id="analytics-volume-chart"
-          height="240px"
-          background="transparent"
-          [theme]="colours().theme"
-          [primaryXAxis]="xAxis"
-          [primaryYAxis]="yAxis"
-          [chartArea]="{ border: { width: 0 } }"
-          [tooltip]="{ enable: true, shared: true }"
-          [legendSettings]="{ visible: true, position: 'Bottom' }"
-          aria-label="Daily message volume by category"
-        >
-          <ar-chart-series
-            [dataSource]="bars()"
-            type="StackingColumn"
-            xName="label"
-            yName="marketing"
-            name="Marketing"
-            [fill]="colours().marketing"
-            [columnWidth]="0.7"
-          />
-          <ar-chart-series
-            [dataSource]="bars()"
-            type="StackingColumn"
-            xName="label"
-            yName="utility"
-            name="Utility"
-            [fill]="colours().utility"
-            [columnWidth]="0.7"
-          />
-          <ar-chart-series
-            [dataSource]="bars()"
-            type="StackingColumn"
-            xName="label"
-            yName="service"
-            name="Service"
-            [fill]="colours().service"
-            [columnWidth]="0.7"
-            [cornerRadius]="{ topLeft: 3, topRight: 3 }"
-          />
-        </ar-chart>
-      } @placeholder {
-        <div style="min-height: 240px" aria-busy="true"></div>
-      }
-    }
-  </section>
-
-  <section class="card">
-    <h2 class="card__h">Spend by category</h2>
-    <ejs-grid
-      arGrid="spend-by-category"
-      [arGridTools]="false"
-      [dataSource]="categoryRows()"
-      aria-label="Spend by category"
-    >
-      <e-columns>
-        <e-column field="category" headerText="Category" />
-        <e-column field="count" headerText="Messages" type="number" textAlign="Right" format="N0" />
-        <e-column field="share" headerText="Share" type="number" textAlign="Right" format="P1" />
-        <e-column field="spend" headerText="Spend (₹)" type="number" textAlign="Right">
-          <ng-template #template let-c>{{
-            c.spend === 0 ? 'Free' : inr(c.spend * 100)
-          }}</ng-template>
-        </e-column>
-      </e-columns>
-      <ng-template #emptyRecordTemplate>No billed messages in this period.</ng-template>
-    </ejs-grid>
-  </section>
-
-  <section class="card">
-    <h2 class="card__h">Template performance</h2>
-    <ejs-grid
-      arGrid="template-performance"
-      [arGridPageSize]="10"
-      [dataSource]="templateRows()"
-      aria-label="Template performance"
-    >
-      <e-columns>
-        <e-column field="name" headerText="Template" width="220">
-          <ng-template #template let-t>
-            <a class="an__link ar-mono" [routerLink]="['/templates', t.templateId, 'edit']">{{
-              t.name
-            }}</a>
-            <span class="muted"> · {{ t.category }}</span>
-          </ng-template>
-        </e-column>
-        <e-column field="sent" headerText="Sent" type="number" textAlign="Right" format="N0" />
-        <e-column
-          field="delivered"
-          headerText="Delivered"
-          type="number"
-          textAlign="Right"
-          format="P1"
-        />
-        <e-column field="read" headerText="Read" type="number" textAlign="Right" format="P1" />
-        <e-column field="reply" headerText="Reply" type="number" textAlign="Right" format="P1" />
-      </e-columns>
-      <ng-template #emptyRecordTemplate>No template sends in this period.</ng-template>
-    </ejs-grid>
-  </section>
-
-  <section class="card">
-    <h2 class="card__h">Agent performance</h2>
-    <ejs-grid
-      arGrid="agent-performance"
-      [arGridPageSize]="10"
-      [dataSource]="agentRows()"
-      aria-label="Agent performance"
-    >
-      <e-columns>
-        <e-column field="userName" headerText="Agent" width="180">
-          <ng-template #template let-a>
-            <a
-              class="an__link ar-mono"
-              routerLink="/inbox"
-              [queryParams]="{ assignee: a.userId, name: a.userName }"
-              [title]="'Open ' + a.userName + '\'s conversations'"
-              >{{ a.userName }}</a
-            >
-          </ng-template>
-        </e-column>
-        <e-column
-          field="conversations"
-          headerText="Conversations"
-          type="number"
-          textAlign="Right"
-          format="N0"
-        />
-        <e-column
-          field="messages"
-          headerText="Messages"
-          type="number"
-          textAlign="Right"
-          format="N0"
-        />
-        <e-column
-          field="firstReply"
-          headerText="Median first reply"
-          type="number"
-          textAlign="Right"
-        >
-          <ng-template #template let-a>{{ minutes(a.firstReply) }}</ng-template>
-        </e-column>
-        <e-column
-          field="enquiries"
-          headerText="Enquiries"
-          type="number"
-          textAlign="Right"
-          format="N0"
-        />
-        <e-column field="csat" headerText="CSAT" type="number" textAlign="Right" width="110">
-          <ng-template #template let-a>
-            @if (a.csat != null) {
-              <span [title]="a.csatResponses + ' answers'">{{ a.csat }}%</span>
-            } @else {
-              —
-            }
-          </ng-template>
-        </e-column>
-      </e-columns>
-      <ng-template #emptyRecordTemplate>No agent activity in this period.</ng-template>
-    </ejs-grid>
-  </section>
-
-  @if (teamRows().length) {
     <section class="card">
-      <h2 class="card__h">Customer satisfaction by team</h2>
-      <p class="card__sub">
-        Answers to the question sent when a conversation is resolved, by the channels each team
-        owns. CSAT is the share of “Good”.
-      </p>
+      <h2 class="card__h">Volume by day</h2>
+      @if (loading()) {
+        <p class="card__empty">Loading…</p>
+      } @else {
+        @defer (on viewport) {
+          <ar-chart
+            id="analytics-volume-chart"
+            height="240px"
+            background="transparent"
+            [theme]="colours().theme"
+            [primaryXAxis]="xAxis"
+            [primaryYAxis]="yAxis"
+            [chartArea]="{ border: { width: 0 } }"
+            [tooltip]="{ enable: true, shared: true }"
+            [legendSettings]="{ visible: true, position: 'Bottom' }"
+            aria-label="Daily message volume by category"
+          >
+            <ar-chart-series
+              [dataSource]="bars()"
+              type="StackingColumn"
+              xName="label"
+              yName="marketing"
+              name="Marketing"
+              [fill]="colours().marketing"
+              [columnWidth]="0.7"
+            />
+            <ar-chart-series
+              [dataSource]="bars()"
+              type="StackingColumn"
+              xName="label"
+              yName="utility"
+              name="Utility"
+              [fill]="colours().utility"
+              [columnWidth]="0.7"
+            />
+            <ar-chart-series
+              [dataSource]="bars()"
+              type="StackingColumn"
+              xName="label"
+              yName="service"
+              name="Service"
+              [fill]="colours().service"
+              [columnWidth]="0.7"
+              [cornerRadius]="{ topLeft: 3, topRight: 3 }"
+            />
+          </ar-chart>
+        } @placeholder {
+          <div style="min-height: 240px" aria-busy="true"></div>
+        }
+      }
+    </section>
+
+    <section class="card">
+      <h2 class="card__h">Spend by category</h2>
       <ejs-grid
-        arGrid="team-satisfaction"
-        [dataSource]="teamRows()"
-        aria-label="Customer satisfaction by team"
+        arGrid="spend-by-category"
+        [arGridTools]="false"
+        [dataSource]="categoryRows()"
+        aria-label="Spend by category"
       >
         <e-columns>
-          <e-column field="name" headerText="Team" />
+          <e-column field="category" headerText="Category" />
           <e-column
-            field="responses"
-            headerText="Answers"
+            field="count"
+            headerText="Messages"
             type="number"
             textAlign="Right"
             format="N0"
-            width="110"
           />
-          <e-column
-            field="csatPercent"
-            headerText="CSAT"
-            type="number"
-            textAlign="Right"
-            width="100"
-          >
-            <ng-template #template let-t>{{
-              t.csatPercent != null ? t.csatPercent + '%' : '—'
+          <e-column field="share" headerText="Share" type="number" textAlign="Right" format="P1" />
+          <e-column field="spend" headerText="Spend (₹)" type="number" textAlign="Right">
+            <ng-template #template let-c>{{
+              c.spend === 0 ? 'Free' : inr(c.spend * 100)
             }}</ng-template>
           </e-column>
-          <e-column field="good" headerText="Good" type="number" textAlign="Right" width="90" />
-          <e-column field="okay" headerText="Okay" type="number" textAlign="Right" width="90" />
-          <e-column field="poor" headerText="Poor" type="number" textAlign="Right" width="90" />
         </e-columns>
+        <ng-template #emptyRecordTemplate>No billed messages in this period.</ng-template>
       </ejs-grid>
     </section>
-  }
 
-  <section class="card">
-    <div class="card__hrow">
-      <h2 class="card__h">Enquiry conversion <span class="card__scope">· all channels</span></h2>
-      <div class="seg">
-        @for (d of dimensions; track d.value) {
-          <button
-            type="button"
-            [class.seg--on]="conversion().dimension === d.value"
-            (click)="setConversionDimension(d.value)"
-          >
-            {{ d.label }}
-          </button>
-        }
-      </div>
-      @if (pipelines().length > 1) {
-        <select
-          class="ar-field__input"
-          aria-label="Pipeline"
-          (change)="setConversionPipeline($any($event.target).value)"
-        >
-          <option value="" [selected]="!conversionPipelineId()">All pipelines</option>
-          @for (p of pipelines(); track p.id) {
-            <option [value]="p.id" [selected]="p.id === conversionPipelineId()">
-              {{ p.name }}
-            </option>
-          }
-        </select>
-      }
-    </div>
-    <p class="card__sub">Click a number to see the enquiries behind it.</p>
-    <ejs-grid
-      arGrid="enquiry-conversion"
-      [arGridPageSize]="10"
-      [dataSource]="conversionRows()"
-      aria-label="Enquiry conversion"
-    >
-      <e-columns>
-        <e-column field="label" [headerText]="dimensionLabel(conversion().dimension)" width="180" />
-        <e-column field="won" headerText="Won" type="number" textAlign="Right">
-          <ng-template #template let-r>
-            <button type="button" class="an__drill" [disabled]="!r.won" (click)="drillToPage(r, 'won')">
-              {{ r.won }}
-            </button>
-          </ng-template>
-        </e-column>
-        <e-column field="lost" headerText="Lost" type="number" textAlign="Right">
-          <ng-template #template let-r>
-            <button type="button" class="an__drill" [disabled]="!r.lost" (click)="drillToPage(r, 'lost')">
-              {{ r.lost }}
-            </button>
-          </ng-template>
-        </e-column>
-        <e-column field="open" headerText="Open" type="number" textAlign="Right">
-          <ng-template #template let-r>
-            <button type="button" class="an__drill" [disabled]="!r.open" (click)="drillToPage(r, 'open')">
-              {{ r.open }}
-            </button>
-          </ng-template>
-        </e-column>
-        <e-column
-          field="winRate"
-          headerText="Win rate"
-          type="number"
-          textAlign="Right"
-          format="P1"
-        />
-        <e-column
-          field="wonValue"
-          headerText="Won value (₹)"
-          type="number"
-          textAlign="Right"
-          format="N0"
-        />
-      </e-columns>
-      <ng-template #emptyRecordTemplate>No enquiries opened or closed in this period.</ng-template>
-    </ejs-grid>
-
-    @if (lostReasons().length > 0) {
-      <p class="card__sub">Why deals were lost</p>
-      <div class="chips">
-        @for (l of lostReasons(); track l.reason) {
-          <span class="chip">{{ l.reason }} · {{ l.count }}</span>
-        }
-      </div>
-    }
-  </section>
-
-  @if (mmLiteRows().length > 0) {
     <section class="card">
-      <h2 class="card__h">MM Lite vs standard</h2>
+      <h2 class="card__h">Template performance</h2>
       <ejs-grid
-        arGrid="analytics-mm-lite-comparison"
-        [dataSource]="mmLiteRows()"
-        aria-label="MM Lite vs standard"
+        arGrid="template-performance"
+        [arGridPageSize]="10"
+        [dataSource]="templateRows()"
+        aria-label="Template performance"
       >
         <e-columns>
-          <e-column field="path" headerText="Path" width="160"></e-column>
-          <e-column field="sent" headerText="Sent" width="120" [textAlign]="'Right'">
-            <ng-template #template let-r>
-              {{ r.sent | number: '1.0-0' }}
+          <e-column field="name" headerText="Template" width="220">
+            <ng-template #template let-t>
+              <a class="an__link ar-mono" [routerLink]="['/templates', t.templateId, 'edit']">{{
+                t.name
+              }}</a>
+              <span class="muted"> · {{ t.category }}</span>
             </ng-template>
           </e-column>
-          <e-column headerText="Delivered" width="120" [textAlign]="'Right'">
-            <ng-template #template let-r>
-              {{ pct(r.deliveryRate ?? 0) }}
+          <e-column field="sent" headerText="Sent" type="number" textAlign="Right" format="N0" />
+          <e-column
+            field="delivered"
+            headerText="Delivered"
+            type="number"
+            textAlign="Right"
+            format="P1"
+          />
+          <e-column field="read" headerText="Read" type="number" textAlign="Right" format="P1" />
+          <e-column field="reply" headerText="Reply" type="number" textAlign="Right" format="P1" />
+        </e-columns>
+        <ng-template #emptyRecordTemplate>No template sends in this period.</ng-template>
+      </ejs-grid>
+    </section>
+
+    <section class="card">
+      <h2 class="card__h">Agent performance</h2>
+      <ejs-grid
+        arGrid="agent-performance"
+        [arGridPageSize]="10"
+        [dataSource]="agentRows()"
+        aria-label="Agent performance"
+      >
+        <e-columns>
+          <e-column field="userName" headerText="Agent" width="180">
+            <ng-template #template let-a>
+              <a
+                class="an__link ar-mono"
+                routerLink="/inbox"
+                [queryParams]="{ assignee: a.userId, name: a.userName }"
+                [title]="'Open ' + a.userName + '\'s conversations'"
+                >{{ a.userName }}</a
+              >
             </ng-template>
           </e-column>
-          <e-column headerText="Read" width="120" [textAlign]="'Right'">
-            <ng-template #template let-r>
-              {{ pct(r.readRate ?? 0) }}
-            </ng-template>
+          <e-column
+            field="conversations"
+            headerText="Conversations"
+            type="number"
+            textAlign="Right"
+            format="N0"
+          />
+          <e-column
+            field="messages"
+            headerText="Messages"
+            type="number"
+            textAlign="Right"
+            format="N0"
+          />
+          <e-column
+            field="firstReply"
+            headerText="Median first reply"
+            type="number"
+            textAlign="Right"
+          >
+            <ng-template #template let-a>{{ minutes(a.firstReply) }}</ng-template>
           </e-column>
-          <e-column headerText="Replied" width="120" [textAlign]="'Right'">
-            <ng-template #template let-r>
-              {{ pct(r.replyRate ?? 0) }}
-            </ng-template>
-          </e-column>
-          <e-column field="spendInPaise" headerText="Spend" width="130" [textAlign]="'Right'">
-            <ng-template #template let-r>
-              <span class="ar-mono">{{ inr(r.spendInPaise ?? 0) }}</span>
+          <e-column
+            field="enquiries"
+            headerText="Enquiries"
+            type="number"
+            textAlign="Right"
+            format="N0"
+          />
+          <e-column field="csat" headerText="CSAT" type="number" textAlign="Right" width="110">
+            <ng-template #template let-a>
+              @if (a.csat != null) {
+                <span [title]="a.csatResponses + ' answers'">{{ a.csat }}%</span>
+              } @else {
+                —
+              }
             </ng-template>
           </e-column>
         </e-columns>
+        <ng-template #emptyRecordTemplate>No agent activity in this period.</ng-template>
       </ejs-grid>
     </section>
-  }
+
+    @if (teamRows().length) {
+      <section class="card">
+        <h2 class="card__h">Customer satisfaction by team</h2>
+        <p class="card__sub">
+          Answers to the question sent when a conversation is resolved, by the channels each team
+          owns. CSAT is the share of “Good”.
+        </p>
+        <ejs-grid
+          arGrid="team-satisfaction"
+          [dataSource]="teamRows()"
+          aria-label="Customer satisfaction by team"
+        >
+          <e-columns>
+            <e-column field="name" headerText="Team" />
+            <e-column
+              field="responses"
+              headerText="Answers"
+              type="number"
+              textAlign="Right"
+              format="N0"
+              width="110"
+            />
+            <e-column
+              field="csatPercent"
+              headerText="CSAT"
+              type="number"
+              textAlign="Right"
+              width="100"
+            >
+              <ng-template #template let-t>{{
+                t.csatPercent != null ? t.csatPercent + '%' : '—'
+              }}</ng-template>
+            </e-column>
+            <e-column field="good" headerText="Good" type="number" textAlign="Right" width="90" />
+            <e-column field="okay" headerText="Okay" type="number" textAlign="Right" width="90" />
+            <e-column field="poor" headerText="Poor" type="number" textAlign="Right" width="90" />
+          </e-columns>
+        </ejs-grid>
+      </section>
+    }
+
+    <section class="card">
+      <div class="card__hrow">
+        <h2 class="card__h">Enquiry conversion <span class="card__scope">· all channels</span></h2>
+        <div class="seg">
+          @for (d of dimensions; track d.value) {
+            <button
+              type="button"
+              [class.seg--on]="conversion().dimension === d.value"
+              (click)="setConversionDimension(d.value)"
+            >
+              {{ d.label }}
+            </button>
+          }
+        </div>
+        @if (pipelines().length > 1) {
+          <select
+            class="ar-field__input"
+            aria-label="Pipeline"
+            (change)="setConversionPipeline($any($event.target).value)"
+          >
+            <option value="" [selected]="!conversionPipelineId()">All pipelines</option>
+            @for (p of pipelines(); track p.id) {
+              <option [value]="p.id" [selected]="p.id === conversionPipelineId()">
+                {{ p.name }}
+              </option>
+            }
+          </select>
+        }
+      </div>
+      <p class="card__sub">Click a number to see the enquiries behind it.</p>
+      <ejs-grid
+        arGrid="enquiry-conversion"
+        [arGridPageSize]="10"
+        [dataSource]="conversionRows()"
+        aria-label="Enquiry conversion"
+      >
+        <e-columns>
+          <e-column
+            field="label"
+            [headerText]="dimensionLabel(conversion().dimension)"
+            width="180"
+          />
+          <e-column field="won" headerText="Won" type="number" textAlign="Right">
+            <ng-template #template let-r>
+              <button
+                type="button"
+                class="an__drill"
+                [disabled]="!r.won"
+                (click)="drillToPage(r, 'won')"
+              >
+                {{ r.won }}
+              </button>
+            </ng-template>
+          </e-column>
+          <e-column field="lost" headerText="Lost" type="number" textAlign="Right">
+            <ng-template #template let-r>
+              <button
+                type="button"
+                class="an__drill"
+                [disabled]="!r.lost"
+                (click)="drillToPage(r, 'lost')"
+              >
+                {{ r.lost }}
+              </button>
+            </ng-template>
+          </e-column>
+          <e-column field="open" headerText="Open" type="number" textAlign="Right">
+            <ng-template #template let-r>
+              <button
+                type="button"
+                class="an__drill"
+                [disabled]="!r.open"
+                (click)="drillToPage(r, 'open')"
+              >
+                {{ r.open }}
+              </button>
+            </ng-template>
+          </e-column>
+          <e-column
+            field="winRate"
+            headerText="Win rate"
+            type="number"
+            textAlign="Right"
+            format="P1"
+          />
+          <e-column
+            field="wonValue"
+            headerText="Won value (₹)"
+            type="number"
+            textAlign="Right"
+            format="N0"
+          />
+        </e-columns>
+        <ng-template #emptyRecordTemplate
+          >No enquiries opened or closed in this period.</ng-template
+        >
+      </ejs-grid>
+
+      @if (lostReasons().length > 0) {
+        <p class="card__sub">Why deals were lost</p>
+        <div class="chips">
+          @for (l of lostReasons(); track l.reason) {
+            <span class="chip">{{ l.reason }} · {{ l.count }}</span>
+          }
+        </div>
+      }
+    </section>
+
+    @if (mmLiteRows().length > 0) {
+      <section class="card">
+        <h2 class="card__h">MM Lite vs standard</h2>
+        <ejs-grid
+          arGrid="analytics-mm-lite-comparison"
+          [dataSource]="mmLiteRows()"
+          aria-label="MM Lite vs standard"
+        >
+          <e-columns>
+            <e-column field="path" headerText="Path" width="160"></e-column>
+            <e-column field="sent" headerText="Sent" width="120" [textAlign]="'Right'">
+              <ng-template #template let-r>
+                {{ r.sent | number: '1.0-0' }}
+              </ng-template>
+            </e-column>
+            <e-column headerText="Delivered" width="120" [textAlign]="'Right'">
+              <ng-template #template let-r>
+                {{ pct(r.deliveryRate ?? 0) }}
+              </ng-template>
+            </e-column>
+            <e-column headerText="Read" width="120" [textAlign]="'Right'">
+              <ng-template #template let-r>
+                {{ pct(r.readRate ?? 0) }}
+              </ng-template>
+            </e-column>
+            <e-column headerText="Replied" width="120" [textAlign]="'Right'">
+              <ng-template #template let-r>
+                {{ pct(r.replyRate ?? 0) }}
+              </ng-template>
+            </e-column>
+            <e-column field="spendInPaise" headerText="Spend" width="130" [textAlign]="'Right'">
+              <ng-template #template let-r>
+                <span class="ar-mono">{{ inr(r.spendInPaise ?? 0) }}</span>
+              </ng-template>
+            </e-column>
+          </e-columns>
+        </ejs-grid>
+      </section>
+    }
   </div>
 }
 
 <ng-template #drillTpl>
   @if (drilling(); as d) {
-    <ar-dialog
-      [title]="d.title"
-      width="min(760px, calc(100vw - 32px))"
-      (dismiss)="closeDrill()"
-    >
+    <ar-dialog [title]="d.title" width="min(760px, calc(100vw - 32px))" (dismiss)="closeDrill()">
       <p class="an__drill-sub">
         {{ period.label() }} · {{ d.rows.length }} enquir{{ d.rows.length === 1 ? 'y' : 'ies'
         }}{{ d.rows.length >= 200 ? ' (the most recent 200)' : '' }}

@@ -374,11 +374,7 @@ const blankForm = (): FunctionForm => ({
         </form>
       }
 
-      <ejs-grid
-        arGrid="voice-functions"
-        [dataSource]="functions()"
-        aria-label="Custom functions"
-      >
+      <ejs-grid arGrid="voice-functions" [dataSource]="functions()" aria-label="Custom functions">
         <e-columns>
           <e-column field="name" headerText="Function" width="220">
             <ng-template #template let-fn>
@@ -442,8 +438,12 @@ const blankForm = (): FunctionForm => ({
       @if (activeTestingFn(); as fn) {
         <div class="fns__test-card">
           <div class="fns__test-header">
-            <strong>Test function: <code translate="no">{{ fn.name }}</code></strong>
-            <button ar-button type="button" variant="ghost" (click)="testing.set(null)">Close</button>
+            <strong
+              >Test function: <code translate="no">{{ fn.name }}</code></strong
+            >
+            <button ar-button type="button" variant="ghost" (click)="testing.set(null)">
+              Close
+            </button>
           </div>
           <div class="fns__test">
             <label class="ar-field"
@@ -492,13 +492,20 @@ const blankForm = (): FunctionForm => ({
                   <code>{{ fn.method }} {{ fn.url }}</code>
                 </td>
                 <td>
-                  {{ fn.isWrite ? 'Changes something' : 'Looks up' }}{{ fn.enabled ? '' : ' · off' }}
+                  {{ fn.isWrite ? 'Changes something' : 'Looks up'
+                  }}{{ fn.enabled ? '' : ' · off' }}
                 </td>
                 <td>{{ fn.usedByAgents }}</td>
                 <td>
                   <button type="button" [disabled]="busy()" (click)="edit(fn)">Edit</button>
                   <button type="button" [disabled]="busy()" (click)="startTest(fn)">Test</button>
-                  <button type="button" [disabled]="busy() || fn.usedByAgents > 0" (click)="remove(fn)">Delete</button>
+                  <button
+                    type="button"
+                    [disabled]="busy() || fn.usedByAgents > 0"
+                    (click)="remove(fn)"
+                  >
+                    Delete
+                  </button>
                 </td>
               </tr>
             }
@@ -644,7 +651,8 @@ const blankForm = (): FunctionForm => ({
   `,
 })
 export class ArVoiceFunctions implements OnInit {
-  protected readonly isTest = typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent);
+  protected readonly isTest =
+    typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent);
   private readonly api = inject(VoiceFunctionService);
   private readonly dialogs = inject(ConfirmService);
   protected readonly functions = signal<VoiceFunction[]>([]);
@@ -654,7 +662,7 @@ export class ArVoiceFunctions implements OnInit {
   protected readonly testing = signal<string | null>(null);
   protected readonly activeTestingFn = computed(() => {
     const id = this.testing();
-    return id ? this.functions().find((f) => f.id === id) ?? null : null;
+    return id ? (this.functions().find((f) => f.id === id) ?? null) : null;
   });
   protected readonly testArgs = signal('{}');
   protected readonly testResult = signal<VoiceFunctionTestResult | null>(null);

@@ -7,7 +7,12 @@ import {
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
 import { HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
-import { provideRouter, UrlSerializer, withNavigationErrorHandler, withPreloading } from '@angular/router';
+import {
+  provideRouter,
+  UrlSerializer,
+  withNavigationErrorHandler,
+  withPreloading,
+} from '@angular/router';
 import {
   CaseInsensitiveUrlSerializer,
   collectStaticSegments,
@@ -64,7 +69,10 @@ export const appConfig: ApplicationConfig = {
       }),
     ),
     // "/Channels" opens "/channels" instead of "Page not found".
-    { provide: UrlSerializer, useFactory: () => new CaseInsensitiveUrlSerializer(collectStaticSegments(routes)) },
+    {
+      provide: UrlSerializer,
+      useFactory: () => new CaseInsensitiveUrlSerializer(collectStaticSegments(routes)),
+    },
     { provide: ErrorHandler, useClass: DevRebundleErrorHandler },
     provideHttpClient(withInterceptorsFromDi()),
     { provide: PermissionService, useClass: AutoReachPermissionService },

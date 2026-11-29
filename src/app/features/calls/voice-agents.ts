@@ -310,7 +310,10 @@ import { ArGrid } from '../../ui/grid';
                       [attr.aria-label]="'AutoReach::SharedAgents.History' | abpLocalization"
                     >
                       <e-columns>
-                        <e-column [headerText]="'AutoReach::SharedAgents.Number' | abpLocalization" width="220">
+                        <e-column
+                          [headerText]="'AutoReach::SharedAgents.Number' | abpLocalization"
+                          width="220"
+                        >
                           <ng-template #template let-row>
                             <span class="font-medium">
                               {{ row.channelName }} ·
@@ -318,7 +321,10 @@ import { ArGrid } from '../../ui/grid';
                             </span>
                           </ng-template>
                         </e-column>
-                        <e-column [headerText]="'AutoReach::SharedAgents.Assigned' | abpLocalization" width="200">
+                        <e-column
+                          [headerText]="'AutoReach::SharedAgents.Assigned' | abpLocalization"
+                          width="200"
+                        >
                           <ng-template #template let-row>
                             <div>
                               {{ row.assignedAtUtc | date: 'medium' }}
@@ -326,7 +332,10 @@ import { ArGrid } from '../../ui/grid';
                             </div>
                           </ng-template>
                         </e-column>
-                        <e-column [headerText]="'AutoReach::SharedAgents.Ended' | abpLocalization" width="200">
+                        <e-column
+                          [headerText]="'AutoReach::SharedAgents.Ended' | abpLocalization"
+                          width="200"
+                        >
                           <ng-template #template let-row>
                             <div>
                               @if (row.endedAtUtc) {

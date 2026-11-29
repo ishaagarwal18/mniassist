@@ -23,7 +23,10 @@ import {
   SpecStatus,
 } from '../../proxy/projects/project.service';
 import { EnquiryService } from '../../proxy/pipeline/enquiry.service';
-import { CompetitorBrandDto, CompetitorBrandService } from '../../proxy/projects/competitor-brand.service';
+import {
+  CompetitorBrandDto,
+  CompetitorBrandService,
+} from '../../proxy/projects/competitor-brand.service';
 import { EnquiryStage } from '../../proxy/pipeline';
 import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '../../ui';
 import { ArAccountSearch, PickedAccount } from './account-search';
@@ -60,7 +63,8 @@ export function dateState(
   const a = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
   const b = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
   const days = Math.round((b - a) / 86_400_000);
-  if (days < 0) return { days, text: days === -1 ? 'Yesterday' : `${-days} days ago`, tone: 'past' };
+  if (days < 0)
+    return { days, text: days === -1 ? 'Yesterday' : `${-days} days ago`, tone: 'past' };
   if (days === 0) return { days, text: 'Today', tone: 'soon' };
   if (days <= 14) return { days, text: days === 1 ? 'Tomorrow' : `In ${days} days`, tone: 'soon' };
   return { days, text: `In ${days} days`, tone: 'later' };
@@ -90,7 +94,17 @@ interface PartyDraft {
  */
 @Component({
   selector: 'ar-project-page',
-  imports: [ArTopbar, ArButton, ArBanner, ArCard, ArChip, ArDialog, ArAccountSearch, RouterLink, DatePipe],
+  imports: [
+    ArTopbar,
+    ArButton,
+    ArBanner,
+    ArCard,
+    ArChip,
+    ArDialog,
+    ArAccountSearch,
+    RouterLink,
+    DatePipe,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './project-page.html',
   styleUrl: './project-page.scss',

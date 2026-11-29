@@ -313,7 +313,9 @@ export class ArSalesOrders {
   async downloadOrderPdf(order: SalesOrderDto): Promise<void> {
     if (!order.id) return;
     try {
-      const blob = await firstValueFrom(this.orderService.download(order.id, SalesExportFormat.Pdf));
+      const blob = await firstValueFrom(
+        this.orderService.download(order.id, SalesExportFormat.Pdf),
+      );
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;

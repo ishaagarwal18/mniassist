@@ -80,9 +80,13 @@ describe('Public pages', () => {
 
     // Problems
     expect(text).toContain('Sound familiar?');
-    expect(text).toContain('Enquiries arrive on WhatsApp, calls and email, and some never get a quote.');
+    expect(text).toContain(
+      'Enquiries arrive on WhatsApp, calls and email, and some never get a quote.',
+    );
     expect(text).toContain('Quotations go out, then nobody follows up.');
-    expect(text).toContain('Renewals depend on someone remembering which customer’s AMC ends this month.');
+    expect(text).toContain(
+      'Renewals depend on someone remembering which customer’s AMC ends this month.',
+    );
 
     // Uses
     expect(text).toContain('What MNI Assist does for you');
@@ -99,7 +103,9 @@ describe('Public pages', () => {
     expect(text).toContain('Pro (₹9,999 a month, excluding GST)');
 
     // Pitch & CTAs
-    expect(text).toContain('Every quotation you send has a follow-up behind it, and every AMC renewal gets a call on time.');
+    expect(text).toContain(
+      'Every quotation you send has a follow-up behind it, and every AMC renewal gets a call on time.',
+    );
     expect(text).toContain('Create a workspace');
     expect(text).toContain('Work out your saving');
   });

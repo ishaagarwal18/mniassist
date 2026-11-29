@@ -78,7 +78,8 @@
               }
               @if (c.city) {
                 <span class="c360-meta-chip">
-                  <ar-icon name="globe" [size]="13" /> {{ c.city }}{{ c.state ? ', ' + c.state : '' }}
+                  <ar-icon name="globe" [size]="13" /> {{ c.city
+                  }}{{ c.state ? ', ' + c.state : '' }}
                 </span>
               }
               @if (c.gstin) {
@@ -1285,7 +1286,10 @@
                       }
                       <span class="c360-account-chip c360-account-chip--contacts">
                         <ar-icon name="contacts" [size]="13" />
-                        <span>{{ a.contactCount ?? 0 }} {{ a.contactCount === 1 ? 'contact' : 'contacts' }}</span>
+                        <span
+                          >{{ a.contactCount ?? 0 }}
+                          {{ a.contactCount === 1 ? 'contact' : 'contacts' }}</span
+                        >
                       </span>
                     </div>
                   </div>
@@ -1308,11 +1312,7 @@
                     }
                   </p>
                   @if (hasActiveFilters()) {
-                    <button
-                      type="button"
-                      class="c360-btn-clear"
-                      (click)="clearFilters()"
-                    >
+                    <button type="button" class="c360-btn-clear" (click)="clearFilters()">
                       Clear filters
                     </button>
                   }
@@ -1362,11 +1362,7 @@
                     }
                   </p>
                   @if (pickerQuery().trim()) {
-                    <button
-                      type="button"
-                      class="c360-btn-clear"
-                      (click)="clearSearch()"
-                    >
+                    <button type="button" class="c360-btn-clear" (click)="clearSearch()">
                       Clear search
                     </button>
                   }

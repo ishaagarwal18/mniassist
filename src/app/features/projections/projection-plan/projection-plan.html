@@ -40,7 +40,11 @@
     @if (outcome(); as o) {
       <section class="pp__outcome" [class.pp__outcome--warn]="o.tone === 'warn'" role="status">
         <div class="pp__outcome-head">
-          <ar-icon [name]="o.tone === 'warn' ? 'alert' : 'check'" [size]="16" class="outcome-icon" />
+          <ar-icon
+            [name]="o.tone === 'warn' ? 'alert' : 'check'"
+            [size]="16"
+            class="outcome-icon"
+          />
           <strong class="outcome-title">{{ o.title }}</strong>
           <span class="pp__outcome-at">{{ time(o.at) }}</span>
           <button type="button" class="pp__x" aria-label="Dismiss" (click)="outcome.set(null)">
@@ -64,8 +68,8 @@
         </div>
         <h2 class="empty-heading">No projection plan yet</h2>
         <p class="empty-desc">
-          A projection plan sets the year's revenue and margin targets by quarter and business
-          line, and tracks your issued invoices against them.
+          A projection plan sets the year's revenue and margin targets by quarter and business line,
+          and tracks your issued invoices against them.
         </p>
         <div class="empty-features">
           <div class="feat-box">
@@ -211,7 +215,9 @@
               </span>
               <span class="kpi-card__label">Revenue Target</span>
             </div>
-            <div class="kpi-card__num font-blue">{{ compact(d.totalProjectedAnnualRevenueInPaise) }}</div>
+            <div class="kpi-card__num font-blue">
+              {{ compact(d.totalProjectedAnnualRevenueInPaise) }}
+            </div>
             <div class="kpi-card__sub">
               <span>FY {{ p.fiscalYear }} target</span>
             </div>
@@ -232,10 +238,14 @@
                   <div class="kpi-progress-bar">
                     <div
                       class="kpi-progress-fill"
-                      [style.width.%]="bar(d.ytdActualRevenueInPaise, d.totalProjectedAnnualRevenueInPaise)"
+                      [style.width.%]="
+                        bar(d.ytdActualRevenueInPaise, d.totalProjectedAnnualRevenueInPaise)
+                      "
                     ></div>
                   </div>
-                  <span class="kpi-progress-val font-emerald"><strong>{{ realised() }}%</strong> of target</span>
+                  <span class="kpi-progress-val font-emerald"
+                    ><strong>{{ realised() }}%</strong> of target</span
+                  >
                 </div>
               } @else {
                 <span>No revenue target set</span>
@@ -253,7 +263,11 @@
             </div>
             <div class="kpi-card__num font-teal">{{ d.projectedAnnualGrossMarginPercent }}%</div>
             <div class="kpi-card__sub">
-              <span>{{ hasActuals() ? d.actualYtdGrossMarginPercent + '% estimated actual' : 'Target baseline' }}</span>
+              <span>{{
+                hasActuals()
+                  ? d.actualYtdGrossMarginPercent + '% estimated actual'
+                  : 'Target baseline'
+              }}</span>
             </div>
           </div>
 
@@ -272,14 +286,19 @@
           </div>
 
           <!-- Card 5: Year-End Forecast -->
-          <div class="kpi-card" title="Forecasted year-end landing based on actuals plus forward targets">
+          <div
+            class="kpi-card"
+            title="Forecasted year-end landing based on actuals plus forward targets"
+          >
             <div class="kpi-card__top">
               <span class="kpi-card__icon kpi-card__icon--indigo">
                 <ar-icon name="forecast" [size]="13" />
               </span>
               <span class="kpi-card__label">Year-End Forecast</span>
             </div>
-            <div class="kpi-card__num font-indigo">{{ compact(d.forecastedYearEndLandingInPaise) }}</div>
+            <div class="kpi-card__num font-indigo">
+              {{ compact(d.forecastedYearEndLandingInPaise) }}
+            </div>
             <div class="kpi-card__sub">
               <span>Invoiced + future quarters</span>
             </div>
@@ -298,14 +317,11 @@
             </div>
           </div>
           @if (canUpdate()) {
-            <button
-              type="button"
-              class="banner-sync-btn"
-              [disabled]="!!working()"
-              (click)="sync()"
-            >
+            <button type="button" class="banner-sync-btn" [disabled]="!!working()" (click)="sync()">
               <ar-icon name="refresh" [size]="13" />
-              <span>{{ working() === 'sync' ? 'Reading invoices…' : 'Sync actuals from ERP' }}</span>
+              <span>{{
+                working() === 'sync' ? 'Reading invoices…' : 'Sync actuals from ERP'
+              }}</span>
             </button>
           }
         </div>
@@ -368,7 +384,12 @@
                   </div>
                 </div>
 
-                <div class="pp__table-wrap" role="region" aria-label="Quarterly targets" tabindex="0">
+                <div
+                  class="pp__table-wrap"
+                  role="region"
+                  aria-label="Quarterly targets"
+                  tabindex="0"
+                >
                   <table class="pp__clean-table">
                     <thead>
                       <tr>
@@ -386,17 +407,23 @@
                             <strong>{{ q.quarterLabel }}</strong>
                           </td>
                           <td class="num col-target">{{ compact(q.targetRevenueInPaise) }}</td>
-                          <td class="num col-invoiced font-emerald">{{ compact(q.actualRevenueInPaise) }}</td>
+                          <td class="num col-invoiced font-emerald">
+                            {{ compact(q.actualRevenueInPaise) }}
+                          </td>
                           <td class="col-progress">
                             @if (q.targetRevenueInPaise > 0) {
                               <div class="tbl-progress-cell">
                                 <div class="tbl-progress-bar">
                                   <div
                                     class="tbl-progress-fill"
-                                    [style.width.%]="bar(q.actualRevenueInPaise, q.targetRevenueInPaise)"
+                                    [style.width.%]="
+                                      bar(q.actualRevenueInPaise, q.targetRevenueInPaise)
+                                    "
                                   ></div>
                                 </div>
-                                <span class="tbl-progress-pct">{{ bar(q.actualRevenueInPaise, q.targetRevenueInPaise) }}%</span>
+                                <span class="tbl-progress-pct"
+                                  >{{ bar(q.actualRevenueInPaise, q.targetRevenueInPaise) }}%</span
+                                >
                               </div>
                             } @else {
                               <span class="pp__muted">—</span>
@@ -410,7 +437,9 @@
                         </tr>
                       } @empty {
                         <tr>
-                          <td colspan="5" class="pp__empty-row">This plan has no quarterly lines yet.</td>
+                          <td colspan="5" class="pp__empty-row">
+                            This plan has no quarterly lines yet.
+                          </td>
                         </tr>
                       }
                     </tbody>
@@ -423,11 +452,18 @@
                 <div class="table-card-head">
                   <div class="head-text">
                     <h3 class="head-title">By Business Line</h3>
-                    <p class="head-desc">Target allocation, realization, and gross margin by vertical</p>
+                    <p class="head-desc">
+                      Target allocation, realization, and gross margin by vertical
+                    </p>
                   </div>
                 </div>
 
-                <div class="pp__table-wrap" role="region" aria-label="Business line targets" tabindex="0">
+                <div
+                  class="pp__table-wrap"
+                  role="region"
+                  aria-label="Business line targets"
+                  tabindex="0"
+                >
                   <table class="pp__clean-table">
                     <thead>
                       <tr>
@@ -460,7 +496,10 @@
                 </div>
                 <div class="table-footnote">
                   <ar-icon name="help" [size]="12" class="footnote-icon" />
-                  <span>Invoices carry no vertical code; quarter actuals are distributed in proportion to targets.</span>
+                  <span
+                    >Invoices carry no vertical code; quarter actuals are distributed in proportion
+                    to targets.</span
+                  >
                 </div>
               </div>
             </div>
@@ -475,7 +514,9 @@
                 </div>
                 <div class="assumptions-title-group">
                   <h3 class="assumptions-title">Planning Assumptions</h3>
-                  <span class="assumptions-subtitle">Parameters used to model this financial projection</span>
+                  <span class="assumptions-subtitle"
+                    >Parameters used to model this financial projection</span
+                  >
                 </div>
               </div>
 
@@ -535,7 +576,13 @@
                     </select>
                   </div>
                   @if (canUpdate() && p.items.length) {
-                    <button ar-button type="button" variant="ghost" icon="edit" (click)="startEdit()">
+                    <button
+                      ar-button
+                      type="button"
+                      variant="ghost"
+                      icon="edit"
+                      (click)="startEdit()"
+                    >
                       Edit targets
                     </button>
                   }
@@ -576,7 +623,9 @@
                   @if (editing()) {
                     @for (r of rows(); track r.key) {
                       <tr>
-                        <td><strong>{{ r.periodLabel }}</strong></td>
+                        <td>
+                          <strong>{{ r.periodLabel }}</strong>
+                        </td>
                         <td>{{ line(r.businessLine) }}</td>
                         <td class="num">
                           <input
@@ -605,13 +654,19 @@
                   } @else {
                     @for (i of shownItems(); track i.id) {
                       <tr>
-                        <td><strong>{{ i.periodLabel }}</strong></td>
+                        <td>
+                          <strong>{{ i.periodLabel }}</strong>
+                        </td>
                         <td>{{ line(i.businessLine) }}</td>
-                        <td class="num font-blue font-semibold">{{ money(i.projectedRevenueInPaise) }}</td>
+                        <td class="num font-blue font-semibold">
+                          {{ money(i.projectedRevenueInPaise) }}
+                        </td>
                         <td class="num font-teal font-semibold">{{ i.projectedMarginPercent }}%</td>
                         <td class="num pp__muted">{{ compact(i.conservativeRevenueInPaise) }}</td>
                         <td class="num pp__muted">{{ compact(i.optimisticRevenueInPaise) }}</td>
-                        <td class="num font-emerald font-semibold">{{ compact(i.actualRevenueInPaise) }}</td>
+                        <td class="num font-emerald font-semibold">
+                          {{ compact(i.actualRevenueInPaise) }}
+                        </td>
                         <td>
                           <ar-chip [tone]="itemStatus(i.status).tone">
                             {{ itemStatus(i.status).label }}
@@ -655,7 +710,13 @@
                   >
                     <div class="scen-card__header">
                       <span class="scen-badge">
-                        {{ $index === 0 ? 'Downside Risk' : $index === 1 ? 'Base Plan' : 'Upside Growth' }}
+                        {{
+                          $index === 0
+                            ? 'Downside Risk'
+                            : $index === 1
+                              ? 'Base Plan'
+                              : 'Upside Growth'
+                        }}
                       </span>
                       <h4 class="scen-title">
                         {{
@@ -679,11 +740,15 @@
                       </div>
                       <div class="scen-metric-item">
                         <span class="m-lbl">Projected EBITDA</span>
-                        <strong class="m-val font-purple">{{ compact(c.projectedEbitdaInPaise) }}</strong>
+                        <strong class="m-val font-purple">{{
+                          compact(c.projectedEbitdaInPaise)
+                        }}</strong>
                       </div>
                       <div class="scen-metric-item">
                         <span class="m-lbl">Working capital needed</span>
-                        <strong class="m-val font-blue">{{ compact(c.workingCapitalRequirementInPaise) }}</strong>
+                        <strong class="m-val font-blue">{{
+                          compact(c.workingCapitalRequirementInPaise)
+                        }}</strong>
                       </div>
                     </div>
                   </div>
@@ -705,8 +770,9 @@
               </div>
               <h3 class="empty-heading">No scenario analysis generated yet</h3>
               <p class="empty-desc">
-                Evaluate the financial year under ±15% variance: see projected revenue, gross margin,
-                operating EBITDA, and required working capital under each sensitivity scenario.
+                Evaluate the financial year under ±15% variance: see projected revenue, gross
+                margin, operating EBITDA, and required working capital under each sensitivity
+                scenario.
               </p>
               @if (canSimulate()) {
                 <div class="pp__empty-actions">
@@ -736,7 +802,12 @@
               </div>
             </div>
 
-            <div class="pp__table-wrap" role="region" aria-label="Saved projection plans" tabindex="0">
+            <div
+              class="pp__table-wrap"
+              role="region"
+              aria-label="Saved projection plans"
+              tabindex="0"
+            >
               <table class="pp__clean-table">
                 <thead>
                   <tr>
@@ -762,14 +833,18 @@
                         </button>
                         <span class="pp__plan-code ar-mono">{{ x.planCode }}</span>
                       </td>
-                      <td><span class="plan-fy-pill">FY {{ x.fiscalYear }}</span></td>
+                      <td>
+                        <span class="plan-fy-pill">FY {{ x.fiscalYear }}</span>
+                      </td>
                       <td>
                         <ar-chip [tone]="planStatus(x.status).tone">
                           {{ planStatus(x.status).label }}
                         </ar-chip>
                       </td>
                       <td class="num font-semibold">{{ compact(x.targetRevenueInPaise) }}</td>
-                      <td class="num font-emerald font-semibold">{{ compact(x.actualRevenueInPaise) }}</td>
+                      <td class="num font-emerald font-semibold">
+                        {{ compact(x.actualRevenueInPaise) }}
+                      </td>
                       <td class="pp__muted">{{ dayOf(x.creationTime) }}</td>
                     </tr>
                   }
@@ -794,8 +869,8 @@
       <div class="ai-banner-content">
         <h4 class="ai-banner-title">Autonomous Financial Modeling</h4>
         <p class="ai-banner-desc">
-          Extrapolates from issued sales invoices over the last 12 months, applies your growth targets,
-          and factors in open pipeline opportunities weighted by stage.
+          Extrapolates from issued sales invoices over the last 12 months, applies your growth
+          targets, and factors in open pipeline opportunities weighted by stage.
         </p>
       </div>
     </div>
@@ -863,7 +938,8 @@
           <div class="pipeline-check-content">
             <span class="pipeline-check-label">Include open sales pipeline</span>
             <span class="pipeline-check-desc">
-              Incorporates enquiries with estimated deal values, probability-weighted according to stage.
+              Incorporates enquiries with estimated deal values, probability-weighted according to
+              stage.
             </span>
           </div>
         </label>
@@ -878,7 +954,13 @@
     }
 
     <div dialogActions class="modal-actions-bar">
-      <button ar-button type="button" variant="ghost" (click)="generateOpen.set(false)" [disabled]="working() === 'generate'">
+      <button
+        ar-button
+        type="button"
+        variant="ghost"
+        (click)="generateOpen.set(false)"
+        [disabled]="working() === 'generate'"
+      >
         Cancel
       </button>
       <button
@@ -996,7 +1078,10 @@
         <ar-icon name="help" [size]="15" class="callout-icon" />
         <div class="callout-content">
           <strong>Automated Period & Vertical Breakdown:</strong>
-          <span>The annual revenue target is automatically distributed into 4 fiscal quarters and 5 business lines. Individual line targets can be adjusted anytime under Lines.</span>
+          <span
+            >The annual revenue target is automatically distributed into 4 fiscal quarters and 5
+            business lines. Individual line targets can be adjusted anytime under Lines.</span
+          >
         </div>
       </div>
     </div>
@@ -1009,7 +1094,13 @@
     }
 
     <div dialogActions class="modal-actions-bar">
-      <button ar-button type="button" variant="ghost" (click)="newOpen.set(false)" [disabled]="working() === 'new'">
+      <button
+        ar-button
+        type="button"
+        variant="ghost"
+        (click)="newOpen.set(false)"
+        [disabled]="working() === 'new'"
+      >
         Cancel
       </button>
       <button

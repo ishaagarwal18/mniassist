@@ -34,13 +34,19 @@ describe('campaign schedule', () => {
   });
 
   it('stops a repeating campaign after a number of sends', () => {
-    const weekly = { ...defaultScheduleDraft(now), recurrence: RecurrenceKind.Weekly, maxSends: '6' };
+    const weekly = {
+      ...defaultScheduleDraft(now),
+      recurrence: RecurrenceKind.Weekly,
+      maxSends: '6',
+    };
     expect(scheduleProblem(weekly, now)).toBeNull();
     expect(toScheduleInput(weekly).schedule!.maxOccurrences).toBe(6);
     expect(scheduleProblem({ ...weekly, maxSends: '0' }, now)).toMatch(/1 to 1000/);
     expect(scheduleProblem({ ...weekly, maxSends: '2.5' }, now)).toMatch(/1 to 1000/);
     expect(toScheduleInput({ ...weekly, maxSends: '' }).schedule!.maxOccurrences).toBeNull();
     // A one-off send has no limit to set.
-    expect(toScheduleInput({ ...weekly, recurrence: RecurrenceKind.Once }).schedule!.maxOccurrences).toBeNull();
+    expect(
+      toScheduleInput({ ...weekly, recurrence: RecurrenceKind.Once }).schedule!.maxOccurrences,
+    ).toBeNull();
   });
 });

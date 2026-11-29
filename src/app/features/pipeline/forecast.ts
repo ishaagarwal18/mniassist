@@ -215,10 +215,30 @@ export class ArForecast {
     stageIndex: number;
   }[] = [
     { key: 'new', label: 'New', desc: 'First contact or enquiry logged', stageIndex: 0 },
-    { key: 'qualified', label: 'Qualified', desc: 'Commercial need and buyer verified', stageIndex: 1 },
-    { key: 'siteVisit', label: 'Site visit', desc: 'Technical inspection or discovery visit done', stageIndex: 2 },
-    { key: 'quoted', label: 'Quoted', desc: 'Formal commercial quotation submitted', stageIndex: 3 },
-    { key: 'negotiation', label: 'Negotiation', desc: 'Terms and pricing under final review', stageIndex: 4 },
+    {
+      key: 'qualified',
+      label: 'Qualified',
+      desc: 'Commercial need and buyer verified',
+      stageIndex: 1,
+    },
+    {
+      key: 'siteVisit',
+      label: 'Site visit',
+      desc: 'Technical inspection or discovery visit done',
+      stageIndex: 2,
+    },
+    {
+      key: 'quoted',
+      label: 'Quoted',
+      desc: 'Formal commercial quotation submitted',
+      stageIndex: 3,
+    },
+    {
+      key: 'negotiation',
+      label: 'Negotiation',
+      desc: 'Terms and pricing under final review',
+      stageIndex: 4,
+    },
   ];
 
   protected readonly teamQuotaRow = computed(() => this.quotaRows()[0] ?? null);

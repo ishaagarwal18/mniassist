@@ -25,7 +25,10 @@ import { ArTopbar } from '../../layout/topbar';
 import { planByKey, priceLabel } from '../landing/landing-plans';
 import { ArBanner, ArButton, ArDialog, ArIcon, ArMeter } from '../../ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { PlanCatalogService, type PlanDefinitionDto } from '../../proxy/billing/plan-catalog.service';
+import {
+  PlanCatalogService,
+  type PlanDefinitionDto,
+} from '../../proxy/billing/plan-catalog.service';
 import { ArGrid } from '../../ui/grid';
 import { ConfirmService } from '../../core/ui/confirm.service';
 import { ToastService } from '../../core/ui/toast.service';
@@ -222,7 +225,10 @@ export class ArBilling {
     const gateways = this.availableGateways();
     if (gateways.length === 0) {
       // The wallet is credited only by a gateway confirming a real payment.
-      this.toasts.warning('Online payment is not set up yet, so the wallet cannot be topped up. A platform administrator turns on Razorpay or PayU under Platform › Payment gateways.', 'Top-up');
+      this.toasts.warning(
+        'Online payment is not set up yet, so the wallet cannot be topped up. A platform administrator turns on Razorpay or PayU under Platform › Payment gateways.',
+        'Top-up',
+      );
       return;
     }
     this.busy.set(true);
@@ -385,7 +391,10 @@ export class ArBilling {
     const gateways = await this.checkout.gateways();
     if (gateways.length === 0) {
       // The wallet is credited only by a gateway confirming a real payment.
-      this.toasts.warning('Online payment is not set up yet, so the wallet cannot be topped up. A platform administrator turns on Razorpay or PayU under Platform › Payment gateways.', 'Top-up');
+      this.toasts.warning(
+        'Online payment is not set up yet, so the wallet cannot be topped up. A platform administrator turns on Razorpay or PayU under Platform › Payment gateways.',
+        'Top-up',
+      );
       return;
     }
     await this.topUpByGateway(gateways);

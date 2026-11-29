@@ -58,15 +58,8 @@ import { ArButton, ArCard } from '../../ui';
           }
 
           <div class="form-actions">
-            <button ar-button type="button" variant="ghost" (click)="cancel()">
-              Cancel
-            </button>
-            <button
-              ar-button
-              type="submit"
-              variant="primary"
-              [disabled]="busy() || !name().trim()"
-            >
+            <button ar-button type="button" variant="ghost" (click)="cancel()">Cancel</button>
+            <button ar-button type="submit" variant="primary" [disabled]="busy() || !name().trim()">
               {{ busy() ? 'Creating agent…' : 'Create & Open Studio' }}
             </button>
           </div>
@@ -139,7 +132,9 @@ export class ArNewVoiceAgentPage implements OnInit {
       this.toasts.success(`Voice agent "${trimmed}" created.`);
       void this.router.navigate(['/calls/ai-agents', agent.id]);
     } catch {
-      this.error.set('The voice agent was not created. Check the name and phone line, then try again.');
+      this.error.set(
+        'The voice agent was not created. Check the name and phone line, then try again.',
+      );
     } finally {
       this.busy.set(false);
     }

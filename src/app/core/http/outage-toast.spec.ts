@@ -3,8 +3,10 @@ import { OutageToastGate, isOutage } from './api-feedback';
 
 describe('outage toasts', () => {
   it('treats no answer and proxy gateway errors as an outage', () => {
-    for (const status of [0, 502, 503, 504]) expect(isOutage(new HttpErrorResponse({ status }))).toBe(true);
-    for (const status of [400, 403, 404, 500]) expect(isOutage(new HttpErrorResponse({ status }))).toBe(false);
+    for (const status of [0, 502, 503, 504])
+      expect(isOutage(new HttpErrorResponse({ status }))).toBe(true);
+    for (const status of [400, 403, 404, 500])
+      expect(isOutage(new HttpErrorResponse({ status }))).toBe(false);
   });
 
   it('keeps background reads silent and shows an action failure once per window', () => {

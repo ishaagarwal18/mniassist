@@ -111,7 +111,9 @@ export class InboxService {
       const time = (dto: ConversationDto) => Date.parse(lastActivityUtc(dto) ?? '') || 0;
       return request.pipe(
         map((page) =>
-          [...(page.items ?? [])].sort((a, b) => time(b) - time(a)).map((dto) => toConversation(dto)),
+          [...(page.items ?? [])]
+            .sort((a, b) => time(b) - time(a))
+            .map((dto) => toConversation(dto)),
         ),
       );
     },

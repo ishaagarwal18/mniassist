@@ -14,9 +14,7 @@
     Import iCal
   </button>
   @if (directory.canCreate) {
-    <a ar-button variant="primary" icon="plus" routerLink="/meetings/new">
-      Schedule
-    </a>
+    <a ar-button variant="primary" icon="plus" routerLink="/meetings/new"> Schedule </a>
   }
 </ar-topbar>
 
@@ -44,7 +42,8 @@
   <ar-dialog title="Import Calendar (.ics)" (dismiss)="showIcalModal.set(false)">
     <div class="ical-import-dialog">
       <p class="ical-import-dialog__desc">
-        Import your schedule from external calendars such as Google Calendar, Microsoft Outlook, or Apple Calendar using a standard <code>.ics</code> file.
+        Import your schedule from external calendars such as Google Calendar, Microsoft Outlook, or
+        Apple Calendar using a standard <code>.ics</code> file.
       </p>
 
       <div
@@ -101,7 +100,13 @@
     </div>
 
     <div dialogActions>
-      <button ar-button type="button" variant="ghost" [disabled]="busy()" (click)="showIcalModal.set(false)">
+      <button
+        ar-button
+        type="button"
+        variant="ghost"
+        [disabled]="busy()"
+        (click)="showIcalModal.set(false)"
+      >
         Cancel
       </button>
     </div>
@@ -181,7 +186,9 @@
           <div class="dt__row">
             <span class="dt__row-label">Meeting URL</span>
             <span class="dt__row-value">
-              <a [href]="m.meetingUrl" target="_blank" rel="noopener" class="dt__link">{{ m.meetingUrl }}</a>
+              <a [href]="m.meetingUrl" target="_blank" rel="noopener" class="dt__link">{{
+                m.meetingUrl
+              }}</a>
             </span>
           </div>
         }
@@ -293,7 +300,9 @@
       @if (outcomeOpen()) {
         <div class="dt__action-box">
           <label class="ar-field">
-            <span class="ar-field__label">Meeting outcome & notes <span class="ar-field__opt">optional</span></span>
+            <span class="ar-field__label"
+              >Meeting outcome & notes <span class="ar-field__opt">optional</span></span
+            >
             <textarea
               id="dt-outcome"
               class="ar-field__input"
@@ -324,7 +333,10 @@
       @if (cancelOpen()) {
         <div class="dt__action-box dt__action-box--cancel">
           <label class="ar-field">
-            <span class="ar-field__label">Reason for cancellation <span class="ar-field__opt">shared with attendees</span></span>
+            <span class="ar-field__label"
+              >Reason for cancellation
+              <span class="ar-field__opt">shared with attendees</span></span
+            >
             <input
               id="dt-why"
               class="ar-field__input"
@@ -341,11 +353,20 @@
                 [checked]="cancelFollowing()"
                 (change)="cancelFollowing.set($any($event.target).checked)"
               />
-              <span>Also cancel the remaining {{ (m.seriesTotal ?? 0) - (m.seriesIndex ?? 0) }} meetings in this series</span>
+              <span
+                >Also cancel the remaining
+                {{ (m.seriesTotal ?? 0) - (m.seriesIndex ?? 0) }} meetings in this series</span
+              >
             </label>
           }
           <div class="dt__row-actions">
-            <button ar-button type="button" variant="primary" [disabled]="busy()" (click)="cancel(m)">
+            <button
+              ar-button
+              type="button"
+              variant="primary"
+              [disabled]="busy()"
+              (click)="cancel(m)"
+            >
               Cancel Meeting
             </button>
             <button ar-button type="button" variant="ghost" (click)="cancelOpen.set(false)">
@@ -362,16 +383,60 @@
           Share Internally
         </button>
         <a ar-button variant="ghost" icon="mail" [href]="share.mail(m)">Email</a>
-        <a ar-button variant="ghost" icon="send" [href]="share.whatsapp(m)" target="_blank" rel="noopener">WhatsApp</a>
-        <button ar-button type="button" variant="ghost" icon="copy" (click)="copyDetails(m)">Copy Details</button>
+        <a
+          ar-button
+          variant="ghost"
+          icon="send"
+          [href]="share.whatsapp(m)"
+          target="_blank"
+          rel="noopener"
+          >WhatsApp</a
+        >
+        <button ar-button type="button" variant="ghost" icon="copy" (click)="copyDetails(m)">
+          Copy Details
+        </button>
       </div>
 
       <div class="dt__share-grid">
-        <a ar-button variant="ghost" icon="link" [href]="share.google(m)" target="_blank" rel="noopener">Google Calendar</a>
-        <a ar-button variant="ghost" icon="link" [href]="share.outlook(m)" target="_blank" rel="noopener">Outlook 365</a>
-        <a ar-button variant="ghost" icon="video" [href]="share.teams(m)" target="_blank" rel="noopener">Teams</a>
-        <a ar-button variant="ghost" icon="video" [href]="share.zoom(m)" target="_blank" rel="noopener">Zoom</a>
-        <button ar-button type="button" variant="ghost" icon="download" (click)="addToCalendar(m)">.ics File</button>
+        <a
+          ar-button
+          variant="ghost"
+          icon="link"
+          [href]="share.google(m)"
+          target="_blank"
+          rel="noopener"
+          >Google Calendar</a
+        >
+        <a
+          ar-button
+          variant="ghost"
+          icon="link"
+          [href]="share.outlook(m)"
+          target="_blank"
+          rel="noopener"
+          >Outlook 365</a
+        >
+        <a
+          ar-button
+          variant="ghost"
+          icon="video"
+          [href]="share.teams(m)"
+          target="_blank"
+          rel="noopener"
+          >Teams</a
+        >
+        <a
+          ar-button
+          variant="ghost"
+          icon="video"
+          [href]="share.zoom(m)"
+          target="_blank"
+          rel="noopener"
+          >Zoom</a
+        >
+        <button ar-button type="button" variant="ghost" icon="download" (click)="addToCalendar(m)">
+          .ics File
+        </button>
       </div>
 
       @if (error(); as msg) {
@@ -435,9 +500,7 @@
         Import iCal
       </button>
       @if (directory.canCreate) {
-        <a ar-button variant="primary" icon="plus" routerLink="/meetings/new">
-          Schedule Meeting
-        </a>
+        <a ar-button variant="primary" icon="plus" routerLink="/meetings/new"> Schedule Meeting </a>
       }
     </div>
   </header>
@@ -603,10 +666,19 @@
         </div>
         <div class="calendar-empty-notice__text">
           <strong>No meetings scheduled for this period</strong>
-          <span>Click on any empty time slot in the calendar or use the button below to book a meeting.</span>
+          <span
+            >Click on any empty time slot in the calendar or use the button below to book a
+            meeting.</span
+          >
         </div>
         @if (directory.canCreate) {
-          <a ar-button variant="primary" icon="plus" routerLink="/meetings/new" class="calendar-empty-notice__btn">
+          <a
+            ar-button
+            variant="primary"
+            icon="plus"
+            routerLink="/meetings/new"
+            class="calendar-empty-notice__btn"
+          >
             Schedule Meeting
           </a>
         }

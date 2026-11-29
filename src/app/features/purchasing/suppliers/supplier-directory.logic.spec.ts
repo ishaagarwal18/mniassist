@@ -60,12 +60,18 @@ describe('supplier directory', () => {
       supplier('Pune Filtration'),
     ];
     const page = localSupplierPage(all, { ...BLANK_SUPPLIER_QUERY, filter: 'BHARAT' });
-    expect(page.items.map((s) => s.name)).toEqual(['Bharat Castings', 'Bharat Forge', 'Bharat Gears']);
+    expect(page.items.map((s) => s.name)).toEqual([
+      'Bharat Castings',
+      'Bharat Forge',
+      'Bharat Gears',
+    ]);
     expect([page.allCount, page.activeCount, page.notInUseCount, page.blacklistedCount]).toEqual([
       3, 1, 1, 1,
     ]);
 
-    expect(localSupplierPage(all, { ...BLANK_SUPPLIER_QUERY, filter: 'bharat asha' }).items).toHaveLength(1);
+    expect(
+      localSupplierPage(all, { ...BLANK_SUPPLIER_QUERY, filter: 'bharat asha' }).items,
+    ).toHaveLength(1);
     expect(localSupplierPage(all, { ...BLANK_SUPPLIER_QUERY, filter: 'aabcb' }).items[0].name).toBe(
       'Bharat Gears',
     );

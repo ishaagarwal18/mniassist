@@ -3,9 +3,7 @@
     title="Top up wallet"
     help="Add money to your prepaid messaging wallet to pay for WhatsApp messages as campaigns and conversations deliver."
   >
-    <button ar-button type="button" variant="ghost" (click)="close()">
-      Back to Billing
-    </button>
+    <button ar-button type="button" variant="ghost" (click)="close()">Back to Billing</button>
   </ar-topbar>
 
   <div class="tu-page ar-scroll">
@@ -27,13 +25,12 @@
             <span class="tu-header__badge">Prepaid Messaging</span>
           </div>
           <p class="tu-header__desc">
-            Add funds to your prepaid WhatsApp messaging balance for uninterrupted campaigns, transactional templates, and customer conversations.
+            Add funds to your prepaid WhatsApp messaging balance for uninterrupted campaigns,
+            transactional templates, and customer conversations.
           </p>
         </div>
         <div class="tu-header__actions">
-          <button ar-button type="button" variant="ghost" (click)="close()">
-            Back to Billing
-          </button>
+          <button ar-button type="button" variant="ghost" (click)="close()">Back to Billing</button>
         </div>
       </header>
 
@@ -44,7 +41,8 @@
           <div class="tu-card__header">
             <h2 id="recharge-details-heading" class="tu-card__title">Recharge Details</h2>
             <p class="tu-card__subtitle">
-              Choose a quick select preset or specify a custom recharge amount. Funds are credited immediately after payment confirmation.
+              Choose a quick select preset or specify a custom recharge amount. Funds are credited
+              immediately after payment confirmation.
             </p>
           </div>
 
@@ -74,10 +72,7 @@
               <span>Custom Amount (₹)</span>
               <span class="tu-field-hint">Min: ₹100 · Max: ₹10,00,000</span>
             </label>
-            <div
-              class="tu-input-box"
-              [class.tu-input-box--error]="amountError()"
-            >
+            <div class="tu-input-box" [class.tu-input-box--error]="amountError()">
               <span class="tu-input-symbol" aria-hidden="true">₹</span>
               <input
                 id="tu-custom-amount"
@@ -108,9 +103,13 @@
                 <ar-icon name="alert" [size]="18" />
               </div>
               <div class="tu-warning-banner__content">
-                <strong class="tu-warning-banner__title">Online payment gateways are not configured yet</strong>
+                <strong class="tu-warning-banner__title"
+                  >Online payment gateways are not configured yet</strong
+                >
                 <p class="tu-warning-banner__text">
-                  A platform administrator must enable Razorpay or PayU in <strong>Platform Settings → Payment Gateways</strong> before online wallet recharges can be processed.
+                  A platform administrator must enable Razorpay or PayU in
+                  <strong>Platform Settings → Payment Gateways</strong> before online wallet
+                  recharges can be processed.
                 </p>
               </div>
             </div>
@@ -162,13 +161,17 @@
           <div class="tu-card tu-summary-card" aria-labelledby="payment-summary-heading">
             <div class="tu-card__header">
               <h2 id="payment-summary-heading" class="tu-card__title">Payment Summary</h2>
-              <p class="tu-card__subtitle">Summary of your transaction and wallet balance reflection.</p>
+              <p class="tu-card__subtitle">
+                Summary of your transaction and wallet balance reflection.
+              </p>
             </div>
 
             <div class="tu-summary-rows">
               <div class="tu-summary-row">
                 <span class="tu-summary-row__label">Recharge Amount</span>
-                <span class="tu-summary-row__value font-mono">{{ money((topUpAmount() || 0) * 100) }}</span>
+                <span class="tu-summary-row__value font-mono">{{
+                  money((topUpAmount() || 0) * 100)
+                }}</span>
               </div>
               <div class="tu-summary-row">
                 <span class="tu-summary-row__label">Payment Gateway Fee</span>
@@ -183,19 +186,25 @@
 
               <div class="tu-summary-row tu-summary-row--total">
                 <span class="tu-summary-row__label">Total Payable</span>
-                <span class="tu-summary-row__value tu-summary-total font-mono">{{ money((topUpAmount() || 0) * 100) }}</span>
+                <span class="tu-summary-row__value tu-summary-total font-mono">{{
+                  money((topUpAmount() || 0) * 100)
+                }}</span>
               </div>
             </div>
 
             <div class="tu-balance-preview">
               <div class="tu-balance-preview__item">
                 <span class="tu-balance-preview__label">Current Balance</span>
-                <span class="tu-balance-preview__val font-mono">{{ money(d().balanceInPaise) }}</span>
+                <span class="tu-balance-preview__val font-mono">{{
+                  money(d().balanceInPaise)
+                }}</span>
               </div>
               <div class="tu-balance-preview__arrow" aria-hidden="true">→</div>
               <div class="tu-balance-preview__item tu-balance-preview__item--after">
                 <span class="tu-balance-preview__label">Balance After Recharge</span>
-                <span class="tu-balance-preview__val font-mono">{{ money(expectedBalance()) }}</span>
+                <span class="tu-balance-preview__val font-mono">{{
+                  money(expectedBalance())
+                }}</span>
               </div>
             </div>
           </div>
@@ -218,7 +227,9 @@
                 <span class="tu-trust-check"><ar-icon name="check" [size]="12" /></span>
                 <div>
                   <strong>Instant Balance Update</strong>
-                  <p>Your prepaid balance is credited immediately upon payment gateway authorization.</p>
+                  <p>
+                    Your prepaid balance is credited immediately upon payment gateway authorization.
+                  </p>
                 </div>
               </li>
               <li>
@@ -254,7 +265,8 @@
     }
     @if (requested(); as r) {
       <ar-banner tone="teal">
-        You chose the <strong>{{ r.name }}</strong> plan · {{ r.price }}/month + GST. Activate it to unlock its features and limits. WhatsApp message charges are paid from the wallet below.
+        You chose the <strong>{{ r.name }}</strong> plan · {{ r.price }}/month + GST. Activate it to
+        unlock its features and limits. WhatsApp message charges are paid from the wallet below.
         <span banner-actions class="bl__req-actions">
           <button
             ar-button
@@ -270,7 +282,9 @@
     }
     @if (d().chargesStartOn; as start) {
       <ar-banner tone="warn">
-        From {{ chargeDay(start) }}, each delivered WhatsApp message Meta charges for is charged to this wallet at your plan's rate. Messages until then are recorded but not charged. Top up, or switch on auto top-up, so campaigns keep sending.
+        From {{ chargeDay(start) }}, each delivered WhatsApp message Meta charges for is charged to
+        this wallet at your plan's rate. Messages until then are recorded but not charged. Top up,
+        or switch on auto top-up, so campaigns keep sending.
       </ar-banner>
     }
 
@@ -282,7 +296,8 @@
           <span class="bl-plan-badge">{{ planName() }} Plan</span>
         </div>
         <p class="bl-header__desc">
-          Manage your monthly subscription tier, prepaid WhatsApp messaging balance, automated top-ups, and transaction history.
+          Manage your monthly subscription tier, prepaid WhatsApp messaging balance, automated
+          top-ups, and transaction history.
         </p>
       </div>
 
@@ -300,7 +315,8 @@
         <div class="how-step__content">
           <strong class="how-step__title">Monthly Subscription</strong>
           <p class="how-step__desc">
-            {{ planName() }} costs {{ money(d().feeInPaise) }}/mo + GST. Covers agent seats, modules, and platform features.
+            {{ planName() }} costs {{ money(d().feeInPaise) }}/mo + GST. Covers agent seats,
+            modules, and platform features.
           </p>
         </div>
       </div>
@@ -309,7 +325,8 @@
         <div class="how-step__content">
           <strong class="how-step__title">Prepaid Messaging Wallet</strong>
           <p class="how-step__desc">
-            Funds in your wallet cover per-message Meta WhatsApp charges as campaigns and conversations deliver.
+            Funds in your wallet cover per-message Meta WhatsApp charges as campaigns and
+            conversations deliver.
           </p>
         </div>
       </div>
@@ -318,7 +335,8 @@
         <div class="how-step__content">
           <strong class="how-step__title">No Surprise Bills</strong>
           <p class="how-step__desc">
-            When plan quotas are reached, activities gracefully pause. Upgrade anytime to scale limits and team members.
+            When plan quotas are reached, activities gracefully pause. Upgrade anytime to scale
+            limits and team members.
           </p>
         </div>
       </div>
@@ -405,7 +423,8 @@
         <div>
           <h2 class="bl-section__title">Wallet Management</h2>
           <p class="bl-section__desc">
-            Prepaid balance for WhatsApp message charges. Maintain a healthy balance so outgoing campaigns and automated responses are not delayed.
+            Prepaid balance for WhatsApp message charges. Maintain a healthy balance so outgoing
+            campaigns and automated responses are not delayed.
           </p>
         </div>
       </header>
@@ -441,7 +460,8 @@
 
           @if (d().graceInPaise > 0) {
             <p class="bl-balance-card__grace">
-              Overdraft protection active: sending continues up to {{ money(d().graceInPaise) }} below zero before pausing.
+              Overdraft protection active: sending continues up to
+              {{ money(d().graceInPaise) }} below zero before pausing.
             </p>
           }
 
@@ -449,7 +469,11 @@
             <ar-icon name="billing" [size]="14" />
             <span>
               Auto top-up is
-              <strong>{{ d().autoTopUp ? 'Active (' + money(d().autoAmountInPaise) + ' per top-up)' : 'Disabled' }}</strong>
+              <strong>{{
+                d().autoTopUp
+                  ? 'Active (' + money(d().autoAmountInPaise) + ' per top-up)'
+                  : 'Disabled'
+              }}</strong>
             </span>
           </div>
 
@@ -476,7 +500,8 @@
         <div>
           <h2 class="bl-section__title">Subscription Plans</h2>
           <p class="bl-section__desc">
-            Compare subscription plans and tier limits. Upgrades and plan adjustments take effect immediately.
+            Compare subscription plans and tier limits. Upgrades and plan adjustments take effect
+            immediately.
           </p>
         </div>
       </header>
@@ -509,15 +534,21 @@
             <div class="pc-card__limits-box">
               <div class="pc-limit-item">
                 <ar-icon name="user" [size]="13" />
-                <span><strong>{{ limit(p.includedAgentSeats) }}</strong> Members</span>
+                <span
+                  ><strong>{{ limit(p.includedAgentSeats) }}</strong> Members</span
+                >
               </div>
               <div class="pc-limit-item">
                 <ar-icon name="phone" [size]="13" />
-                <span><strong>{{ limit(p.channelLimit) }}</strong> Numbers</span>
+                <span
+                  ><strong>{{ limit(p.channelLimit) }}</strong> Numbers</span
+                >
               </div>
               <div class="pc-limit-item">
                 <ar-icon name="contacts" [size]="13" />
-                <span><strong>{{ limit(p.contactLimit) }}</strong> Contacts</span>
+                <span
+                  ><strong>{{ limit(p.contactLimit) }}</strong> Contacts</span
+                >
               </div>
             </div>
 
@@ -534,7 +565,11 @@
 
             <div class="pc-card__features-wrap">
               <span class="pc-card__features-title">
-                {{ p.features.length ? p.features.length + ' Enterprise Modules' : 'Core CRM features only' }}
+                {{
+                  p.features.length
+                    ? p.features.length + ' Enterprise Modules'
+                    : 'Core CRM features only'
+                }}
               </span>
               @if (p.features.length) {
                 <ul class="pc-card__features-list">
@@ -558,9 +593,13 @@
                   ar-button
                   type="button"
                   class="w-full"
-                  [variant]="p.builtIn != null && p.builtIn === requested()?.plan ? 'primary' : 'ghost'"
+                  [variant]="
+                    p.builtIn != null && p.builtIn === requested()?.plan ? 'primary' : 'ghost'
+                  "
                   [disabled]="busy() || !canManagePlan()"
-                  [title]="canManagePlan() ? '' : 'Changing the plan needs the Manage plan permission'"
+                  [title]="
+                    canManagePlan() ? '' : 'Changing the plan needs the Manage plan permission'
+                  "
                   (click)="choosePlan(p)"
                 >
                   Switch to {{ p.name }}
@@ -569,7 +608,9 @@
             </footer>
           </article>
         } @empty {
-          <p class="text-muted p-4">Subscription plan catalog could not be loaded. Please refresh in a moment.</p>
+          <p class="text-muted p-4">
+            Subscription plan catalog could not be loaded. Please refresh in a moment.
+          </p>
         }
       </div>
     </section>
@@ -580,7 +621,8 @@
         <div>
           <h2 class="bl-section__title">Plan Usage &amp; Capacity</h2>
           <p class="bl-section__desc">
-            Monitor real-time consumption against your active plan limits. Actions automatically stop when limits are reached until you upgrade.
+            Monitor real-time consumption against your active plan limits. Actions automatically
+            stop when limits are reached until you upgrade.
           </p>
         </div>
       </header>
@@ -618,7 +660,9 @@
                 />
               </div>
             } @else {
-              <p class="bl-usage-card__unlimited-text">No hard cap on your current subscription plan.</p>
+              <p class="bl-usage-card__unlimited-text">
+                No hard cap on your current subscription plan.
+              </p>
             }
           </div>
         }
@@ -630,7 +674,9 @@
       <header class="bl-section__head">
         <div>
           <h2 class="bl-section__title">WhatsApp Message Rates</h2>
-          <p class="bl-section__desc">Standard rates deducted from your prepaid wallet for each delivered message in India.</p>
+          <p class="bl-section__desc">
+            Standard rates deducted from your prepaid wallet for each delivered message in India.
+          </p>
         </div>
       </header>
 
@@ -643,7 +689,8 @@
         <div>
           <h2 class="bl-section__title">Wallet Transaction History</h2>
           <p class="bl-section__desc">
-            Complete financial audit trail of wallet top-ups, campaign message charges, refunds, and adjustments.
+            Complete financial audit trail of wallet top-ups, campaign message charges, refunds, and
+            adjustments.
           </p>
         </div>
       </header>
@@ -715,7 +762,8 @@
     <ar-dialog title="Top up wallet" (dismiss)="close()">
       <div class="topup-dialog-content">
         <p class="topup-dialog-desc">
-          Add money to your prepaid messaging wallet. Payment is processed securely through your selected payment gateway and credited immediately upon confirmation.
+          Add money to your prepaid messaging wallet. Payment is processed securely through your
+          selected payment gateway and credited immediately upon confirmation.
         </p>
 
         <!-- Quick Amount Presets -->
@@ -777,14 +825,17 @@
           <div class="topup-alert-warning">
             <ar-icon name="alert" [size]="16" />
             <span>
-              Online payment gateways are not configured yet. A platform administrator must enable Razorpay or PayU in Platform Settings › Payment Gateways.
+              Online payment gateways are not configured yet. A platform administrator must enable
+              Razorpay or PayU in Platform Settings › Payment Gateways.
             </span>
           </div>
         }
 
         <div class="topup-security-note">
           <ar-icon name="check" [size]="14" />
-          <span>Secured payment with end-to-end 256-bit encryption. Instant wallet reflection.</span>
+          <span
+            >Secured payment with end-to-end 256-bit encryption. Instant wallet reflection.</span
+          >
         </div>
       </div>
 

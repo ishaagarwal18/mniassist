@@ -24,7 +24,9 @@ import { rupees } from './oem.logic';
   template: `
     <ar-topbar
       help="Every claim to your OEMs, with what was claimed, settled and is still outstanding."
-      title="OEM claims" subtitle="Special-price support claimed back from OEMs">
+      title="OEM claims"
+      subtitle="Special-price support claimed back from OEMs"
+    >
       <a ar-button variant="ghost" routerLink="/oem/spa">Special prices</a>
     </ar-topbar>
     <div class="oe ar-scroll">

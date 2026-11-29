@@ -1,4 +1,7 @@
-import { PaymentRequestStatus, type PaymentCheckoutDto } from '../../proxy/payments/payment.service';
+import {
+  PaymentRequestStatus,
+  type PaymentCheckoutDto,
+} from '../../proxy/payments/payment.service';
 
 export const PAYMENT_STATUS_LABEL: Record<PaymentRequestStatus, string> = {
   [PaymentRequestStatus.Pending]: 'Awaiting payment',
@@ -54,7 +57,11 @@ export function postToCheckout(
 /** Razorpay Checkout's options for a customer paying a payment request. */
 export function payRequestOptions(
   c: PaymentCheckoutDto,
-  handler: (r: { razorpay_payment_id: string; razorpay_order_id: string; razorpay_signature: string }) => void,
+  handler: (r: {
+    razorpay_payment_id: string;
+    razorpay_order_id: string;
+    razorpay_signature: string;
+  }) => void,
   onDismiss: () => void,
 ) {
   return {

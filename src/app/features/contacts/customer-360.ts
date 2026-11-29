@@ -375,15 +375,15 @@ export class ArCustomer360 {
     if (!c) return {};
     return c.isAccountView
       ? scopeParams({
-        customerId: null,
-        accountId: c.accountId ?? null,
-        name: c.accountName ?? c.customerName,
-      })
+          customerId: null,
+          accountId: c.accountId ?? null,
+          name: c.accountName ?? c.customerName,
+        })
       : scopeParams({
-        customerId: c.contactId ?? c.id ?? null,
-        accountId: null,
-        name: c.customerName,
-      });
+          customerId: c.contactId ?? c.id ?? null,
+          accountId: null,
+          name: c.customerName,
+        });
   });
 
   readonly subtitle = computed(() => {

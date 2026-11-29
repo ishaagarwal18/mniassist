@@ -9,7 +9,11 @@
       <!-- Modal Subtitle Bar -->
       <div class="contact-dialog-header-meta">
         <p class="contact-dialog-subtitle">
-          {{ contactId() ? 'Update contact information and business relationships.' : 'Add a new customer contact to your corporate directory.' }}
+          {{
+            contactId()
+              ? 'Update contact information and business relationships.'
+              : 'Add a new customer contact to your corporate directory.'
+          }}
         </p>
       </div>
 
@@ -29,7 +33,9 @@
             </span>
             <div class="import-zone__labels">
               <span class="import-zone__title">Import Contact Details</span>
-              <span class="import-zone__subtitle">Drop file here or select a fast import source</span>
+              <span class="import-zone__subtitle"
+                >Drop file here or select a fast import source</span
+              >
             </div>
           </div>
           @if (reading(); as r) {
@@ -88,7 +94,8 @@
           </div>
           <div class="filled-alert__content">
             <p class="filled-alert__text">
-              Auto-filled from <strong>{{ from }}</strong>. Please verify the information below.
+              Auto-filled from <strong>{{ from }}</strong
+              >. Please verify the information below.
             </p>
             @if (otherPhones().length) {
               <p class="filled-alert__phones">
@@ -113,7 +120,9 @@
           <!-- WhatsApp Number (Full Width) -->
           <label class="ar-field ar-field--full">
             <div class="ar-field__label-row">
-              <span class="ar-field__label">WhatsApp Phone Number <span class="ar-field__req">*</span></span>
+              <span class="ar-field__label"
+                >WhatsApp Phone Number <span class="ar-field__req">*</span></span
+              >
               <span class="ar-field__hint">Include country code (e.g. 91 for India)</span>
             </div>
             <div class="input-with-addon">
@@ -183,9 +192,13 @@
                 [value]="form().accountId"
                 (change)="patchText('accountId', $any($event.target).value)"
               >
-                <option value="" [selected]="!form().accountId">No account (Independent customer)</option>
+                <option value="" [selected]="!form().accountId">
+                  No account (Independent customer)
+                </option>
                 @for (a of accountChoices(); track a.id) {
-                  <option [value]="a.id" [selected]="a.id === form().accountId">{{ a.name }}</option>
+                  <option [value]="a.id" [selected]="a.id === form().accountId">
+                    {{ a.name }}
+                  </option>
                 }
               </select>
             </div>
@@ -205,7 +218,9 @@
               class="ar-field__input"
               [class.ar-field__input--readonly]="!!formAccount()"
               [readOnly]="!!formAccount()"
-              [title]="formAccount() ? 'Taken from the account. Change the account to change it.' : ''"
+              [title]="
+                formAccount() ? 'Taken from the account. Change the account to change it.' : ''
+              "
               maxlength="256"
               placeholder="e.g. Bharat Heavy Forge Pvt Ltd"
               [value]="formAccount()?.name ?? form().companyName"
@@ -244,11 +259,19 @@
             </label>
 
             <label class="ar-field">
-              <span class="ar-field__label">Decision Role <span class="ar-field__req">*</span></span>
+              <span class="ar-field__label"
+                >Decision Role <span class="ar-field__req">*</span></span
+              >
               <div class="select-wrapper">
-                <select class="ar-field__input ar-field__select" required (change)="patchRole($any($event.target).value)">
+                <select
+                  class="ar-field__input ar-field__select"
+                  required
+                  (change)="patchRole($any($event.target).value)"
+                >
                   @for (r of roles; track r.value) {
-                    <option [value]="r.value" [selected]="r.value === form().role">{{ r.label }}</option>
+                    <option [value]="r.value" [selected]="r.value === form().role">
+                      {{ r.label }}
+                    </option>
                   }
                 </select>
               </div>

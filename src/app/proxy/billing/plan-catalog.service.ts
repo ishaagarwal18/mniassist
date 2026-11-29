@@ -78,7 +78,11 @@ export class PlanCatalogService {
 
   setArchived = (id: string, archived: boolean, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PlanDefinitionDto>(
-      { method: 'POST', url: `/api/auto-reach/plan-catalog/${id}/set-archived`, params: { archived } },
+      {
+        method: 'POST',
+        url: `/api/auto-reach/plan-catalog/${id}/set-archived`,
+        params: { archived },
+      },
       { apiName: this.apiName, ...config },
     );
 }

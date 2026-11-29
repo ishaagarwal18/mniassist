@@ -1,7 +1,8 @@
 @if (isPage) {
   <ar-topbar
     help="Every connected channel and number, with its health, quality rating and messaging limit."
-    [title]="pageTitle()">
+    [title]="pageTitle()"
+  >
     <button ar-button type="button" variant="ghost" (click)="close()">Back to Channels</button>
   </ar-topbar>
   <div class="ar-form-page ar-scroll">

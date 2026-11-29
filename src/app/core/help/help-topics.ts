@@ -610,33 +610,114 @@ const BASE_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Close punch is hidden while you have unsaved results: save first.',
     ],
     fields: [
-      { name: 'Open order', text: 'Opens the sales order this test belongs to, with its billing plan and milestones.' },
-      { name: 'Certificate (PDF)', text: 'Downloads the signed test certificate. Shown once the customer has signed.' },
-      { name: 'Punch closed (PDF)', text: 'Downloads the addendum confirming that the punch items open at signing have since been closed.' },
-      { name: 'Test type badge', text: 'FAT (factory acceptance, at your works), SAT (site acceptance, at the customer’s plant) or Commissioning.' },
-      { name: 'Status', text: 'Draft or In progress while results are being recorded; Sent for signature once the link is out; Signed when the customer has signed; Re-issued when a newer version replaced it.' },
-      { name: 'Version', text: 'Shown from version 2 on: each re-issue makes a new version and keeps the earlier one as signed.' },
-      { name: 'Signed by / Waiting for', text: 'Who signed and when, or who has the signing link and the date it stops working.' },
-      { name: 'Re-issue to correct', text: 'Makes a new, editable version of a signed test so a mistake can be corrected and signed again.' },
-      { name: 'Progress bar', text: 'Share of checks passed (green), failed (red) and not applicable (grey); the empty part is still pending.' },
-      { name: 'Checks · Passed · Failed · N/A · Pending', text: 'How many checks are on the test and how many have each result, counted from what is on screen, saved or not.' },
-      { name: 'Open punch', text: 'Failed checks not yet closed. Red with a “critical” count when any would block signing.' },
-      { name: 'Check', text: 'The thing being tested, e.g. “Insulation resistance > 1 MΩ”. Numbered in the order they are done.' },
-      { name: 'Pass / Fail / N/A', text: 'The result of the check. Click the chosen one again to set it back to pending.' },
-      { name: 'Remark', text: 'Optional note on the result, such as the reading taken. Printed on the certificate.' },
-      { name: 'Punch: Critical', text: 'Tick when the failure must be fixed before the customer can sign; leave clear for items that can be fixed after handover.' },
-      { name: 'Punch: Due', text: 'The date the failed item will be fixed by. Printed on the certificate’s punch list.' },
-      { name: 'Close punch', text: 'Marks a failed check as fixed today. Works on signed tests too, and builds the Punch closed PDF.' },
-      { name: '× (remove)', text: 'Removes a check that has no result yet. Not available once the test is signed.' },
-      { name: 'Add check', text: 'Adds a check specific to this project at the end of the list. Press Enter or click the button.' },
-      { name: 'Save results', text: 'Saves every result, remark and punch detail on the checklist in one go.' },
-      { name: 'Ready to sign', text: 'The three conditions for sending the link: every check has a result, no open critical punch, results saved.' },
-      { name: 'Who signs', text: 'Name of the customer’s representative who will sign. Required to make the link.' },
-      { name: 'Designation', text: 'Their job title, e.g. Plant Manager. Printed under the signature.' },
-      { name: 'Email', text: 'Where Email the link sends it. Optional if you use Get the link and share it yourself.' },
-      { name: 'Get the link', text: 'Makes the signing link and shows it here to copy into WhatsApp or your own email. It works for 14 days.' },
-      { name: 'Email the link', text: 'Makes the signing link and emails it to the address above. Needs an email.' },
-      { name: 'Copy', text: 'Copies the signing link. Sending again makes a fresh link; the earlier one stops working.' },
+      {
+        name: 'Open order',
+        text: 'Opens the sales order this test belongs to, with its billing plan and milestones.',
+      },
+      {
+        name: 'Certificate (PDF)',
+        text: 'Downloads the signed test certificate. Shown once the customer has signed.',
+      },
+      {
+        name: 'Punch closed (PDF)',
+        text: 'Downloads the addendum confirming that the punch items open at signing have since been closed.',
+      },
+      {
+        name: 'Test type badge',
+        text: 'FAT (factory acceptance, at your works), SAT (site acceptance, at the customer’s plant) or Commissioning.',
+      },
+      {
+        name: 'Status',
+        text: 'Draft or In progress while results are being recorded; Sent for signature once the link is out; Signed when the customer has signed; Re-issued when a newer version replaced it.',
+      },
+      {
+        name: 'Version',
+        text: 'Shown from version 2 on: each re-issue makes a new version and keeps the earlier one as signed.',
+      },
+      {
+        name: 'Signed by / Waiting for',
+        text: 'Who signed and when, or who has the signing link and the date it stops working.',
+      },
+      {
+        name: 'Re-issue to correct',
+        text: 'Makes a new, editable version of a signed test so a mistake can be corrected and signed again.',
+      },
+      {
+        name: 'Progress bar',
+        text: 'Share of checks passed (green), failed (red) and not applicable (grey); the empty part is still pending.',
+      },
+      {
+        name: 'Checks · Passed · Failed · N/A · Pending',
+        text: 'How many checks are on the test and how many have each result, counted from what is on screen, saved or not.',
+      },
+      {
+        name: 'Open punch',
+        text: 'Failed checks not yet closed. Red with a “critical” count when any would block signing.',
+      },
+      {
+        name: 'Check',
+        text: 'The thing being tested, e.g. “Insulation resistance > 1 MΩ”. Numbered in the order they are done.',
+      },
+      {
+        name: 'Pass / Fail / N/A',
+        text: 'The result of the check. Click the chosen one again to set it back to pending.',
+      },
+      {
+        name: 'Remark',
+        text: 'Optional note on the result, such as the reading taken. Printed on the certificate.',
+      },
+      {
+        name: 'Punch: Critical',
+        text: 'Tick when the failure must be fixed before the customer can sign; leave clear for items that can be fixed after handover.',
+      },
+      {
+        name: 'Punch: Due',
+        text: 'The date the failed item will be fixed by. Printed on the certificate’s punch list.',
+      },
+      {
+        name: 'Close punch',
+        text: 'Marks a failed check as fixed today. Works on signed tests too, and builds the Punch closed PDF.',
+      },
+      {
+        name: '× (remove)',
+        text: 'Removes a check that has no result yet. Not available once the test is signed.',
+      },
+      {
+        name: 'Add check',
+        text: 'Adds a check specific to this project at the end of the list. Press Enter or click the button.',
+      },
+      {
+        name: 'Save results',
+        text: 'Saves every result, remark and punch detail on the checklist in one go.',
+      },
+      {
+        name: 'Ready to sign',
+        text: 'The three conditions for sending the link: every check has a result, no open critical punch, results saved.',
+      },
+      {
+        name: 'Who signs',
+        text: 'Name of the customer’s representative who will sign. Required to make the link.',
+      },
+      {
+        name: 'Designation',
+        text: 'Their job title, e.g. Plant Manager. Printed under the signature.',
+      },
+      {
+        name: 'Email',
+        text: 'Where Email the link sends it. Optional if you use Get the link and share it yourself.',
+      },
+      {
+        name: 'Get the link',
+        text: 'Makes the signing link and shows it here to copy into WhatsApp or your own email. It works for 14 days.',
+      },
+      {
+        name: 'Email the link',
+        text: 'Makes the signing link and emails it to the address above. Needs an email.',
+      },
+      {
+        name: 'Copy',
+        text: 'Copies the signing link. Sending again makes a fresh link; the earlier one stops working.',
+      },
     ],
   },
   'billing/reports': {
@@ -1744,14 +1825,38 @@ const BASE_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Requests paid in test mode carry a Test tag in the list.',
     ],
     fields: [
-      { name: 'Test / Live', text: 'Which key pair payment links use. Test simulates payments; no real money moves.' },
-      { name: 'Test keys', text: 'Razorpay’s test key id (rzp_test_…) and key secret. The secret is stored securely and never shown again.' },
-      { name: 'Live keys', text: 'Razorpay’s live key id (rzp_live_…) and key secret, for real payments.' },
-      { name: 'Webhook secret', text: 'The secret you set on that mode’s webhook in the Razorpay Dashboard. Razorpay’s webhooks are applied only when they carry it.' },
-      { name: 'Webhook URL', text: 'Add it as a webhook in both Razorpay modes with the events payment.captured, payment.failed and order.paid. Copy copies it.' },
-      { name: 'Let the team send payment requests', text: 'Switches payment links on. Needs both halves of the key pair in use.' },
-      { name: 'Check keys', text: 'Asks Razorpay whether it accepts the key pair in use. Nothing is charged.' },
-      { name: 'Requests', text: 'Every payment request sent: reference, customer, what for, amount and status. Copy link or Cancel an unpaid one.' },
+      {
+        name: 'Test / Live',
+        text: 'Which key pair payment links use. Test simulates payments; no real money moves.',
+      },
+      {
+        name: 'Test keys',
+        text: 'Razorpay’s test key id (rzp_test_…) and key secret. The secret is stored securely and never shown again.',
+      },
+      {
+        name: 'Live keys',
+        text: 'Razorpay’s live key id (rzp_live_…) and key secret, for real payments.',
+      },
+      {
+        name: 'Webhook secret',
+        text: 'The secret you set on that mode’s webhook in the Razorpay Dashboard. Razorpay’s webhooks are applied only when they carry it.',
+      },
+      {
+        name: 'Webhook URL',
+        text: 'Add it as a webhook in both Razorpay modes with the events payment.captured, payment.failed and order.paid. Copy copies it.',
+      },
+      {
+        name: 'Let the team send payment requests',
+        text: 'Switches payment links on. Needs both halves of the key pair in use.',
+      },
+      {
+        name: 'Check keys',
+        text: 'Asks Razorpay whether it accepts the key pair in use. Nothing is charged.',
+      },
+      {
+        name: 'Requests',
+        text: 'Every payment request sent: reference, customer, what for, amount and status. Copy link or Cancel an unpaid one.',
+      },
     ],
   },
   'settings/shipping': {
@@ -2522,7 +2627,10 @@ export function helpTopicFor(routePath: string | null | undefined): HelpTopic | 
   const topic = nearest(HELP_TOPICS, routePath);
   const dialogs = DIALOG_HELP[routePath];
   if (!dialogs?.length) return topic;
-  return { ...(topic ?? { benefits: [], steps: [] }), dialogs: [...(topic?.dialogs ?? []), ...dialogs] };
+  return {
+    ...(topic ?? { benefits: [], steps: [] }),
+    dialogs: [...(topic?.dialogs ?? []), ...dialogs],
+  };
 }
 
 /** The entry for a route, else for the nearest route above it that has one. */

@@ -542,7 +542,7 @@ export class ArAiNegotiator implements OnInit {
     return r.finalMarginPercent >= this.draft().floorMarginPercent;
   }
 
-  protected readonly selectedStartQuote = computed(() =>
-    this.quotes().find((q) => q.id === this.startQuoteId()) ?? null,
+  protected readonly selectedStartQuote = computed(
+    () => this.quotes().find((q) => q.id === this.startQuoteId()) ?? null,
   );
 }

@@ -22,7 +22,16 @@
     @if (error(); as err) {
       <ar-banner tone="bad" class="form-banner">
         <div class="banner-content">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
             <circle cx="12" cy="12" r="10"></circle>
             <line x1="12" y1="8" x2="12" y2="12"></line>
             <line x1="12" y1="16" x2="12.01" y2="16"></line>
@@ -38,7 +47,8 @@
       <ar-card heading="Customer Contact & Sales Pipeline">
         <div class="form-section-body">
           <p class="section-desc">
-            Assign the customer directory contact and select the destination sales qualification pipeline.
+            Assign the customer directory contact and select the destination sales qualification
+            pipeline.
           </p>
 
           <div class="form-grid">
@@ -46,7 +56,17 @@
             <div class="ar-field form-grid--col2" [class.ar-field--error]="contactError()">
               <label class="ar-field__label">
                 <span class="label-text">
-                  <svg class="field-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    class="field-icon"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                     <circle cx="12" cy="7" r="4"></circle>
                   </svg>
@@ -55,14 +75,24 @@
                 <span class="ar-field__req" title="Required">*</span>
               </label>
               <span class="ar-field__hint">
-                Search directory by name, company, or WhatsApp number. Create directly if not listed.
+                Search directory by name, company, or WhatsApp number. Create directly if not
+                listed.
               </span>
               <div class="contact-picker-wrapper">
                 <ar-contact-picker (picked)="onContactPicked($event)" />
               </div>
               @if (contactError(); as ce) {
                 <span class="inline-error" role="alert">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <circle cx="12" cy="12" r="10"></circle>
                     <line x1="12" y1="8" x2="12" y2="12"></line>
                     <line x1="12" y1="16" x2="12.01" y2="16"></line>
@@ -76,7 +106,17 @@
             <div class="ar-field form-grid--col2">
               <label for="enquiry-pipeline" class="ar-field__label">
                 <span class="label-text">
-                  <svg class="field-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    class="field-icon"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
                     <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
                   </svg>
@@ -85,7 +125,8 @@
                 <span class="ar-field__req" title="Required">*</span>
               </label>
               <span class="ar-field__hint">
-                The qualification workflow, stages, and probability tracking this enquiry will follow.
+                The qualification workflow, stages, and probability tracking this enquiry will
+                follow.
               </span>
               <div class="select-wrapper">
                 <select
@@ -103,7 +144,16 @@
                   }
                 </select>
                 <div class="select-chevron" aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <polyline points="6 9 12 15 18 9"></polyline>
                   </svg>
                 </div>
@@ -117,7 +167,8 @@
       <ar-card heading="Requirement & Commercial Scope">
         <div class="form-section-body">
           <p class="section-desc">
-            Define technical requirement specifications, expected contract value, and lead acquisition source.
+            Define technical requirement specifications, expected contract value, and lead
+            acquisition source.
           </p>
 
           <div class="form-grid">
@@ -125,8 +176,20 @@
             <div class="ar-field form-grid--col2" [class.ar-field--error]="titleError()">
               <label for="enquiry-title" class="ar-field__label">
                 <span class="label-text">
-                  <svg class="field-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path>
+                  <svg
+                    class="field-icon"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path
+                      d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"
+                    ></path>
                     <line x1="7" y1="7" x2="7.01" y2="7"></line>
                   </svg>
                   Enquiry Title
@@ -150,7 +213,16 @@
               />
               @if (titleError(); as te) {
                 <span class="inline-error" role="alert">
-                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    width="12"
+                    height="12"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <circle cx="12" cy="12" r="10"></circle>
                     <line x1="12" y1="8" x2="12" y2="12"></line>
                     <line x1="12" y1="16" x2="12.01" y2="16"></line>
@@ -164,7 +236,17 @@
             <div class="ar-field form-grid--col2">
               <label for="enquiry-requirement" class="ar-field__label">
                 <span class="label-text">
-                  <svg class="field-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    class="field-icon"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
                     <polyline points="14 2 14 8 20 8"></polyline>
                     <line x1="16" y1="13" x2="8" y2="13"></line>
@@ -176,7 +258,8 @@
                 <span class="ar-field__opt">optional</span>
               </label>
               <span class="ar-field__hint">
-                Technical scope, application details, motor ratings, target delivery schedule, or customer pain points.
+                Technical scope, application details, motor ratings, target delivery schedule, or
+                customer pain points.
               </span>
               <textarea
                 id="enquiry-requirement"
@@ -193,7 +276,17 @@
             <div class="ar-field">
               <label for="enquiry-value" class="ar-field__label">
                 <span class="label-text">
-                  <svg class="field-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    class="field-icon"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <line x1="12" y1="1" x2="12" y2="23"></line>
                     <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
                   </svg>
@@ -227,10 +320,22 @@
             <div class="ar-field">
               <label for="enquiry-source" class="ar-field__label">
                 <span class="label-text">
-                  <svg class="field-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    class="field-icon"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <circle cx="12" cy="12" r="10"></circle>
                     <line x1="2" y1="12" x2="22" y2="12"></line>
-                    <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+                    <path
+                      d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"
+                    ></path>
                   </svg>
                   Lead Source
                 </span>
@@ -253,7 +358,16 @@
                   }
                 </select>
                 <div class="select-chevron" aria-hidden="true">
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <svg
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
                     <polyline points="6 9 12 15 18 9"></polyline>
                   </svg>
                 </div>
@@ -266,7 +380,9 @@
                   <span class="label-text">Project</span>
                   <span class="ar-field__opt">optional</span>
                 </label>
-                <span class="ar-field__hint">The plant or line this enquiry is one bidder's part of</span>
+                <span class="ar-field__hint"
+                  >The plant or line this enquiry is one bidder's part of</span
+                >
                 <div class="select-wrapper">
                   <select
                     id="enquiry-project"
@@ -281,7 +397,16 @@
                     }
                   </select>
                   <div class="select-chevron" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
                       <polyline points="6 9 12 15 18 9"></polyline>
                     </svg>
                   </div>

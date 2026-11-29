@@ -178,7 +178,12 @@ export class ArRecordAmcVisitPage implements OnInit {
         },
         error: (err: any) => {
           this.busy.set(false);
-          this.error.set(readApiError(err, 'The visit was not saved. Check the date and engineer, then try again.'));
+          this.error.set(
+            readApiError(
+              err,
+              'The visit was not saved. Check the date and engineer, then try again.',
+            ),
+          );
         },
       });
     } else {

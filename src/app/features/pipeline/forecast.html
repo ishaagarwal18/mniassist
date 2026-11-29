@@ -1,13 +1,20 @@
-<ar-topbar title="Forecast" [subtitle]="periodLabel() + (pipelineName() ? ' · ' + pipelineName() : ' · All Pipelines')"
-  help="Sales forecasting and revenue projection. Probability-weighted expected deals, committed pipeline, and quota tracking across fiscal periods.">
+<ar-topbar
+  title="Forecast"
+  [subtitle]="periodLabel() + (pipelineName() ? ' · ' + pipelineName() : ' · All Pipelines')"
+  help="Sales forecasting and revenue projection. Probability-weighted expected deals, committed pipeline, and quota tracking across fiscal periods."
+>
   <div actions class="forecast-topbar-actions">
     <!-- Pipeline Selector -->
     <div class="pipe-select-wrap">
       <ar-icon name="filter" [size]="13" class="pipe-icon" />
-      <select class="pipe-select" aria-label="Filter by pipeline" (change)="choosePipeline($any($event.target).value)">
+      <select
+        class="pipe-select"
+        aria-label="Filter by pipeline"
+        (change)="choosePipeline($any($event.target).value)"
+      >
         <option value="" [selected]="!pipelineId()">All pipelines</option>
         @for (p of pipelines(); track p.id) {
-        <option [value]="p.id" [selected]="p.id === pipelineId()">{{ p.name }}</option>
+          <option [value]="p.id" [selected]="p.id === pipelineId()">{{ p.name }}</option>
         }
       </select>
     </div>
@@ -19,7 +26,12 @@
     </button>
 
     <!-- Set Quotas Button -->
-    <button ar-button variant="primary" class="topbar-btn topbar-btn--primary" (click)="openQuotas()">
+    <button
+      ar-button
+      variant="primary"
+      class="topbar-btn topbar-btn--primary"
+      (click)="openQuotas()"
+    >
       <ar-icon name="plus" [size]="13" />
       <span>Set quotas</span>
     </button>
@@ -32,19 +44,33 @@
     <div class="fc-toolbar-left">
       <!-- Month / Quarter Segmented Toggle -->
       <div class="period-seg-toggle" role="group" aria-label="Forecast timeframe">
-        <button type="button" class="period-seg-btn" [class.on]="kind() === Kind.Month" (click)="setKind(Kind.Month)">
+        <button
+          type="button"
+          class="period-seg-btn"
+          [class.on]="kind() === Kind.Month"
+          (click)="setKind(Kind.Month)"
+        >
           Month
         </button>
-        <button type="button" class="period-seg-btn" [class.on]="kind() === Kind.Quarter"
-          (click)="setKind(Kind.Quarter)">
+        <button
+          type="button"
+          class="period-seg-btn"
+          [class.on]="kind() === Kind.Quarter"
+          (click)="setKind(Kind.Quarter)"
+        >
           Quarter
         </button>
       </div>
 
       <!-- Period Stepper -->
       <div class="period-nav-group">
-        <button type="button" class="period-arrow-btn" aria-label="Previous period" title="Previous period"
-          (click)="previous()">
+        <button
+          type="button"
+          class="period-arrow-btn"
+          aria-label="Previous period"
+          title="Previous period"
+          (click)="previous()"
+        >
           <ar-icon name="chevron" [size]="12" class="arrow-back" />
         </button>
 
@@ -53,11 +79,22 @@
           <span class="period-display-text">{{ periodLabel() }}</span>
         </div>
 
-        <button type="button" class="period-arrow-btn" aria-label="Next period" title="Next period" (click)="next()">
+        <button
+          type="button"
+          class="period-arrow-btn"
+          aria-label="Next period"
+          title="Next period"
+          (click)="next()"
+        >
           <ar-icon name="chevron" [size]="12" />
         </button>
 
-        <button type="button" class="period-today-btn" (click)="today()" title="Jump to current active period">
+        <button
+          type="button"
+          class="period-today-btn"
+          (click)="today()"
+          title="Jump to current active period"
+        >
           This period
         </button>
       </div>
@@ -66,246 +103,302 @@
     <div class="fc-toolbar-right">
       <!-- Quick summary pills -->
       @if (team(); as t) {
-      <div class="quick-stat-pill" title="Active sales pipeline">
-        <span class="pill-lbl">Pipeline:</span>
-        <span class="pill-val">{{ pipelineName() || 'All Pipelines' }}</span>
-      </div>
-      @if (coverageRatio(); as cov) {
-      <div class="quick-stat-pill quick-stat-pill--cov"
-        title="Pipeline coverage relative to target (Best Case / Target)">
-        <span class="pill-lbl">Coverage:</span>
-        <span class="pill-val">{{ cov }}x</span>
-      </div>
-      }
-      <div class="quick-stat-pill" title="Unweighted vs probability-weighted open deals">
-        <span class="pill-lbl">Weighted:</span>
-        <span class="pill-val">{{ money(weightedTotal()) }}</span>
-        <span class="pill-sub">of {{ money(unweightedTotal()) }}</span>
-      </div>
+        <div class="quick-stat-pill" title="Active sales pipeline">
+          <span class="pill-lbl">Pipeline:</span>
+          <span class="pill-val">{{ pipelineName() || 'All Pipelines' }}</span>
+        </div>
+        @if (coverageRatio(); as cov) {
+          <div
+            class="quick-stat-pill quick-stat-pill--cov"
+            title="Pipeline coverage relative to target (Best Case / Target)"
+          >
+            <span class="pill-lbl">Coverage:</span>
+            <span class="pill-val">{{ cov }}x</span>
+          </div>
+        }
+        <div class="quick-stat-pill" title="Unweighted vs probability-weighted open deals">
+          <span class="pill-lbl">Weighted:</span>
+          <span class="pill-val">{{ money(weightedTotal()) }}</span>
+          <span class="pill-sub">of {{ money(unweightedTotal()) }}</span>
+        </div>
       }
     </div>
   </div>
 
   <!-- Plan & Load Status Banners -->
   @if (notInPlan()) {
-  <ar-banner tone="teal" class="fc-banner">
-    Sales forecasting is not part of this workspace's plan. Upgrade on the Billing page to unlock predictive sales
-    modeling.
-  </ar-banner>
+    <ar-banner tone="teal" class="fc-banner">
+      Sales forecasting is not part of this workspace's plan. Upgrade on the Billing page to unlock
+      predictive sales modeling.
+    </ar-banner>
   } @else if (failed()) {
-  <ar-banner tone="bad" class="fc-banner">
-    The forecast could not be loaded. Please check your network connection or try refreshing with “This period”.
-  </ar-banner>
+    <ar-banner tone="bad" class="fc-banner">
+      The forecast could not be loaded. Please check your network connection or try refreshing with
+      “This period”.
+    </ar-banner>
   }
 
   <!-- 2. KPI Section (6 Compact Cards in One Horizontal Row) -->
   @if (team(); as t) {
-  <section class="kpi-grid" [class.kpi-grid--loading]="loading()" aria-label="Forecast Financial KPIs">
-    <!-- Card 1: Target -->
-    <div class="kpi-card" title="Assigned sales quota for this period">
-      <div class="kpi-card__top">
-        <div class="kpi-card__icon kpi-card__icon--blue">
-          <ar-icon name="projection-plan" [size]="13" />
+    <section
+      class="kpi-grid"
+      [class.kpi-grid--loading]="loading()"
+      aria-label="Forecast Financial KPIs"
+    >
+      <!-- Card 1: Target -->
+      <div class="kpi-card" title="Assigned sales quota for this period">
+        <div class="kpi-card__top">
+          <div class="kpi-card__icon kpi-card__icon--blue">
+            <ar-icon name="projection-plan" [size]="13" />
+          </div>
+          <span class="kpi-card__label">Target</span>
         </div>
-        <span class="kpi-card__label">Target</span>
-      </div>
-      <div class="kpi-card__num kpi-card__num--value">
-        {{ t.targetInPaise ? money(t.targetInPaise) : '—' }}
-      </div>
-      <div class="kpi-card__sub">
-        {{ t.targetInPaise ? 'Assigned quota' : 'No quota set' }}
-      </div>
-    </div>
-
-    <!-- Card 2: Closed -->
-    <div class="kpi-card" title="Successfully closed and won revenue">
-      <div class="kpi-card__top">
-        <div class="kpi-card__icon kpi-card__icon--emerald">
-          <ar-icon name="check" [size]="13" />
+        <div class="kpi-card__num kpi-card__num--value">
+          {{ t.targetInPaise ? money(t.targetInPaise) : '—' }}
         </div>
-        <span class="kpi-card__label">Closed (Won)</span>
-      </div>
-      <div class="kpi-card__num kpi-card__num--value font-emerald">
-        {{ money(t.closedInPaise) }}
-      </div>
-      <div class="kpi-card__sub">
-        <strong>{{ pct(t.attainment) }}</strong> achieved
-      </div>
-    </div>
-
-    <!-- Card 3: Expected -->
-    <div class="kpi-card" title="Probability-weighted open opportunities due in period">
-      <div class="kpi-card__top">
-        <div class="kpi-card__icon kpi-card__icon--teal">
-          <ar-icon name="analytics-overview" [size]="13" />
-        </div>
-        <span class="kpi-card__label">Expected</span>
-      </div>
-      <div class="kpi-card__num kpi-card__num--value font-teal">
-        {{ money(t.expectedInPaise) }}
-      </div>
-      <div class="kpi-card__sub">
-        <strong>{{ pct(t.projectedAttainment) }}</strong> projected
-      </div>
-    </div>
-
-    <!-- Card 4: Commit -->
-    <div class="kpi-card" title="High confidence revenue: Won deals plus Negotiation stage deals">
-      <div class="kpi-card__top">
-        <div class="kpi-card__icon kpi-card__icon--indigo">
-          <ar-icon name="gst-compliance" [size]="13" />
-        </div>
-        <span class="kpi-card__label">Commit</span>
-      </div>
-      <div class="kpi-card__num kpi-card__num--value font-indigo">
-        {{ money(t.commitInPaise) }}
-      </div>
-      <div class="kpi-card__sub">
-        Won + Negotiation
-      </div>
-    </div>
-
-    <!-- Card 5: Best Case -->
-    <div class="kpi-card" title="Ceiling revenue if every scheduled opportunity lands">
-      <div class="kpi-card__top">
-        <div class="kpi-card__icon kpi-card__icon--purple">
-          <ar-icon name="sparkle" [size]="13" />
-        </div>
-        <span class="kpi-card__label">Best Case</span>
-      </div>
-      <div class="kpi-card__num kpi-card__num--value font-purple">
-        {{ money(t.bestCaseInPaise) }}
-      </div>
-      <div class="kpi-card__sub">
-        Max pipeline ceiling
-      </div>
-    </div>
-
-    <!-- Card 6: Still to Find (Gap) -->
-    <div class="kpi-card" [class.kpi-card--alert]="(t.gapInPaise ?? 0) > 0"
-      title="Remaining revenue required to achieve target based on expected projection">
-      <div class="kpi-card__top">
-        <div class="kpi-card__icon" [class.kpi-card__icon--amber]="(t.gapInPaise ?? 0) > 0"
-          [class.kpi-card__icon--emerald]="(t.gapInPaise ?? 0) <= 0">
-          <ar-icon name="clock" [size]="13" />
-        </div>
-        <span class="kpi-card__label">Still to Find</span>
-      </div>
-      <div class="kpi-card__num kpi-card__num--value" [class.font-amber]="(t.gapInPaise ?? 0) > 0"
-        [class.font-emerald]="(t.gapInPaise ?? 0) <= 0">
-        {{ t.targetInPaise ? money(t.gapInPaise) : '—' }}
-      </div>
-      <div class="kpi-card__sub">
-        {{ (t.gapInPaise ?? 0) > 0 ? 'Gap to quota' : 'Target achieved!' }}
-      </div>
-    </div>
-  </section>
-
-  <!-- Target Attainment Dual-Meter -->
-  @if (t.targetInPaise) {
-  <div class="fc-meter-card">
-    <div class="fc-meter-head">
-      <div class="meter-title-wrap">
-        <span class="meter-title">Target Attainment Progress</span>
-        <div class="meter-tags">
-          <span class="meter-tag meter-tag--closed">
-            <span class="meter-dot meter-dot--closed"></span>
-            <span>{{ pct(t.attainment) }} Closed</span>
-          </span>
-          <span class="meter-tag meter-tag--expected">
-            <span class="meter-dot meter-dot--expected"></span>
-            <span>{{ pct(t.projectedAttainment) }} Expected</span>
-          </span>
+        <div class="kpi-card__sub">
+          {{ t.targetInPaise ? 'Assigned quota' : 'No quota set' }}
         </div>
       </div>
-      <div class="meter-target-info">
-        <span class="target-lbl">Target:</span>
-        <strong class="target-val">{{ money(t.targetInPaise) }}</strong>
-      </div>
-    </div>
 
-    <div class="fc-meter-track" role="progressbar" [attr.aria-valuenow]="expectedShare()" aria-valuemin="0"
-      aria-valuemax="100"
-      [attr.aria-label]="'Closed ' + pct(t.attainment) + ', expected ' + pct(t.projectedAttainment) + ' of target'">
-      <!-- Expected (Light Teal/Blue Bar) -->
-      <span class="fc-meter-bar fc-meter-bar--exp" [style.width.%]="expectedShare()"></span>
-      <!-- Won / Closed (Deep Emerald Bar) -->
-      <span class="fc-meter-bar fc-meter-bar--won" [style.width.%]="closedShare()"></span>
-    </div>
-  </div>
-  }
+      <!-- Card 2: Closed -->
+      <div class="kpi-card" title="Successfully closed and won revenue">
+        <div class="kpi-card__top">
+          <div class="kpi-card__icon kpi-card__icon--emerald">
+            <ar-icon name="check" [size]="13" />
+          </div>
+          <span class="kpi-card__label">Closed (Won)</span>
+        </div>
+        <div class="kpi-card__num kpi-card__num--value font-emerald">
+          {{ money(t.closedInPaise) }}
+        </div>
+        <div class="kpi-card__sub">
+          <strong>{{ pct(t.attainment) }}</strong> achieved
+        </div>
+      </div>
+
+      <!-- Card 3: Expected -->
+      <div class="kpi-card" title="Probability-weighted open opportunities due in period">
+        <div class="kpi-card__top">
+          <div class="kpi-card__icon kpi-card__icon--teal">
+            <ar-icon name="analytics-overview" [size]="13" />
+          </div>
+          <span class="kpi-card__label">Expected</span>
+        </div>
+        <div class="kpi-card__num kpi-card__num--value font-teal">
+          {{ money(t.expectedInPaise) }}
+        </div>
+        <div class="kpi-card__sub">
+          <strong>{{ pct(t.projectedAttainment) }}</strong> projected
+        </div>
+      </div>
+
+      <!-- Card 4: Commit -->
+      <div class="kpi-card" title="High confidence revenue: Won deals plus Negotiation stage deals">
+        <div class="kpi-card__top">
+          <div class="kpi-card__icon kpi-card__icon--indigo">
+            <ar-icon name="gst-compliance" [size]="13" />
+          </div>
+          <span class="kpi-card__label">Commit</span>
+        </div>
+        <div class="kpi-card__num kpi-card__num--value font-indigo">
+          {{ money(t.commitInPaise) }}
+        </div>
+        <div class="kpi-card__sub">Won + Negotiation</div>
+      </div>
+
+      <!-- Card 5: Best Case -->
+      <div class="kpi-card" title="Ceiling revenue if every scheduled opportunity lands">
+        <div class="kpi-card__top">
+          <div class="kpi-card__icon kpi-card__icon--purple">
+            <ar-icon name="sparkle" [size]="13" />
+          </div>
+          <span class="kpi-card__label">Best Case</span>
+        </div>
+        <div class="kpi-card__num kpi-card__num--value font-purple">
+          {{ money(t.bestCaseInPaise) }}
+        </div>
+        <div class="kpi-card__sub">Max pipeline ceiling</div>
+      </div>
+
+      <!-- Card 6: Still to Find (Gap) -->
+      <div
+        class="kpi-card"
+        [class.kpi-card--alert]="(t.gapInPaise ?? 0) > 0"
+        title="Remaining revenue required to achieve target based on expected projection"
+      >
+        <div class="kpi-card__top">
+          <div
+            class="kpi-card__icon"
+            [class.kpi-card__icon--amber]="(t.gapInPaise ?? 0) > 0"
+            [class.kpi-card__icon--emerald]="(t.gapInPaise ?? 0) <= 0"
+          >
+            <ar-icon name="clock" [size]="13" />
+          </div>
+          <span class="kpi-card__label">Still to Find</span>
+        </div>
+        <div
+          class="kpi-card__num kpi-card__num--value"
+          [class.font-amber]="(t.gapInPaise ?? 0) > 0"
+          [class.font-emerald]="(t.gapInPaise ?? 0) <= 0"
+        >
+          {{ t.targetInPaise ? money(t.gapInPaise) : '—' }}
+        </div>
+        <div class="kpi-card__sub">
+          {{ (t.gapInPaise ?? 0) > 0 ? 'Gap to quota' : 'Target achieved!' }}
+        </div>
+      </div>
+    </section>
+
+    <!-- Target Attainment Dual-Meter -->
+    @if (t.targetInPaise) {
+      <div class="fc-meter-card">
+        <div class="fc-meter-head">
+          <div class="meter-title-wrap">
+            <span class="meter-title">Target Attainment Progress</span>
+            <div class="meter-tags">
+              <span class="meter-tag meter-tag--closed">
+                <span class="meter-dot meter-dot--closed"></span>
+                <span>{{ pct(t.attainment) }} Closed</span>
+              </span>
+              <span class="meter-tag meter-tag--expected">
+                <span class="meter-dot meter-dot--expected"></span>
+                <span>{{ pct(t.projectedAttainment) }} Expected</span>
+              </span>
+            </div>
+          </div>
+          <div class="meter-target-info">
+            <span class="target-lbl">Target:</span>
+            <strong class="target-val">{{ money(t.targetInPaise) }}</strong>
+          </div>
+        </div>
+
+        <div
+          class="fc-meter-track"
+          role="progressbar"
+          [attr.aria-valuenow]="expectedShare()"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          [attr.aria-label]="
+            'Closed ' +
+            pct(t.attainment) +
+            ', expected ' +
+            pct(t.projectedAttainment) +
+            ' of target'
+          "
+        >
+          <!-- Expected (Light Teal/Blue Bar) -->
+          <span class="fc-meter-bar fc-meter-bar--exp" [style.width.%]="expectedShare()"></span>
+          <!-- Won / Closed (Deep Emerald Bar) -->
+          <span class="fc-meter-bar fc-meter-bar--won" [style.width.%]="closedShare()"></span>
+        </div>
+      </div>
+    }
   } @else if (!loading() && !failed()) {
-  <ar-banner tone="teal" class="fc-banner">Nothing is due, won or targeted in {{ periodLabel() }} yet.</ar-banner>
+    <ar-banner tone="teal" class="fc-banner"
+      >Nothing is due, won or targeted in {{ periodLabel() }} yet.</ar-banner
+    >
   }
 
   <!-- 3. Missing Close Date & Data Quality Alerts -->
   @if (
-  (forecast().unscheduledDeals ?? 0) > 0 ||
-  (forecast().overdueDeals ?? 0) > 0 ||
-  (forecast().unvaluedDeals ?? 0) > 0
+    (forecast().unscheduledDeals ?? 0) > 0 ||
+    (forecast().overdueDeals ?? 0) > 0 ||
+    (forecast().unvaluedDeals ?? 0) > 0
   ) {
-  <section class="fc-alert-strip" aria-label="Forecast Data Quality Alerts">
-    @if ((forecast().overdueDeals ?? 0) > 0) {
-    <div class="fc-alert-item fc-alert-item--danger">
-      <div class="fc-alert-icon">
-        <ar-icon name="clock" [size]="14" />
-      </div>
-      <div class="fc-alert-body">
-        <div class="fc-alert-title">
-          <strong>{{ forecast().overdueDeals }} slipped deal{{ forecast().overdueDeals === 1 ? '' : 's' }} ({{
-            money(forecast().overdueValueInPaise) }})</strong>
+    <section class="fc-alert-strip" aria-label="Forecast Data Quality Alerts">
+      @if ((forecast().overdueDeals ?? 0) > 0) {
+        <div class="fc-alert-item fc-alert-item--danger">
+          <div class="fc-alert-icon">
+            <ar-icon name="clock" [size]="14" />
+          </div>
+          <div class="fc-alert-body">
+            <div class="fc-alert-title">
+              <strong
+                >{{ forecast().overdueDeals }} slipped deal{{
+                  forecast().overdueDeals === 1 ? '' : 's'
+                }}
+                ({{ money(forecast().overdueValueInPaise) }})</strong
+              >
+            </div>
+            <p class="fc-alert-desc">
+              Expected close date has already passed. Reschedule their dates in Enquiries to include
+              them in active forecasts.
+            </p>
+          </div>
+          <a
+            ar-button
+            variant="ghost"
+            class="fc-alert-btn fc-alert-btn--danger"
+            routerLink="/enquiries"
+          >
+            <span>Reschedule</span>
+            <ar-icon name="chevron" [size]="11" />
+          </a>
         </div>
-        <p class="fc-alert-desc">
-          Expected close date has already passed. Reschedule their dates in Enquiries to include them in active forecasts.
-        </p>
-      </div>
-      <a ar-button variant="ghost" class="fc-alert-btn fc-alert-btn--danger" routerLink="/enquiries">
-        <span>Reschedule</span>
-        <ar-icon name="chevron" [size]="11" />
-      </a>
-    </div>
-    }
-    @if ((forecast().unvaluedDeals ?? 0) > 0) {
-    <div class="fc-alert-item fc-alert-item--warn">
-      <div class="fc-alert-icon">
-        <ar-icon name="fault-codes" [size]="14" />
-      </div>
-      <div class="fc-alert-body">
-        <div class="fc-alert-title">
-          <strong>{{ forecast().unvaluedDeals }} deal{{ forecast().unvaluedDeals === 1 ? '' : 's' }} missing
-            value</strong>
+      }
+      @if ((forecast().unvaluedDeals ?? 0) > 0) {
+        <div class="fc-alert-item fc-alert-item--warn">
+          <div class="fc-alert-icon">
+            <ar-icon name="fault-codes" [size]="14" />
+          </div>
+          <div class="fc-alert-body">
+            <div class="fc-alert-title">
+              <strong
+                >{{ forecast().unvaluedDeals }} deal{{
+                  forecast().unvaluedDeals === 1 ? '' : 's'
+                }}
+                missing value</strong
+              >
+            </div>
+            <p class="fc-alert-desc">
+              No issued quotation or commercial estimate recorded. Add values in Enquiries to
+              contribute to projections.
+            </p>
+          </div>
+          <a
+            ar-button
+            variant="ghost"
+            class="fc-alert-btn fc-alert-btn--warn"
+            routerLink="/enquiries"
+          >
+            <span>Add values</span>
+            <ar-icon name="chevron" [size]="11" />
+          </a>
         </div>
-        <p class="fc-alert-desc">
-          No issued quotation or commercial estimate recorded. Add values in Enquiries to contribute to projections.
-        </p>
-      </div>
-      <a ar-button variant="ghost" class="fc-alert-btn fc-alert-btn--warn" routerLink="/enquiries">
-        <span>Add values</span>
-        <ar-icon name="chevron" [size]="11" />
-      </a>
-    </div>
-    }
-    @if ((forecast().unscheduledDeals ?? 0) > 0) {
-    <div class="fc-alert-item fc-alert-item--info">
-      <div class="fc-alert-icon">
-        <ar-icon name="clock" [size]="14" />
-      </div>
-      <div class="fc-alert-body">
-        <div class="fc-alert-title">
-          <strong>{{ forecast().unscheduledDeals }} unscheduled deal{{ forecast().unscheduledDeals === 1 ? '' : 's' }}
-            ({{ money(forecast().unscheduledValueInPaise) }})</strong>
+      }
+      @if ((forecast().unscheduledDeals ?? 0) > 0) {
+        <div class="fc-alert-item fc-alert-item--info">
+          <div class="fc-alert-icon">
+            <ar-icon name="clock" [size]="14" />
+          </div>
+          <div class="fc-alert-body">
+            <div class="fc-alert-title">
+              <strong
+                >{{ forecast().unscheduledDeals }} unscheduled deal{{
+                  forecast().unscheduledDeals === 1 ? '' : 's'
+                }}
+                ({{ money(forecast().unscheduledValueInPaise) }})</strong
+              >
+            </div>
+            <p class="fc-alert-desc">
+              Missing an expected close date. Set a close date in Enquiries to include
+              {{ forecast().unscheduledDeals === 1 ? 'this deal' : 'these deals' }} in
+              {{ periodLabel() }} projections.
+            </p>
+          </div>
+          <a
+            ar-button
+            variant="ghost"
+            class="fc-alert-btn fc-alert-btn--info"
+            routerLink="/enquiries"
+          >
+            <span>Set close date</span>
+            <ar-icon name="chevron" [size]="11" />
+          </a>
         </div>
-        <p class="fc-alert-desc">
-          Missing an expected close date. Set a close date in Enquiries to include {{ forecast().unscheduledDeals === 1 ? 'this deal' : 'these deals' }} in {{ periodLabel() }} projections.
-        </p>
-      </div>
-      <a ar-button variant="ghost" class="fc-alert-btn fc-alert-btn--info" routerLink="/enquiries">
-        <span>Set close date</span>
-        <ar-icon name="chevron" [size]="11" />
-      </a>
-    </div>
-    }
-  </section>
+      }
+    </section>
   }
 
   <!-- 4. Section: Forecast by Person (Sales Rep Performance) -->
@@ -313,109 +406,173 @@
     <header class="fc-section-head">
       <div class="head-title-wrap">
         <h2 class="fc-section-title">Forecast by Person</h2>
-        <span class="fc-section-sub">{{ owners().length }} sales owners · Individual targets and attainment</span>
+        <span class="fc-section-sub"
+          >{{ owners().length }} sales owners · Individual targets and attainment</span
+        >
       </div>
     </header>
 
     <div class="fc-section-body">
       @if (owners().length === 0) {
-      <div class="fc-empty-state">
-        <ar-icon name="user" [size]="24" class="empty-icon" />
-        <p class="empty-title">No salesperson attainment for {{ periodLabel() }}</p>
-        @if ((forecast().unscheduledDeals ?? 0) > 0) {
-        <p class="empty-desc">
-          You have <strong>{{ forecast().unscheduledDeals }} deal ({{ money(forecast().unscheduledValueInPaise) }})</strong> in your pipeline without a close date. Assign an expected close date in Enquiries to allocate it to a salesperson's period quota.
-        </p>
-        <a ar-button variant="ghost" class="empty-action-btn" routerLink="/enquiries">
-          <ar-icon name="link" [size]="12" />
-          <span>Open Enquiries</span>
-        </a>
-        } @else {
-        <p class="empty-desc">No deals due, won, or targeted for this period.</p>
-        }
-      </div>
+        <div class="fc-empty-state">
+          <ar-icon name="user" [size]="24" class="empty-icon" />
+          <p class="empty-title">No salesperson attainment for {{ periodLabel() }}</p>
+          @if ((forecast().unscheduledDeals ?? 0) > 0) {
+            <p class="empty-desc">
+              You have
+              <strong
+                >{{ forecast().unscheduledDeals }} deal ({{
+                  money(forecast().unscheduledValueInPaise)
+                }})</strong
+              >
+              in your pipeline without a close date. Assign an expected close date in Enquiries to
+              allocate it to a salesperson's period quota.
+            </p>
+            <a ar-button variant="ghost" class="empty-action-btn" routerLink="/enquiries">
+              <ar-icon name="link" [size]="12" />
+              <span>Open Enquiries</span>
+            </a>
+          } @else {
+            <p class="empty-desc">No deals due, won, or targeted for this period.</p>
+          }
+        </div>
       } @else {
-      <ejs-grid arGrid="forecast-by-person" [arGridTools]="false" [arGridSearch]="false" [allowFiltering]="false" [dataSource]="ownerRows()"
-        aria-label="Forecast by Person Table">
-        <e-columns>
-          <!-- 1. Owner / Salesperson -->
-          <e-column field="name" headerText="Salesperson" width="190">
-            <ng-template #template let-r>
-              <div class="cell-owner">
-                <ar-avatar [name]="r.name" [size]="24" />
-                <span class="owner-name" [class.owner-unassigned]="r.isUnassigned">{{ r.name }}</span>
-              </div>
-            </ng-template>
-          </e-column>
-
-          <!-- 2. Target -->
-          <e-column field="target" headerText="Target" type="number" textAlign="Right" width="125">
-            <ng-template #template let-r>
-              <span class="val-num">{{ r.target ? money(r.target) : '—' }}</span>
-            </ng-template>
-          </e-column>
-
-          <!-- 3. Closed (Won) -->
-          <e-column field="closed" headerText="Closed" type="number" textAlign="Right" width="125">
-            <ng-template #template let-r>
-              <strong class="val-num val-num--closed">{{ money(r.closed) }}</strong>
-            </ng-template>
-          </e-column>
-
-          <!-- 4. Expected -->
-          <e-column field="expected" headerText="Expected" type="number" textAlign="Right" width="125">
-            <ng-template #template let-r>
-              <span class="val-num val-num--exp">{{ money(r.expected) }}</span>
-            </ng-template>
-          </e-column>
-
-          <!-- 5. Commit -->
-          <e-column field="commit" headerText="Commit" type="number" textAlign="Right" width="125">
-            <ng-template #template let-r>
-              <span class="val-num">{{ money(r.commit) }}</span>
-            </ng-template>
-          </e-column>
-
-          <!-- 6. Best Case -->
-          <e-column field="bestCase" headerText="Best Case" type="number" textAlign="Right" width="125">
-            <ng-template #template let-r>
-              <span class="val-num val-num--best">{{ money(r.bestCase) }}</span>
-            </ng-template>
-          </e-column>
-
-          <!-- 7. Attainment Progress -->
-          <e-column field="projected" headerText="Attainment" type="number" textAlign="Right" width="145">
-            <ng-template #template let-r>
-              @if (r.projected != null) {
-              <div class="cell-attainment">
-                <ar-chip [tone]="tone(r.owner)" class="attain-chip">{{ pct(r.projected) }}</ar-chip>
-                <div class="mini-progress-track" title="Attainment: {{ pct(r.projected) }}">
-                  <div class="mini-progress-fill mini-progress-fill--{{ tone(r.owner) }}"
-                    [style.width.%]="r.expectedProgress"></div>
+        <ejs-grid
+          arGrid="forecast-by-person"
+          [arGridTools]="false"
+          [arGridSearch]="false"
+          [allowFiltering]="false"
+          [dataSource]="ownerRows()"
+          aria-label="Forecast by Person Table"
+        >
+          <e-columns>
+            <!-- 1. Owner / Salesperson -->
+            <e-column field="name" headerText="Salesperson" width="190">
+              <ng-template #template let-r>
+                <div class="cell-owner">
+                  <ar-avatar [name]="r.name" [size]="24" />
+                  <span class="owner-name" [class.owner-unassigned]="r.isUnassigned">{{
+                    r.name
+                  }}</span>
                 </div>
-              </div>
-              } @else {
-              <span class="cell-muted">No quota</span>
-              }
-            </ng-template>
-          </e-column>
+              </ng-template>
+            </e-column>
 
-          <!-- 8. Remaining Target -->
-          <e-column field="remaining" headerText="Remaining" type="number" textAlign="Right" width="125">
-            <ng-template #template let-r>
-              <span class="val-num" [class.val-num--gap]="r.remaining > 0">{{ r.target ? money(r.remaining) : '—'
+            <!-- 2. Target -->
+            <e-column
+              field="target"
+              headerText="Target"
+              type="number"
+              textAlign="Right"
+              width="125"
+            >
+              <ng-template #template let-r>
+                <span class="val-num">{{ r.target ? money(r.target) : '—' }}</span>
+              </ng-template>
+            </e-column>
+
+            <!-- 3. Closed (Won) -->
+            <e-column
+              field="closed"
+              headerText="Closed"
+              type="number"
+              textAlign="Right"
+              width="125"
+            >
+              <ng-template #template let-r>
+                <strong class="val-num val-num--closed">{{ money(r.closed) }}</strong>
+              </ng-template>
+            </e-column>
+
+            <!-- 4. Expected -->
+            <e-column
+              field="expected"
+              headerText="Expected"
+              type="number"
+              textAlign="Right"
+              width="125"
+            >
+              <ng-template #template let-r>
+                <span class="val-num val-num--exp">{{ money(r.expected) }}</span>
+              </ng-template>
+            </e-column>
+
+            <!-- 5. Commit -->
+            <e-column
+              field="commit"
+              headerText="Commit"
+              type="number"
+              textAlign="Right"
+              width="125"
+            >
+              <ng-template #template let-r>
+                <span class="val-num">{{ money(r.commit) }}</span>
+              </ng-template>
+            </e-column>
+
+            <!-- 6. Best Case -->
+            <e-column
+              field="bestCase"
+              headerText="Best Case"
+              type="number"
+              textAlign="Right"
+              width="125"
+            >
+              <ng-template #template let-r>
+                <span class="val-num val-num--best">{{ money(r.bestCase) }}</span>
+              </ng-template>
+            </e-column>
+
+            <!-- 7. Attainment Progress -->
+            <e-column
+              field="projected"
+              headerText="Attainment"
+              type="number"
+              textAlign="Right"
+              width="145"
+            >
+              <ng-template #template let-r>
+                @if (r.projected != null) {
+                  <div class="cell-attainment">
+                    <ar-chip [tone]="tone(r.owner)" class="attain-chip">{{
+                      pct(r.projected)
+                    }}</ar-chip>
+                    <div class="mini-progress-track" title="Attainment: {{ pct(r.projected) }}">
+                      <div
+                        class="mini-progress-fill mini-progress-fill--{{ tone(r.owner) }}"
+                        [style.width.%]="r.expectedProgress"
+                      ></div>
+                    </div>
+                  </div>
+                } @else {
+                  <span class="cell-muted">No quota</span>
+                }
+              </ng-template>
+            </e-column>
+
+            <!-- 8. Remaining Target -->
+            <e-column
+              field="remaining"
+              headerText="Remaining"
+              type="number"
+              textAlign="Right"
+              width="125"
+            >
+              <ng-template #template let-r>
+                <span class="val-num" [class.val-num--gap]="r.remaining > 0">{{
+                  r.target ? money(r.remaining) : '—'
                 }}</span>
-            </ng-template>
-          </e-column>
+              </ng-template>
+            </e-column>
 
-          <!-- 9. Open Deals Count -->
-          <e-column field="deals" headerText="Deals" type="number" textAlign="Right" width="90">
-            <ng-template #template let-r>
-              <span class="deals-badge">{{ r.deals }}</span>
-            </ng-template>
-          </e-column>
-        </e-columns>
-      </ejs-grid>
+            <!-- 9. Open Deals Count -->
+            <e-column field="deals" headerText="Deals" type="number" textAlign="Right" width="90">
+              <ng-template #template let-r>
+                <span class="deals-badge">{{ r.deals }}</span>
+              </ng-template>
+            </e-column>
+          </e-columns>
+        </ejs-grid>
       }
     </div>
   </section>
@@ -425,125 +582,171 @@
     <header class="fc-section-head">
       <div class="head-title-wrap">
         <h2 class="fc-section-title">Deals Due This Period</h2>
-        <span class="fc-section-sub">{{ deals().length }} active opportunities scheduled to close in {{ periodLabel()
-          }}</span>
+        <span class="fc-section-sub"
+          >{{ deals().length }} active opportunities scheduled to close in {{ periodLabel() }}</span
+        >
       </div>
     </header>
 
     <div class="fc-section-body">
       @if (deals().length === 0) {
-      <div class="fc-empty-state">
-        <ar-icon name="document" [size]="24" class="empty-icon" />
-        <p class="empty-title">No deals scheduled for {{ periodLabel() }}</p>
-        @if ((forecast().unscheduledDeals ?? 0) > 0) {
-        <p class="empty-desc">
-          You have <strong>{{ forecast().unscheduledDeals }} open deal ({{ money(forecast().unscheduledValueInPaise) }})</strong> in your pipeline without an expected close date. Add a close date to include it in this table and your forecast numbers.
-        </p>
-        <a ar-button variant="primary" class="empty-action-btn" routerLink="/enquiries">
-          <ar-icon name="link" [size]="13" />
-          <span>Open Enquiries to Set Close Date</span>
-        </a>
-        } @else {
-        <p class="empty-desc">No open opportunities have an expected close date in this period.</p>
-        }
-      </div>
+        <div class="fc-empty-state">
+          <ar-icon name="document" [size]="24" class="empty-icon" />
+          <p class="empty-title">No deals scheduled for {{ periodLabel() }}</p>
+          @if ((forecast().unscheduledDeals ?? 0) > 0) {
+            <p class="empty-desc">
+              You have
+              <strong
+                >{{ forecast().unscheduledDeals }} open deal ({{
+                  money(forecast().unscheduledValueInPaise)
+                }})</strong
+              >
+              in your pipeline without an expected close date. Add a close date to include it in
+              this table and your forecast numbers.
+            </p>
+            <a ar-button variant="primary" class="empty-action-btn" routerLink="/enquiries">
+              <ar-icon name="link" [size]="13" />
+              <span>Open Enquiries to Set Close Date</span>
+            </a>
+          } @else {
+            <p class="empty-desc">
+              No open opportunities have an expected close date in this period.
+            </p>
+          }
+        </div>
       } @else {
-      <ejs-grid arGrid="forecast-deals" [arGridTools]="dealRows().length > 10" [arGridSearch]="false" [allowFiltering]="false" [dataSource]="dealRows()" aria-label="Deals Due This Period Table">
-        <e-columns>
-          <!-- 1. Deal Title & Reference -->
-          <e-column field="title" headerText="Deal & Customer" width="290">
-            <ng-template #template let-r>
-              <div class="cell-deal-info">
-                <div class="deal-ref-row">
-                  @if (r.enquiryId) {
-                  <a class="deal-ref-link ar-mono" [routerLink]="['/enquiries', r.enquiryId]" title="View enquiry">
-                    {{ r.reference }}
-                  </a>
-                  } @else {
-                  <span class="deal-ref-link ar-mono">{{ r.reference }}</span>
+        <ejs-grid
+          arGrid="forecast-deals"
+          [arGridTools]="dealRows().length > 10"
+          [arGridSearch]="false"
+          [allowFiltering]="false"
+          [dataSource]="dealRows()"
+          aria-label="Deals Due This Period Table"
+        >
+          <e-columns>
+            <!-- 1. Deal Title & Reference -->
+            <e-column field="title" headerText="Deal & Customer" width="290">
+              <ng-template #template let-r>
+                <div class="cell-deal-info">
+                  <div class="deal-ref-row">
+                    @if (r.enquiryId) {
+                      <a
+                        class="deal-ref-link ar-mono"
+                        [routerLink]="['/enquiries', r.enquiryId]"
+                        title="View enquiry"
+                      >
+                        {{ r.reference }}
+                      </a>
+                    } @else {
+                      <span class="deal-ref-link ar-mono">{{ r.reference }}</span>
+                    }
+                    <span class="deal-title">{{ r.title }}</span>
+                  </div>
+                  @if (r.contact) {
+                    <div class="deal-contact-sub">
+                      <ar-icon name="user" [size]="10" />
+                      <span>{{ r.contact }}</span>
+                    </div>
                   }
-                  <span class="deal-title">{{ r.title }}</span>
                 </div>
-                @if (r.contact) {
-                <div class="deal-contact-sub">
-                  <ar-icon name="user" [size]="10" />
-                  <span>{{ r.contact }}</span>
+              </ng-template>
+            </e-column>
+
+            <!-- 2. Owner -->
+            <e-column field="owner" headerText="Owner" width="135">
+              <ng-template #template let-r>
+                <span class="deal-owner">{{ r.owner }}</span>
+              </ng-template>
+            </e-column>
+
+            <!-- 3. Stage -->
+            <e-column field="stage" headerText="Stage" width="125">
+              <ng-template #template let-r>
+                <ar-chip [tone]="stageTone(r.stageIndex)" class="stage-chip">
+                  {{ r.stage }}
+                </ar-chip>
+              </ng-template>
+            </e-column>
+
+            <!-- 4. Due Date -->
+            <e-column field="due" headerText="Due Date" type="date" format="d MMM yyyy" width="130">
+              <ng-template #template let-r>
+                <div class="cell-date">
+                  <ar-icon name="clock" [size]="10" />
+                  <span>{{ r.due | date: 'd MMM yyyy' }}</span>
                 </div>
+              </ng-template>
+            </e-column>
+
+            <!-- 5. Value & Source -->
+            <e-column
+              field="value"
+              headerText="Deal Value"
+              type="number"
+              textAlign="Right"
+              width="145"
+            >
+              <ng-template #template let-r>
+                <div class="cell-value-stack">
+                  <span class="val-amount">{{ money(r.value) }}</span>
+                  <span
+                    class="src-pill"
+                    [class.src-pill--none]="r.deal.valueSource === Source.None"
+                  >
+                    {{ r.source }}
+                  </span>
+                </div>
+              </ng-template>
+            </e-column>
+
+            <!-- 6. Win Chance (%) -->
+            <e-column
+              field="chance"
+              headerText="Win Chance"
+              type="number"
+              textAlign="Right"
+              width="140"
+            >
+              <ng-template #template let-r>
+                <div class="cell-chance">
+                  <span class="chance-pct">{{ r.chance }}%</span>
+                  <div class="chance-bar-track">
+                    <div class="chance-bar-fill" [style.width.%]="r.chance"></div>
+                  </div>
+                </div>
+              </ng-template>
+            </e-column>
+
+            <!-- 7. Weighted Value -->
+            <e-column
+              field="weighted"
+              headerText="Weighted (Exp.)"
+              type="number"
+              textAlign="Right"
+              width="155"
+            >
+              <ng-template #template let-r>
+                <strong class="val-weighted">{{ money(r.weighted) }}</strong>
+              </ng-template>
+            </e-column>
+
+            <!-- 8. Actions -->
+            <e-column headerText="Actions" width="95" textAlign="Center">
+              <ng-template #template let-r>
+                @if (r.enquiryId) {
+                  <a
+                    class="cell-act-link"
+                    [routerLink]="['/enquiries', r.enquiryId]"
+                    title="Open enquiry details"
+                  >
+                    <ar-icon name="document" [size]="12" />
+                    <span>View</span>
+                  </a>
                 }
-              </div>
-            </ng-template>
-          </e-column>
-
-          <!-- 2. Owner -->
-          <e-column field="owner" headerText="Owner" width="135">
-            <ng-template #template let-r>
-              <span class="deal-owner">{{ r.owner }}</span>
-            </ng-template>
-          </e-column>
-
-          <!-- 3. Stage -->
-          <e-column field="stage" headerText="Stage" width="125">
-            <ng-template #template let-r>
-              <ar-chip [tone]="stageTone(r.stageIndex)" class="stage-chip">
-                {{ r.stage }}
-              </ar-chip>
-            </ng-template>
-          </e-column>
-
-          <!-- 4. Due Date -->
-          <e-column field="due" headerText="Due Date" type="date" format="d MMM yyyy" width="130">
-            <ng-template #template let-r>
-              <div class="cell-date">
-                <ar-icon name="clock" [size]="10" />
-                <span>{{ r.due | date: 'd MMM yyyy' }}</span>
-              </div>
-            </ng-template>
-          </e-column>
-
-          <!-- 5. Value & Source -->
-          <e-column field="value" headerText="Deal Value" type="number" textAlign="Right" width="145">
-            <ng-template #template let-r>
-              <div class="cell-value-stack">
-                <span class="val-amount">{{ money(r.value) }}</span>
-                <span class="src-pill" [class.src-pill--none]="r.deal.valueSource === Source.None">
-                  {{ r.source }}
-                </span>
-              </div>
-            </ng-template>
-          </e-column>
-
-          <!-- 6. Win Chance (%) -->
-          <e-column field="chance" headerText="Win Chance" type="number" textAlign="Right" width="140">
-            <ng-template #template let-r>
-              <div class="cell-chance">
-                <span class="chance-pct">{{ r.chance }}%</span>
-                <div class="chance-bar-track">
-                  <div class="chance-bar-fill" [style.width.%]="r.chance"></div>
-                </div>
-              </div>
-            </ng-template>
-          </e-column>
-
-          <!-- 7. Weighted Value -->
-          <e-column field="weighted" headerText="Weighted (Exp.)" type="number" textAlign="Right" width="155">
-            <ng-template #template let-r>
-              <strong class="val-weighted">{{ money(r.weighted) }}</strong>
-            </ng-template>
-          </e-column>
-
-          <!-- 8. Actions -->
-          <e-column headerText="Actions" width="95" textAlign="Center">
-            <ng-template #template let-r>
-              @if (r.enquiryId) {
-              <a class="cell-act-link" [routerLink]="['/enquiries', r.enquiryId]" title="Open enquiry details">
-                <ar-icon name="document" [size]="12" />
-                <span>View</span>
-              </a>
-              }
-            </ng-template>
-          </e-column>
-        </e-columns>
-      </ejs-grid>
+              </ng-template>
+            </e-column>
+          </e-columns>
+        </ejs-grid>
       }
     </div>
   </section>
@@ -555,10 +758,17 @@
       <header class="fc-section-head">
         <div class="head-title-wrap">
           <h2 class="fc-section-title">Forecast Movement & Trend Analysis</h2>
-          <span class="fc-section-sub">Historical snapshots tracking closed vs expected revenue progression</span>
+          <span class="fc-section-sub"
+            >Historical snapshots tracking closed vs expected revenue progression</span
+          >
         </div>
-        <button type="button" class="head-action-btn" [disabled]="busy()" (click)="saveSnapshot()"
-          title="Record today's forecast snapshot">
+        <button
+          type="button"
+          class="head-action-btn"
+          [disabled]="busy()"
+          (click)="saveSnapshot()"
+          title="Record today's forecast snapshot"
+        >
           <ar-icon name="camera" [size]="12" />
           <span>Save today's forecast</span>
         </button>
@@ -566,47 +776,91 @@
 
       <div class="fc-section-body">
         @if (changeText(); as c) {
-        <div class="chart-summary-strip">
-          <ar-chip [tone]="(history().expectedChangeInPaise ?? 0) >= 0 ? 'good' : 'amber'" class="change-chip">
-            <ar-icon [name]="(history().expectedChangeInPaise ?? 0) >= 0 ? 'analytics-overview' : 'clock'" [size]="11" />
-            <span>{{ c }}</span>
-          </ar-chip>
-          <span class="chart-summary-meta">Daily automated snapshots for {{ periodLabel() }}</span>
-        </div>
+          <div class="chart-summary-strip">
+            <ar-chip
+              [tone]="(history().expectedChangeInPaise ?? 0) >= 0 ? 'good' : 'amber'"
+              class="change-chip"
+            >
+              <ar-icon
+                [name]="
+                  (history().expectedChangeInPaise ?? 0) >= 0 ? 'analytics-overview' : 'clock'
+                "
+                [size]="11"
+              />
+              <span>{{ c }}</span>
+            </ar-chip>
+            <span class="chart-summary-meta"
+              >Daily automated snapshots for {{ periodLabel() }}</span
+            >
+          </div>
         }
 
         @if (chart(); as ch) {
-        <div class="chart-wrapper">
-          @defer (on viewport) {
-          <ar-chart id="fc-history-chart" height="260px" width="100%" background="transparent" [theme]="colours().theme"
-            [primaryXAxis]="xAxis" [primaryYAxis]="yAxis" [chartArea]="{ border: { width: 0 } }"
-            [tooltip]="{ enable: true, shared: true }" [legendSettings]="{ visible: true, position: 'Bottom' }"
-            [crosshair]="{ enable: false }" (axisLabelRender)="moneyAxisLabel($event)"
-            (sharedTooltipRender)="moneyTooltip($event)" aria-label="Expected and closed over the period">
-            <ar-chart-series [dataSource]="ch.points" type="Line" xName="day" yName="expected" name="Expected"
-              [width]="2.5" [fill]="colours().expected" [marker]="{ visible: true, width: 6, height: 6 }" />
-            <ar-chart-series [dataSource]="ch.points" type="Line" xName="day" yName="closed" name="Closed" [width]="2.5"
-              [fill]="colours().closed" />
-            @if (ch.hasTarget) {
-            <ar-chart-series [dataSource]="ch.points" type="Line" xName="day" yName="target" name="Target"
-              dashArray="4,4" [width]="1.5" [fill]="colours().target" />
+          <div class="chart-wrapper">
+            @defer (on viewport) {
+              <ar-chart
+                id="fc-history-chart"
+                height="260px"
+                width="100%"
+                background="transparent"
+                [theme]="colours().theme"
+                [primaryXAxis]="xAxis"
+                [primaryYAxis]="yAxis"
+                [chartArea]="{ border: { width: 0 } }"
+                [tooltip]="{ enable: true, shared: true }"
+                [legendSettings]="{ visible: true, position: 'Bottom' }"
+                [crosshair]="{ enable: false }"
+                (axisLabelRender)="moneyAxisLabel($event)"
+                (sharedTooltipRender)="moneyTooltip($event)"
+                aria-label="Expected and closed over the period"
+              >
+                <ar-chart-series
+                  [dataSource]="ch.points"
+                  type="Line"
+                  xName="day"
+                  yName="expected"
+                  name="Expected"
+                  [width]="2.5"
+                  [fill]="colours().expected"
+                  [marker]="{ visible: true, width: 6, height: 6 }"
+                />
+                <ar-chart-series
+                  [dataSource]="ch.points"
+                  type="Line"
+                  xName="day"
+                  yName="closed"
+                  name="Closed"
+                  [width]="2.5"
+                  [fill]="colours().closed"
+                />
+                @if (ch.hasTarget) {
+                  <ar-chart-series
+                    [dataSource]="ch.points"
+                    type="Line"
+                    xName="day"
+                    yName="target"
+                    name="Target"
+                    dashArray="4,4"
+                    [width]="1.5"
+                    [fill]="colours().target"
+                  />
+                }
+              </ar-chart>
+            } @placeholder {
+              <div class="chart-placeholder" aria-busy="true">
+                <span class="placeholder-text">Rendering trend chart...</span>
+              </div>
             }
-          </ar-chart>
-          } @placeholder {
-          <div class="chart-placeholder" aria-busy="true">
-            <span class="placeholder-text">Rendering trend chart...</span>
           </div>
-          }
-        </div>
         } @else {
-        <div class="fc-empty-state">
-          <ar-icon name="analytics-overview" [size]="24" class="empty-icon" />
-          <p class="empty-title">No history snapshots recorded</p>
-          <p class="empty-desc">
-            Daily snapshots capture forecast movements over time. Click "Save today's forecast" to record the first data
-            point.
-          </p>
-        </div>
+          <div class="fc-empty-state">
+            <ar-icon name="analytics-overview" [size]="24" class="empty-icon" />
+            <p class="empty-title">No history snapshots recorded</p>
+            <p class="empty-desc">
+              Daily snapshots capture forecast movements over time. Click "Save today's forecast" to
+              record the first data point.
+            </p>
+          </div>
         }
       </div>
     </section>
@@ -618,9 +872,9 @@
           <h2 class="fc-section-title">Stage-Wise Win Probability</h2>
           <span class="fc-section-sub">
             @if (forecast().learnFromHistory) {
-            Learned from past 12 months closed deal win rates
+              Learned from past 12 months closed deal win rates
             } @else {
-            Based on configured baseline settings only
+              Based on configured baseline settings only
             }
           </span>
         </div>
@@ -629,45 +883,60 @@
       <div class="fc-section-body">
         <div class="stage-probability-list">
           @for (s of chanceRows(); track s.stage) {
-          <div class="stage-prob-item">
-            <div class="stage-prob-header">
-              <div class="stage-prob-name-group">
-                <span class="stage-dot stage-dot--{{ s.stageIndex }}"></span>
-                <span class="stage-name">{{ s.stage }}</span>
-              </div>
-              <div class="stage-prob-metrics">
-                <span class="prob-tag prob-tag--cfg" title="Configured setting">Set: {{ s.configured }}%</span>
-                <span class="prob-tag prob-tag--used" title="Actual win rate used in forecast calculation">Used:
-                  <strong>{{ s.effective }}%</strong></span>
-              </div>
-            </div>
-
-            <!-- Dual Progress Bar Comparison -->
-            <div class="stage-prob-bar-container">
-              <div class="stage-prob-bar-track">
-                <!-- Configured bar marker -->
-                <div class="stage-prob-bar-cfg" [style.width.%]="s.configured" title="Configured: {{ s.configured }}%">
+            <div class="stage-prob-item">
+              <div class="stage-prob-header">
+                <div class="stage-prob-name-group">
+                  <span class="stage-dot stage-dot--{{ s.stageIndex }}"></span>
+                  <span class="stage-name">{{ s.stage }}</span>
                 </div>
-                <!-- Effective used bar -->
-                <div class="stage-prob-bar-used" [style.width.%]="s.effective" title="Effective: {{ s.effective }}%">
+                <div class="stage-prob-metrics">
+                  <span class="prob-tag prob-tag--cfg" title="Configured setting"
+                    >Set: {{ s.configured }}%</span
+                  >
+                  <span
+                    class="prob-tag prob-tag--used"
+                    title="Actual win rate used in forecast calculation"
+                    >Used: <strong>{{ s.effective }}%</strong></span
+                  >
                 </div>
               </div>
-            </div>
 
-            <div class="stage-prob-footer">
-              <span class="stage-prob-basis">{{ s.basis }}</span>
-              @if (s.diff !== 0) {
-              <span class="stage-prob-diff" [class.diff-pos]="s.diff > 0" [class.diff-neg]="s.diff < 0">
-                {{ s.diff > 0 ? '+' + s.diff : s.diff }}% adjustment
-              </span>
-              }
+              <!-- Dual Progress Bar Comparison -->
+              <div class="stage-prob-bar-container">
+                <div class="stage-prob-bar-track">
+                  <!-- Configured bar marker -->
+                  <div
+                    class="stage-prob-bar-cfg"
+                    [style.width.%]="s.configured"
+                    title="Configured: {{ s.configured }}%"
+                  ></div>
+                  <!-- Effective used bar -->
+                  <div
+                    class="stage-prob-bar-used"
+                    [style.width.%]="s.effective"
+                    title="Effective: {{ s.effective }}%"
+                  ></div>
+                </div>
+              </div>
+
+              <div class="stage-prob-footer">
+                <span class="stage-prob-basis">{{ s.basis }}</span>
+                @if (s.diff !== 0) {
+                  <span
+                    class="stage-prob-diff"
+                    [class.diff-pos]="s.diff > 0"
+                    [class.diff-neg]="s.diff < 0"
+                  >
+                    {{ s.diff > 0 ? '+' + s.diff : s.diff }}% adjustment
+                  </span>
+                }
+              </div>
             </div>
-          </div>
           } @empty {
-          <div class="fc-empty-state">
-            <p class="empty-title">No stages available</p>
-            <p class="empty-desc">No pipeline stages configured for this view.</p>
-          </div>
+            <div class="fc-empty-state">
+              <p class="empty-title">No stages available</p>
+              <p class="empty-desc">No pipeline stages configured for this view.</p>
+            </div>
           }
         </div>
       </div>
@@ -676,45 +945,78 @@
 
   <!-- 7. Historical Forecast Comparison (How Earlier Forecasts Turned Out) -->
   @if ((history().accuracy ?? []).length > 0) {
-  <section class="fc-section-card">
-    <header class="fc-section-head">
-      <div class="head-title-wrap">
-        <h2 class="fc-section-title">Historical Forecast Comparison</h2>
-        <span class="fc-section-sub">Accuracy review: How earlier forecasted projections compared to final won
-          revenue</span>
-      </div>
-    </header>
+    <section class="fc-section-card">
+      <header class="fc-section-head">
+        <div class="head-title-wrap">
+          <h2 class="fc-section-title">Historical Forecast Comparison</h2>
+          <span class="fc-section-sub"
+            >Accuracy review: How earlier forecasted projections compared to final won revenue</span
+          >
+        </div>
+      </header>
 
-    <div class="fc-section-body">
-      <ejs-grid arGrid="forecast-accuracy" [arGridTools]="false" [dataSource]="accuracyRows()"
-        aria-label="Historical Forecast Accuracy Table">
-        <e-columns>
-          <e-column field="period" headerText="Period" width="150" />
-          <e-column field="target" headerText="Target" type="number" textAlign="Right" width="130">
-            <ng-template #template let-r>{{ r.target ? money(r.target) : '—' }}</ng-template>
-          </e-column>
-          <e-column field="atStart" headerText="Forecast at Start" type="number" textAlign="Right" width="140">
-            <ng-template #template let-r>{{ r.atStart == null ? '—' : money(r.atStart) }}</ng-template>
-          </e-column>
-          <e-column field="atMid" headerText="Forecast Mid-Period" type="number" textAlign="Right" width="150">
-            <ng-template #template let-r>{{ r.atMid == null ? '—' : money(r.atMid) }}</ng-template>
-          </e-column>
-          <e-column field="won" headerText="Actually Won" type="number" textAlign="Right" width="140">
-            <ng-template #template let-r>
-              <strong class="val-num val-num--closed">{{ money(r.won) }}</strong>
-            </ng-template>
-          </e-column>
-          <e-column field="error" headerText="Mid-Period Variance & Accuracy" width="200">
-            <ng-template #template let-r>
-              <ar-chip [tone]="varianceTone(r.rawError)" class="accuracy-chip">
-                {{ r.error }}
-              </ar-chip>
-            </ng-template>
-          </e-column>
-        </e-columns>
-      </ejs-grid>
-    </div>
-  </section>
+      <div class="fc-section-body">
+        <ejs-grid
+          arGrid="forecast-accuracy"
+          [arGridTools]="false"
+          [dataSource]="accuracyRows()"
+          aria-label="Historical Forecast Accuracy Table"
+        >
+          <e-columns>
+            <e-column field="period" headerText="Period" width="150" />
+            <e-column
+              field="target"
+              headerText="Target"
+              type="number"
+              textAlign="Right"
+              width="130"
+            >
+              <ng-template #template let-r>{{ r.target ? money(r.target) : '—' }}</ng-template>
+            </e-column>
+            <e-column
+              field="atStart"
+              headerText="Forecast at Start"
+              type="number"
+              textAlign="Right"
+              width="140"
+            >
+              <ng-template #template let-r>{{
+                r.atStart == null ? '—' : money(r.atStart)
+              }}</ng-template>
+            </e-column>
+            <e-column
+              field="atMid"
+              headerText="Forecast Mid-Period"
+              type="number"
+              textAlign="Right"
+              width="150"
+            >
+              <ng-template #template let-r>{{
+                r.atMid == null ? '—' : money(r.atMid)
+              }}</ng-template>
+            </e-column>
+            <e-column
+              field="won"
+              headerText="Actually Won"
+              type="number"
+              textAlign="Right"
+              width="140"
+            >
+              <ng-template #template let-r>
+                <strong class="val-num val-num--closed">{{ money(r.won) }}</strong>
+              </ng-template>
+            </e-column>
+            <e-column field="error" headerText="Mid-Period Variance & Accuracy" width="200">
+              <ng-template #template let-r>
+                <ar-chip [tone]="varianceTone(r.rawError)" class="accuracy-chip">
+                  {{ r.error }}
+                </ar-chip>
+              </ng-template>
+            </e-column>
+          </e-columns>
+        </ejs-grid>
+      </div>
+    </section>
   }
 </div>
 
@@ -727,7 +1029,8 @@
   >
     <div class="modal-body-container">
       <p class="modal-lead-desc">
-        Define sales targets in rupees for this {{ kind() === Kind.Month ? 'month' : 'quarter' }}. Leave any field blank for no quota. Quotas update team attainment and pacing in real time.
+        Define sales targets in rupees for this {{ kind() === Kind.Month ? 'month' : 'quarter' }}.
+        Leave any field blank for no quota. Quotas update team attainment and pacing in real time.
       </p>
 
       <!-- Whole Team Target (Highlighted Top Card) -->
@@ -739,7 +1042,9 @@
             </div>
             <div class="team-quota-info">
               <h3 class="team-quota-title">Whole Team Target</h3>
-              <p class="team-quota-sub">Overrides the sum of individual targets when set. Leave blank to sum member quotas.</p>
+              <p class="team-quota-sub">
+                Overrides the sum of individual targets when set. Leave blank to sum member quotas.
+              </p>
             </div>
           </div>
           <div class="quota-input-col">
@@ -827,7 +1132,8 @@
   >
     <div class="modal-body-container">
       <p class="modal-lead-desc">
-        Configure financial period alignment, automatic machine learning from deal wins, and baseline stage win chances.
+        Configure financial period alignment, automatic machine learning from deal wins, and
+        baseline stage win chances.
       </p>
 
       <!-- Section 1: Financial Year & Calibration -->
@@ -865,7 +1171,9 @@
           <div class="checkbox-card-body">
             <span class="checkbox-card-title">Learn win rates from historical closed deals</span>
             <span class="checkbox-card-desc">
-              Dynamically calibrates stage win probabilities based on deals closed in the past 12 months. When closed volume is small, probabilities remain anchored to baseline settings below.
+              Dynamically calibrates stage win probabilities based on deals closed in the past 12
+              months. When closed volume is small, probabilities remain anchored to baseline
+              settings below.
             </span>
           </div>
         </label>
@@ -884,7 +1192,10 @@
           <span class="modal-field-label">Configure stage probabilities for:</span>
           <div class="modal-select-wrap">
             <ar-icon name="filter" [size]="13" class="select-icon" />
-            <select class="ar-field__input modal-select" (change)="setScope($any($event.target).value)">
+            <select
+              class="ar-field__input modal-select"
+              (change)="setScope($any($event.target).value)"
+            >
               <option value="" [selected]="!scope()">Every pipeline (workspace default)</option>
               @for (p of pipelines(); track p.id) {
                 <option [value]="p.id" [selected]="p.id === scope()">
@@ -910,7 +1221,8 @@
       <div class="modal-setting-section">
         <h3 class="setting-section-title">3. Baseline Stage Win Probabilities (0% – 100%)</h3>
         <p class="setting-section-sub">
-          Baseline likelihood of winning a deal at each stage. Note: Later pipeline stages cannot have lower probability than earlier stages.
+          Baseline likelihood of winning a deal at each stage. Note: Later pipeline stages cannot
+          have lower probability than earlier stages.
         </p>
 
         <div class="modal-stage-inputs-list">
@@ -925,8 +1237,14 @@
               </div>
 
               <!-- Visual Mini Progress Track -->
-              <div class="stage-progress-preview" title="{{ shownWeights()[w.key] }}% win probability">
-                <div class="stage-progress-bar stage-dot--{{ w.stageIndex }}" [style.width.%]="shownWeights()[w.key]"></div>
+              <div
+                class="stage-progress-preview"
+                title="{{ shownWeights()[w.key] }}% win probability"
+              >
+                <div
+                  class="stage-progress-bar stage-dot--{{ w.stageIndex }}"
+                  [style.width.%]="shownWeights()[w.key]"
+                ></div>
               </div>
 
               <!-- Number Input with % Addon -->

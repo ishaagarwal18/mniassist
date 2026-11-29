@@ -13,7 +13,9 @@
     routerLink="/billing"
     class="wallet-topbar-btn"
     [class.wallet-topbar-btn--negative]="spend().walletBalanceInPaise < 0"
-    [class.wallet-topbar-btn--low]="spend().walletBalanceInPaise >= 0 && spend().walletBalanceInPaise < 500000"
+    [class.wallet-topbar-btn--low]="
+      spend().walletBalanceInPaise >= 0 && spend().walletBalanceInPaise < 500000
+    "
     title="View billing wallet and transaction history"
   >
     <span class="wallet-topbar-label">Wallet:</span>
@@ -180,7 +182,8 @@
             </div>
             <strong class="todo-empty-state__title">All caught up!</strong>
             <p class="todo-empty-state__desc">
-              Nothing needs your immediate attention right now. All messaging pipelines, invoices, and enquiries are healthy.
+              Nothing needs your immediate attention right now. All messaging pipelines, invoices,
+              and enquiries are healthy.
             </p>
           </div>
         } @else {
@@ -200,7 +203,13 @@
                   <div class="action-row__header">
                     <span class="action-row__title">{{ item.title }}</span>
                     <span class="action-severity-pill action-severity-pill--{{ item.tone }}">
-                      {{ item.tone === 'bad' ? 'Critical' : item.tone === 'amber' ? 'Attention' : 'Info' }}
+                      {{
+                        item.tone === 'bad'
+                          ? 'Critical'
+                          : item.tone === 'amber'
+                            ? 'Attention'
+                            : 'Info'
+                      }}
                     </span>
                   </div>
                   <span class="action-row__meta">{{ item.meta }}</span>
@@ -241,7 +250,11 @@
             <e-columns>
               <e-column field="name" headerText="Campaign">
                 <ng-template #template let-c>
-                  <a routerLink="/campaigns" class="campaign-table-name" title="View campaign details">
+                  <a
+                    routerLink="/campaigns"
+                    class="campaign-table-name"
+                    title="View campaign details"
+                  >
                     {{ c.name }}
                   </a>
                 </ng-template>
@@ -256,7 +269,13 @@
                   <span class="ar-mono stat-num">{{ count(c.sent) }}</span>
                 </ng-template>
               </e-column>
-              <e-column field="recipients" headerText="Recipients" type="number" textAlign="Right" width="110">
+              <e-column
+                field="recipients"
+                headerText="Recipients"
+                type="number"
+                textAlign="Right"
+                width="110"
+              >
                 <ng-template #template let-c>
                   <span class="ar-mono stat-num">{{ count(c.recipients) }}</span>
                 </ng-template>
@@ -276,7 +295,8 @@
                 </div>
                 <p class="campaigns-empty__title">No campaigns dispatched yet</p>
                 <p class="campaigns-empty__sub">
-                  Create and schedule your first WhatsApp campaign to see broadcast statistics and delivery metrics here.
+                  Create and schedule your first WhatsApp campaign to see broadcast statistics and
+                  delivery metrics here.
                 </p>
               </div>
             </ng-template>
@@ -298,7 +318,9 @@
 
         <div class="channel-health-widget">
           <!-- Quality Hero Rating Banner -->
-          <div class="channel-quality-card channel-quality-card--{{ qualityTone(channel()?.quality) }}">
+          <div
+            class="channel-quality-card channel-quality-card--{{ qualityTone(channel()?.quality) }}"
+          >
             <div class="channel-quality-card__status">
               <span class="quality-pulse-dot" aria-hidden="true"></span>
               <strong class="quality-title">{{ qualityLabel(channel()?.quality) }}</strong>
@@ -320,7 +342,13 @@
             </div>
 
             <!-- Custom modern progress meter -->
-            <div class="channel-meter-track" role="progressbar" [attr.aria-valuenow]="usageMeterPercent()" aria-valuemin="0" aria-valuemax="100">
+            <div
+              class="channel-meter-track"
+              role="progressbar"
+              [attr.aria-valuenow]="usageMeterPercent()"
+              aria-valuemin="0"
+              aria-valuemax="100"
+            >
               <div
                 class="channel-meter-fill channel-meter-fill--{{ qualityTone(channel()?.quality) }}"
                 [style.width.%]="usageMeterPercent()"
@@ -330,18 +358,25 @@
             <div class="channel-usage-stats">
               <div class="usage-stat-item">
                 <span class="usage-stat-item__label">24h Active Recipients</span>
-                <span class="usage-stat-item__val ar-mono">{{ count(channel()?.used24h ?? 0) }}</span>
+                <span class="usage-stat-item__val ar-mono">{{
+                  count(channel()?.used24h ?? 0)
+                }}</span>
               </div>
               <div class="usage-stat-item usage-stat-item--right">
                 <span class="usage-stat-item__label">Daily Limit</span>
-                <span class="usage-stat-item__val ar-mono">{{ tierLimit() ? count(tierLimit()) : 'Unlimited' }}</span>
+                <span class="usage-stat-item__val ar-mono">{{
+                  tierLimit() ? count(tierLimit()) : 'Unlimited'
+                }}</span>
               </div>
             </div>
           </div>
 
           <div class="channel-footnote">
             <ar-icon name="alert" [size]="13" class="channel-footnote__icon" />
-            <span>Portfolio-scoped · Meta reserves a throughput share for utility &amp; customer service traffic.</span>
+            <span
+              >Portfolio-scoped · Meta reserves a throughput share for utility &amp; customer
+              service traffic.</span
+            >
           </div>
         </div>
       </ar-card>

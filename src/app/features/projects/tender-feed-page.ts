@@ -48,7 +48,17 @@ export function daysToClose(closingOn: string | null | undefined, now = new Date
  */
 @Component({
   selector: 'ar-tender-feed-page',
-  imports: [ArTopbar, ArButton, ArBanner, ArCard, ArChip, ArDialog, RouterLink, DatePipe, DecimalPipe],
+  imports: [
+    ArTopbar,
+    ArButton,
+    ArBanner,
+    ArCard,
+    ArChip,
+    ArDialog,
+    RouterLink,
+    DatePipe,
+    DecimalPipe,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './tender-feed-page.html',
   styleUrl: './tender-feed-page.scss',
@@ -74,7 +84,10 @@ export class ArTenderFeedPage {
     const same = (a: string[], b: string[]) => a.join('') === b.join('');
     return (
       s.enabled !== this.enabled() ||
-      !same(s.keywords.map((k) => k.word), this.keywords()) ||
+      !same(
+        s.keywords.map((k) => k.word),
+        this.keywords(),
+      ) ||
       !same(s.senders, this.senders())
     );
   });
@@ -85,7 +98,13 @@ export class ArTenderFeedPage {
   );
 
   protected readonly counts = computed(() => {
-    const c: Record<TenderFilter, number> = { all: 0, suggested: 0, created: 0, queued: 0, other: 0 };
+    const c: Record<TenderFilter, number> = {
+      all: 0,
+      suggested: 0,
+      created: 0,
+      queued: 0,
+      other: 0,
+    };
     for (const a of this.alerts()) {
       c.all++;
       c[alertFilter(a.status)]++;

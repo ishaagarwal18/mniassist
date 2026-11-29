@@ -13,13 +13,22 @@ const TASK: HelpDialog = {
   opens: '+ New task, or clicking a task.',
   text: 'Gives someone a job to do by a date, with a reminder. Saving puts it on their task list; finishing a repeating task makes the next one.',
   fields: [
-    { name: 'What has to be done', text: 'The task in a few words, e.g. “Send revised quote to Kirloskar”.' },
+    {
+      name: 'What has to be done',
+      text: 'The task in a few words, e.g. “Send revised quote to Kirloskar”.',
+    },
     { name: 'Due', text: 'Optional date and time. A task with a due date can repeat.' },
     { name: 'Priority', text: 'How urgent it is; high-priority tasks sort first.' },
     { name: 'Who does it', text: 'The colleague the task is assigned to.' },
-    { name: 'Remind them / Remind them by', text: 'When before the due time to remind them, and by email, WhatsApp or SMS.' },
+    {
+      name: 'Remind them / Remind them by',
+      text: 'When before the due time to remind them, and by email, WhatsApp or SMS.',
+    },
     { name: 'Notes', text: 'Anything that helps the person do it.' },
-    { name: 'Cancel task / Delete', text: 'Cancel keeps the task as cancelled in the history; Delete removes it.' },
+    {
+      name: 'Cancel task / Delete',
+      text: 'Cancel keeps the task as cancelled in the history; Delete removes it.',
+    },
   ],
 };
 
@@ -31,9 +40,15 @@ const MEETING: HelpDialog = {
     { name: 'Title', text: 'What the meeting is about.' },
     { name: 'Starts / Length', text: 'Start date and time and how long it lasts.' },
     { name: 'Kind', text: 'Call, video, site visit or in-office meeting.' },
-    { name: 'Where', text: 'An address, or a Teams, Google Meet or Zoom link. The provider buttons open the provider to create the meeting; paste the join link back here.' },
+    {
+      name: 'Where',
+      text: 'An address, or a Teams, Google Meet or Zoom link. The provider buttons open the provider to create the meeting; paste the join link back here.',
+    },
     { name: 'Guests', text: 'Colleagues who attend. + Add a guest adds another; × removes one.' },
-    { name: 'Remind / Remind by', text: 'When before the start to remind everyone, and by which channel.' },
+    {
+      name: 'Remind / Remind by',
+      text: 'When before the start to remind everyone, and by which channel.',
+    },
     { name: 'Notes', text: 'Agenda or anything to bring.' },
   ],
 };
@@ -54,9 +69,18 @@ const CALL: HelpDialog = {
   opens: 'The Call button on a contact, enquiry or conversation.',
   text: 'Places a phone call to the contact, either from your browser or by ringing your own phone first and then connecting the customer. The call is logged and can be recorded.',
   fields: [
-    { name: 'How to call', text: 'Call in browser uses your computer’s microphone; Ring my phone rings your mobile first, then dials the customer.' },
-    { name: 'Ring me on', text: 'Your own number for Ring my phone. Tick Use this number from now on to remember it.' },
-    { name: 'Record the call', text: 'Records the conversation. The customer hears the recording notice.' },
+    {
+      name: 'How to call',
+      text: 'Call in browser uses your computer’s microphone; Ring my phone rings your mobile first, then dials the customer.',
+    },
+    {
+      name: 'Ring me on',
+      text: 'Your own number for Ring my phone. Tick Use this number from now on to remember it.',
+    },
+    {
+      name: 'Record the call',
+      text: 'Records the conversation. The customer hears the recording notice.',
+    },
   ],
 };
 
@@ -77,7 +101,10 @@ const LOG_CALL: HelpDialog = {
   text: 'Records a call that already happened on your own phone. Nothing is dialled.',
   fields: [
     { name: 'Direction', text: 'I called them, or They called me.' },
-    { name: 'Started / Minutes on the call', text: 'When the call started and how long it lasted.' },
+    {
+      name: 'Started / Minutes on the call',
+      text: 'When the call started and how long it lasted.',
+    },
     { name: 'How it went', text: 'The call outcome.' },
     { name: 'What was said', text: 'Optional note.' },
   ],
@@ -101,7 +128,10 @@ const TICKET_DETAIL: HelpDialog = {
   text: 'Works one ticket: change its status and priority, see its activity, and add an internal note or reply to the customer. A reply goes on the ticket’s conversation, or by email when the ticket has none.',
   fields: [
     { name: 'Status / Priority', text: 'Change them here; the due time follows the priority.' },
-    { name: 'Note or reply', text: 'Type the text, then choose Internal note (team only) or Reply to customer.' },
+    {
+      name: 'Note or reply',
+      text: 'Type the text, then choose Internal note (team only) or Reply to customer.',
+    },
     { name: 'Customer satisfaction', text: 'The star rating the customer gave, once resolved.' },
     { name: 'Activity', text: 'Every change and message on the ticket, oldest first.' },
     { name: 'Delete ticket', text: 'Removes the ticket.' },
@@ -113,7 +143,10 @@ const ROUTE_LEAD: HelpDialog = {
   opens: 'Route to dealer on an enquiry or in Dealer network.',
   text: 'Hands an enquiry to a dealer in your network. The best match by territory and product line is suggested; equal matches take turns. The dealer must accept within the hours set in Network settings.',
   fields: [
-    { name: 'Best match', text: 'The dealer whose PIN codes, cities or states and product lines cover this customer.' },
+    {
+      name: 'Best match',
+      text: 'The dealer whose PIN codes, cities or states and product lines cover this customer.',
+    },
     { name: 'Consent line', text: 'Confirms the customer may be contacted by a dealer.' },
   ],
 };
@@ -125,9 +158,18 @@ const CONTACT_FORM: HelpDialog = {
   fields: [
     { name: 'Fill in from', text: 'Upload a vCard (.vcf) or a card photo to fill the form.' },
     { name: 'WhatsApp number', text: 'With the country code, e.g. 91 for India.' },
-    { name: 'Name / Designation / Company / Email', text: 'Who they are. Email must be unique too.' },
-    { name: 'Account', text: 'The company account they belong to, so they share its orders and machines.' },
-    { name: 'Decision role', text: 'Their part in buying: decision maker, influencer, user and so on.' },
+    {
+      name: 'Name / Designation / Company / Email',
+      text: 'Who they are. Email must be unique too.',
+    },
+    {
+      name: 'Account',
+      text: 'The company account they belong to, so they share its orders and machines.',
+    },
+    {
+      name: 'Decision role',
+      text: 'Their part in buying: decision maker, influencer, user and so on.',
+    },
     { name: 'City / State', text: 'Used for dealer routing and segments.' },
   ],
 };
@@ -137,11 +179,23 @@ const CONTACT_IMPORT: HelpDialog = {
   opens: 'Import on Contacts, Segments or Get started.',
   text: 'Brings in contacts from a CSV or Excel file in steps: upload, match columns, check problems, record consent, import. Large files import in the background with a progress bar.',
   fields: [
-    { name: 'Country code for numbers without one', text: 'Added to numbers that have no country code.' },
-    { name: 'Check again / Back', text: 'Re-checks after you fix the file, or returns to the previous step.' },
-    { name: 'Where did these contacts agree to hear from you?', text: 'The consent source; required for marketing.' },
+    {
+      name: 'Country code for numbers without one',
+      text: 'Added to numbers that have no country code.',
+    },
+    {
+      name: 'Check again / Back',
+      text: 'Re-checks after you fix the file, or returns to the previous step.',
+    },
+    {
+      name: 'Where did these contacts agree to hear from you?',
+      text: 'The consent source; required for marketing.',
+    },
     { name: 'They may receive', text: 'Which kinds of message they agreed to.' },
-    { name: 'Opt-in evidence / Consent notice version', text: 'Proof of consent and which notice they saw, kept for DPDP.' },
+    {
+      name: 'Opt-in evidence / Consent notice version',
+      text: 'Proof of consent and which notice they saw, kept for DPDP.',
+    },
   ],
 };
 
@@ -156,11 +210,23 @@ const VOICE_AGENT: HelpDialog = {
   opens: 'Voice agent on a number, or the agent editor.',
   text: 'Sets up the AI that answers calls on a number: its instructions, greeting, voice, language, engine, speech settings and what to extract from each call. Save keeps a draft; Publish makes it live for new calls. Version history restores an earlier draft.',
   fields: [
-    { name: 'Starting template', text: 'Replaces the draft name, instructions and greeting with a starter. Nothing changes until you save.' },
-    { name: 'Agent instructions / Opening greeting', text: 'What the agent should do and the first thing it says.' },
-    { name: 'Voice / Preferred language', text: 'How it sounds; Follow caller answers in the caller’s language.' },
+    {
+      name: 'Starting template',
+      text: 'Replaces the draft name, instructions and greeting with a starter. Nothing changes until you save.',
+    },
+    {
+      name: 'Agent instructions / Opening greeting',
+      text: 'What the agent should do and the first thing it says.',
+    },
+    {
+      name: 'Voice / Preferred language',
+      text: 'How it sounds; Follow caller answers in the caller’s language.',
+    },
     { name: 'Maximum call length', text: '30 to 600 seconds.' },
-    { name: 'Analysis', text: 'Fields to pull out of each call (summary, sentiment, goal met, custom fields).' },
+    {
+      name: 'Analysis',
+      text: 'Fields to pull out of each call (summary, sentiment, goal met, custom fields).',
+    },
   ],
 };
 
@@ -172,7 +238,10 @@ const CUSTOMER_ACTIONS: HelpDialog[] = [
     fields: [
       { name: 'Invoice', text: 'The invoice being paid.' },
       { name: 'Amount received (INR)', text: 'How much came in.' },
-      { name: 'Payment mode / Reference number', text: 'UPI, NEFT, cheque, cash; and the UTR or cheque number.' },
+      {
+        name: 'Payment mode / Reference number',
+        text: 'UPI, NEFT, cheque, cash; and the UTR or cheque number.',
+      },
     ],
   },
   {
@@ -260,7 +329,10 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
       text: 'Quick-adds a deal for a contact. It starts in the pipeline’s first stage.',
       fields: [
         { name: 'Contact', text: 'Who the enquiry is from.' },
-        { name: 'Title / Requirement', text: 'Short name for the deal and what the customer needs.' },
+        {
+          name: 'Title / Requirement',
+          text: 'Short name for the deal and what the customer needs.',
+        },
         { name: 'Est. value (₹)', text: 'Optional; feeds the board totals and forecast.' },
         { name: 'Source', text: 'Where it came from, for lead-source reports.' },
       ],
@@ -316,7 +388,10 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
       text: 'Lets the AI negotiator handle a customer’s price request on an issued quotation, within the limits you set.',
       fields: [
         { name: 'Quotation', text: 'An issued quotation with no negotiation open.' },
-        { name: 'What the customer asked for', text: 'Their request in their words, e.g. “10% off and 60 days credit”.' },
+        {
+          name: 'What the customer asked for',
+          text: 'Their request in their words, e.g. “10% off and 60 days credit”.',
+        },
       ],
     },
     {
@@ -348,11 +423,23 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
       opens: '+ Register a machine, or Edit.',
       text: 'Records a machine installed at a customer site with its serial number, warranty, AMC and maintenance dates. These dates drive renewal and service reminders.',
       fields: [
-        { name: 'Description / Part number / Serial number / Make / Model', text: 'What the machine is.' },
+        {
+          name: 'Description / Part number / Serial number / Make / Model',
+          text: 'What the machine is.',
+        },
         { name: 'Site name / Site city', text: 'Where it is installed.' },
-        { name: 'Commissioned on / Warranty ends on', text: 'Start of service and end of warranty.' },
-        { name: 'AMC ends on / AMC value / AMC term', text: 'The maintenance contract: renewal date, value before GST, and length in months.' },
-        { name: 'Calibration due on / Maintenance every (days)', text: 'Schedules service reminders.' },
+        {
+          name: 'Commissioned on / Warranty ends on',
+          text: 'Start of service and end of warranty.',
+        },
+        {
+          name: 'AMC ends on / AMC value / AMC term',
+          text: 'The maintenance contract: renewal date, value before GST, and length in months.',
+        },
+        {
+          name: 'Calibration due on / Maintenance every (days)',
+          text: 'Schedules service reminders.',
+        },
       ],
     },
     {
@@ -395,7 +482,10 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
       fields: [
         { name: 'Send reminders automatically', text: 'Turns the reminders on.' },
         { name: 'Approved WhatsApp template', text: 'The message sent first.' },
-        { name: 'Follow up after (days) / Follow-ups at most / Follow-up template', text: 'How follow-ups are sent when there is no reply.' },
+        {
+          name: 'Follow up after (days) / Follow-ups at most / Follow-up template',
+          text: 'How follow-ups are sent when there is no reply.',
+        },
       ],
     },
     SEND_REORDER_LINK,
@@ -406,7 +496,10 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
       opens: 'Invite a dealer, or Edit territory.',
       text: 'Invites a dealer with a one-time code (valid 14 days), and sets the territory and product lines whose enquiries they receive.',
       fields: [
-        { name: 'PIN code prefixes / Cities / States', text: 'Where the dealer covers. 4110 matches every PIN starting 4110.' },
+        {
+          name: 'PIN code prefixes / Cities / States',
+          text: 'Where the dealer covers. 4110 matches every PIN starting 4110.',
+        },
         { name: 'Product lines', text: 'Which products they sell.' },
       ],
     },
@@ -473,9 +566,18 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
       text: 'Who at the company can order on the re-order portal and the company’s credit rules.',
       fields: [
         { name: 'Role', text: 'Orders directly, Needs approval (above an amount), or Approver.' },
-        { name: 'Credit limit / Payment terms', text: 'Blank means no limit, and advance payment.' },
-        { name: 'Flag orders when overdue by', text: 'New orders are flagged once a bill is this many days late.' },
-        { name: 'On hold', text: 'Flags every new order so someone speaks to the customer first. The reason is for staff only.' },
+        {
+          name: 'Credit limit / Payment terms',
+          text: 'Blank means no limit, and advance payment.',
+        },
+        {
+          name: 'Flag orders when overdue by',
+          text: 'New orders are flagged once a bill is this many days late.',
+        },
+        {
+          name: 'On hold',
+          text: 'Flags every new order so someone speaks to the customer first. The reason is for staff only.',
+        },
       ],
     },
   ],
@@ -485,7 +587,11 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
   meetings: [
     MEETING,
     SHARE_ACTIVITY,
-    { name: 'Meeting details', opens: 'Clicking a meeting.', text: 'Shows the meeting’s time, place, guests and notes, with Edit and Share.' },
+    {
+      name: 'Meeting details',
+      opens: 'Clicking a meeting.',
+      text: 'Shows the meeting’s time, place, guests and notes, with Edit and Share.',
+    },
   ],
   calls: [CALL_OUTCOME],
   'calls/whatsapp': [
@@ -534,10 +640,26 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
       opens: 'Location in the attach menu.',
       text: 'Sends a map pin: paste a Google Maps link or coordinates, with an optional name and address.',
     },
-    { name: 'Saved replies', opens: 'Saved replies in the message box.', text: 'Search and insert a canned reply.' },
-    { name: 'Attach a document', opens: 'Document in the attach menu.', text: 'Pick a brochure, datasheet or price list from Documents to send.' },
-    { name: 'Filter conversations', opens: 'Filter.', text: 'Show conversations by status, priority, number, team or assignee.' },
-    { name: 'My mentions', opens: '@ in the inbox header.', text: 'Notes where a colleague mentioned you.' },
+    {
+      name: 'Saved replies',
+      opens: 'Saved replies in the message box.',
+      text: 'Search and insert a canned reply.',
+    },
+    {
+      name: 'Attach a document',
+      opens: 'Document in the attach menu.',
+      text: 'Pick a brochure, datasheet or price list from Documents to send.',
+    },
+    {
+      name: 'Filter conversations',
+      opens: 'Filter.',
+      text: 'Show conversations by status, priority, number, team or assignee.',
+    },
+    {
+      name: 'My mentions',
+      opens: '@ in the inbox header.',
+      text: 'Notes where a colleague mentioned you.',
+    },
     SEND_REORDER_LINK,
   ],
   'canned-replies': [
@@ -579,10 +701,22 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
     },
   ],
   flows: [
-    { name: 'New flow', opens: '+ New flow.', text: 'Creates a draft WhatsApp form with one empty screen. Build the screens, then publish to Meta.' },
-    { name: '<flow> — funnel', opens: 'Funnel.', text: 'How many customers started, finished, and dropped at each screen.' },
+    {
+      name: 'New flow',
+      opens: '+ New flow.',
+      text: 'Creates a draft WhatsApp form with one empty screen. Build the screens, then publish to Meta.',
+    },
+    {
+      name: '<flow> — funnel',
+      opens: 'Funnel.',
+      text: 'How many customers started, finished, and dropped at each screen.',
+    },
     { name: '<flow> — responses', opens: 'Responses.', text: 'The answers customers submitted.' },
-    { name: 'Flow data exchange', opens: 'Data exchange.', text: 'Connects a WhatsApp number so flows can fetch live data, such as stock or slots, while the customer fills them in.' },
+    {
+      name: 'Flow data exchange',
+      opens: 'Data exchange.',
+      text: 'Connects a WhatsApp number so flows can fetch live data, such as stock or slots, while the customer fills them in.',
+    },
   ],
 
   // Channels
@@ -624,7 +758,11 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
       opens: '+ New chat link, or Edit.',
       text: 'A click-to-chat link for a website, ad or print, with a source for reports and an optional pre-filled message.',
     },
-    { name: '<chat link>', opens: 'Get link.', text: 'The wa.me link, QR code and website widget snippet to copy.' },
+    {
+      name: '<chat link>',
+      opens: 'Get link.',
+      text: 'The wa.me link, QR code and website widget snippet to copy.',
+    },
   ],
   'channels/lead-forms': [
     {
@@ -634,12 +772,36 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
     },
   ],
   'channels/telecom': [
-    { name: 'KYC · <number>', opens: 'KYC on a number.', text: 'Records the number’s KYC status (Pending, Verified, Rejected, Exempt), document reference and notes.' },
-    { name: 'Add Number to Inventory Pool', opens: 'Add number (host).', text: 'Adds a phone number from a carrier to the pool, with rental and setup fees.' },
-    { name: 'Allocate Number to Workspace', opens: 'Allocate (host).', text: 'Gives a pooled number to a workspace with its WhatsApp display name.' },
-    { name: 'Release Number from Workspace', opens: 'Release (host).', text: 'Takes a number back with a reason and a cooling-off period before reuse.' },
-    { name: 'Edit Telecom Entity Registration', opens: 'Edit registration.', text: 'Legal entity, DoT licence, DLT entity ID, TRAI telemarketer ID, carrier and nodal officer details.' },
-    { name: 'Compliance & SIM-binding certificate', opens: 'Certificate.', text: 'A summary of the telecom compliance checks for audit.' },
+    {
+      name: 'KYC · <number>',
+      opens: 'KYC on a number.',
+      text: 'Records the number’s KYC status (Pending, Verified, Rejected, Exempt), document reference and notes.',
+    },
+    {
+      name: 'Add Number to Inventory Pool',
+      opens: 'Add number (host).',
+      text: 'Adds a phone number from a carrier to the pool, with rental and setup fees.',
+    },
+    {
+      name: 'Allocate Number to Workspace',
+      opens: 'Allocate (host).',
+      text: 'Gives a pooled number to a workspace with its WhatsApp display name.',
+    },
+    {
+      name: 'Release Number from Workspace',
+      opens: 'Release (host).',
+      text: 'Takes a number back with a reason and a cooling-off period before reuse.',
+    },
+    {
+      name: 'Edit Telecom Entity Registration',
+      opens: 'Edit registration.',
+      text: 'Legal entity, DoT licence, DLT entity ID, TRAI telemarketer ID, carrier and nodal officer details.',
+    },
+    {
+      name: 'Compliance & SIM-binding certificate',
+      opens: 'Certificate.',
+      text: 'A summary of the telecom compliance checks for audit.',
+    },
   ],
   'channels/voice-ivr': [
     {
@@ -656,8 +818,16 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
       opens: '+ New product, or Edit.',
       text: 'A catalogue item for quotations and invoices: part number, unit, prices before GST, GST %, HSN, make, series and ratings.',
     },
-    { name: 'Import products', opens: 'Import.', text: 'Paste spreadsheet rows. Existing part numbers are updated; new ones added.' },
-    { name: 'Units of measure', opens: 'Units.', text: 'The units products are sold in. Add your own; one can be removed once nothing uses it.' },
+    {
+      name: 'Import products',
+      opens: 'Import.',
+      text: 'Paste spreadsheet rows. Existing part numbers are updated; new ones added.',
+    },
+    {
+      name: 'Units of measure',
+      opens: 'Units.',
+      text: 'The units products are sold in. Add your own; one can be removed once nothing uses it.',
+    },
   ],
   documents: [
     {
@@ -665,7 +835,11 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
       opens: 'Upload, or Edit.',
       text: 'A brochure, datasheet or certificate to send customers. Link it to part numbers, and choose who may see it.',
     },
-    { name: 'Sent to · <document>', opens: 'Sent to.', text: 'Who the document was sent to, and when.' },
+    {
+      name: 'Sent to · <document>',
+      opens: 'Sent to.',
+      text: 'Who the document was sent to, and when.',
+    },
   ],
   'documents/price-lists': [
     {
@@ -685,13 +859,37 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
       opens: 'Move.',
       text: 'Moves a quantity from one location (From) to another (To). Name the serials or batch to move, or leave it blank to move the soonest-expiring, then the oldest.',
     },
-    { name: 'Minimum level', opens: 'Min level.', text: 'Stock level that flags the part for re-ordering.' },
-    { name: 'Tracking · <part>', opens: 'Tracking.', text: 'Choose whether the part is tracked by serial number, batch, or quantity only.' },
-    { name: 'Serials / Batches · <part>', opens: 'Serials or Batches.', text: 'Which serials or batches are in stock and where.' },
-    { name: 'Trace a batch or serial number', opens: 'Trace.', text: 'Every movement of one batch or serial: when it came in and where it went.' },
+    {
+      name: 'Minimum level',
+      opens: 'Min level.',
+      text: 'Stock level that flags the part for re-ordering.',
+    },
+    {
+      name: 'Tracking · <part>',
+      opens: 'Tracking.',
+      text: 'Choose whether the part is tracked by serial number, batch, or quantity only.',
+    },
+    {
+      name: 'Serials / Batches · <part>',
+      opens: 'Serials or Batches.',
+      text: 'Which serials or batches are in stock and where.',
+    },
+    {
+      name: 'Trace a batch or serial number',
+      opens: 'Trace.',
+      text: 'Every movement of one batch or serial: when it came in and where it went.',
+    },
     { name: 'History · <part>', opens: 'History.', text: 'All movements of a part.' },
-    { name: 'Import stock', opens: 'Import.', text: 'Load opening stock from a CSV; the lines are checked before importing.' },
-    { name: 'Stock settings', opens: 'Settings.', text: 'Locations, the default location, and whether won quotations take parts from stock.' },
+    {
+      name: 'Import stock',
+      opens: 'Import.',
+      text: 'Load opening stock from a CSV; the lines are checked before importing.',
+    },
+    {
+      name: 'Stock settings',
+      opens: 'Settings.',
+      text: 'Locations, the default location, and whether won quotations take parts from stock.',
+    },
   ],
   purchasing: [
     {
@@ -713,8 +911,16 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
     },
   ],
   'manufacturing/work-orders': [
-    { name: 'Issue material', opens: 'Issue material.', text: 'Records components taken from stock for this work order, with scrap.' },
-    { name: 'Complete step', opens: 'Complete on a routing step.', text: 'Hours taken, who checked it, and whether it passed QC.' },
+    {
+      name: 'Issue material',
+      opens: 'Issue material.',
+      text: 'Records components taken from stock for this work order, with scrap.',
+    },
+    {
+      name: 'Complete step',
+      opens: 'Complete on a routing step.',
+      text: 'Hours taken, who checked it, and whether it passed QC.',
+    },
     {
       name: 'Complete and receive goods',
       opens: 'Complete.',
@@ -744,7 +950,13 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
       text: 'Raises a field service ticket carrying the full diagnostic history, so the engineer knows what was tried.',
     },
   ],
-  field: [{ name: 'Help · Field Service', opens: '? on the field app.', text: 'How the field app works.' }],
+  field: [
+    {
+      name: 'Help · Field Service',
+      opens: '? on the field app.',
+      text: 'How the field app works.',
+    },
+  ],
 
   // Projects
   'projects/:id': [
@@ -760,12 +972,20 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
     },
   ],
   'projects/tender-feed': [
-    { name: 'Paste an alert', opens: 'Paste.', text: 'Paste a tender alert email; it is read and added to the feed.' },
+    {
+      name: 'Paste an alert',
+      opens: 'Paste.',
+      text: 'Paste a tender alert email; it is read and added to the feed.',
+    },
   ],
 
   // Re-order portal
   'reorders/send': [
-    { name: 'Choose the customer', opens: 'Send a link.', text: 'Pick who gets a personal re-order link.' },
+    {
+      name: 'Choose the customer',
+      opens: 'Send a link.',
+      text: 'Pick who gets a personal re-order link.',
+    },
     SEND_REORDER_LINK,
   ],
   'reorders/settings': [
@@ -792,7 +1012,11 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
 
   // Finance and compliance
   'finance/chart-of-accounts': [
-    { name: 'Edit <account>', opens: 'Edit.', text: 'Rename an account or turn it off. Code, category and balance side are fixed.' },
+    {
+      name: 'Edit <account>',
+      opens: 'Edit.',
+      text: 'Rename an account or turn it off. Code, category and balance side are fixed.',
+    },
   ],
   'finance/gst-compliance': [
     {
@@ -802,19 +1026,45 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
     },
   ],
   compliance: [
-    { name: 'Log a DPDP request', opens: 'Log a request.', text: 'Records a privacy request (access, correction, erasure) received by email, phone or post.' },
-    { name: 'Log a data breach', opens: 'Log an incident.', text: 'Records a personal-data breach: what happened, severity, when it was found and how many people.' },
+    {
+      name: 'Log a DPDP request',
+      opens: 'Log a request.',
+      text: 'Records a privacy request (access, correction, erasure) received by email, phone or post.',
+    },
+    {
+      name: 'Log a data breach',
+      opens: 'Log an incident.',
+      text: 'Records a personal-data breach: what happened, severity, when it was found and how many people.',
+    },
   ],
 
   // Billing and analytics
   billing: [
-    { name: 'Top up wallet', opens: 'Top up.', text: 'Add money to the message wallet. You pay on the gateway’s page; the wallet is credited once payment is confirmed.' },
+    {
+      name: 'Top up wallet',
+      opens: 'Top up.',
+      text: 'Add money to the message wallet. You pay on the gateway’s page; the wallet is credited once payment is confirmed.',
+    },
   ],
   'billing/invoices': [
-    { name: 'Check Meta’s invoice', opens: 'Check.', text: 'Compares Meta’s monthly invoice lines with what was recorded for a number.' },
-    { name: 'Generate a GST invoice', opens: 'Generate.', text: 'Bills wallet usage for a period to a customer’s legal name and GSTIN.' },
+    {
+      name: 'Check Meta’s invoice',
+      opens: 'Check.',
+      text: 'Compares Meta’s monthly invoice lines with what was recorded for a number.',
+    },
+    {
+      name: 'Generate a GST invoice',
+      opens: 'Generate.',
+      text: 'Bills wallet usage for a period to a customer’s legal name and GSTIN.',
+    },
   ],
-  analytics: [{ name: 'Enquiries behind this figure', opens: 'Clicking a figure.', text: 'Lists the enquiries a number is made of.' }],
+  analytics: [
+    {
+      name: 'Enquiries behind this figure',
+      opens: 'Clicking a figure.',
+      text: 'Lists the enquiries a number is made of.',
+    },
+  ],
   'analytics/dashboards': [
     {
       name: 'New dashboard / Edit dashboard',
@@ -823,61 +1073,153 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
     },
   ],
   'analytics/ads': [
-    { name: 'Choose the ad accounts to connect', opens: 'Connect.', text: 'Pick Meta ad accounts; the last 90 days of spend are imported at once.' },
+    {
+      name: 'Choose the ad accounts to connect',
+      opens: 'Connect.',
+      text: 'Pick Meta ad accounts; the last 90 days of spend are imported at once.',
+    },
   ],
 
   // Settings
   settings: TWO_FACTOR,
   'settings/teams': [
-    { name: 'New team / Edit team', opens: '+ New team, or Edit.', text: 'A team, its members and lead, how conversations are shared, and which numbers route to it.' },
-    { name: 'Add a routing rule / Edit rule', opens: '+ Add rule.', text: 'Sends new conversations to a team or person by number, contact role, words in the first message or a contact detail.' },
+    {
+      name: 'New team / Edit team',
+      opens: '+ New team, or Edit.',
+      text: 'A team, its members and lead, how conversations are shared, and which numbers route to it.',
+    },
+    {
+      name: 'Add a routing rule / Edit rule',
+      opens: '+ Add rule.',
+      text: 'Sends new conversations to a team or person by number, contact role, words in the first message or a contact detail.',
+    },
   ],
   'settings/members': [
-    { name: 'Devices · <member>', opens: 'Devices.', text: 'Where the member is signed in. Sign out one device, or everywhere.' },
+    {
+      name: 'Devices · <member>',
+      opens: 'Devices.',
+      text: 'Where the member is signed in. Sign out one device, or everywhere.',
+    },
   ],
   'settings/reports': [
-    { name: 'New report / Edit report', opens: '+ New report.', text: 'A report sent on a schedule by email, in-app or WhatsApp.' },
+    {
+      name: 'New report / Edit report',
+      opens: '+ New report.',
+      text: 'A report sent on a schedule by email, in-app or WhatsApp.',
+    },
     { name: '<report subject>', opens: 'Preview.', text: 'What the report will contain.' },
   ],
   'settings/pick-lists': [
-    { name: 'Add a custom field / Edit', opens: '+ Add field.', text: 'An extra field on contacts or enquiries. Where it is kept, its type and key are fixed once created.' },
+    {
+      name: 'Add a custom field / Edit',
+      opens: '+ Add field.',
+      text: 'An extra field on contacts or enquiries. Where it is kept, its type and key are fixed once created.',
+    },
   ],
   'settings/integrations': [
-    { name: 'Add a webhook endpoint', opens: '+ Add endpoint.', text: 'A URL that receives events you choose, such as new messages or won deals.' },
-    { name: '<CRM> — field mapping', opens: 'Mapping.', text: 'Which fields sync to your CRM, and whether WhatsApp messages go on its timeline.' },
-    { name: 'Add a Tally or SAP connection', opens: '+ Add connection.', text: 'Connects Tally or SAP Business One with its address, company and sign-in.' },
-    { name: '<connection> — what to sync', opens: 'What to sync.', text: 'Which records sync, and the ledger, group and code prefix used.' },
+    {
+      name: 'Add a webhook endpoint',
+      opens: '+ Add endpoint.',
+      text: 'A URL that receives events you choose, such as new messages or won deals.',
+    },
+    {
+      name: '<CRM> — field mapping',
+      opens: 'Mapping.',
+      text: 'Which fields sync to your CRM, and whether WhatsApp messages go on its timeline.',
+    },
+    {
+      name: 'Add a Tally or SAP connection',
+      opens: '+ Add connection.',
+      text: 'Connects Tally or SAP Business One with its address, company and sign-in.',
+    },
+    {
+      name: '<connection> — what to sync',
+      opens: 'What to sync.',
+      text: 'Which records sync, and the ledger, group and code prefix used.',
+    },
   ],
   'settings/email-templates': [
-    { name: 'New email template', opens: '+ New template.', text: 'An email with a key, subject and HTML body used by the system.' },
+    {
+      name: 'New email template',
+      opens: '+ New template.',
+      text: 'An email with a key, subject and HTML body used by the system.',
+    },
   ],
   'settings/ai-assistant': [
-    { name: 'Add a knowledge article / Edit', opens: '+ Add article.', text: 'Text the AI assistant may answer customers from.' },
+    {
+      name: 'Add a knowledge article / Edit',
+      opens: '+ Add article.',
+      text: 'Text the AI assistant may answer customers from.',
+    },
   ],
   'settings/support-access': [
-    { name: 'Grant support access', opens: 'Grant access.', text: 'Lets MNI Assist support enter your workspace for a set time. Every action is logged; revoke any time.' },
+    {
+      name: 'Grant support access',
+      opens: 'Grant access.',
+      text: 'Lets MNI Assist support enter your workspace for a set time. Every action is logged; revoke any time.',
+    },
   ],
 
   // Administration (host)
   'admin/users': [
-    { name: 'New user / Edit user', opens: '+ New user, or Edit.', text: 'A sign-in: username, name, email, password and whether it is active.' },
-    { name: 'Permissions · <user>', opens: 'Permissions.', text: 'Grant or revoke individual permissions on top of the user’s roles.' },
-    { name: 'Security · <user>', opens: 'Security.', text: 'Lock or unlock the account, or set a new password (signs them out everywhere).' },
+    {
+      name: 'New user / Edit user',
+      opens: '+ New user, or Edit.',
+      text: 'A sign-in: username, name, email, password and whether it is active.',
+    },
+    {
+      name: 'Permissions · <user>',
+      opens: 'Permissions.',
+      text: 'Grant or revoke individual permissions on top of the user’s roles.',
+    },
+    {
+      name: 'Security · <user>',
+      opens: 'Security.',
+      text: 'Lock or unlock the account, or set a new password (signs them out everywhere).',
+    },
   ],
   'admin/roles': [
-    { name: 'New role', opens: '+ New role.', text: 'A role name, and whether new users get it by default.' },
+    {
+      name: 'New role',
+      opens: '+ New role.',
+      text: 'A role name, and whether new users get it by default.',
+    },
   ],
   'admin/tenants': [
-    { name: 'New workspace / Rename workspace', opens: '+ New workspace.', text: 'Creates a customer workspace with its admin sign-in.' },
-    { name: 'Features · <workspace>', opens: 'Features.', text: 'Turn features on or off for one workspace.' },
-    { name: 'Manage · <workspace>', opens: 'Manage.', text: 'Plan, billing, grace allowance, users, invoices, database, suspend or reactivate, or enter the workspace.' },
+    {
+      name: 'New workspace / Rename workspace',
+      opens: '+ New workspace.',
+      text: 'Creates a customer workspace with its admin sign-in.',
+    },
+    {
+      name: 'Features · <workspace>',
+      opens: 'Features.',
+      text: 'Turn features on or off for one workspace.',
+    },
+    {
+      name: 'Manage · <workspace>',
+      opens: 'Manage.',
+      text: 'Plan, billing, grace allowance, users, invoices, database, suspend or reactivate, or enter the workspace.',
+    },
   ],
   'admin/audit-logs': [
-    { name: 'Request', opens: 'Clicking a log row.', text: 'The full request: who, when, URL, result and the actions it ran.' },
-    { name: '<entity> changes', opens: 'Changes.', text: 'Every recorded change to a record, oldest first.' },
+    {
+      name: 'Request',
+      opens: 'Clicking a log row.',
+      text: 'The full request: who, when, URL, result and the actions it ran.',
+    },
+    {
+      name: '<entity> changes',
+      opens: 'Changes.',
+      text: 'Every recorded change to a record, oldest first.',
+    },
   ],
   platform: [
-    { name: 'Schedule a rate', opens: 'Schedule a rate.', text: 'A new per-message price from a date: what Meta charges and what workspaces pay.' },
+    {
+      name: 'Schedule a rate',
+      opens: 'Schedule a rate.',
+      text: 'A new per-message price from a date: what Meta charges and what workspaces pay.',
+    },
   ],
   'platform/newsletter': [
     {
@@ -886,7 +1228,10 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
       text: 'Write the subject line and the body in simple HTML, with a live preview beside it showing the unsubscribe footer each email gets. Save draft keeps it; Send to … sends it to every confirmed subscriber.',
       fields: [
         { name: 'Subject line', text: 'What subscribers see in their inbox.' },
-        { name: 'Body (HTML)', text: 'Headings, paragraphs, lists, links and images, with inline styles.' },
+        {
+          name: 'Body (HTML)',
+          text: 'Headings, paragraphs, lists, links and images, with inline styles.',
+        },
         { name: 'Send a test', text: 'Sends it to one address only, with [Test] in the subject.' },
       ],
     },
@@ -907,19 +1252,51 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
     },
   ],
   'platform/plans': [
-    { name: 'New plan / Edit plan', opens: '+ New plan.', text: 'A plan with monthly fee, limits, selling points and order on Billing.' },
+    {
+      name: 'New plan / Edit plan',
+      opens: '+ New plan.',
+      text: 'A plan with monthly fee, limits, selling points and order on Billing.',
+    },
   ],
   'platform/feature-flags': [
-    { name: 'New feature flag rule', opens: '+ New rule.', text: 'Turns a feature on for everyone, a percentage, or one workspace.' },
+    {
+      name: 'New feature flag rule',
+      opens: '+ New rule.',
+      text: 'Turns a feature on for everyone, a percentage, or one workspace.',
+    },
   ],
   'platform/status': [
-    { name: 'New incident / Update incident', opens: '+ New incident.', text: 'An outage or maintenance notice on the public status page.' },
+    {
+      name: 'New incident / Update incident',
+      opens: '+ New incident.',
+      text: 'An outage or maintenance notice on the public status page.',
+    },
   ],
   resellers: [
-    { name: 'Add a partner / Register as a reseller partner', opens: '+ Add partner.', text: 'A reseller company and its contact.' },
-    { name: 'Edit contact details', opens: 'Edit.', text: 'Partner details and the bank account commissions are paid to.' },
-    { name: 'Tier for <partner>', opens: 'Tier.', text: 'Partner tier, billing model, commission and wholesale discount.' },
-    { name: 'Branding & white-label', opens: 'Branding.', text: 'Brand name, colours and logos shown to the partner’s clients.' },
-    { name: 'Add a client workspace', opens: '+ Add client.', text: 'A workspace for a partner’s client with plan and price.' },
+    {
+      name: 'Add a partner / Register as a reseller partner',
+      opens: '+ Add partner.',
+      text: 'A reseller company and its contact.',
+    },
+    {
+      name: 'Edit contact details',
+      opens: 'Edit.',
+      text: 'Partner details and the bank account commissions are paid to.',
+    },
+    {
+      name: 'Tier for <partner>',
+      opens: 'Tier.',
+      text: 'Partner tier, billing model, commission and wholesale discount.',
+    },
+    {
+      name: 'Branding & white-label',
+      opens: 'Branding.',
+      text: 'Brand name, colours and logos shown to the partner’s clients.',
+    },
+    {
+      name: 'Add a client workspace',
+      opens: '+ Add client.',
+      text: 'A workspace for a partner’s client with plan and price.',
+    },
   ],
 };

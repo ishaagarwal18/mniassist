@@ -42,10 +42,7 @@
         class="roll-hero-avatar"
         [class.roll-hero-avatar--group]="account()?.parentAccountId == null"
       >
-        <ar-icon
-          [name]="account()?.parentAccountId == null ? 'workspaces' : 'tower'"
-          [size]="26"
-        />
+        <ar-icon [name]="account()?.parentAccountId == null ? 'workspaces' : 'tower'" [size]="26" />
       </div>
       <div class="roll-hero-details">
         <div class="roll-hero-title-row">
@@ -88,7 +85,9 @@
           @if (rollup(); as r) {
             <span class="roll-meta-pill roll-meta-pill--activity">
               <ar-icon name="clock" [size]="13" />
-              <span>Last active: <strong>{{ when(r.lastActivityUtc) }}</strong></span>
+              <span
+                >Last active: <strong>{{ when(r.lastActivityUtc) }}</strong></span
+              >
             </span>
           }
         </div>
@@ -108,8 +107,9 @@
             <div class="roll-subs-header">
               <strong class="roll-subs-title">Include subsidiaries in roll-up</strong>
               <span class="roll-subs-pill">
-                {{ r.subsidiaryCount }} plant{{ r.subsidiaryCount === 1 ? '' : 's' }} /
-                subsidiar{{ r.subsidiaryCount === 1 ? 'y' : 'ies' }}
+                {{ r.subsidiaryCount }} plant{{ r.subsidiaryCount === 1 ? '' : 's' }} / subsidiar{{
+                  r.subsidiaryCount === 1 ? 'y' : 'ies'
+                }}
               </span>
             </div>
             <p class="roll-subs-desc">
@@ -284,7 +284,9 @@
                     } @else {
                       <span class="roll-contact-name">{{ c.displayName || c.waId }}</span>
                     }
-                    <span class="roll-contact-role">{{ c.designation || 'Key Decision Maker' }}</span>
+                    <span class="roll-contact-role">{{
+                      c.designation || 'Key Decision Maker'
+                    }}</span>
                   </div>
                 </div>
 
@@ -375,9 +377,7 @@
                   <strong class="roll-timeline-title">
                     Inbound Contact from {{ c.displayName || c.waId }}
                   </strong>
-                  <time class="roll-timeline-time">{{
-                    formatDateTime(c.lastInboundAtUtc)
-                  }}</time>
+                  <time class="roll-timeline-time">{{ formatDateTime(c.lastInboundAtUtc) }}</time>
                 </div>
                 <p class="roll-timeline-desc">
                   Received interaction from {{ c.designation || 'contact' }}

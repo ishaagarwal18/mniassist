@@ -1,5 +1,5 @@
 <ar-topbar
-  [title]="editing() ? ('Edit Sales Order · ' + editing()!.orderNumber) : 'New Sales Order'"
+  [title]="editing() ? 'Edit Sales Order · ' + editing()!.orderNumber : 'New Sales Order'"
   [subtitle]="
     editing()
       ? 'Update customer reference, delivery addresses, and line item specifications'
@@ -33,7 +33,11 @@
       </div>
       <div class="so-banner-card__content">
         <strong class="so-banner-card__title">
-          {{ editing() ? ('Editing Sales Order #' + editing()!.orderNumber) : 'Commercial Sales Order Entry' }}
+          {{
+            editing()
+              ? 'Editing Sales Order #' + editing()!.orderNumber
+              : 'Commercial Sales Order Entry'
+          }}
         </strong>
         <p class="so-banner-card__desc">
           {{
@@ -66,7 +70,10 @@
               <span class="so-status-badge">Locked for existing order</span>
             </div>
           } @else {
-            <ar-sales-customer [initialCustomer]="initialCustomer()" (changed)="onCustomer($event)" />
+            <ar-sales-customer
+              [initialCustomer]="initialCustomer()"
+              (changed)="onCustomer($event)"
+            />
           }
         </div>
 
@@ -80,7 +87,9 @@
           <div class="so-form-grid so-form-grid--3col">
             <!-- Customer PO Number -->
             <label class="ar-field">
-              <span class="ar-field__label">Customer PO Number <span class="ar-field__req">*</span></span>
+              <span class="ar-field__label"
+                >Customer PO Number <span class="ar-field__req">*</span></span
+              >
               <input
                 required
                 class="ar-field__input"
@@ -156,7 +165,7 @@
                     [class.so-ship-chip--active]="shipIndex() === idx"
                     (click)="chooseShipTo(idx)"
                   >
-                    {{ s.label || ('Site ' + (idx + 1)) }}
+                    {{ s.label || 'Site ' + (idx + 1) }}
                   </button>
                 }
               </div>
@@ -166,7 +175,9 @@
           <div class="so-form-grid">
             <!-- Billing Address -->
             <label class="ar-field">
-              <span class="ar-field__label">Billing Address <span class="ar-field__opt">optional</span></span>
+              <span class="ar-field__label"
+                >Billing Address <span class="ar-field__opt">optional</span></span
+              >
               <textarea
                 class="ar-field__input"
                 rows="3"
@@ -174,12 +185,16 @@
                 [value]="billingAddress()"
                 (input)="billingAddress.set($any($event.target).value)"
               ></textarea>
-              <span class="ar-field__hint">Auto-populated from account profile where available</span>
+              <span class="ar-field__hint"
+                >Auto-populated from account profile where available</span
+              >
             </label>
 
             <!-- Shipping Address -->
             <label class="ar-field">
-              <span class="ar-field__label">Shipping / Site Address <span class="ar-field__opt">optional</span></span>
+              <span class="ar-field__label"
+                >Shipping / Site Address <span class="ar-field__opt">optional</span></span
+              >
               <textarea
                 class="ar-field__input"
                 rows="3"
@@ -187,7 +202,9 @@
                 [value]="shippingAddress()"
                 (input)="shippingAddress.set($any($event.target).value)"
               ></textarea>
-              <span class="ar-field__hint">Destination printed on delivery challan and e-Way bill</span>
+              <span class="ar-field__hint"
+                >Destination printed on delivery challan and e-Way bill</span
+              >
             </label>
           </div>
         </div>
@@ -202,7 +219,9 @@
           <div class="so-form-grid">
             <!-- Notes on Order -->
             <label class="ar-field">
-              <span class="ar-field__label">Notes printed on order <span class="ar-field__opt">optional</span></span>
+              <span class="ar-field__label"
+                >Notes printed on order <span class="ar-field__opt">optional</span></span
+              >
               <textarea
                 class="ar-field__input"
                 rows="2"
@@ -210,12 +229,16 @@
                 [value]="notes()"
                 (input)="notes.set($any($event.target).value)"
               ></textarea>
-              <span class="ar-field__hint">Customer-visible note printed directly on the generated sales order</span>
+              <span class="ar-field__hint"
+                >Customer-visible note printed directly on the generated sales order</span
+              >
             </label>
 
             <!-- Internal Notes -->
             <label class="ar-field">
-              <span class="ar-field__label">Internal notes <span class="ar-field__opt">team only</span></span>
+              <span class="ar-field__label"
+                >Internal notes <span class="ar-field__opt">team only</span></span
+              >
               <textarea
                 class="ar-field__input"
                 rows="2"
@@ -223,7 +246,9 @@
                 [value]="internalNotes()"
                 (input)="internalNotes.set($any($event.target).value)"
               ></textarea>
-              <span class="ar-field__hint">Confidential notes visible only to your internal team</span>
+              <span class="ar-field__hint"
+                >Confidential notes visible only to your internal team</span
+              >
             </label>
           </div>
         </div>
@@ -233,14 +258,7 @@
     <!-- 3. Order Line Items Card -->
     <ar-card heading="Order Line Items">
       <div card-actions>
-        <button
-          ar-button
-          type="button"
-          size="sm"
-          variant="ghost"
-          icon="plus"
-          (click)="addLine()"
-        >
+        <button ar-button type="button" size="sm" variant="ghost" icon="plus" (click)="addLine()">
           Add Line Item
         </button>
       </div>
@@ -345,7 +363,9 @@
             <h4 class="so-summary-card__title">Order Summary</h4>
             <div class="so-summary-row">
               <span class="so-summary-label">Items Count</span>
-              <span class="so-summary-val">{{ itemCount() }} items ({{ totalQuantity() }} units)</span>
+              <span class="so-summary-val"
+                >{{ itemCount() }} items ({{ totalQuantity() }} units)</span
+              >
             </div>
             <div class="so-summary-row">
               <span class="so-summary-label">Subtotal</span>

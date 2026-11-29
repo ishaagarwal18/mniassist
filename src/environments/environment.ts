@@ -11,11 +11,12 @@ export const environment = {
    *  Shows "Talk to us on WhatsApp" in the public footer; blank hides it. */
   salesWhatsApp: '+918980600275',
   /** Full profile URLs for the public footer's social icons; a blank one is not shown. */
-  social: { linkedin: 'https://www.linkedin.com/company/mni-assist',
+  social: {
+    linkedin: 'https://www.linkedin.com/company/mni-assist',
     youtube: 'https://www.youtube.com/channel/UCPc8Xm5J1v5v5v5v5v5v5v5',
     x: 'https://twitter.com/mni_assist',
     instagram: 'https://www.instagram.com/mni_assist/',
-    facebook: 'https://www.facebook.com/mniassists'
+    facebook: 'https://www.facebook.com/mniassists',
   },
   /** The registered office and Corporate Identity Number shown in the public footer; blank hides each. */
   company: { address: 'H-123, Sector-4, Noida', cin: 'U72900DL1985FTC062345' },
@@ -55,4 +56,9 @@ export const environment = {
       rootNamespace: 'Mni.AutoReach',
     },
   },
-} as Environment & { syncfusionLicenseKey: string; salesWhatsApp: string; social: Record<string, string>; company: { address: string; cin: string } };
+} as Environment & {
+  syncfusionLicenseKey: string;
+  salesWhatsApp: string;
+  social: Record<string, string>;
+  company: { address: string; cin: string };
+};

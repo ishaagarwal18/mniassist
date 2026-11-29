@@ -6,7 +6,10 @@ export const SALES_GREETING = 'Hi, I’d like to know more about MNI Assist.';
  * (or it isn't a plausible international number), so the button is hidden rather than broken.
  * Spaces, dashes, brackets and a leading + are allowed in the setting.
  */
-export function salesChatUrl(number: string | null | undefined, text = SALES_GREETING): string | null {
+export function salesChatUrl(
+  number: string | null | undefined,
+  text = SALES_GREETING,
+): string | null {
   const digits = (number ?? '').replace(/[\s\-().+]/g, '');
   if (!/^\d{10,15}$/.test(digits)) return null;
   return `https://wa.me/${digits}?text=${encodeURIComponent(text)}`;

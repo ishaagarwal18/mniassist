@@ -110,7 +110,7 @@ export class ArTasks {
 
   protected readonly selectedBucketLabel = computed(() => {
     const sel = this.selectedBucket();
-    return sel === 'all' ? '' : BUCKET_LABEL[sel] ?? sel;
+    return sel === 'all' ? '' : (BUCKET_LABEL[sel] ?? sel);
   });
 
   protected toggleBucketFilter(bucket: DueBucket): void {

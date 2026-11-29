@@ -50,4 +50,9 @@ export const environment = {
       rootNamespace: 'Mni.AutoReach',
     },
   },
-} as Environment & { syncfusionLicenseKey: string; salesWhatsApp: string; social: Record<string, string>; company: { address: string; cin: string } };
+} as Environment & {
+  syncfusionLicenseKey: string;
+  salesWhatsApp: string;
+  social: Record<string, string>;
+  company: { address: string; cin: string };
+};

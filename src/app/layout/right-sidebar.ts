@@ -164,7 +164,9 @@ import { ScreenTipStore } from './screen-tip.store';
               @for (d of t.dialogs; track $index) {
                 <details class="rsb__help-dialog">
                   <summary>{{ d.name }}</summary>
-                  <p class="rsb__help-opens"><span>{{ i18n.t('Opens from:') }}</span> <span>{{ d.opens }}</span></p>
+                  <p class="rsb__help-opens">
+                    <span>{{ i18n.t('Opens from:') }}</span> <span>{{ d.opens }}</span>
+                  </p>
                   <p class="rsb__help-dialog-text">{{ d.text }}</p>
                   @if (d.fields?.length) {
                     <dl class="rsb__help-fields">

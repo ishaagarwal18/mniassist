@@ -13,9 +13,9 @@ describe('Vendor 360 supplier finder', () => {
         isActive: true,
       }),
     ).toBe('27AABCB1234F1Z5 · Asha Rao');
-    expect(
-      supplierMatchDetail({ id: '2', name: 'Old', isActive: true, isBlacklisted: true }),
-    ).toBe('Blacklisted');
+    expect(supplierMatchDetail({ id: '2', name: 'Old', isActive: true, isBlacklisted: true })).toBe(
+      'Blacklisted',
+    );
     expect(supplierMatchDetail({ id: '3', name: 'Quiet', isActive: false })).toBe('Not in use');
     expect(supplierMatchDetail({ id: '4', name: 'Bare', isActive: true })).toBe(
       'No GSTIN or contact recorded',

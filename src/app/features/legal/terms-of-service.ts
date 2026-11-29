@@ -26,9 +26,9 @@ import { ArBrand } from '../../layout/brand';
       <main class="tos__doc">
         <h1>Terms of Service</h1>
         <p class="tos__meta">
-          Last updated: <strong>20 November 2026</strong> · These terms are an agreement between
-          you and <strong>Emnisoft Pvt Ltd</strong> ("MNI Assist", "we", "us"), the operator of the
-          MNI Assist platform.
+          Last updated: <strong>20 November 2026</strong> · These terms are an agreement between you
+          and <strong>Emnisoft Pvt Ltd</strong> ("MNI Assist", "we", "us"), the operator of the MNI
+          Assist platform.
         </p>
 
         <h2>1. Who these terms apply to</h2>
@@ -42,11 +42,11 @@ import { ArBrand } from '../../layout/brand';
 
         <h2>2. The service</h2>
         <p>
-          MNI Assist lets your business reach and serve its own customers over WhatsApp, SMS,
-          email, voice calls, Instagram and Messenger, and manage the related sales, purchasing,
-          service and billing work. Features available to you depend on the plan you choose. We may
-          improve or change features over time; we will not remove a core feature of a paid plan
-          during a paid period without telling you first.
+          MNI Assist lets your business reach and serve its own customers over WhatsApp, SMS, email,
+          voice calls, Instagram and Messenger, and manage the related sales, purchasing, service
+          and billing work. Features available to you depend on the plan you choose. We may improve
+          or change features over time; we will not remove a core feature of a paid plan during a
+          paid period without telling you first.
         </p>
 
         <h2>3. Your account</h2>
@@ -54,8 +54,8 @@ import { ArBrand } from '../../layout/brand';
           <li>Keep sign-in details private and turn on two-step sign-in for administrators.</li>
           <li>You are responsible for what your team members do in your workspace.</li>
           <li>
-            Give accurate business details (legal name, GST number where applicable). We may ask
-            you to verify them.
+            Give accurate business details (legal name, GST number where applicable). We may ask you
+            to verify them.
           </li>
           <li>Tell us promptly at admin&#64;mnisoft.com if you suspect unauthorised access.</li>
         </ul>
@@ -63,8 +63,8 @@ import { ArBrand } from '../../layout/brand';
         <h2>4. Plans, wallet and payment</h2>
         <ul>
           <li>
-            Plan fees are charged in advance for each billing period and are shown, with GST,
-            before you pay.
+            Plan fees are charged in advance for each billing period and are shown, with GST, before
+            you pay.
           </li>
           <li>
             Messages, calls and other usage-based items are paid from your prepaid wallet at the
@@ -85,9 +85,9 @@ import { ArBrand } from '../../layout/brand';
         <p>You are the sender of every message you send through the platform. You agree to:</p>
         <ul>
           <li>
-            Message only people who have agreed to hear from you, keep a record of that consent,
-            and honour every opt-out straight away. The platform records consent and opt-outs to
-            help you, but obtaining consent is your responsibility.
+            Message only people who have agreed to hear from you, keep a record of that consent, and
+            honour every opt-out straight away. The platform records consent and opt-outs to help
+            you, but obtaining consent is your responsibility.
           </li>
           <li>
             Follow the rules of each channel: the WhatsApp Business and Commerce Policies, TRAI's
@@ -119,8 +119,8 @@ import { ArBrand } from '../../layout/brand';
         <h2>7. Your data</h2>
         <p>
           Your contacts, messages, documents and records belong to you. We use them only to run the
-          service for you, as the Privacy Policy describes. You can export your data from the app
-          at any time. After your workspace closes, we keep data for the retention periods in the
+          service for you, as the Privacy Policy describes. You can export your data from the app at
+          any time. After your workspace closes, we keep data for the retention periods in the
           Privacy Policy and then delete it.
         </p>
 
@@ -136,8 +136,8 @@ import { ArBrand } from '../../layout/brand';
           <li>You can close your workspace at any time from Settings or by writing to us.</li>
           <li>
             We may pause sending or suspend a workspace that breaks §5 or §6, puts the platform or
-            other customers at risk, or is unpaid. Where we can, we will warn you first and give
-            you a chance to fix the problem.
+            other customers at risk, or is unpaid. Where we can, we will warn you first and give you
+            a chance to fix the problem.
           </li>
           <li>
             If we close your workspace without cause, we refund the unused wallet balance and any
@@ -149,8 +149,8 @@ import { ArBrand } from '../../layout/brand';
         <p>
           We work to keep the platform available all the time and publish its state on the
           <a routerLink="/status">system status</a> page. Planned maintenance is announced in
-          advance where possible. The platform depends on channel providers we do not control, so
-          we cannot promise that every message is delivered.
+          advance where possible. The platform depends on channel providers we do not control, so we
+          cannot promise that every message is delivered.
         </p>
 
         <h2>11. Liability</h2>
@@ -161,8 +161,8 @@ import { ArBrand } from '../../layout/brand';
           claim. Nothing in these terms limits liability that cannot be limited by law.
         </p>
         <p>
-          You will cover our losses from claims made against us because of messages you sent or
-          your breach of §5 or §6.
+          You will cover our losses from claims made against us because of messages you sent or your
+          breach of §5 or §6.
         </p>
 
         <h2>12. Changes to these terms</h2>
@@ -174,9 +174,8 @@ import { ArBrand } from '../../layout/brand';
 
         <h2>13. Law and disputes</h2>
         <p>
-          These terms are governed by the laws of India. Courts in Ahmedabad, Gujarat have
-          exclusive jurisdiction over any dispute. Please write to us first, so we can try to
-          settle it.
+          These terms are governed by the laws of India. Courts in Ahmedabad, Gujarat have exclusive
+          jurisdiction over any dispute. Please write to us first, so we can try to settle it.
         </p>
 
         <h2>14. Contact us</h2>

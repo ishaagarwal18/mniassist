@@ -47,17 +47,7 @@ type View = 'list' | 'board';
  */
 @Component({
   selector: 'ar-projects-page',
-  imports: [
-    ArTopbar,
-    ArButton,
-    ArBanner,
-    ArChip,
-    ArIcon,
-    RouterLink,
-    DatePipe,
-    GridModule,
-    ArGrid,
-  ],
+  imports: [ArTopbar, ArButton, ArBanner, ArChip, ArIcon, RouterLink, DatePipe, GridModule, ArGrid],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './projects-page.html',
   styleUrl: './projects-page.scss',

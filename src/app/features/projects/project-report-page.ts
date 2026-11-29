@@ -96,7 +96,9 @@ export class ArProjectReportPage {
   });
 
   protected readonly categories = computed(() => {
-    const list = [...(this.report()?.lossesByCategory ?? [])].sort((a, b) => b.projects - a.projects);
+    const list = [...(this.report()?.lossesByCategory ?? [])].sort(
+      (a, b) => b.projects - a.projects,
+    );
     const max = Math.max(1, ...list.map((c) => c.projects));
     return list.map((c) => ({ ...c, share: (c.projects / max) * 100 }));
   });

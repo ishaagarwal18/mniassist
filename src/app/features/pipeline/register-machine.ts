@@ -46,7 +46,9 @@ const EMPTY: MachineForm = {
   template: `
     <ar-topbar
       help="Add a customer's machine to the installed base so its AMC, service history and spares follow it."
-      title="Register a machine" [subtitle]="owner()?.label ?? ''" />
+      title="Register a machine"
+      [subtitle]="owner()?.label ?? ''"
+    />
     <div class="new-record ar-scroll">
       <ar-dialog title="Register a machine" (dismiss)="back()">
         <div class="ar-field">

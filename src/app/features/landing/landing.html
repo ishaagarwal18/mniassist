@@ -3,45 +3,68 @@
     <ar-brand onDark (click)="scrollToTop($event)" />
     <nav class="nav__links" aria-label="Sections">
       @for (s of sections; track s.id) {
-      <button type="button" [class.is-active]="activeSection() === s.id"
-        [attr.aria-current]="activeSection() === s.id ? 'true' : null" (click)="scrollTo(s.id)">
-        {{ s.label }}
-      </button>
+        <button
+          type="button"
+          [class.is-active]="activeSection() === s.id"
+          [attr.aria-current]="activeSection() === s.id ? 'true' : null"
+          (click)="scrollTo(s.id)"
+        >
+          {{ s.label }}
+        </button>
       }
     </nav>
     <div class="nav__cta">
       @if (signedIn()) {
-      <a class="btn btn--primary" routerLink="/home">Open MNI Assist</a>
+        <a class="btn btn--primary" routerLink="/home">Open MNI Assist</a>
       } @else {
-      <a class="btn btn--ghost" routerLink="/login">Log in</a>
-      <a class="btn btn--primary nav__signup" routerLink="/signup">Create a workspace</a>
+        <a class="btn btn--ghost" routerLink="/login">Log in</a>
+        <a class="btn btn--primary nav__signup" routerLink="/signup">Create a workspace</a>
       }
     </div>
-    <button type="button" class="nav__toggle" [attr.aria-expanded]="mobileMenuOpen()"
-      aria-label="Toggle navigation menu" (click)="toggleMobileMenu()">
+    <button
+      type="button"
+      class="nav__toggle"
+      [attr.aria-expanded]="mobileMenuOpen()"
+      aria-label="Toggle navigation menu"
+      (click)="toggleMobileMenu()"
+    >
       <ar-icon [name]="mobileMenuOpen() ? 'close' : 'menu'" [size]="20" />
     </button>
   </div>
 
   @if (mobileMenuOpen()) {
-  <div class="nav__mobile" (click)="closeMobileMenu()">
-    <nav class="nav__mobile-links" aria-label="Mobile sections" (click)="$event.stopPropagation()">
-      @for (s of sections; track s.id) {
-      <button type="button" class="nav__mobile-item" [class.is-active]="activeSection() === s.id"
-        (click)="scrollTo(s.id)">
-        {{ s.label }}
-      </button>
-      }
-      <div class="nav__mobile-cta">
-        @if (signedIn()) {
-        <a class="btn btn--primary btn--lg" routerLink="/home" (click)="closeMobileMenu()">Open MNI Assist</a>
-        } @else {
-        <a class="btn btn--primary btn--lg" routerLink="/signup" (click)="closeMobileMenu()">Create a workspace</a>
-        <a class="btn btn--ghost btn--lg" routerLink="/login" (click)="closeMobileMenu()">Log in</a>
+    <div class="nav__mobile" (click)="closeMobileMenu()">
+      <nav
+        class="nav__mobile-links"
+        aria-label="Mobile sections"
+        (click)="$event.stopPropagation()"
+      >
+        @for (s of sections; track s.id) {
+          <button
+            type="button"
+            class="nav__mobile-item"
+            [class.is-active]="activeSection() === s.id"
+            (click)="scrollTo(s.id)"
+          >
+            {{ s.label }}
+          </button>
         }
-      </div>
-    </nav>
-  </div>
+        <div class="nav__mobile-cta">
+          @if (signedIn()) {
+            <a class="btn btn--primary btn--lg" routerLink="/home" (click)="closeMobileMenu()"
+              >Open MNI Assist</a
+            >
+          } @else {
+            <a class="btn btn--primary btn--lg" routerLink="/signup" (click)="closeMobileMenu()"
+              >Create a workspace</a
+            >
+            <a class="btn btn--ghost btn--lg" routerLink="/login" (click)="closeMobileMenu()"
+              >Log in</a
+            >
+          }
+        </div>
+      </nav>
+    </div>
   }
 </header>
 
@@ -70,9 +93,9 @@
         </p>
         <div class="hero__cta">
           @if (signedIn()) {
-          <a class="btn btn--primary btn--lg" routerLink="/home">Open MNI Assist</a>
+            <a class="btn btn--primary btn--lg" routerLink="/home">Open MNI Assist</a>
           } @else {
-          <a class="btn btn--primary btn--lg" routerLink="/signup">Create a workspace</a>
+            <a class="btn btn--primary btn--lg" routerLink="/signup">Create a workspace</a>
           }
           <button type="button" class="btn btn--light btn--lg" (click)="scrollTo('plans')">
             See plans &amp; pricing
@@ -80,7 +103,7 @@
         </div>
         <ul class="proof" aria-label="Platform facts">
           @for (f of proof; track f.text) {
-          <li><ar-icon [name]="f.icon" [size]="14" />{{ f.text }}</li>
+            <li><ar-icon [name]="f.icon" [size]="14" />{{ f.text }}</li>
           }
         </ul>
       </div>
@@ -88,37 +111,53 @@
       <ar-landing-chat />
     </div>
 
-    <div class="wrap story-box" (mouseenter)="pauseStoryAuto()" (mouseleave)="resumeStoryAuto()"
-      (focusin)="pauseStoryAuto()" (focusout)="resumeStoryAuto()" aria-label="How a conversation becomes business">
+    <div
+      class="wrap story-box"
+      (mouseenter)="pauseStoryAuto()"
+      (mouseleave)="resumeStoryAuto()"
+      (focusin)="pauseStoryAuto()"
+      (focusout)="resumeStoryAuto()"
+      aria-label="How a conversation becomes business"
+    >
       <div class="story-track" aria-hidden="true">
         <div class="story-track__line"></div>
-        <div class="story-track__fill" [style.width.%]="(activeStoryStep() / (story.length - 1)) * 100"
-          [class.story-track__fill--ai]="story[activeStoryStep()].ai">
+        <div
+          class="story-track__fill"
+          [style.width.%]="(activeStoryStep() / (story.length - 1)) * 100"
+          [class.story-track__fill--ai]="story[activeStoryStep()].ai"
+        >
           <span class="story-track__pulse"></span>
         </div>
       </div>
 
       <ol class="story" role="tablist">
         @for (s of story; track s.title; let i = $index) {
-        <li class="story__step" role="tab" [attr.aria-selected]="activeStoryStep() === i"
-          [attr.aria-label]="'Step ' + (i + 1) + ': ' + s.title" tabindex="0"
-          [class.is-active]="activeStoryStep() === i" [class.is-passed]="i < activeStoryStep()"
-          [class.story__step--ai]="s.ai" (click)="setStoryStep(i)" (keydown.enter)="setStoryStep(i)"
-          (keydown.space)="$event.preventDefault(); setStoryStep(i)">
-          <div class="story__node">
-            <span class="story__dot" [class.story__dot--ai]="s.ai"></span>
-
-          </div>
-          <div class="story__info">
-            <span class="story__t">
-              @if (s.ai) {
-              <ar-icon name="sparkle" [size]="12" />
-              }
-              {{ s.title }}
-            </span>
-            <span class="story__d">{{ s.text }}</span>
-          </div>
-        </li>
+          <li
+            class="story__step"
+            role="tab"
+            [attr.aria-selected]="activeStoryStep() === i"
+            [attr.aria-label]="'Step ' + (i + 1) + ': ' + s.title"
+            tabindex="0"
+            [class.is-active]="activeStoryStep() === i"
+            [class.is-passed]="i < activeStoryStep()"
+            [class.story__step--ai]="s.ai"
+            (click)="setStoryStep(i)"
+            (keydown.enter)="setStoryStep(i)"
+            (keydown.space)="$event.preventDefault(); setStoryStep(i)"
+          >
+            <div class="story__node">
+              <span class="story__dot" [class.story__dot--ai]="s.ai"></span>
+            </div>
+            <div class="story__info">
+              <span class="story__t">
+                @if (s.ai) {
+                  <ar-icon name="sparkle" [size]="12" />
+                }
+                {{ s.title }}
+              </span>
+              <span class="story__d">{{ s.text }}</span>
+            </div>
+          </li>
         }
       </ol>
 
@@ -170,16 +209,16 @@
       <h2>One platform from first enquiry to the tenth spares order</h2>
       <div class="pillars">
         @for (p of pillars; track p.title) {
-        <article class="pillar">
-          <span class="pillar__icon"><ar-icon [name]="p.icon" [size]="18" /></span>
-          <h3>{{ p.title }}</h3>
-          <p>{{ p.text }}</p>
-          <ul>
-            @for (pt of p.points; track pt) {
-            <li><ar-icon name="check" [size]="13" />{{ pt }}</li>
-            }
-          </ul>
-        </article>
+          <article class="pillar">
+            <span class="pillar__icon"><ar-icon [name]="p.icon" [size]="18" /></span>
+            <h3>{{ p.title }}</h3>
+            <p>{{ p.text }}</p>
+            <ul>
+              @for (pt of p.points; track pt) {
+                <li><ar-icon name="check" [size]="13" />{{ pt }}</li>
+              }
+            </ul>
+          </article>
         }
       </div>
     </div>
@@ -195,11 +234,11 @@
       <h2>Fewer blocked numbers, fewer surprises</h2>
       <div class="trust">
         @for (t of trust; track t.title) {
-        <article class="trust__item">
-          <span class="trust__icon"><ar-icon [name]="t.icon" [size]="18" /></span>
-          <h3>{{ t.title }}</h3>
-          <p>{{ t.text }}</p>
-        </article>
+          <article class="trust__item">
+            <span class="trust__icon"><ar-icon [name]="t.icon" [size]="18" /></span>
+            <h3>{{ t.title }}</h3>
+            <p>{{ t.text }}</p>
+          </article>
         }
       </div>
     </div>
@@ -211,11 +250,11 @@
       <h2>Three steps to your first campaign</h2>
       <ol class="steps">
         @for (s of steps; track s.title; let i = $index) {
-        <li>
-          <span class="steps__n">{{ i + 1 }}</span>
-          <h3>{{ s.title }}</h3>
-          <p>{{ s.text }}</p>
-        </li>
+          <li>
+            <span class="steps__n">{{ i + 1 }}</span>
+            <h3>{{ s.title }}</h3>
+            <p>{{ s.text }}</p>
+          </li>
         }
       </ol>
     </div>
@@ -241,7 +280,9 @@
         <div class="cta__aurora" aria-hidden="true"></div>
         <div class="cta__grid" aria-hidden="true"></div>
         <div class="cta__copy">
-          <p class="cta__pill"><span class="cta__pulse" aria-hidden="true"></span> Three steps to your first reply</p>
+          <p class="cta__pill">
+            <span class="cta__pulse" aria-hidden="true"></span> Three steps to your first reply
+          </p>
           <h2 id="cta-title">Start the conversations your <span>competitors are missing.</span></h2>
           <p class="cta__sub">Pick a plan, create your workspace and connect your number.</p>
           <div class="cta__actions">
@@ -267,15 +308,22 @@
         <ol class="cta__steps" aria-label="How to get started">
           <li>
             <span class="cta__step-n">1</span>
-            <div><strong>Pick a plan</strong><span>Sized to your team, numbers and contacts.</span></div>
+            <div>
+              <strong>Pick a plan</strong><span>Sized to your team, numbers and contacts.</span>
+            </div>
           </li>
           <li>
             <span class="cta__step-n">2</span>
-            <div><strong>Create your workspace</strong><span>Invite your sales and service team.</span></div>
+            <div>
+              <strong>Create your workspace</strong><span>Invite your sales and service team.</span>
+            </div>
           </li>
           <li>
             <span class="cta__step-n">3</span>
-            <div><strong>Connect your number</strong><span>Through Meta’s guided sign-up, inside the app.</span></div>
+            <div>
+              <strong>Connect your number</strong
+              ><span>Through Meta’s guided sign-up, inside the app.</span>
+            </div>
           </li>
         </ol>
       </div>
@@ -291,12 +339,19 @@
       <div class="sf__brand">
         <ar-brand tagline onDark (click)="scrollToTop($event)" />
         <p class="sf__desc">
-          AI business engagement platform for machinery makers, OEMs and their dealer networks on WhatsApp.
+          AI business engagement platform for machinery makers, OEMs and their dealer networks on
+          WhatsApp.
         </p>
         <div class="sf__actions">
           @if (salesChat; as chat) {
             <a class="sf__wa" [href]="chat" target="_blank" rel="noopener">
-              <svg class="sf__wa-icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <svg
+                class="sf__wa-icon"
+                viewBox="0 0 24 24"
+                width="18"
+                height="18"
+                aria-hidden="true"
+              >
                 <path
                   fill="currentColor"
                   d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.25-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.17c-.25-.12-1.47-.72-1.7-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.29Z"
@@ -362,7 +417,10 @@
               <span><span class="sf__company-k">Registered office</span> {{ companyAddress }}</span>
             }
             @if (companyCin) {
-              <span><span class="sf__company-k">CIN</span> <span class="sf__cin" translate="no">{{ companyCin }}</span></span>
+              <span
+                ><span class="sf__company-k">CIN</span>
+                <span class="sf__cin" translate="no">{{ companyCin }}</span></span
+              >
             }
           </address>
         }
@@ -372,7 +430,12 @@
         <a routerLink="/terms">Terms</a>
         <span class="sf__domain">mniassist.com</span>
       </nav>
-      <button type="button" class="sf__totop" (click)="scrollToTop($event)" aria-label="Scroll back to top">
+      <button
+        type="button"
+        class="sf__totop"
+        (click)="scrollToTop($event)"
+        aria-label="Scroll back to top"
+      >
         <ar-icon name="chevron" [size]="14" />
       </button>
     </div>

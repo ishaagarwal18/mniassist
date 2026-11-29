@@ -21,14 +21,7 @@ import { CurrentUserService } from '../../core/services/current-user.service';
 import { count, inr, inrCompact, pct } from '../../core/util/format';
 import { TIER_LIMIT } from '../../core/models/channel.model';
 import { ArTopbar } from '../../layout/topbar';
-import {
-  ArButton,
-  ArCard,
-  ArChannelHealthStrip,
-  ArChip,
-  ArIcon,
-  ArStatTile,
-} from '../../ui';
+import { ArButton, ArCard, ArChannelHealthStrip, ArChip, ArIcon, ArStatTile } from '../../ui';
 import { ArGrid } from '../../ui/grid';
 
 @Component({

@@ -59,15 +59,11 @@
                 @for (item of group.items; track item.id) {
                   @if (item.tab) {
                     <button type="button" class="sx-row" (click)="setTab(item.tab)">
-                      <ng-container
-                        *ngTemplateOutlet="rowBody; context: { $implicit: item }"
-                      />
+                      <ng-container *ngTemplateOutlet="rowBody; context: { $implicit: item }" />
                     </button>
                   } @else if (item.route) {
                     <a class="sx-row" [routerLink]="item.route">
-                      <ng-container
-                        *ngTemplateOutlet="rowBody; context: { $implicit: item }"
-                      />
+                      <ng-container *ngTemplateOutlet="rowBody; context: { $implicit: item }" />
                     </a>
                   }
                 }

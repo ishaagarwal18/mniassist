@@ -382,14 +382,7 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
             <!-- Circular SVG Progress Gauge (radius 30, dasharray 188.5) -->
             <div class="ah-gauge-container">
               <svg class="ah-gauge" viewBox="0 0 80 80" width="80" height="80">
-                <circle
-                  cx="40"
-                  cy="40"
-                  r="30"
-                  fill="none"
-                  stroke="#E2E8F0"
-                  stroke-width="7"
-                />
+                <circle cx="40" cy="40" r="30" fill="none" stroke="#E2E8F0" stroke-width="7" />
                 <circle
                   cx="40"
                   cy="40"
@@ -503,7 +496,9 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
         <div class="fh-card__header">
           <div>
             <h2 class="ah-card__title">Customer Activity History</h2>
-            <p class="fh-card__subtitle">Complete unified audit trail across all linked contacts.</p>
+            <p class="fh-card__subtitle">
+              Complete unified audit trail across all linked contacts.
+            </p>
           </div>
         </div>
         <ul class="fh-timeline">

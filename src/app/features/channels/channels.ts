@@ -73,7 +73,8 @@ export class ArChannels {
   }
 
   protected goVoiceAgent(channelId: string): void {
-    if (this.router && channelId) void this.router.navigate(['/channels', channelId, 'voice-agent']);
+    if (this.router && channelId)
+      void this.router.navigate(['/channels', channelId, 'voice-agent']);
     else this.voiceAgentChannel.set(channelId);
   }
 

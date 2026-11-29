@@ -67,7 +67,8 @@ export function orderChain(o: SalesOrderDto): SalesChain {
 
   let next: string | null = null;
   if (!cancelled) {
-    if (o.status === SalesOrderStatus.Draft) next = 'Check the items, then press “Confirm sales order”.';
+    if (o.status === SalesOrderStatus.Draft)
+      next = 'Check the items, then press “Confirm sales order”.';
     else if (delivery !== 'done') next = 'When the goods leave, press “Create delivery challan”.';
     else if (invoice !== 'done') next = 'Bill the customer: press “Generate sales invoice”.';
     else next = 'Open the invoice from Sales invoices to record the payment when it arrives.';

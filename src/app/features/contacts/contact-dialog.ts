@@ -192,7 +192,10 @@ export class ArContactDialog {
     } else if (name.endsWith('.vcf') || name.endsWith('.vcard') || file.type.includes('vcard')) {
       await this.processVcardFile(file);
     } else {
-      this.toasts.warning('Drop a visiting card image (.jpg, .png) or a .vcf contact file.', 'Import Contact');
+      this.toasts.warning(
+        'Drop a visiting card image (.jpg, .png) or a .vcf contact file.',
+        'Import Contact',
+      );
     }
   }
 

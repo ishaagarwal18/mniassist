@@ -31,7 +31,9 @@
 
   @if (report(); as r) {
     @let t = totals()!;
-    <p class="pr__range">Closed results for the last {{ months() }} months · pipeline as of today</p>
+    <p class="pr__range">
+      Closed results for the last {{ months() }} months · pipeline as of today
+    </p>
 
     <section class="pr__kpis" aria-label="Summary">
       <ar-stat-tile
@@ -48,7 +50,11 @@
       <ar-stat-tile
         label="Overall win rate"
         [value]="percent(t.winRate)"
-        [note]="t.won + t.lost === 0 ? 'Nothing closed yet' : 'of ' + (t.won + t.lost) + ' closed projects'"
+        [note]="
+          t.won + t.lost === 0
+            ? 'Nothing closed yet'
+            : 'of ' + (t.won + t.lost) + ' closed projects'
+        "
         tone="teal"
       />
       <ar-stat-tile
@@ -62,7 +68,10 @@
     <div class="pr__grid">
       <ar-card heading="Open projects by stage" class="pr__funnel-card">
         @if (t.projects === 0) {
-          <p class="pr__empty">No open projects. <a routerLink="/projects">Add a project</a> to start tracking the funnel.</p>
+          <p class="pr__empty">
+            No open projects. <a routerLink="/projects">Add a project</a> to start tracking the
+            funnel.
+          </p>
         } @else {
           <ol class="pr__funnel">
             @for (s of r.funnel; track s.stage) {
@@ -90,7 +99,10 @@
               <strong class="pr__rate-val is-good">{{ percent(r.specifiedIn.winRate) }}</strong>
             </div>
             <div class="pr__track pr__track--lg" aria-hidden="true">
-              <span class="pr__fill is-good" [style.width.%]="rateWidth(r.specifiedIn.winRate)"></span>
+              <span
+                class="pr__fill is-good"
+                [style.width.%]="rateWidth(r.specifiedIn.winRate)"
+              ></span>
             </div>
             <span class="pr__note">{{ winRateNote(r.specifiedIn) }}</span>
           </div>
@@ -100,18 +112,27 @@
               <strong class="pr__rate-val">{{ percent(r.notSpecifiedIn.winRate) }}</strong>
             </div>
             <div class="pr__track pr__track--lg" aria-hidden="true">
-              <span class="pr__fill is-muted" [style.width.%]="rateWidth(r.notSpecifiedIn.winRate)"></span>
+              <span
+                class="pr__fill is-muted"
+                [style.width.%]="rateWidth(r.notSpecifiedIn.winRate)"
+              ></span>
             </div>
             <span class="pr__note">{{ winRateNote(r.notSpecifiedIn) }}</span>
           </div>
         </div>
-        <p class="pr__insight" [class.is-good]="(t.lift ?? 0) > 0" [class.is-bad]="(t.lift ?? 0) < 0">
+        <p
+          class="pr__insight"
+          [class.is-good]="(t.lift ?? 0) > 0"
+          [class.is-bad]="(t.lift ?? 0) < 0"
+        >
           @if (t.lift === null) {
             Close projects both ways to compare win rates.
           } @else if (t.lift > 0) {
-            Getting specified-in wins <strong>{{ t.lift }} points</strong> more often — worth the consultant visits.
+            Getting specified-in wins <strong>{{ t.lift }} points</strong> more often — worth the
+            consultant visits.
           } @else if (t.lift < 0) {
-            Specified-in projects win <strong>{{ -t.lift }} points</strong> less often — check pricing on specified jobs.
+            Specified-in projects win <strong>{{ -t.lift }} points</strong> less often — check
+            pricing on specified jobs.
           } @else {
             Win rates are the same either way.
           }
@@ -139,7 +160,9 @@
                   <td>
                     <span class="pr__rank">{{ i + 1 }}</span>
                     <span translate="no">{{ b.brand }}</span>
-                    <span class="pr__minibar" aria-hidden="true"><span [style.width.%]="b.share"></span></span>
+                    <span class="pr__minibar" aria-hidden="true"
+                      ><span [style.width.%]="b.share"></span
+                    ></span>
                   </td>
                   <td class="pr__num">{{ b.projects }}</td>
                   <td class="pr__num">{{ b.enquiries }}</td>
@@ -160,7 +183,9 @@
             @for (c of categories(); track c.category) {
               <li>
                 <span class="pr__cat-name" translate="no">{{ c.category }}</span>
-                <span class="pr__track" aria-hidden="true"><span class="pr__fill is-bad" [style.width.%]="c.share"></span></span>
+                <span class="pr__track" aria-hidden="true"
+                  ><span class="pr__fill is-bad" [style.width.%]="c.share"></span
+                ></span>
                 <span class="pr__num pr__strong">{{ c.projects }}</span>
               </li>
             }

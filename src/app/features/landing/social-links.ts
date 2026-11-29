@@ -38,7 +38,9 @@ export interface SocialLink {
  * The networks that have a URL set, in display order. Only https links are kept, so a typo
  * or a pasted handle never becomes a broken or unsafe link.
  */
-export function socialLinks(config: Readonly<Record<string, string>> | null | undefined): SocialLink[] {
+export function socialLinks(
+  config: Readonly<Record<string, string>> | null | undefined,
+): SocialLink[] {
   return SOCIAL_NETWORKS.flatMap((n) => {
     const url = (config?.[n.key] ?? '').trim();
     return /^https:\/\/[^\s]+\.[^\s]+$/.test(url) ? [{ ...n, url }] : [];

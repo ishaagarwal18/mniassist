@@ -1,41 +1,104 @@
 import type { HelpField, HelpTopic } from '../help-topics';
 
 const SALES_ORDER_FORM_FIELDS: HelpField[] = [
-  { name: 'Account / Contact', text: 'Switch between billing an account (a company) or a contact with no account. From a Customer 360 the customer is already set.' },
-  { name: 'Search accounts', text: 'Type part of the company name and pick it. Click change to choose another.' },
-  { name: 'Contact person', text: 'Who at the account placed the order. Choose the account first; add people to it in Accounts.' },
-  { name: 'Customer PO number', text: 'The customer’s purchase order number, e.g. PO-KF-1029. Printed on the order, challan and invoice.' },
-  { name: 'Payment terms (days)', text: 'How many days the customer has to pay, e.g. 30. Sets the due date on invoices raised from this order.' },
-  { name: 'Delivery terms', text: 'Delivery basis such as Ex-Works or FOR Destination. Printed on the order.' },
-  { name: 'Billing address', text: 'Filled in from the account. Change it if this order is billed elsewhere.' },
-  { name: 'Shipping / Site address', text: 'Where the goods go. Pick one of the account’s shipping addresses or type the site address.' },
+  {
+    name: 'Account / Contact',
+    text: 'Switch between billing an account (a company) or a contact with no account. From a Customer 360 the customer is already set.',
+  },
+  {
+    name: 'Search accounts',
+    text: 'Type part of the company name and pick it. Click change to choose another.',
+  },
+  {
+    name: 'Contact person',
+    text: 'Who at the account placed the order. Choose the account first; add people to it in Accounts.',
+  },
+  {
+    name: 'Customer PO number',
+    text: 'The customer’s purchase order number, e.g. PO-KF-1029. Printed on the order, challan and invoice.',
+  },
+  {
+    name: 'Payment terms (days)',
+    text: 'How many days the customer has to pay, e.g. 30. Sets the due date on invoices raised from this order.',
+  },
+  {
+    name: 'Delivery terms',
+    text: 'Delivery basis such as Ex-Works or FOR Destination. Printed on the order.',
+  },
+  {
+    name: 'Billing address',
+    text: 'Filled in from the account. Change it if this order is billed elsewhere.',
+  },
+  {
+    name: 'Shipping / Site address',
+    text: 'Where the goods go. Pick one of the account’s shipping addresses or type the site address.',
+  },
   { name: 'Notes', text: 'Printed on the order for the customer, such as an agreed discount.' },
   { name: 'Internal notes', text: 'Only your team sees these; they are not printed.' },
-  { name: 'Item name', text: 'Type to search the catalogue and pick an item: the item number, description and price fill in. If the catalogue isn’t available to your role, type the item number and description.' },
-  { name: 'Item no. / Description', text: 'The part number and what is being sold. Both can be changed after picking.' },
+  {
+    name: 'Item name',
+    text: 'Type to search the catalogue and pick an item: the item number, description and price fill in. If the catalogue isn’t available to your role, type the item number and description.',
+  },
+  {
+    name: 'Item no. / Description',
+    text: 'The part number and what is being sold. Both can be changed after picking.',
+  },
   { name: 'Qty', text: 'Quantity ordered. Dispatch and invoicing are tracked against it.' },
   { name: 'Price ₹', text: 'Unit price in rupees, before GST.' },
   { name: '+ Add line item', text: 'Adds another item row. The × on a row removes it.' },
-  { name: 'Create Sales Order / Save', text: 'Saves the order as a draft and opens its page, where you confirm it.' },
+  {
+    name: 'Create Sales Order / Save',
+    text: 'Saves the order as a draft and opens its page, where you confirm it.',
+  },
   { name: 'Cancel', text: 'Leaves without saving.' },
 ];
 
 const CHALLAN_FORM_FIELDS: HelpField[] = [
-  { name: 'Account / Contact', text: 'Who the goods go to: an account with a contact person, or a contact on their own.' },
-  { name: 'Contact person', text: 'The person at the account receiving the goods. Choose the account first.' },
-  { name: 'Challan type', text: 'The GST Rule 55 purpose: Supply against order, Job work, Supply on approval, Material return or Other. Printed on the challan.' },
-  { name: 'Against sales order', text: 'Links the challan to an open sales order so dispatched quantities are counted on it. Choose None for goods not on an order.' },
+  {
+    name: 'Account / Contact',
+    text: 'Who the goods go to: an account with a contact person, or a contact on their own.',
+  },
+  {
+    name: 'Contact person',
+    text: 'The person at the account receiving the goods. Choose the account first.',
+  },
+  {
+    name: 'Challan type',
+    text: 'The GST Rule 55 purpose: Supply against order, Job work, Supply on approval, Material return or Other. Printed on the challan.',
+  },
+  {
+    name: 'Against sales order',
+    text: 'Links the challan to an open sales order so dispatched quantities are counted on it. Choose None for goods not on an order.',
+  },
   { name: 'Challan date', text: 'The date printed on the challan.' },
-  { name: 'Shipping / Site address', text: 'Where the goods are delivered. Pick one of the account’s addresses, or Billing address.' },
+  {
+    name: 'Shipping / Site address',
+    text: 'Where the goods are delivered. Pick one of the account’s addresses, or Billing address.',
+  },
   { name: 'Billing address', text: 'The customer’s billing address, filled in from the account.' },
-  { name: 'Dispatch from', text: 'Optional: the warehouse the goods leave from. Not tracked means stock is not moved.' },
-  { name: 'Transporter / Vehicle no. / LR / docket no.', text: 'Transport details, if already known. You can also add them later when you dispatch.' },
-  { name: 'E-way bill no.', text: 'The 12-digit GST e-Way Bill number, if one has been generated.' },
-  { name: 'Item name', text: 'Search the catalogue and pick an item: item number, description, HSN and unit fill in.' },
+  {
+    name: 'Dispatch from',
+    text: 'Optional: the warehouse the goods leave from. Not tracked means stock is not moved.',
+  },
+  {
+    name: 'Transporter / Vehicle no. / LR / docket no.',
+    text: 'Transport details, if already known. You can also add them later when you dispatch.',
+  },
+  {
+    name: 'E-way bill no.',
+    text: 'The 12-digit GST e-Way Bill number, if one has been generated.',
+  },
+  {
+    name: 'Item name',
+    text: 'Search the catalogue and pick an item: item number, description, HSN and unit fill in.',
+  },
   { name: 'HSN', text: 'HSN code of the goods, printed on the challan.' },
   { name: 'Qty / Unit', text: 'How much is sent and its unit of measure.' },
   { name: '+ Add item', text: 'Adds another item row.' },
-  { name: 'Remarks', text: 'Printed on the challan, e.g. “Sent for job work, to be returned within 180 days”.' },
+  {
+    name: 'Remarks',
+    text: 'Printed on the challan, e.g. “Sent for job work, to be returned within 180 days”.',
+  },
   { name: 'Save', text: 'Saves the challan as a draft and opens its page, ready to dispatch.' },
 ];
 
@@ -53,22 +116,45 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Click Advance → to move it to the next stage.',
       'Use Pipelines to switch to, or set up, a different sales process.',
     ],
-    tips: ['If you only see your own enquiries, your role lacks the right to view the whole team’s.'],
+    tips: [
+      'If you only see your own enquiries, your role lacks the right to view the whole team’s.',
+    ],
     fields: [
-      { name: 'Pipeline', text: 'Which sales process the board shows. Each pipeline has its own stages.' },
+      {
+        name: 'Pipeline',
+        text: 'Which sales process the board shows. Each pipeline has its own stages.',
+      },
       { name: 'Pipelines', text: 'Opens the page where pipelines and their stages are set up.' },
-      { name: 'New enquiry', text: 'Opens the form to add an enquiry; it starts in the first stage.' },
-      { name: 'Total In Play', text: 'Estimated value of all open enquiries on this pipeline, in ₹.' },
-      { name: 'Hot Leads', text: 'How many enquiries on the board the lead score rates 🔥 Hot (most likely to close); Warm and Cold are shown on each card.' },
+      {
+        name: 'New enquiry',
+        text: 'Opens the form to add an enquiry; it starts in the first stage.',
+      },
+      {
+        name: 'Total In Play',
+        text: 'Estimated value of all open enquiries on this pipeline, in ₹.',
+      },
+      {
+        name: 'Hot Leads',
+        text: 'How many enquiries on the board the lead score rates 🔥 Hot (most likely to close); Warm and Cold are shown on each card.',
+      },
       { name: 'Average Deal Size', text: 'Average estimated value per qualified enquiry.' },
-      { name: 'Current Pipeline', text: 'The board: one column per stage, with a card per enquiry.' },
+      {
+        name: 'Current Pipeline',
+        text: 'The board: one column per stage, with a card per enquiry.',
+      },
       { name: 'Card owner (👤)', text: 'The salesperson who owns the enquiry.' },
-      { name: 'Days in stage (⏱️)', text: 'How long the enquiry has sat in its stage. Turns amber after 10 days.' },
+      {
+        name: 'Days in stage (⏱️)',
+        text: 'How long the enquiry has sat in its stage. Turns amber after 10 days.',
+      },
       { name: 'Advance →', text: 'Moves the enquiry to the next stage, named on the button.' },
       { name: 'Contact', text: 'In the quick-add dialog: the customer the enquiry is for.' },
       { name: 'Title', text: 'Short name for the deal, e.g. “VFD retrofit — packing line”.' },
       { name: 'Requirement', text: 'What the customer needs, in their words or yours.' },
-      { name: 'Est. value (₹)', text: 'Optional estimated deal value; it feeds the board totals and the forecast.' },
+      {
+        name: 'Est. value (₹)',
+        text: 'Optional estimated deal value; it feeds the board totals and the forecast.',
+      },
       { name: 'Source', text: 'Where the enquiry came from, used in lead-source reports.' },
     ],
   },
@@ -86,12 +172,30 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Click Create Enquiry to place the deal in the first stage of the pipeline.',
     ],
     fields: [
-      { name: 'Customer Contact', text: 'Search your directory by name or company. If they aren’t there yet, add them right below. Required.' },
-      { name: 'Target Sales Pipeline', text: 'The pipeline whose stages and win chances this enquiry follows.' },
-      { name: 'Enquiry Title', text: 'Brief reference for the deal, e.g. “VFD retrofit — packing line 2”. Required.' },
-      { name: 'Customer Requirement & Specifications', text: 'Optional technical scope: ratings, application, delivery schedule, pain points.' },
-      { name: 'Estimated Value (₹)', text: 'Expected order value in rupees. Counted in the board totals and the forecast.' },
-      { name: 'Project', text: 'Optional: the plant or line project this enquiry is one bidder’s part of. None if it stands alone.' },
+      {
+        name: 'Customer Contact',
+        text: 'Search your directory by name or company. If they aren’t there yet, add them right below. Required.',
+      },
+      {
+        name: 'Target Sales Pipeline',
+        text: 'The pipeline whose stages and win chances this enquiry follows.',
+      },
+      {
+        name: 'Enquiry Title',
+        text: 'Brief reference for the deal, e.g. “VFD retrofit — packing line 2”. Required.',
+      },
+      {
+        name: 'Customer Requirement & Specifications',
+        text: 'Optional technical scope: ratings, application, delivery schedule, pain points.',
+      },
+      {
+        name: 'Estimated Value (₹)',
+        text: 'Expected order value in rupees. Counted in the board totals and the forecast.',
+      },
+      {
+        name: 'Project',
+        text: 'Optional: the plant or line project this enquiry is one bidder’s part of. None if it stands alone.',
+      },
       { name: 'Lead Source', text: 'Where the enquiry came from, for lead-source reports.' },
       { name: 'Cancel', text: 'Goes back without saving.' },
       { name: 'Create Enquiry', text: 'Saves the enquiry in the pipeline’s first stage.' },
@@ -109,20 +213,40 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Map each stage to the built-in stage it is closest to.',
       'Click Make default for the pipeline new enquiries should go into.',
     ],
-    tips: ['Deleting a pipeline or stage that still has enquiries asks you where to move them first.'],
+    tips: [
+      'Deleting a pipeline or stage that still has enquiries asks you where to move them first.',
+    ],
     fields: [
-      { name: 'New pipeline', text: 'Creates a pipeline. Give it a name and start from the standard seven stages or a copy of another pipeline.' },
+      {
+        name: 'New pipeline',
+        text: 'Creates a pipeline. Give it a name and start from the standard seven stages or a copy of another pipeline.',
+      },
       { name: 'Default', text: 'Marks the pipeline new enquiries go into when none is chosen.' },
       { name: 'Rename', text: 'Changes the pipeline’s name.' },
       { name: 'Make default', text: 'Makes this pipeline the default.' },
-      { name: 'Delete', text: 'Removes the pipeline or stage. If it holds enquiries, choose where they move; each lands in the matching stage.' },
+      {
+        name: 'Delete',
+        text: 'Removes the pipeline or stage. If it holds enquiries, choose where they move; each lands in the matching stage.',
+      },
       { name: 'Stage name', text: 'What the stage is called on the board.' },
-      { name: 'counts as', text: 'The built-in stage this one is treated as by scoring, reports, CRM sync and automations.' },
+      {
+        name: 'counts as',
+        text: 'The built-in stage this one is treated as by scoring, reports, CRM sync and automations.',
+      },
       { name: 'Built in', text: 'A stage that can’t be removed, such as Won and Lost.' },
-      { name: '↑ ↓ (Move earlier / later)', text: 'Reorders the stage. Won and Lost always stay last.' },
+      {
+        name: '↑ ↓ (Move earlier / later)',
+        text: 'Reorders the stage. Won and Lost always stay last.',
+      },
       { name: 'Add stage', text: 'Adds a stage after the last open stage.' },
-      { name: 'Move enquiries to', text: 'When deleting, the pipeline or stage the enquiries in it are moved to.' },
-      { name: 'Start from', text: 'For a new pipeline: the standard seven stages, or a copy of an existing pipeline.' },
+      {
+        name: 'Move enquiries to',
+        text: 'When deleting, the pipeline or stage the enquiries in it are moved to.',
+      },
+      {
+        name: 'Start from',
+        text: 'For a new pipeline: the standard seven stages, or a copy of an existing pipeline.',
+      },
     ],
   },
   forecast: {
@@ -137,28 +261,57 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Fix deals listed with no close date, or a date that has passed. They are not counted.',
       'Use Set quotas and Assumptions to adjust targets and stage chances. Save today’s forecast keeps a record.',
     ],
-    tips: ['Deals with no sent quotation and no estimate add nothing to the forecast: send a quote or add an estimate.'],
+    tips: [
+      'Deals with no sent quotation and no estimate add nothing to the forecast: send a quote or add an estimate.',
+    ],
     fields: [
       { name: 'Pipeline', text: 'Forecast one pipeline or All pipelines.' },
       { name: 'Month / Quarter', text: 'The length of the period being forecast.' },
       { name: '← → (Previous / Next period)', text: 'Moves to the period before or after.' },
       { name: 'This period', text: 'Jumps back to the current month or quarter.' },
-      { name: 'Target', text: 'The quota for the period. A quarter with no quota of its own uses the sum of its months.' },
+      {
+        name: 'Target',
+        text: 'The quota for the period. A quarter with no quota of its own uses the sum of its months.',
+      },
       { name: 'Closed', text: 'Value of deals already won in the period.' },
-      { name: 'Expected', text: 'Won value plus each open deal due in the period, weighted by its stage’s chance of winning.' },
+      {
+        name: 'Expected',
+        text: 'Won value plus each open deal due in the period, weighted by its stage’s chance of winning.',
+      },
       { name: 'Commit', text: 'What is won plus deals in Negotiation.' },
       { name: 'Best case', text: 'Everything scheduled for the period landing.' },
       { name: 'Still to find', text: 'How much more is needed to reach the target.' },
       { name: 'Target Attainment Progress', text: 'Share of the target already closed.' },
-      { name: 'Slipped / no close date / no value', text: 'Open deals not counted in any period until their date or value is fixed.' },
+      {
+        name: 'Slipped / no close date / no value',
+        text: 'Open deals not counted in any period until their date or value is fixed.',
+      },
       { name: 'By person', text: 'Each owner’s target, closed, projected value and deal count.' },
-      { name: 'Deals due this period', text: 'Each deal with its stage, due date, value, chance and weighted value.' },
-      { name: 'How likely each stage is to win', text: 'Your setting, the chance actually used and what it is based on (closed deals in the last 12 months, if learning is on).' },
-      { name: 'How this forecast has moved', text: 'Daily snapshots of expected and closed over the period, against what was actually won.' },
+      {
+        name: 'Deals due this period',
+        text: 'Each deal with its stage, due date, value, chance and weighted value.',
+      },
+      {
+        name: 'How likely each stage is to win',
+        text: 'Your setting, the chance actually used and what it is based on (closed deals in the last 12 months, if learning is on).',
+      },
+      {
+        name: 'How this forecast has moved',
+        text: 'Daily snapshots of expected and closed over the period, against what was actually won.',
+      },
       { name: 'Save today’s forecast', text: 'Saves a snapshot now. One is also saved each day.' },
-      { name: 'Set quotas', text: 'Targets in rupees per person for the period. Leave blank for none.' },
-      { name: 'Assumptions', text: 'Financial year start, stage chances per pipeline, and whether chances learn from closed deals. A later stage can’t be lower than an earlier one.' },
-      { name: 'Use the default chances for this pipeline', text: 'Drops this pipeline’s own chances and goes back to the shared default.' },
+      {
+        name: 'Set quotas',
+        text: 'Targets in rupees per person for the period. Leave blank for none.',
+      },
+      {
+        name: 'Assumptions',
+        text: 'Financial year start, stage chances per pipeline, and whether chances learn from closed deals. A later stage can’t be lower than an earlier one.',
+      },
+      {
+        name: 'Use the default chances for this pipeline',
+        text: 'Drops this pipeline’s own chances and goes back to the shared default.',
+      },
     ],
   },
   quotations: {
@@ -174,27 +327,63 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Mark each one Won or Lost. Lost needs a reason.',
     ],
     fields: [
-      { name: 'Cross-references', text: 'Opens the list of other makes’ part numbers mapped to your items.' },
+      {
+        name: 'Cross-references',
+        text: 'Opens the list of other makes’ part numbers mapped to your items.',
+      },
       { name: 'File imports', text: 'Opens every customer file read into a draft quotation.' },
-      { name: 'Quote from a file', text: 'Reads a customer’s BOQ, RFQ or parts list into a draft quotation.' },
-      { name: 'New quotation', text: 'Opens the quotation page to quote an enquiry or a customer directly.' },
+      {
+        name: 'Quote from a file',
+        text: 'Reads a customer’s BOQ, RFQ or parts list into a draft quotation.',
+      },
+      {
+        name: 'New quotation',
+        text: 'Opens the quotation page to quote an enquiry or a customer directly.',
+      },
       { name: 'Reference', text: 'The quotation number, with its revision (rev) once re-issued.' },
-      { name: 'State', text: 'Draft, Issued, Won, Lost or Expired, plus a signature status chip when one was requested.' },
+      {
+        name: 'State',
+        text: 'Draft, Issued, Won, Lost or Expired, plus a signature status chip when one was requested.',
+      },
       { name: 'GST', text: 'Total GST on the quotation.' },
       { name: 'Total', text: 'Grand total including GST.' },
       { name: 'Issued', text: 'When it was last issued to the customer.' },
-      { name: 'Valid until', text: 'The date the offer lapses; after it the quotation is Expired.' },
+      {
+        name: 'Valid until',
+        text: 'The date the offer lapses; after it the quotation is Expired.',
+      },
       { name: 'Follow-up', text: 'When the next follow-up is due; “due now” is highlighted.' },
-      { name: 'Edit / View quotation', text: 'Opens the quotation. Won, lost and expired ones open read-only.' },
-      { name: 'Digital signature', text: 'Sends the customer a link to read and sign the quotation. Signing marks it won.' },
+      {
+        name: 'Edit / View quotation',
+        text: 'Opens the quotation. Won, lost and expired ones open read-only.',
+      },
+      {
+        name: 'Digital signature',
+        text: 'Sends the customer a link to read and sign the quotation. Signing marks it won.',
+      },
       { name: 'Download PDF', text: 'Downloads the quotation PDF.' },
-      { name: 'Mark as won', text: 'Records that the customer accepted. The enquiry moves to Won.' },
+      {
+        name: 'Mark as won',
+        text: 'Records that the customer accepted. The enquiry moves to Won.',
+      },
       { name: 'Mark as lost', text: 'Records the loss. A reason is required and feeds Analytics.' },
       { name: 'Delete quotation', text: 'Removes a quotation, after you confirm.' },
-      { name: 'Who signs (signature)', text: 'The name, WhatsApp number and email of the person signing.' },
-      { name: 'Link works for (days)', text: 'How long the signing link stays valid. Changing the quotation afterwards stops it working.' },
-      { name: 'Send it for me', text: 'Email the link, and/or send it on WhatsApp with an approved template (name, reference, link). Optionally attach the PDF and ask for a one-time email code.' },
-      { name: 'Requests on this quotation', text: 'Earlier signature requests: signed, declined, withdrawn or expired. Withdraw cancels an open link.' },
+      {
+        name: 'Who signs (signature)',
+        text: 'The name, WhatsApp number and email of the person signing.',
+      },
+      {
+        name: 'Link works for (days)',
+        text: 'How long the signing link stays valid. Changing the quotation afterwards stops it working.',
+      },
+      {
+        name: 'Send it for me',
+        text: 'Email the link, and/or send it on WhatsApp with an approved template (name, reference, link). Optionally attach the PDF and ask for a one-time email code.',
+      },
+      {
+        name: 'Requests on this quotation',
+        text: 'Earlier signature requests: signed, declined, withdrawn or expired. Withdraw cancels an open link.',
+      },
     ],
   },
   'quotations/new': {
@@ -209,30 +398,74 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Check quantities, prices, discounts and GST, then the totals.',
       'To issue: set Valid for, tick WhatsApp and/or Email, tick who at the account gets it (add other addresses if needed), then click Save and issue.',
     ],
-    tips: ['A manual quotation opens an enquiry for the customer, so follow-ups and won/lost still work.'],
+    tips: [
+      'A manual quotation opens an enquiry for the customer, so follow-ups and won/lost still work.',
+    ],
     fields: [
-      { name: 'Against an enquiry / Manual quotation', text: 'Quote an open enquiry on the pipeline, or a customer directly with no enquiry yet.' },
+      {
+        name: 'Against an enquiry / Manual quotation',
+        text: 'Quote an open enquiry on the pipeline, or a customer directly with no enquiry yet.',
+      },
       { name: 'Enquiry', text: 'The open enquiry the quotation answers.' },
-      { name: 'Contact / Account', text: 'For a manual quotation: a single contact, or an account and the person there it is addressed to.' },
-      { name: 'What it is for', text: 'Title of the enquiry opened behind a manual quotation, e.g. “Walk-in: panel spares”.' },
-      { name: 'Price list', text: 'Which price list prices the parts. Best fit for this customer picks it for you.' },
-      { name: 'Add a part from the catalogue', text: 'Search by part number or name and pick it to add a priced line.' },
+      {
+        name: 'Contact / Account',
+        text: 'For a manual quotation: a single contact, or an account and the person there it is addressed to.',
+      },
+      {
+        name: 'What it is for',
+        text: 'Title of the enquiry opened behind a manual quotation, e.g. “Walk-in: panel spares”.',
+      },
+      {
+        name: 'Price list',
+        text: 'Which price list prices the parts. Best fit for this customer picks it for you.',
+      },
+      {
+        name: 'Add a part from the catalogue',
+        text: 'Search by part number or name and pick it to add a priced line.',
+      },
       { name: 'Add a line by hand', text: 'Adds an empty line for anything not in the catalogue.' },
       { name: 'Part number / Description', text: 'What is quoted. Printed on the PDF.' },
-      { name: 'Qty / Unit', text: 'Quantity and unit. A warning shows if it is under the part’s minimum order.' },
-      { name: 'Price ₹', text: 'Unit price in rupees. Changing it stops using the list price; “use list price” puts it back.' },
+      {
+        name: 'Qty / Unit',
+        text: 'Quantity and unit. A warning shows if it is under the part’s minimum order.',
+      },
+      {
+        name: 'Price ₹',
+        text: 'Unit price in rupees. Changing it stops using the list price; “use list price” puts it back.',
+      },
       { name: 'Disc %', text: 'Discount on the line, as a percentage.' },
       { name: 'GST %', text: 'GST rate for the line.' },
       { name: 'Line total', text: 'Quantity × price less discount, before GST.' },
-      { name: 'Margin', text: 'Shown under a priced line: margin on the normal buy price and with the OEM’s support.' },
-      { name: 'GST % for lines without their own rate', text: 'The rate applied to lines with no GST % of their own.' },
+      {
+        name: 'Margin',
+        text: 'Shown under a priced line: margin on the normal buy price and with the OEM’s support.',
+      },
+      {
+        name: 'GST % for lines without their own rate',
+        text: 'The rate applied to lines with no GST % of their own.',
+      },
       { name: 'Subtotal · GST · Total', text: 'The quotation totals, worked out as you type.' },
       { name: 'Valid for (days)', text: 'How long the offer stands after issue.' },
-      { name: 'Send the PDF on WhatsApp', text: 'Sends the PDF on WhatsApp. Inside the 24-hour window the PDF itself goes; otherwise an approved template is used.' },
-      { name: 'Email the PDF', text: 'Emails it with the “Quotation issued” template and the PDF attached.' },
-      { name: 'Send to / Also email', text: 'Tick the people at the account who get it, and add other addresses separated by commas.' },
-      { name: 'Template if their 24-hour window is closed', text: 'The approved WhatsApp template used outside the window. Automatic uses “quotation_ready”.' },
-      { name: 'Save draft / Save and issue', text: 'Save keeps a draft. Save and issue makes the PDF final, sends it and starts the follow-ups.' },
+      {
+        name: 'Send the PDF on WhatsApp',
+        text: 'Sends the PDF on WhatsApp. Inside the 24-hour window the PDF itself goes; otherwise an approved template is used.',
+      },
+      {
+        name: 'Email the PDF',
+        text: 'Emails it with the “Quotation issued” template and the PDF attached.',
+      },
+      {
+        name: 'Send to / Also email',
+        text: 'Tick the people at the account who get it, and add other addresses separated by commas.',
+      },
+      {
+        name: 'Template if their 24-hour window is closed',
+        text: 'The approved WhatsApp template used outside the window. Automatic uses “quotation_ready”.',
+      },
+      {
+        name: 'Save draft / Save and issue',
+        text: 'Save keeps a draft. Save and issue makes the PDF final, sends it and starts the follow-ups.',
+      },
     ],
   },
   'quotations/:id/edit': {
@@ -253,17 +486,38 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
     fields: [
       { name: 'rev', text: 'The current revision number. Each issue adds one.' },
       { name: 'Price list', text: 'The price list used for list-priced lines.' },
-      { name: 'Line items', text: 'Part number, description, qty, unit, price, discount, GST % and line total for each line. × removes a line.' },
-      { name: 'Add a part from the catalogue / Add a line by hand', text: 'Adds a priced catalogue line, or an empty one to fill in.' },
-      { name: 'Prices out of date?', text: 'Checks the saved list-priced lines against today’s price list. Lines priced by hand are left alone. Save your changes first.' },
-      { name: 'Reprice preview', text: 'Each part’s price now and what it would be, with the new subtotal.' },
+      {
+        name: 'Line items',
+        text: 'Part number, description, qty, unit, price, discount, GST % and line total for each line. × removes a line.',
+      },
+      {
+        name: 'Add a part from the catalogue / Add a line by hand',
+        text: 'Adds a priced catalogue line, or an empty one to fill in.',
+      },
+      {
+        name: 'Prices out of date?',
+        text: 'Checks the saved list-priced lines against today’s price list. Lines priced by hand are left alone. Save your changes first.',
+      },
+      {
+        name: 'Reprice preview',
+        text: 'Each part’s price now and what it would be, with the new subtotal.',
+      },
       { name: 'Apply new prices', text: 'Updates the lines to today’s prices.' },
       { name: 'Subtotal · GST · Total', text: 'The quotation totals.' },
       { name: 'Valid for (days)', text: 'How long the new revision stands after it is issued.' },
-      { name: 'Send the PDF on WhatsApp / Email the PDF', text: 'How the new revision is sent when you click Save and issue.' },
-      { name: 'Send to / Also email', text: 'Who at the account receives it, plus any other addresses.' },
+      {
+        name: 'Send the PDF on WhatsApp / Email the PDF',
+        text: 'How the new revision is sent when you click Save and issue.',
+      },
+      {
+        name: 'Send to / Also email',
+        text: 'Who at the account receives it, plus any other addresses.',
+      },
       { name: 'Save changes', text: 'Saves without sending anything to the customer.' },
-      { name: 'Save and issue', text: 'Saves, makes the new revision’s PDF final, sends it and restarts the follow-ups.' },
+      {
+        name: 'Save and issue',
+        text: 'Saves, makes the new revision’s PDF final, sends it and restarts the follow-ups.',
+      },
     ],
   },
   'quotations/import': {
@@ -282,8 +536,14 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Started from an enquiry, the quotation goes on that enquiry; otherwise one is opened for the customer.',
     ],
     fields: [
-      { name: 'Customer', text: 'Who the quotation is for. Its price list prices the matched lines.' },
-      { name: 'Files to read', text: 'Drop files or click to choose: Excel (.xlsx, .xls), CSV, PDF or photos, 10 MB each.' },
+      {
+        name: 'Customer',
+        text: 'Who the quotation is for. Its price list prices the matched lines.',
+      },
+      {
+        name: 'Files to read',
+        text: 'Drop files or click to choose: Excel (.xlsx, .xls), CSV, PDF or photos, 10 MB each.',
+      },
       { name: 'Remove', text: 'Takes a file off the list before reading.' },
       { name: 'Read files', text: 'Starts reading in the background and opens the review page.' },
       { name: 'Cancel', text: 'Goes back without starting an import.' },
@@ -307,24 +567,60 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Export exceptions gives an Excel file of the lines not found, to ask the OEM.',
     ],
     fields: [
-      { name: 'All imports', text: 'Back to the list of file imports. Reading carries on if you leave.' },
-      { name: 'Export exceptions', text: 'Downloads an Excel file of the lines not found or only weakly suggested.' },
+      {
+        name: 'All imports',
+        text: 'Back to the list of file imports. Reading carries on if you leave.',
+      },
+      {
+        name: 'Export exceptions',
+        text: 'Downloads an Excel file of the lines not found or only weakly suggested.',
+      },
       { name: 'Discard', text: 'Abandons the import. No quotation is made.' },
-      { name: 'Which column is which?', text: 'For a sheet: pick the heading row, say what each column holds or Ignore it, and leave out sheets that aren’t part of the BOQ.' },
-      { name: 'Remember these columns', text: 'Reuses this column layout for sheets with the same headings.' },
-      { name: 'Let AI read this file instead', text: 'Skips the column map and has AI read the sheet.' },
+      {
+        name: 'Which column is which?',
+        text: 'For a sheet: pick the heading row, say what each column holds or Ignore it, and leave out sheets that aren’t part of the BOQ.',
+      },
+      {
+        name: 'Remember these columns',
+        text: 'Reuses this column layout for sheets with the same headings.',
+      },
+      {
+        name: 'Let AI read this file instead',
+        text: 'Skips the column map and has AI read the sheet.',
+      },
       { name: 'Read again', text: 'Reads the files again from the start.' },
-      { name: 'Needs checking · Not found · All', text: 'Filters the lines by what still needs a decision.' },
+      {
+        name: 'Needs checking · Not found · All',
+        text: 'Filters the lines by what still needs a decision.',
+      },
       { name: 'Accept every suggestion', text: 'Accepts all suggested matches in one go.' },
-      { name: '# / As written', text: 'The line number and the text exactly as in the customer’s file.' },
+      {
+        name: '# / As written',
+        text: 'The line number and the text exactly as in the customer’s file.',
+      },
       { name: 'Qty', text: 'Quantity read from the file. Correct it here if it was misread.' },
       { name: 'Our item', text: 'The catalogue item the line is quoted as.' },
-      { name: 'Match', text: 'How it matched, e.g. exact part number, cross-reference or by rating. Hover for the reason.' },
+      {
+        name: 'Match',
+        text: 'How it matched, e.g. exact part number, cross-reference or by rating. Hover for the reason.',
+      },
       { name: 'Price', text: 'The price for this customer, before GST.' },
-      { name: 'Accept / Change / Price / Skip / Undo', text: 'Take the suggestion, pick another item, quote the line as written at a price you type, leave it out, or undo the decision.' },
-      { name: 'Remember: quote this line as the chosen item next time', text: 'Teaches a cross-reference from your change; a manager approves it.' },
-      { name: 'Unit price, ₹ before GST', text: 'The price for a line priced by hand. Save price keeps it.' },
-      { name: 'Create draft quotation', text: 'Makes the draft once every line is decided, and opens it in the quote editor.' },
+      {
+        name: 'Accept / Change / Price / Skip / Undo',
+        text: 'Take the suggestion, pick another item, quote the line as written at a price you type, leave it out, or undo the decision.',
+      },
+      {
+        name: 'Remember: quote this line as the chosen item next time',
+        text: 'Teaches a cross-reference from your change; a manager approves it.',
+      },
+      {
+        name: 'Unit price, ₹ before GST',
+        text: 'The price for a line priced by hand. Save price keeps it.',
+      },
+      {
+        name: 'Create draft quotation',
+        text: 'Makes the draft once every line is decided, and opens it in the quote editor.',
+      },
       { name: 'Open the quotation', text: 'Shown once a draft has been made from this import.' },
     ],
   },
@@ -338,7 +634,10 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Click Quote from a file to read a new customer file.',
     ],
     fields: [
-      { name: 'Quotations / Cross-references', text: 'Go to the quotation list, or to the cross-reference list.' },
+      {
+        name: 'Quotations / Cross-references',
+        text: 'Go to the quotation list, or to the cross-reference list.',
+      },
       { name: 'Quote from a file', text: 'Starts a new import.' },
       { name: 'Import', text: 'The import; click to open its review page.' },
       { name: 'Customer', text: 'Who the files came from.' },
@@ -347,7 +646,10 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'Files', text: 'How many files were read.' },
       { name: 'From', text: 'Where it started: this page or a file in the Inbox.' },
       { name: 'Created', text: 'When the import was started.' },
-      { name: 'Quotation / Open quotation', text: 'The draft quotation made from the import, if any.' },
+      {
+        name: 'Quotation / Open quotation',
+        text: 'The draft quotation made from the import, if any.',
+      },
     ],
   },
   'quotations/cross-references': {
@@ -365,20 +667,38 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
     ],
     fields: [
       { name: 'CSV template', text: 'Downloads a blank CSV with the right columns.' },
-      { name: 'Import CSV', text: 'Adds every row of a filled-in CSV. Rows that can’t be used are listed with the reason.' },
+      {
+        name: 'Import CSV',
+        text: 'Adds every row of a filled-in CSV. Rows that can’t be used are listed with the reason.',
+      },
       { name: 'Other make', text: 'The other manufacturer, e.g. Siemens.' },
-      { name: 'Their part number', text: 'The part number, or the customer’s wording, that appears in tenders.' },
+      {
+        name: 'Their part number',
+        text: 'The part number, or the customer’s wording, that appears in tenders.',
+      },
       { name: 'Our part number', text: 'Your catalogue item quoted for it.' },
-      { name: 'Relation', text: 'Equivalent (a straight swap), Functional (does the same job) or Upgrade (better). Functional and Upgrade lines are always checked by a person.' },
+      {
+        name: 'Relation',
+        text: 'Equivalent (a straight swap), Functional (does the same job) or Upgrade (better). Functional and Upgrade lines are always checked by a person.',
+      },
       { name: 'Note', text: 'Anything to know, e.g. “needs a separate braking resistor”.' },
       { name: 'Add / Save', text: 'Adds the cross-reference, or saves the one being edited.' },
-      { name: 'All / Awaiting approval', text: 'Shows every cross-reference, or only learned ones waiting for a manager.' },
+      {
+        name: 'All / Awaiting approval',
+        text: 'Shows every cross-reference, or only learned ones waiting for a manager.',
+      },
       { name: 'Approve all shown', text: 'Approves every learned cross-reference in the list.' },
       { name: 'Search', text: 'Finds by part number, make or note.' },
-      { name: 'From', text: 'Where it came from: imported, added by hand or learned from a correction.' },
+      {
+        name: 'From',
+        text: 'Where it came from: imported, added by hand or learned from a correction.',
+      },
       { name: 'Used', text: 'How many times it has matched a line.' },
       { name: 'Status', text: 'Approved, or Awaiting approval.' },
-      { name: 'Approve / Edit / Delete', text: 'Row actions to approve, change or remove a cross-reference.' },
+      {
+        name: 'Approve / Edit / Delete',
+        text: 'Row actions to approve, change or remove a cross-reference.',
+      },
     ],
   },
   'pipeline/ai-negotiator': {
@@ -396,25 +716,64 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
     ],
     tips: ['The negotiator never messages the customer itself.'],
     fields: [
-      { name: 'Open · Needs you · Agreed', text: 'Negotiations waiting on the customer, ones outside your rules, and ones finished with agreement.' },
-      { name: 'Margin kept on agreed deals', text: 'Average margin on agreed deals, against your lowest allowed.' },
-      { name: 'Negotiations / Rules / Practice', text: 'The three views: live negotiations, the rules, and a safe simulation.' },
-      { name: 'Negotiations list', text: 'Each negotiation with its round and status; click one to open it.' },
-      { name: 'Quoted · Now · Discount · Margin · Payment terms', text: 'The original price, the current offer, the discount given, the margin left and agreed terms.' },
-      { name: 'Reply to send the customer', text: 'The negotiator’s answer. Copy reply puts it on the clipboard.' },
+      {
+        name: 'Open · Needs you · Agreed',
+        text: 'Negotiations waiting on the customer, ones outside your rules, and ones finished with agreement.',
+      },
+      {
+        name: 'Margin kept on agreed deals',
+        text: 'Average margin on agreed deals, against your lowest allowed.',
+      },
+      {
+        name: 'Negotiations / Rules / Practice',
+        text: 'The three views: live negotiations, the rules, and a safe simulation.',
+      },
+      {
+        name: 'Negotiations list',
+        text: 'Each negotiation with its round and status; click one to open it.',
+      },
+      {
+        name: 'Quoted · Now · Discount · Margin · Payment terms',
+        text: 'The original price, the current offer, the discount given, the margin left and agreed terms.',
+      },
+      {
+        name: 'Reply to send the customer',
+        text: 'The negotiator’s answer. Copy reply puts it on the clipboard.',
+      },
       { name: 'Conversation', text: 'Every round, with Why showing the reasoning.' },
       { name: 'What the customer said next', text: 'Type their answer to get the next reply.' },
-      { name: 'Take over', text: 'Decide yourself: make a counter-offer, accept the current price or walk away, with a reason kept in the history and a message for the customer.' },
-      { name: 'Apply to quotation', text: 'Revises the quotation to the agreed price and issues it again.' },
+      {
+        name: 'Take over',
+        text: 'Decide yourself: make a counter-offer, accept the current price or walk away, with a reason kept in the history and a message for the customer.',
+      },
+      {
+        name: 'Apply to quotation',
+        text: 'Revises the quotation to the agreed price and issues it again.',
+      },
       { name: 'Target margin (%)', text: 'Offers at or above this are accepted.' },
-      { name: 'Lowest margin you accept (%)', text: 'It never goes below this; near it, it makes a final offer.' },
+      {
+        name: 'Lowest margin you accept (%)',
+        text: 'It never goes below this; near it, it makes a final offer.',
+      },
       { name: 'Largest discount (%)', text: 'The most it gives off the quoted price.' },
       { name: 'Rounds before a final offer', text: 'How many rounds before it stops conceding.' },
       { name: 'Concession per round (%)', text: 'How much it moves each round.' },
-      { name: 'Deals above this go to you (₹)', text: 'Larger deals are never agreed without a manager.' },
-      { name: 'Approach', text: 'Whether it may drop the price for advance payment or for a larger order.' },
-      { name: 'Practice', text: 'Enter a quoted price, your cost, the kind of customer and the discount asked to see how the rules answer.' },
-      { name: 'Start a negotiation', text: 'Pick an issued quotation and type what the customer asked for: a percentage, a rupee figure or payment terms.' },
+      {
+        name: 'Deals above this go to you (₹)',
+        text: 'Larger deals are never agreed without a manager.',
+      },
+      {
+        name: 'Approach',
+        text: 'Whether it may drop the price for advance payment or for a larger order.',
+      },
+      {
+        name: 'Practice',
+        text: 'Enter a quoted price, your cost, the kind of customer and the discount asked to see how the rules answer.',
+      },
+      {
+        name: 'Start a negotiation',
+        text: 'Pick an issued quotation and type what the customer asked for: a percentage, a rupee figure or payment terms.',
+      },
     ],
   },
   'pipeline/projection-plan': {
@@ -430,26 +789,56 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Click Scenarios to see the conservative and optimistic cases.',
     ],
     fields: [
-      { name: 'Generate plan', text: 'Builds a draft from last 12 months’ invoices, grown by your rate, plus the open pipeline weighted by stage.' },
+      {
+        name: 'Generate plan',
+        text: 'Builds a draft from last 12 months’ invoices, grown by your rate, plus the open pipeline weighted by stage.',
+      },
       { name: 'New plan', text: 'Starts a plan from a yearly revenue target you type.' },
       { name: 'Activate', text: 'Makes the draft the plan in use.' },
       { name: 'Delete', text: 'Removes the plan.' },
-      { name: 'Revenue target', text: 'The year’s revenue target, with how much is invoiced so far.' },
+      {
+        name: 'Revenue target',
+        text: 'The year’s revenue target, with how much is invoiced so far.',
+      },
       { name: 'Gross margin', text: 'The target gross margin.' },
       { name: 'EBITDA target', text: 'Profit target after operating costs.' },
       { name: 'Year-end forecast', text: 'Invoiced so far plus the targets still ahead.' },
       { name: 'Sync actuals', text: 'Reads your issued sales invoices into each quarter.' },
-      { name: 'Overview: By quarter', text: 'Each quarter’s target, invoiced amount, progress and status.' },
-      { name: 'Overview: By business line', text: 'Targets and margin per business line. Invoices carry no business line, so actuals are shared in proportion to targets.' },
-      { name: 'Planning assumptions', text: 'Inputs used to generate the plan: target growth and baseline gross margin.' },
-      { name: 'Lines / Edit targets', text: 'Every quarter and business line target; Edit targets lets you change the revenue and margin of each.' },
-      { name: 'Scenarios', text: 'Conservative and Optimistic years: revenue, margin, EBITDA and working capital needed.' },
-      { name: 'All plans', text: 'Every saved plan with its year, status and when it was created.' },
+      {
+        name: 'Overview: By quarter',
+        text: 'Each quarter’s target, invoiced amount, progress and status.',
+      },
+      {
+        name: 'Overview: By business line',
+        text: 'Targets and margin per business line. Invoices carry no business line, so actuals are shared in proportion to targets.',
+      },
+      {
+        name: 'Planning assumptions',
+        text: 'Inputs used to generate the plan: target growth and baseline gross margin.',
+      },
+      {
+        name: 'Lines / Edit targets',
+        text: 'Every quarter and business line target; Edit targets lets you change the revenue and margin of each.',
+      },
+      {
+        name: 'Scenarios',
+        text: 'Conservative and Optimistic years: revenue, margin, EBITDA and working capital needed.',
+      },
+      {
+        name: 'All plans',
+        text: 'Every saved plan with its year, status and when it was created.',
+      },
       { name: 'Fiscal year', text: 'The year the plan covers.' },
       { name: 'Growth on last 12 months (%)', text: 'How much to grow last year’s invoices by.' },
       { name: 'Target gross margin (%)', text: 'The margin to plan for.' },
-      { name: 'Add the open pipeline', text: 'Adds open enquiries with an estimated value, weighted by stage.' },
-      { name: 'Name / Revenue target for the year (₹) / Notes', text: 'For a new plan: its name, yearly target and optional notes. The target is split into 4 quarters and 5 business lines.' },
+      {
+        name: 'Add the open pipeline',
+        text: 'Adds open enquiries with an estimated value, weighted by stage.',
+      },
+      {
+        name: 'Name / Revenue target for the year (₹) / Notes',
+        text: 'For a new plan: its name, yearly target and optional notes. The target is split into 4 quarters and 5 business lines.',
+      },
     ],
   },
   'sales/orders': {
@@ -465,10 +854,19 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
     ],
     fields: [
       { name: '+ New sales order', text: 'Opens the new order page.' },
-      { name: 'Export', text: 'PDF or Excel of every order matching the search, status and customer.' },
+      {
+        name: 'Export',
+        text: 'PDF or Excel of every order matching the search, status and customer.',
+      },
       { name: 'Search', text: 'Finds by order number, PO number or customer.' },
-      { name: 'Status tabs', text: 'All, Draft, Confirmed, Partially dispatched, Dispatched or Completed.' },
-      { name: 'Show all orders', text: 'Shown when the list is narrowed to one customer; clears that filter.' },
+      {
+        name: 'Status tabs',
+        text: 'All, Draft, Confirmed, Partially dispatched, Dispatched or Completed.',
+      },
+      {
+        name: 'Show all orders',
+        text: 'Shown when the list is narrowed to one customer; clears that filter.',
+      },
       { name: 'Order #', text: 'Your order number.' },
       { name: 'Customer / Account', text: 'Who the order is for.' },
       { name: 'Customer PO', text: 'The customer’s purchase order number.' },
@@ -516,20 +914,38 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
     fields: [
       { name: 'Customer', text: 'Who the order is for. Customer 360 opens their account view.' },
       { name: 'Order total', text: 'Grand total including GST.' },
-      { name: 'Order date / Expected delivery', text: 'When it was raised and when delivery is due.' },
+      {
+        name: 'Order date / Expected delivery',
+        text: 'When it was raised and when delivery is due.',
+      },
       { name: 'Customer PO / PO date', text: 'The customer’s purchase order and its date.' },
       { name: 'Payment terms / Delivery terms', text: 'Credit days and delivery basis agreed.' },
       { name: 'Billing / Shipping', text: 'The billing address and the site the goods go to.' },
-      { name: 'Notes: On the order / Internal', text: 'Printed notes, and notes only your team sees.' },
+      {
+        name: 'Notes: On the order / Internal',
+        text: 'Printed notes, and notes only your team sees.',
+      },
       { name: 'Order items', text: 'Part, HSN, quantity, unit price and total per line.' },
-      { name: 'Dispatched / Invoiced', text: 'How much of each line has gone on challans and been billed.' },
+      {
+        name: 'Dispatched / Invoiced',
+        text: 'How much of each line has gone on challans and been billed.',
+      },
       { name: 'Subtotal · GST · Discount · Grand total', text: 'The order totals.' },
-      { name: 'Confirm sales order', text: 'Confirms a draft so it can be dispatched and invoiced.' },
-      { name: 'Edit draft / Delete draft', text: 'Change or remove the order while it is still a draft.' },
+      {
+        name: 'Confirm sales order',
+        text: 'Confirms a draft so it can be dispatched and invoiced.',
+      },
+      {
+        name: 'Edit draft / Delete draft',
+        text: 'Change or remove the order while it is still a draft.',
+      },
       { name: 'Cancel order', text: 'Cancels a confirmed order, after you confirm.' },
       { name: 'Create delivery challan', text: 'Opens a new challan for this order.' },
       { name: 'Generate sales invoice', text: 'Opens a new invoice for this order.' },
-      { name: 'PDF / Excel', text: 'Downloads the printed order, or an Excel file with its lines.' },
+      {
+        name: 'PDF / Excel',
+        text: 'Downloads the printed order, or an Excel file with its lines.',
+      },
       { name: 'Back', text: 'Returns to the list or the Customer 360 you came from.' },
     ],
   },
@@ -546,18 +962,27 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
     ],
     fields: [
       { name: 'New challan', text: 'Opens the new challan page.' },
-      { name: 'Export', text: 'PDF or Excel of every challan matching the search, status and customer.' },
+      {
+        name: 'Export',
+        text: 'PDF or Excel of every challan matching the search, status and customer.',
+      },
       { name: 'Search', text: 'Finds by challan number, LR number, vehicle number or customer.' },
       { name: 'Status tabs', text: 'All, Draft, Dispatched, Delivered or Invoiced.' },
       { name: 'Show all challans', text: 'Clears a one-customer filter.' },
       { name: 'Challan #', text: 'Your challan number.' },
       { name: 'Customer', text: 'Who the goods go to.' },
       { name: 'Order Ref', text: 'The sales order it was made from, if any.' },
-      { name: 'Purpose (GST Rule 55)', text: 'Why the goods move: supply against order, job work, on approval, return or other.' },
+      {
+        name: 'Purpose (GST Rule 55)',
+        text: 'Why the goods move: supply against order, job work, on approval, return or other.',
+      },
       { name: 'Dispatch Date', text: 'When the goods left; Pending dispatch until then.' },
       { name: 'Logistics (LR & Vehicle)', text: 'Lorry receipt and vehicle number.' },
       { name: 'Status', text: 'Draft, Dispatched, Delivered or Invoiced.' },
-      { name: 'View / Dispatch / Invoice', text: 'Open the challan, dispatch it, or bill a delivered one as a GST invoice.' },
+      {
+        name: 'View / Dispatch / Invoice',
+        text: 'Open the challan, dispatch it, or bill a delivered one as a GST invoice.',
+      },
     ],
   },
   'sales/challans/new': {
@@ -577,7 +1002,10 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Correct a draft challan’s customer, purpose, addresses, transport or items before dispatch.',
       'The same form as a new challan, already filled in.',
     ],
-    steps: ['Change what needs correcting.', 'Save; the challan page opens again, ready to dispatch.'],
+    steps: [
+      'Change what needs correcting.',
+      'Save; the challan page opens again, ready to dispatch.',
+    ],
     fields: CHALLAN_FORM_FIELDS,
   },
   'sales/challans/:id': {
@@ -593,17 +1021,41 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
     ],
     fields: [
       { name: 'Customer', text: 'Who the goods go to.' },
-      { name: 'Rule 55 purpose', text: 'Why the goods move without an invoice, as printed on the challan.' },
-      { name: 'Challan date / Sales order', text: 'The challan’s date and the order it belongs to.' },
+      {
+        name: 'Rule 55 purpose',
+        text: 'Why the goods move without an invoice, as printed on the challan.',
+      },
+      {
+        name: 'Challan date / Sales order',
+        text: 'The challan’s date and the order it belongs to.',
+      },
       { name: 'Dispatched / Delivered', text: 'When the goods left and arrived.' },
-      { name: 'Transport', text: 'Transporter, vehicle number, lorry receipt (LR) and e-Way Bill.' },
-      { name: 'Site address / Remarks', text: 'Where the goods are delivered, and the printed remarks.' },
+      {
+        name: 'Transport',
+        text: 'Transporter, vehicle number, lorry receipt (LR) and e-Way Bill.',
+      },
+      {
+        name: 'Site address / Remarks',
+        text: 'Where the goods are delivered, and the printed remarks.',
+      },
       { name: 'Consigned items', text: 'Part, HSN code, quantity and unit of each item sent.' },
-      { name: 'Dispatch consignment', text: 'Opens the transport form: transporter, vehicle number, optional LR/docket and 12-digit e-Way Bill. Confirm dispatch records it.' },
+      {
+        name: 'Dispatch consignment',
+        text: 'Opens the transport form: transporter, vehicle number, optional LR/docket and 12-digit e-Way Bill. Confirm dispatch records it.',
+      },
       { name: 'Mark as delivered', text: 'Records that the goods arrived.' },
-      { name: 'Bill delivery (tax invoice)', text: 'Raises the GST invoice for the delivered goods and opens it.' },
-      { name: 'Edit challan / Cancel challan', text: 'Change a draft, or cancel the challan after you confirm.' },
-      { name: 'PDF / Excel', text: 'Downloads the printed challan, or an Excel file with its items.' },
+      {
+        name: 'Bill delivery (tax invoice)',
+        text: 'Raises the GST invoice for the delivered goods and opens it.',
+      },
+      {
+        name: 'Edit challan / Cancel challan',
+        text: 'Change a draft, or cancel the challan after you confirm.',
+      },
+      {
+        name: 'PDF / Excel',
+        text: 'Downloads the printed challan, or an Excel file with its items.',
+      },
       { name: 'Back', text: 'Returns to the list or the Customer 360 you came from.' },
     ],
   },
@@ -620,7 +1072,10 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
     ],
     fields: [
       { name: 'New sales invoice', text: 'Opens the new invoice page.' },
-      { name: 'Export', text: 'PDF or Excel of every invoice matching the search, status and customer.' },
+      {
+        name: 'Export',
+        text: 'PDF or Excel of every invoice matching the search, status and customer.',
+      },
       { name: 'Total billed', text: 'Value of the invoices shown.' },
       { name: 'Collections received', text: 'Payments recorded against them.' },
       { name: 'Outstanding balance', text: 'What customers still owe.' },
@@ -629,7 +1084,10 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'Show all invoices', text: 'Clears a one-customer filter.' },
       { name: 'Invoice #', text: 'The invoice number, given when it is issued.' },
       { name: 'Customer', text: 'Who is billed.' },
-      { name: 'Issue Date / Due Date', text: 'When it was issued and when payment is due. Overdue ones are marked.' },
+      {
+        name: 'Issue Date / Due Date',
+        text: 'When it was issued and when payment is due. Overdue ones are marked.',
+      },
       { name: 'Subtotal · GST · Grand Total', text: 'Taxable value, GST and the total.' },
       { name: 'Balance Due', text: 'What is still unpaid.' },
       { name: 'Status', text: 'Draft, Issued, Partially Paid, Paid or Cancelled.' },
@@ -645,25 +1103,60 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Check the customer and their GSTIN, the dates and the items.',
       'Save it as a draft; its page opens, where you issue it once it is checked.',
     ],
-    tips: ['The place of supply decides GST: the same state as yours gives CGST + SGST, another state gives IGST.'],
+    tips: [
+      'The place of supply decides GST: the same state as yours gives CGST + SGST, another state gives IGST.',
+    ],
     fields: [
-      { name: 'Bill to', text: 'An account and its contact person, or a contact on their own (then enter their GSTIN and addresses).' },
-      { name: 'Document', text: 'Tax invoice, Bill of supply (no GST), Credit note or Debit note.' },
-      { name: 'Against invoice', text: 'For a credit or debit note: the original invoice it corrects.' },
+      {
+        name: 'Bill to',
+        text: 'An account and its contact person, or a contact on their own (then enter their GSTIN and addresses).',
+      },
+      {
+        name: 'Document',
+        text: 'Tax invoice, Bill of supply (no GST), Credit note or Debit note.',
+      },
+      {
+        name: 'Against invoice',
+        text: 'For a credit or debit note: the original invoice it corrects.',
+      },
       { name: 'Against challan', text: 'Optional: the delivery challan being billed.' },
-      { name: 'Customer GSTIN', text: '15 characters, like 27ABCDE1234F1Z5. Printed on the invoice and used in GST returns.' },
+      {
+        name: 'Customer GSTIN',
+        text: '15 characters, like 27ABCDE1234F1Z5. Printed on the invoice and used in GST returns.',
+      },
       { name: 'Invoice date', text: 'The date printed on the invoice.' },
-      { name: 'Payment terms / Due date', text: 'Pick the credit days, or Custom date to set the due date yourself.' },
-      { name: 'Place of supply', text: 'The state the supply is made to. Decides CGST + SGST or IGST.' },
-      { name: 'Inter-state supply', text: 'Shown when the place of supply is another state: IGST is charged.' },
-      { name: 'Billing address / Shipping / site address', text: 'From the account; pick another shipping address or Same as billing.' },
-      { name: 'Item name', text: 'Search the catalogue and pick: item number, description, HSN and rate fill in.' },
+      {
+        name: 'Payment terms / Due date',
+        text: 'Pick the credit days, or Custom date to set the due date yourself.',
+      },
+      {
+        name: 'Place of supply',
+        text: 'The state the supply is made to. Decides CGST + SGST or IGST.',
+      },
+      {
+        name: 'Inter-state supply',
+        text: 'Shown when the place of supply is another state: IGST is charged.',
+      },
+      {
+        name: 'Billing address / Shipping / site address',
+        text: 'From the account; pick another shipping address or Same as billing.',
+      },
+      {
+        name: 'Item name',
+        text: 'Search the catalogue and pick: item number, description, HSN and rate fill in.',
+      },
       { name: 'Qty / Rate ₹ / Amount ₹', text: 'Quantity, unit rate and line amount before GST.' },
       { name: 'HSN / SAC', text: 'Goods or service code for the line.' },
       { name: 'Disc % / GST %', text: 'Line discount and GST rate.' },
       { name: '+ Add item', text: 'Adds another line.' },
-      { name: 'E-invoice already generated outside the app', text: 'Only for invoices registered on the GST portal or another tool: enter the IRN, e-way bill number and signed QR text. Invoices issued here get their IRN from the app.' },
-      { name: 'Notes / Terms and conditions', text: 'Printed on the invoice: bank details, delivery terms, payment and warranty terms.' },
+      {
+        name: 'E-invoice already generated outside the app',
+        text: 'Only for invoices registered on the GST portal or another tool: enter the IRN, e-way bill number and signed QR text. Invoices issued here get their IRN from the app.',
+      },
+      {
+        name: 'Notes / Terms and conditions',
+        text: 'Printed on the invoice: bank details, delivery terms, payment and warranty terms.',
+      },
       { name: 'Taxable value · GST · Total', text: 'Totals, with the IGST or CGST + SGST split.' },
       { name: 'Save', text: 'Saves a draft and opens its page, where you issue it.' },
     ],
@@ -679,19 +1172,42 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Back returns to the list, or to the Customer 360 you came from.',
       'PDF downloads the printed invoice with its GST split; Excel saves it with its lines and payments.',
     ],
-    tips: ['On a milestone invoice, retention and the advance change only what is payable now, not the taxable value or the GST.'],
+    tips: [
+      'On a milestone invoice, retention and the advance change only what is payable now, not the taxable value or the GST.',
+    ],
     fields: [
       { name: 'Billed to / GSTIN', text: 'The customer and their GSTIN.' },
-      { name: 'Invoice total / Paid / Balance due', text: 'The total, what has been received and what is left.' },
+      {
+        name: 'Invoice total / Paid / Balance due',
+        text: 'The total, what has been received and what is left.',
+      },
       { name: 'Invoice date / Due date', text: 'When issued and when payment is due.' },
-      { name: 'Sales order / Delivery challan', text: 'The order and challan the invoice was raised from.' },
-      { name: 'IRN / e-Way Bill', text: 'The e-invoice reference number and e-Way Bill, once generated.' },
+      {
+        name: 'Sales order / Delivery challan',
+        text: 'The order and challan the invoice was raised from.',
+      },
+      {
+        name: 'IRN / e-Way Bill',
+        text: 'The e-invoice reference number and e-Way Bill, once generated.',
+      },
       { name: 'Billing / Shipping / Supply', text: 'Addresses and the place of supply.' },
-      { name: 'Line items & GST', text: 'Part, HSN, qty, rate, taxable value, GST and total per line.' },
+      {
+        name: 'Line items & GST',
+        text: 'Part, HSN, qty, rate, taxable value, GST and total per line.',
+      },
       { name: 'Taxable subtotal · IGST / CGST · SGST · Total', text: 'The GST split and totals.' },
-      { name: 'Less: advance received / Less: retention / Payable now', text: 'On milestone invoices: what is deducted and what the customer pays now.' },
-      { name: 'Payments received', text: 'Each payment’s date, mode, reference, amount and remarks.' },
-      { name: 'Issue tax invoice', text: 'Issues a draft: the number is given and it can be paid.' },
+      {
+        name: 'Less: advance received / Less: retention / Payable now',
+        text: 'On milestone invoices: what is deducted and what the customer pays now.',
+      },
+      {
+        name: 'Payments received',
+        text: 'Each payment’s date, mode, reference, amount and remarks.',
+      },
+      {
+        name: 'Issue tax invoice',
+        text: 'Issues a draft: the number is given and it can be paid.',
+      },
       { name: 'Record payment', text: 'Opens the payment form.' },
       { name: 'Amount ₹', text: 'The amount received, up to the balance due.' },
       { name: 'Mode', text: 'NEFT / RTGS, UPI, Cheque, Cash or Credit/Debit Card.' },
@@ -699,7 +1215,10 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'Remarks', text: 'Optional bank ledger notes.' },
       { name: 'Confirm payment', text: 'Records the payment and reduces the balance due.' },
       { name: 'Cancel invoice', text: 'Cancels the invoice, after you confirm.' },
-      { name: 'PDF / Excel', text: 'Downloads the printed invoice, or an Excel file with lines and payments.' },
+      {
+        name: 'PDF / Excel',
+        text: 'Downloads the printed invoice, or an Excel file with lines and payments.',
+      },
     ],
   },
   renewals: {
@@ -719,17 +1238,32 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'Refresh', text: 'Checks the installed base again for AMCs coming due.' },
       { name: 'Settings', text: 'Yearly uplift, AMC item code and renewal pipeline.' },
       { name: 'Due in 30 days / Due in 90 days', text: 'How many contracts end in those windows.' },
-      { name: 'At risk · 15 days, no quote', text: 'Contracts ending within 15 days with no quote yet.' },
+      {
+        name: 'At risk · 15 days, no quote',
+        text: 'Contracts ending within 15 days with no quote yet.',
+      },
       { name: 'Renewed this quarter', text: 'Contracts renewed so far this quarter.' },
       { name: 'Ending within', text: 'Shows renewals ending within 30, 60 or 90 days.' },
       { name: 'Search renewals', text: 'Finds by machine, serial, site or customer.' },
-      { name: 'Asked for a call / Asked for a quote', text: 'Shows when the customer answered a reminder.' },
-      { name: 'Draft renewal quote', text: 'Drafts a renewal quotation from last term’s value plus your uplift.' },
+      {
+        name: 'Asked for a call / Asked for a quote',
+        text: 'Shows when the customer answered a reminder.',
+      },
+      {
+        name: 'Draft renewal quote',
+        text: 'Drafts a renewal quotation from last term’s value plus your uplift.',
+      },
       { name: 'Open quotation →', text: 'Opens the renewal quote to check and issue.' },
-      { name: 'Mark lost', text: 'Takes the renewal off the board with a reason; it counts against the renewal rate.' },
+      {
+        name: 'Mark lost',
+        text: 'Takes the renewal off the board with a reason; it counts against the renewal rate.',
+      },
       { name: 'Yearly uplift (%)', text: 'Added to last term’s value on renewal quotes.' },
       { name: 'AMC item code', text: 'The catalogue item used for the AMC line on the quote.' },
-      { name: 'Pipeline for renewal enquiries', text: 'Where renewal enquiries go; the default pipeline if none is chosen.' },
+      {
+        name: 'Pipeline for renewal enquiries',
+        text: 'Where renewal enquiries go; the default pipeline if none is chosen.',
+      },
     ],
   },
   spares: {
@@ -747,19 +1281,43 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
     ],
     fields: [
       { name: 'Check now', text: 'Runs the daily check against the installed base straight away.' },
-      { name: 'Rules', text: 'Opens the wear-part rules page; the count shows how many there are.' },
-      { name: 'Customer reminders', text: 'Opens the WhatsApp reminder settings; “· on” when switched on.' },
+      {
+        name: 'Rules',
+        text: 'Opens the wear-part rules page; the count shows how many there are.',
+      },
+      {
+        name: 'Customer reminders',
+        text: 'Opens the WhatsApp reminder settings; “· on” when switched on.',
+      },
       { name: 'Customer group', text: 'Each customer with parts coming due, and how many.' },
       { name: 'Quote', text: 'Drafts one quotation for all the customer’s due parts.' },
       { name: 'Re-order link', text: 'Sends the customer their personal spares re-order page.' },
-      { name: 'Part row', text: 'Machine, part, quantity and due date, with Reminded, Followed up, Asked for a call or Quoted shown when they apply.' },
-      { name: 'Changed today', text: 'Records the part was replaced today and restarts its clock.' },
+      {
+        name: 'Part row',
+        text: 'Machine, part, quantity and due date, with Reminded, Followed up, Asked for a call or Quoted shown when they apply.',
+      },
+      {
+        name: 'Changed today',
+        text: 'Records the part was replaced today and restarts its clock.',
+      },
       { name: 'Dismiss', text: 'Hides the part until it is next due.' },
-      { name: 'Send reminders automatically', text: 'Once a day each customer with parts due gets one message listing them.' },
-      { name: 'Approved WhatsApp template', text: 'Body values: customer name, parts due, earliest due date. Quick-reply buttons draft the quote or alert the team.' },
-      { name: 'Follow up if there’s no answer after (days)', text: 'How long to wait before following up.' },
+      {
+        name: 'Send reminders automatically',
+        text: 'Once a day each customer with parts due gets one message listing them.',
+      },
+      {
+        name: 'Approved WhatsApp template',
+        text: 'Body values: customer name, parts due, earliest due date. Quick-reply buttons draft the quote or alert the team.',
+      },
+      {
+        name: 'Follow up if there’s no answer after (days)',
+        text: 'How long to wait before following up.',
+      },
       { name: 'Follow-ups at most', text: 'How many follow-ups, up to three.' },
-      { name: 'Follow-up template', text: 'The template for follow-ups, or the same as the reminder.' },
+      {
+        name: 'Follow-up template',
+        text: 'The template for follow-ups, or the same as the reminder.',
+      },
       { name: 'Send due reminders now', text: 'Sends today’s reminders immediately.' },
     ],
   },
@@ -783,15 +1341,24 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'Part Number / Description', text: 'The wear part.' },
       { name: 'Default Qty', text: 'How many are needed per machine.' },
       { name: 'Interval (Days)', text: 'How often the part is replaced.' },
-      { name: 'Lead Time (Days)', text: 'How long it takes to get; the part shows as due this long ahead.' },
+      {
+        name: 'Lead Time (Days)',
+        text: 'How long it takes to get; the part shows as due this long ahead.',
+      },
       { name: 'Edit / Delete', text: 'Loads the rule into the form, or removes it.' },
       { name: 'Machine Make', text: 'E.g. Atlas Copco. Must match the installed base.' },
       { name: 'Machine Model (form)', text: 'E.g. GA 37 or Sinamics G120.' },
-      { name: 'Spare Part Number / Part Description', text: 'E.g. AF-2901, heavy duty air filter cartridge.' },
+      {
+        name: 'Spare Part Number / Part Description',
+        text: 'E.g. AF-2901, heavy duty air filter cartridge.',
+      },
       { name: 'Default Quantity', text: 'Quantity quoted per machine.' },
       { name: 'Replacement Interval (Days)', text: 'Days between replacements.' },
       { name: 'Procurement Lead Time (Days)', text: 'Days needed to source the part.' },
-      { name: 'Add Replacement Rule / Update Replacement Rule', text: 'Saves the new rule (Add), or the changes to the rule being edited (Update).' },
+      {
+        name: 'Add Replacement Rule / Update Replacement Rule',
+        text: 'Saves the new rule (Add), or the changes to the rule being edited (Update).',
+      },
       { name: 'Cancel Edit', text: 'Clears the form without saving.' },
     ],
   },
@@ -812,10 +1379,16 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'Send due reminders now', text: 'Sends every reminder due today straight away.' },
       { name: 'Outstanding', text: 'Total unpaid across the invoices.' },
       { name: 'Overdue', text: 'Amount and count past their due date.' },
-      { name: 'Collected by pay link this month', text: 'Paid through reminder pay links this month.' },
+      {
+        name: 'Collected by pay link this month',
+        text: 'Paid through reminder pay links this month.',
+      },
       { name: 'Invoice', text: 'The ERP invoice number.' },
       { name: 'Customer', text: 'Who owes the money.' },
-      { name: 'Due', text: 'Due date; “est.” means the ERP gave none, so invoice date plus your credit days is used.' },
+      {
+        name: 'Due',
+        text: 'Due date; “est.” means the ERP gave none, so invoice date plus your credit days is used.',
+      },
       { name: 'Outstanding (column)', text: 'Balance left on the invoice.' },
       { name: 'Reminders', text: 'How many have gone and when the last was sent.' },
       { name: 'Remind now', text: 'Sends this customer a reminder now.' },
@@ -832,10 +1405,19 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'The pay link can be ticked once a payment gateway is connected in Settings › Payments.',
     ],
     fields: [
-      { name: 'Send reminders automatically', text: 'Sends reminders 3 days before due, then 7 and 15 days overdue.' },
-      { name: 'Approved WhatsApp template', text: 'Body values in order: customer name, invoice number, amount outstanding, due date. Add a URL button ending in a variable for the pay link.' },
+      {
+        name: 'Send reminders automatically',
+        text: 'Sends reminders 3 days before due, then 7 and 15 days overdue.',
+      },
+      {
+        name: 'Approved WhatsApp template',
+        text: 'Body values in order: customer name, invoice number, amount outstanding, due date. Add a URL button ending in a variable for the pay link.',
+      },
       { name: 'Credit days', text: 'Used to work out the due date when the ERP gives none.' },
-      { name: 'Include a pay link for the amount outstanding', text: 'Adds a payment link through your connected gateway. Needs a gateway in Settings › Payments.' },
+      {
+        name: 'Include a pay link for the amount outstanding',
+        text: 'Adds a payment link through your connected gateway. Needs a gateway in Settings › Payments.',
+      },
       { name: 'Save / Cancel', text: 'Saves the settings, or leaves without saving.' },
     ],
   },
@@ -852,17 +1434,32 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Use Portal settings to set up how the portal works.',
     ],
     fields: [
-      { name: 'Refresh tracking', text: 'Reads the latest courier tracking for open shipments now.' },
+      {
+        name: 'Refresh tracking',
+        text: 'Reads the latest courier tracking for open shipments now.',
+      },
       { name: 'Portal settings', text: 'Opens the re-order portal settings.' },
-      { name: 'Send a re-order link', text: 'Sends a customer their personal re-order page on WhatsApp.' },
-      { name: 'Waiting for the customer’s approver', text: 'Requests a buyer sent that their company’s approver hasn’t passed yet: received, buyer, company, parts and value before GST.' },
+      {
+        name: 'Send a re-order link',
+        text: 'Sends a customer their personal re-order page on WhatsApp.',
+      },
+      {
+        name: 'Waiting for the customer’s approver',
+        text: 'Requests a buyer sent that their company’s approver hasn’t passed yet: received, buyer, company, parts and value before GST.',
+      },
       { name: 'Received', text: 'When the request came in.' },
       { name: 'Customer', text: 'Who sent it.' },
       { name: 'Quotation', text: 'The quotation it became.' },
       { name: 'Parts / Before GST', text: 'How many parts and their value before GST.' },
       { name: 'PO / delivery', text: 'The customer’s PO number, delivery site and note.' },
-      { name: 'Status', text: 'Where the request is; “Outside credit terms” warns the customer is over their limit.' },
-      { name: 'Delivery', text: 'Courier and docket once dispatched, with In transit, Delivered and Problem to update it.' },
+      {
+        name: 'Status',
+        text: 'Where the request is; “Outside credit terms” warns the customer is over their limit.',
+      },
+      {
+        name: 'Delivery',
+        text: 'Courier and docket once dispatched, with In transit, Delivered and Problem to update it.',
+      },
       { name: 'Dispatch', text: 'For a won request: records how it was sent.' },
     ],
   },
@@ -876,9 +1473,15 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Copy the link if it could not be sent, then Done to return to Re-orders.',
     ],
     fields: [
-      { name: 'Choose the customer', text: 'The contact who gets the link. The link is personal and expires after the days set in Portal settings.' },
+      {
+        name: 'Choose the customer',
+        text: 'The contact who gets the link. The link is personal and expires after the days set in Portal settings.',
+      },
       { name: 'Continue', text: 'Sends the link on WhatsApp.' },
-      { name: 'Re-order link', text: 'The link, to copy. The customer confirms with a code on WhatsApp before prices show.' },
+      {
+        name: 'Re-order link',
+        text: 'The link, to copy. The customer confirms with a code on WhatsApp before prices show.',
+      },
       { name: 'Send to another customer', text: 'Starts again for someone else.' },
       { name: 'Done / Cancel', text: 'Returns to Re-orders.' },
     ],
@@ -893,19 +1496,49 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Set the heading, link days, minimum order and the WhatsApp templates, then Save.',
     ],
     fields: [
-      { name: 'Portal on', text: 'Customers can open their links and send requests only while this is on.' },
-      { name: 'Send for quotation', text: 'A request becomes a draft quotation for your team to check and issue.' },
-      { name: 'Order and pay', text: 'The quotation is issued at once and paid on a Razorpay link; paying marks it won and issues the stock. Needs payments on the plan and a Razorpay account in Settings › Payments.' },
-      { name: 'Heading on the page / A line under it', text: 'What customers see at the top of their page.' },
+      {
+        name: 'Portal on',
+        text: 'Customers can open their links and send requests only while this is on.',
+      },
+      {
+        name: 'Send for quotation',
+        text: 'A request becomes a draft quotation for your team to check and issue.',
+      },
+      {
+        name: 'Order and pay',
+        text: 'The quotation is issued at once and paid on a Razorpay link; paying marks it won and issues the stock. Needs payments on the plan and a Razorpay account in Settings › Payments.',
+      },
+      {
+        name: 'Heading on the page / A line under it',
+        text: 'What customers see at the top of their page.',
+      },
       { name: 'Links work for (days)', text: 'How long each link stays valid.' },
       { name: 'Minimum order, ₹', text: 'The smallest request a customer can send.' },
       { name: '“Limited stock” below', text: 'Stock under this shows as limited.' },
-      { name: 'Show customers exact quantities', text: 'Shows “12 in stock” instead of in stock, limited or on order.' },
-      { name: 'Sign in with WhatsApp number and password', text: 'Lets customers sign in without a link, setting a password with a WhatsApp code.' },
-      { name: 'Public catalogue', text: 'Anyone can look up your parts and send an enquiry; enquiries arrive as quotation drafts, unverified.' },
-      { name: 'Show list prices in the public catalogue', text: 'Otherwise parts show “price on request”.' },
-      { name: 'Link template', text: 'Approved WhatsApp template used to send links (at most one body variable: name). None sends only inside the 24-hour window.' },
-      { name: 'Code template', text: 'Template for the sign-in code; can be the same as field sign-off.' },
+      {
+        name: 'Show customers exact quantities',
+        text: 'Shows “12 in stock” instead of in stock, limited or on order.',
+      },
+      {
+        name: 'Sign in with WhatsApp number and password',
+        text: 'Lets customers sign in without a link, setting a password with a WhatsApp code.',
+      },
+      {
+        name: 'Public catalogue',
+        text: 'Anyone can look up your parts and send an enquiry; enquiries arrive as quotation drafts, unverified.',
+      },
+      {
+        name: 'Show list prices in the public catalogue',
+        text: 'Otherwise parts show “price on request”.',
+      },
+      {
+        name: 'Link template',
+        text: 'Approved WhatsApp template used to send links (at most one body variable: name). None sends only inside the 24-hour window.',
+      },
+      {
+        name: 'Code template',
+        text: 'Template for the sign-in code; can be the same as field sign-off.',
+      },
       { name: 'Save / Cancel', text: 'Saves the settings, or leaves without saving.' },
     ],
   },
@@ -926,8 +1559,14 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'Packages', text: 'Number of packages.' },
       { name: 'Freight, ₹', text: 'Freight cost, if known.' },
       { name: 'Delivery PIN code / Weight, kg', text: 'Used to get Shiprocket rates.' },
-      { name: 'Get rates', text: 'Shows courier rates and days from Shiprocket; pick one, book it there and enter its AWB.' },
-      { name: 'Dispatch', text: 'Saves the shipment; it then shows in the Delivery column on Re-orders.' },
+      {
+        name: 'Get rates',
+        text: 'Shows courier rates and days from Shiprocket; pick one, book it there and enter its AWB.',
+      },
+      {
+        name: 'Dispatch',
+        text: 'Saves the shipment; it then shows in the Delivery column on Re-orders.',
+      },
       { name: 'Cancel', text: 'Returns without saving.' },
     ],
   },

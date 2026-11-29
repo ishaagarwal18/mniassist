@@ -24,16 +24,7 @@ export type MilestoneFilterStatus = 'all' | 'ready' | 'draft' | 'late';
 @Component({
   selector: 'ar-milestones-due-page',
   standalone: true,
-  imports: [
-    CommonModule,
-    FormsModule,
-    ArTopbar,
-    ArButton,
-    ArChip,
-    ArIcon,
-    RouterLink,
-    DatePipe,
-  ],
+  imports: [CommonModule, FormsModule, ArTopbar, ArButton, ArChip, ArIcon, RouterLink, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './milestones-due-page.html',
   styleUrl: './milestones-due-page.scss',
@@ -55,12 +46,22 @@ export class ArMilestonesDuePage {
   protected readonly selectedTrigger = signal<BillingTrigger | null>(null);
 
   protected readonly total = computed(() => this.rows().reduce((n, d) => n + d.billableInPaise, 0));
-  protected readonly readyCount = computed(() => this.rows().filter((d) => !d.draftInvoiceId).length);
-  protected readonly draftCount = computed(() => this.rows().filter((d) => !!d.draftInvoiceId).length);
+  protected readonly readyCount = computed(
+    () => this.rows().filter((d) => !d.draftInvoiceId).length,
+  );
+  protected readonly draftCount = computed(
+    () => this.rows().filter((d) => !!d.draftInvoiceId).length,
+  );
   protected readonly lateCount = computed(() => this.rows().filter((d) => d.daysReady >= 2).length);
 
   protected readonly customers = computed(() =>
-    Array.from(new Set(this.rows().map((d) => d.customerName).filter((c): c is string => !!c))).sort(),
+    Array.from(
+      new Set(
+        this.rows()
+          .map((d) => d.customerName)
+          .filter((c): c is string => !!c),
+      ),
+    ).sort(),
   );
 
   protected readonly availableTriggers = computed(() =>

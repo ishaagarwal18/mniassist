@@ -1,5 +1,8 @@
 import { routes } from '../../app.routes';
-import { CaseInsensitiveUrlSerializer, collectStaticSegments } from './case-insensitive-url-serializer';
+import {
+  CaseInsensitiveUrlSerializer,
+  collectStaticSegments,
+} from './case-insensitive-url-serializer';
 
 describe('CaseInsensitiveUrlSerializer', () => {
   const serializer = new CaseInsensitiveUrlSerializer(collectStaticSegments(routes));

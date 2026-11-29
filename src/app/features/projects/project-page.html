@@ -26,7 +26,9 @@
           <div class="pp__hero-meta">
             <span class="pp__ref" translate="no">{{ p.reference }}</span>
             <ar-chip
-              [tone]="p.outcome === Outcome.Won ? 'good' : p.outcome === Outcome.Lost ? 'bad' : 'teal'"
+              [tone]="
+                p.outcome === Outcome.Won ? 'good' : p.outcome === Outcome.Lost ? 'bad' : 'teal'
+              "
               [dot]="true"
             >
               {{ p.outcome ? OUTCOME_TEXT[p.outcome] : STAGE_TEXT[p.stage] }}
@@ -51,7 +53,9 @@
         </div>
         <div>
           <dt>Specified-in</dt>
-          <dd [class.is-good]="(p.specifiedInRate ?? 0) >= 0.5">{{ percent(p.specifiedInRate) }}</dd>
+          <dd [class.is-good]="(p.specifiedInRate ?? 0) >= 0.5">
+            {{ percent(p.specifiedInRate) }}
+          </dd>
         </div>
         <div>
           <dt>Enquiries</dt>
@@ -59,7 +63,9 @@
         </div>
         <div>
           <dt>{{ nextDate()?.label ?? 'Next date' }}</dt>
-          <dd [class.is-soon]="nextDate()?.when?.tone === 'soon'">{{ nextDate()?.when?.text ?? '—' }}</dd>
+          <dd [class.is-soon]="nextDate()?.when?.tone === 'soon'">
+            {{ nextDate()?.when?.text ?? '—' }}
+          </dd>
         </div>
       </dl>
     </section>
@@ -85,7 +91,11 @@
       @for (s of STAGES; track s; let i = $index) {
         <li [class.done]="s < p.stage" [class.now]="s === p.stage">
           @if (p.canEdit && s !== p.stage) {
-            <button type="button" [attr.aria-label]="'Move to ' + STAGE_TEXT[s]" (click)="moveTo.set(s)">
+            <button
+              type="button"
+              [attr.aria-label]="'Move to ' + STAGE_TEXT[s]"
+              (click)="moveTo.set(s)"
+            >
               <span class="pp__stage-dot">{{ s < p.stage ? '✓' : i + 1 }}</span>
               <span class="pp__stage-text">
                 <b>{{ STAGE_TEXT[s] }}</b>
@@ -106,11 +116,14 @@
     </ol>
 
     @if (moveTo() !== null) {
-      <ar-dialog [title]="'Move to ' + STAGE_TEXT[moveTo()!]" (dismiss)="busy() || moveTo.set(null)">
+      <ar-dialog
+        [title]="'Move to ' + STAGE_TEXT[moveTo()!]"
+        (dismiss)="busy() || moveTo.set(null)"
+      >
         <div class="pp__dlg">
           <p class="pp__muted">
-            From <b>{{ STAGE_TEXT[p.stage] }}</b> to <b>{{ STAGE_TEXT[moveTo()!] }}</b>. Decided by:
-            {{ STAGE_DECIDER[moveTo()!] }}.
+            From <b>{{ STAGE_TEXT[p.stage] }}</b> to <b>{{ STAGE_TEXT[moveTo()!] }}</b
+            >. Decided by: {{ STAGE_DECIDER[moveTo()!] }}.
           </p>
           @if (moveTo() === Stage.Awarded) {
             <label class="ar-field">
@@ -161,7 +174,13 @@
           </label>
         </div>
         <div dialogActions>
-          <button ar-button type="button" variant="ghost" [disabled]="busy()" (click)="moveTo.set(null)">
+          <button
+            ar-button
+            type="button"
+            variant="ghost"
+            [disabled]="busy()"
+            (click)="moveTo.set(null)"
+          >
             Cancel
           </button>
           <button
@@ -239,7 +258,9 @@
               <section class="pp__next is-empty">
                 <span class="pp__eyebrow">Next step</span>
                 <p>No next step set.</p>
-                <a class="pp__link pp__link--inline" [routerLink]="['/projects', p.id, 'edit']">Add one</a>
+                <a class="pp__link pp__link--inline" [routerLink]="['/projects', p.id, 'edit']"
+                  >Add one</a
+                >
               </section>
             }
 
@@ -283,14 +304,21 @@
 
             <ar-card heading="People">
               <div class="pp__owner">
-                <span class="pp__avatar pp__avatar--sm" aria-hidden="true">{{ initial(p.ownerName) }}</span>
-                <span><b translate="no">{{ p.ownerName }}</b> <span class="pp__muted">owner</span></span>
+                <span class="pp__avatar pp__avatar--sm" aria-hidden="true">{{
+                  initial(p.ownerName)
+                }}</span>
+                <span
+                  ><b translate="no">{{ p.ownerName }}</b>
+                  <span class="pp__muted">owner</span></span
+                >
               </div>
               @if (p.team.length) {
                 <div class="pp__team">
                   @for (t of p.team; track t.userId) {
                     <span class="pp__member" translate="no">
-                      <span class="pp__avatar pp__avatar--xs" aria-hidden="true">{{ initial(t.name) }}</span>
+                      <span class="pp__avatar pp__avatar--xs" aria-hidden="true">{{
+                        initial(t.name)
+                      }}</span>
                       {{ t.name }}
                     </span>
                   }
@@ -575,7 +603,11 @@
         </ar-card>
 
         @if (specDraft(); as d) {
-          <ar-dialog [title]="d.category" width="min(620px, calc(100vw - 32px))" (dismiss)="busy() || specDraft.set(null)">
+          <ar-dialog
+            [title]="d.category"
+            width="min(620px, calc(100vw - 32px))"
+            (dismiss)="busy() || specDraft.set(null)"
+          >
             <div class="pp__spec-form">
               <label class="ar-field">
                 <span class="ar-field__label">Status</span>

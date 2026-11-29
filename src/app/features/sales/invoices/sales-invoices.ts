@@ -85,9 +85,7 @@ export class ArSalesInvoices {
   readonly paidCount = computed(
     () => this.invoices().filter((i) => i.status === SalesInvoiceStatus.Paid).length,
   );
-  readonly overdueCount = computed(
-    () => this.invoices().filter((i) => this.isOverdue(i)).length,
-  );
+  readonly overdueCount = computed(() => this.invoices().filter((i) => this.isOverdue(i)).length);
 
   filteredInvoices = computed(() => {
     let list = this.invoices();

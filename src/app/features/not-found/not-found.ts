@@ -15,7 +15,9 @@ import { ArBrand, PUBLIC_HOME_PATH } from '../../layout/brand';
       <div class="message">
         <h1 id="not-found-title">Page not found</h1>
         <p>The page may have moved or the address may be incorrect.</p>
-        <a class="home-link" [routerLink]="publicHome">Go to the homepage <span aria-hidden="true">→</span></a>
+        <a class="home-link" [routerLink]="publicHome"
+          >Go to the homepage <span aria-hidden="true">→</span></a
+        >
       </div>
       <div class="error-code" aria-hidden="true">404</div>
     </main>

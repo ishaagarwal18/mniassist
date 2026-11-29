@@ -18,9 +18,15 @@ import { featureLabel } from '../billing/billing';
 export const UNLIMITED = 2_147_483_647;
 
 /** Every module a plan can switch on, A–Z by its readable name. */
-export const PLAN_MODULES: { value: PlanFeature; name: string; label: string }[] = Object.keys(PlanFeature)
+export const PLAN_MODULES: { value: PlanFeature; name: string; label: string }[] = Object.keys(
+  PlanFeature,
+)
   .filter((k) => Number.isNaN(Number(k)))
-  .map((k) => ({ value: PlanFeature[k as keyof typeof PlanFeature], name: k, label: featureLabel(k) }))
+  .map((k) => ({
+    value: PlanFeature[k as keyof typeof PlanFeature],
+    name: k,
+    label: featureLabel(k),
+  }))
   .sort((a, b) => a.label.localeCompare(b.label));
 
 /** The plan form as typed: rupees and counts as text, highlights one per line. */
@@ -79,14 +85,18 @@ export function planToForm(p: PlanDefinitionDto): PlanForm {
 const whole = (text: string) => (/^\d+$/.test(text.trim()) ? Number(text.trim()) : NaN);
 
 /** What is wrong with the form, or null with the input to send. */
-export function readPlanForm(f: PlanForm): { problem: string } | { input: SavePlanDefinitionInput } {
+export function readPlanForm(
+  f: PlanForm,
+): { problem: string } | { input: SavePlanDefinitionInput } {
   const name = f.name.trim();
-  if (name.length < 2 || name.length > 48) return { problem: 'Give the plan a name of 2 to 48 characters.' };
+  if (name.length < 2 || name.length > 48)
+    return { problem: 'Give the plan a name of 2 to 48 characters.' };
   const rupees = Number(f.rupees.replace(/,/g, '').trim());
   if (!Number.isFinite(rupees) || rupees < 0 || rupees > 1_00_00_000)
     return { problem: 'Enter the monthly fee in rupees (0 for a free plan).' };
   const seats = whole(f.seats);
-  if (!(seats >= 1 && seats <= 100_000)) return { problem: 'Members must be a whole number from 1.' };
+  if (!(seats >= 1 && seats <= 100_000))
+    return { problem: 'Members must be a whole number from 1.' };
   const channels = f.channelsUnlimited ? UNLIMITED : whole(f.channels);
   if (!(channels >= 1)) return { problem: 'Numbers must be a whole number from 1, or unlimited.' };
   const contacts = f.contactsUnlimited ? UNLIMITED : whole(f.contacts);
@@ -96,7 +106,8 @@ export function readPlanForm(f: PlanForm): { problem: string } | { input: SavePl
     .map((h) => h.trim())
     .filter(Boolean);
   if (highlights.length > 12) return { problem: 'Keep it to 12 selling points.' };
-  if (highlights.some((h) => h.length > 120)) return { problem: 'Each selling point can be up to 120 characters.' };
+  if (highlights.some((h) => h.length > 120))
+    return { problem: 'Each selling point can be up to 120 characters.' };
   const sortOrder = whole(f.sortOrder);
   return {
     input: {
@@ -131,12 +142,18 @@ export function readPlanForm(f: PlanForm): { problem: string } | { input: SavePl
       [subtitle]="plans().length + ' plans'"
       help="Create and edit the plans workspaces subscribe to: price, limits, the modules each switches on, and the selling points shown on Billing. Public plans appear on every workspace's Billing page; private ones are assigned by the platform team."
     >
-      <button ar-button variant="primary" icon="plus" type="button" (click)="openNew()">New plan</button>
+      <button ar-button variant="primary" icon="plus" type="button" (click)="openNew()">
+        New plan
+      </button>
     </ar-topbar>
 
     <div class="pp ar-scroll">
       <label class="pp__toggle">
-        <input type="checkbox" [checked]="showArchived()" (change)="showArchived.set($any($event.target).checked)" />
+        <input
+          type="checkbox"
+          [checked]="showArchived()"
+          (change)="showArchived.set($any($event.target).checked)"
+        />
         Show archived plans
       </label>
 
@@ -153,7 +170,9 @@ export function readPlanForm(f: PlanForm): { problem: string } | { input: SavePl
                 @if (p.builtIn != null) {
                   <ar-chip tone="neutral">Built-in</ar-chip>
                 }
-                <ar-chip [tone]="p.isPublic ? 'good' : 'amber'">{{ p.isPublic ? 'Public' : 'Private' }}</ar-chip>
+                <ar-chip [tone]="p.isPublic ? 'good' : 'amber'">{{
+                  p.isPublic ? 'Public' : 'Private'
+                }}</ar-chip>
                 @if (p.isArchived) {
                   <ar-chip tone="neutral">Archived</ar-chip>
                 }
@@ -177,7 +196,13 @@ export function readPlanForm(f: PlanForm): { problem: string } | { input: SavePl
             <div class="pp__actions">
               <button ar-button variant="ghost" type="button" (click)="openEdit(p)">Edit</button>
               @if (p.builtIn == null) {
-                <button ar-button variant="quiet" type="button" [disabled]="busy()" (click)="toggleArchive(p)">
+                <button
+                  ar-button
+                  variant="quiet"
+                  type="button"
+                  [disabled]="busy()"
+                  (click)="toggleArchive(p)"
+                >
                   {{ p.isArchived ? 'Restore' : 'Archive' }}
                 </button>
               }
@@ -188,47 +213,104 @@ export function readPlanForm(f: PlanForm): { problem: string } | { input: SavePl
     </div>
 
     @if (editing(); as ed) {
-      <ar-dialog [title]="ed.id ? 'Edit ' + ed.form.name : 'New plan'" width="min(760px, calc(100vw - 32px))" (dismiss)="close()">
+      <ar-dialog
+        [title]="ed.id ? 'Edit ' + ed.form.name : 'New plan'"
+        width="min(760px, calc(100vw - 32px))"
+        (dismiss)="close()"
+      >
         <div class="pf">
           <div class="pf__row">
             <label class="ar-field">
               <span class="ar-field__label">Name</span>
-              <input class="ar-field__input" maxlength="48" [value]="ed.form.name" (input)="set('name', $any($event.target).value)" />
+              <input
+                class="ar-field__input"
+                maxlength="48"
+                [value]="ed.form.name"
+                (input)="set('name', $any($event.target).value)"
+              />
             </label>
             <label class="ar-field">
               <span class="ar-field__label">Monthly fee (₹, before GST)</span>
-              <input class="ar-field__input" inputmode="decimal" [value]="ed.form.rupees" (input)="set('rupees', $any($event.target).value)" />
+              <input
+                class="ar-field__input"
+                inputmode="decimal"
+                [value]="ed.form.rupees"
+                (input)="set('rupees', $any($event.target).value)"
+              />
             </label>
           </div>
           <label class="ar-field">
-            <span class="ar-field__label">Short description <span class="ar-field__opt">optional</span></span>
-            <input class="ar-field__input" maxlength="240" [value]="ed.form.description" (input)="set('description', $any($event.target).value)" />
+            <span class="ar-field__label"
+              >Short description <span class="ar-field__opt">optional</span></span
+            >
+            <input
+              class="ar-field__input"
+              maxlength="240"
+              [value]="ed.form.description"
+              (input)="set('description', $any($event.target).value)"
+            />
           </label>
           <div class="pf__row pf__row--3">
             <label class="ar-field">
               <span class="ar-field__label">Members</span>
-              <input class="ar-field__input" inputmode="numeric" [value]="ed.form.seats" (input)="set('seats', $any($event.target).value)" />
+              <input
+                class="ar-field__input"
+                inputmode="numeric"
+                [value]="ed.form.seats"
+                (input)="set('seats', $any($event.target).value)"
+              />
             </label>
             <label class="ar-field">
               <span class="ar-field__label">Connected numbers</span>
-              <input class="ar-field__input" inputmode="numeric" [disabled]="ed.form.channelsUnlimited" [value]="ed.form.channels" (input)="set('channels', $any($event.target).value)" />
-              <span class="pf__check"><input type="checkbox" [checked]="ed.form.channelsUnlimited" (change)="set('channelsUnlimited', $any($event.target).checked)" /> Unlimited</span>
+              <input
+                class="ar-field__input"
+                inputmode="numeric"
+                [disabled]="ed.form.channelsUnlimited"
+                [value]="ed.form.channels"
+                (input)="set('channels', $any($event.target).value)"
+              />
+              <span class="pf__check"
+                ><input
+                  type="checkbox"
+                  [checked]="ed.form.channelsUnlimited"
+                  (change)="set('channelsUnlimited', $any($event.target).checked)"
+                />
+                Unlimited</span
+              >
             </label>
             <label class="ar-field">
               <span class="ar-field__label">Contacts</span>
-              <input class="ar-field__input" inputmode="numeric" [disabled]="ed.form.contactsUnlimited" [value]="ed.form.contacts" (input)="set('contacts', $any($event.target).value)" />
-              <span class="pf__check"><input type="checkbox" [checked]="ed.form.contactsUnlimited" (change)="set('contactsUnlimited', $any($event.target).checked)" /> Unlimited</span>
+              <input
+                class="ar-field__input"
+                inputmode="numeric"
+                [disabled]="ed.form.contactsUnlimited"
+                [value]="ed.form.contacts"
+                (input)="set('contacts', $any($event.target).value)"
+              />
+              <span class="pf__check"
+                ><input
+                  type="checkbox"
+                  [checked]="ed.form.contactsUnlimited"
+                  (change)="set('contactsUnlimited', $any($event.target).checked)"
+                />
+                Unlimited</span
+              >
             </label>
           </div>
 
           <fieldset class="pf__mods">
             <legend class="ar-field__label">
-              Modules it switches on <span class="ar-field__opt">{{ ed.form.features.size }} chosen</span>
+              Modules it switches on
+              <span class="ar-field__opt">{{ ed.form.features.size }} chosen</span>
             </legend>
             <div class="pf__mods-grid">
               @for (m of modules; track m.name) {
                 <label class="pf__mod">
-                  <input type="checkbox" [checked]="ed.form.features.has(m.name)" (change)="toggleModule(m.name, $any($event.target).checked)" />
+                  <input
+                    type="checkbox"
+                    [checked]="ed.form.features.has(m.name)"
+                    (change)="toggleModule(m.name, $any($event.target).checked)"
+                  />
                   {{ m.label }}
                 </label>
               }
@@ -236,18 +318,34 @@ export function readPlanForm(f: PlanForm): { problem: string } | { input: SavePl
           </fieldset>
 
           <label class="ar-field">
-            <span class="ar-field__label">Selling points on Billing <span class="ar-field__opt">one per line, up to 12</span></span>
-            <textarea class="ar-field__input pf__hl" rows="4" placeholder="Priority support&#10;Onboarding call" [value]="ed.form.highlights" (input)="set('highlights', $any($event.target).value)"></textarea>
-            <span class="pf__hint">Shown on the plan's card. They are text only: they do not switch anything on.</span>
+            <span class="ar-field__label"
+              >Selling points on Billing
+              <span class="ar-field__opt">one per line, up to 12</span></span
+            >
+            <textarea
+              class="ar-field__input pf__hl"
+              rows="4"
+              placeholder="Priority support&#10;Onboarding call"
+              [value]="ed.form.highlights"
+              (input)="set('highlights', $any($event.target).value)"
+            ></textarea>
+            <span class="pf__hint"
+              >Shown on the plan's card. They are text only: they do not switch anything on.</span
+            >
           </label>
 
           <div class="pf__row">
             @if (!ed.builtIn) {
               <label class="ar-field">
                 <span class="ar-field__label">Recorded as</span>
-                <select class="ar-field__input" (change)="set('basePlan', +$any($event.target).value)">
+                <select
+                  class="ar-field__input"
+                  (change)="set('basePlan', +$any($event.target).value)"
+                >
                   @for (b of bases; track b.value) {
-                    <option [value]="b.value" [selected]="b.value === ed.form.basePlan">{{ b.label }}</option>
+                    <option [value]="b.value" [selected]="b.value === ed.form.basePlan">
+                      {{ b.label }}
+                    </option>
                   }
                 </select>
                 <span class="pf__hint">The built-in plan invoices and reports file it under.</span>
@@ -255,13 +353,25 @@ export function readPlanForm(f: PlanForm): { problem: string } | { input: SavePl
             }
             <label class="ar-field">
               <span class="ar-field__label">Order on Billing</span>
-              <input class="ar-field__input" inputmode="numeric" [value]="ed.form.sortOrder" (input)="set('sortOrder', $any($event.target).value)" />
+              <input
+                class="ar-field__input"
+                inputmode="numeric"
+                [value]="ed.form.sortOrder"
+                (input)="set('sortOrder', $any($event.target).value)"
+              />
               <span class="pf__hint">Lower comes first.</span>
             </label>
           </div>
           <label class="pf__check pf__check--big">
-            <input type="checkbox" [checked]="ed.form.isPublic" (change)="set('isPublic', $any($event.target).checked)" />
-            <span><strong>Show on Billing</strong> — every workspace can pick it. Off: only the platform team assigns it.</span>
+            <input
+              type="checkbox"
+              [checked]="ed.form.isPublic"
+              (change)="set('isPublic', $any($event.target).checked)"
+            />
+            <span
+              ><strong>Show on Billing</strong> — every workspace can pick it. Off: only the
+              platform team assigns it.</span
+            >
           </label>
 
           @if (formError(); as e) {
@@ -283,16 +393,25 @@ export class ArPlansPage {
   private readonly toasts = inject(ToastService);
 
   protected readonly modules = PLAN_MODULES;
-  protected readonly bases = [SubscriptionPlan.Starter, SubscriptionPlan.Growth, SubscriptionPlan.Pro, SubscriptionPlan.Enterprise].map(
-    (value) => ({ value, label: SubscriptionPlan[value] }),
-  );
+  protected readonly bases = [
+    SubscriptionPlan.Starter,
+    SubscriptionPlan.Growth,
+    SubscriptionPlan.Pro,
+    SubscriptionPlan.Enterprise,
+  ].map((value) => ({ value, label: SubscriptionPlan[value] }));
 
   protected readonly plans = signal<PlanDefinitionDto[]>([]);
   protected readonly showArchived = signal(false);
-  protected readonly visible = computed(() => this.plans().filter((p) => this.showArchived() || !p.isArchived));
+  protected readonly visible = computed(() =>
+    this.plans().filter((p) => this.showArchived() || !p.isArchived),
+  );
   protected readonly loadError = signal<string | null>(null);
   protected readonly busy = signal(false);
-  protected readonly editing = signal<{ id: string | null; builtIn: boolean; form: PlanForm } | null>(null);
+  protected readonly editing = signal<{
+    id: string | null;
+    builtIn: boolean;
+    form: PlanForm;
+  } | null>(null);
   protected readonly formError = signal<string | null>(null);
 
   constructor() {
@@ -301,7 +420,9 @@ export class ArPlansPage {
 
   private async load(): Promise<void> {
     try {
-      this.plans.set((await firstValueFrom(this.api.getList({ skipHandleError: true }))).items ?? []);
+      this.plans.set(
+        (await firstValueFrom(this.api.getList({ skipHandleError: true }))).items ?? [],
+      );
       this.loadError.set(null);
     } catch (e: unknown) {
       this.loadError.set(readApiError(e, 'The plans could not be loaded.'));
@@ -360,7 +481,9 @@ export class ArPlansPage {
     this.formError.set(null);
     try {
       const saved = await firstValueFrom(
-        ed.id ? this.api.update(ed.id, read.input, { skipHandleError: true }) : this.api.create(read.input, { skipHandleError: true }),
+        ed.id
+          ? this.api.update(ed.id, read.input, { skipHandleError: true })
+          : this.api.create(read.input, { skipHandleError: true }),
       );
       this.toasts.success(`${saved.name} saved.`, 'Plans');
       this.editing.set(null);
@@ -376,7 +499,10 @@ export class ArPlansPage {
     this.busy.set(true);
     try {
       await firstValueFrom(this.api.setArchived(p.id, !p.isArchived, { skipHandleError: true }));
-      this.toasts.success(p.isArchived ? `${p.name} restored.` : `${p.name} archived. Workspaces on it keep it.`, 'Plans');
+      this.toasts.success(
+        p.isArchived ? `${p.name} restored.` : `${p.name} archived. Workspaces on it keep it.`,
+        'Plans',
+      );
       await this.load();
     } catch (e: unknown) {
       this.toasts.error(readApiError(e, 'The plan could not be changed.'), 'Plans');

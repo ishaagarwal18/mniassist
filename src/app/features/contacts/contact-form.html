@@ -7,7 +7,9 @@
   "
   help="Contacts receive automated marketing campaigns, transactional quote notifications, and support messages. Link them to accounts to roll up activity to parent companies."
 >
-  <button ar-button type="button" variant="ghost" class="btn-topbar-cancel" (click)="cancel()">Cancel</button>
+  <button ar-button type="button" variant="ghost" class="btn-topbar-cancel" (click)="cancel()">
+    Cancel
+  </button>
   <button
     ar-button
     type="button"
@@ -35,7 +37,9 @@
           <span class="contact-breadcrumb__sep"><ar-icon name="chevron" [size]="12" /></span>
           <a routerLink="/contacts" class="contact-breadcrumb__link">Contacts</a>
           <span class="contact-breadcrumb__sep"><ar-icon name="chevron" [size]="12" /></span>
-          <span class="contact-breadcrumb__current">{{ isEdit() ? 'Edit Contact' : 'New Contact' }}</span>
+          <span class="contact-breadcrumb__current">{{
+            isEdit() ? 'Edit Contact' : 'New Contact'
+          }}</span>
         </nav>
         <div class="page-header-card__title-row">
           <h1 class="page-header-card__title">{{ isEdit() ? 'Edit Contact' : 'New Contact' }}</h1>
@@ -44,14 +48,22 @@
           }
         </div>
         <p class="page-header-card__desc">
-          {{ isEdit()
-            ? 'Update contact profile, corporate account link, and commercial decision role.'
-            : 'Add a verified business contact with WhatsApp communication and quote capabilities.' }}
+          {{
+            isEdit()
+              ? 'Update contact profile, corporate account link, and commercial decision role.'
+              : 'Add a verified business contact with WhatsApp communication and quote capabilities.'
+          }}
         </p>
       </div>
 
       <div class="page-header-card__actions">
-        <button ar-button type="button" variant="ghost" class="btn-header-cancel" (click)="cancel()">
+        <button
+          ar-button
+          type="button"
+          variant="ghost"
+          class="btn-header-cancel"
+          (click)="cancel()"
+        >
           Cancel
         </button>
         <button
@@ -77,7 +89,8 @@
         <div class="quick-import-card__text">
           <h2 class="quick-import-card__title">Quick Import Assistant</h2>
           <p class="quick-import-card__desc">
-            Instantly populate form fields by uploading a visiting card photo (AI OCR) or importing a phone vCard (.vcf).
+            Instantly populate form fields by uploading a visiting card photo (AI OCR) or importing
+            a phone vCard (.vcf).
           </p>
         </div>
       </div>
@@ -114,7 +127,8 @@
           </div>
           <div class="import-notice__body">
             <span class="import-notice__msg">
-              Populated from <strong>{{ source }}</strong>. Please verify details before saving.
+              Populated from <strong>{{ source }}</strong
+              >. Please verify details before saving.
             </span>
             @if (otherPhones().length) {
               <div class="import-notice__phones">
@@ -140,7 +154,8 @@
           <div class="form-section-card__header-text">
             <h2 class="form-section-card__title">Contact Identity &amp; Communication</h2>
             <p class="form-section-card__desc">
-              Primary communication credentials for WhatsApp messaging, quotations, and notifications.
+              Primary communication credentials for WhatsApp messaging, quotations, and
+              notifications.
             </p>
           </div>
         </div>
@@ -167,7 +182,8 @@
                 />
               </div>
               <span class="form-hint">
-                Country code + phone number without spaces or plus sign (e.g. <code>919821012345</code> for India).
+                Country code + phone number without spaces or plus sign (e.g.
+                <code>919821012345</code> for India).
               </span>
             </div>
 
@@ -206,7 +222,9 @@
                 [value]="draft().designation"
                 (input)="patch('designation', $any($event.target).value)"
               />
-              <span class="form-hint">Role in their organization (e.g. VP Operations, Plant Head)</span>
+              <span class="form-hint"
+                >Role in their organization (e.g. VP Operations, Plant Head)</span
+              >
             </div>
 
             <!-- Email Address (Required for Quotes, Full Width) -->
@@ -228,7 +246,9 @@
                   (input)="patch('email', $any($event.target).value)"
                 />
               </div>
-              <span class="form-hint">Used for official quotations, digital signing links, and ticket alerts</span>
+              <span class="form-hint"
+                >Used for official quotations, digital signing links, and ticket alerts</span
+              >
             </div>
           </div>
         </div>
@@ -244,10 +264,13 @@
             <div class="more-details-summary__text">
               <div class="more-details-summary__title-row">
                 <span class="more-details-summary__title">More Details</span>
-                <span class="more-details-summary__badge">Corporate Account, Role &amp; Location</span>
+                <span class="more-details-summary__badge"
+                  >Corporate Account, Role &amp; Location</span
+                >
               </div>
               <p class="more-details-summary__desc">
-                Company link, decision authority category, and manufacturing cluster. Optional, can be completed later.
+                Company link, decision authority category, and manufacturing cluster. Optional, can
+                be completed later.
               </p>
             </div>
           </div>
@@ -286,7 +309,8 @@
                   </select>
                 </div>
                 <span class="form-hint">
-                  Link this contact to an existing company or plant to roll up pipeline and activity to corporate CRM.
+                  Link this contact to an existing company or plant to roll up pipeline and activity
+                  to corporate CRM.
                 </span>
               </div>
 
@@ -338,7 +362,9 @@
                     }
                   </select>
                 </div>
-                <span class="form-hint">Their authority category in purchase or operational decisions</span>
+                <span class="form-hint"
+                  >Their authority category in purchase or operational decisions</span
+                >
               </div>
 
               <!-- Website URL -->
@@ -451,7 +477,9 @@
             </div>
             <div class="form-section-card__header-text">
               <h2 class="form-section-card__title">Custom Workspace Fields</h2>
-              <p class="form-section-card__desc">Workspace-specific metadata defined in CRM settings</p>
+              <p class="form-section-card__desc">
+                Workspace-specific metadata defined in CRM settings
+              </p>
             </div>
           </div>
           <div class="form-section-card__body">
@@ -474,7 +502,13 @@
           <span class="req-indicator">*</span> Fields marked with an asterisk are required
         </div>
         <div class="form-footer-bar__actions">
-          <button ar-button type="button" variant="ghost" class="btn-footer-cancel" (click)="cancel()">
+          <button
+            ar-button
+            type="button"
+            variant="ghost"
+            class="btn-footer-cancel"
+            (click)="cancel()"
+          >
             Cancel
           </button>
           <button

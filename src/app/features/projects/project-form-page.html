@@ -64,7 +64,9 @@
               @if (endUserMissing()) {
                 <span class="pf__err">Choose the end-user.</span>
               } @else {
-                <span class="pf__hint">The company that owns the plant — not the consultant or contractor.</span>
+                <span class="pf__hint"
+                  >The company that owns the plant — not the consultant or contractor.</span
+                >
               }
             }
           </div>
@@ -213,7 +215,10 @@
           <span class="pf__step">5</span>
           <div>
             <h2>Owner and team</h2>
-            <p>The owner and the team see the project. Managers with "see all projects" see every one.</p>
+            <p>
+              The owner and the team see the project. Managers with "see all projects" see every
+              one.
+            </p>
           </div>
         </header>
         <label class="ar-field pf__owner">
@@ -224,7 +229,11 @@
           >
             <option value="" [selected]="!form().ownerUserId">Me</option>
             @for (u of users(); track u.userId) {
-              <option [value]="u.userId" [selected]="form().ownerUserId === u.userId" translate="no">
+              <option
+                [value]="u.userId"
+                [selected]="form().ownerUserId === u.userId"
+                translate="no"
+              >
                 {{ u.name }}
               </option>
             }
@@ -241,7 +250,9 @@
                     [checked]="onTeam(u.userId)"
                     (change)="toggleTeam(u.userId, $any($event.target).checked)"
                   />
-                  <span class="pf__avatar pf__avatar--sm" aria-hidden="true">{{ u.name.charAt(0) }}</span>
+                  <span class="pf__avatar pf__avatar--sm" aria-hidden="true">{{
+                    u.name.charAt(0)
+                  }}</span>
                   <span translate="no">{{ u.name }}</span>
                 </label>
               }
@@ -282,7 +293,10 @@
         @if (timeline().length) {
           <ol class="pf__tl">
             @for (t of timeline(); track t.label) {
-              <li><span>{{ t.label }}</span><time>{{ t.on }}</time></li>
+              <li>
+                <span>{{ t.label }}</span
+                ><time>{{ t.on }}</time>
+              </li>
             }
           </ol>
         } @else {

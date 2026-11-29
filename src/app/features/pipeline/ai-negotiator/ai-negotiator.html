@@ -3,7 +3,14 @@
   subtitle="Autonomous sales negotiation within your target margins and concession rules"
   help="When a customer asks for a lower price, type what they said into their negotiation. The negotiator answers within your rules (target margin, the lowest margin you accept, the largest discount, how many rounds) and passes anything outside them to you. It does not message the customer itself: copy its reply into their chat."
 >
-  <button ar-button type="button" variant="primary" icon="sparkle" (click)="openStart()" class="ng-btn-primary">
+  <button
+    ar-button
+    type="button"
+    variant="primary"
+    icon="sparkle"
+    (click)="openStart()"
+    class="ng-btn-primary"
+  >
     Start a negotiation
   </button>
 </ar-topbar>
@@ -55,7 +62,9 @@
             <span class="kpi-alert-pill">Action needed</span>
           }
         </div>
-        <div class="kpi-value" [class.kpi-value--amber]="totals().needsYou > 0">{{ totals().needsYou }}</div>
+        <div class="kpi-value" [class.kpi-value--amber]="totals().needsYou > 0">
+          {{ totals().needsYou }}
+        </div>
         <div class="kpi-sub">Outside approved rules</div>
       </button>
 
@@ -151,15 +160,28 @@
             <h3 class="ng__empty-title">No negotiations yet</h3>
             <p class="ng__empty-desc">
               When a customer pushes back on a quotation's price, click
-              <strong>Start a negotiation</strong>, select the quotation, and enter what they requested.
-              MNI Assist's autonomous AI negotiator calculates mathematically sound counter-offers within your approved margin rules.
+              <strong>Start a negotiation</strong>, select the quotation, and enter what they
+              requested. MNI Assist's autonomous AI negotiator calculates mathematically sound
+              counter-offers within your approved margin rules.
             </p>
             <div class="ng__empty-actions">
-              <button ar-button type="button" variant="primary" icon="sparkle" (click)="openStart()">
+              <button
+                ar-button
+                type="button"
+                variant="primary"
+                icon="sparkle"
+                (click)="openStart()"
+              >
                 Start a negotiation
               </button>
               @if (canPractise()) {
-                <button ar-button type="button" variant="ghost" icon="sparkle" (click)="tab.set('practice')">
+                <button
+                  ar-button
+                  type="button"
+                  variant="ghost"
+                  icon="sparkle"
+                  (click)="tab.set('practice')"
+                >
                   Try it in Practice Simulator
                 </button>
               }
@@ -198,7 +220,9 @@
                   (click)="filter.set('needs-you')"
                 >
                   <span>Needs you</span>
-                  <span class="pill-count" [class.pill-count--warn]="totals().needsYou > 0">{{ totals().needsYou }}</span>
+                  <span class="pill-count" [class.pill-count--warn]="totals().needsYou > 0">{{
+                    totals().needsYou
+                  }}</span>
                 </button>
                 <button
                   type="button"
@@ -223,7 +247,9 @@
                       (click)="select(s)"
                     >
                       <div class="ng__item-top">
-                        <strong class="ng__item-customer" translate="no">{{ s.contactName || 'Customer' }}</strong>
+                        <strong class="ng__item-customer" translate="no">{{
+                          s.contactName || 'Customer'
+                        }}</strong>
                         <ar-chip [tone]="statusOf[s.status].tone" class="ng__status-chip">
                           {{ statusOf[s.status].label }}
                         </ar-chip>
@@ -259,7 +285,9 @@
                 <header class="ng__detail-head">
                   <div class="head-info">
                     <div class="customer-row">
-                      <h2 class="customer-name" translate="no">{{ s.contactName || 'Customer' }}</h2>
+                      <h2 class="customer-name" translate="no">
+                        {{ s.contactName || 'Customer' }}
+                      </h2>
                       <ar-chip [tone]="statusOf[s.status].tone" class="head-status-chip">
                         {{ statusOf[s.status].label }}
                       </ar-chip>
@@ -268,7 +296,11 @@
                       <span class="session-code ar-mono">{{ s.sessionCode }}</span>
                       <span class="meta-sep">·</span>
                       <span class="quote-link-label">Quotation</span>
-                      <a class="quote-link ar-mono" [routerLink]="['/quotations', s.quotationId, 'edit']" title="Open quotation">
+                      <a
+                        class="quote-link ar-mono"
+                        [routerLink]="['/quotations', s.quotationId, 'edit']"
+                        title="Open quotation"
+                      >
                         {{ s.quotationReference }}
                       </a>
                       @if (s.revisedQuotationId) {
@@ -327,7 +359,9 @@
                   </div>
                   <div class="fig-col fig-col--highlight">
                     <span class="fig-label">Current Offer</span>
-                    <span class="fig-val fig-val--highlight">{{ money(s.currentAmountInPaise) }}</span>
+                    <span class="fig-val fig-val--highlight">{{
+                      money(s.currentAmountInPaise)
+                    }}</span>
                   </div>
                   <div class="fig-col">
                     <span class="fig-label">Discount</span>
@@ -335,7 +369,12 @@
                   </div>
                   <div class="fig-col">
                     <span class="fig-label">Current Margin</span>
-                    <span class="fig-val fig-val--margin" [class.fig-val--below-target]="s.currentMarginPercent < draft().targetMarginPercent">
+                    <span
+                      class="fig-val fig-val--margin"
+                      [class.fig-val--below-target]="
+                        s.currentMarginPercent < draft().targetMarginPercent
+                      "
+                    >
                       {{ s.currentMarginPercent }}%
                     </span>
                   </div>
@@ -348,17 +387,30 @@
                 <!-- Margin Progress Bar & Guidance -->
                 <div class="ng__margin-section">
                   <div class="ng__margin-track" aria-hidden="true">
-                    <div class="ng__margin-fill" [style.width.%]="pos(s.currentMarginPercent)"></div>
-                    <div class="ng__margin-mark ng__margin-mark--floor" [style.left.%]="pos(draft().floorMarginPercent)" title="Floor Margin: {{ draft().floorMarginPercent }}%">
+                    <div
+                      class="ng__margin-fill"
+                      [style.width.%]="pos(s.currentMarginPercent)"
+                    ></div>
+                    <div
+                      class="ng__margin-mark ng__margin-mark--floor"
+                      [style.left.%]="pos(draft().floorMarginPercent)"
+                      title="Floor Margin: {{ draft().floorMarginPercent }}%"
+                    >
                       <span class="mark-label">Floor {{ draft().floorMarginPercent }}%</span>
                     </div>
-                    <div class="ng__margin-mark ng__margin-mark--target" [style.left.%]="pos(draft().targetMarginPercent)" title="Target Margin: {{ draft().targetMarginPercent }}%">
+                    <div
+                      class="ng__margin-mark ng__margin-mark--target"
+                      [style.left.%]="pos(draft().targetMarginPercent)"
+                      title="Target Margin: {{ draft().targetMarginPercent }}%"
+                    >
                       <span class="mark-label">Target {{ draft().targetMarginPercent }}%</span>
                     </div>
                   </div>
                   <div class="ng__margin-caption">
                     <span>
-                      Margin <strong>{{ s.currentMarginPercent }}%</strong> · Lowest allowed <strong>{{ draft().floorMarginPercent }}%</strong> · Target <strong>{{ draft().targetMarginPercent }}%</strong>
+                      Margin <strong>{{ s.currentMarginPercent }}%</strong> · Lowest allowed
+                      <strong>{{ draft().floorMarginPercent }}%</strong> · Target
+                      <strong>{{ draft().targetMarginPercent }}%</strong>
                     </span>
                     <span class="cost-note">Est. Cost: {{ money(s.estimatedCostInPaise) }}</span>
                   </div>
@@ -366,7 +418,11 @@
 
                 <!-- Outcome / Recommendation Card -->
                 @if (outcome(); as o) {
-                  <div class="ng__outcome-card" [class.ng__outcome-card--warn]="o.tone === 'warn'" role="status">
+                  <div
+                    class="ng__outcome-card"
+                    [class.ng__outcome-card--warn]="o.tone === 'warn'"
+                    role="status"
+                  >
                     <div class="outcome-top">
                       <div class="outcome-title-wrap">
                         <span class="outcome-icon">
@@ -374,7 +430,12 @@
                         </span>
                         <strong>{{ o.title }}</strong>
                       </div>
-                      <button type="button" class="outcome-close-btn" aria-label="Dismiss" (click)="outcome.set(null)">
+                      <button
+                        type="button"
+                        class="outcome-close-btn"
+                        aria-label="Dismiss"
+                        (click)="outcome.set(null)"
+                      >
                         <ar-icon name="close" [size]="12" />
                       </button>
                     </div>
@@ -390,7 +451,14 @@
                             <ar-icon name="mail" [size]="12" />
                             <span>Recommended Customer Reply</span>
                           </span>
-                          <button ar-button type="button" variant="ghost" icon="copy" (click)="copy(o.reply)" class="copy-btn">
+                          <button
+                            ar-button
+                            type="button"
+                            variant="ghost"
+                            icon="copy"
+                            (click)="copy(o.reply)"
+                            class="copy-btn"
+                          >
                             Copy reply
                           </button>
                         </div>
@@ -404,7 +472,11 @@
                 <div class="ng__conversation-wrap">
                   <div class="conv-head">
                     <h3 class="conv-title">Conversation Rounds</h3>
-                    <span class="conv-sub">{{ s.offers.length }} recorded exchange{{ s.offers.length === 1 ? '' : 's' }}</span>
+                    <span class="conv-sub"
+                      >{{ s.offers.length }} recorded exchange{{
+                        s.offers.length === 1 ? '' : 's'
+                      }}</span
+                    >
                   </div>
                   <ol class="ng__chat">
                     @for (o of s.offers; track o.id) {
@@ -455,7 +527,10 @@
                   <div class="ng__next-action-card">
                     <label class="next-label" for="ng-said">
                       <span class="label-heading">Customer's Next Counter-Demand</span>
-                      <span class="label-desc">Type what the customer said (e.g. price reduction request, advance payment offer, volume commitments).</span>
+                      <span class="label-desc"
+                        >Type what the customer said (e.g. price reduction request, advance payment
+                        offer, volume commitments).</span
+                      >
                     </label>
                     <textarea
                       id="ng-said"
@@ -475,7 +550,11 @@
                         (click)="answer(s)"
                         class="btn-work-out"
                       >
-                        {{ working() === 'answer' ? 'Working out optimal reply…' : 'Work out AI reply' }}
+                        {{
+                          working() === 'answer'
+                            ? 'Working out optimal reply…'
+                            : 'Work out AI reply'
+                        }}
                       </button>
                     </div>
                   </div>
@@ -486,7 +565,10 @@
             } @else {
               <section class="ng__detail ng__no-selection">
                 <ar-icon name="quotation" [size]="24" class="empty-icon-muted" />
-                <p>Pick a negotiation from the list on the left to review its conversation rounds, margin impact, and AI counter-offers.</p>
+                <p>
+                  Pick a negotiation from the list on the left to review its conversation rounds,
+                  margin impact, and AI counter-offers.
+                </p>
               </section>
             }
           </div>
@@ -505,7 +587,9 @@
                 </span>
                 <div>
                   <h3 class="section-title">Margin & Concession Thresholds</h3>
-                  <p class="section-sub">Defines the mathematical boundaries for autonomous AI counter-offers.</p>
+                  <p class="section-sub">
+                    Defines the mathematical boundaries for autonomous AI counter-offers.
+                  </p>
                 </div>
               </div>
 
@@ -514,7 +598,9 @@
                 <div class="ar-setting-field">
                   <div class="setting-text">
                     <label class="setting-title" for="r-target">Target margin (%)</label>
-                    <span class="setting-desc">Offers resulting in margin at or above this are accepted.</span>
+                    <span class="setting-desc"
+                      >Offers resulting in margin at or above this are accepted.</span
+                    >
                   </div>
                   <div class="ar-input-addon-wrap">
                     <input
@@ -537,8 +623,13 @@
                   </div>
                   <div class="ar-setting-field">
                     <div class="setting-text">
-                      <label class="setting-title setting-title--critical" for="r-floor">Lowest margin you accept (%)</label>
-                      <span class="setting-desc">Hard floor. The AI will never concede below this margin. When reached, it issues a final offer.</span>
+                      <label class="setting-title setting-title--critical" for="r-floor"
+                        >Lowest margin you accept (%)</label
+                      >
+                      <span class="setting-desc"
+                        >Hard floor. The AI will never concede below this margin. When reached, it
+                        issues a final offer.</span
+                      >
                     </div>
                     <div class="ar-input-addon-wrap">
                       <input
@@ -560,7 +651,9 @@
                 <div class="ar-setting-field">
                   <div class="setting-text">
                     <label class="setting-title" for="r-disc">Largest discount (%)</label>
-                    <span class="setting-desc">Maximum total discount concession permitted on quoted price.</span>
+                    <span class="setting-desc"
+                      >Maximum total discount concession permitted on quoted price.</span
+                    >
                   </div>
                   <div class="ar-input-addon-wrap">
                     <input
@@ -581,7 +674,9 @@
                 <div class="ar-setting-field">
                   <div class="setting-text">
                     <label class="setting-title" for="r-rounds">Rounds before a final offer</label>
-                    <span class="setting-desc">Maximum exchange rounds before issuing take-it-or-leave-it offer.</span>
+                    <span class="setting-desc"
+                      >Maximum exchange rounds before issuing take-it-or-leave-it offer.</span
+                    >
                   </div>
                   <div class="ar-input-addon-wrap">
                     <input
@@ -600,7 +695,9 @@
                 <div class="ar-setting-field">
                   <div class="setting-text">
                     <label class="setting-title" for="r-step">Concession per round (%)</label>
-                    <span class="setting-desc">Incremental percentage yielded by the AI in each counter round.</span>
+                    <span class="setting-desc"
+                      >Incremental percentage yielded by the AI in each counter round.</span
+                    >
                   </div>
                   <div class="ar-input-addon-wrap">
                     <input
@@ -625,7 +722,9 @@
                 </span>
                 <div>
                   <h3 class="section-title">Approval Limits & Trade-Offs</h3>
-                  <p class="section-sub">Specifies managerial escalation rules and conditional give-and-get options.</p>
+                  <p class="section-sub">
+                    Specifies managerial escalation rules and conditional give-and-get options.
+                  </p>
                 </div>
               </div>
 
@@ -633,8 +732,12 @@
                 <!-- Deals Above Limit -->
                 <div class="ar-setting-field">
                   <div class="setting-text">
-                    <label class="setting-title" for="r-limit">Deals above this go to you (₹)</label>
-                    <span class="setting-desc">High-value deals require manager sign-off before finalizing.</span>
+                    <label class="setting-title" for="r-limit"
+                      >Deals above this go to you (₹)</label
+                    >
+                    <span class="setting-desc"
+                      >High-value deals require manager sign-off before finalizing.</span
+                    >
                   </div>
                   <div class="ar-input-addon-wrap ar-input-addon-wrap--prefix">
                     <span class="ar-addon-tag ar-addon-tag--prefix">₹</span>
@@ -644,7 +747,9 @@
                       inputmode="decimal"
                       [disabled]="!canManageRules()"
                       [value]="draft().autoApprovalLimitInPaise / 100"
-                      (input)="patch('autoApprovalLimitInPaise', num($any($event.target).value) * 100)"
+                      (input)="
+                        patch('autoApprovalLimitInPaise', num($any($event.target).value) * 100)
+                      "
                     />
                   </div>
                 </div>
@@ -655,7 +760,9 @@
                 <div class="ar-setting-field ar-setting-field--stacked">
                   <div class="setting-text">
                     <label class="setting-title" for="r-strategy">Negotiation Approach</label>
-                    <span class="setting-desc">Select the algorithmic pricing philosophy executed by the AI.</span>
+                    <span class="setting-desc"
+                      >Select the algorithmic pricing philosophy executed by the AI.</span
+                    >
                   </div>
                   <div class="select-container">
                     <select
@@ -683,7 +790,10 @@
                 <div class="conditional-concessions-card">
                   <div class="concessions-head">
                     <span class="concessions-title">Conditional Give-and-Get Trade-Offs</span>
-                    <span class="concessions-sub">Optional trade-offs granted only when customer provides commercial value.</span>
+                    <span class="concessions-sub"
+                      >Optional trade-offs granted only when customer provides commercial
+                      value.</span
+                    >
                   </div>
 
                   <div class="tradeoff-options-list">
@@ -697,7 +807,10 @@
                       />
                       <div class="check-text">
                         <strong>Advance payment discount</strong>
-                        <span>Allows the AI to offer a lower price in return for upfront advance terms.</span>
+                        <span
+                          >Allows the AI to offer a lower price in return for upfront advance
+                          terms.</span
+                        >
                       </div>
                     </label>
 
@@ -707,7 +820,9 @@
                         class="tradeoff-checkbox"
                         [disabled]="!canManageRules()"
                         [checked]="draft().allowVolumeCommitmentTradeoffs"
-                        (change)="patch('allowVolumeCommitmentTradeoffs', $any($event.target).checked)"
+                        (change)="
+                          patch('allowVolumeCommitmentTradeoffs', $any($event.target).checked)
+                        "
                       />
                       <div class="check-text">
                         <div class="volume-title-row">
@@ -719,12 +834,17 @@
                               inputmode="numeric"
                               [disabled]="!canManageRules()"
                               [value]="draft().minVolumeIncreasePercent"
-                              (input)="patch('minVolumeIncreasePercent', num($any($event.target).value))"
+                              (input)="
+                                patch('minVolumeIncreasePercent', num($any($event.target).value))
+                              "
                             />
                             <span>% more)</span>
                           </span>
                         </div>
-                        <span>Allows the AI to concede unit price in exchange for larger order volume.</span>
+                        <span
+                          >Allows the AI to concede unit price in exchange for larger order
+                          volume.</span
+                        >
                       </div>
                     </label>
                   </div>
@@ -758,7 +878,9 @@
                 {{ working() === 'rules' ? 'Saving rules…' : 'Save negotiation rules' }}
               </button>
             } @else {
-              <p class="ng__note">You have read-only access to negotiation rules. A sales manager can modify them.</p>
+              <p class="ng__note">
+                You have read-only access to negotiation rules. A sales manager can modify them.
+              </p>
             }
           </div>
         </div>
@@ -775,12 +897,16 @@
               <div>
                 <h3 class="section-title">Practice Negotiation Simulator</h3>
                 <p class="section-sub">
-                  Test your rules safely. Nothing is saved and no real customer is contacted. Experience how the AI negotiator responds before using it in real deals.
+                  Test your rules safely. Nothing is saved and no real customer is contacted.
+                  Experience how the AI negotiator responds before using it in real deals.
                 </p>
               </div>
             </div>
 
-            <form (submit)="$event.preventDefault(); !working() && practise()" class="practice-form">
+            <form
+              (submit)="$event.preventDefault(); !working() && practise()"
+              class="practice-form"
+            >
               <div class="ng__practice-form-grid">
                 <!-- 1. Quoted Price -->
                 <div class="practice-field-item">
@@ -836,7 +962,9 @@
                 <!-- 4. Discount Demanded -->
                 <div class="practice-field-item">
                   <label class="setting-title" for="p-demand">Discount customer asks for (%)</label>
-                  <span class="setting-desc">Initial aggressive pushback requested by customer.</span>
+                  <span class="setting-desc"
+                    >Initial aggressive pushback requested by customer.</span
+                  >
                   <div class="ar-input-addon-wrap">
                     <input
                       id="p-demand"
@@ -874,7 +1002,9 @@
                 </span>
                 <div>
                   <h3 class="section-title">Simulation Results & Evaluation</h3>
-                  <p class="section-sub">Autonomous AI counter-offer computed against active margin rules.</p>
+                  <p class="section-sub">
+                    Autonomous AI counter-offer computed against active margin rules.
+                  </p>
                 </div>
               </div>
 
@@ -883,21 +1013,27 @@
                 <!-- 1. Customer Demand -->
                 <div class="sim-metric-card">
                   <span class="metric-card-lbl">Customer Demand</span>
-                  <span class="metric-card-val metric-card-val--demand">{{ simDemand() }}% off</span>
+                  <span class="metric-card-val metric-card-val--demand"
+                    >{{ simDemand() }}% off</span
+                  >
                   <span class="metric-card-sub">Initial requested discount</span>
                 </div>
 
                 <!-- 2. AI Concession -->
                 <div class="sim-metric-card">
                   <span class="metric-card-lbl">AI Counter-Offer</span>
-                  <span class="metric-card-val metric-card-val--concession">{{ r.finalDiscountPercent }}% off</span>
+                  <span class="metric-card-val metric-card-val--concession"
+                    >{{ r.finalDiscountPercent }}% off</span
+                  >
                   <span class="metric-card-sub">Conceded under rules</span>
                 </div>
 
                 <!-- 3. Final Suggested Price -->
                 <div class="sim-metric-card sim-metric-card--highlight">
                   <span class="metric-card-lbl">Final Suggested Price</span>
-                  <span class="metric-card-val metric-card-val--price">{{ money(r.finalAmountInPaise) }}</span>
+                  <span class="metric-card-val metric-card-val--price">{{
+                    money(r.finalAmountInPaise)
+                  }}</span>
                   <span class="metric-card-sub">{{ statusOf[r.finalStatus].label }}</span>
                 </div>
 
@@ -912,12 +1048,18 @@
                 <div class="sim-metric-card">
                   <span class="metric-card-lbl">Rule Compliance</span>
                   <div class="metric-card-val">
-                    <span class="compliance-badge" [class.compliance-badge--pass]="isFloorCompliant(r)" [class.compliance-badge--fail]="!isFloorCompliant(r)">
+                    <span
+                      class="compliance-badge"
+                      [class.compliance-badge--pass]="isFloorCompliant(r)"
+                      [class.compliance-badge--fail]="!isFloorCompliant(r)"
+                    >
                       <ar-icon [name]="isFloorCompliant(r) ? 'check' : 'alert'" [size]="11" />
                       <span>{{ isFloorCompliant(r) ? 'Within Floor' : 'Breaches Floor' }}</span>
                     </span>
                   </div>
-                  <span class="metric-card-sub">Floor limit: {{ draft().floorMarginPercent }}%</span>
+                  <span class="metric-card-sub"
+                    >Floor limit: {{ draft().floorMarginPercent }}%</span
+                  >
                 </div>
               </div>
 
@@ -986,7 +1128,10 @@
       </div>
       <div class="intro-text">
         <strong>Autonomous AI Negotiation Workflow</strong>
-        <p>The AI analyzes the customer's pushback against your configured margin thresholds and concession curve to draft an optimal counter-offer.</p>
+        <p>
+          The AI analyzes the customer's pushback against your configured margin thresholds and
+          concession curve to draft an optimal counter-offer.
+        </p>
       </div>
     </div>
 
@@ -1002,7 +1147,9 @@
               (change)="startQuoteId.set($any($event.target).value)"
             >
               @for (q of quotes(); track q.id) {
-                <option [value]="q.id" [selected]="q.id === startQuoteId()">{{ quoteLabel(q) }}</option>
+                <option [value]="q.id" [selected]="q.id === startQuoteId()">
+                  {{ quoteLabel(q) }}
+                </option>
               }
             </select>
           </div>
@@ -1027,7 +1174,10 @@
         } @else {
           <div class="empty-quotes-notice">
             <ar-icon name="alert" [size]="15" />
-            <span>No issued quotations available without an active negotiation. Issue one from <a routerLink="/quotations">Quotations</a> first.</span>
+            <span
+              >No issued quotations available without an active negotiation. Issue one from
+              <a routerLink="/quotations">Quotations</a> first.</span
+            >
           </div>
         }
       </div>
@@ -1044,7 +1194,8 @@
           (input)="startMessage.set($any($event.target).value)"
         ></textarea>
         <span class="modal-field-hint">
-          A percentage discount, a target rupee figure, or payment terms in their own words are all parsed and understood.
+          A percentage discount, a target rupee figure, or payment terms in their own words are all
+          parsed and understood.
         </span>
       </div>
     </div>
@@ -1057,7 +1208,13 @@
     }
 
     <div dialogActions class="modal-actions-bar">
-      <button ar-button type="button" variant="ghost" (click)="startOpen.set(false)" [disabled]="working() === 'start'">
+      <button
+        ar-button
+        type="button"
+        variant="ghost"
+        (click)="startOpen.set(false)"
+        [disabled]="working() === 'start'"
+      >
         Cancel
       </button>
       <button
@@ -1077,7 +1234,11 @@
 
 <!-- Take Over Dialog -->
 @if (takeOverOpen() && selected(); as s) {
-  <ar-dialog [title]="'Take over ' + s.sessionCode" (dismiss)="takeOverOpen.set(false)" [width]="'540px'">
+  <ar-dialog
+    [title]="'Take over ' + s.sessionCode"
+    (dismiss)="takeOverOpen.set(false)"
+    [width]="'540px'"
+  >
     <label class="ar-field" for="to-action">
       <span class="ar-field__label">Your decision</span>
       <select

@@ -72,7 +72,10 @@
           @if (ch.cancelled) {
             <div class="sod-next-banner sod-next-banner--cancelled" role="status">
               <ar-icon name="alert" [size]="16" class="sod-next-icon" />
-              <span>This sales order is cancelled. No further delivery challans or invoices can be generated.</span>
+              <span
+                >This sales order is cancelled. No further delivery challans or invoices can be
+                generated.</span
+              >
             </div>
           } @else if (ch.next) {
             <div class="sod-next-banner" role="status">
@@ -82,7 +85,10 @@
           } @else {
             <div class="sod-next-banner sod-next-banner--complete" role="status">
               <ar-icon name="check" [size]="16" class="sod-next-icon" />
-              <span><strong>All done!</strong> This sale is completely fulfilled, billed and settled in full.</span>
+              <span
+                ><strong>All done!</strong> This sale is completely fulfilled, billed and settled in
+                full.</span
+              >
             </div>
           }
         </section>
@@ -144,7 +150,11 @@
             <div class="sod-metric__data">
               <span class="sod-metric__label">Expected Delivery</span>
               <strong class="sod-metric__val">
-                {{ o.expectedDeliveryDateUtc ? (o.expectedDeliveryDateUtc | date: 'dd MMM yyyy') : 'TBD' }}
+                {{
+                  o.expectedDeliveryDateUtc
+                    ? (o.expectedDeliveryDateUtc | date: 'dd MMM yyyy')
+                    : 'TBD'
+                }}
               </strong>
             </div>
           </div>
@@ -186,7 +196,9 @@
               }
 
               <dt>Payment Terms</dt>
-              <dd>{{ o.paymentTermsDays ? o.paymentTermsDays + ' days credit' : 'Advance Payment' }}</dd>
+              <dd>
+                {{ o.paymentTermsDays ? o.paymentTermsDays + ' days credit' : 'Advance Payment' }}
+              </dd>
 
               <dt>Delivery Terms</dt>
               <dd>{{ o.deliveryTerms || 'Standard delivery terms' }}</dd>
@@ -253,18 +265,9 @@
         </header>
 
         <div class="sod-table-wrap">
-          <ejs-grid
-            arGrid="sales-order-lines"
-            [dataSource]="o.lines"
-            aria-label="Order items"
-          >
+          <ejs-grid arGrid="sales-order-lines" [dataSource]="o.lines" aria-label="Order items">
             <e-columns>
-              <e-column
-                field="lineNumber"
-                headerText="#"
-                width="65"
-                textAlign="Right"
-              >
+              <e-column field="lineNumber" headerText="#" width="65" textAlign="Right">
                 <ng-template #template let-l>
                   <span class="sod-line-num font-mono">{{ l.lineNumber }}</span>
                 </ng-template>
@@ -324,12 +327,7 @@
                 </ng-template>
               </e-column>
 
-              <e-column
-                field="lineTotalInPaise"
-                headerText="Total"
-                width="150"
-                textAlign="Right"
-              >
+              <e-column field="lineTotalInPaise" headerText="Total" width="150" textAlign="Right">
                 <ng-template #template let-l>
                   <strong class="sod-line-total font-mono">{{ inr(l.lineTotalInPaise) }}</strong>
                 </ng-template>
@@ -410,11 +408,7 @@
         </button>
 
         <div class="sod-export-actions">
-          <ar-sales-export
-            [fetch]="download"
-            [fileName]="o.orderNumber"
-            hint="This sales order"
-          />
+          <ar-sales-export [fetch]="download" [fileName]="o.orderNumber" hint="This sales order" />
         </div>
       </div>
 

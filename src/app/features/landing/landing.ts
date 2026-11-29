@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, afterNextRender, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  afterNextRender,
+  inject,
+  signal,
+} from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { CurrentUserService } from '../../core/services/current-user.service';
@@ -32,7 +39,8 @@ interface Pillar {
  */
 @Component({
   selector: 'ar-landing',
-  imports: [ArNewsletterSignup, 
+  imports: [
+    ArNewsletterSignup,
     RouterLink,
     ArIcon,
     ArBrand,
@@ -305,8 +313,7 @@ export class ArLanding {
     const scrollY = window.scrollY || window.pageYOffset;
 
     // When scrolled near the bottom of the page, activate the last section
-    const atBottom =
-      window.innerHeight + scrollY >= document.documentElement.scrollHeight - 50;
+    const atBottom = window.innerHeight + scrollY >= document.documentElement.scrollHeight - 50;
     if (atBottom) {
       const last = this.sections[this.sections.length - 1];
       if (last && this.activeSection() !== last.id) {

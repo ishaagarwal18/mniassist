@@ -127,10 +127,7 @@ function readCollapsed(): boolean {
 
     <nav class="sb__nav" aria-label="Main" (scroll)="hideMenuTooltip()">
       @for (group of shown(); track group.heading) {
-        <div
-          class="sb__group"
-          [class.sb__group--active]="hasActiveItem(group)"
-        >
+        <div class="sb__group" [class.sb__group--active]="hasActiveItem(group)">
           @if (group.heading && !searching()) {
             <!-- Only the group is listed here; its pages show as tabs above the screen (ar-sub-nav). -->
             <div class="sb__row">

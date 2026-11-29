@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
 
-import { NewsletterIssueStatus, NewsletterSubscriberStatus, type NewsletterIssueDto } from '../../proxy/newsletter/newsletter.service';
+import {
+  NewsletterIssueStatus,
+  NewsletterSubscriberStatus,
+  type NewsletterIssueDto,
+} from '../../proxy/newsletter/newsletter.service';
 import { issueProgress, issueStatus, subscriberStatus } from './newsletter-logic';
 
 const issue = (over: Partial<NewsletterIssueDto>): NewsletterIssueDto => ({
@@ -28,9 +32,10 @@ describe('issueProgress', () => {
 
 describe('issueStatus', () => {
   it('shows progress while sending', () => {
-    expect(issueStatus(issue({ status: NewsletterIssueStatus.Sending, recipientCount: 4, sentCount: 1 })).label).toBe(
-      'Sending · 25%',
-    );
+    expect(
+      issueStatus(issue({ status: NewsletterIssueStatus.Sending, recipientCount: 4, sentCount: 1 }))
+        .label,
+    ).toBe('Sending · 25%');
   });
 
   it('names drafts and sent issues', () => {

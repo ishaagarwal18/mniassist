@@ -89,9 +89,7 @@ const REMINDERS: { label: string; minutes: number }[] = [
         <ng-container *ngTemplateOutlet="formContent" />
         <div class="mt-sticky-actions">
           <div class="mt-sticky-actions__inner">
-            <button ar-button type="button" variant="ghost" (click)="closed.emit()">
-              Cancel
-            </button>
+            <button ar-button type="button" variant="ghost" (click)="closed.emit()">Cancel</button>
             <button
               ar-button
               type="button"
@@ -172,7 +170,9 @@ const REMINDERS: { label: string; minutes: number }[] = [
 
         <div class="mt-grid-2">
           <label class="ar-field">
-            <span class="ar-field__label">Start Date & Time <span class="text-danger">*</span></span>
+            <span class="ar-field__label"
+              >Start Date & Time <span class="text-danger">*</span></span
+            >
             <input
               required
               id="mt-start"
@@ -285,7 +285,8 @@ const REMINDERS: { label: string; minutes: number }[] = [
             </button>
           </div>
           <p class="mt-providers-box__note">
-            Opens the provider in a new tab to create the call. After generating the meeting link, paste it into the Location field above.
+            Opens the provider in a new tab to create the call. After generating the meeting link,
+            paste it into the Location field above.
           </p>
         </div>
       </section>
@@ -310,7 +311,8 @@ const REMINDERS: { label: string; minutes: number }[] = [
           <div class="mt-warn">
             <strong>Meeting Series</strong>
             <span>
-              This is occurrence {{ meeting()!.seriesIndex }} of {{ meeting()!.seriesTotal }} in this series. Changes made here apply to this occurrence only.
+              This is occurrence {{ meeting()!.seriesIndex }} of {{ meeting()!.seriesTotal }} in
+              this series. Changes made here apply to this occurrence only.
             </span>
           </div>
         }
@@ -372,10 +374,7 @@ const REMINDERS: { label: string; minutes: number }[] = [
           <!-- Searchable Colleague List -->
           <div class="mt-users-list">
             @for (u of visibleUsers(); track u.userId) {
-              <label
-                class="mt-user-row"
-                [class.mt-user-row--selected]="attendees().has(u.userId!)"
-              >
+              <label class="mt-user-row" [class.mt-user-row--selected]="attendees().has(u.userId!)">
                 <div class="mt-user-row__left">
                   <input
                     type="checkbox"
@@ -463,7 +462,9 @@ const REMINDERS: { label: string; minutes: number }[] = [
             </div>
             <div class="mt-card__titles">
               <h2 id="card-availability-title" class="mt-card__title">Team Availability</h2>
-              <span class="mt-card__sub">Check calendar conflicts and suggest mutual free times</span>
+              <span class="mt-card__sub"
+                >Check calendar conflicts and suggest mutual free times</span
+              >
             </div>
           </div>
         </header>
@@ -491,7 +492,9 @@ const REMINDERS: { label: string; minutes: number }[] = [
             (click)="findTimes()"
           >
             <ar-icon name="calendar" [size]="14" />
-            <span>{{ suggesting() ? 'Checking team calendars…' : 'Find a time when everyone is free' }}</span>
+            <span>{{
+              suggesting() ? 'Checking team calendars…' : 'Find a time when everyone is free'
+            }}</span>
           </button>
           <div class="mt-slot-opts">
             <label class="mt-slot-opt">
@@ -521,7 +524,9 @@ const REMINDERS: { label: string; minutes: number }[] = [
           @if (slots() !== null) {
             <div class="mt-slots-wrap">
               @if (slots()!.length) {
-                <span class="text-xs font-semibold text-muted uppercase">Suggested mutual slots (click to select):</span>
+                <span class="text-xs font-semibold text-muted uppercase"
+                  >Suggested mutual slots (click to select):</span
+                >
                 <div class="mt-slots-grid">
                   @for (s of slots(); track s.startUtc) {
                     <button type="button" class="mt-slot-pill" (click)="pickSlot(s)">
@@ -548,7 +553,9 @@ const REMINDERS: { label: string; minutes: number }[] = [
             </div>
             <div class="mt-card__titles">
               <h2 id="card-links-title" class="mt-card__title">Linked CRM Records</h2>
-              <span class="mt-card__sub">Associate this meeting with deals, contacts, or customer accounts</span>
+              <span class="mt-card__sub"
+                >Associate this meeting with deals, contacts, or customer accounts</span
+              >
             </div>
           </div>
         </header>
@@ -565,7 +572,9 @@ const REMINDERS: { label: string; minutes: number }[] = [
             </div>
             <div class="mt-card__titles">
               <h2 id="card-reminders-title" class="mt-card__title">Automated Reminders</h2>
-              <span class="mt-card__sub">Choose communication channels for scheduled reminders</span>
+              <span class="mt-card__sub"
+                >Choose communication channels for scheduled reminders</span
+              >
             </div>
           </div>
         </header>
@@ -603,7 +612,9 @@ const REMINDERS: { label: string; minutes: number }[] = [
             </div>
             <div class="mt-card__titles">
               <h2 id="card-notes-title" class="mt-card__title">Notes & Agenda</h2>
-              <span class="mt-card__sub">Internal meeting goals, discussion agenda, or customer notes</span>
+              <span class="mt-card__sub"
+                >Internal meeting goals, discussion agenda, or customer notes</span
+              >
             </div>
           </div>
         </header>
@@ -925,10 +936,7 @@ export class ArMeetingDialog implements OnInit, OnDestroy {
       reminderLeadMinutes: this.reminder(),
       reminderChannels: this.reminder() > 0 ? this.channels() : ReminderChannels.None,
       remindCustomer:
-        this.reminder() > 0 &&
-        this.channels() !== 0 &&
-        this.remindCustomer() &&
-        this.hasCustomer(),
+        this.reminder() > 0 && this.channels() !== 0 && this.remindCustomer() && this.hasCustomer(),
       attendeeUserIds: [...this.attendees()].filter((id) => id !== this.directory.meId),
       guests: this.guests()
         .filter((g) => g.name.trim())

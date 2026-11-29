@@ -48,9 +48,7 @@ abstract class NewSalesRecordPage {
   imports: [ArNewSalesOrder],
   providers: [{ provide: AR_DIALOG_INLINE, useValue: true }],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ar-new-sales-order [initialCustomer]="customer" (closed)="done($event)" />
-  `,
+  template: ` <ar-new-sales-order [initialCustomer]="customer" (closed)="done($event)" /> `,
   styleUrl: './new-sales-record-pages.scss',
 })
 export class ArNewSalesOrderPage extends NewSalesRecordPage {
@@ -110,7 +108,9 @@ export class ArEditSalesOrderPage extends NewSalesRecordPage {
   template: `
     <ar-topbar
       help="Make a delivery challan for goods leaving your premises, with its purpose, transport and site address."
-      title="New delivery challan" [subtitle]="customer?.label ?? ''" />
+      title="New delivery challan"
+      [subtitle]="customer?.label ?? ''"
+    />
     <div class="new-record ar-scroll">
       <ar-new-delivery-challan [initialCustomer]="customer" (closed)="done($event)" />
     </div>
@@ -134,7 +134,9 @@ export class ArNewDeliveryChallanPage extends NewSalesRecordPage {
   template: `
     <ar-topbar
       help="Change a delivery challan's purpose, transport, site address and goods."
-      title="Edit delivery challan" [subtitle]="challan()?.challanNumber ?? ''" />
+      title="Edit delivery challan"
+      [subtitle]="challan()?.challanNumber ?? ''"
+    />
     <div class="new-record ar-scroll">
       @if (problem(); as p) {
         <p role="alert">{{ p }}</p>
@@ -176,9 +178,7 @@ export class ArEditDeliveryChallanPage extends NewSalesRecordPage {
   imports: [ArNewSalesInvoice],
   providers: [{ provide: AR_DIALOG_INLINE, useValue: true }],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `
-    <ar-new-sales-invoice [initialCustomer]="customer" (closed)="done($event)" />
-  `,
+  template: ` <ar-new-sales-invoice [initialCustomer]="customer" (closed)="done($event)" /> `,
   styleUrl: './new-sales-record-pages.scss',
 })
 export class ArNewSalesInvoicePage extends NewSalesRecordPage {

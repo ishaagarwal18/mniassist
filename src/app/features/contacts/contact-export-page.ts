@@ -45,7 +45,9 @@ export function exportToken(downloadUrl: string | null | undefined): string | nu
   template: `
     <ar-topbar
       help="The contacts file you asked for: its progress, and the download once it is ready."
-      title="Contact export" subtitle="Your exported contacts file" />
+      title="Contact export"
+      subtitle="Your exported contacts file"
+    />
     <div class="wp">
       <p class="wp__muted"><a routerLink="/contacts">← Contacts</a></p>
       <section class="wp__card">

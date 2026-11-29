@@ -80,7 +80,9 @@ export class ArProjectFormPage {
   });
   protected readonly teamNames = computed(() =>
     this.users()
-      .filter((u) => this.form().teamUserIds.includes(u.userId) && u.userId !== this.form().ownerUserId)
+      .filter(
+        (u) => this.form().teamUserIds.includes(u.userId) && u.userId !== this.form().ownerUserId,
+      )
       .map((u) => u.name),
   );
   /** The key dates that are set, in date order, for the summary timeline. */

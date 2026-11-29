@@ -83,7 +83,9 @@
         </div>
       </div>
       <div class="md-kpi-card__body">
-        <span class="md-kpi-card__value md-kpi-card__value--success font-mono">{{ rupees(total()) }}</span>
+        <span class="md-kpi-card__value md-kpi-card__value--success font-mono">{{
+          rupees(total())
+        }}</span>
         <span class="md-kpi-card__sub">{{ rows().length }} total billable milestones</span>
       </div>
       <div class="md-kpi-card__indicator md-kpi-card__indicator--amount"></div>
@@ -107,7 +109,9 @@
         </div>
       </div>
       <div class="md-kpi-card__body">
-        <span class="md-kpi-card__value md-kpi-card__value--amber font-mono">{{ draftCount() }}</span>
+        <span class="md-kpi-card__value md-kpi-card__value--amber font-mono">{{
+          draftCount()
+        }}</span>
         <span class="md-kpi-card__sub">Drafts created for review</span>
       </div>
       <div class="md-kpi-card__indicator md-kpi-card__indicator--draft"></div>
@@ -227,7 +231,8 @@
       <!-- Quick summary indicator -->
       <div class="md-controls-card__meta">
         <span class="md-meta-count">
-          Showing <strong>{{ filteredRows().length }}</strong> of <strong>{{ rows().length }}</strong> milestones
+          Showing <strong>{{ filteredRows().length }}</strong> of
+          <strong>{{ rows().length }}</strong> milestones
         </span>
       </div>
     </div>
@@ -305,7 +310,11 @@
                 <!-- 1. Customer -->
                 <td class="td-cust">
                   <div class="md-cust-cell">
-                    <span class="md-cust-name" [title]="d.customerName || 'Customer'" translate="no">
+                    <span
+                      class="md-cust-name"
+                      [title]="d.customerName || 'Customer'"
+                      translate="no"
+                    >
                       {{ d.customerName || 'Customer' }}
                     </span>
                   </div>
@@ -352,7 +361,11 @@
                     <span
                       class="md-days-badge font-mono"
                       [class.md-days-badge--late]="d.daysReady >= 2"
-                      [title]="d.daysReady >= 2 ? 'Ready for ' + d.daysReady + ' days without an invoice issued' : 'Ready for ' + d.daysReady + ' days'"
+                      [title]="
+                        d.daysReady >= 2
+                          ? 'Ready for ' + d.daysReady + ' days without an invoice issued'
+                          : 'Ready for ' + d.daysReady + ' days'
+                      "
                     >
                       {{ d.daysReady }}d
                     </span>
@@ -404,7 +417,9 @@
         @if (rows().length === 0) {
           <h3 class="md-empty-state__title">No milestones ready to bill</h3>
           <p class="md-empty-state__desc">
-            When sales order milestones meet their statutory or commercial conditions (such as order confirmation, advance payment receipt, or goods dispatch), they will appear here ready to prepare tax invoices.
+            When sales order milestones meet their statutory or commercial conditions (such as order
+            confirmation, advance payment receipt, or goods dispatch), they will appear here ready
+            to prepare tax invoices.
           </p>
           <div class="md-empty-state__actions">
             <a ar-button variant="primary" routerLink="/sales/orders" icon="sales-orders">
@@ -417,7 +432,8 @@
         } @else {
           <h3 class="md-empty-state__title">No milestones match your criteria</h3>
           <p class="md-empty-state__desc">
-            Try adjusting your search query, customer filter, or status pills to view matching milestones.
+            Try adjusting your search query, customer filter, or status pills to view matching
+            milestones.
           </p>
           <div class="md-empty-state__actions">
             <button ar-button variant="primary" type="button" (click)="clearFilters()">
