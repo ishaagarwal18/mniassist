@@ -250,7 +250,7 @@ const LOW_RECOVERY_CODES = 3;
       gap: 10px;
     }
     .tf__note {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .tf__note--warn {
@@ -259,7 +259,7 @@ const LOW_RECOVERY_CODES = 3;
     }
     .tf__muted {
       margin: 8px 0 12px;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .tf__actions {
@@ -272,7 +272,7 @@ const LOW_RECOVERY_CODES = 3;
       display: flex;
       flex-direction: column;
       gap: 14px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .tf__steps p {
       margin: 0 0 8px;
@@ -283,12 +283,12 @@ const LOW_RECOVERY_CODES = 3;
       margin: 6px 0;
     }
     .tf__key {
-      font: 500 12.5px var(--ar-font-mono);
+      font: 500 var(--ar-fs-sm) var(--ar-font-mono);
       letter-spacing: 0.05em;
       user-select: all;
     }
     .tf__code {
-      font: 600 18px var(--ar-font-mono);
+      font: 600 var(--ar-fs-xl) var(--ar-font-mono);
       letter-spacing: 0.3em;
       max-width: 180px;
     }
@@ -301,7 +301,7 @@ const LOW_RECOVERY_CODES = 3;
       list-style: none;
       border-radius: 6px;
       background: var(--ar-ink-50);
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
     }
     .tf__code-tools {
       display: flex;
@@ -313,14 +313,14 @@ const LOW_RECOVERY_CODES = 3;
     .fld__k {
       display: block;
       margin-bottom: 4px;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .link {
       border: 0;
       background: none;
       cursor: pointer;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
       margin-left: 6px;
     }

@@ -242,7 +242,7 @@ import { ArWorkspaceManageDialog } from './workspace-manage-dialog';
       border: 0;
       background: none;
       cursor: pointer;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
       margin-left: 12px;
     }
@@ -255,14 +255,14 @@ import { ArWorkspaceManageDialog } from './workspace-manage-dialog';
     .fld__k {
       display: block;
       margin-bottom: 4px;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .fld__hint,
     .fld__bad {
       display: block;
       margin-top: 4px;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .fld__bad {

@@ -142,12 +142,12 @@ const FOREVER_MS = 50 * 365 * 24 * 3_600_000;
     }
     .us__muted {
       margin: 10px 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .us__h {
       margin: 16px 0 8px;
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -166,7 +166,7 @@ const FOREVER_MS = 50 * 365 * 24 * 3_600_000;
     .fld__k {
       display: block;
       margin-bottom: 4px;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .chk {
@@ -174,7 +174,7 @@ const FOREVER_MS = 50 * 365 * 24 * 3_600_000;
       align-items: center;
       gap: 7px;
       margin-top: 8px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
   `,

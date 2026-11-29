@@ -486,7 +486,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
     }
     .intro {
       margin: 0;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
     .card {
@@ -522,7 +522,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
       cursor: pointer;
     }
@@ -530,7 +530,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
       flex-wrap: wrap;
     }
@@ -538,7 +538,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
       background: var(--ar-surface-100);
       padding: 3px 6px;
       border-radius: 4px;
-      font-size: 11.5px;
+      font-size: var(--ar-fs-xs);
     }
     .mode {
       display: grid;
@@ -552,7 +552,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
       padding: 0.6rem 0.75rem;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
-      font: 400 13px/1.4 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.4 var(--ar-font-sans);
       color: var(--ar-ink-800);
       cursor: pointer;
     }
@@ -562,7 +562,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
     }
     .mode__opt small {
       display: block;
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-500);
     }
     .pair {
@@ -581,7 +581,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
     }
     .pair legend {
       padding: 0 4px;
-      font: 600 12.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .actions {
@@ -594,7 +594,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
       margin: 0;
       padding: 0.5rem 0.75rem;
       border-radius: 6px;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .test--ok {
       background: var(--ar-teal-50, #f0fdfa);

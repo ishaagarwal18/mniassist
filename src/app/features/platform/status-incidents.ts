@@ -241,17 +241,17 @@ function localInput(utc?: string | null): string {
     }
     .si__main h2 {
       margin: 0 0 4px;
-      font: 600 14px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
     }
     .si__msg {
       margin: 0;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       white-space: pre-line;
     }
     .si__meta,
     .si__empty {
       margin: 4px 0 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .si__act {
@@ -270,7 +270,7 @@ function localInput(utc?: string | null): string {
       margin: 0;
       padding: 0;
       border: 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .si__when {
       display: grid;
@@ -280,7 +280,7 @@ function localInput(utc?: string | null): string {
     .si__error {
       margin: 0;
       color: var(--ar-red-600);
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
   `,
 })

@@ -387,13 +387,13 @@ import { IntegrationState } from '../../proxy/integrations/integration-state.enu
     }
     .erp__title {
       margin: 0;
-      font: 600 15px var(--ar-font-sans);
+      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .erp__lead {
       margin: 0;
       max-width: 72ch;
-      font: 400 12.5px/1.55 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.55 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .erp__row {
@@ -412,12 +412,12 @@ import { IntegrationState } from '../../proxy/integrations/integration-state.enu
       flex-wrap: wrap;
     }
     .erp__name {
-      font: 600 13.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .erp__counts {
       margin: 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .erp__fails {
@@ -437,11 +437,11 @@ import { IntegrationState } from '../../proxy/integrations/integration-state.enu
       background: var(--ar-warn-50, #fff7e6);
     }
     .erp__what {
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-800, var(--ar-ink-900));
     }
     .erp__why {
-      font: 400 12px/1.45 var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs)/1.45 var(--ar-font-sans);
       color: var(--ar-ink-600, var(--ar-ink-500));
       overflow-wrap: anywhere;
     }
@@ -452,17 +452,17 @@ import { IntegrationState } from '../../proxy/integrations/integration-state.enu
     }
     .erp__empty {
       margin: 0;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .erp__err {
       margin: 0;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
     .erp__ok {
       margin: 0;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-good-600, #067647);
     }
     .erp__form {
@@ -474,7 +474,7 @@ import { IntegrationState } from '../../proxy/integrations/integration-state.enu
       display: flex;
       gap: 8px;
       align-items: flex-start;
-      font: 400 13px/1.45 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
       color: var(--ar-ink-800, var(--ar-ink-900));
     }
     .erp__check input {

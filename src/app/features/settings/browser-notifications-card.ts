@@ -95,7 +95,7 @@ import { ArAlertTemplateStatus } from '../notifications/alert-template-status';
   styles: `
     .bn__muted {
       margin: 0 0 10px;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .bn__alerts {
@@ -116,12 +116,12 @@ import { ArAlertTemplateStatus } from '../notifications/alert-template-status';
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .bn__scope legend {
       margin-bottom: 4px;
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
     }
     .bn__scope label {
       display: flex;

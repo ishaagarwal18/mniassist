@@ -160,11 +160,11 @@ import { ArBanner, ArButton, ArCard } from '../../ui';
       display: flex;
       flex-direction: column;
       min-width: 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .la__muted {
       margin: 0 0 10px;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .la__who .la__muted {
@@ -187,7 +187,7 @@ import { ArBanner, ArButton, ArCard } from '../../ui';
     .fld__k {
       display: block;
       margin-bottom: 4px;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .link {
@@ -195,7 +195,7 @@ import { ArBanner, ArButton, ArCard } from '../../ui';
       background: none;
       cursor: pointer;
       padding: 0;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
     }
     .link:disabled {

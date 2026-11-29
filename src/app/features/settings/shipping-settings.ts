@@ -138,7 +138,7 @@ function problem(e: unknown, fallback: string): string {
     }
     .sh__ok {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-good-600, #067647);
     }
     .sh__grid {
@@ -150,11 +150,11 @@ function problem(e: unknown, fallback: string): string {
       display: flex;
       gap: 8px;
       align-items: flex-start;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .sh__h {
       margin: 8px 0 0;
-      font: 600 13.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
     }
     .sh__soft {
       font-weight: 400;
@@ -162,12 +162,12 @@ function problem(e: unknown, fallback: string): string {
     }
     .sh__hint {
       margin: 0;
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .sh__err {
       margin: 0;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
   `,

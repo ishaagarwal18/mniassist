@@ -101,7 +101,7 @@ import { MAX_DELEGATION_DAYS, delegationPeriod, indianToday } from './delegation
     }
     .dg__h {
       margin: 14px 0 6px;
-      font: 600 12.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .dg__row {
@@ -120,11 +120,11 @@ import { MAX_DELEGATION_DAYS, delegationPeriod, indianToday } from './delegation
       display: flex;
       flex-direction: column;
       min-width: 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .dg__muted {
       margin: 0 0 10px;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .dg__who .dg__muted {
@@ -140,7 +140,7 @@ import { MAX_DELEGATION_DAYS, delegationPeriod, indianToday } from './delegation
       background: none;
       cursor: pointer;
       padding: 0;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
     }
     .link:disabled {

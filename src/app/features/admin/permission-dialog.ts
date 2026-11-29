@@ -144,7 +144,7 @@ interface TreeRow {
   styles: `
     .hint {
       color: var(--ar-ink-400);
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       padding: 16px 0;
     }
     .perm-toolbar {
@@ -152,11 +152,11 @@ interface TreeRow {
       align-items: center;
       justify-content: space-between;
       margin-bottom: 10px;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
     .perm-toolbar__counts {
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
     }
     .perm-toolbar__actions {
       display: flex;
@@ -171,7 +171,7 @@ interface TreeRow {
       align-items: center;
       gap: 10px;
       cursor: pointer;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .perm--group {
@@ -182,11 +182,11 @@ interface TreeRow {
       display: block;
       white-space: normal;
       line-height: 1.4;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .perm__count {
-      font: 600 12px var(--ar-font-mono);
+      font: 600 var(--ar-fs-xs) var(--ar-font-mono);
       color: var(--ar-ink-500);
     }
   `,

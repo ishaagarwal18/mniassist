@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: flex;
   flex-direction: column;
@@ -21,7 +22,7 @@
   align-items: start;
 }
 
-@media (max-width: 860px) {
+@include bp.tablet {
   .pl {
     padding: 12px 16px 24px;
   }
@@ -42,7 +43,7 @@
 
 .pl__area {
   margin: 10px 8px 4px;
-  font-size: 11px;
+  font-size: var(--ar-fs-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -65,7 +66,7 @@
   background: transparent;
   color: var(--ar-ink-800);
   font: inherit;
-  font-size: 13.5px;
+  font-size: var(--ar-fs-md);
   text-align: left;
   cursor: pointer;
 
@@ -100,14 +101,14 @@
 
 .pl__title {
   margin: 0 0 4px;
-  font-size: 17px;
+  font-size: var(--ar-fs-lg);
   font-weight: 600;
   color: var(--ar-ink-900);
 }
 
 .pl__note {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-ink-500);
 }
 
@@ -151,13 +152,13 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-ink-700);
 }
 
 .pl__bad {
   margin: 0;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   color: var(--ar-red-600);
 }
 

@@ -165,7 +165,7 @@ export class ArNewsletterPage {
   protected readonly preview = computed<SafeHtml>(() => {
     const e = this.editing();
     if (!e) return '';
-    return this.sanitizer.bypassSecurityTrustHtml(`<!doctype html><html><body style="margin:0;padding:16px;background:#f5f7fb;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:15px;line-height:1.6;color:#344054"><div style="max-width:600px;margin:0 auto;padding:28px;background:#fff;border-radius:14px">${e.body}<hr style="border:0;border-top:1px solid #e4e7ec;margin:28px 0 14px"><p style="margin:0;color:#667085;font-size:12px">You're receiving this because you subscribed to the MNI Assist newsletter at mniassist.com. <a href="#" style="color:#667085">Unsubscribe</a> at any time.</p></div></body></html>`);
+    return this.sanitizer.bypassSecurityTrustHtml(`<!doctype html><html><body style="margin:0;padding:16px;background:#f5f7fb;font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;font-size:var(--ar-fs-lg);line-height:1.6;color:#344054"><div style="max-width:600px;margin:0 auto;padding:28px;background:#fff;border-radius:14px">${e.body}<hr style="border:0;border-top:1px solid #e4e7ec;margin:28px 0 14px"><p style="margin:0;color:#667085;font-size:var(--ar-fs-xs)">You're receiving this because you subscribed to the MNI Assist newsletter at mniassist.com. <a href="#" style="color:#667085">Unsubscribe</a> at any time.</p></div></body></html>`);
   });
 
   protected async save(): Promise<NewsletterIssueDto | null> {

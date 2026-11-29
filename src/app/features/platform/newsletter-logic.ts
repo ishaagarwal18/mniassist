@@ -37,7 +37,7 @@ export function issueProgress(i: Pick<NewsletterIssueDto, 'recipientCount' | 'se
 export const STARTER_BODY = `<h1 style="margin:0 0 12px;font-size:22px;color:#0b1220">What's new in MNI Assist</h1>
 <p>Hello,</p>
 <p>Here's what changed this month, and one idea you can use with your customers this week.</p>
-<h2 style="font-size:17px;color:#0b1220">New in the product</h2>
+<h2 style="font-size:var(--ar-fs-lg);color:#0b1220">New in the product</h2>
 <ul>
   <li>…</li>
 </ul>

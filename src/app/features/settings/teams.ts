@@ -309,12 +309,12 @@ const EMPTY: Draft = {
     }
     .tm__strat-l {
       display: block;
-      font: 600 13px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .tm__strat-h {
       display: block;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .tm__people-picker {
@@ -331,12 +331,12 @@ const EMPTY: Draft = {
       display: flex;
       align-items: center;
       gap: 8px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       cursor: pointer;
     }
     .tm__note {
       margin: 0;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
   `,

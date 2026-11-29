@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 :host {
   display: flex;
   flex-direction: column;
@@ -28,7 +29,7 @@
 }
 .panel__title {
   margin: 0 0 12px;
-  font: 600 15px var(--ar-font-sans);
+  font: 600 var(--ar-fs-lg) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .panel__head .panel__title {
@@ -54,7 +55,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
 .ai__check--lead {
@@ -66,7 +67,7 @@
   display: block;
   margin: 6px 0 0;
   max-width: 78ch;
-  font: 400 12px/1.6 var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs)/1.6 var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .ai__hint strong {
@@ -81,16 +82,16 @@
 }
 .ai__err {
   margin: 0;
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-warn-600);
 }
 .ai__notice {
   margin: 0;
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
 :host code {
-  font: 500 11.5px var(--ar-font-mono);
+  font: 500 var(--ar-fs-xs) var(--ar-font-mono);
   background: var(--ar-bg-100);
   border-radius: 3px;
   padding: 1px 5px;
@@ -114,7 +115,7 @@
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 11.5px;
+  font-size: var(--ar-fs-xs);
   color: var(--ar-ink-500);
 }
 .ai__answer {
@@ -122,7 +123,7 @@
   padding: 11px 14px;
   border-radius: var(--ar-radius-control);
   background: var(--ar-bg-100);
-  font: 400 13px/1.6 var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm)/1.6 var(--ar-font-sans);
   color: var(--ar-ink-900);
   white-space: pre-wrap;
 }
@@ -136,12 +137,12 @@
   display: flex;
   justify-content: space-between;
   gap: 12px;
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
 .ai__passage p {
   margin: 6px 0 0;
-  font: 400 12px/1.6 var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs)/1.6 var(--ar-font-sans);
   color: var(--ar-ink-500);
   white-space: pre-wrap;
 }
@@ -158,7 +159,7 @@
   text-align: center;
   color: var(--ar-ink-400);
   padding: 26px 12px;
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .sr-only {
   position: absolute;
@@ -172,7 +173,7 @@
   border: 0;
 }
 
-@media (max-width: 900px) {
+@include bp.tablet {
   .ai__grid {
     grid-template-columns: 1fr;
   }

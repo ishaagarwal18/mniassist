@@ -117,7 +117,7 @@ import { ArBanner, ArButton, ArCard, ArDialog } from '../../ui';
   styles: `
     .hint {
       color: var(--ar-ink-400);
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       padding: 16px 0;
     }
     .feat-list {
@@ -159,16 +159,16 @@ import { ArBanner, ArButton, ArCard, ArDialog } from '../../ui';
       flex-wrap: wrap;
     }
     .feat-name {
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .feat-key {
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-400);
     }
     .feat-desc {
       margin: 2px 0 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .feat-control {
@@ -181,7 +181,7 @@ import { ArBanner, ArButton, ArCard, ArDialog } from '../../ui';
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
       cursor: pointer;
     }

@@ -464,7 +464,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
               @if (pwFor(); as u) {
                 <div class="wm__pw-card">
                   <div class="wm__pw-head">
-                    <h4 style="margin: 0; font-size: 14px;">
+                    <h4 style="margin: 0; font-size: var(--ar-fs-md);">
                       Set new password for <strong>{{ u.name || u.userName }}</strong>
                     </h4>
                     <button ar-button type="button" variant="ghost" (click)="pwFor.set(null)">
@@ -753,12 +753,12 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       flex-wrap: wrap;
       align-items: center;
       gap: 6px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
     .wm__p {
       margin: 12px 0;
-      font: 400 13px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .wm__row {
@@ -776,7 +776,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     }
     .wm__h {
       margin: 18px 0 0;
-      font: 600 12.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .wm__check {
@@ -784,14 +784,14 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       align-items: center;
       gap: 8px;
       margin-top: 12px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .wm__user {
       font-weight: 500;
       color: var(--ar-ink-900);
     }
     .wm__sub {
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-500);
     }
     .wm__act {
@@ -822,7 +822,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 13px;
+      font-size: var(--ar-fs-sm);
       color: var(--ar-ink-700);
     }
     .wm__table {
@@ -832,7 +832,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     .wm__table table {
       width: 100%;
       border-collapse: collapse;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .wm__table th,
     .wm__table td {
@@ -843,7 +843,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     }
     .wm__table th {
       border-top: 0;
-      font: 600 11.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -855,7 +855,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       margin-top: 16px;
     }
     .wm__link {
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-blue-600, var(--ar-ink-700));
     }
     .wm__conn {
@@ -870,13 +870,13 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     .fld__k {
       display: block;
       margin-bottom: 4px;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .fld__h {
       display: block;
       margin-top: 3px;
-      font: 400 11.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
   `,

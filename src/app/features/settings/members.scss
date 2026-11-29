@@ -23,14 +23,14 @@
 .block__t,
 .invite__t {
   margin: 0 0 14px;
-  font: 600 14px var(--ar-font-sans);
+  font: 600 var(--ar-fs-md) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .block__empty,
 .invite__hint {
   margin: 12px 0 0;
   max-width: 76ch;
-  font: 400 12px/1.55 var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs)/1.55 var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 
@@ -48,7 +48,7 @@
   grid-column: 1 / -1;
 }
 .fld__k {
-  font: 500 11.5px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .fld__opt {
@@ -58,7 +58,7 @@
 .fld__in {
   height: 34px;
   padding: 0 10px;
-  font: 400 13px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-control);
   background: var(--ar-white);
@@ -78,7 +78,7 @@
   display: block;
   margin-top: 6px;
   word-break: break-all;
-  font-size: 11.5px;
+  font-size: var(--ar-fs-xs);
 }
 
 .mb__person {
@@ -96,7 +96,7 @@
   justify-content: center;
   background: var(--ar-teal-100);
   color: var(--ar-teal-600);
-  font: 600 10.5px var(--ar-font-sans);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .mb__avatar--off {
   background: var(--ar-line-200);
@@ -107,11 +107,11 @@
   flex-direction: column;
 }
 .mb__name {
-  font: 500 13px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .mb__email {
-  font: 400 11.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 .mb__chips {
@@ -120,11 +120,11 @@
   gap: 5px;
 }
 .mb__teams {
-  font: 400 12.5px var(--ar-font-sans);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .mb__none {
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 .mb__off {
@@ -140,7 +140,7 @@
   border: 0;
   cursor: pointer;
   padding: 4px 6px;
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .link:hover {
@@ -167,7 +167,7 @@
 }
 .mb__closed summary {
   cursor: pointer;
-  font: 500 12px var(--ar-font-sans);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
   padding: 6px 0;
 }
@@ -206,11 +206,11 @@
   gap: 2px;
 }
 .dv__name {
-  font: 500 13px var(--ar-font-sans);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .dv__meta,
 .dv__none {
-  font: 400 12px var(--ar-font-sans);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }

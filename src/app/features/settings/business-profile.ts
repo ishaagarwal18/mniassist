@@ -283,6 +283,7 @@ const EMPTY: UpdateWorkspaceProfileInput = {
     </form>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -306,7 +307,7 @@ const EMPTY: UpdateWorkspaceProfileInput = {
     }
     .block__t {
       margin: 0 0 14px;
-      font: 600 14px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .grid {
@@ -324,12 +325,12 @@ const EMPTY: UpdateWorkspaceProfileInput = {
       grid-column: 1 / -1;
     }
     .fld__k {
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .fld__hint,
     .fld__bad {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .fld__bad {
@@ -348,11 +349,11 @@ const EMPTY: UpdateWorkspaceProfileInput = {
       display: flex;
       flex-direction: column;
       gap: 2px;
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .preview__k {
-      font: 600 11px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       letter-spacing: 0.06em;
       text-transform: uppercase;
       color: var(--ar-ink-400);
@@ -361,7 +362,7 @@ const EMPTY: UpdateWorkspaceProfileInput = {
       font-weight: 600;
       color: var(--ar-ink-900);
     }
-    @media (max-width: 640px) {
+    @include bp.small {
       .bp {
         padding: 14px 12px 24px;
       }

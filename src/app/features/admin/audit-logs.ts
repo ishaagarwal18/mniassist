@@ -691,14 +691,14 @@ const numberOrUndefined = (s: string) => {
     .fld__k {
       display: block;
       margin-bottom: 4px;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .chk {
       display: flex;
       align-items: center;
       gap: 7px;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
       padding-bottom: 8px;
     }
@@ -707,11 +707,11 @@ const numberOrUndefined = (s: string) => {
       gap: 8px;
     }
     .al__req {
-      font-size: 12px;
+      font-size: var(--ar-fs-xs);
       word-break: break-all;
     }
     .al__sub {
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-400);
     }
     .al__pager {
@@ -720,7 +720,7 @@ const numberOrUndefined = (s: string) => {
       justify-content: flex-end;
       gap: 8px;
       margin-top: 10px;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .al__pager span {
@@ -731,7 +731,7 @@ const numberOrUndefined = (s: string) => {
       grid-template-columns: 110px 1fr;
       gap: 6px 12px;
       margin: 0 0 12px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .al__facts dt {
       color: var(--ar-ink-500);
@@ -743,7 +743,7 @@ const numberOrUndefined = (s: string) => {
     }
     .al__h {
       margin: 16px 0 6px;
-      font: 600 12px var(--ar-font-sans);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -755,7 +755,7 @@ const numberOrUndefined = (s: string) => {
       overflow: auto;
       border-radius: 6px;
       background: var(--ar-ink-50);
-      font: 400 11.5px var(--ar-font-mono);
+      font: 400 var(--ar-fs-xs) var(--ar-font-mono);
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -773,13 +773,13 @@ const numberOrUndefined = (s: string) => {
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      font: 500 12.5px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .al__props {
       width: 100%;
       margin-top: 6px;
       border-collapse: collapse;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
     }
     .al__props th {
       text-align: left;

@@ -307,11 +307,11 @@ interface Row extends IdentityUserDto {
       gap: 16px;
     }
     .u-name {
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .u-sub {
-      font-size: 11px;
+      font-size: var(--ar-fs-xs);
       color: var(--ar-ink-400);
     }
     .ta-actions {
@@ -326,7 +326,7 @@ interface Row extends IdentityUserDto {
       border: 0;
       background: none;
       cursor: pointer;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
       margin-left: 12px;
     }
@@ -351,20 +351,20 @@ interface Row extends IdentityUserDto {
     .fld__k {
       display: block;
       margin-bottom: 4px;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .fld__hint {
       display: block;
       margin-bottom: 4px;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .chk {
       display: flex;
       align-items: center;
       gap: 7px;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .roles {

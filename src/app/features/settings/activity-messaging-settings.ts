@@ -118,7 +118,7 @@ import { ArButton, ArCard } from '../../ui';
     }
     .am__hint {
       margin: 0;
-      font: 400 12.5px/1.5 var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .am__list {
@@ -128,7 +128,7 @@ import { ArButton, ArCard } from '../../ui';
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .am__list li {
       display: flex;

@@ -291,6 +291,7 @@ const PREVIEW_DELAY_MS = 600;
     </ng-template>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       display: flex;
       flex-direction: column;
@@ -309,7 +310,7 @@ const PREVIEW_DELAY_MS = 600;
       align-items: start;
       overflow-x: auto;
     }
-    @media (max-width: 860px) {
+    @include bp.tablet {
       .et {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -336,11 +337,11 @@ const PREVIEW_DELAY_MS = 600;
       box-shadow: inset 3px 0 0 var(--ar-blue-600);
     }
     .et__item-name {
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .et__item-desc {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .et__main {
@@ -352,7 +353,7 @@ const PREVIEW_DELAY_MS = 600;
     }
     .et__muted {
       margin: 0 0 12px;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .fld {
@@ -362,11 +363,11 @@ const PREVIEW_DELAY_MS = 600;
     .fld__k {
       display: block;
       margin-bottom: 4px;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .et__code {
-      font: 400 12.5px/1.5 var(--ar-font-mono);
+      font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-mono);
       white-space: pre;
       resize: vertical;
       width: 100%;
@@ -381,7 +382,7 @@ const PREVIEW_DELAY_MS = 600;
       border: 1px solid var(--ar-line-200);
       border-radius: 999px;
       background: var(--ar-bg-100);
-      font: 400 12px var(--ar-font-mono);
+      font: 400 var(--ar-fs-xs) var(--ar-font-mono);
       color: var(--ar-ink-700);
       cursor: pointer;
     }
@@ -395,7 +396,7 @@ const PREVIEW_DELAY_MS = 600;
     }
     .et__subject {
       margin: 0 0 10px;
-      font: 500 13px var(--ar-font-sans);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .et__subject span {
       color: var(--ar-ink-500);
@@ -526,7 +527,7 @@ export class ArEmailTemplates {
     this.newDesc.set('');
     this.newSubject.set('{{ model.workspace_name }} — Notification');
     this.newBody.set(
-      `<h2 style="margin:0 0 10px;font-size:18px">Hello {{ model.recipient_name | html.escape }},</h2>\n<p style="margin:0 0 14px">This is a notification from {{ model.workspace_name | html.escape }}.</p>\n<p style="margin:0 0 14px"><a href="{{ model.action_url | html.escape }}">View details</a></p>`,
+      `<h2 style="margin:0 0 10px;font-size:var(--ar-fs-xl)">Hello {{ model.recipient_name | html.escape }},</h2>\n<p style="margin:0 0 14px">This is a notification from {{ model.workspace_name | html.escape }}.</p>\n<p style="margin:0 0 14px"><a href="{{ model.action_url | html.escape }}">View details</a></p>`,
     );
     this.createError.set(null);
     this.createDialog.set(true);

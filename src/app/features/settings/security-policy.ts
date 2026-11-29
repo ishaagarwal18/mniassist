@@ -285,7 +285,7 @@ type Num = {
     }
     .sp__muted {
       margin: 10px 0 0;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .fld {
@@ -294,7 +294,7 @@ type Num = {
     .fld__k {
       display: block;
       margin-bottom: 4px;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .sp__first {
@@ -304,7 +304,7 @@ type Num = {
       border: 0;
       background: none;
       padding: 0;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-blue-600);
       cursor: pointer;
       text-decoration: underline;
@@ -313,7 +313,7 @@ type Num = {
       display: flex;
       align-items: center;
       gap: 7px;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
   `,

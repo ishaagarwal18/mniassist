@@ -61,7 +61,7 @@ const SHOWN = 10;
     }
     .sh__meta,
     .sh__muted {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .sh__muted {

@@ -354,7 +354,7 @@ export interface RoleTreeRow {
       min-width: 120px;
     }
     .row-role__name {
-      font: 600 13.5px var(--ar-font-sans);
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .row-role__chips {
@@ -362,7 +362,7 @@ export interface RoleTreeRow {
       gap: 4px;
     }
     .row-role__type {
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .row-actions {
@@ -376,7 +376,7 @@ export interface RoleTreeRow {
       align-items: center;
       gap: 10px;
       cursor: pointer;
-      font: 400 13px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .perm--group {
@@ -387,11 +387,11 @@ export interface RoleTreeRow {
       display: block;
       white-space: normal;
       line-height: 1.4;
-      font: 400 12.5px var(--ar-font-sans);
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .perm__count {
-      font: 600 12px var(--ar-font-mono);
+      font: 600 var(--ar-fs-xs) var(--ar-font-mono);
       color: var(--ar-ink-500);
     }
     .flag {
@@ -400,7 +400,7 @@ export interface RoleTreeRow {
       border-radius: 999px;
       padding: 1px 8px;
       cursor: pointer;
-      font: 500 11px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .flag:hover:not(:disabled) {
@@ -442,7 +442,7 @@ export interface RoleTreeRow {
       display: flex;
       align-items: center;
       gap: 7px;
-      font: 400 12px var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
       margin-top: 10px;
     }
@@ -453,7 +453,7 @@ export interface RoleTreeRow {
     .fld__k {
       display: block;
       margin-bottom: 4px;
-      font: 500 12px var(--ar-font-sans);
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
   `,
