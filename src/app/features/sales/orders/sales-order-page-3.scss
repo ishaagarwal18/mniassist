@@ -1,0 +1,94 @@
+.sod-btn-primary-cta {
+  background: #2165f5 !important;
+  border-color: #2165f5 !important;
+  color: #ffffff !important;
+  font-weight: 600 !important;
+  box-shadow: 0 1px 3px rgba(33, 101, 245, 0.3) !important;
+  transition: all 0.15s ease !important;
+
+  &:hover {
+    background: #1952cb !important;
+    border-color: #1952cb !important;
+    box-shadow: 0 4px 12px rgba(33, 101, 245, 0.35) !important;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+.sod-btn-danger {
+  color: #dc2626 !important;
+  border-color: #fecaca !important;
+  background: #ffffff !important;
+
+  &:hover {
+    background: #fef2f2 !important;
+    border-color: #f87171 !important;
+    color: #b91c1c !important;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 6. Syncfusion Grid High-Density Styling
+// ---------------------------------------------------------------------------
+
+::ng-deep .sod-table-wrap {
+  .e-grid {
+    border: none !important;
+    border-radius: 0;
+    font-family: inherit;
+    background: transparent;
+  }
+
+  .e-toolbar {
+    background: var(--ar-bg-50) !important;
+    border-bottom: 1px solid var(--ar-line-200) !important;
+    padding: 6px 12px !important;
+    min-height: 42px !important;
+
+    .e-toolbar-items {
+      background: transparent !important;
+    }
+
+    .e-tbar-btn {
+      background: #ffffff !important;
+      border: 1px solid var(--ar-line-300) !important;
+      border-radius: 6px !important;
+      padding: 3px 10px !important;
+      margin: 0 4px !important;
+
+      &:hover {
+        background: var(--ar-bg-100) !important;
+        border-color: #94a3b8 !important;
+      }
+
+      .e-tbar-btn-text,
+      .e-icons {
+        color: #334155 !important;
+        font-size: var(--ar-fs-xs) !important;
+        font-weight: 500 !important;
+      }
+    }
+
+    .e-toolbar-item.e-search-wrapper {
+      .e-input-group {
+        border-radius: 6px !important;
+        border-color: var(--ar-line-300) !important;
+        background: #ffffff !important;
+        height: 32px !important;
+
+        &.e-input-focus {
+          border-color: #2165f5 !important;
+          box-shadow: 0 0 0 2px rgba(33, 101, 245, 0.15) !important;
+        }
+
+        input {
+          font-size: var(--ar-fs-sm) !important;
+          padding-left: 8px !important;
+        }
+      }
+    }
+  }
+}

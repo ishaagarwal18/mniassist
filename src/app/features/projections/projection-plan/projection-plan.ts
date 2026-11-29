@@ -72,7 +72,8 @@ const ITEM_STATUS: Record<ProjectionItemStatus, { label: string; tone: ChipTone 
   imports: [ArTopbar, ArButton, ArChip, ArDialog, ArBanner, ArIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './projection-plan.html',
-  styleUrl: './projection-plan.scss',
+  // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./projection-plan.scss', './projection-plan-2.scss', './projection-plan-3.scss'],
 })
 export class ArProjectionPlan implements OnInit {
   private readonly api = inject(ProjectionPlanService);

@@ -1,0 +1,601 @@
+@use 'breakpoints' as bp;
+
+// ---------------------------------------------------------------------------
+// Scenarios Tab
+// ---------------------------------------------------------------------------
+.pp__scenarios-container {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  .scenarios-timestamp-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+    color: #64748b;
+
+    .timestamp-icon {
+      color: #7c3aed;
+    }
+  }
+
+  .pp__scen-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+
+    @include bp.tablet {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .scen-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid var(--ar-line-200);
+    border-radius: 9px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+    }
+
+    &--conservative::before {
+      background: #f59e0b;
+    }
+
+    &--plan::before {
+      background: #2563eb;
+    }
+
+    &--optimistic::before {
+      background: #10b981;
+    }
+
+    .scen-card__header {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .scen-badge {
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: #64748b;
+    }
+
+    .scen-title {
+      margin: 0;
+      font: 700 var(--ar-fs-md) var(--ar-font-sans, system-ui, sans-serif);
+      color: #0f172a;
+    }
+
+    .scen-metric-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .scen-metric-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--ar-line-200);
+
+      &:last-child {
+        border-bottom: 0;
+      }
+
+      .m-lbl {
+        font: 400 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
+        color: #64748b;
+      }
+
+      .m-val {
+        font: 600 var(--ar-fs-md) var(--ar-font-sans, system-ui, sans-serif);
+        color: #0f172a;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+  }
+
+  .pp__summary-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 18px;
+    background: #ffffff;
+    border: 1px solid var(--ar-line-200);
+    border-radius: 9px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+
+    .summary-card-head {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .summary-icon {
+      color: #7c3aed;
+    }
+
+    .summary-title {
+      margin: 0;
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
+      color: #0f172a;
+    }
+
+    .summary-text {
+      margin: 0;
+      font: 400 var(--ar-fs-sm)/1.6 var(--ar-font-sans, system-ui, sans-serif);
+      color: #334155;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// All Plans Tab
+// ---------------------------------------------------------------------------
+.pp__allplans-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--ar-line-200);
+  border-radius: 9px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+
+  .table-card-head {
+    padding: 12px 16px;
+    background: var(--ar-bg-50);
+    border-bottom: 1px solid var(--ar-line-200);
+
+    .head-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .head-title {
+      margin: 0;
+      font: 600 var(--ar-fs-md) var(--ar-font-sans, system-ui, sans-serif);
+      color: #0f172a;
+    }
+
+    .head-desc {
+      margin: 0;
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+      color: #64748b;
+    }
+  }
+
+  .row-current-plan td {
+    background: var(--ar-blue-100) !important;
+  }
+
+  .pp__plan-link {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    color: #2563eb;
+    font: 600 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
+    cursor: pointer;
+    text-align: left;
+
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: 0.6;
+    }
+  }
+
+  .pp__plan-code {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--ar-fs-xs);
+    color: #64748b;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Dialog Forms & Controls (Enterprise Redesign)
+// ---------------------------------------------------------------------------
+.modal-ai-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--ar-blue-100);
+  border: 1px solid var(--ar-blue-200);
+  border-radius: 10px;
+  margin-bottom: 16px;
+
+  .ai-sparkle-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--ar-blue-100);
+    color: #1d4ed8;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .ai-banner-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .ai-banner-title {
+    margin: 0;
+    font: 600 var(--ar-fs-md) var(--ar-font-sans, system-ui, sans-serif);
+    color: #1e40af;
+    letter-spacing: -0.01em;
+  }
+
+  .ai-banner-desc {
+    margin: 0;
+    font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans, system-ui, sans-serif);
+    color: #2563eb;
+  }
+}
+
+.modal-form-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-grid-2col {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+
+  @include bp.phone {
+    grid-template-columns: 1fr;
+  }
+}
+
+.modal-field-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.modal-field-label {
+  font: 600 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
+  color: #1e293b;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .modal-field-opt {
+    font-size: var(--ar-fs-xs);
+    font-weight: 400;
+    color: #94a3b8;
+  }
+}
+
+.modal-text-input {
+  width: 100%;
+  box-sizing: border-box;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--ar-line-300);
+  border-radius: 7px;
+  background: #ffffff;
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
+  color: #0f172a;
+  outline: none;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: #94a3b8;
+  }
+
+  &:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+
+  &::placeholder {
+    color: #94a3b8;
+    font-weight: 400;
+  }
+}
+
+.modal-textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1px solid var(--ar-line-300);
+  border-radius: 7px;
+  background: #ffffff;
+  font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans, system-ui, sans-serif);
+  color: #0f172a;
+  resize: vertical;
+  min-height: 56px;
+  outline: none;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: #94a3b8;
+  }
+
+  &:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+
+  &::placeholder {
+    color: #94a3b8;
+  }
+}
+
+.modal-select-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+
+  .field-select-icon {
+    position: absolute;
+    left: 10px;
+    color: #64748b;
+    pointer-events: none;
+  }
+
+  .modal-select {
+    width: 100%;
+    box-sizing: border-box;
+    height: 38px;
+    padding: 0 30px 0 32px;
+    border: 1px solid var(--ar-line-300);
+    border-radius: 7px;
+    background: #ffffff;
+    font: 500 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
+    color: #0f172a;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.15s ease;
+
+    &:hover {
+      border-color: #94a3b8;
+    }
+
+    &:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+  }
+}
+
+// Prefix / Suffix Addon Wrapper for ₹ and %
+.modal-input-addon-wrap {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  border: 1px solid var(--ar-line-300);
+  border-radius: 7px;
+  background: #ffffff;
+  overflow: hidden;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: #94a3b8;
+  }
+
+  &:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  }
+
+  .modal-addon-input {
+    flex: 1;
+    min-width: 0;
+    height: 38px;
+    padding: 0 12px;
+    border: 0;
+    outline: none;
+    font: 500 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
+    color: #0f172a;
+    background: transparent;
+
+    &--prefix {
+      order: 2;
+    }
+
+    &::placeholder {
+      color: #94a3b8;
+      font-weight: 400;
+    }
+  }
+
+  .modal-addon-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 12px;
+    height: 38px;
+    background: var(--ar-bg-50);
+    border-left: 1px solid var(--ar-line-200);
+    color: #64748b;
+    font: 600 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
+    user-select: none;
+
+    &--prefix {
+      order: 1;
+      border-left: 0;
+      border-right: 1px solid var(--ar-line-200);
+      font-weight: 700;
+      color: #0f172a;
+    }
+  }
+}
+
+// Pipeline Configuration Card
+.pipeline-config-card {
+  padding: 12px 14px;
+  background: var(--ar-bg-50);
+  border: 1px solid var(--ar-line-200);
+  border-radius: 8px;
+  transition: all 0.15s ease;
+
+  &:hover {
+    border-color: var(--ar-line-300);
+    background: #fcfdfe;
+  }
+
+  .pipeline-check-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  .pipeline-checkbox {
+    margin-top: 2px;
+    width: 16px;
+    height: 16px;
+    accent-color: #2563eb;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+
+  .pipeline-check-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .pipeline-check-label {
+    font: 600 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
+    color: #0f172a;
+  }
+
+  .pipeline-check-desc {
+    font: 400 var(--ar-fs-xs)/1.45 var(--ar-font-sans, system-ui, sans-serif);
+    color: #64748b;
+  }
+}
+
+// Helper Card for Baseline Distribution
+.modal-helper-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 12px;
+  background: var(--ar-bg-50);
+  border: 1px dashed var(--ar-line-300);
+  border-radius: 7px;
+  box-sizing: border-box;
+
+  .helper-icon {
+    color: #2563eb;
+    flex-shrink: 0;
+  }
+
+  .helper-text {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+  }
+
+  .helper-title {
+    font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+    color: #0f172a;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .helper-sub {
+    font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+    color: #64748b;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// Automatic Distribution Info Callout
+.modal-info-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--ar-bg-50);
+  border: 1px solid var(--ar-line-200);
+  border-radius: 8px;
+
+  .callout-icon {
+    color: #2563eb;
+    margin-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .callout-content {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans, system-ui, sans-serif);
+    color: #475569;
+
+    strong {
+      color: #0f172a;
+      font-weight: 600;
+    }
+  }
+}
+
+// Error Alert in Modal
+.modal-error-alert {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  background: #fef2f2;
+  border: 1px solid #fee2e2;
+  border-radius: 7px;
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+  color: #b91c1c;
+  margin-top: 12px;
+}
+
+// Modal Actions Footer
+.modal-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ar-line-200);
+
+  .btn-cta-primary {
+    font-weight: 600;
+    font-size: var(--ar-fs-sm);
+  }
+}

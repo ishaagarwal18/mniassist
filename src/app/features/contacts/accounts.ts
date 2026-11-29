@@ -116,7 +116,8 @@ const BLANK: Draft = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   templateUrl: './accounts.html',
-  styleUrl: './accounts.scss',
+  // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./accounts.scss', './accounts-2.scss'],
 })
 export class ArAccounts implements OnDestroy {
   @ViewChild('treegrid') treegrid?: TreeGridComponent;

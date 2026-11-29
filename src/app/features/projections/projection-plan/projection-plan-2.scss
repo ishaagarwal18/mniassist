@@ -1,0 +1,506 @@
+@use 'breakpoints' as bp;
+
+// ---------------------------------------------------------------------------
+// 5. Navigation Tabs
+// ---------------------------------------------------------------------------
+.pp__nav-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  border-bottom: 1px solid var(--ar-line-200);
+  padding-bottom: 0;
+  overflow-x: auto;
+}
+
+.nav-tab-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
+  color: #64748b;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+
+  &:hover {
+    color: #0f172a;
+    background: var(--ar-bg-100);
+    border-radius: 6px 6px 0 0;
+  }
+
+  &--active {
+    color: #1d4ed8 !important;
+    border-bottom-color: #2563eb !important;
+    font-weight: 600 !important;
+    background: transparent !important;
+
+    .nav-tab-badge {
+      background: var(--ar-blue-100);
+      color: #1d4ed8;
+      border-color: var(--ar-blue-200);
+    }
+  }
+
+  .tab-label {
+    letter-spacing: -0.01em;
+  }
+
+  .nav-tab-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: var(--ar-bg-100);
+    border: 1px solid var(--ar-line-200);
+    font-size: var(--ar-fs-xs);
+    font-weight: 600;
+    color: #64748b;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 6. Tables Grid: By Quarter & By Business Line
+// ---------------------------------------------------------------------------
+.pp__tables-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+
+  @include bp.tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pp__table-card {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--ar-line-200);
+  border-radius: 9px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+
+  .table-card-head {
+    padding: 12px 16px;
+    background: var(--ar-bg-50);
+    border-bottom: 1px solid var(--ar-line-200);
+
+    .head-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .head-title {
+      margin: 0;
+      font: 600 var(--ar-fs-md) var(--ar-font-sans, system-ui, sans-serif);
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+
+    .head-desc {
+      margin: 0;
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+      color: #64748b;
+    }
+  }
+
+  .table-footnote {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    background: var(--ar-bg-50);
+    border-top: 1px solid var(--ar-line-200);
+    font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+    color: #64748b;
+
+    .footnote-icon {
+      color: #94a3b8;
+      flex-shrink: 0;
+    }
+  }
+}
+
+.pp__table-wrap {
+  overflow-x: auto;
+  width: 100%;
+}
+
+.pp__clean-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
+  text-align: left;
+
+  thead tr {
+    background: var(--ar-bg-50);
+    border-bottom: 1px solid var(--ar-line-200);
+  }
+
+  th {
+    padding: 9px 12px;
+    font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    color: #64748b;
+    white-space: nowrap;
+
+    &.num {
+      text-align: right;
+    }
+  }
+
+  tbody tr {
+    border-bottom: 1px solid var(--ar-line-200);
+    transition: background 0.12s ease;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &:hover {
+      background: var(--ar-blue-100);
+    }
+  }
+
+  td {
+    padding: 9px 12px;
+    vertical-align: middle;
+    color: #1e293b;
+    white-space: nowrap;
+
+    &.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+  }
+
+  .col-quarter {
+    font-weight: 600;
+    color: #0f172a;
+  }
+
+  .col-bline {
+    font-weight: 500;
+    color: #0f172a;
+  }
+
+  .col-target {
+    font-weight: 600;
+    color: #334155;
+  }
+
+  .col-invoiced {
+    font-weight: 600;
+  }
+
+  .tbl-progress-cell {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 110px;
+  }
+
+  .tbl-progress-bar {
+    flex: 1;
+    height: 6px;
+    background: var(--ar-line-200);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .tbl-progress-fill {
+    height: 100%;
+    background: #2563eb;
+    border-radius: 999px;
+  }
+
+  .tbl-progress-pct {
+    font-size: var(--ar-fs-xs);
+    font-weight: 600;
+    color: #64748b;
+    font-variant-numeric: tabular-nums;
+    min-width: 28px;
+  }
+
+  .invoiced-with-realization {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: flex-end;
+  }
+
+  .realization-tag {
+    font-size: var(--ar-fs-xs);
+    font-weight: 600;
+    color: #059669;
+    background: #ecfdf5;
+    padding: 1px 5px;
+    border-radius: 4px;
+    border: 1px solid #a7f3d0;
+  }
+
+  .pp__empty-row {
+    text-align: center;
+    padding: 24px 12px;
+    color: #94a3b8;
+    font-style: italic;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 7. Planning Assumptions Section
+// ---------------------------------------------------------------------------
+.pp__assumptions-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 18px;
+  background: #ffffff;
+  border: 1px solid var(--ar-line-200);
+  border-radius: 9px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+
+  .assumptions-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .assumptions-icon-box {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: var(--ar-blue-100);
+    color: #2563eb;
+    flex-shrink: 0;
+  }
+
+  .assumptions-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .assumptions-title {
+    margin: 0;
+    font: 600 var(--ar-fs-md) var(--ar-font-sans, system-ui, sans-serif);
+    color: #0f172a;
+    letter-spacing: -0.01em;
+  }
+
+  .assumptions-subtitle {
+    font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+    color: #64748b;
+  }
+
+  .assumptions-metric-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 320px));
+    gap: 12px;
+
+    @include bp.small {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .assumption-metric-pill {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 1px solid var(--ar-line-200);
+    background: var(--ar-bg-50);
+
+    &--growth {
+      background: var(--ar-blue-100);
+      border-color: var(--ar-blue-200);
+
+      .metric-label {
+        color: #1e40af;
+      }
+      .metric-val {
+        color: #1d4ed8;
+      }
+      .metric-icon {
+        color: #2563eb;
+      }
+    }
+
+    &--margin {
+      background: #f0fdfa;
+      border-color: #ccfbf1;
+
+      .metric-label {
+        color: #115e59;
+      }
+      .metric-val {
+        color: #0d9488;
+      }
+      .metric-icon {
+        color: #0d9488;
+      }
+    }
+
+    .pill-top {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .metric-label {
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .metric-val {
+      font: 700 var(--ar-fs-xl)/1.2 var(--ar-font-sans, system-ui, sans-serif);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.01em;
+    }
+
+    .metric-desc {
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+      color: #64748b;
+    }
+  }
+}
+
+.pp__notes-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 18px;
+  background: #ffffff;
+  border: 1px solid var(--ar-line-200);
+  border-radius: 9px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+
+  .notes-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .notes-icon {
+    color: #64748b;
+  }
+
+  .notes-title {
+    margin: 0;
+    font: 600 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
+    color: #0f172a;
+  }
+
+  .notes-body {
+    margin: 0;
+    font: 400 var(--ar-fs-sm)/1.6 var(--ar-font-sans, system-ui, sans-serif);
+    color: #334155;
+    white-space: pre-wrap;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Lines Tab
+// ---------------------------------------------------------------------------
+.pp__lines-container {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid var(--ar-line-200);
+  border-radius: 9px;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+
+  .lines-toolbar-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding: 12px 16px;
+    background: var(--ar-bg-50);
+    border-bottom: 1px solid var(--ar-line-200);
+
+    .toolbar-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .lines-title {
+      margin: 0;
+      font: 600 var(--ar-fs-md) var(--ar-font-sans, system-ui, sans-serif);
+      color: #0f172a;
+    }
+
+    .lines-subtitle {
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+      color: #64748b;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  }
+
+  .quarter-filter-wrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    .filter-icon {
+      position: absolute;
+      left: 8px;
+      color: #64748b;
+      pointer-events: none;
+    }
+
+    .quarter-select {
+      height: 32px;
+      padding: 0 24px 0 26px;
+      border: 1px solid var(--ar-line-300);
+      border-radius: 6px;
+      background: #ffffff;
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+      color: #0f172a;
+      cursor: pointer;
+
+      &:focus {
+        outline: none;
+        border-color: #2563eb;
+      }
+    }
+  }
+
+  .num-input {
+    width: 140px;
+    height: 30px;
+    padding: 0 8px;
+    font-size: var(--ar-fs-sm);
+    text-align: right;
+  }
+
+  .pct-input {
+    width: 70px;
+    height: 30px;
+    padding: 0 8px;
+    font-size: var(--ar-fs-sm);
+    text-align: right;
+  }
+}

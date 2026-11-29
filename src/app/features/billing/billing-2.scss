@@ -1,0 +1,512 @@
+@use 'breakpoints' as bp;
+
+.pc-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pc-card__title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pc-card__name {
+  margin: 0;
+  font-size: var(--ar-fs-xl);
+  font-weight: 700;
+  color: var(--ar-ink-900, #0f172a);
+}
+
+.pc-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: var(--ar-fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+
+  &--current {
+    background: var(--ar-blue-100);
+    color: #1d4ed8;
+    border: 1px solid var(--ar-blue-200);
+  }
+
+  &--chosen {
+    background: #e0e7ff;
+    color: #4338ca;
+    border: 1px solid #c7d2fe;
+  }
+}
+
+.pc-card__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.pc-card__price {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--ar-ink-900, #0f172a);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.pc-card__per {
+  font-size: var(--ar-fs-xs);
+  color: var(--ar-ink-400, #94a3b8);
+  font-weight: 500;
+}
+
+.pc-card__desc {
+  margin: 0;
+  font-size: var(--ar-fs-sm);
+  line-height: 1.45;
+  color: var(--ar-ink-500, #64748b);
+  min-height: 36px;
+}
+
+.pc-card__limits-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--ar-bg-50);
+  border: 1px solid var(--ar-line-200);
+  border-radius: 10px;
+}
+
+.pc-limit-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ar-fs-sm);
+  color: var(--ar-ink-700, #334155);
+
+  ar-icon {
+    color: #3b82f6;
+  }
+
+  strong {
+    color: var(--ar-ink-900, #0f172a);
+    font-weight: 700;
+  }
+}
+
+.pc-card__highlights {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: var(--ar-fs-sm);
+    line-height: 1.4;
+    color: var(--ar-ink-800, #1e293b);
+  }
+}
+
+.pc-star {
+  color: #eab308;
+  font-size: var(--ar-fs-sm);
+  flex: none;
+  line-height: 1.2;
+}
+
+.pc-card__features-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--ar-line-100, #f1f5f9);
+}
+
+.pc-card__features-title {
+  font-size: var(--ar-fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ar-ink-400, #94a3b8);
+}
+
+.pc-card__features-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: var(--ar-fs-xs);
+    line-height: 1.4;
+    color: var(--ar-ink-600, #475569);
+  }
+}
+
+.pc-check {
+  color: #10b981;
+  font-weight: 700;
+  font-size: var(--ar-fs-xs);
+  flex: none;
+}
+
+.pc-card__foot {
+  margin-top: auto;
+  padding-top: 14px;
+}
+
+.w-full {
+  width: 100%;
+}
+
+/* ==========================================================================
+   7. Plan Usage & Capacity Cards
+   ========================================================================== */
+.bl-usage-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@include bp.tablet {
+  .bl-usage-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.bl-usage-card {
+  background: #ffffff;
+  border: 1px solid var(--ar-line-200, #e2e8f0);
+  border-radius: 12px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+
+  &--over {
+    border-color: #fecaca;
+    background: #fffafa;
+  }
+}
+
+.bl-usage-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bl-usage-card__left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bl-usage-card__label {
+  font-size: var(--ar-fs-md);
+  font-weight: 600;
+  color: var(--ar-ink-900, #0f172a);
+}
+
+.bl-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: var(--ar-fs-xs);
+  font-weight: 600;
+
+  &--good {
+    background: #ecfdf5;
+    color: #047857;
+  }
+
+  &--warn {
+    background: #fef3c7;
+    color: #92400e;
+  }
+
+  &--over {
+    background: #fef2f2;
+    color: #dc2626;
+  }
+
+  &--unlimited {
+    background: var(--ar-blue-100);
+    color: #1d4ed8;
+  }
+}
+
+.bl-usage-card__count {
+  font-size: var(--ar-fs-sm);
+  color: var(--ar-ink-500, #64748b);
+
+  strong {
+    font-size: var(--ar-fs-lg);
+    font-weight: 700;
+    color: var(--ar-ink-900, #0f172a);
+  }
+}
+
+.bl-usage-card__meter-wrap {
+  width: 100%;
+}
+
+.bl-usage-card__unlimited-text {
+  margin: 0;
+  font-size: var(--ar-fs-xs);
+  color: var(--ar-ink-400, #94a3b8);
+  font-style: italic;
+}
+
+/* ==========================================================================
+   8. Wallet Transaction History Ledger
+   ========================================================================== */
+.bl-ledger-card {
+  background: #ffffff;
+  border: 1px solid var(--ar-line-200, #e2e8f0);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+
+  /* Target Syncfusion Grid within container */
+  ejs-grid {
+    border: none !important;
+  }
+}
+
+.ledger-date-cell {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: var(--ar-fs-sm);
+  color: var(--ar-ink-700, #334155);
+}
+
+.ledger-type-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 8px;
+  border-radius: 9999px;
+  font-size: var(--ar-fs-xs);
+  font-weight: 600;
+  background: var(--ar-bg-100);
+  color: #475569;
+
+  &--credit {
+    background: #ecfdf5;
+    color: #047857;
+    border: 1px solid #a7f3d0;
+  }
+
+  &--debit {
+    background: #fef2f2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+  }
+}
+
+.ledger-desc-text {
+  font-size: var(--ar-fs-sm);
+  color: var(--ar-ink-800, #1e293b);
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ledger-amount {
+  font-size: var(--ar-fs-sm);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  display: block;
+
+  &--pos {
+    color: #059669;
+  }
+
+  &--neg {
+    color: #dc2626;
+  }
+}
+
+.ledger-balance {
+  font-size: var(--ar-fs-sm);
+  color: var(--ar-ink-900, #0f172a);
+  font-variant-numeric: tabular-nums;
+  display: block;
+}
+
+/* ==========================================================================
+   9. Top-Up Modal Dialog
+   ========================================================================== */
+.topup-dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 4px 0;
+}
+
+.topup-dialog-desc {
+  margin: 0;
+  font-size: var(--ar-fs-sm);
+  line-height: 1.5;
+  color: var(--ar-ink-500, #64748b);
+}
+
+.topup-presets-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.topup-presets-label {
+  font-size: var(--ar-fs-xs);
+  font-weight: 600;
+  color: var(--ar-ink-600, #475569);
+}
+
+.topup-presets-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.topup-preset-chip {
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--ar-bg-50);
+  border: 1px solid var(--ar-line-200, #e2e8f0);
+  font-size: var(--ar-fs-sm);
+  font-weight: 600;
+  color: var(--ar-ink-700, #334155);
+  cursor: pointer;
+  transition: all 0.15s ease-in-out;
+
+  &:hover {
+    border-color: #3b82f6;
+    background: var(--ar-blue-100);
+    color: #1d4ed8;
+  }
+
+  &--active {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #ffffff !important;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+  }
+}
+
+.topup-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.topup-input-prefix {
+  position: absolute;
+  left: 14px;
+  font-size: var(--ar-fs-lg);
+  font-weight: 600;
+  color: var(--ar-ink-400, #94a3b8);
+  pointer-events: none;
+}
+
+.topup-number-input {
+  padding-left: 32px !important;
+  font-size: var(--ar-fs-lg) !important;
+  font-weight: 600 !important;
+}
+
+.topup-alert-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  font-size: var(--ar-fs-sm);
+  color: #92400e;
+  line-height: 1.45;
+
+  ar-icon {
+    flex: none;
+    color: #d97706;
+  }
+}
+
+.topup-security-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ar-fs-xs);
+  color: var(--ar-ink-500, #64748b);
+  padding: 8px 12px;
+  background: var(--ar-bg-50);
+  border-radius: 6px;
+
+  ar-icon {
+    color: #10b981;
+    flex: none;
+  }
+}
+
+/* ==========================================================================
+   10. Dedicated Top Up Wallet Page (.tu-page)
+   ========================================================================== */
+.tu-page {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--ar-bg-subtle, #f8fafc);
+  padding: 24px 32px 64px;
+}
+
+@include bp.small {
+  .tu-page {
+    padding: 16px 16px 40px;
+  }
+}
+
+.tu-container {
+  max-width: 1040px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Breadcrumb Navigation */
+.tu-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ar-fs-sm);
+}
+
+.tu-breadcrumb__link {
+  color: var(--ar-ink-500, #64748b);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+
+  &:hover {
+    color: #2563eb;
+    text-decoration: underline;
+  }
+}

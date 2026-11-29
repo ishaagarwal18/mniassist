@@ -93,7 +93,8 @@ const DEFAULT_RULES = {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './ai-negotiator.html',
-  styleUrl: './ai-negotiator.scss',
+  // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./ai-negotiator.scss', './ai-negotiator-2.scss', './ai-negotiator-3.scss'],
 })
 export class ArAiNegotiator implements OnInit {
   private readonly api = inject(NegotiationAgentService);

@@ -124,7 +124,8 @@ const EMPTY_FORM: ContactForm = {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contacts.html',
-  styleUrl: './contacts.scss',
+  // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./contacts.scss', './contacts-2.scss', './contacts-3.scss'],
 })
 export class ArContacts {
   private readonly toasts = inject(ToastService);

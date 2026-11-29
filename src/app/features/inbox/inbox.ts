@@ -90,7 +90,8 @@ import { channelBadge, clockTime, dayHeading, statusTicks } from './thread-displ
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown.escape)': 'closeMenus()' },
   templateUrl: './inbox.html',
-  styleUrl: './inbox.scss',
+  // Split in two so each stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./inbox.scss', './inbox-2.scss'],
 })
 export class ArInbox {
   private readonly toasts = inject(ToastService);

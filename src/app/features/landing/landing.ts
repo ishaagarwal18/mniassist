@@ -52,7 +52,8 @@ interface Pillar {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './landing.html',
-  styleUrl: './landing.scss',
+  // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./landing.scss', './landing-2.scss', './landing-3.scss'],
 })
 export class ArLanding {
   protected readonly signedIn = inject(CurrentUserService).isAuthenticated;

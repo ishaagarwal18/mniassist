@@ -85,7 +85,8 @@ interface QuotaRow {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './forecast.html',
-  styleUrl: './forecast.scss',
+  // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./forecast.scss', './forecast-2.scss', './forecast-3.scss', './forecast-4.scss'],
 })
 export class ArForecast {
   private readonly store = inject(ForecastStore);

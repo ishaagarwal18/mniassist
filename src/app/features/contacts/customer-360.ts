@@ -85,7 +85,8 @@ export type Customer360Tab =
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './customer-360.html',
-  styleUrl: './customer-360.scss',
+  // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./customer-360.scss', './customer-360-2.scss', './customer-360-3.scss'],
 })
 export class ArCustomer360 {
   private readonly c360Service = inject(Customer360Service);

@@ -99,7 +99,8 @@ interface CalendarEvent {
   providers: [DayService, WeekService, MonthService, AgendaService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './meetings.html',
-  styleUrl: './meetings.scss',
+  // Split in two so each stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./meetings.scss', './meetings-2.scss'],
 })
 export class ArMeetings {
   private readonly api = inject(ActivityGateway).meetings;

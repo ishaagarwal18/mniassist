@@ -70,7 +70,8 @@ const STATE_LABEL: Record<QState, string> = {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './quotations.html',
-  styleUrl: './quotations.scss',
+  // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./quotations.scss', './quotations-2.scss'],
 })
 export class ArQuotations {
   @ViewChild(GridComponent) protected grid?: GridComponent;

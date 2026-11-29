@@ -1,0 +1,493 @@
+@use 'breakpoints' as bp;
+
+.val-weighted {
+  font-weight: 700;
+  font-size: var(--ar-fs-sm);
+  color: #0284c7;
+  font-feature-settings: 'tnum';
+  font-variant-numeric: tabular-nums;
+}
+
+.cell-act-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 25px;
+  padding: 0 10px;
+  background: #ffffff;
+  border: 1px solid var(--ar-line-300);
+  border-radius: 5px;
+  color: #1d4ed8;
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  transition: all 0.12s ease;
+
+  &:hover {
+    background: var(--ar-blue-100);
+    border-color: var(--ar-blue-200);
+    color: #1e40af;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// 6. Analytics Grid (2 Columns: Trends & Stage Probabilities)
+// ---------------------------------------------------------------------------
+.fc-analytics-grid {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 10px;
+
+  @include bp.tablet {
+    grid-template-columns: 1fr;
+  }
+}
+
+.chart-summary-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 14px;
+  background: var(--ar-bg-50);
+  border-bottom: 1px solid var(--ar-line-200);
+
+  .change-chip {
+    font-size: var(--ar-fs-xs);
+    font-weight: 600;
+  }
+
+  .chart-summary-meta {
+    font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+    color: #64748b;
+  }
+}
+
+.chart-wrapper {
+  padding: 10px 14px 4px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.chart-placeholder {
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--ar-bg-50);
+  color: #94a3b8;
+  font-size: var(--ar-fs-xs);
+}
+
+// Stage Probability List
+.stage-probability-list {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 12px;
+  gap: 6px;
+}
+
+.stage-prob-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  background: var(--ar-bg-50);
+  border: 1px solid var(--ar-line-200);
+  border-radius: 6px;
+  transition: background 0.12s ease;
+
+  &:hover {
+    background: var(--ar-bg-100);
+  }
+}
+
+.stage-prob-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stage-prob-name-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+
+  .stage-name {
+    font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+    color: #1e293b;
+  }
+}
+
+.stage-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #94a3b8;
+
+  &--0 {
+    background: #94a3b8;
+  }
+
+  // New
+  &--1 {
+    background: #3b82f6;
+  }
+
+  // Qualified
+  &--2 {
+    background: #6366f1;
+  }
+
+  // Site Visit
+  &--3 {
+    background: #f59e0b;
+  }
+
+  // Quoted
+  &--4 {
+    background: #10b981;
+  }
+
+  // Negotiation
+}
+
+.stage-prob-metrics {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.prob-tag {
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
+  padding: 1px 5px;
+  border-radius: 3px;
+
+  &--cfg {
+    background: var(--ar-line-200);
+    color: #475569;
+  }
+
+  &--used {
+    background: var(--ar-blue-100);
+    color: #1d4ed8;
+
+    strong {
+      font-weight: 700;
+    }
+  }
+}
+
+.stage-prob-bar-container {
+  width: 100%;
+}
+
+.stage-prob-bar-track {
+  position: relative;
+  height: 6px;
+  background: var(--ar-line-200);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.stage-prob-bar-cfg {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+.stage-prob-bar-used {
+  position: absolute;
+  inset: 0 auto 0 0;
+  background: #0284c7;
+  border-radius: 3px;
+  opacity: 0.85;
+}
+
+.stage-prob-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: var(--ar-fs-xs);
+  color: #64748b;
+
+  .diff-pos {
+    color: #16a34a;
+    font-weight: 600;
+  }
+
+  .diff-neg {
+    color: #dc2626;
+    font-weight: 600;
+  }
+}
+
+.accuracy-chip {
+  font-size: var(--ar-fs-xs);
+}
+
+// ---------------------------------------------------------------------------
+// Syncfusion Grid Overrides inside Sections (Crystal Clear, Generous Spacing)
+// ---------------------------------------------------------------------------
+::ng-deep .fc-section-card {
+  .e-toolbar {
+    display: none !important;
+  }
+
+  .e-grid {
+    border: none !important;
+    font-family: var(--ar-font-sans, system-ui, sans-serif) !important;
+    background: transparent !important;
+  }
+
+  .e-gridheader {
+    background: var(--ar-bg-50) !important;
+    border-bottom: 1.5px solid var(--ar-line-200) !important;
+
+    th.e-headercell {
+      background: var(--ar-bg-50) !important;
+      color: #475569 !important;
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif) !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.04em !important;
+      padding: 0 14px !important;
+      border-color: var(--ar-line-200) !important;
+      height: 38px !important;
+      vertical-align: middle !important;
+
+      .e-headertext {
+        font-weight: 600 !important;
+        font-size: var(--ar-fs-xs) !important;
+        color: #475569 !important;
+        letter-spacing: 0.04em !important;
+        white-space: nowrap !important;
+      }
+    }
+  }
+
+  .e-row {
+    min-height: 48px !important;
+    height: auto !important;
+
+    &:nth-child(even) {
+      background-color: var(--ar-bg-50);
+    }
+
+    &:hover {
+      background-color: var(--ar-bg-100) !important;
+    }
+
+    td.e-rowcell {
+      padding: 10px 14px !important;
+      border-color: var(--ar-line-200) !important;
+      color: #1e293b;
+      font-size: var(--ar-fs-sm);
+      line-height: 1.35;
+      vertical-align: middle !important;
+    }
+  }
+
+  .e-pager {
+    border-top: 1px solid var(--ar-line-200) !important;
+    background: var(--ar-bg-50) !important;
+    padding: 6px 14px !important;
+    min-height: 36px !important;
+    font-size: var(--ar-fs-xs) !important;
+    color: #64748b !important;
+
+    .e-pagercontainer {
+      margin: 0 !important;
+    }
+
+    .e-numericcontainer a,
+    .e-first,
+    .e-prev,
+    .e-next,
+    .e-last {
+      height: 26px !important;
+      min-width: 26px !important;
+      line-height: 24px !important;
+      font-size: var(--ar-fs-xs) !important;
+      border-radius: 5px !important;
+      border: 1px solid var(--ar-line-200) !important;
+      background: #ffffff !important;
+      color: #475569 !important;
+      margin: 0 2px !important;
+
+      &:hover {
+        background: var(--ar-bg-100) !important;
+        color: #0f172a !important;
+        border-color: var(--ar-line-300) !important;
+      }
+    }
+
+    .e-currentitem {
+      background-color: #2563eb !important;
+      color: #ffffff !important;
+      border-color: #2563eb !important;
+      font-weight: 600 !important;
+    }
+
+    .e-parentmsgbar {
+      font-size: var(--ar-fs-xs) !important;
+      color: #64748b !important;
+      padding-top: 2px !important;
+    }
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Premium Modal Styles (Quotas & Forecast Assumptions)
+// ---------------------------------------------------------------------------
+.modal-body-container {
+  display: flex;
+  flex-direction: column;
+  max-height: min(65vh, 580px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 2px;
+
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: var(--ar-bg-50);
+    border-radius: 4px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+
+    &:hover {
+      background: #94a3b8;
+    }
+  }
+}
+
+.modal-lead-desc {
+  margin: 0 0 16px;
+  font-size: var(--ar-fs-sm);
+  line-height: 1.5;
+  color: #64748b;
+}
+
+// ---- Whole Team Quota Card ----
+.modal-team-quota-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 14px;
+  background: var(--ar-blue-100);
+  border: 1.5px solid var(--ar-blue-200);
+  border-radius: 8px;
+  margin-bottom: 12px;
+
+  .team-quota-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .team-quota-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 7px;
+    background: var(--ar-blue-100);
+    color: #1d4ed8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .team-quota-info {
+    min-width: 0;
+  }
+
+  .team-quota-title {
+    margin: 0;
+    font-size: var(--ar-fs-sm);
+    font-weight: 700;
+    color: #1e3a8a;
+    line-height: 1.25;
+  }
+
+  .team-quota-sub {
+    margin: 2px 0 0;
+    font-size: var(--ar-fs-xs);
+    color: #64748b;
+    line-height: 1.35;
+  }
+}
+
+// ---- Input Column with Currency & Preview ----
+.quota-input-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.currency-input-group {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid var(--ar-line-300);
+  border-radius: 6px;
+  overflow: hidden;
+  height: 32px;
+  transition:
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: #94a3b8;
+  }
+
+  &:focus-within {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+  }
+
+  .currency-addon {
+    padding: 0 9px;
+    font-size: var(--ar-fs-sm);
+    font-weight: 600;
+    color: #64748b;
+    background: var(--ar-bg-50);
+    border-right: 1px solid var(--ar-line-300);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    user-select: none;
+  }
+
+  .currency-input {
+    width: 130px;
+    height: 100%;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    padding: 0 10px;
+    font-size: var(--ar-fs-sm);
+    font-weight: 600;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: #0f172a;
+    background: transparent;
+
+    &::placeholder {
+      font-weight: 400;
+      color: #94a3b8;
+      font-size: var(--ar-fs-xs);
+    }
+  }
+}

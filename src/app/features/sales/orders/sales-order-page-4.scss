@@ -1,0 +1,22 @@
+::ng-deep .sod-table-wrap {
+  .e-gridheader {
+    background: var(--ar-bg-50) !important;
+    border-bottom: 1px solid var(--ar-line-200) !important;
+
+    .e-headercell {
+      background: var(--ar-bg-50) !important;
+      padding: 10px 14px !important;
+      height: 40px !important;
+      vertical-align: middle !important;
+      border-color: var(--ar-line-200) !important;
+
+      .e-headertext {
+        font-weight: 600 !important;
+        font-size: var(--ar-fs-xs) !important;
+        letter-spacing: 0.05em !important;
+        text-transform: uppercase !important;
+        color: #475569 !important;
+      }
+    }
+  }
+}

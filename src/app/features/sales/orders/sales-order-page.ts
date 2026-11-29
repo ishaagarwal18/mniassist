@@ -72,7 +72,16 @@ const STATE_TEXT: Record<ChainState, string> = {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './sales-order-page.html',
-  styleUrl: './sales-order-page.scss',
+  // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: [
+    './sales-order-page.scss',
+    './sales-order-page-2.scss',
+    './sales-order-page-3.scss',
+    './sales-order-page-4.scss',
+    './sales-order-page-5.scss',
+    './sales-order-page-6.scss',
+    './sales-order-page-7.scss',
+  ],
 })
 export class ArSalesOrderPage extends SalesRecordPage<SalesOrderDto> {
   private readonly api = inject(SalesOrderService);

@@ -50,7 +50,8 @@ type View = 'list' | 'board';
   imports: [ArTopbar, ArButton, ArBanner, ArChip, ArIcon, RouterLink, DatePipe, GridModule, ArGrid],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './projects-page.html',
-  styleUrl: './projects-page.scss',
+  // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./projects-page.scss', './projects-page-2.scss'],
 })
 export class ArProjectsPage {
   @ViewChild(GridComponent) protected grid?: GridComponent;

@@ -37,7 +37,8 @@ import { initialSearch } from '../../core/util/customer-scope';
   imports: [ArTopbar, ArButton, ArIcon, ArSearchBox, ArTaskDialog, ArActivityShareDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './tasks.html',
-  styleUrl: './tasks.scss',
+  // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./tasks.scss', './tasks-2.scss'],
 })
 export class ArTasks {
   private readonly api = inject(ActivityGateway).tasks;

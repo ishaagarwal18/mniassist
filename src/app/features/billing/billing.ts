@@ -101,7 +101,8 @@ const EMPTY = {
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './billing.html',
-  styleUrl: './billing.scss',
+  // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./billing.scss', './billing-2.scss', './billing-3.scss'],
 })
 export class ArBilling {
   private readonly permissionGate = inject(PermissionService);
