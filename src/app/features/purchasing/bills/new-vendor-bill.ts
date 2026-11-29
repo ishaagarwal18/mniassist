@@ -361,7 +361,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
               </div>
               @for (l of form().lines; track $index; let i = $index) {
                 <div class="pf__line pf__line--bill" role="row">
-                  <span role="cell">
+                  <span role="cell" data-label="Part name">
                     <ar-catalogue-item
                       placeholder="Search or add an item"
                       [value]="l.partName ?? ''"
@@ -371,7 +371,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       (createNew)="openNewItem(i, $event)"
                     />
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="Part no.">
                     <input
                       class="ar-field__input ar-mono"
                       [attr.aria-label]="'Part number, line ' + (i + 1)"
@@ -380,7 +380,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       (input)="patchLine(i, { partNumber: $any($event.target).value })"
                     />
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="Description">
                     <input
                       class="ar-field__input"
                       [attr.aria-label]="'Description, line ' + (i + 1)"
@@ -388,7 +388,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       (input)="patchLine(i, { description: $any($event.target).value })"
                     />
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="HSN">
                     <input
                       class="ar-field__input ar-mono"
                       inputmode="numeric"
@@ -399,7 +399,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       (input)="patchLine(i, { hsnCode: $any($event.target).value })"
                     />
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="Qty">
                     <input
                       class="ar-field__input pf__num"
                       type="number"
@@ -411,7 +411,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       (input)="patchLine(i, { quantity: +$any($event.target).value })"
                     />
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="Rate ₹">
                     <input
                       class="ar-field__input pf__num"
                       type="number"
@@ -423,7 +423,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       (input)="patchLine(i, { rate: +$any($event.target).value })"
                     />
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="Disc %">
                     <input
                       class="ar-field__input pf__num"
                       type="number"
@@ -435,7 +435,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       (input)="patchLine(i, { discountPercent: +$any($event.target).value })"
                     />
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="GST">
                     <select
                       required
                       class="ar-field__input"
@@ -449,7 +449,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       }
                     </select>
                   </span>
-                  <span role="cell" class="pf__cell-value">{{ inr(lineTaxable(l)) }}</span>
+                  <span role="cell" data-label="Taxable" class="pf__cell-value">{{ inr(lineTaxable(l)) }}</span>
                   <span role="cell">
                     <button
                       type="button"

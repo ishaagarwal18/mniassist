@@ -123,12 +123,12 @@ import { qcChip } from './grn-labels';
               </div>
               @for (r of rows(); track r.lineId; let i = $index) {
                 <div class="pf__line pf__line--qi" role="row">
-                  <span role="cell">
+                  <span role="cell" data-label="Part">
                     <b class="ar-mono">{{ r.partNumber }}</b>
                     <span class="pf__sub">{{ r.description }}</span>
                   </span>
-                  <span role="cell" class="pf__cell-value">{{ r.received }} {{ r.unit }}</span>
-                  <span role="cell">
+                  <span role="cell" data-label="Received" class="pf__cell-value">{{ r.received }} {{ r.unit }}</span>
+                  <span role="cell" data-label="Accepted">
                     <input
                       class="ar-field__input pf__num"
                       type="number"
@@ -140,7 +140,7 @@ import { qcChip } from './grn-labels';
                       (input)="setAccepted(i, +$any($event.target).value)"
                     />
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="Rejected">
                     <input
                       class="ar-field__input pf__num"
                       type="number"
@@ -155,7 +155,7 @@ import { qcChip } from './grn-labels';
                       <span class="pf__err">{{ e }}</span>
                     }
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="Bin">
                     <input
                       class="ar-field__input ar-mono"
                       placeholder="BIN-A1"
@@ -164,7 +164,7 @@ import { qcChip } from './grn-labels';
                       (input)="patchRow(i, { storageBin: $any($event.target).value })"
                     />
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="Rejection reason">
                     <input
                       class="ar-field__input"
                       [placeholder]="r.rejected > 0 ? 'Why it was rejected' : 'Only if rejected'"

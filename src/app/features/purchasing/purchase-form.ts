@@ -423,6 +423,14 @@ export const PURCHASE_FORM_STYLES = `
     .pf__line--head {
       display: none !important;
     }
+    /* The column headings are hidden here, so each cell carries its own (data-label from the heading). */
+    .pf__line > [data-label]::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 3px;
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
+      color: var(--ar-ink-500);
+    }
   }
   @media (max-width: 560px) {
     .pf {

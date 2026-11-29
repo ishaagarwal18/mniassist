@@ -174,11 +174,11 @@ interface PartHit {
               }
               @for (l of lines(); track l.productId; let i = $index) {
                 <div class="pf__line pf__line--po" role="row">
-                  <span role="cell">
+                  <span role="cell" data-label="Part">
                     <b class="ar-mono">{{ l.partNumber }}</b>
                     <span class="pf__sub">{{ l.name }}</span>
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="Quantity">
                     <input
                       class="ar-field__input pf__num"
                       inputmode="decimal"
@@ -187,7 +187,7 @@ interface PartHit {
                       (input)="patchLine(i, { quantity: $any($event.target).value })"
                     />
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="₹ each">
                     <input
                       class="ar-field__input pf__num"
                       inputmode="decimal"
@@ -196,7 +196,7 @@ interface PartHit {
                       (input)="patchLine(i, { cost: $any($event.target).value })"
                     />
                   </span>
-                  <span role="cell" class="pf__cell-value">{{ inr(lineAmount(l)) }}</span>
+                  <span role="cell" data-label="Amount" class="pf__cell-value">{{ inr(lineAmount(l)) }}</span>
                   <span role="cell">
                     <button
                       type="button"

@@ -276,7 +276,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
               </div>
               @for (l of form().lines; track $index; let i = $index) {
                 <div class="pf__line pf__line--grn" role="row">
-                  <span role="cell">
+                  <span role="cell" data-label="Part no.">
                     <input
                       class="ar-field__input ar-mono"
                       [attr.aria-label]="'Part number, line ' + (i + 1)"
@@ -286,7 +286,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       (input)="patchLine(i, { partNumber: $any($event.target).value })"
                     />
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="Description">
                     <input
                       class="ar-field__input"
                       [attr.aria-label]="'Description, line ' + (i + 1)"
@@ -298,7 +298,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       <span class="pf__sub">Ordered {{ l.orderedQuantity }}</span>
                     }
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="On challan">
                     <input
                       class="ar-field__input pf__num"
                       type="number"
@@ -310,7 +310,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       (input)="patchLine(i, { challanQuantity: +$any($event.target).value })"
                     />
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="Received">
                     <input
                       class="ar-field__input pf__num"
                       type="number"
@@ -325,7 +325,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       <span class="pf__warn">Short by {{ shortBy(l) }}</span>
                     }
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="Unit">
                     <select
                       required
                       class="ar-field__input"
@@ -337,7 +337,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       }
                     </select>
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="Bin">
                     <input
                       class="ar-field__input ar-mono"
                       placeholder="BIN-A1"
@@ -346,7 +346,7 @@ import { PickListStore } from '../../../core/pick-lists/pick-list.store';
                       (input)="patchLine(i, { storageBin: $any($event.target).value })"
                     />
                   </span>
-                  <span role="cell">
+                  <span role="cell" data-label="Batch / serial">
                     <input
                       class="ar-field__input ar-mono"
                       [attr.aria-label]="'Batch or serial number, line ' + (i + 1)"
