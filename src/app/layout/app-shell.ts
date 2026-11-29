@@ -156,6 +156,13 @@ import { ArSubNav } from './sub-nav';
       display: flex;
       flex-direction: column;
     }
+    /* Phones: room below the page for the call bar along the bottom edge (whatsapp-call-bar.ts sets
+       --ar-callbar-h), so the last rows of a list can still be scrolled clear of it and tapped. */
+    @include bp.small {
+      .shell__content {
+        padding-bottom: var(--ar-callbar-h, 0px);
+      }
+    }
     .shell__content > :not(router-outlet) {
       flex: 1;
       min-height: 0;

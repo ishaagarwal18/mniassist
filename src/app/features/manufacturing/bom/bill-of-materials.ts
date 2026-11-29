@@ -520,15 +520,6 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       .block {
         display: block;
       }
-
-      .sr-only {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-        white-space: nowrap;
-      }
     `,
   ],
 })
@@ -723,40 +714,6 @@ export class BillOfMaterialsComponent {
         this.newBom.items = this.newBom.items.filter((item) => item !== target);
       }
     }
-  }
-
-  saveNewBom() {
-    if (!this.newBom.finishedGoodPartNumber || !this.newBom.finishedGoodDescription) {
-      return;
-    }
-
-    const dto: CreateBillOfMaterialDto = {
-      finishedGoodPartNumber: this.newBom.finishedGoodPartNumber,
-      finishedGoodDescription: this.newBom.finishedGoodDescription,
-      revisionCode: this.newBom.revisionCode,
-      finishedGoodUom: this.newBom.finishedGoodUom,
-      baseQuantity: this.newBom.baseQuantity,
-      bomType: this.newBom.bomType,
-      items: this.newBom.items.map((it, idx) => ({
-        itemSequence: (idx + 1) * 10,
-        componentPartNumber: it.componentPartNumber,
-        componentDescription: it.componentDescription,
-        quantityPerUnit: it.quantityPerUnit,
-        unitOfMeasure: it.unitOfMeasure,
-        scrapPercentage: it.scrapPercentage,
-        unitCostInPaise: Math.round(it.unitCostRupees * 100),
-        routingStage: it.routingStage,
-        isSubAssembly: false,
-      })),
-    };
-    // The form stays open with what was typed if the server refuses it (the toast says why).
-    this.bomService.create(dto).subscribe({
-      next: (saved) => {
-        this.allBoms.update((list) => [saved, ...list]);
-        this.showCreateModal.set(false);
-      },
-    });
-    return;
   }
 
   private updateInState(updated: BillOfMaterialDto) {

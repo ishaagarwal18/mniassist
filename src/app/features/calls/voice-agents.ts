@@ -245,7 +245,7 @@ import { ArGrid } from '../../ui/grid';
                     {{ 'AutoReach::SharedAgents.Edit' | abpLocalization }}
                   </a>
                   <label class="assign-select assign">
-                    <span class="sr-only">{{
+                    <span class="ar-sr-only">{{
                       'AutoReach::SharedAgents.AssignTo' | abpLocalization
                     }}</span>
                     <select
@@ -697,15 +697,6 @@ import { ArGrid } from '../../ui/grid';
 
     .text-center {
       text-align: center;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
     }
   `,
 })

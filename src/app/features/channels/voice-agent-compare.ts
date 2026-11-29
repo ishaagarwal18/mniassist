@@ -49,7 +49,7 @@ import { VoiceAgentVersion } from './voice-agent.service';
         @for (line of instructions(); track $index) {
           <div [class]="'diff__' + line.kind">
             <span class="diff__mark" aria-hidden="true">{{ mark[line.kind] }}</span>
-            <span class="sr-only">{{
+            <span class="ar-sr-only">{{
               'AutoReach::VoiceAgent.Compare.' + line.kind | abpLocalization
             }}</span>
             <span class="diff__text">{{ line.text }}</span>
@@ -119,14 +119,6 @@ import { VoiceAgentVersion } from './voice-agent.service';
     }
     .diff__mark {
       flex: 0 0 1.2em;
-    }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
     }
   `,
 })

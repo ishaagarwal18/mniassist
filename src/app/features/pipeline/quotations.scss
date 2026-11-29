@@ -478,3 +478,17 @@
     height: 100% !important;
   }
 }
+
+/* Phones: the stat cards and filters filled this full-height page and left the grid 0px tall, so no
+   rows could be seen (scripts/device-check.mjs). Here the page scrolls as a whole and the grid keeps
+   a usable height of its own. */
+@include bp.small {
+  .q-dashboard {
+    overflow-y: auto !important;
+  }
+
+  .table-card {
+    flex: none !important;
+    min-height: 480px !important;
+  }
+}

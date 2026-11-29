@@ -19,13 +19,19 @@ const signedIn = process.argv.includes('--signed-in');
 const out = path.resolve(process.env.E2E_RESULTS_DIR || 'playwright-results', 'devices');
 await mkdir(out, { recursive: true });
 
-const DEVICES = [
+const ONLY = (process.argv.find((a) => a.startsWith('--devices=')) || '')
+  .slice(10)
+  .split(',')
+  .filter(Boolean);
+const ALL_DEVICES = [
   { name: 'phone-se', ...devices['iPhone SE'] }, // 375 × 667, touch
   { name: 'phone-android', ...devices['Pixel 7'] }, // 412 × 915, touch
   { name: 'tablet', ...devices['iPad (gen 7)'] }, // 810 × 1080, touch
   { name: 'laptop', viewport: { width: 1100, height: 760 } }, // the 1024–1200 band
   { name: 'desktop', viewport: { width: 1440, height: 900 } },
 ];
+
+const DEVICES = ONLY.length ? ALL_DEVICES.filter((d) => ONLY.includes(d.name)) : ALL_DEVICES;
 
 const PUBLIC = [
   '/welcome',
@@ -47,10 +53,23 @@ const APP = [
   '/purchasing/bills',
   '/analytics/dashboards',
   '/documents',
-  '/activities/tasks',
+  '/tasks',
   '/projects',
   '/settings',
+  // New-document forms (the densest screens on a phone)
+  '/sales/orders/new',
+  '/sales/invoices/new',
+  '/sales/challans/new',
+  '/quotations/new',
+  '/purchasing/orders/new',
+  '/purchasing/bills/new',
+  '/purchasing/grn/new',
+  '/contacts/new',
 ];
+/** Detail pages: open the first record linked from these lists. */
+const DETAILS = ['/sales/orders', '/sales/invoices', '/quotations'];
+/** Dialogs: on this page, press this button and check the open dialog (its footer must stay on screen). */
+const DIALOGS = [{ route: '/tasks', open: /new task/i, name: 'new-task-dialog' }];
 
 /** What's wrong with the layout on this screen, in words. */
 async function layoutProblems(page) {
@@ -92,6 +111,18 @@ async function layoutProblems(page) {
       if (wide.length >= 4) break;
     }
     if (wide.length) problems.push(`wider than the screen: ${wide.join(', ')}`);
+    // A grid with rows whose visible body is squeezed to nothing: the rows exist but can't be seen or tapped.
+    for (const g of document.querySelectorAll('ejs-grid')) {
+      const body = g.querySelector('.e-gridcontent .e-content');
+      const row = g.querySelector('.e-row');
+      const rowH = row ? row.getBoundingClientRect().height : 0;
+      if (row && body && body.getBoundingClientRect().height < Math.min(rowH, 60) - 2) {
+        problems.push(
+          `grid rows hidden (grid body ${Math.round(body.getBoundingClientRect().height)}px tall)`,
+        );
+        break;
+      }
+    }
     const foot = document.querySelector('.e-dialog.e-popup-open .e-footer-content');
     if (foot) {
       const r = foot.getBoundingClientRect();
@@ -179,6 +210,62 @@ for (const device of DEVICES) {
     console.log(
       `${entry.problems.length ? 'FAIL' : 'ok  '} ${name.padEnd(14)} ${route}${entry.problems.length ? '  — ' + entry.problems.join('; ') : ''}`,
     );
+  }
+  if (signedIn) {
+    for (const list of DETAILS) {
+      const entry = { device: name, route: `${list}/<first>`, problems: [] };
+      try {
+        await page.goto(baseURL + list, { waitUntil: 'networkidle', timeout: 45000 });
+        // A record link if the list has one, else the first grid row (lists that open on a row click).
+        const link = page
+          .locator(`.e-row a[href^="${list}/"], .e-row .e-rowcell`)
+          .filter({ visible: true })
+          .first();
+        if (!(await link.count())) {
+          console.log(`skip ${name.padEnd(14)} ${list}/<first>  — no records to open`);
+          continue;
+        }
+        await link.click();
+        await page.waitForURL((u) => u.pathname !== list, { timeout: 15000 }).catch(() => {});
+        await page.waitForLoadState('networkidle');
+        await page.waitForTimeout(600);
+        entry.route = new URL(page.url()).pathname;
+        entry.problems = await layoutProblems(page);
+        const file = `${name}${list.replace(/[/:]+/g, '_')}_detail.png`;
+        await page.screenshot({ path: path.join(out, file) });
+        entry.screenshot = file;
+      } catch (e) {
+        entry.problems.push(`did not load: ${String(e.message).split('\n')[0]}`);
+      }
+      report.push(entry);
+      console.log(
+        `${entry.problems.length ? 'FAIL' : 'ok  '} ${name.padEnd(14)} ${entry.route}${entry.problems.length ? '  — ' + entry.problems.join('; ') : ''}`,
+      );
+    }
+    for (const d of DIALOGS) {
+      const entry = { device: name, route: `${d.route} (${d.name})`, problems: [] };
+      try {
+        await page.goto(baseURL + d.route, { waitUntil: 'networkidle', timeout: 45000 });
+        // The button by its visible name: on phones the header moves its actions into a menu.
+        await page.getByRole('button', { name: d.open }).filter({ visible: true }).first().click();
+        await page.locator('.e-dialog.e-popup-open').first().waitFor({ timeout: 15000 });
+        await page.waitForTimeout(600);
+        entry.problems = await layoutProblems(page);
+        const box = await page.locator('.e-dialog.e-popup-open').first().boundingBox();
+        const vp = page.viewportSize();
+        if (box && vp && (box.x < -1 || box.x + box.width > vp.width + 1))
+          entry.problems.push('dialog is wider than the screen');
+        const file = `${name}_${d.name}.png`;
+        await page.screenshot({ path: path.join(out, file) });
+        entry.screenshot = file;
+      } catch (e) {
+        entry.problems.push(`did not open: ${String(e.message).split('\n')[0]}`);
+      }
+      report.push(entry);
+      console.log(
+        `${entry.problems.length ? 'FAIL' : 'ok  '} ${name.padEnd(14)} ${entry.route}${entry.problems.length ? '  — ' + entry.problems.join('; ') : ''}`,
+      );
+    }
   }
   await context.close();
 }

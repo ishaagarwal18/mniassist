@@ -513,3 +513,62 @@
     width: 100%;
   }
 }
+
+/* Phones: each order line becomes a card. Every cell shows its own label (data-label from the column
+   heading), the heading row hides, and the inputs take the card's full width, as on the purchasing forms. */
+@include bp.small {
+  .so-table-container {
+    overflow-x: visible;
+    border: 0;
+    background: transparent;
+  }
+
+  .so-items-table {
+    thead {
+      display: none;
+    }
+
+    tbody,
+    tr,
+    td {
+      display: block;
+      width: 100% !important;
+    }
+
+    tr {
+      position: relative;
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--ar-line-200);
+      border-radius: var(--ar-radius-card);
+      background: var(--ar-white);
+    }
+
+    td {
+      padding: 4px 0 !important;
+      border: 0 !important;
+      text-align: left !important;
+    }
+
+    td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 3px;
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
+      color: var(--ar-ink-500);
+    }
+
+    /* Line number and remove button sit in the card's top corners. */
+    .so-col--idx {
+      font-weight: 600;
+      color: var(--ar-ink-500);
+    }
+
+    .so-col--act {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: auto !important;
+    }
+  }
+}

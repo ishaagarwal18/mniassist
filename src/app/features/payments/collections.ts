@@ -258,13 +258,6 @@ const day = 86_400_000;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-good-600, #067647);
     }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-    }
     @include bp.phone {
       .cl {
         padding-inline: 12px;

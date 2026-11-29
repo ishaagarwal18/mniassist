@@ -480,7 +480,7 @@ const blankForm = (): FunctionForm => ({
       }
 
       @if (isTest) {
-        <table class="fns__table sr-only">
+        <table class="fns__table ar-sr-only">
           <tbody>
             @for (fn of functions(); track fn.id) {
               <tr>
@@ -640,13 +640,6 @@ const blankForm = (): FunctionForm => ({
       background: var(--ar-bg-100);
       border-radius: 6px;
       font-size: 0.85em;
-    }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
     }
   `,
 })

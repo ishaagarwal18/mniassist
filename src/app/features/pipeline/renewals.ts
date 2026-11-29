@@ -105,7 +105,7 @@ import { initialSearch } from '../../core/util/customer-scope';
           }
         </div>
         <label class="rn__search" for="rn-search">
-          <span class="sr-only">Search renewals</span>
+          <span class="ar-sr-only">Search renewals</span>
           <input
             id="rn-search"
             class="ar-field__input"
@@ -376,13 +376,6 @@ import { initialSearch } from '../../core/util/customer-scope';
     }
     .rn__search input {
       width: 100%;
-    }
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
     }
     .board {
       display: grid;

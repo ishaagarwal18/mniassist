@@ -292,14 +292,14 @@
                   <td class="so-col--idx">
                     <span class="so-line-num">{{ idx + 1 }}</span>
                   </td>
-                  <td class="so-col--item">
+                  <td class="so-col--item" data-label="Item">
                     <ar-catalogue-item
                       [value]="l.itemName"
                       (picked)="pickItem(idx, $event)"
                       (typed)="patchLine(idx, { itemName: $event })"
                     />
                   </td>
-                  <td class="so-col--sku">
+                  <td class="so-col--sku" data-label="Item No. / SKU">
                     <input
                       class="ar-field__input"
                       placeholder="Part / SKU"
@@ -307,7 +307,7 @@
                       (input)="patchLine(idx, { partNumber: $any($event.target).value })"
                     />
                   </td>
-                  <td class="so-col--desc">
+                  <td class="so-col--desc" data-label="Description">
                     <input
                       class="ar-field__input"
                       placeholder="Item description"
@@ -315,7 +315,7 @@
                       (input)="patchLine(idx, { description: $any($event.target).value })"
                     />
                   </td>
-                  <td class="so-col--qty">
+                  <td class="so-col--qty" data-label="Qty">
                     <input
                       class="ar-field__input ar-num-input"
                       type="number"
@@ -324,7 +324,7 @@
                       (input)="patchLine(idx, { quantity: +$any($event.target).value || 0 })"
                     />
                   </td>
-                  <td class="so-col--price">
+                  <td class="so-col--price" data-label="Unit Price (₹)">
                     <div class="so-price-wrap">
                       <span class="so-currency-prefix">₹</span>
                       <input
@@ -337,7 +337,7 @@
                       />
                     </div>
                   </td>
-                  <td class="so-col--total">
+                  <td class="so-col--total" data-label="Line Total (₹)">
                     <div class="so-line-total">{{ formatInr(lineTotal(l)) }}</div>
                   </td>
                   <td class="so-col--act">

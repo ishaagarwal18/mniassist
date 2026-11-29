@@ -372,6 +372,14 @@ ejs-grid.ar-grid--phone {
     border-bottom: 1px solid var(--ar-line-200);
   }
 
+  /* Pages that fix their row height (e.g. quotations' 38px !important) made stacked cards overlap, so
+     the next row covered this one and it couldn't be tapped. :not(#_) adds ID weight so this wins over
+     any page's own row height. */
+  .e-row:not(#_) {
+    height: auto !important;
+    min-height: 0 !important;
+  }
+
   .e-row td.e-rowcell {
     display: flex !important;
     justify-content: space-between;

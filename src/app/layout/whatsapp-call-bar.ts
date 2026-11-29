@@ -4,6 +4,7 @@ import {
   Component,
   computed,
   DestroyRef,
+  ElementRef,
   effect,
   inject,
   signal,
@@ -307,6 +308,7 @@ const POLL_MS = 4000;
     }
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host {
       position: fixed;
       right: 16px;
@@ -366,9 +368,37 @@ const POLL_MS = 4000;
       flex: 1;
       min-width: 0;
     }
+    /* The one-time alert setup card: compact, so it doesn't sit over a page's content or a grid's pager. */
     .wc--setup {
-      max-width: min(420px, calc(100vw - 32px));
+      max-width: min(360px, calc(100vw - 32px));
       border-color: var(--ar-line-200);
+      gap: 8px;
+      padding: 6px 6px 6px 12px;
+      font: 400 var(--ar-fs-xs) / 1.35 var(--ar-font-sans);
+    }
+    .wc--setup [ar-button] {
+      flex: none;
+      height: 30px;
+      min-height: 0;
+      padding: 0 10px;
+      font-size: var(--ar-fs-xs);
+    }
+    .wc--setup ar-icon {
+      flex: none;
+    }
+    /* Phones: the stack runs along the bottom edge, above the home indicator, instead of floating over
+       a third of the screen. */
+    @include bp.small {
+      :host {
+        left: 8px;
+        right: 8px;
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        align-items: stretch;
+      }
+      .wc,
+      .wc--setup {
+        max-width: none;
+      }
     }
     .wc--err {
       color: var(--ar-bad-600, #b42318);
@@ -447,6 +477,25 @@ export class ArWhatsAppCallBar {
     this.alert.unlock();
   }
 
+  /**
+   * On phones the bar runs along the bottom edge, so it would cover the last rows of a list for good.
+   * Its height goes into --ar-callbar-h, which the shell adds below the page content (app-shell.ts).
+   */
+  private reserveSpaceOnPhones(destroyRef: DestroyRef): void {
+    if (typeof ResizeObserver === 'undefined') return;
+    const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    const root = document.documentElement;
+    const observer = new ResizeObserver(() => {
+      const h = Math.ceil(host.getBoundingClientRect().height);
+      root.style.setProperty('--ar-callbar-h', h ? `${h + 8}px` : '0px');
+    });
+    observer.observe(host);
+    destroyRef.onDestroy(() => {
+      observer.disconnect();
+      root.style.removeProperty('--ar-callbar-h');
+    });
+  }
+
   protected dismissSetup(): void {
     this.setupAnswered.set(true);
     try {
@@ -459,6 +508,7 @@ export class ArWhatsAppCallBar {
   constructor() {
     const destroyRef = inject(DestroyRef);
     destroyRef.onDestroy(() => this.alert.stop());
+    this.reserveSpaceOnPhones(destroyRef);
     if (!this.canUse()) return;
 
     let stopped = false;
