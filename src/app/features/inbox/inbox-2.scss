@@ -632,3 +632,37 @@
     display: none;
   }
 }
+
+/* Tablets (721–1024px, between the phone layout and desktop). Checked at 768px with a real conversation:
+   - the customer panel was positioned against the whole main area, so its header and × sat behind the page
+     header; it now sits inside the inbox, below the header, and covers the thread area (a clear full view
+     with its own close) instead of a 300px box over most of a 360px thread;
+   - Assign / Snooze / Resolve / Profile ran ~70px past the screen edge and scrolled the page sideways;
+     they now wrap;
+   - the composer's keyboard hint was squeezed into a one-word column; it is hidden (desktop keeps it). */
+@media (min-width: 721px) and (max-width: 1024px) {
+  .inbox {
+    position: relative;
+  }
+
+  .info-panel {
+    width: calc(100% - 280px);
+    min-width: 300px;
+    z-index: 5;
+  }
+
+  .thread__primary {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+
+  .composer__free {
+    display: none;
+  }
+
+  /* The Send button was pushed past the edge of the 360px thread; the tool icons wrap above it instead. */
+  .composer__tools {
+    flex-wrap: wrap;
+    row-gap: 6px;
+  }
+}
