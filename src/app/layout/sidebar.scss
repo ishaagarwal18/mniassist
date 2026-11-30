@@ -450,15 +450,21 @@
 
 .sb__menu {
   position: absolute;
-  left: 10px;
-  bottom: calc(100% - 4px);
+  left: calc(100% + 8px);
+  bottom: 8px;
   width: 200px;
   background: var(--ar-nav-hi);
   border: 1px solid var(--ar-nav-line);
   border-radius: var(--ar-radius-inset);
   padding: 4px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-  z-index: 10;
+  z-index: 20;
+}
+@include bp.shell-drawer {
+  .sb__menu {
+    left: 10px;
+    bottom: calc(100% - 4px);
+  }
 }
 .sb__menu-lang {
   display: block;
@@ -554,9 +560,9 @@
   }
 }
 
-/* A phone: off-canvas, slid in by the header's menu button. Always full width here,
-   whatever the icons-only setting says, because it overlays the page. */
-@include bp.small {
+/* A phone, narrow tablet, or mobile landscape: off-canvas, slid in by the header's menu button.
+   Always full width here, whatever the icons-only setting says, because it overlays the page. */
+@include bp.shell-drawer {
   :host,
   :host(.sb--collapsed) {
     position: fixed;

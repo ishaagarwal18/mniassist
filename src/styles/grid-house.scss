@@ -33,10 +33,10 @@ ejs-grid[arGrid] {
     Roboto,
     sans-serif
   ) !important;
-  background: #ffffff !important;
+  background: var(--ar-white, #ffffff) !important;
   border: 1px solid var(--ar-line-200, #e2e8f0) !important;
   border-radius: var(--ar-radius-card, 12px) !important;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+  box-shadow: var(--ar-shadow-card, 0 1px 3px rgba(15, 23, 42, 0.04)) !important;
   overflow: hidden;
   box-sizing: border-box !important;
 
@@ -46,34 +46,34 @@ ejs-grid[arGrid] {
     position: sticky !important;
     top: 0 !important;
     z-index: 3 !important;
-    background: #f8fafc !important;
-    border-bottom: 1px solid #e2e8f0 !important;
+    background: var(--ar-bg-50, #f8fafc) !important;
+    border-bottom: 1px solid var(--ar-line-200, #e2e8f0) !important;
   }
 
   .e-headercontent {
-    background: #f8fafc !important;
+    background: var(--ar-bg-50, #f8fafc) !important;
   }
 
   th.e-headercell,
   .e-headercontent .e-headercell {
-    background: #f8fafc !important;
+    background: var(--ar-bg-50, #f8fafc) !important;
     padding: 8px 12px !important;
     height: 36px !important;
-    border-color: #f1f5f9 !important;
+    border-color: var(--ar-line-200, #f1f5f9) !important;
     vertical-align: middle !important;
 
     .e-headertext {
       font: 600 10.5px var(--ar-font-sans, system-ui, sans-serif) !important;
       letter-spacing: 0.04em !important;
       text-transform: uppercase !important;
-      color: #475569 !important;
+      color: var(--ar-ink-500, #475569) !important;
     }
 
     // Filter icon (Funnel)
     .e-icons.e-filtericon,
     .e-icons.e-icon-filter,
     .e-filtericon {
-      color: #64748b !important;
+      color: var(--ar-ink-400, #64748b) !important;
       font-size: 11px !important;
       opacity: 0.8;
       transition:
@@ -99,7 +99,7 @@ ejs-grid[arGrid] {
     display: flex !important;
     flex-direction: column !important;
     overflow: hidden !important;
-    background: #ffffff !important;
+    background: var(--ar-white, #ffffff) !important;
   }
 
   .e-content {
@@ -108,9 +108,9 @@ ejs-grid[arGrid] {
     height: 100% !important;
     overflow-y: auto !important;
     overflow-x: auto !important;
-    background: #ffffff !important;
+    background: var(--ar-white, #ffffff) !important;
     scrollbar-width: thin;
-    scrollbar-color: #cbd5e1 transparent;
+    scrollbar-color: var(--ar-line-300, #cbd5e1) transparent;
 
     &::-webkit-scrollbar {
       width: 6px;
@@ -123,44 +123,44 @@ ejs-grid[arGrid] {
       background: transparent;
     }
     &::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+      background: var(--ar-line-300, #cbd5e1);
       border-radius: 4px;
 
       &:hover {
-        background: #94a3b8;
+        background: var(--ar-ink-400, #94a3b8);
       }
     }
   }
 
   .e-table {
-    background: #ffffff !important;
+    background: var(--ar-white, #ffffff) !important;
     border-collapse: separate;
   }
 
   // Row formatting: subtle zebra striping (#fafbfc) and soft blue hover (#f0f6ff)
   .e-row {
-    background-color: #ffffff !important;
+    background-color: var(--ar-white, #ffffff) !important;
     transition: background-color 0.12s ease;
 
     &:nth-child(even),
     &.e-altrow {
-      background-color: #fafbfc !important;
+      background-color: var(--ar-bg-50, #fafbfc) !important;
     }
 
     &:hover .e-rowcell,
     &.e-hover .e-rowcell {
-      background-color: #f0f6ff !important;
+      background-color: var(--ar-blue-100, #f0f6ff) !important;
     }
 
     &.e-selectionbackground .e-rowcell,
     &.e-active .e-rowcell {
-      background-color: #e0edff !important;
+      background-color: var(--ar-blue-100, #e0edff) !important;
     }
 
     td.e-rowcell {
       padding: 6px 12px !important;
-      border-color: #f1f5f9 !important;
-      color: #1e293b !important;
+      border-color: var(--ar-line-200, #f1f5f9) !important;
+      color: var(--ar-ink-900, #1e293b) !important;
       font-size: 12px !important;
       line-height: 1.35 !important;
       vertical-align: middle !important;
@@ -170,14 +170,14 @@ ejs-grid[arGrid] {
   .e-emptyrow td {
     padding: 32px 16px !important;
     text-align: center;
-    background: #ffffff !important;
+    background: var(--ar-white, #ffffff) !important;
     color: var(--ar-ink-400, #94a3b8);
   }
 
   // Toolbar
   .e-toolbar {
-    background: #f8fafc !important;
-    border-bottom: 1px solid #e2e8f0 !important;
+    background: var(--ar-bg-50, #f8fafc) !important;
+    border-bottom: 1px solid var(--ar-line-200, #e2e8f0) !important;
     padding: 6px 12px !important;
     min-height: 40px !important;
 
@@ -186,21 +186,21 @@ ejs-grid[arGrid] {
     }
 
     .e-tbar-btn {
-      background: #ffffff !important;
-      border: 1px solid #cbd5e1 !important;
+      background: var(--ar-white, #ffffff) !important;
+      border: 1px solid var(--ar-line-300, #cbd5e1) !important;
       border-radius: 6px !important;
       padding: 3px 10px !important;
       margin: 0 3px !important;
       transition: all 0.15s ease !important;
 
       &:hover {
-        background: #f1f5f9 !important;
-        border-color: #94a3b8 !important;
+        background: var(--ar-bg-50, #f1f5f9) !important;
+        border-color: var(--ar-ink-400, #94a3b8) !important;
       }
 
       .e-tbar-btn-text,
       .e-icons {
-        color: #334155 !important;
+        color: var(--ar-ink-700, #334155) !important;
         font-size: 12px !important;
         font-weight: 500 !important;
       }
@@ -208,16 +208,17 @@ ejs-grid[arGrid] {
 
     .e-toolbar-item.e-search-wrapper .e-input-group {
       border-radius: 6px !important;
-      border-color: #cbd5e1 !important;
-      background: #ffffff !important;
+      border-color: var(--ar-line-300, #cbd5e1) !important;
+      background: var(--ar-input-bg, #ffffff) !important;
       height: 30px !important;
 
       &.e-input-focus {
-        border-color: #2563eb !important;
+        border-color: var(--ar-blue-500, #2563eb) !important;
         box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15) !important;
       }
 
       input {
+        color: var(--ar-ink-900, #1e293b) !important;
         font-size: 12px !important;
         padding-left: 8px !important;
       }
@@ -246,8 +247,8 @@ ejs-grid[arGrid] {
   bottom: 0 !important;
   z-index: 3 !important;
   padding: 8px 16px !important;
-  background: #f8fafc !important;
-  border-top: 1px solid #e2e8f0 !important;
+  background: var(--ar-bg-50, #f8fafc) !important;
+  border-top: 1px solid var(--ar-line-200, #e2e8f0) !important;
   border-radius: 0 0 var(--ar-radius-card, 12px) var(--ar-radius-card, 12px);
   font-size: 12px !important;
   font-family: var(
@@ -300,9 +301,9 @@ ejs-grid[arGrid] {
     order: 1 !important;
     display: inline-flex !important;
     align-items: center !important;
-    border: 1px solid #cbd5e1 !important;
+    border: 1px solid var(--ar-line-300, #cbd5e1) !important;
     border-radius: 6px !important;
-    background: #ffffff !important;
+    background: var(--ar-white, #ffffff) !important;
     margin: 0 12px 0 0 !important;
     padding: 0 !important;
     overflow: hidden !important;
@@ -322,14 +323,14 @@ ejs-grid[arGrid] {
     .e-next,
     .e-last {
       border: none !important;
-      border-right: 1px solid #e2e8f0 !important;
+      border-right: 1px solid var(--ar-line-200, #e2e8f0) !important;
       border-radius: 0 !important;
       width: 28px !important;
       height: 28px !important;
       min-width: 28px !important;
       display: inline-grid !important;
       place-items: center !important;
-      color: #64748b !important;
+      color: var(--ar-ink-400, #64748b) !important;
       text-decoration: none !important;
       padding: 0 !important;
       margin: 0 !important;
@@ -339,8 +340,8 @@ ejs-grid[arGrid] {
       }
 
       &:hover:not([class*='disabled']):not(.e-disable) {
-        background: #f1f5f9 !important;
-        color: #0f172a !important;
+        background: var(--ar-bg-50, #f1f5f9) !important;
+        color: var(--ar-ink-900, #0f172a) !important;
       }
 
       &[class*='disabled'],
@@ -366,10 +367,10 @@ ejs-grid[arGrid] {
       min-width: 28px !important;
       font-weight: 500 !important;
       font-size: 12px !important;
-      color: #475569 !important;
+      color: var(--ar-ink-500, #475569) !important;
       margin: 0 !important;
       border: none !important;
-      border-right: 1px solid #e2e8f0 !important;
+      border-right: 1px solid var(--ar-line-200, #e2e8f0) !important;
       border-radius: 0 !important;
       text-decoration: none !important;
 
@@ -383,8 +384,8 @@ ejs-grid[arGrid] {
       }
 
       &:hover {
-        background: #f1f5f9 !important;
-        color: #0f172a !important;
+        background: var(--ar-bg-50, #f1f5f9) !important;
+        color: var(--ar-ink-900, #0f172a) !important;
       }
 
       &.e-currentitem {
@@ -418,15 +419,15 @@ ejs-grid[arGrid] {
 
     .e-pagerdropdown {
       border-radius: 6px !important;
-      border: 1px solid #cbd5e1 !important;
-      background: #ffffff !important;
+      border: 1px solid var(--ar-line-300, #cbd5e1) !important;
+      background: var(--ar-white, #ffffff) !important;
       height: 28px !important;
       box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
     }
 
     .e-pagerconstant {
       font-size: 12px !important;
-      color: #475569 !important;
+      color: var(--ar-ink-500, #475569) !important;
       font-weight: 500 !important;
       margin: 0 !important;
       padding: 0 !important;
@@ -439,7 +440,7 @@ ejs-grid[arGrid] {
     order: 3 !important;
     margin-left: auto !important;
     font-size: 12px !important;
-    color: #475569 !important;
+    color: var(--ar-ink-500, #475569) !important;
     font-weight: 500 !important;
     padding: 0 !important;
     float: none !important;

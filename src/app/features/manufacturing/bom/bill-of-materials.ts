@@ -130,6 +130,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       <section class="table-card">
         <ejs-grid
           arGrid="bill-of-materials"
+          [arGridSearch]="false"
           [dataSource]="filteredBoms()"
           aria-label="Bill of Materials Catalog"
         >
@@ -170,7 +171,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
             </e-column>
             <e-column headerText="Components" textAlign="Right" width="130">
               <ng-template #template let-b>
-                <span class="font-mono">{{ b.items.length }} parts</span>
+                <span class="font-mono">{{ b.items.length }} part{{ b.items.length === 1 ? '' : 's' }}</span>
               </ng-template>
             </e-column>
             <e-column
@@ -283,14 +284,14 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       }
 
       .chip-filter:hover {
-        background: #ffffff;
+        background: var(--ar-white);
         border-color: var(--ar-blue-500);
       }
 
       .chip-filter.active {
-        background: var(--ar-ink-900);
-        color: #ffffff;
-        border-color: var(--ar-ink-900);
+        background: var(--ar-inverse-bg);
+        color: var(--ar-inverse-fg);
+        border-color: var(--ar-inverse-bg);
       }
 
       .table-card {

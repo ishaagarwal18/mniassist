@@ -188,7 +188,7 @@ export function progressPercent(
             aria-label="Work orders"
           >
             <e-columns>
-              <e-column field="workOrderNumber" headerText="Work order" width="160">
+              <e-column field="workOrderNumber" headerText="Work order" width="130">
                 <ng-template #template let-wo>
                   <div class="wo__ref">
                     <span class="ar-mono">{{ wo.workOrderNumber }}</span>
@@ -198,7 +198,7 @@ export function progressPercent(
                   </div>
                 </ng-template>
               </e-column>
-              <e-column field="partNumber" headerText="Part" width="260">
+              <e-column field="partNumber" headerText="Part" width="170">
                 <ng-template #template let-wo>
                   <div class="wo__part">
                     <span class="ar-mono">{{ wo.partNumber }}</span>
@@ -206,15 +206,15 @@ export function progressPercent(
                   </div>
                 </ng-template>
               </e-column>
-              <e-column field="batchNumber" headerText="Batch" width="140">
+              <e-column field="batchNumber" headerText="Batch" width="110">
                 <ng-template #template let-wo>
                   <span class="ar-mono">{{ wo.batchNumber }}</span>
                 </ng-template>
               </e-column>
-              <e-column field="customerName" headerText="Customer" width="180">
+              <e-column field="customerName" headerText="Customer" width="140">
                 <ng-template #template let-wo>{{ wo.customerName || '—' }}</ng-template>
               </e-column>
-              <e-column headerText="Progress" width="190">
+              <e-column headerText="Progress" width="145">
                 <ng-template #template let-wo>
                   <div class="wo__progress">
                     <ar-meter
@@ -227,10 +227,10 @@ export function progressPercent(
                   </div>
                 </ng-template>
               </e-column>
-              <e-column field="currentStage" headerText="Stage" width="160">
+              <e-column field="currentStage" headerText="Stage" width="130">
                 <ng-template #template let-wo>{{ getStageLabel(wo.currentStage) }}</ng-template>
               </e-column>
-              <e-column field="status" headerText="Status" width="150">
+              <e-column field="status" headerText="Status" width="132">
                 <ng-template #template let-wo>
                   <ar-chip
                     [tone]="getStatusTone(wo.status)"
@@ -240,7 +240,7 @@ export function progressPercent(
                   </ar-chip>
                 </ng-template>
               </e-column>
-              <e-column field="plannedEndDateUtc" headerText="Due" width="120">
+              <e-column field="plannedEndDateUtc" headerText="Due" width="100">
                 <ng-template #template let-wo>
                   <span [class.wo__late]="isLate(wo)">{{ formatDate(wo.plannedEndDateUtc) }}</span>
                 </ng-template>

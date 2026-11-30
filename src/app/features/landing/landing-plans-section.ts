@@ -135,7 +135,6 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from './landing
         border-color 300ms ease;
       animation: planFloat 8s ease-in-out infinite alternate;
       will-change: transform, box-shadow, border-color;
-      cursor: pointer;
     }
     .plan:hover {
       animation-play-state: paused;

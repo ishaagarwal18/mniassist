@@ -79,17 +79,21 @@ import { PageContextService } from './page-context.service';
           </button>
           <div class="sn__track">
             @for (item of group.items; track item.route) {
-              <a
+              <div
                 class="sn__item"
                 [class.sn__item--on]="item.route === sub.active()"
                 [class.sn__item--ai]="item.ai"
-                [attr.aria-current]="item.route === sub.active() ? 'page' : null"
-                [routerLink]="item.route"
-                (click)="open.set(false)"
-                [attr.title]="i18n.t(item.label)"
               >
-                <span class="sn__icon"><ar-icon [name]="item.icon" [size]="14" /></span>
-                <span class="sn__label">{{ i18n.t(item.label) }}</span>
+                <a
+                  class="sn__link"
+                  [attr.aria-current]="item.route === sub.active() ? 'page' : null"
+                  [routerLink]="item.route"
+                  (click)="open.set(false)"
+                  [attr.title]="i18n.t(item.label)"
+                >
+                  <span class="sn__icon"><ar-icon [name]="item.icon" [size]="14" /></span>
+                  <span class="sn__label">{{ i18n.t(item.label) }}</span>
+                </a>
                 @if (item.route !== '/getting-started') {
                   <button
                     type="button"
@@ -114,7 +118,7 @@ import { PageContextService } from './page-context.service';
                     <ar-icon name="star" [size]="13" />
                   </button>
                 }
-              </a>
+              </div>
             }
           </div>
           <button
@@ -161,17 +165,27 @@ import { PageContextService } from './page-context.service';
       position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
       padding: 3px 8px 3px 4px;
       border-radius: 8px;
       color: var(--ar-ink-500);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
-      text-decoration: none;
       white-space: nowrap;
       transition:
         color 0.15s,
         background 0.15s,
         box-shadow 0.15s;
+    }
+    .sn__link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: inherit;
+      text-decoration: none;
+    }
+    .sn__link:focus-visible {
+      outline: 2px solid var(--ar-blue-500);
+      outline-offset: 2px;
+      border-radius: 6px;
     }
     .sn__icon {
       display: grid;
@@ -263,8 +277,8 @@ import { PageContextService } from './page-context.service';
     .sn__track {
       flex-wrap: nowrap;
     }
-    /* Not on a phone: there the pages are a full list under the picker, always with names. */
-    @media (min-width: 721px) {
+    /* Not in drawer mode: there the pages are a full list under the picker, always with names. */
+    @media (min-width: 960px) and (min-height: 501px), (min-width: 1025px) {
       .sn--compact .sn__item:not(.sn__item--on) {
         padding: 3px 4px;
       }
@@ -273,7 +287,7 @@ import { PageContextService } from './page-context.service';
         display: none;
       }
     }
-    @include bp.small {
+    @include bp.shell-drawer {
       .sn {
         position: relative;
         align-items: center;
@@ -391,7 +405,7 @@ import { PageContextService } from './page-context.service';
         background: var(--ar-ai-500);
       }
     }
-    @include bp.small {
+    @include bp.shell-drawer {
       .sn {
         padding: 8px 12px;
       }

@@ -44,6 +44,7 @@ import { ArSubNav } from './sub-nav';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <ar-sidebar />
     @if (drawer.open()) {
       <button
@@ -53,7 +54,7 @@ import { ArSubNav } from './sub-nav';
         (click)="drawer.close()"
       ></button>
     }
-    <main class="shell__main">
+    <main id="main-content" tabindex="-1" class="shell__main">
       @if (!pwa.isOnline()) {
         <div class="shell__banner shell__banner--offline" role="status">
           <ar-icon name="alert" [size]="14" />
@@ -91,10 +92,10 @@ import { ArSubNav } from './sub-nav';
         </div>
       }
       <ar-sub-nav />
-      <div class="shell__content"><router-outlet /></div>
       @defer (on idle) {
         <ar-screen-tip />
       }
+      <div class="shell__content"><router-outlet /></div>
     </main>
     <ar-right-sidebar />
     @if (pageContext.drawerOpen()) {
@@ -127,7 +128,7 @@ import { ArSubNav } from './sub-nav';
     .shell__scrim {
       display: none;
     }
-    @include bp.small {
+    @include bp.shell-drawer {
       .shell__scrim {
         display: block;
         position: fixed;
@@ -203,14 +204,14 @@ import { ArSubNav } from './sub-nav';
     }
     .shell__banner--update {
       background: var(--ar-ai-fill);
-      color: var(--ar-white);
+      color: #ffffff;
       justify-content: space-between;
     }
     .shell__banner--update button {
-      border: 1px solid var(--ar-white);
+      border: 1px solid #ffffff;
       border-radius: var(--ar-radius-chip);
       background: transparent;
-      color: var(--ar-white);
+      color: #ffffff;
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       padding: 3px 10px;
       cursor: pointer;

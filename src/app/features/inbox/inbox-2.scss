@@ -575,7 +575,7 @@
   display: none;
 }
 
-@include bp.small {
+@media (max-width: bp.$small), (max-height: 500px) and (max-width: bp.$tablet) {
   .list,
   .list--collapsed {
     width: 100%;
@@ -623,7 +623,7 @@
 /* Phones: the header took ~45% of the screen before the first conversation. Keep what needs action (the
    unassigned count, the channel's quality dot, @mentions, Filters); drop the all-good chip and the usage
    meter, which the channel health page and wider screens still show. */
-@include bp.small {
+@media (max-width: bp.$small), (max-height: 500px) and (max-width: bp.$tablet) {
   .inbox__all-assigned {
     display: none;
   }
@@ -640,7 +640,7 @@
    - Assign / Snooze / Resolve / Profile ran ~70px past the screen edge and scrolled the page sideways;
      they now wrap;
    - the composer's keyboard hint was squeezed into a one-word column; it is hidden (desktop keeps it). */
-@media (min-width: 721px) and (max-width: 1024px) {
+@media (min-width: 721px) and (max-width: 1024px) and (min-height: 501px) {
   .inbox {
     position: relative;
   }

@@ -255,8 +255,8 @@ import { pathOf } from './cockpit-origin.logic';
       background: var(--ar-bg-100);
       color: var(--ar-ink-900);
     }
-    /* A phone: the sidebar is a drawer behind this button, and the header packs tighter. */
-    @include bp.small {
+    /* Drawer shell: the sidebar is a drawer behind this button, and the header packs tighter. */
+    @include bp.shell-drawer {
       :host {
         height: auto;
         min-height: 56px;

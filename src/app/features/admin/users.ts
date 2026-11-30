@@ -67,28 +67,30 @@ interface Row extends IdentityUserDto {
         <ar-card heading="Workspace users">
           <ejs-grid arGrid="users" [dataSource]="rows()" aria-label="Workspace users">
             <e-columns>
-              <e-column field="displayName" headerText="User">
+              <e-column field="displayName" headerText="User" minWidth="120">
                 <ng-template #template let-u>
                   <div class="u-name">{{ u.displayName }}</div>
                   <div class="u-sub ar-mono">{{ u.userName }}</div>
                 </ng-template>
               </e-column>
-              <e-column field="email" headerText="Email & Contact">
+              <e-column field="email" headerText="Email & Contact" minWidth="150">
                 <ng-template #template let-u>
-                  <div>{{ u.email }}</div>
-                  @if (u.phoneNumber) {
-                    <div class="u-sub ar-mono">{{ u.phoneNumber }}</div>
-                  }
+                  <div class="u-contact">
+                    <div class="u-email" [title]="u.email">{{ u.email }}</div>
+                    @if (u.phoneNumber) {
+                      <div class="u-sub ar-mono">{{ u.phoneNumber }}</div>
+                    }
+                  </div>
                 </ng-template>
               </e-column>
-              <e-column field="roles" headerText="Roles">
+              <e-column field="roles" headerText="Roles" width="115">
                 <ng-template #template let-u>
                   @for (r of u.roleNames; track r) {
                     <ar-chip tone="neutral">{{ r }}</ar-chip>
                   }
                 </ng-template>
               </e-column>
-              <e-column field="status" headerText="Status" width="130">
+              <e-column field="status" headerText="Status" width="90">
                 <ng-template #template let-u>
                   @if (!u.isActive) {
                     <ar-chip tone="amber">Inactive</ar-chip>
@@ -99,7 +101,7 @@ interface Row extends IdentityUserDto {
               </e-column>
               <e-column
                 headerText="Actions"
-                width="230"
+                width="200"
                 textAlign="Right"
                 [allowSorting]="false"
                 [allowFiltering]="false"
@@ -310,13 +312,32 @@ interface Row extends IdentityUserDto {
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
+    .u-contact {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .u-email {
+      overflow-wrap: break-word;
+      word-break: normal;
+    }
     .u-sub {
       font-size: var(--ar-fs-xs);
       color: var(--ar-ink-400);
+      white-space: nowrap;
     }
     .ta-actions {
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 2px;
       text-align: right;
       white-space: nowrap;
+    }
+    .ta-actions button {
+      min-width: 32px;
+      padding: 0 6px;
     }
     .ta-empty {
       color: var(--ar-ink-400);

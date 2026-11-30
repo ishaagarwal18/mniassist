@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 
@@ -754,12 +755,20 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
 })
 export class ArIndustryPage {
   protected readonly pages = INDUSTRY_PAGES;
+  private readonly title = inject(Title);
   private readonly segment = toSignal(
     inject(ActivatedRoute).paramMap.pipe(map((p) => p.get('segment'))),
   );
   protected readonly page = computed(
     () => INDUSTRY_PAGES.find((p) => p.slug === this.segment()) ?? null,
   );
+
+  constructor() {
+    effect(() => {
+      const p = this.page();
+      this.title.setTitle(p ? `${p.name} · MNI Assist` : 'Industries · MNI Assist');
+    });
+  }
 
   protected getProblemIcon(problem: string, index: number): IconName {
     const text = problem.toLowerCase();

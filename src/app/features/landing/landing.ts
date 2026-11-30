@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  HostListener,
   afterNextRender,
   inject,
   signal,
@@ -349,6 +350,11 @@ export class ArLanding {
 
   protected closeMobileMenu(): void {
     this.mobileMenuOpen.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  protected onEscape(): void {
+    if (this.mobileMenuOpen()) this.closeMobileMenu();
   }
 
   /** Scroll back to the very top (hero section) of the landing page. */

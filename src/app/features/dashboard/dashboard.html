@@ -195,13 +195,9 @@
         } @else {
           <div class="action-center-list" role="list">
             @for (item of todo(); track item.title) {
-              <div
+              <a
                 class="action-row action-row--{{ item.tone }}"
                 [routerLink]="item.route"
-                role="button"
-                (keydown.enter)="$any($event.currentTarget).click()"
-                (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
-                tabindex="0"
                 title="Click to resolve this item"
               >
                 <div class="action-row__icon-box action-row__icon-box--{{ item.tone }}">
@@ -222,18 +218,11 @@
                   </div>
                   <span class="action-row__meta">{{ item.meta }}</span>
                 </div>
-                <button
-                  ar-button
-                  type="button"
-                  variant="ghost"
-                  class="action-row__btn"
-                  [routerLink]="item.route"
-                  (click)="$event.stopPropagation()"
-                >
+                <span class="action-row__btn" aria-hidden="true">
                   <span>Open</span>
                   <ar-icon name="chevron" [size]="12" />
-                </button>
-              </div>
+                </span>
+              </a>
             }
           </div>
         }
@@ -267,12 +256,12 @@
                   </a>
                 </ng-template>
               </e-column>
-              <e-column field="state" headerText="State" width="125">
+              <e-column field="state" headerText="State" width="96">
                 <ng-template #template let-c>
                   <ar-chip [tone]="chipToneFor(c.state)">{{ c.state }}</ar-chip>
                 </ng-template>
               </e-column>
-              <e-column field="sent" headerText="Sent" type="number" textAlign="Right" width="95">
+              <e-column field="sent" headerText="Sent" type="number" textAlign="Right" width="68">
                 <ng-template #template let-c>
                   <span class="ar-mono stat-num">{{ count(c.sent) }}</span>
                 </ng-template>
@@ -282,13 +271,13 @@
                 headerText="Recipients"
                 type="number"
                 textAlign="Right"
-                width="110"
+                width="96"
               >
                 <ng-template #template let-c>
                   <span class="ar-mono stat-num">{{ count(c.recipients) }}</span>
                 </ng-template>
               </e-column>
-              <e-column field="cost" headerText="Cost" textAlign="Right" width="105">
+              <e-column field="cost" headerText="Cost" textAlign="Right" width="76">
                 <ng-template #template let-c>
                   <span class="campaign-cost-val" [class.campaign-cost-val--free]="c.free">
                     {{ c.cost }}

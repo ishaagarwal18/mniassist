@@ -244,7 +244,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
                 <div class="roi-empty-state__icon">
                   <ar-icon name="bolt" />
                 </div>
-                <h3 class="roi-empty-state__title">Enter AI call rate</h3>
+                <h2 class="roi-empty-state__title">Enter AI call rate</h2>
                 <p class="roi-empty-state__text">
                   Enter the AI call rate to see your estimate. Our team will quote it for your call
                   volume.

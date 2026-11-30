@@ -211,9 +211,11 @@ export class DashboardStore {
 }
 
 function inr(paise: number): string {
+  const showPaise = Math.abs(paise) < 100_00 && paise % 100 !== 0;
   return (paise / 100).toLocaleString('en-IN', {
     style: 'currency',
     currency: 'INR',
-    maximumFractionDigits: 0,
+    minimumFractionDigits: showPaise ? 2 : 0,
+    maximumFractionDigits: showPaise ? 2 : 0,
   });
 }

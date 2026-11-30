@@ -447,6 +447,12 @@ export class ArSidebar {
     if (this.menuOpen()) this.menuOpen.set(false);
   }
 
+  @HostListener('document:keydown.escape')
+  protected onEscape(): void {
+    if (this.menuOpen()) this.menuOpen.set(false);
+    if (this.areasOpen()) this.areasOpen.set(false);
+  }
+
   /**
    * Every page this person may open, by group, filtered reactively by role permissions,
    * workspace plan and features. Includes the pages reached from hubs that can be starred.

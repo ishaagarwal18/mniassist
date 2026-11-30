@@ -1,3 +1,4 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
 <header class="nav" [class.nav--open]="mobileMenuOpen()">
   <div class="wrap nav__row">
     <ar-brand onDark (click)="scrollToTop($event)" />
@@ -68,7 +69,7 @@
   }
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
   <section class="hero">
     <div class="hero__bg-grid" aria-hidden="true"></div>
     <div class="hero__glow" aria-hidden="true"></div>

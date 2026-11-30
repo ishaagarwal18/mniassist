@@ -3,7 +3,7 @@
   [subtitle]="
     boardError()
       ? ''
-      : openCount() + ' open opportunities · ' + value(pipelineValue()) + ' active pipeline value'
+      : openCount() + (openCount() === 1 ? ' open opportunity · ' : ' open opportunities · ') + value(pipelineValue()) + ' active pipeline value'
   "
   help="A visual CRM pipeline over your real sales enquiries. Move cards across stages to automatically trigger stage changes and update records."
 >
@@ -130,7 +130,7 @@
       <div class="kpi-card__details">
         <span class="kpi-card__label">Total In Play</span>
         <div class="kpi-card__val font-mono">{{ value(pipelineValue()) }}</div>
-        <span class="kpi-card__sub">{{ openCount() }} active opportunities</span>
+        <span class="kpi-card__sub">{{ openCount() }} active {{ openCount() === 1 ? 'opportunity' : 'opportunities' }}</span>
       </div>
     </div>
 

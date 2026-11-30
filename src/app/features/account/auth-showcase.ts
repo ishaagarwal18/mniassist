@@ -27,7 +27,7 @@ interface Highlight {
         <p class="sc__eyebrow">
           <ar-icon name="sparkle" [size]="13" /> Industrial intelligence, connected
         </p>
-        <h2>Every customer conversation, with the context to act on it.</h2>
+        <p class="sc__title">Every customer conversation, with the context to act on it.</p>
         <p class="sc__lede">
           Enquiries, service requests and spares orders arrive on WhatsApp. MNI Assist puts each one
           next to the customer's machines, contracts and history, and helps your team reply.
@@ -95,7 +95,7 @@ interface Highlight {
       text-transform: uppercase;
       color: #2dd4bf;
     }
-    h2 {
+    .sc__title {
       margin: 0;
       font: 700 30px/1.15 var(--ar-font-sans);
       letter-spacing: -0.025em;

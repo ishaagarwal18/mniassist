@@ -8,14 +8,14 @@ import { RouterLink } from '@angular/router';
   imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <header class="faq__head">
+    <div class="faq__head">
       <p class="faq__eyebrow">FAQ</p>
       <h2 class="faq__title">Frequently asked <span>questions</span></h2>
       <p class="faq__lede">
         Straight answers on pricing, WhatsApp numbers, invoices and data, before you buy. Nothing
         here is a promise the product doesn't keep today.
       </p>
-    </header>
+    </div>
 
     <ol class="faq__list">
       @for (q of questions; track q.q; let i = $index) {

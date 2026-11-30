@@ -36,7 +36,7 @@ import { ArBrand } from '../../layout/brand';
       <main class="pp__doc">
         <h1>Privacy Policy</h1>
         <p class="pp__meta">
-          Last updated: <strong>[15 10 2026]</strong> · Applies to the MNI Assist platform operated
+          Last updated: <strong>15 10 2026</strong> · Applies to the MNI Assist platform operated
           by <strong>Emnisoft Pvt Ltd</strong> ("MNI Assist", "we", "us").
         </p>
 
@@ -328,11 +328,56 @@ import { ArBrand } from '../../layout/brand';
       margin: 12px 0 20px;
       font-size: var(--ar-fs-md);
     }
-    /* Phones: the table scrolls on its own instead of widening the page. */
+    /* Phones: stack each row cleanly so no column clips; narrow tablets scroll horizontally. */
     @include bp.small {
       .pp__table {
         display: block;
         overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+    }
+    @include bp.phone {
+      .pp__table,
+      .pp__table tbody,
+      .pp__table tr,
+      .pp__table td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      .pp__table thead {
+        display: none;
+      }
+      .pp__table tr {
+        margin-bottom: 10px;
+        border: 1px solid var(--ar-line-200);
+        border-radius: var(--ar-radius-control);
+        overflow: hidden;
+      }
+      .pp__table td {
+        border: 0;
+        border-bottom: 1px solid var(--ar-line-200);
+      }
+      .pp__table td:last-child {
+        border-bottom: 0;
+      }
+      .pp__table td::before {
+        display: block;
+        margin-bottom: 2px;
+        font-size: var(--ar-fs-xs);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: var(--ar-ink-500);
+      }
+      .pp__table td:nth-child(1)::before {
+        content: 'Category';
+      }
+      .pp__table td:nth-child(2)::before {
+        content: 'What';
+      }
+      .pp__table td:nth-child(3)::before {
+        content: 'Source';
       }
     }
     .pp__table th,

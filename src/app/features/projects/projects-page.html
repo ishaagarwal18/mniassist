@@ -1,6 +1,6 @@
 <ar-topbar
   title="Projects"
-  [subtitle]="total() + ' projects in pipeline · ' + rupees(totalProjectsValue()) + ' scope value'"
+  [subtitle]="total() + (total() === 1 ? ' project' : ' projects') + ' in pipeline · ' + rupees(totalProjectsValue()) + ' scope value'"
   help="Industrial and commercial project tracking. Follow capital equipment and plant packages across specification, design, tendering, and award. Drag a card or use one-click advancement to progress project stages."
 >
   <div actions class="projects-topbar-actions">

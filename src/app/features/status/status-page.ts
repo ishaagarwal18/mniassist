@@ -32,7 +32,7 @@ const REFRESH_MS = 60_000;
   template: `
     <div class="st">
       <header class="st__top">
-        <a routerLink="/"><ar-brand /></a>
+        <ar-brand />
         <ar-theme-toggle />
       </header>
 

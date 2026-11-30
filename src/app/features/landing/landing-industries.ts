@@ -60,7 +60,6 @@ interface Industry {
         box-shadow 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
       animation: cardFloat 8s ease-in-out infinite alternate;
       will-change: transform, box-shadow, border-color;
-      cursor: pointer;
     }
     .card:hover {
       animation-play-state: paused;

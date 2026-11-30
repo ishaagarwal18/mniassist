@@ -80,13 +80,15 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
       @if (loading()) {
         <ar-state [loading]="true" />
       } @else if (groups().length === 0) {
-        <p class="sp__hint">
-          Nothing is due.
+        <div class="sp__empty">
+          <p class="sp__empty-title">Nothing is due.</p>
           @if (rules().length === 0) {
-            Add a rule (for example: every Atlas Copco GA 37 needs 2 × AF-2901 air filters every 120
-            days) and the machines on your installed base are checked against it every day.
+            <p class="sp__hint">
+              Add a rule (for example: every Atlas Copco GA 37 needs 2 × AF-2901 air filters every
+              120 days) and the machines on your installed base are checked against it every day.
+            </p>
           }
-        </p>
+        </div>
       } @else {
         @for (g of groups(); track g.contactId) {
           <section class="grp" [attr.aria-label]="g.name">
@@ -424,6 +426,19 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
       gap: 8px;
       align-items: center;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
+    }
+    .sp__empty {
+      display: grid;
+      gap: 6px;
+      padding: 24px 20px;
+      border: 1px dashed var(--ar-line-300);
+      border-radius: var(--ar-radius-card);
+      background: var(--ar-white);
+    }
+    .sp__empty-title {
+      margin: 0;
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
+      color: var(--ar-ink-900);
     }
     .sp__hint {
       margin: 0;

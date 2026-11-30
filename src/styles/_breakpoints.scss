@@ -31,6 +31,13 @@ $wide: 1440px;
   }
 }
 
+/// Shell switches to off-canvas drawers on phones, portrait/narrow tablets (< 960px), and mobile landscape.
+@mixin shell-drawer {
+  @media (max-width: 959px), (max-height: 500px) and (max-width: $tablet) {
+    @content;
+  }
+}
+
 @mixin tablet {
   @media (max-width: $tablet) {
     @content;

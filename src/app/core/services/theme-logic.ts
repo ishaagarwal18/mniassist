@@ -21,6 +21,6 @@ export function isThemedPath(path: string): boolean {
   const p = path.split(/[?#]/)[0] || '/';
   if (p === '/' || p === '') return false;
   if (/^\/(sign|f|pay|t|r|reorder|catalogue)\//.test(p)) return false;
-  if (/^\/(privacy|terms|field)(\/|$)/.test(p)) return false;
+  if (/^\/(privacy|terms|field|roi|industries)(\/|$)/.test(p)) return false;
   return true;
 }

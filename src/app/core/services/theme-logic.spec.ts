@@ -36,6 +36,9 @@ describe('theme', () => {
       '/privacy',
       '/terms',
       '/field',
+      '/roi',
+      '/industries/oems',
+      '/industries/system-integrators',
       '/?x=1',
     ]) {
       expect(isThemedPath(p), p).toBe(false);

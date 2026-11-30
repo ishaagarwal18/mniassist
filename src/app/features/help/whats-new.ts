@@ -247,7 +247,7 @@ export const RELEASES: Release[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar title="What's new" help="The latest features, newest first." />
-    <main class="wn">
+    <div class="wn">
       @for (r of releases; track r.date) {
         <section class="wn__release" [attr.aria-labelledby]="'wn-' + r.date">
           <p class="wn__date">{{ label(r.date) }}</p>
@@ -264,7 +264,7 @@ export const RELEASES: Release[] = [
           </ul>
         </section>
       }
-    </main>
+    </div>
   `,
   styles: `
     @use 'breakpoints' as bp;

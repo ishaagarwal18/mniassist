@@ -80,15 +80,15 @@
 
 .rsb__badge {
   position: absolute;
-  top: 3px;
-  right: 3px;
+  top: -2px;
+  right: -2px;
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
   border-radius: 8px;
   background: var(--ar-red-500);
   color: #fff;
-  font: 600 var(--ar-fs-xs)/16px var(--ar-font-sans);
+  font: 600 10px/16px var(--ar-font-sans); /* style-tokens: allow */
   text-align: center;
   box-shadow: 0 0 0 2px var(--ar-bg-100);
   pointer-events: none;
@@ -96,15 +96,15 @@
 
 .rsb__lang-pill {
   position: absolute;
-  bottom: 3px;
-  right: 3px;
-  font: 700 var(--ar-fs-xs)/1 var(--ar-font-sans);
+  bottom: -1px;
+  right: -1px;
+  font: 700 9px/1 var(--ar-font-sans); /* style-tokens: allow */
   text-transform: uppercase;
   letter-spacing: 0.02em;
   color: var(--ar-ink-600);
   background: var(--ar-bg-200, rgba(0, 0, 0, 0.06));
   border-radius: 3px;
-  padding: 1px 2px;
+  padding: 1px 3px;
   pointer-events: none;
 }
 
@@ -260,8 +260,8 @@
   margin: 0;
 }
 
-/* Mobile responsive drawer */
-@include bp.small {
+/* Mobile / narrow tablet / landscape drawer */
+@include bp.shell-drawer {
   :host {
     position: fixed;
     inset: 0 0 0 auto;

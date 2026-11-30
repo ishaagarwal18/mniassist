@@ -48,7 +48,7 @@ export function looksLikeEmail(value: string): boolean {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-auth-showcase class="lg__show" />
-    <div class="lg">
+    <main class="lg">
       <div class="lg__top"><ar-language-switch /><ar-theme-toggle /></div>
       <form class="lg__card" novalidate (submit)="submit($event)">
         <div class="lg__brand">
@@ -351,7 +351,7 @@ export function looksLikeEmail(value: string): boolean {
         <li><ar-icon name="check" [size]="14" /> {{ i18n.t('DPDP-ready consent records') }}</li>
         <li><ar-icon name="user" [size]="14" /> {{ i18n.t('Role-based access') }}</li>
       </ul>
-      <p class="lg__foot">
+      <footer class="lg__foot">
         @if (hostBrand.isReseller()) {
           <span translate="no">{{ hostBrand.name() }}</span> ·
           @if (hostBrand.privacyUrl(); as privacy) {
@@ -368,8 +368,8 @@ export function looksLikeEmail(value: string): boolean {
           <a routerLink="/terms" class="lg__foot-link">{{ i18n.t('Terms of service') }}</a> ·
         }
         <a routerLink="/status" class="lg__foot-link">{{ i18n.t('System status') }}</a>
-      </p>
-    </div>
+      </footer>
+    </main>
   `,
   styles: `
     @use 'breakpoints' as bp;
@@ -574,6 +574,7 @@ export function looksLikeEmail(value: string): boolean {
     .lg__foot-link {
       color: inherit;
       text-decoration: underline;
+      white-space: nowrap;
     }
     @include bp.tablet {
       :host {

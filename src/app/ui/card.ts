@@ -36,7 +36,7 @@ import { ensureSyncfusionTheme } from '../core/ui/syncfusion-theme';
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
       box-shadow: var(--ar-shadow-card);
-      color: var(--ar-ink-900);
+      color: var(--ar-ink-900) !important;
     }
     .ar-card__head {
       align-items: center;
@@ -54,7 +54,7 @@ import { ensureSyncfusionTheme } from '../core/ui/syncfusion-theme';
       margin: 0;
       font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       letter-spacing: -0.01em;
-      color: var(--ar-ink-900);
+      color: var(--ar-ink-900) !important;
     }
     .ar-card__body {
       padding: 14px var(--ar-pad-card) var(--ar-pad-card);

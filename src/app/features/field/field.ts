@@ -41,9 +41,7 @@ async function shrink(file: File): Promise<Blob> {
   template: `
     <div class="app">
       <header class="bar">
-        <a class="bar__brand" routerLink="/home" title="Back to MNI Assist">
-          <ar-brand size="sm" />
-        </a>
+        <ar-brand class="bar__brand" size="sm" destination="/home" />
         <span class="bar__title">Field</span>
         <span class="pill" [class.pill--on]="store.online()">
           <span class="pill__dot"></span>{{ store.online() ? 'Online' : 'Offline' }}
@@ -71,6 +69,7 @@ async function shrink(file: File): Promise<Blob> {
         </button>
       </header>
 
+      <main class="field-main">
       @if (!store.online()) {
         <p class="offline">
           You're offline. Notes, ticks and photos are kept on this phone and sent when there is
@@ -427,6 +426,7 @@ async function shrink(file: File): Promise<Blob> {
           </div>
         </ar-dialog>
       }
+      </main>
     </div>
   `,
   styles: `
