@@ -6,7 +6,7 @@
   @if (unassigned() > 0) {
     <ar-chip tone="warn">{{ unassigned() }} unassigned</ar-chip>
   } @else {
-    <ar-chip tone="good">All assigned</ar-chip>
+    <ar-chip tone="good" class="inbox__all-assigned">All assigned</ar-chip>
   }
   @if (assignee(); as a) {
     <button

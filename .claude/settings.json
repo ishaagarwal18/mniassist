@@ -32,7 +32,8 @@
       "ClaudeInChromeDomain(example.com)",
       "ClaudeInChromeDomain(claude.ai)",
       "mcp__claude-in-chrome__tabs_create_mcp",
-      "ClaudeInChromeDomain(mniassist.com)"
+      "ClaudeInChromeDomain(mniassist.com)",
+      "ClaudeInChromeDomain(localhost:4200)"
     ],
     "additionalDirectories": [
       "d:\\Projects\\Latest\\Industrial Automation\\autoreach-api\\src\\AutoReach.Domain\\Messaging",

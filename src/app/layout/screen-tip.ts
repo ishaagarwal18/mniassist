@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { CurrentUserService } from '../core/services/current-user.service';
 import { ToastService } from '../core/ui/toast.service';
 import { ArIcon } from '../ui/icon';
@@ -17,10 +17,17 @@ import { ScreenTipStore } from './screen-tip.store';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (tip(); as t) {
-      <aside class="st" role="complementary" aria-label="Tip for this screen">
+      <aside
+        class="st"
+        [class.st--compact]="expandedId() !== t.id"
+        role="complementary"
+        aria-label="Tip for this screen"
+      >
         <div class="st__head">
           <ar-icon name="help" [size]="16" />
           <strong class="st__title">New to this screen?</strong>
+          <!-- Phones only: the card starts as this one line so it does not cover the screen. -->
+          <button type="button" class="st__expand" (click)="expandedId.set(t.id)">Show tips</button>
           <button type="button" class="st__close" aria-label="Close tip" (click)="dismiss(t.id)">
             <ar-icon name="close" [size]="14" />
           </button>
@@ -64,6 +71,9 @@ export class ArScreenTip {
           this.tips.state(),
         ),
   );
+
+  /** Which tip is opened out on phones; any other tip starts as a one-line bar there (screen-tip.scss). */
+  protected readonly expandedId = signal<string | null>(null);
 
   protected dismiss(id: string): void {
     this.tips.dismiss(id);

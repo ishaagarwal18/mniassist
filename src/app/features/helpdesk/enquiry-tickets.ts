@@ -43,16 +43,17 @@ const STATUS_TONE: Record<TicketStatus, ChipTone> = {
     }
 
     @for (t of tickets(); track t.id) {
-      <div class="et__row" (click)="opened.set(t.id)">
-        <div class="et__main">
+      <!-- A real button, so keyboard and screen-reader users can open the ticket too. -->
+      <button type="button" class="et__row" (click)="opened.set(t.id)">
+        <span class="et__main">
           <span class="et__ref ar-mono">{{ t.reference }}</span>
           <ar-chip [tone]="STATUS_TONE[t.status]">{{ STATUS_LABEL[t.status] }}</ar-chip>
           @if (due(t); as d) {
             <span class="et__bad" [class.et__bad--ok]="!t.isOverdue">{{ d }}</span>
           }
-        </div>
+        </span>
         <span class="et__subject">{{ t.subject }}</span>
-      </div>
+      </button>
     } @empty {
       @if (!loading()) {
         <p class="et__empty">No tickets raised for this deal yet.</p>
@@ -102,8 +103,18 @@ const STATUS_TONE: Record<TicketStatus, ChipTone> = {
       display: flex;
       flex-direction: column;
       gap: 2px;
+      width: 100%;
       padding: 6px 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      color: inherit;
+      text-align: left;
       cursor: pointer;
+    }
+    .et__row:focus-visible {
+      outline: 2px solid var(--ar-teal-600);
+      outline-offset: 2px;
     }
     .et__row:hover .et__subject {
       color: var(--ar-teal-600);

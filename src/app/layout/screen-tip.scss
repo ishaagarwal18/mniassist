@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 :host {
   /* Bottom-left of the page area: the call bars and the softphone own the bottom-right corner. */
   position: absolute;
@@ -111,4 +113,27 @@
 :is(.st__close, .st__link, .st__more, .st__ok):focus-visible {
   outline: 2px solid var(--ar-blue-500);
   outline-offset: 2px;
+}
+
+/* Phones: the tip starts as a one-line bar ("Show tips" opens it) instead of covering most of the screen. */
+.st__expand {
+  display: none;
+  border: 0;
+  background: none;
+  color: var(--ar-blue-600, var(--ar-blue-500));
+  font: 600 var(--ar-fs-sm) var(--ar-font-sans);
+  cursor: pointer;
+  min-height: 32px;
+  padding: 0 6px;
+}
+@include bp.small {
+  .st--compact {
+    padding: 8px 10px 8px 14px;
+  }
+  .st--compact .st__expand {
+    display: block;
+  }
+  .st--compact > :not(.st__head) {
+    display: none;
+  }
 }

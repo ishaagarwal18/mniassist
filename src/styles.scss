@@ -327,9 +327,9 @@ textarea.ar-field__input {
   }
 }
 
-/* Phones: a dialog becomes a full-screen sheet, so long forms get the whole screen and the footer sits at
+/* Phones (≤720px, where the shell switches to its phone layout): a dialog becomes a full-screen sheet, so long forms get the whole screen and the footer sits at
    the bottom edge (above the home indicator). Syncfusion writes width/height/position inline, hence !important. */
-@media (max-width: 560px) {
+@include bp.small {
   body .e-dialog.ar-dialog,
   body .e-dialog.ar-dialog.ar-voice-agent-dialog,
   body .e-dialog.ar-contact-dialog-modal {

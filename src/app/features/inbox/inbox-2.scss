@@ -619,3 +619,16 @@
     width: 100%;
   }
 }
+
+/* Phones: the header took ~45% of the screen before the first conversation. Keep what needs action (the
+   unassigned count, the channel's quality dot, @mentions, Filters); drop the all-good chip and the usage
+   meter, which the channel health page and wider screens still show. */
+@include bp.small {
+  .inbox__all-assigned {
+    display: none;
+  }
+  :host ::ng-deep ar-channel-health-strip .chs__rule,
+  :host ::ng-deep ar-channel-health-strip .chs__group + .chs__rule + .chs__group {
+    display: none;
+  }
+}

@@ -552,7 +552,13 @@ export class ArContacts {
   // ---- Import, visiting cards and vCards ----------------------------------
 
   protected readonly importOpen = signal(false);
-  protected readonly segsCollapsed = persistedToggle('ar.contacts.segmentsCollapsed');
+  /** Phones start with the segments folded to their icon rail (the open panel squeezed the cards to ~100px);
+   *  they keep their own remembered choice so a desktop preference doesn't carry over. */
+  private static readonly PHONE =
+    typeof window !== 'undefined' && !!window.matchMedia?.('(max-width: 720px)').matches;
+  protected readonly segsCollapsed = ArContacts.PHONE
+    ? persistedToggle('ar.contacts.segmentsCollapsed.phone', true)
+    : persistedToggle('ar.contacts.segmentsCollapsed');
   protected readonly reading = signal<'card' | 'vcard' | null>(null);
   protected readonly filledFrom = signal<string | null>(null);
   protected readonly otherPhones = signal<string[]>([]);

@@ -478,16 +478,18 @@ export class ArWhatsAppCallBar {
   }
 
   /**
-   * On phones the bar runs along the bottom edge, so it would cover the last rows of a list for good.
+   * The bar floats at the bottom of the screen, so it would cover the last rows of a list for good.
    * Its height goes into --ar-callbar-h, which the shell adds below the page content (app-shell.ts).
    */
-  private reserveSpaceOnPhones(destroyRef: DestroyRef): void {
+  private reserveSpace(destroyRef: DestroyRef): void {
     if (typeof ResizeObserver === 'undefined') return;
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const root = document.documentElement;
     const observer = new ResizeObserver(() => {
-      const h = Math.ceil(host.getBoundingClientRect().height);
-      root.style.setProperty('--ar-callbar-h', h ? `${h + 8}px` : '0px');
+      // From the bar's top edge to the bottom of the screen: on wider screens it floats above the bottom.
+      const r = host.getBoundingClientRect();
+      const h = r.height ? Math.ceil(window.innerHeight - r.top) : 0;
+      root.style.setProperty('--ar-callbar-h', h > 0 ? `${h + 8}px` : '0px');
     });
     observer.observe(host);
     destroyRef.onDestroy(() => {
@@ -508,7 +510,7 @@ export class ArWhatsAppCallBar {
   constructor() {
     const destroyRef = inject(DestroyRef);
     destroyRef.onDestroy(() => this.alert.stop());
-    this.reserveSpaceOnPhones(destroyRef);
+    this.reserveSpace(destroyRef);
     if (!this.canUse()) return;
 
     let stopped = false;
