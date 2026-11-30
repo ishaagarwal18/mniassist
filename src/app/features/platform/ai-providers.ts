@@ -25,6 +25,21 @@ export interface AiProviderStatus {
   inUse: boolean;
   /** Switched on by the platform administrator; a provider switched off is never used, even with its key set. */
   enabled?: boolean;
+  /** The on/off switch applies (false for Voyage AI). */
+  switchable?: boolean;
+  usedFor?: string;
+  keyUrl?: string | null;
+  /** The keys that can be saved on this page; values are never sent back (except an account id). */
+  fields?: AiProviderKeyField[];
+}
+
+export interface AiProviderKeyField {
+  field: string;
+  label: string;
+  /** Saved on this page (the platform secret store). */
+  saved: boolean;
+  /** An account id, shown back as typed; null for secrets. */
+  value?: string | null;
 }
 
 export interface AiProviderSettings {
@@ -116,6 +131,17 @@ export class AiProviderSettingsService {
         method: 'PUT',
         url: '/api/auto-reach/ai-provider-settings',
         body: { analysisProvider, voiceEngineFallback, voiceCostRates, disabledProviders },
+      },
+      { apiName: 'AutoReach' },
+    );
+  }
+  /** Saves (empty values keep what is saved) or removes one provider's keys. */
+  setKeys(provider: string, values: Record<string, string | null>, clear: string[] = []) {
+    return this.rest.request<unknown, AiProviderSettings>(
+      {
+        method: 'POST',
+        url: '/api/auto-reach/ai-provider-settings/set-keys',
+        body: { provider, values, clear },
       },
       { apiName: 'AutoReach' },
     );
@@ -268,9 +294,9 @@ export class AiProviderSettingsService {
         <section class="card" aria-labelledby="ai-keys">
           <h2 id="ai-keys">Provider keys</h2>
           <p>
-            Keys go in the server's secret storage (AWS Secrets Manager in production,
-            appsettings.secrets.json locally) under the names shown. They are never shown or entered
-            here.
+            Each key is either saved below (kept in the platform's secret storage and never shown
+            again) or set on the server under the setting name shown. A key saved here wins; remove
+            it to go back to the server's.
           </p>
           <div class="scroll">
             <table class="keys">
@@ -289,25 +315,29 @@ export class AiProviderSettingsService {
                   <tr>
                     <th scope="row" translate="no">{{ p.name }}</th>
                     <td [class.missing]="!p.configured">{{ p.configured ? 'Set' : 'Not set' }}</td>
-                    <td>{{ usage[p.key] }}{{ p.inUse ? '' : ' (not used yet)' }}</td>
+                    <td>{{ p.usedFor || usage[p.key] }}{{ p.inUse ? '' : ' (not used yet)' }}</td>
                     <td>
                       <code translate="no">{{ p.configKey }}</code>
                     </td>
                     <td>
-                      <label
-                        class="switch"
-                        [attr.title]="p.enabled === false ? 'Switched off' : 'Switched on'"
-                      >
-                        <input
-                          type="checkbox"
-                          role="switch"
-                          [checked]="p.enabled !== false"
-                          [disabled]="busy()"
-                          [attr.aria-label]="'Use ' + p.name"
-                          (change)="setProviderOn(p, $any($event.target).checked, $event)"
-                        />
-                        <span>{{ p.enabled === false ? 'Off' : 'On' }}</span>
-                      </label>
+                      @if (p.switchable === false) {
+                        <span class="muted">Always on</span>
+                      } @else {
+                        <label
+                          class="switch"
+                          [attr.title]="p.enabled === false ? 'Switched off' : 'Switched on'"
+                        >
+                          <input
+                            type="checkbox"
+                            role="switch"
+                            [checked]="p.enabled !== false"
+                            [disabled]="busy()"
+                            [attr.aria-label]="'Use ' + p.name"
+                            (change)="setProviderOn(p, $any($event.target).checked, $event)"
+                          />
+                          <span>{{ p.enabled === false ? 'Off' : 'On' }}</span>
+                        </label>
+                      }
                     </td>
                     <td class="act">
                       @if (p.enabled === false) {
@@ -326,9 +356,13 @@ export class AiProviderSettingsService {
                             Use for analysis
                           </button>
                         }
+                      } @else if (p.key === 'voyage') {
+                        <a routerLink="/settings/ai-assistant" class="link"
+                          >AI assistant knowledge</a
+                        >
                       } @else {
                         <a routerLink="/calls/ai-agents" class="link">{{
-                          p.configured ? 'Choose per voice agent' : 'Key needed on the relay'
+                          p.configured ? 'Choose per voice agent' : 'Key needed'
                         }}</a>
                       }
                     </td>
@@ -342,10 +376,77 @@ export class AiProviderSettingsService {
             stops AI voice calls: both voice engines use it.
           </p>
           <p>
-            Deepgram and ElevenLabs run the speech pipeline, which an agent can choose as its speech
-            engine. Their keys belong to the call relay, not this server, so they show as set once
-            the relay reports it has both. Sarvam AI and Bhashini come in a later update.
+            Deepgram and ElevenLabs run the speech pipeline; Sarvam AI and Bhashini give voice
+            agents Indian-language speech on phone calls. These four are used by the call relay: a
+            key saved here reaches it within about a minute, and shows as set once the relay reports
+            it.
           </p>
+        </section>
+
+        <section class="card" aria-labelledby="ai-enter">
+          <h2 id="ai-enter">Enter or change keys</h2>
+          <p>
+            Paste a key and save. Saved keys are never shown again; leave a box empty to keep the
+            saved one.
+          </p>
+          <div class="keyform">
+            @for (p of s.providers; track p.key) {
+              <form
+                class="keyrow"
+                (submit)="saveKeys(p, $event)"
+                [attr.aria-label]="p.name + ' keys'"
+              >
+                <div class="keyhead">
+                  <strong translate="no">{{ p.name }}</strong>
+                  <span class="badge" [class.badge--on]="keyState(p) !== 'Not set'">{{
+                    keyState(p)
+                  }}</span>
+                  @if (p.keyUrl) {
+                    <a class="link" [href]="p.keyUrl" target="_blank" rel="noopener">Get a key</a>
+                  }
+                </div>
+                <div class="keyfields">
+                  @for (f of p.fields ?? []; track f.field) {
+                    <label class="ar-field" [for]="'k-' + p.key + '-' + f.field">
+                      <span class="ar-field__label"
+                        >{{ f.label }}
+                        @if (f.saved) {
+                          <span class="ar-field__opt"
+                            >(saved{{ f.value ? '' : ', leave empty to keep it' }})</span
+                          >
+                        }
+                      </span>
+                      <input
+                        class="ar-field__input"
+                        [id]="'k-' + p.key + '-' + f.field"
+                        [type]="f.field === 'userId' ? 'text' : 'password'"
+                        autocomplete="off"
+                        spellcheck="false"
+                        [value]="f.value ?? ''"
+                        (input)="draft(p.key, f.field, $any($event.target).value)"
+                      />
+                    </label>
+                  }
+                </div>
+                <div class="keyactions">
+                  <button ar-button type="submit" [disabled]="busy() || !hasDraft(p.key)">
+                    Save
+                  </button>
+                  @if (hasSaved(p)) {
+                    <button
+                      ar-button
+                      type="button"
+                      variant="quiet"
+                      [disabled]="busy()"
+                      (click)="clearKeys(p)"
+                    >
+                      Remove saved key
+                    </button>
+                  }
+                </div>
+              </form>
+            }
+          </div>
         </section>
       } @else if (!error()) {
         <ar-state [loading]="true" />
@@ -353,6 +454,36 @@ export class AiProviderSettingsService {
     </main>
   `,
   styles: `
+    .keyform {
+      display: grid;
+      gap: 12px;
+    }
+    .keyrow {
+      display: grid;
+      gap: 8px;
+      padding: 12px;
+      border: 1px solid var(--ar-line, #d5dbe3);
+      border-radius: 8px;
+    }
+    .keyhead {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .keyfields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: 8px 12px;
+    }
+    .keyactions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .muted {
+      color: var(--ar-ink-500, #5b6675);
+    }
     .providers {
       padding: 16px;
       display: grid;
@@ -555,6 +686,62 @@ export class ArAiProviders implements OnInit {
     const rate = value === '' || value == null ? null : Number(value);
     this.rates.update((r) => ({ ...r, [key]: rate }));
     this.ratesSaved.set(false);
+  }
+
+  /** Typed key values per provider, until saved. */
+  private readonly drafts = signal<Record<string, Record<string, string>>>({});
+
+  protected draft(provider: string, field: string, value: string): void {
+    this.drafts.update((d) => ({ ...d, [provider]: { ...(d[provider] ?? {}), [field]: value } }));
+  }
+
+  protected hasDraft(provider: string): boolean {
+    return Object.values(this.drafts()[provider] ?? {}).some((v) => v.trim().length > 0);
+  }
+
+  protected hasSaved(p: AiProviderStatus): boolean {
+    return (p.fields ?? []).some((f) => f.saved);
+  }
+
+  /** Where the provider's key comes from: saved on this page, the server's own setting, or nowhere. */
+  protected keyState(p: AiProviderStatus): string {
+    const fields = p.fields ?? [];
+    if (fields.length && fields.every((f) => f.saved)) return 'Saved here';
+    if (p.configured) return 'From server setting';
+    if (fields.some((f) => f.saved)) return 'Incomplete';
+    return 'Not set';
+  }
+
+  protected async saveKeys(p: AiProviderStatus, event: Event): Promise<void> {
+    event.preventDefault();
+    const values = this.drafts()[p.key] ?? {};
+    this.busy.set(true);
+    try {
+      this.show(await firstValueFrom(this.api.setKeys(p.key, values)));
+      this.drafts.update((d) => ({ ...d, [p.key]: {} }));
+      (event.target as HTMLFormElement | null)?.reset();
+      this.toasts.success(`${p.name} key saved.`, 'Saved');
+    } catch {
+      this.toasts.error(`The ${p.name} key could not be saved.`, 'Not saved');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async clearKeys(p: AiProviderStatus): Promise<void> {
+    this.busy.set(true);
+    try {
+      const fields = (p.fields ?? []).filter((f) => f.saved).map((f) => f.field);
+      this.show(await firstValueFrom(this.api.setKeys(p.key, {}, fields)));
+      this.toasts.success(
+        `${p.name}: saved key removed; the server setting applies again.`,
+        'Removed',
+      );
+    } catch {
+      this.toasts.error(`The ${p.name} key could not be removed.`, 'Not removed');
+    } finally {
+      this.busy.set(false);
+    }
   }
 
   protected async saveRates(): Promise<void> {

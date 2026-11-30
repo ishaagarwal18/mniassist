@@ -23,17 +23,16 @@
     @if (status(); as s) {
       @if (!s.modelConfigured) {
         <ar-banner tone="warn">
-          No chat model is configured on this deployment (<code>Ai:Anthropic:ApiKey</code>), so the
-          assistant cannot be switched on. You can still build the knowledge base and test retrieval
-          below.
+          No chat model is set up yet, so the assistant cannot be switched on. The platform
+          administrator adds an Anthropic key on Platform › AI providers. You can still build the
+          knowledge base and test retrieval below.
         </ar-banner>
       }
       @if (!s.embeddingIsSemantic) {
         <ar-banner tone="teal">
           Search is using offline keyword matching, which finds shared words — part numbers and
-          product names work well — but not paraphrases. Set
-          <code>Ai:Embeddings:VoyageApiKey</code> for semantic search; every article is then
-          re-indexed automatically.
+          product names work well — but not paraphrases. For search by meaning, the platform
+          administrator adds a Voyage AI key on Platform › AI providers; then re-index the articles.
         </ar-banner>
       }
       @if (s.staleArticleCount > 0) {
