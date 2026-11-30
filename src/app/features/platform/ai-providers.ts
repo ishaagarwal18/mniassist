@@ -360,10 +360,12 @@ export class AiProviderSettingsService {
                         <a routerLink="/settings/ai-assistant" class="link"
                           >AI assistant knowledge</a
                         >
+                      } @else if (p.configured) {
+                        <a routerLink="/calls/ai-agents" class="link">Choose per voice agent</a>
                       } @else {
-                        <a routerLink="/calls/ai-agents" class="link">{{
-                          p.configured ? 'Choose per voice agent' : 'Key needed'
-                        }}</a>
+                        <button type="button" class="link linkbtn" (click)="goToKeys(p)">
+                          Key needed
+                        </button>
                       }
                     </td>
                   </tr>
@@ -393,6 +395,7 @@ export class AiProviderSettingsService {
             @for (p of s.providers; track p.key) {
               <form
                 class="keyrow"
+                [id]="'keys-' + p.key"
                 (submit)="saveKeys(p, $event)"
                 [attr.aria-label]="p.name + ' keys'"
               >
@@ -401,12 +404,12 @@ export class AiProviderSettingsService {
                   <span class="badge" [class.badge--on]="keyState(p) !== 'Not set'">{{
                     keyState(p)
                   }}</span>
-                  @if (p.keyUrl) {
-                    <a class="link" [href]="p.keyUrl" target="_blank" rel="noopener">Get a key</a>
+                  @if (keyUrl(p); as url) {
+                    <a class="link" [href]="url" target="_blank" rel="noopener">Get a key</a>
                   }
                 </div>
                 <div class="keyfields">
-                  @for (f of p.fields ?? []; track f.field) {
+                  @for (f of fieldsOf(p); track f.field) {
                     <label class="ar-field" [for]="'k-' + p.key + '-' + f.field">
                       <span class="ar-field__label"
                         >{{ f.label }}
@@ -454,6 +457,14 @@ export class AiProviderSettingsService {
     </main>
   `,
   styles: `
+    .linkbtn {
+      padding: 0;
+      border: 0;
+      background: none;
+      font: inherit;
+      cursor: pointer;
+      text-decoration: underline;
+    }
     .keyform {
       display: grid;
       gap: 12px;
@@ -688,6 +699,53 @@ export class ArAiProviders implements OnInit {
     this.ratesSaved.set(false);
   }
 
+  /** Each provider's key boxes, used when the API does not list them (an API from before keys could be entered here). */
+  private static readonly KEY_FIELDS: Record<string, { fields: [string, string][]; url: string }> =
+    {
+      openai: { fields: [['apiKey', 'API key']], url: 'https://platform.openai.com/api-keys' },
+      anthropic: {
+        fields: [['apiKey', 'API key']],
+        url: 'https://console.anthropic.com/settings/keys',
+      },
+      voyage: { fields: [['apiKey', 'API key']], url: 'https://dashboard.voyageai.com/' },
+      sarvam: { fields: [['apiKey', 'API subscription key']], url: 'https://dashboard.sarvam.ai/' },
+      elevenlabs: {
+        fields: [['apiKey', 'API key']],
+        url: 'https://elevenlabs.io/app/settings/api-keys',
+      },
+      deepgram: { fields: [['apiKey', 'API key']], url: 'https://console.deepgram.com/' },
+      bhashini: {
+        fields: [
+          ['userId', 'ULCA user id'],
+          ['apiKey', 'ULCA API key'],
+        ],
+        url: 'https://bhashini.gov.in/ulca',
+      },
+    };
+
+  /** The provider's key boxes: as the API lists them (with what is saved), else the built-in list. */
+  protected fieldsOf(p: AiProviderStatus): AiProviderKeyField[] {
+    if (p.fields?.length) return p.fields;
+    return (ArAiProviders.KEY_FIELDS[p.key]?.fields ?? [['apiKey', 'API key']]).map(
+      ([field, label]) => ({
+        field,
+        label,
+        saved: false,
+      }),
+    );
+  }
+
+  protected keyUrl(p: AiProviderStatus): string | null {
+    return p.keyUrl ?? ArAiProviders.KEY_FIELDS[p.key]?.url ?? null;
+  }
+
+  /** "Key needed": scrolls to the provider's boxes below and puts the cursor in the first one. */
+  protected goToKeys(p: AiProviderStatus): void {
+    const form = document.getElementById('keys-' + p.key);
+    form?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    form?.querySelector<HTMLInputElement>('input')?.focus({ preventScroll: true });
+  }
+
   /** Typed key values per provider, until saved. */
   private readonly drafts = signal<Record<string, Record<string, string>>>({});
 
@@ -700,12 +758,12 @@ export class ArAiProviders implements OnInit {
   }
 
   protected hasSaved(p: AiProviderStatus): boolean {
-    return (p.fields ?? []).some((f) => f.saved);
+    return this.fieldsOf(p).some((f) => f.saved);
   }
 
   /** Where the provider's key comes from: saved on this page, the server's own setting, or nowhere. */
   protected keyState(p: AiProviderStatus): string {
-    const fields = p.fields ?? [];
+    const fields = this.fieldsOf(p);
     if (fields.length && fields.every((f) => f.saved)) return 'Saved here';
     if (p.configured) return 'From server setting';
     if (fields.some((f) => f.saved)) return 'Incomplete';
@@ -731,7 +789,9 @@ export class ArAiProviders implements OnInit {
   protected async clearKeys(p: AiProviderStatus): Promise<void> {
     this.busy.set(true);
     try {
-      const fields = (p.fields ?? []).filter((f) => f.saved).map((f) => f.field);
+      const fields = this.fieldsOf(p)
+        .filter((f) => f.saved)
+        .map((f) => f.field);
       this.show(await firstValueFrom(this.api.setKeys(p.key, {}, fields)));
       this.toasts.success(
         `${p.name}: saved key removed; the server setting applies again.`,

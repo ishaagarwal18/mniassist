@@ -44,7 +44,7 @@ const fromConfig: AiProviderSettings = {
 };
 
 describe('AI providers', () => {
-  const api = { get: vi.fn(), update: vi.fn() };
+  const api = { get: vi.fn(), update: vi.fn(), setKeys: vi.fn() };
   beforeEach(() => {
     vi.resetAllMocks();
     api.get.mockReturnValue(of(fromConfig));
@@ -84,6 +84,31 @@ describe('AI providers', () => {
     expect(rows[1]).toContain('Not set');
     expect(rows[1]).toContain('(not used yet)');
     expect(rows[1]).toContain('Ai:Sarvam:ApiKey');
+  });
+
+  it('shows key boxes for every provider and Key needed jumps to them', async () => {
+    api.setKeys.mockReturnValue(of(fromConfig));
+    const { fixture, root } = await create();
+    // Even when the API does not list the fields, each provider gets its boxes.
+    const sarvamBox = root.querySelector<HTMLInputElement>('#keys-sarvam input[type=password]');
+    expect(sarvamBox).not.toBeNull();
+    expect(root.querySelector('#keys-openai input')).not.toBeNull();
+
+    const needed = [...root.querySelectorAll('tbody button')].find((b) => b.textContent!.includes('Key needed'));
+    expect(needed).toBeDefined();
+    expect(root.querySelector('a[href="/calls/ai-agents"]')?.textContent ?? '').not.toContain('Key needed');
+    const scroll = vi.fn();
+    (root.querySelector('#keys-sarvam') as HTMLElement).scrollIntoView = scroll;
+    (needed as HTMLButtonElement).click();
+    expect(scroll).toHaveBeenCalled();
+    expect(document.activeElement).toBe(sarvamBox);
+
+    sarvamBox!.value = 'sarvam-test-key';
+    sarvamBox!.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+    (root.querySelector('#keys-sarvam') as HTMLFormElement).dispatchEvent(new Event('submit'));
+    await fixture.whenStable();
+    expect(api.setKeys).toHaveBeenCalledWith('sarvam', { apiKey: 'sarvam-test-key' });
   });
 
   it('saves the administrator’s choice', async () => {
