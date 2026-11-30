@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, inject, input, signal } from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map, startWith } from 'rxjs';
@@ -290,19 +290,15 @@ export const INDUSTRY_LINKS = [
       background: rgba(255, 255, 255, 0.08);
     }
 
-    /* Mobile dropdown drawer */
+    /* Mobile dropdown drawer — in-flow inside .pf-nav so backdrop-filter on .pf-nav doesn't clip it */
     .pf-nav__mobile {
-      position: fixed;
-      top: 62px;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: rgba(6, 11, 28, 0.95);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      z-index: 99;
-      padding: 20px;
+      max-height: calc(100dvh - 61px);
       overflow-y: auto;
+      overscroll-behavior: contain;
+      background: var(--ar-nav, #060b1c);
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 12px 20px 24px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
     }
     .pf-nav__mobile-links {
       display: flex;
@@ -431,5 +427,10 @@ export class ArPublicFrame {
 
   protected closeMobileMenu(): void {
     this.mobileMenuOpen.set(false);
+  }
+
+  @HostListener('document:keydown.escape')
+  protected onEscape(): void {
+    if (this.mobileMenuOpen()) this.closeMobileMenu();
   }
 }
