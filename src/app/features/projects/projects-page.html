@@ -71,6 +71,8 @@
       [class.kpi-card--active]="stage() === null"
       (click)="filterByStage(null)"
       role="button"
+      (keydown.enter)="$any($event.currentTarget).click()"
+      (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
       tabindex="0"
       title="Click to view all projects"
     >
@@ -90,6 +92,8 @@
       [class.kpi-card--active]="stage() === ProjectStage.Identified"
       (click)="filterByStage(ProjectStage.Identified)"
       role="button"
+      (keydown.enter)="$any($event.currentTarget).click()"
+      (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
       tabindex="0"
       title="Filter Identified projects"
     >
@@ -111,6 +115,8 @@
       "
       (click)="filterByStage(ProjectStage.Design)"
       role="button"
+      (keydown.enter)="$any($event.currentTarget).click()"
+      (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
       tabindex="0"
       title="Filter Design & Specified projects"
     >
@@ -130,6 +136,8 @@
       [class.kpi-card--active]="stage() === ProjectStage.Tender"
       (click)="filterByStage(ProjectStage.Tender)"
       role="button"
+      (keydown.enter)="$any($event.currentTarget).click()"
+      (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
       tabindex="0"
       title="Filter projects in Tender"
     >
@@ -149,6 +157,8 @@
       [class.kpi-card--active]="stage() === ProjectStage.Awarded"
       (click)="filterByStage(ProjectStage.Awarded)"
       role="button"
+      (keydown.enter)="$any($event.currentTarget).click()"
+      (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
       tabindex="0"
       title="Filter Awarded projects"
     >
@@ -167,6 +177,8 @@
       class="kpi-card"
       (click)="filterByStage(null)"
       role="button"
+      (keydown.enter)="$any($event.currentTarget).click()"
+      (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
       tabindex="0"
       title="Total scope value"
     >
@@ -291,7 +303,14 @@
   <!-- 3. Collapsible Tender Alerts Strip -->
   @if (suggestions().length) {
     <section class="tender-strip" aria-label="Tender Suggestions">
-      <div class="tender-strip__head" (click)="toggleSuggestions()">
+      <div
+        class="tender-strip__head"
+        (click)="toggleSuggestions()"
+        role="button"
+        tabindex="0"
+        (keydown.enter)="$any($event.currentTarget).click()"
+        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
+      >
         <div class="tender-strip__title">
           <span class="sparkle-icon"><ar-icon name="sparkle" [size]="14" /></span>
           <strong>{{ suggestions().length }} Tender Alerts Matched</strong>

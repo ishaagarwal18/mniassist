@@ -63,6 +63,8 @@
         [class.kpi-card--active]="statusFilter() === 'all' && followUpFilter() === 'all'"
         (click)="clearAllFilters()"
         role="button"
+        (keydown.enter)="$any($event.currentTarget).click()"
+        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
         tabindex="0"
         title="Click to view all quotations"
       >
@@ -82,6 +84,8 @@
         [class.kpi-card--active]="statusFilter() === 'draft'"
         (click)="setStatusFilter('draft')"
         role="button"
+        (keydown.enter)="$any($event.currentTarget).click()"
+        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
         tabindex="0"
         title="Click to filter draft quotations"
       >
@@ -101,6 +105,8 @@
         [class.kpi-card--active]="statusFilter() === 'issued'"
         (click)="setStatusFilter('issued')"
         role="button"
+        (keydown.enter)="$any($event.currentTarget).click()"
+        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
         tabindex="0"
         title="Click to filter issued quotations"
       >
@@ -120,6 +126,8 @@
         [class.kpi-card--active]="statusFilter() === 'awaiting'"
         (click)="setStatusFilter('awaiting')"
         role="button"
+        (keydown.enter)="$any($event.currentTarget).click()"
+        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
         tabindex="0"
         title="Click to filter quotations awaiting customer decision"
       >
@@ -165,6 +173,8 @@
         [class.kpi-card--active]="statusFilter() === 'all'"
         (click)="clearAllFilters()"
         role="button"
+        (keydown.enter)="$any($event.currentTarget).click()"
+        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
         tabindex="0"
         title="Combined quotation value"
       >

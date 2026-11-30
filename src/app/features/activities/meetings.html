@@ -54,6 +54,8 @@
         (drop)="onIcalDrop($event)"
         (click)="modalIcalInput.click()"
         role="button"
+        (keydown.enter)="$any($event.currentTarget).click()"
+        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
         tabindex="0"
         aria-label="Upload iCal calendar file"
       >

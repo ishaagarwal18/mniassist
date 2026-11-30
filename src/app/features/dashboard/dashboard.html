@@ -41,6 +41,8 @@
       class="kpi-card kpi-card--blue"
       routerLink="/enquiries"
       role="button"
+      (keydown.enter)="$any($event.currentTarget).click()"
+      (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
       tabindex="0"
       title="View open enquiries in sales pipeline"
     >
@@ -64,6 +66,8 @@
       class="kpi-card kpi-card--amber"
       routerLink="/quotations"
       role="button"
+      (keydown.enter)="$any($event.currentTarget).click()"
+      (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
       tabindex="0"
       title="View quotations awaiting decision"
     >
@@ -87,6 +91,8 @@
       class="kpi-card kpi-card--teal"
       routerLink="/analytics"
       role="button"
+      (keydown.enter)="$any($event.currentTarget).click()"
+      (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
       tabindex="0"
       title="View 24h messaging volume and delivery reports"
     >
@@ -193,6 +199,8 @@
                 class="action-row action-row--{{ item.tone }}"
                 [routerLink]="item.route"
                 role="button"
+                (keydown.enter)="$any($event.currentTarget).click()"
+                (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
                 tabindex="0"
                 title="Click to resolve this item"
               >

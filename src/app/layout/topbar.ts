@@ -208,7 +208,7 @@ import { pathOf } from './cockpit-origin.logic';
     }
     /* Narrower screens: the action buttons join the bar's own rows, so a page can keep its main
        button on the title's line and put filters on the next one. */
-    @media (max-width: 1280px) {
+    @include bp.desktop {
       :host .tb__actions {
         display: contents;
       }

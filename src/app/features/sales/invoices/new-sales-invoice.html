@@ -44,7 +44,14 @@
     </div>
 
     <!-- Mobile-only collapsible summary bar (visible below 1200px) -->
-    <div class="nsi-summary-mobile-bar" (click)="toggleMobileSummary()">
+    <div
+      class="nsi-summary-mobile-bar"
+      (click)="toggleMobileSummary()"
+      role="button"
+      tabindex="0"
+      (keydown.enter)="$any($event.currentTarget).click()"
+      (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
+    >
       <div class="nsi-summary-mobile-bar__left">
         <ar-icon name="analytics-overview" [size]="16" />
         <span class="nsi-summary-mobile-bar__label">Grand Total:</span>

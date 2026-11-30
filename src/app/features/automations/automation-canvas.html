@@ -75,6 +75,8 @@
       <div
         class="cn"
         role="button"
+        (keydown.enter)="$any($event.currentTarget).click()"
+        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
         tabindex="0"
         [attr.data-node-id]="n.id"
         [attr.aria-label]="ariaFor(n)"

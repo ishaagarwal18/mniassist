@@ -1,4 +1,4 @@
-// Breakpoints: the four widths layouts change at. New and touched styles use these mixins instead of a
+// Breakpoints: the five widths layouts change at. New and touched styles use these mixins instead of a
 // raw max-width (the app has grown ~15 different ones; pages adopt these as they are next worked on).
 //
 //   @use 'breakpoints' as bp;
@@ -9,12 +9,14 @@
 //   phone   ≤ 480   one column, everything stacked
 //   small   ≤ 720   the shell's phone layout: sidebar becomes a drawer, dialogs full-screen, one pane
 //   tablet  ≤ 1024  side panels fold away, two columns at most
+//   desktop ≤ 1280  laptop widths: header actions reorder, dense grids drop a column
 //   wide    ≥ 1440  extra room: wider lists, side-by-side panels
 // ui/grid.ts keeps 640 for its stacked rows (PHONE_QUERY), between phone and small on purpose.
 
 $phone: 480px;
 $small: 720px;
 $tablet: 1024px;
+$desktop: 1280px;
 $wide: 1440px;
 
 @mixin phone {
@@ -31,6 +33,12 @@ $wide: 1440px;
 
 @mixin tablet {
   @media (max-width: $tablet) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (max-width: $desktop) {
     @content;
   }
 }

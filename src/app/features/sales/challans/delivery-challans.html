@@ -270,6 +270,11 @@
                   [class.order-ref-badge--link]="dc.salesOrderId"
                   [title]="'View sales order ' + dc.salesOrderNumber"
                   (click)="dc.salesOrderId ? viewLinkedOrder($event, dc.salesOrderId) : null"
+                  [attr.role]="dc.salesOrderId ? 'link' : null"
+                  [attr.tabindex]="dc.salesOrderId ? 0 : null"
+                  (keydown.enter)="
+                    dc.salesOrderId ? viewLinkedOrder($event, dc.salesOrderId) : null
+                  "
                 >
                   {{ dc.salesOrderNumber }}
                 </span>

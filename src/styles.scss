@@ -1183,7 +1183,7 @@ label:has(> :is(input, select, textarea):required):not(:has([class*='req']))
  * (selects, search boxes, period pickers, toggles) take the line under it. A lone wrapper box
  * around a screen's actions is unwrapped so its contents follow the same rule.
  */
-@media (max-width: 1280px) {
+@include bp.desktop {
   ar-topbar .tb__actions > div:only-child {
     display: contents;
   }

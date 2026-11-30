@@ -284,7 +284,7 @@ export class ArDeliveryChallans {
     });
   }
 
-  viewLinkedOrder(event: MouseEvent, salesOrderId: string): void {
+  viewLinkedOrder(event: Event, salesOrderId: string): void {
     event.stopPropagation();
     void this.router.navigate(['/sales/orders', salesOrderId]);
   }

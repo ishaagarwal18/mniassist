@@ -69,6 +69,8 @@
         [class.tasks-kpi-card--active]="selectedBucket() === 'overdue'"
         (click)="toggleBucketFilter('overdue')"
         role="button"
+        (keydown.enter)="$any($event.currentTarget).click()"
+        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
         tabindex="0"
         title="Filter by overdue tasks"
       >
@@ -90,6 +92,8 @@
         [class.tasks-kpi-card--active]="selectedBucket() === 'today'"
         (click)="toggleBucketFilter('today')"
         role="button"
+        (keydown.enter)="$any($event.currentTarget).click()"
+        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
         tabindex="0"
         title="Filter by tasks due today"
       >
@@ -111,6 +115,8 @@
         [class.tasks-kpi-card--active]="selectedBucket() === 'week'"
         (click)="toggleBucketFilter('week')"
         role="button"
+        (keydown.enter)="$any($event.currentTarget).click()"
+        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
         tabindex="0"
         title="Filter by tasks due this week"
       >
@@ -132,6 +138,8 @@
         [class.tasks-kpi-card--active]="selectedBucket() === 'nodate'"
         (click)="toggleBucketFilter('nodate')"
         role="button"
+        (keydown.enter)="$any($event.currentTarget).click()"
+        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
         tabindex="0"
         title="Filter by unscheduled tasks"
       >
@@ -153,6 +161,8 @@
         [class.tasks-kpi-card--active]="selectedBucket() === 'done'"
         (click)="toggleBucketFilter('done')"
         role="button"
+        (keydown.enter)="$any($event.currentTarget).click()"
+        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
         tabindex="0"
         title="Filter by completed tasks"
       >
