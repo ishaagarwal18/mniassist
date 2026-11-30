@@ -45,7 +45,7 @@ export class InboxRealtimeService {
   readonly connected = signal(false);
 
   async connect(): Promise<void> {
-    if (this.connection) {
+    if (this.connection || !this.auth.getAccessToken()) {
       return;
     }
 
@@ -56,7 +56,8 @@ export class InboxRealtimeService {
         accessTokenFactory: () => this.auth.getAccessToken(),
       })
       .withAutomaticReconnect()
-      .configureLogging(LogLevel.Warning)
+      // Realtime is an enhancement (inbox works over REST); avoid noisy console.error on transient negotiate aborts.
+      .configureLogging(LogLevel.None)
       .build();
 
     for (const kind of ['conversationChanged', 'messageAdded', 'messageStatusChanged'] as const) {

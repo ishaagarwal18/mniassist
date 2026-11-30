@@ -27,7 +27,17 @@ export interface PaymentGatewayDto {
   webhookUrl?: string | null;
   /** Switched on, and both halves of the pair in use are there. */
   canCollect: boolean;
+  /** Customers may pay through Razorpay. */
+  useRazorpay: boolean;
+  /** Customers may pay through PayU; with both on, the customer picks one. */
+  usePayU: boolean;
+  payUMerchantKey?: string | null;
+  payUTestMerchantKey?: string | null;
+  hasPayULiveSalt: boolean;
+  hasPayUTestSalt: boolean;
 }
+
+export type PaymentProvider = 'razorpay' | 'payu';
 
 export interface SetPaymentGatewayInput {
   keyId?: string | null;
@@ -40,6 +50,13 @@ export interface SetPaymentGatewayInput {
   testWebhookSecret?: string | null;
   testMode: boolean;
   enabled: boolean;
+  useRazorpay: boolean;
+  usePayU: boolean;
+  payUMerchantKey?: string | null;
+  /** Only when setting or rotating it; empty keeps the stored one. */
+  payUMerchantSalt?: string | null;
+  payUTestMerchantKey?: string | null;
+  payUTestMerchantSalt?: string | null;
 }
 
 export interface PaymentGatewayCheckDto {
@@ -89,12 +106,17 @@ export interface PublicPaymentDto {
   canPay: boolean;
   expiresAtUtc: string;
   failureReason?: string | null;
-  /** The seller is on Razorpay's test keys: paying moves no real money. */
+  /** The seller is on test keys: paying moves no real money. */
   testMode: boolean;
+  /** The gateways the customer can pay through; a choice is shown when there are two. */
+  gateways?: PaymentProvider[];
 }
 
 /** What Razorpay's checkout window needs for one attempt. */
 export interface PaymentCheckoutDto {
+  /** `payu`: post `payU.fields` to `payU.actionUrl`; otherwise open Razorpay's checkout. */
+  provider?: PaymentProvider;
+  payU?: { actionUrl: string; fields: Record<string, string> } | null;
   keyId: string;
   orderId: string;
   amountInPaise: number;
@@ -177,9 +199,13 @@ export class PaymentPublicService {
       { apiName: this.apiName, ...this.own },
     );
 
-  checkout = (token: string) =>
+  checkout = (token: string, gateway?: PaymentProvider) =>
     this.restService.request<any, PaymentCheckoutDto>(
-      { method: 'POST', url: `/api/payments/public/${token}/checkout` },
+      {
+        method: 'POST',
+        url: `/api/payments/public/${token}/checkout`,
+        params: gateway ? { gateway } : {},
+      },
       { apiName: this.apiName, ...this.own },
     );
 

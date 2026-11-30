@@ -1692,9 +1692,12 @@ export const routes: Routes = [
           import('./features/settings/shipping-settings').then((m) => m.ArShippingSettings),
       },
       {
+        // The workspace's own Razorpay account for customer payment links. Not platform/payment-gateways, which holds
+        // the platform's billing keys: a redirect here once sent people there and payment links stayed "not set up".
         path: 'settings/payments',
-        redirectTo: 'platform/payment-gateways',
-        pathMatch: 'full',
+        title: 'Payments · MNI Assist',
+        loadComponent: () =>
+          import('./features/payments/payments-settings').then((m) => m.ArPaymentsSettings),
       },
       {
         path: 'settings/email-sending',

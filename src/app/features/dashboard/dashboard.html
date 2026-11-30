@@ -256,12 +256,12 @@
                   </a>
                 </ng-template>
               </e-column>
-              <e-column field="state" headerText="State" width="96">
+              <e-column field="state" headerText="State" width="86">
                 <ng-template #template let-c>
                   <ar-chip [tone]="chipToneFor(c.state)">{{ c.state }}</ar-chip>
                 </ng-template>
               </e-column>
-              <e-column field="sent" headerText="Sent" type="number" textAlign="Right" width="68">
+              <e-column field="sent" headerText="Sent" type="number" textAlign="Right" width="78">
                 <ng-template #template let-c>
                   <span class="ar-mono stat-num">{{ count(c.sent) }}</span>
                 </ng-template>
@@ -271,13 +271,13 @@
                 headerText="Recipients"
                 type="number"
                 textAlign="Right"
-                width="96"
+                width="108"
               >
                 <ng-template #template let-c>
                   <span class="ar-mono stat-num">{{ count(c.recipients) }}</span>
                 </ng-template>
               </e-column>
-              <e-column field="cost" headerText="Cost" textAlign="Right" width="76">
+              <e-column field="cost" headerText="Cost" textAlign="Right" width="68">
                 <ng-template #template let-c>
                   <span class="campaign-cost-val" [class.campaign-cost-val--free]="c.free">
                     {{ c.cost }}

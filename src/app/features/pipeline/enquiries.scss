@@ -607,13 +607,13 @@
     gap: 8px;
     padding: 32px 16px !important;
     text-align: center;
-    color: #64748b !important;
+    color: var(--ar-ink-500, #64748b) !important;
     font-size: var(--ar-fs-sm) !important;
     font-weight: 500;
     letter-spacing: 0.01em;
     border: 1.5px dashed var(--ar-line-300) !important;
     border-radius: 12px !important;
-    background: rgba(255, 255, 255, 0.45) !important;
+    background: color-mix(in srgb, var(--ar-white, #ffffff) 45%, transparent) !important;
     margin: 6px 2px !important;
     transition: all 0.2s ease;
 

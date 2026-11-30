@@ -649,6 +649,7 @@
 /* 5. Section: Channel Health Card                                            */
 /* -------------------------------------------------------------------------- */
 .sender-badge {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -860,13 +861,13 @@
 
   &__label {
     font-size: var(--ar-fs-xs);
-    color: #64748b;
+    color: var(--ar-ink-500, #64748b);
   }
 
   &__val {
     font-size: var(--ar-fs-sm);
     font-weight: 600;
-    color: #1e293b;
+    color: var(--ar-ink-900, #1e293b);
   }
 
   &--right {

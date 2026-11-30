@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
 
@@ -26,7 +26,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
 };
 
 /**
- * Collecting payment from customers: the workspace's own Razorpay account (where the money goes) with its test and live key
+ * Collecting payment from customers: the workspace's own Razorpay or PayU account (where the money goes) with its test and live key
  * pairs, and every request sent from a conversation with where it stands. Requests themselves are raised from the inbox.
  */
 @Component({
@@ -39,21 +39,48 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
       [subtitle]="
         !enabled()
           ? 'Not collecting yet'
-          : testMode()
-            ? 'Collecting through Razorpay (test mode)'
-            : 'Collecting through Razorpay'
+          : 'Collecting through ' + gatewayNames() + (testMode() ? ' (test mode)' : '')
       "
-      help="Send a customer a payment link from their conversation in the inbox. They pay in Razorpay's window by UPI, card, net banking or wallet, into your own Razorpay account. A request is marked paid only when Razorpay confirms the payment, captured, for exactly the amount asked. Use test mode to try the whole flow without real money."
+      help="Send a customer a payment link from their conversation in the inbox. They pay by UPI, card, net banking or wallet through Razorpay or PayU, into your own account with that gateway. A request is marked paid only when the gateway confirms the payment for exactly the amount asked. Use test mode to try the whole flow without real money."
     />
 
     <div class="pm ar-scroll">
       @if (canManage()) {
         <section class="pm__card">
           <div class="pm__head">
-            <h2 class="pm__h">Razorpay account</h2>
+            <h2 class="pm__h">Payment gateways</h2>
             <ar-chip [tone]="testMode() ? 'amber' : 'good'" [dot]="true">
               {{ testMode() ? 'Test mode' : 'Live' }}
             </ar-chip>
+          </div>
+
+          <p class="pm__hint">
+            Choose the gateways your customers can pay through. With both on, the customer picks one
+            on the payment page.
+          </p>
+          <div class="pm__mode" role="group" aria-label="Payment gateways">
+            <label class="pm__mode-opt" [class.pm__mode-opt--on]="useRazorpay()">
+              <input
+                type="checkbox"
+                [checked]="useRazorpay()"
+                (change)="useRazorpay.set($any($event.target).checked)"
+              />
+              <span>
+                <strong>Razorpay</strong>
+                <small>UPI, cards, net banking and wallets in Razorpay's window.</small>
+              </span>
+            </label>
+            <label class="pm__mode-opt" [class.pm__mode-opt--on]="usePayU()">
+              <input
+                type="checkbox"
+                [checked]="usePayU()"
+                (change)="usePayU.set($any($event.target).checked)"
+              />
+              <span>
+                <strong>PayU</strong>
+                <small>UPI, cards, net banking and EMI on PayU's payment page.</small>
+              </span>
+            </label>
           </div>
 
           <div class="pm__mode" role="radiogroup" aria-label="Which keys to use">
@@ -67,7 +94,8 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
               <span>
                 <strong>Test</strong>
                 <small
-                  >Simulated payments with Razorpay's test cards and UPI ids. No real money.</small
+                  >Simulated payments with the gateway's test cards and UPI ids. No real
+                  money.</small
                 >
               </span>
             </label>
@@ -80,120 +108,189 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
               />
               <span>
                 <strong>Live</strong>
-                <small>Real payments into your Razorpay account.</small>
+                <small>Real payments into your own gateway account.</small>
               </span>
             </label>
           </div>
 
-          <div class="pm__pairs">
-            <fieldset class="pm__pair" [class.pm__pair--active]="testMode()">
-              <legend>Test keys</legend>
-              <label class="ar-field" for="pm-test-key">
-                <span class="ar-field__label">Key id</span>
-                <input
-                  id="pm-test-key"
-                  class="ar-field__input ar-mono"
-                  placeholder="rzp_test_…"
-                  [value]="testKeyId()"
-                  (input)="testKeyId.set($any($event.target).value)"
-                />
-              </label>
-              <label class="ar-field" for="pm-test-secret">
-                <span class="ar-field__label">
-                  Key secret
-                  @if (hasTestSecret()) {
-                    <span class="ar-field__opt">(stored, leave empty to keep it)</span>
-                  }
-                </span>
-                <input
-                  id="pm-test-secret"
-                  type="password"
-                  autocomplete="off"
-                  class="ar-field__input"
-                  [value]="testKeySecret()"
-                  (input)="testKeySecret.set($any($event.target).value)"
-                />
-              </label>
-              <label class="ar-field" for="pm-test-hook">
-                <span class="ar-field__label">
-                  Webhook secret
-                  @if (hasTestWebhookSecret()) {
-                    <span class="ar-field__opt">(stored, leave empty to keep it)</span>
-                  }
-                </span>
-                <input
-                  id="pm-test-hook"
-                  type="password"
-                  autocomplete="off"
-                  class="ar-field__input"
-                  [value]="testWebhookSecret()"
-                  (input)="testWebhookSecret.set($any($event.target).value)"
-                />
-              </label>
-            </fieldset>
-            <fieldset class="pm__pair" [class.pm__pair--active]="!testMode()">
-              <legend>Live keys</legend>
-              <label class="ar-field" for="pm-live-key">
-                <span class="ar-field__label">Key id</span>
-                <input
-                  id="pm-live-key"
-                  class="ar-field__input ar-mono"
-                  placeholder="rzp_live_…"
-                  [value]="keyId()"
-                  (input)="keyId.set($any($event.target).value)"
-                />
-              </label>
-              <label class="ar-field" for="pm-live-secret">
-                <span class="ar-field__label">
-                  Key secret
-                  @if (hasLiveSecret()) {
-                    <span class="ar-field__opt">(stored, leave empty to keep it)</span>
-                  }
-                </span>
-                <input
-                  id="pm-live-secret"
-                  type="password"
-                  autocomplete="off"
-                  class="ar-field__input"
-                  [value]="keySecret()"
-                  (input)="keySecret.set($any($event.target).value)"
-                />
-              </label>
-              <label class="ar-field" for="pm-live-hook">
-                <span class="ar-field__label">
-                  Webhook secret
-                  @if (hasLiveWebhookSecret()) {
-                    <span class="ar-field__opt">(stored, leave empty to keep it)</span>
-                  }
-                </span>
-                <input
-                  id="pm-live-hook"
-                  type="password"
-                  autocomplete="off"
-                  class="ar-field__input"
-                  [value]="webhookSecret()"
-                  (input)="webhookSecret.set($any($event.target).value)"
-                />
-              </label>
-            </fieldset>
-          </div>
-          <p class="pm__hint">
-            Find both pairs in the Razorpay Dashboard under Account &amp; Settings › API keys.
-            Switch the dashboard to test mode to see the test pair.
-          </p>
-          @if (webhookUrl(); as url) {
-            <div class="pm__hook">
-              <p class="pm__hint">
-                In the Razorpay Dashboard, add a webhook in each mode (Account &amp; Settings ›
-                Webhooks) with this URL, the events payment.captured, payment.failed and order.paid,
-                and a secret of your choice. Enter the same secret here. Payments are then confirmed
-                even when the customer closes the window early.
-              </p>
-              <div class="pm__hook-row">
-                <code class="ar-mono">{{ url }}</code>
-                <button ar-button type="button" variant="quiet" (click)="copy(url)">Copy</button>
-              </div>
+          @if (usePayU()) {
+            <h3 class="pm__sub">PayU</h3>
+            <div class="pm__pairs">
+              <fieldset class="pm__pair" [class.pm__pair--active]="testMode()">
+                <legend>Test merchant key</legend>
+                <label class="ar-field" for="pm-payu-test-key">
+                  <span class="ar-field__label">Merchant key</span>
+                  <input
+                    id="pm-payu-test-key"
+                    class="ar-field__input ar-mono"
+                    [value]="payUTestKey()"
+                    (input)="payUTestKey.set($any($event.target).value)"
+                  />
+                </label>
+                <label class="ar-field" for="pm-payu-test-salt">
+                  <span class="ar-field__label">
+                    Merchant salt
+                    @if (hasPayUTestSalt()) {
+                      <span class="ar-field__opt">(stored, leave empty to keep it)</span>
+                    }
+                  </span>
+                  <input
+                    id="pm-payu-test-salt"
+                    type="password"
+                    autocomplete="off"
+                    class="ar-field__input"
+                    [value]="payUTestSalt()"
+                    (input)="payUTestSalt.set($any($event.target).value)"
+                  />
+                </label>
+              </fieldset>
+              <fieldset class="pm__pair" [class.pm__pair--active]="!testMode()">
+                <legend>Live merchant key</legend>
+                <label class="ar-field" for="pm-payu-live-key">
+                  <span class="ar-field__label">Merchant key</span>
+                  <input
+                    id="pm-payu-live-key"
+                    class="ar-field__input ar-mono"
+                    [value]="payUKey()"
+                    (input)="payUKey.set($any($event.target).value)"
+                  />
+                </label>
+                <label class="ar-field" for="pm-payu-live-salt">
+                  <span class="ar-field__label">
+                    Merchant salt
+                    @if (hasPayULiveSalt()) {
+                      <span class="ar-field__opt">(stored, leave empty to keep it)</span>
+                    }
+                  </span>
+                  <input
+                    id="pm-payu-live-salt"
+                    type="password"
+                    autocomplete="off"
+                    class="ar-field__input"
+                    [value]="payUSalt()"
+                    (input)="payUSalt.set($any($event.target).value)"
+                  />
+                </label>
+              </fieldset>
             </div>
+            <p class="pm__hint">
+              Find the merchant key and salt in the PayU Dashboard under Developers › API keys (use
+              salt version 1). Test keys come from PayU's test dashboard and pay through
+              test.payu.in. PayU confirms each payment back to us directly, so no webhook is needed.
+            </p>
+          }
+          @if (useRazorpay()) {
+            <h3 class="pm__sub">Razorpay</h3>
+            <div class="pm__pairs">
+              <fieldset class="pm__pair" [class.pm__pair--active]="testMode()">
+                <legend>Test keys</legend>
+                <label class="ar-field" for="pm-test-key">
+                  <span class="ar-field__label">Key id</span>
+                  <input
+                    id="pm-test-key"
+                    class="ar-field__input ar-mono"
+                    placeholder="rzp_test_…"
+                    [value]="testKeyId()"
+                    (input)="testKeyId.set($any($event.target).value)"
+                  />
+                </label>
+                <label class="ar-field" for="pm-test-secret">
+                  <span class="ar-field__label">
+                    Key secret
+                    @if (hasTestSecret()) {
+                      <span class="ar-field__opt">(stored, leave empty to keep it)</span>
+                    }
+                  </span>
+                  <input
+                    id="pm-test-secret"
+                    type="password"
+                    autocomplete="off"
+                    class="ar-field__input"
+                    [value]="testKeySecret()"
+                    (input)="testKeySecret.set($any($event.target).value)"
+                  />
+                </label>
+                <label class="ar-field" for="pm-test-hook">
+                  <span class="ar-field__label">
+                    Webhook secret
+                    @if (hasTestWebhookSecret()) {
+                      <span class="ar-field__opt">(stored, leave empty to keep it)</span>
+                    }
+                  </span>
+                  <input
+                    id="pm-test-hook"
+                    type="password"
+                    autocomplete="off"
+                    class="ar-field__input"
+                    [value]="testWebhookSecret()"
+                    (input)="testWebhookSecret.set($any($event.target).value)"
+                  />
+                </label>
+              </fieldset>
+              <fieldset class="pm__pair" [class.pm__pair--active]="!testMode()">
+                <legend>Live keys</legend>
+                <label class="ar-field" for="pm-live-key">
+                  <span class="ar-field__label">Key id</span>
+                  <input
+                    id="pm-live-key"
+                    class="ar-field__input ar-mono"
+                    placeholder="rzp_live_…"
+                    [value]="keyId()"
+                    (input)="keyId.set($any($event.target).value)"
+                  />
+                </label>
+                <label class="ar-field" for="pm-live-secret">
+                  <span class="ar-field__label">
+                    Key secret
+                    @if (hasLiveSecret()) {
+                      <span class="ar-field__opt">(stored, leave empty to keep it)</span>
+                    }
+                  </span>
+                  <input
+                    id="pm-live-secret"
+                    type="password"
+                    autocomplete="off"
+                    class="ar-field__input"
+                    [value]="keySecret()"
+                    (input)="keySecret.set($any($event.target).value)"
+                  />
+                </label>
+                <label class="ar-field" for="pm-live-hook">
+                  <span class="ar-field__label">
+                    Webhook secret
+                    @if (hasLiveWebhookSecret()) {
+                      <span class="ar-field__opt">(stored, leave empty to keep it)</span>
+                    }
+                  </span>
+                  <input
+                    id="pm-live-hook"
+                    type="password"
+                    autocomplete="off"
+                    class="ar-field__input"
+                    [value]="webhookSecret()"
+                    (input)="webhookSecret.set($any($event.target).value)"
+                  />
+                </label>
+              </fieldset>
+            </div>
+            <p class="pm__hint">
+              Find both pairs in the Razorpay Dashboard under Account &amp; Settings › API keys.
+              Switch the dashboard to test mode to see the test pair.
+            </p>
+            @if (webhookUrl(); as url) {
+              <div class="pm__hook">
+                <p class="pm__hint">
+                  In the Razorpay Dashboard, add a webhook in each mode (Account &amp; Settings ›
+                  Webhooks) with this URL, the events payment.captured, payment.failed and
+                  order.paid, and a secret of your choice. Enter the same secret here. Payments are
+                  then confirmed even when the customer closes the window early.
+                </p>
+                <div class="pm__hook-row">
+                  <code class="ar-mono">{{ url }}</code>
+                  <button ar-button type="button" variant="quiet" (click)="copy(url)">Copy</button>
+                </div>
+              </div>
+            }
           }
 
           <label class="pm__check">
@@ -323,6 +420,11 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
       margin: 0;
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
+    }
+    .pm__sub {
+      margin: 14px 0 0;
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
+      color: var(--ar-ink-700);
     }
     .pm__head {
       display: flex;
@@ -510,6 +612,19 @@ export class ArPaymentsSettings {
   protected readonly hasTestWebhookSecret = signal(false);
   protected readonly webhookUrl = signal<string | null>(null);
   protected readonly testMode = signal(true);
+  protected readonly useRazorpay = signal(true);
+  protected readonly usePayU = signal(false);
+  protected readonly gatewayNames = computed(() =>
+    [this.useRazorpay() ? 'Razorpay' : null, this.usePayU() ? 'PayU' : null]
+      .filter(Boolean)
+      .join(' and '),
+  );
+  protected readonly payUKey = signal('');
+  protected readonly payUSalt = signal('');
+  protected readonly hasPayULiveSalt = signal(false);
+  protected readonly payUTestKey = signal('');
+  protected readonly payUTestSalt = signal('');
+  protected readonly hasPayUTestSalt = signal(false);
   protected readonly enabled = signal(false);
   protected readonly checkingKeys = signal(false);
   protected readonly requests = signal<PaymentRequestDto[]>([]);
@@ -548,6 +663,12 @@ export class ArPaymentsSettings {
           testWebhookSecret: this.testWebhookSecret().trim() || null,
           testMode: this.testMode(),
           enabled: this.enabled(),
+          useRazorpay: this.useRazorpay(),
+          usePayU: this.usePayU(),
+          payUMerchantKey: this.payUKey().trim() || null,
+          payUMerchantSalt: this.payUSalt().trim() || null,
+          payUTestMerchantKey: this.payUTestKey().trim() || null,
+          payUTestMerchantSalt: this.payUTestSalt().trim() || null,
         }),
       );
       this.apply(g);
@@ -581,6 +702,14 @@ export class ArPaymentsSettings {
   }
 
   private apply(g: PaymentGatewayDto): void {
+    this.useRazorpay.set(g.useRazorpay !== false);
+    this.usePayU.set(!!g.usePayU);
+    this.payUKey.set(g.payUMerchantKey ?? '');
+    this.payUTestKey.set(g.payUTestMerchantKey ?? '');
+    this.payUSalt.set('');
+    this.payUTestSalt.set('');
+    this.hasPayULiveSalt.set(!!g.hasPayULiveSalt);
+    this.hasPayUTestSalt.set(!!g.hasPayUTestSalt);
     this.keyId.set(g.keyId ?? '');
     this.testKeyId.set(g.testKeyId ?? '');
     this.keySecret.set('');

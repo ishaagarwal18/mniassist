@@ -138,7 +138,7 @@ import { ArGrid } from '../../../ui/grid';
                 </div>
               </ng-template>
             </e-column>
-            <e-column field="supplierName" headerText="Supplier" width="150">
+            <e-column field="supplierName" headerText="Supplier" width="130">
               <ng-template #template let-dn>
                 <div class="cell-main">
                   <strong>{{ dn.supplierName }}</strong>
@@ -148,7 +148,7 @@ import { ArGrid } from '../../../ui/grid';
                 </div>
               </ng-template>
             </e-column>
-            <e-column field="vendorBillNumber" headerText="Linked Bill / GRN" width="130">
+            <e-column field="vendorBillNumber" headerText="Linked Bill / GRN" width="145">
               <ng-template #template let-dn>
                 <div class="cell-main">
                   <span class="sub-text" *ngIf="dn.vendorBillNumber"
@@ -160,7 +160,7 @@ import { ArGrid } from '../../../ui/grid';
                 </div>
               </ng-template>
             </e-column>
-            <e-column field="reason" headerText="Reason & Justification" width="140">
+            <e-column field="reason" headerText="Reason & Justification" width="165">
               <ng-template #template let-dn>
                 <span class="reason-text" [title]="dn.reason">{{ dn.reason }}</span>
               </ng-template>
@@ -169,7 +169,7 @@ import { ArGrid } from '../../../ui/grid';
               field="taxableAmountInPaise"
               headerText="Taxable"
               textAlign="Right"
-              width="95"
+              width="85"
             >
               <ng-template #template let-dn>
                 <span class="font-mono"
@@ -177,7 +177,7 @@ import { ArGrid } from '../../../ui/grid';
                 >
               </ng-template>
             </e-column>
-            <e-column headerText="GST Total" textAlign="Right" width="95">
+            <e-column headerText="GST Total" textAlign="Right" width="85">
               <ng-template #template let-dn>
                 <span class="font-mono">
                   ₹{{ (dn.grandTotalInPaise - dn.taxableAmountInPaise) / 100 | number: '1.2-2' }}
@@ -188,7 +188,7 @@ import { ArGrid } from '../../../ui/grid';
               field="grandTotalInPaise"
               headerText="Grand Total"
               textAlign="Right"
-              width="105"
+              width="100"
             >
               <ng-template #template let-dn>
                 <strong class="text-good font-mono"
@@ -196,14 +196,14 @@ import { ArGrid } from '../../../ui/grid';
                 >
               </ng-template>
             </e-column>
-            <e-column field="status" headerText="Status" width="95">
+            <e-column field="status" headerText="Status" width="90">
               <ng-template #template let-dn>
                 <ar-chip [tone]="statusTone(dn.status)">
                   {{ statusLabel(dn.status) }}
                 </ar-chip>
               </ng-template>
             </e-column>
-            <e-column headerText="Actions" width="130">
+            <e-column headerText="Actions" width="120">
               <ng-template #template let-dn>
                 <div class="action-buttons">
                   <button

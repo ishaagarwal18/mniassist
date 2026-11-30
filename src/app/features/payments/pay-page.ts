@@ -4,17 +4,18 @@ import { firstValueFrom } from 'rxjs';
 
 import {
   PaymentPublicService,
+  PaymentProvider,
   PaymentRequestStatus,
   PublicPaymentDto,
 } from '../../proxy/payments/payment.service';
 import { loadRazorpay } from '../../core/services/platform-checkout';
 import { apiMessage } from '../signing/signing-logic';
-import { PAYMENT_STATUS_LABEL, payRequestOptions, rupees } from './payment-logic';
+import { PAYMENT_STATUS_LABEL, payRequestOptions, postToCheckout, rupees } from './payment-logic';
 import { ArState } from '../../ui/state';
 
 /**
  * The page a customer opens from the link sent in their conversation: who is asking, what for, how much — and a button that
- * opens Razorpay's payment window over the page, paying into the seller's own Razorpay account. No login and no app shell; the
+ * opens the seller's gateway (Razorpay's window over the page, or PayU's hosted page), paying into the seller's own account. No login and no app shell; the
  * link is all they hold. What the window hands back is checked by the server with Razorpay before the page says paid.
  */
 @Component({
@@ -32,7 +33,8 @@ import { ArState } from '../../ui/state';
           <p class="pay__payee">Payment to {{ p.payeeName }}</p>
           @if (p.testMode) {
             <p class="pay__test" role="note">
-              Test mode: no real money moves. Pay with one of Razorpay's test cards or test UPI ids.
+              Test mode: no real money moves. Pay with one of the gateway's test cards or test UPI
+              ids.
             </p>
           }
           <h1 class="pay__amount">{{ amount(p.amountInPaise) }}</h1>
@@ -54,12 +56,37 @@ import { ArState } from '../../ui/state';
             @if (error(); as e) {
               <p class="pay__fail" role="alert">{{ e }}</p>
             }
-            <button type="button" class="pay__btn" [disabled]="busy()" (click)="pay()">
-              {{ busy() ? 'Opening Razorpay…' : 'Pay ' + amount(p.amountInPaise) }}
-            </button>
-            <p class="pay__small">
-              Pay securely through Razorpay by UPI, card, net banking or wallet.
-            </p>
+            @if ((p.gateways?.length ?? 0) > 1) {
+              <p class="pay__small">
+                Choose how you would like to pay {{ amount(p.amountInPaise) }}:
+              </p>
+              <div class="pay__choice">
+                <button
+                  type="button"
+                  class="pay__btn"
+                  [disabled]="busy()"
+                  (click)="pay('razorpay')"
+                >
+                  Pay with Razorpay
+                </button>
+                <button
+                  type="button"
+                  class="pay__btn pay__btn--alt"
+                  [disabled]="busy()"
+                  (click)="pay('payu')"
+                >
+                  Pay with PayU
+                </button>
+              </div>
+              @if (busy()) {
+                <p class="pay__note" role="status">Opening secure payment…</p>
+              }
+            } @else {
+              <button type="button" class="pay__btn" [disabled]="busy()" (click)="pay()">
+                {{ busy() ? 'Opening secure payment…' : 'Pay ' + amount(p.amountInPaise) }}
+              </button>
+            }
+            <p class="pay__small">Pay securely by UPI, card, net banking or wallet.</p>
           } @else {
             <p class="pay__note" role="status">
               {{ label(p.status) }}. Please contact {{ p.payeeName }} if you still need to pay.
@@ -142,6 +169,17 @@ import { ArState } from '../../ui/state';
       border-radius: 8px;
       cursor: pointer;
     }
+    .pay__choice {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pay__choice .pay__btn {
+      flex: 1 1 160px;
+    }
+    .pay__btn--alt {
+      background: var(--ar-ink-900);
+    }
     .pay__btn:focus-visible {
       outline: 2px solid var(--ar-blue-600);
       outline-offset: 3px;
@@ -211,14 +249,17 @@ export class ArPayPage {
     }
   }
 
-  protected async pay(): Promise<void> {
+  protected async pay(gateway?: PaymentProvider): Promise<void> {
     this.busy.set(true);
     this.error.set(null);
     try {
-      const [checkout, Razorpay] = await Promise.all([
-        firstValueFrom(this.api.checkout(this.token)),
-        loadRazorpay(),
-      ]);
+      const checkout = await firstValueFrom(this.api.checkout(this.token, gateway));
+      if (checkout.provider === 'payu' && checkout.payU) {
+        // PayU's hosted page: the browser leaves for PayU and comes back here once PayU has posted the result.
+        postToCheckout(document, checkout.payU.actionUrl, checkout.payU.fields).submit();
+        return;
+      }
+      const Razorpay = await loadRazorpay();
       const window = new Razorpay(
         payRequestOptions(
           checkout,

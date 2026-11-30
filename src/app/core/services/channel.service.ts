@@ -3,6 +3,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { forkJoin, map, of } from 'rxjs';
 import { PermissionService } from '@abp/ng.core';
 import { grantedPolicy } from '../auth/permission';
+import { CurrentUserService } from './current-user.service';
 import { ChannelHealthDto, ChannelService as ChannelApi } from '../../proxy/channels';
 import { Channel, TIER_LIMIT } from '../models/channel.model';
 import { toChannel } from '../api/mapping';
@@ -19,6 +20,7 @@ import { settled } from '../util/resource';
 @Injectable({ providedIn: 'root' })
 export class ChannelService {
   private readonly api = inject(ChannelApi);
+  private readonly user = inject(CurrentUserService);
   /** Health needs Channels.ViewHealth. Without it the list still loads, with no health figures. */
   readonly canViewHealth = grantedPolicy(
     'AutoReach.Channels.ViewHealth',
@@ -26,7 +28,7 @@ export class ChannelService {
   );
 
   private readonly channelsResource = rxResource({
-    params: () => ({ health: this.canViewHealth() }),
+    params: () => (this.user.isAuthenticated() ? { health: this.canViewHealth() } : undefined),
     stream: ({ params }) =>
       forkJoin({
         list: this.api.getList({ skipCount: 0, maxResultCount: 50 }),

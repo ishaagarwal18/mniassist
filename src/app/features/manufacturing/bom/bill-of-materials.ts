@@ -135,7 +135,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
           aria-label="Bill of Materials Catalog"
         >
           <e-columns>
-            <e-column field="bomNumber" headerText="BOM Number" width="160">
+            <e-column field="bomNumber" headerText="BOM Number" width="125">
               <ng-template #template let-b>
                 <div class="cell-main">
                   <a class="code-link" [routerLink]="['/manufacturing/bom', b.id]">{{
@@ -148,7 +148,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
             <e-column
               field="finishedGoodPartNumber"
               headerText="Finished Good & Description"
-              width="260"
+              width="195"
             >
               <ng-template #template let-b>
                 <div class="cell-main">
@@ -157,19 +157,19 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
                 </div>
               </ng-template>
             </e-column>
-            <e-column field="revisionCode" headerText="Revision" width="110">
+            <e-column field="revisionCode" headerText="Revision" width="90">
               <ng-template #template let-b>
                 <span class="badge-rev">{{ b.revisionCode }}</span>
               </ng-template>
             </e-column>
-            <e-column field="bomType" headerText="Type" width="140">
+            <e-column field="bomType" headerText="Type" width="125">
               <ng-template #template let-b>
                 <ar-chip [tone]="b.bomType === BomType.Manufacturing ? 'teal' : 'neutral'">
                   {{ b.bomType === BomType.Manufacturing ? 'Manufacturing' : 'Engineering' }}
                 </ar-chip>
               </ng-template>
             </e-column>
-            <e-column headerText="Components" textAlign="Right" width="130">
+            <e-column headerText="Components" textAlign="Right" width="105">
               <ng-template #template let-b>
                 <span class="font-mono">{{ b.items.length }} part{{ b.items.length === 1 ? '' : 's' }}</span>
               </ng-template>
@@ -178,7 +178,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
               field="totalEstimatedCostInPaise"
               headerText="Est. Cost / Unit"
               textAlign="Right"
-              width="160"
+              width="130"
             >
               <ng-template #template let-b>
                 <div class="font-mono">
@@ -187,14 +187,14 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
                 </div>
               </ng-template>
             </e-column>
-            <e-column field="status" headerText="Status" width="130">
+            <e-column field="status" headerText="Status" width="105">
               <ng-template #template let-b>
                 <ar-chip [tone]="bomTone(b.status)" [dot]="b.status === BomStatus.Active">
                   {{ bomLabel(b.status) }}
                 </ar-chip>
               </ng-template>
             </e-column>
-            <e-column headerText="Actions" width="220">
+            <e-column headerText="Actions" width="170">
               <ng-template #template let-b>
                 <div class="action-buttons">
                   <button

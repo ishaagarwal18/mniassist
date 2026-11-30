@@ -135,6 +135,8 @@ const REFRESH_MS = 60_000;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
       max-width: 760px;
       margin: 0 auto;
       padding: 20px 16px;
