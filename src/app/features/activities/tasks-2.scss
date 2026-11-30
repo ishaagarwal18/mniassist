@@ -16,12 +16,9 @@
     box-shadow: 0 3px 5px -1px rgba(0, 0, 0, 0.05);
   }
 
-  &--overdue {
-    border-left: 3.5px solid var(--ar-red-500, #ef4444);
-  }
-
+  &--overdue,
   &--today {
-    border-left: 3.5px solid var(--ar-amber-500, #f59e0b);
+    /* Inset accent bar avoids shifting row content horizontally and won't be overwritten by border-color rules. */
   }
 
   &--done {
@@ -65,7 +62,7 @@
   width: 20px;
   height: 20px;
   border-radius: 6px;
-  border: 1.5px solid var(--ar-line-300, #cbd5e1);
+  border: 1.5px solid var(--ar-ink-400, #94a3b8);
   background: var(--ar-white, #ffffff);
   display: flex;
   align-items: center;
@@ -138,37 +135,40 @@
   display: inline-flex;
   align-items: center;
   gap: 4px;
+  min-height: 22px;
+  line-height: 1.2;
+  box-sizing: border-box;
   background: var(--ar-bg-50, #f8fafc);
   border: 1px solid var(--ar-line-200, #e2e8f0);
-  padding: 1px 7px;
+  padding: 2px 7px;
   border-radius: 5px;
   font-size: var(--ar-fs-xs);
   font-weight: 500;
-  color: var(--ar-ink-600, #475569);
+  color: var(--ar-ink-700, #475569);
 
   &--overdue {
-    background: var(--ar-red-50, #fef2f2);
+    background: var(--ar-red-100, #fef2f2);
     border-color: var(--ar-red-200, #fee2e2);
     color: var(--ar-red-600, #dc2626);
     font-weight: 600;
   }
 
   &--today {
-    background: var(--ar-amber-50, #fffbeb);
+    background: var(--ar-amber-100, #fffbeb);
     border-color: var(--ar-amber-200, #fef3c7);
-    color: var(--ar-amber-700, #b45309);
+    color: var(--ar-amber-600, #b45309);
     font-weight: 600;
   }
 
   &--assignee {
-    color: var(--ar-ink-800, #1e293b);
+    color: var(--ar-ink-900, #1e293b);
     background: var(--ar-bg-100, #f1f5f9);
   }
 
   &--link {
-    color: var(--ar-primary, #2563eb);
-    background: var(--ar-blue-50, #eff6ff);
-    border-color: var(--ar-blue-100, #dbeafe);
+    color: var(--ar-blue-700, #2563eb);
+    background: var(--ar-blue-100, #eff6ff);
+    border-color: var(--ar-blue-200, #dbeafe);
   }
 
   &--more {
@@ -204,12 +204,12 @@
   align-items: center;
   gap: 4px;
   background: var(--ar-bg-50, #f8fafc);
-  border: 1px solid var(--ar-line-200, #e2e8f0);
+  border: 1px solid var(--ar-line-300, #cbd5e1);
   border-radius: 6px;
   padding: 4px 8px;
   font-size: var(--ar-fs-xs);
   font-weight: 500;
-  color: var(--ar-ink-600, #475569);
+  color: var(--ar-ink-700, #475569);
   cursor: pointer;
   transition: all 0.15s ease;
 
@@ -264,13 +264,17 @@
 @media (min-width: 1000px) {
   .task-main-btn {
     display: grid;
-    grid-template-columns: minmax(220px, 1fr) minmax(0, 1.3fr);
-    grid-template-areas:
-      'title meta'
-      'notes meta';
-    column-gap: 24px;
+    grid-template-columns: minmax(140px, 1fr) auto;
+    grid-template-areas: 'title meta';
+    column-gap: 20px;
     row-gap: 3px;
     align-items: center;
+
+    &:has(.task-notes-snippet) {
+      grid-template-areas:
+        'title meta'
+        'notes meta';
+    }
 
     .task-title-row {
       grid-area: title;
@@ -525,6 +529,18 @@
   box-shadow: var(--ar-shadow-card);
 }
 
+.task-item-card--overdue {
+  box-shadow:
+    inset 3.5px 0 0 var(--ar-red-500, #ef4444),
+    var(--ar-shadow-card);
+}
+
+.task-item-card--today {
+  box-shadow:
+    inset 3.5px 0 0 var(--ar-amber-500, #f59e0b),
+    var(--ar-shadow-card);
+}
+
 /* Large and extra-large monitors: scale type, gaps and the side panel up with the screen. */
 @media (min-width: 1600px) {
   .tk {
@@ -600,14 +616,23 @@
   }
   .task-item-card {
     flex-wrap: wrap;
-    padding: 12px;
+    align-items: flex-start;
+    gap: 8px 12px;
+    padding: 12px 14px;
+  }
+  .task-checkbox-wrap {
+    margin-top: 2px;
   }
   .task-main-btn {
-    flex-basis: calc(100% - 40px);
+    flex-basis: calc(100% - 36px);
   }
   .task-actions-strip {
-    margin-left: 34px;
-    width: 100%;
+    margin-left: 32px;
+    width: calc(100% - 32px);
+  }
+  .task-action-btn {
+    min-height: 32px;
+    padding: 4px 10px;
   }
   .task-notes-snippet {
     white-space: normal;

@@ -537,7 +537,7 @@
 
   &[open] {
     .task-group-chevron {
-      transform: rotate(180deg);
+      transform: rotate(90deg);
     }
   }
 }
@@ -598,8 +598,9 @@
 .task-group-count {
   font-size: var(--ar-fs-xs);
   font-weight: 600;
-  color: var(--ar-ink-500, #64748b);
-  background: var(--ar-bg-100, #f1f5f9);
+  color: var(--ar-ink-700, #334155);
+  background: var(--ar-bg-200, #e2e8f0);
+  border: 1px solid var(--ar-line-300, #cbd5e1);
   padding: 1px 7px;
   border-radius: 10px;
 }
