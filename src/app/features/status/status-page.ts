@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+
 import { firstValueFrom } from 'rxjs';
 import { ArBrand } from '../../layout/brand';
 import { ArThemeToggle } from '../../layout/theme-toggle';
@@ -27,7 +27,7 @@ const REFRESH_MS = 60_000;
  */
 @Component({
   selector: 'ar-status-page',
-  imports: [ArBrand, ArThemeToggle, ArChip, RouterLink],
+  imports: [ArBrand, ArThemeToggle, ArChip],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="st">

@@ -6,7 +6,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
+
 import { firstValueFrom } from 'rxjs';
 import { FieldJobDto, FieldServiceService } from '../../proxy/support/field-service.service';
 import { LocalVisit, fitWithin, startVisit, visitFor } from './field-logic';
@@ -36,7 +36,7 @@ async function shrink(file: File): Promise<Blob> {
  */
 @Component({
   selector: 'ar-field',
-  imports: [RouterLink, ArBrand, ArButton, ArChip, ArDialog, ArIcon, ArMeter],
+  imports: [ArBrand, ArButton, ArChip, ArDialog, ArIcon, ArMeter],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="app">

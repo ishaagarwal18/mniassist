@@ -8,9 +8,12 @@
 // Usage: npm test [-- <ng test options>], e.g. npm test -- --include=src/app/features/inbox/**/*.spec.ts
 import { spawn } from 'node:child_process';
 import process from 'node:process';
+import { createRequire } from 'node:module';
 
 const cwd = process.cwd().replace(/^([a-z]):/, (_, d) => `${d.toUpperCase()}:`);
-const args = ['ng', 'test', '--watch=false', ...process.argv.slice(2)];
+// Start the Angular CLI with node directly: no shell needed, so no DEP0190 warning.
+const ngBin = createRequire(import.meta.url).resolve('@angular/cli/bin/ng.js');
+const args = [ngBin, 'test', '--watch=false', ...process.argv.slice(2)];
 
-const child = spawn('npx', args, { cwd, stdio: 'inherit', shell: process.platform === 'win32' });
+const child = spawn(process.execPath, args, { cwd, stdio: 'inherit' });
 child.on('exit', (code, signal) => process.exit(signal ? 1 : (code ?? 1)));
