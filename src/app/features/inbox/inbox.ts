@@ -157,6 +157,10 @@ export class ArInbox {
   protected readonly Status = ConversationState;
   protected readonly counts = this.inbox.counts;
   protected readonly listLoaded = this.inbox.listLoaded;
+  protected readonly listFailed = this.inbox.listFailed;
+  protected retryList(): void {
+    this.inbox.retryList();
+  }
   protected readonly state = this.inbox.state;
   protected readonly unreadOnly = this.inbox.unreadOnly;
   protected readonly closingSoon = this.inbox.windowClosingSoon;

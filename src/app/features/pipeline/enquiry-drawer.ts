@@ -2477,7 +2477,7 @@ import { AccountMasterDataService } from '../../core/services/account-master-dat
         }
       }
 
-      @media (max-width: 540px) {
+      @include bp.small {
         .dh {
           padding: 14px 16px 0;
         }

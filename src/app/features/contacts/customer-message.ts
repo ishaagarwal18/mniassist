@@ -763,7 +763,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     }
 
     /* Phones */
-    @media (max-width: 700px) {
+    @include bp.small {
       .msg {
         padding: 14px 12px 28px;
       }

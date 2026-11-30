@@ -270,7 +270,7 @@ import { customerLinkGroups } from './customer-360-links.logic';
       }
     }
 
-    @media (max-width: 540px) {
+    @include bp.small {
       .cl__grid {
         grid-template-columns: 1fr;
       }

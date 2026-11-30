@@ -343,79 +343,87 @@
     </section>
 
     <!-- 2. Billing Overview KPI Cards -->
-    <div class="bl-kpi-grid" role="group" aria-label="Billing overview metrics">
-      <!-- KPI 1: Wallet Balance -->
-      <div class="bl-kpi-card" [class.bl-kpi-card--bad]="d().isLow || d().balanceInPaise < 0">
-        <div class="bl-kpi-card__top">
-          <span class="bl-kpi-card__lbl">Wallet Balance</span>
-          <div class="bl-kpi-card__icon-box">
-            <ar-icon name="billing" [size]="15" />
+    <!-- Hidden when billing could not be loaded: ₹0 cards would read as real figures. -->
+    @if (!failed()) {
+      <div class="bl-kpi-grid" role="group" aria-label="Billing overview metrics">
+        <!-- KPI 1: Wallet Balance -->
+        <div class="bl-kpi-card" [class.bl-kpi-card--bad]="d().isLow || d().balanceInPaise < 0">
+          <div class="bl-kpi-card__top">
+            <span class="bl-kpi-card__lbl">Wallet Balance</span>
+            <div class="bl-kpi-card__icon-box">
+              <ar-icon name="billing" [size]="15" />
+            </div>
+          </div>
+          <div class="bl-kpi-card__body">
+            <span
+              class="bl-kpi-card__num"
+              [class.text-danger]="d().isLow || d().balanceInPaise < 0"
+            >
+              {{ money(d().balanceInPaise) }}
+            </span>
+            <span class="bl-kpi-card__hint">
+              @if (d().isLow || d().balanceInPaise < 0) {
+                <strong class="text-danger">Low balance · Top up needed</strong>
+              } @else if (runway() !== null) {
+                Lasts about {{ d().daysRemaining }} days at current spend
+              } @else {
+                No recent message spend
+              }
+            </span>
           </div>
         </div>
-        <div class="bl-kpi-card__body">
-          <span class="bl-kpi-card__num" [class.text-danger]="d().isLow || d().balanceInPaise < 0">
-            {{ money(d().balanceInPaise) }}
-          </span>
-          <span class="bl-kpi-card__hint">
-            @if (d().isLow || d().balanceInPaise < 0) {
-              <strong class="text-danger">Low balance · Top up needed</strong>
-            } @else if (runway() !== null) {
-              Lasts about {{ d().daysRemaining }} days at current spend
-            } @else {
-              No recent message spend
-            }
-          </span>
-        </div>
-      </div>
 
-      <!-- KPI 2: Active Plan -->
-      <div class="bl-kpi-card bl-kpi-card--indigo">
-        <div class="bl-kpi-card__top">
-          <span class="bl-kpi-card__lbl">Current Plan</span>
-          <div class="bl-kpi-card__icon-box">
-            <ar-icon name="card" [size]="15" />
+        <!-- KPI 2: Active Plan -->
+        <div class="bl-kpi-card bl-kpi-card--indigo">
+          <div class="bl-kpi-card__top">
+            <span class="bl-kpi-card__lbl">Current Plan</span>
+            <div class="bl-kpi-card__icon-box">
+              <ar-icon name="card" [size]="15" />
+            </div>
+          </div>
+          <div class="bl-kpi-card__body">
+            <span class="bl-kpi-card__num">{{ planName() }}</span>
+            <span class="bl-kpi-card__hint">
+              {{ d().seats }} agent seats · {{ money(d().feeInPaise) }}/mo + GST
+            </span>
           </div>
         </div>
-        <div class="bl-kpi-card__body">
-          <span class="bl-kpi-card__num">{{ planName() }}</span>
-          <span class="bl-kpi-card__hint">
-            {{ d().seats }} agent seats · {{ money(d().feeInPaise) }}/mo + GST
-          </span>
-        </div>
-      </div>
 
-      <!-- KPI 3: Billed This Period -->
-      <div class="bl-kpi-card bl-kpi-card--blue">
-        <div class="bl-kpi-card__top">
-          <span class="bl-kpi-card__lbl">Billed This Period</span>
-          <div class="bl-kpi-card__icon-box">
-            <ar-icon name="clock" [size]="15" />
+        <!-- KPI 3: Billed This Period -->
+        <div class="bl-kpi-card bl-kpi-card--blue">
+          <div class="bl-kpi-card__top">
+            <span class="bl-kpi-card__lbl">Billed This Period</span>
+            <div class="bl-kpi-card__icon-box">
+              <ar-icon name="clock" [size]="15" />
+            </div>
+          </div>
+          <div class="bl-kpi-card__body">
+            <span class="bl-kpi-card__num">{{ money(d().billed) }}</span>
+            <span class="bl-kpi-card__hint">
+              + {{ money(d().tax) }} GST · Ends {{ when(d().periodEnd) }}
+            </span>
           </div>
         </div>
-        <div class="bl-kpi-card__body">
-          <span class="bl-kpi-card__num">{{ money(d().billed) }}</span>
-          <span class="bl-kpi-card__hint">
-            + {{ money(d().tax) }} GST · Ends {{ when(d().periodEnd) }}
-          </span>
-        </div>
-      </div>
 
-      <!-- KPI 4: Free Messages -->
-      <div class="bl-kpi-card bl-kpi-card--good">
-        <div class="bl-kpi-card__top">
-          <span class="bl-kpi-card__lbl">Free Messages</span>
-          <div class="bl-kpi-card__icon-box">
-            <ar-icon name="check" [size]="15" />
+        <!-- KPI 4: Free Messages -->
+        <div class="bl-kpi-card bl-kpi-card--good">
+          <div class="bl-kpi-card__top">
+            <span class="bl-kpi-card__lbl">Free Messages</span>
+            <div class="bl-kpi-card__icon-box">
+              <ar-icon name="check" [size]="15" />
+            </div>
+          </div>
+          <div class="bl-kpi-card__body">
+            <span class="bl-kpi-card__num text-good">{{
+              (d().free | number: '1.0-0') ?? '0'
+            }}</span>
+            <span class="bl-kpi-card__hint">
+              You saved {{ money(d().avoided) }} in WhatsApp fees
+            </span>
           </div>
         </div>
-        <div class="bl-kpi-card__body">
-          <span class="bl-kpi-card__num text-good">{{ (d().free | number: '1.0-0') ?? '0' }}</span>
-          <span class="bl-kpi-card__hint">
-            You saved {{ money(d().avoided) }} in WhatsApp fees
-          </span>
-        </div>
       </div>
-    </div>
+    }
 
     <!-- 3. Wallet & Auto Top-Up Section -->
     <section class="bl-section">

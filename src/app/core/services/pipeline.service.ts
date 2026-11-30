@@ -385,6 +385,11 @@ export class PipelineStore {
   });
 
   readonly board = computed(() => settled(this.boardResource, []));
+  /** True when the board failed to load (the page then shows an error, not "no enquiries"). */
+  readonly boardError = computed(() => !!this.boardResource.error());
+  retryBoard(): void {
+    this.boardResource.reload();
+  }
   readonly quotes = computed(() => settled(this.quotesResource, []));
   /** True when the quotation list failed to load (the list then shows an error, not "no quotations"). */
   readonly quotesError = computed(() => !!this.quotesResource.error());

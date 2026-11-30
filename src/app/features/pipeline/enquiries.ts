@@ -87,6 +87,10 @@ export class ArEnquiries {
 
   protected readonly board = this.store.board;
   protected readonly loading = this.store.loading;
+  protected readonly boardError = this.store.boardError;
+  protected retryBoard(): void {
+    this.store.retryBoard();
+  }
   protected readonly openCount = this.store.openEnquiryCount;
   protected readonly pipelineValue = this.store.pipelineValueInPaise;
 

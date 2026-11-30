@@ -1,10 +1,12 @@
 <ar-topbar
   title="Quotations"
   [subtitle]="
-    awaitingDecision() +
-    ' awaiting customer decision · ' +
-    money(awaitingDecisionValue()) +
-    ' pipeline value'
+    quotesError()
+      ? ''
+      : awaitingDecision() +
+        ' awaiting customer decision · ' +
+        money(awaitingDecisionValue()) +
+        ' pipeline value'
   "
   help="Enterprise quotation management dashboard. Track pending approvals, monitor deal values, review follow-up cadence, and issue, revise or download commercial quotations."
 >
@@ -52,128 +54,131 @@
 
 <div class="q-dashboard ar-scroll">
   <!-- 1. KPI Summary Section (6 Compact Cards) -->
-  <section class="kpi-grid" aria-label="Quotations KPI Overview">
-    <!-- Card 1: Total Quotations -->
-    <div
-      class="kpi-card"
-      [class.kpi-card--active]="statusFilter() === 'all' && followUpFilter() === 'all'"
-      (click)="clearAllFilters()"
-      role="button"
-      tabindex="0"
-      title="Click to view all quotations"
-    >
-      <div class="kpi-card__top">
-        <span class="kpi-card__icon kpi-card__icon--blue">
-          <ar-icon name="document" [size]="14" />
-        </span>
-        <span class="kpi-card__label">TOTAL QUOTES</span>
+  <!-- Hidden when the quotations could not be loaded: zeros there would read as real figures. -->
+  @if (!quotesError()) {
+    <section class="kpi-grid" aria-label="Quotations KPI Overview">
+      <!-- Card 1: Total Quotations -->
+      <div
+        class="kpi-card"
+        [class.kpi-card--active]="statusFilter() === 'all' && followUpFilter() === 'all'"
+        (click)="clearAllFilters()"
+        role="button"
+        tabindex="0"
+        title="Click to view all quotations"
+      >
+        <div class="kpi-card__top">
+          <span class="kpi-card__icon kpi-card__icon--blue">
+            <ar-icon name="document" [size]="14" />
+          </span>
+          <span class="kpi-card__label">TOTAL QUOTES</span>
+        </div>
+        <div class="kpi-card__num">{{ totalQuotesCount() }}</div>
+        <div class="kpi-card__sub">All records created</div>
       </div>
-      <div class="kpi-card__num">{{ totalQuotesCount() }}</div>
-      <div class="kpi-card__sub">All records created</div>
-    </div>
 
-    <!-- Card 2: Draft -->
-    <div
-      class="kpi-card"
-      [class.kpi-card--active]="statusFilter() === 'draft'"
-      (click)="setStatusFilter('draft')"
-      role="button"
-      tabindex="0"
-      title="Click to filter draft quotations"
-    >
-      <div class="kpi-card__top">
-        <span class="kpi-card__icon kpi-card__icon--slate">
-          <ar-icon name="edit" [size]="14" />
-        </span>
-        <span class="kpi-card__label">DRAFT</span>
+      <!-- Card 2: Draft -->
+      <div
+        class="kpi-card"
+        [class.kpi-card--active]="statusFilter() === 'draft'"
+        (click)="setStatusFilter('draft')"
+        role="button"
+        tabindex="0"
+        title="Click to filter draft quotations"
+      >
+        <div class="kpi-card__top">
+          <span class="kpi-card__icon kpi-card__icon--slate">
+            <ar-icon name="edit" [size]="14" />
+          </span>
+          <span class="kpi-card__label">DRAFT</span>
+        </div>
+        <div class="kpi-card__num">{{ draftQuotesCount() }}</div>
+        <div class="kpi-card__sub">Not yet issued</div>
       </div>
-      <div class="kpi-card__num">{{ draftQuotesCount() }}</div>
-      <div class="kpi-card__sub">Not yet issued</div>
-    </div>
 
-    <!-- Card 3: Issued -->
-    <div
-      class="kpi-card"
-      [class.kpi-card--active]="statusFilter() === 'issued'"
-      (click)="setStatusFilter('issued')"
-      role="button"
-      tabindex="0"
-      title="Click to filter issued quotations"
-    >
-      <div class="kpi-card__top">
-        <span class="kpi-card__icon kpi-card__icon--indigo">
-          <ar-icon name="send" [size]="14" />
-        </span>
-        <span class="kpi-card__label">ISSUED</span>
+      <!-- Card 3: Issued -->
+      <div
+        class="kpi-card"
+        [class.kpi-card--active]="statusFilter() === 'issued'"
+        (click)="setStatusFilter('issued')"
+        role="button"
+        tabindex="0"
+        title="Click to filter issued quotations"
+      >
+        <div class="kpi-card__top">
+          <span class="kpi-card__icon kpi-card__icon--indigo">
+            <ar-icon name="send" [size]="14" />
+          </span>
+          <span class="kpi-card__label">ISSUED</span>
+        </div>
+        <div class="kpi-card__num">{{ issuedQuotesCount() }}</div>
+        <div class="kpi-card__sub">Sent to customers</div>
       </div>
-      <div class="kpi-card__num">{{ issuedQuotesCount() }}</div>
-      <div class="kpi-card__sub">Sent to customers</div>
-    </div>
 
-    <!-- Card 4: Awaiting Decision -->
-    <div
-      class="kpi-card"
-      [class.kpi-card--active]="statusFilter() === 'awaiting'"
-      (click)="setStatusFilter('awaiting')"
-      role="button"
-      tabindex="0"
-      title="Click to filter quotations awaiting customer decision"
-    >
-      <div class="kpi-card__top">
-        <span class="kpi-card__icon kpi-card__icon--amber">
-          <ar-icon name="clock" [size]="14" />
-        </span>
-        <span class="kpi-card__label">AWAITING</span>
+      <!-- Card 4: Awaiting Decision -->
+      <div
+        class="kpi-card"
+        [class.kpi-card--active]="statusFilter() === 'awaiting'"
+        (click)="setStatusFilter('awaiting')"
+        role="button"
+        tabindex="0"
+        title="Click to filter quotations awaiting customer decision"
+      >
+        <div class="kpi-card__top">
+          <span class="kpi-card__icon kpi-card__icon--amber">
+            <ar-icon name="clock" [size]="14" />
+          </span>
+          <span class="kpi-card__label">AWAITING</span>
+        </div>
+        <div class="kpi-card__num">{{ awaitingDecision() }}</div>
+        <div class="kpi-card__sub">{{ money(awaitingDecisionValue()) }} value</div>
       </div>
-      <div class="kpi-card__num">{{ awaitingDecision() }}</div>
-      <div class="kpi-card__sub">{{ money(awaitingDecisionValue()) }} value</div>
-    </div>
 
-    <!-- Card 5: Follow-ups Due -->
-    <div
-      class="kpi-card"
-      [class.kpi-card--active]="followUpFilter() === 'due'"
-      [class.kpi-card--alert]="followUpsDueCount() > 0"
-      (click)="setFollowUpFilter('due')"
-      role="button"
-      tabindex="0"
-      title="Click to view quotations requiring follow-up"
-    >
-      <div class="kpi-card__top">
-        <span class="kpi-card__icon kpi-card__icon--rose">
-          <ar-icon name="alert" [size]="14" />
-        </span>
-        <span class="kpi-card__label">FOLLOW-UPS DUE</span>
+      <!-- Card 5: Follow-ups Due -->
+      <div
+        class="kpi-card"
+        [class.kpi-card--active]="followUpFilter() === 'due'"
+        [class.kpi-card--alert]="followUpsDueCount() > 0"
+        (click)="setFollowUpFilter('due')"
+        role="button"
+        tabindex="0"
+        title="Click to view quotations requiring follow-up"
+      >
+        <div class="kpi-card__top">
+          <span class="kpi-card__icon kpi-card__icon--rose">
+            <ar-icon name="alert" [size]="14" />
+          </span>
+          <span class="kpi-card__label">FOLLOW-UPS DUE</span>
+        </div>
+        <div class="kpi-card__num">{{ followUpsDueCount() }}</div>
+        <div class="kpi-card__sub">
+          @if (followUpsDueCount() > 0) {
+            Action required
+          } @else {
+            Up to date
+          }
+        </div>
       </div>
-      <div class="kpi-card__num">{{ followUpsDueCount() }}</div>
-      <div class="kpi-card__sub">
-        @if (followUpsDueCount() > 0) {
-          Action required
-        } @else {
-          Up to date
-        }
-      </div>
-    </div>
 
-    <!-- Card 6: Total Value -->
-    <div
-      class="kpi-card"
-      [class.kpi-card--active]="statusFilter() === 'all'"
-      (click)="clearAllFilters()"
-      role="button"
-      tabindex="0"
-      title="Combined quotation value"
-    >
-      <div class="kpi-card__top">
-        <span class="kpi-card__icon kpi-card__icon--emerald">
-          <ar-icon name="billing" [size]="14" />
-        </span>
-        <span class="kpi-card__label">TOTAL VALUE</span>
+      <!-- Card 6: Total Value -->
+      <div
+        class="kpi-card"
+        [class.kpi-card--active]="statusFilter() === 'all'"
+        (click)="clearAllFilters()"
+        role="button"
+        tabindex="0"
+        title="Combined quotation value"
+      >
+        <div class="kpi-card__top">
+          <span class="kpi-card__icon kpi-card__icon--emerald">
+            <ar-icon name="billing" [size]="14" />
+          </span>
+          <span class="kpi-card__label">TOTAL VALUE</span>
+        </div>
+        <div class="kpi-card__num kpi-card__num--value">{{ money(totalQuotationValue()) }}</div>
+        <div class="kpi-card__sub">Combined value</div>
       </div>
-      <div class="kpi-card__num kpi-card__num--value">{{ money(totalQuotationValue()) }}</div>
-      <div class="kpi-card__sub">Combined value</div>
-    </div>
-  </section>
+    </section>
+  }
 
   <!-- 2. Search & Filters Toolbar -->
   <section class="toolbar-card" aria-label="Filters and Search">

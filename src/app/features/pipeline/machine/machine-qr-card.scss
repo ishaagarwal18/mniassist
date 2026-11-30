@@ -57,7 +57,7 @@
   padding: 4px 0;
   border-top: 1px solid var(--ar-line-100);
 }
-@media (max-width: 700px) {
+@include bp.small {
   .mq {
     flex-direction: column;
   }

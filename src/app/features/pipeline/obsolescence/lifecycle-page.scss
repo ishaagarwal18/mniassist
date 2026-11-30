@@ -45,7 +45,7 @@
 .lc__full {
   grid-column: 1 / -1;
 }
-@media (max-width: 1000px) {
+@include bp.tablet {
   .lc__form {
     grid-template-columns: 1fr 1fr;
   }

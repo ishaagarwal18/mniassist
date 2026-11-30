@@ -174,6 +174,14 @@ export class InboxService {
   /** True once the list has answered, so "empty" means empty and not "still loading". */
   readonly listLoaded = computed(() => this.listResource.status() !== 'loading');
 
+  /** True when the list request failed, so the page says so instead of "No conversations yet". */
+  readonly listFailed = computed(() => this.listResource.status() === 'error');
+
+  /** Asks for the conversation list again (the "Try again" on a failed list). */
+  retryList(): void {
+    this.listResource.reload();
+  }
+
   readonly unassignedCount = computed(
     () =>
       settled(this.countsResource, {

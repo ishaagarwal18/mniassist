@@ -115,7 +115,8 @@ const EMPTY: Draft = {
       </div>
 
       @if (canManage()) {
-        <section class="wp__card">
+        <!-- Readable line length on wide screens: the notice text field otherwise ran ~2200px wide at 2560. -->
+        <section class="wp__card" style="max-width: 960px">
           <h2 class="wp__title">{{ editingId() ? 'Edit draft' : 'Write a new version' }}</h2>
           <div class="wp__grid">
             <label class="wp__field">

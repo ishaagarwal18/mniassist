@@ -1,7 +1,9 @@
 <ar-topbar
   title="Enquiries"
   [subtitle]="
-    openCount() + ' open opportunities · ' + value(pipelineValue()) + ' active pipeline value'
+    boardError()
+      ? ''
+      : openCount() + ' open opportunities · ' + value(pipelineValue()) + ' active pipeline value'
   "
   help="A visual CRM pipeline over your real sales enquiries. Move cards across stages to automatically trigger stage changes and update records."
 >
@@ -118,51 +120,56 @@
 }
 
 <!-- Executive Pipeline Health Ribbon (4 KPI Cards) -->
-<section class="board-kpi-strip" aria-label="Pipeline Key Performance Indicators">
-  <div class="kpi-card kpi-card--blue">
-    <div class="kpi-card__icon">
-      <ar-icon name="analytics-overview" [size]="20" />
+<!-- Hidden when the board could not be loaded: zeros there would read as real figures. -->
+@if (!boardError()) {
+  <section class="board-kpi-strip" aria-label="Pipeline Key Performance Indicators">
+    <div class="kpi-card kpi-card--blue">
+      <div class="kpi-card__icon">
+        <ar-icon name="analytics-overview" [size]="20" />
+      </div>
+      <div class="kpi-card__details">
+        <span class="kpi-card__label">Total In Play</span>
+        <div class="kpi-card__val font-mono">{{ value(pipelineValue()) }}</div>
+        <span class="kpi-card__sub">{{ openCount() }} active opportunities</span>
+      </div>
     </div>
-    <div class="kpi-card__details">
-      <span class="kpi-card__label">Total In Play</span>
-      <div class="kpi-card__val font-mono">{{ value(pipelineValue()) }}</div>
-      <span class="kpi-card__sub">{{ openCount() }} active opportunities</span>
-    </div>
-  </div>
 
-  <div class="kpi-card kpi-card--orange">
-    <div class="kpi-card__icon">
-      <ar-icon name="deal-registrations" [size]="20" />
+    <div class="kpi-card kpi-card--orange">
+      <div class="kpi-card__icon">
+        <ar-icon name="deal-registrations" [size]="20" />
+      </div>
+      <div class="kpi-card__details">
+        <span class="kpi-card__label">Hot Leads</span>
+        <div class="kpi-card__val font-mono">{{ hotLeadsCount() }}</div>
+        <span class="kpi-card__sub">High close probability</span>
+      </div>
     </div>
-    <div class="kpi-card__details">
-      <span class="kpi-card__label">Hot Leads</span>
-      <div class="kpi-card__val font-mono">{{ hotLeadsCount() }}</div>
-      <span class="kpi-card__sub">High close probability</span>
-    </div>
-  </div>
 
-  <div class="kpi-card kpi-card--teal">
-    <div class="kpi-card__icon">
-      <ar-icon name="price-lists" [size]="20" />
+    <div class="kpi-card kpi-card--teal">
+      <div class="kpi-card__icon">
+        <ar-icon name="price-lists" [size]="20" />
+      </div>
+      <div class="kpi-card__details">
+        <span class="kpi-card__label">Average Deal Size</span>
+        <div class="kpi-card__val font-mono">{{ value(avgDealValue()) }}</div>
+        <span class="kpi-card__sub">Per qualified enquiry</span>
+      </div>
     </div>
-    <div class="kpi-card__details">
-      <span class="kpi-card__label">Average Deal Size</span>
-      <div class="kpi-card__val font-mono">{{ value(avgDealValue()) }}</div>
-      <span class="kpi-card__sub">Per qualified enquiry</span>
-    </div>
-  </div>
 
-  <div class="kpi-card kpi-card--violet">
-    <div class="kpi-card__icon">
-      <ar-icon name="workspaces" [size]="20" />
+    <div class="kpi-card kpi-card--violet">
+      <div class="kpi-card__icon">
+        <ar-icon name="workspaces" [size]="20" />
+      </div>
+      <div class="kpi-card__details">
+        <span class="kpi-card__label">Current Pipeline</span>
+        <div class="kpi-card__val font-sans">
+          {{ currentPipeline()?.name || 'Default Pipeline' }}
+        </div>
+        <span class="kpi-card__sub">{{ columns().length }} active stages</span>
+      </div>
     </div>
-    <div class="kpi-card__details">
-      <span class="kpi-card__label">Current Pipeline</span>
-      <div class="kpi-card__val font-sans">{{ currentPipeline()?.name || 'Default Pipeline' }}</div>
-      <span class="kpi-card__sub">{{ columns().length }} active stages</span>
-    </div>
-  </div>
-</section>
+  </section>
+}
 
 <div class="board">
   @if (loading()) {
@@ -178,7 +185,13 @@
     </div>
   }
 
-  @if (!loading() && cards().length === 0) {
+  @if (!loading() && boardError()) {
+    <div class="board-empty-state" role="alert">
+      <h3 class="empty-title">The pipeline could not be loaded</h3>
+      <p>Check your connection, then try again.</p>
+      <button ar-button type="button" variant="ghost" (click)="retryBoard()">Try again</button>
+    </div>
+  } @else if (!loading() && cards().length === 0) {
     <div class="board-empty-state">
       <div class="empty-icon-box">
         <ar-icon name="analytics-overview" [size]="36" />

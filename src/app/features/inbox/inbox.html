@@ -5,7 +5,8 @@
 >
   @if (unassigned() > 0) {
     <ar-chip tone="warn">{{ unassigned() }} unassigned</ar-chip>
-  } @else {
+  } @else if (!listFailed()) {
+    <!-- Not on a failed load: "All assigned" would be a guess. -->
     <ar-chip tone="good" class="inbox__all-assigned">All assigned</ar-chip>
   }
   @if (assignee(); as a) {
@@ -218,7 +219,11 @@
       } @empty {
         @if (!listCollapsed() && listLoaded()) {
           <li class="list__empty">
-            @if (listQuery() || filterCount()) {
+            @if (listFailed()) {
+              <p role="alert"><strong>Conversations could not be loaded.</strong></p>
+              <p>Check your connection, then try again.</p>
+              <button type="button" class="fp__link" (click)="retryList()">Try again</button>
+            } @else if (listQuery() || filterCount()) {
               <p>
                 No conversations match
                 {{ listQuery() ? '“' + listQuery() + '”' : 'these filters' }}.
