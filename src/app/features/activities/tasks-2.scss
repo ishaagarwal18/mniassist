@@ -254,7 +254,7 @@
   }
 }
 
-@media (max-width: 700px) {
+@include bp.small {
   .tk-aside {
     grid-template-columns: minmax(0, 1fr);
   }

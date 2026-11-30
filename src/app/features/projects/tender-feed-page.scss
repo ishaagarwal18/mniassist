@@ -139,7 +139,7 @@
   position: sticky;
   top: 0;
 }
-@media (max-width: 1000px) {
+@include bp.tablet {
   .tf__layout {
     grid-template-columns: minmax(0, 1fr);
   }

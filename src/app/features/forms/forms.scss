@@ -225,7 +225,7 @@
   white-space: pre-wrap;
 }
 
-@media (max-width: 700px) {
+@include bp.small {
   .wf {
     padding: 12px 16px 24px;
   }

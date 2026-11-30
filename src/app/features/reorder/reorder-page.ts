@@ -728,7 +728,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
     .rp__totals dd {
       margin: 0;
     }
-    @media (max-width: 420px) {
+    @include bp.phone {
       .rp__part-side {
         align-items: flex-start;
       }

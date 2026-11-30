@@ -145,7 +145,7 @@
 .at__layout.is-single {
   grid-template-columns: minmax(0, 1fr);
 }
-@media (max-width: 1000px) {
+@include bp.tablet {
   .at__layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -161,7 +161,7 @@
   position: sticky;
   top: 0;
 }
-@media (max-width: 1000px) {
+@include bp.tablet {
   .at__side {
     position: static;
   }

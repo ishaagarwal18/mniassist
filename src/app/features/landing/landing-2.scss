@@ -441,7 +441,7 @@ h3 {
   }
 }
 
-@media (max-width: 420px) {
+@include bp.phone {
   .story__step {
     padding-right: 0;
   }

@@ -371,7 +371,7 @@
   color: var(--ar-ink-800);
   overflow-wrap: anywhere;
 }
-@media (max-width: 500px) {
+@include bp.phone {
   .pp__facts {
     grid-template-columns: minmax(0, 1fr);
   }

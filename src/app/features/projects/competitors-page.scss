@@ -92,7 +92,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
-@media (max-width: 540px) {
+@include bp.small {
   .cb {
     padding-inline: 12px;
   }

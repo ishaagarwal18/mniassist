@@ -264,7 +264,7 @@
   }
 }
 
-@media (max-width: 540px) {
+@include bp.small {
   .ff-container {
     padding-inline: 12px;
   }

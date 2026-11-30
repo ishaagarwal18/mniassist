@@ -154,7 +154,7 @@ interface Industry {
       color: var(--ar-green-600);
       transition: transform 260ms ease;
     }
-    @media (max-width: 1020px) {
+    @include bp.tablet {
       .grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }

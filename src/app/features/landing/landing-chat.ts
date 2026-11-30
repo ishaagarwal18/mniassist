@@ -195,7 +195,7 @@ import { ArIcon } from '../../ui';
       font: 400 var(--ar-fs-xs) var(--ar-font-mono);
       color: var(--ar-ink-400);
     }
-    @media (max-width: 420px) {
+    @include bp.phone {
       .chat__bar {
         padding: 10px 12px;
         gap: 8px;

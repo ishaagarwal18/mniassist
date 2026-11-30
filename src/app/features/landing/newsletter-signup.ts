@@ -234,7 +234,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         padding: 24px 20px;
       }
     }
-    @media (max-width: 420px) {
+    @include bp.phone {
       .nl__row {
         flex-direction: column;
         border-radius: 18px;
