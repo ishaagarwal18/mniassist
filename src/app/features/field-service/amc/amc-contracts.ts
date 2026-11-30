@@ -751,7 +751,7 @@ import { initialSearch } from '../../../core/util/customer-scope';
           min-width: 0;
 
           .lbl {
-            font-size: 0.68rem;
+            font-size: 0.75rem;
             text-transform: uppercase;
             color: #64748b;
             font-weight: 700;

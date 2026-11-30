@@ -143,7 +143,7 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
       font-family: var(--ar-font-mono, monospace);
     }
     .ah-gauge__max {
-      font-size: 0.65rem;
+      font-size: 0.75rem;
       font-weight: 600;
       color: #64748b;
       margin-top: 2px;

@@ -1,6 +1,6 @@
 <ar-topbar
   title="Helpdesk"
-  [subtitle]="total() + ' tickets'"
+  [subtitle]="total() + (scope() === 'mine' ? ' assigned to you' : ' tickets')"
   help="Every service ticket raised for a customer, whatever raised it — a WhatsApp Flow submission, a call written up, or by hand from a deal or contact. Reply to the customer from here and it goes out through whichever channel the ticket started on."
 >
   @if (canManageSettings()) {

@@ -784,7 +784,7 @@ ejs-grid.ar-grid--phone {
     background: #fffbeb;
     padding: 1px 6px;
     border-radius: 4px;
-    font-size: 0.6875rem;
+    font-size: 0.75rem;
     font-weight: 600;
   }
 }
@@ -1191,10 +1191,10 @@ label:has(> :is(input, select, textarea):required):not(:has([class*='req']))
     order: 0;
   }
 }
-/* Plain tables on narrow screens: the table scrolls on its own instead of widening the page, so the rest of
+/* Plain tables up to tablet width (sidebar open leaves ~770px at 1024): the table scrolls on its own instead of widening the page, so the rest of
    the screen (title, buttons, totals) stays put. Syncfusion's own tables (grids, calendars, editors) are left
    alone. A block-level table keeps its rows laid out as a table inside an anonymous table box. */
-@media (max-width: 720px) {
+@include bp.tablet {
   .shell__content
     table:not([class*='e-']):not(:where(.e-control, .e-control-wrapper, .e-popup) table) {
     display: block;
