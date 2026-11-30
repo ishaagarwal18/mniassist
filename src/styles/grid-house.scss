@@ -57,16 +57,19 @@ ejs-grid[arGrid] {
   th.e-headercell,
   .e-headercontent .e-headercell {
     background: var(--ar-bg-50, #f8fafc) !important;
-    padding: 8px 12px !important;
-    height: 36px !important;
+    padding: 6px 8px !important;
+    min-height: 36px !important;
+    height: auto !important;
     border-color: var(--ar-line-200, #f1f5f9) !important;
     vertical-align: middle !important;
 
     .e-headertext {
-      font: 600 10.5px var(--ar-font-sans, system-ui, sans-serif) !important;
+      font: 600 10.5px/1.25 var(--ar-font-sans, system-ui, sans-serif) !important;
       letter-spacing: 0.04em !important;
       text-transform: uppercase !important;
       color: var(--ar-ink-500, #475569) !important;
+      white-space: normal !important;
+      text-overflow: clip !important;
     }
 
     // Filter icon (Funnel)

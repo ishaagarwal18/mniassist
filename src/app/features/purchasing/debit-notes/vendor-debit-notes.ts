@@ -138,7 +138,7 @@ import { ArGrid } from '../../../ui/grid';
                 </div>
               </ng-template>
             </e-column>
-            <e-column field="supplierName" headerText="Supplier" width="130">
+            <e-column field="supplierName" headerText="Supplier" width="122">
               <ng-template #template let-dn>
                 <div class="cell-main">
                   <strong>{{ dn.supplierName }}</strong>
@@ -169,7 +169,7 @@ import { ArGrid } from '../../../ui/grid';
               field="taxableAmountInPaise"
               headerText="Taxable"
               textAlign="Right"
-              width="85"
+              width="92"
             >
               <ng-template #template let-dn>
                 <span class="font-mono"

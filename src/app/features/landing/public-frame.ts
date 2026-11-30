@@ -353,6 +353,11 @@ export const INDUSTRY_LINKS = [
         justify-content: center;
       }
     }
+    @media (max-width: 420px) {
+      .pf-nav__cta .pf-btn--primary {
+        display: none;
+      }
+    }
 
     .pf-main {
       flex: 1;
