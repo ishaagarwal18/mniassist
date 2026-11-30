@@ -42,11 +42,10 @@
 }
 
 <div class="tk ar-scroll">
-  <!-- 1. Prominent Header Area with Open Tasks Count & Primary CTA -->
-  <header class="tasks-page-header">
+  <!-- 1. Status Pills & Summary Description -->
+  <div class="tasks-page-header">
     <div class="tasks-page-header__left">
       <div class="tasks-page-header__title-row">
-        <h1 class="tasks-page-header__title">Tasks</h1>
         @if (summary(); as s) {
           <span class="tasks-count-pill">{{ s.open ?? 0 }} open</span>
           @if ((s.overdue ?? 0) > 0) {
@@ -58,7 +57,7 @@
         Track action items, follow-ups, and commercial deadlines across your deals and accounts.
       </p>
     </div>
-  </header>
+  </div>
 
   <!-- 2. Interactive Task Overview Cards (Clickable to Filter) -->
   @if (summary(); as s) {

@@ -478,35 +478,6 @@
 
 <!-- 5. Main Meetings Page Container -->
 <div class="wk ar-scroll">
-  <!-- Page Header -->
-  <header class="meetings-header">
-    <div class="meetings-header__left">
-      <div class="meetings-header__title-row">
-        <h1 class="meetings-header__title">Meetings</h1>
-        <span class="meetings-range-pill">{{ heading() }}</span>
-      </div>
-      <p class="meetings-header__desc">
-        Schedule, coordinate, and review sales meetings, product demos, and follow-ups.
-      </p>
-    </div>
-
-    <div class="meetings-header__actions">
-      <button
-        ar-button
-        type="button"
-        variant="ghost"
-        icon="download"
-        [disabled]="busy()"
-        (click)="showIcalModal.set(true)"
-      >
-        Import iCal
-      </button>
-      @if (directory.canCreate) {
-        <a ar-button variant="primary" icon="plus" routerLink="/meetings/new"> Schedule Meeting </a>
-      }
-    </div>
-  </header>
-
   <!-- Metric Summary Cards -->
   <div class="meetings-kpi-grid" role="group" aria-label="Meetings metrics">
     <div class="meetings-kpi-card meetings-kpi-card--blue">
