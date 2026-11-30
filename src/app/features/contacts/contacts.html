@@ -54,6 +54,24 @@
   (saved)="afterContactSaved()"
 />
 
+<!-- Phones only (contacts.scss): segments as one scrolling row of chips above the list, in place of the side
+     rail, so the list gets the full width. Same segments and the same activeSegment as the rail. -->
+<div class="seg-chips" role="toolbar" aria-label="Filter contacts by segment">
+  @for (s of segments(); track s.id) {
+    <button
+      type="button"
+      class="seg-chip"
+      [class.seg-chip--on]="s.id === activeSegment()"
+      [attr.aria-pressed]="s.id === activeSegment()"
+      (click)="activeSegment.set(s.id)"
+    >
+      <ar-icon [name]="segmentIcon(s)" [size]="14" />
+      <span>{{ s.name }}</span>
+      <span class="ar-mono seg-chip__count">{{ compactCount(s.count) }}</span>
+    </button>
+  }
+</div>
+
 <div class="contacts">
   <!-- Left Side: Segments & Suppression Filter Pane -->
   <nav class="segs" [class.segs--collapsed]="segsCollapsed()" aria-label="Segments">

@@ -370,8 +370,24 @@ textarea.ar-field__input {
 /* Grids on phones (ui/grid.ts switches to Syncfusion's stacked rows below 640px): each row is a card of
    "Column  value" lines, so nothing needs sideways scrolling. */
 ejs-grid.ar-grid--phone {
-  .e-gridheader {
+  .e-gridheader:not(#_) {
     display: none !important;
+  }
+
+  /* The desktop column widths (colgroup) and page minimums (contacts' 1260px) kept the stacked table
+     ~1300px wide, so the cards scrolled sideways inside the grid. On phones the table is the grid's width. */
+  .e-content table.e-table:not(#_) {
+    display: block;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .e-content table.e-table > colgroup {
+    display: none;
+  }
+
+  .e-content table.e-table > tbody {
+    display: block;
   }
 
   .e-row {

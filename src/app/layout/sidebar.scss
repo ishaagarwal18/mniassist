@@ -356,9 +356,9 @@
 .sb__star {
   position: absolute;
   top: 50%;
-  right: 6px;
-  width: 22px;
-  height: 22px;
+  right: 5px;
+  width: 24px; /* WCAG 2.2 minimum target size */
+  height: 24px;
   transform: translateY(-50%);
   display: flex;
   align-items: center;

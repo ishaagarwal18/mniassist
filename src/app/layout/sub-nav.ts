@@ -213,6 +213,10 @@ import { PageContextService } from './page-context.service';
     }
     .sn__star {
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px; /* WCAG 2.2 minimum target size */
+      min-height: 24px;
       margin-left: 2px;
       padding: 2px;
       border: 0;

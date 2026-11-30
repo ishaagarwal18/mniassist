@@ -641,3 +641,66 @@
   gap: 8px;
   flex-wrap: wrap;
 }
+
+/* Segments on phones: a horizontally scrolling chip row above the list (the common mobile filter pattern)
+   replaces the side rail, which took ~60-250px of a 375px screen. Tablet and desktop keep the rail. */
+.seg-chips {
+  display: none;
+}
+
+@include bp.small {
+  .segs {
+    display: none;
+  }
+
+  .seg-chips {
+    display: flex;
+    flex: none;
+    gap: 8px;
+    padding: 10px 16px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    background: var(--ar-white);
+    border-bottom: 1px solid var(--ar-line-200);
+  }
+
+  .seg-chips::-webkit-scrollbar {
+    display: none;
+  }
+
+  .seg-chip {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--ar-line-200);
+    border-radius: 999px;
+    background: var(--ar-white);
+    color: var(--ar-ink-700);
+    font: 500 var(--ar-fs-sm) var(--ar-font-sans);
+    white-space: nowrap;
+    cursor: pointer;
+  }
+
+  .seg-chip--on {
+    border-color: var(--ar-primary);
+    background: var(--ar-blue-50, #eff6ff);
+    color: var(--ar-primary);
+  }
+
+  .seg-chip:focus-visible {
+    outline: 2px solid var(--ar-primary);
+    outline-offset: 2px;
+  }
+
+  .seg-chip__count {
+    color: var(--ar-ink-500);
+    font-size: 0.75rem;
+  }
+
+  .contacts .table-pane {
+    overflow-x: hidden;
+  }
+}
