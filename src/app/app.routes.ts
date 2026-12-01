@@ -1374,7 +1374,7 @@ export const routes: Routes = [
         // Meta returns here after Facebook Login (Messenger:Api:RedirectUri).
         path: 'messenger/oauth-callback',
         title: 'Connecting Messenger · MNI Assist',
-        data: { callback: 'messenger' },
+        data: { callback: 'messenger', authenticatedOnly: true },
         loadComponent: () =>
           import('./features/channels/social-channels').then((m) => m.ArSocialChannels),
       },
@@ -1382,7 +1382,7 @@ export const routes: Routes = [
         // Meta returns here after Instagram Business Login (Instagram:Api:RedirectUri).
         path: 'instagram/oauth-callback',
         title: 'Connecting Instagram · MNI Assist',
-        data: { callback: 'instagram' },
+        data: { callback: 'instagram', authenticatedOnly: true },
         loadComponent: () =>
           import('./features/channels/social-channels').then((m) => m.ArSocialChannels),
       },

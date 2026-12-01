@@ -1,7 +1,8 @@
 import { PermissionService } from '@abp/ng.core';
+import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { callbackParams } from '../../core/auth/third-party-callback';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom, map } from 'rxjs';
@@ -363,7 +364,7 @@ export class ArAdAttribution {
   private readonly dialogs = inject(ConfirmService);
   private readonly toasts = inject(ToastService);
   private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
+  private readonly location = inject(Location);
   protected readonly period = inject(ReportPeriodStore);
 
   protected readonly canConnect = grantedPolicy('AutoReach.Channels.Onboard', this.permissions);
@@ -524,8 +525,8 @@ export class ArAdAttribution {
 
   private async finishSignIn(): Promise<void> {
     const result = readCallback(callbackParams(this.route.snapshot.queryParams), takeAdsState());
-    // Drop the code from the address bar, whatever happens next.
-    void this.router.navigate(['/analytics/ads'], { replaceUrl: true });
+    // Drop the code from the address bar without destroying this component instance.
+    this.location.replaceState('/analytics/ads');
     if (!result.ok) {
       this.notice.set({ tone: 'warn', text: result.reason });
       return;

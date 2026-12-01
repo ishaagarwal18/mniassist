@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { Location } from '@angular/common';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { callbackParams } from '../../core/auth/third-party-callback';
 import { firstValueFrom } from 'rxjs';
 import { ConfirmService } from '../../core/ui/confirm.service';
@@ -300,7 +301,7 @@ export class ArLeadForms {
   private readonly dialogs = inject(ConfirmService);
   private readonly toasts = inject(ToastService);
   private readonly route = inject(ActivatedRoute);
-  private readonly router = inject(Router);
+  private readonly location = inject(Location);
 
   protected readonly pages = signal<LeadAdsPageDto[]>([]);
   protected readonly leads = signal<LeadAdsLeadDto[]>([]);
@@ -347,8 +348,8 @@ export class ArLeadForms {
 
   private async finishSignIn(): Promise<void> {
     const result = readCallback(callbackParams(this.route.snapshot.queryParams), takeState());
-    // Drop the code from the address bar, whatever happens next.
-    void this.router.navigate(['/channels/lead-forms'], { replaceUrl: true });
+    // Drop the code from the address bar without destroying this component instance.
+    this.location.replaceState('/channels/lead-forms');
     if (!result.ok) {
       this.notice.set({ tone: 'warn', text: result.reason });
       return;
