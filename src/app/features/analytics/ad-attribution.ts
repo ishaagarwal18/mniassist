@@ -2,6 +2,7 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { callbackParams } from '../../core/auth/third-party-callback';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom, map } from 'rxjs';
 import { grantedPolicy } from '../../core/auth/permission';
@@ -522,7 +523,7 @@ export class ArAdAttribution {
   }
 
   private async finishSignIn(): Promise<void> {
-    const result = readCallback(this.route.snapshot.queryParams, takeAdsState());
+    const result = readCallback(callbackParams(this.route.snapshot.queryParams), takeAdsState());
     // Drop the code from the address bar, whatever happens next.
     void this.router.navigate(['/analytics/ads'], { replaceUrl: true });
     if (!result.ok) {

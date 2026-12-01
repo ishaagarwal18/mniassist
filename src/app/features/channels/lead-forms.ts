@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { callbackParams } from '../../core/auth/third-party-callback';
 import { firstValueFrom } from 'rxjs';
 import { ConfirmService } from '../../core/ui/confirm.service';
 import { ToastService } from '../../core/ui/toast.service';
@@ -345,7 +346,7 @@ export class ArLeadForms {
   }
 
   private async finishSignIn(): Promise<void> {
-    const result = readCallback(this.route.snapshot.queryParams, takeState());
+    const result = readCallback(callbackParams(this.route.snapshot.queryParams), takeState());
     // Drop the code from the address bar, whatever happens next.
     void this.router.navigate(['/channels/lead-forms'], { replaceUrl: true });
     if (!result.ok) {

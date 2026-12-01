@@ -1,6 +1,8 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { DatePipe, Location } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { convertToParamMap } from '@angular/router';
+import { callbackParams } from '../../core/auth/third-party-callback';
 import { firstValueFrom } from 'rxjs';
 
 import { ToastService } from '../../core/ui/toast.service';
@@ -220,7 +222,7 @@ export class ArSocialChannels implements OnInit {
   }
 
   private async finishLogin(kind: Kind): Promise<void> {
-    const q = this.route.snapshot.queryParamMap;
+    const q = convertToParamMap(callbackParams(this.route.snapshot.queryParams));
     const code = q.get('code');
     const state = q.get('state');
     const denied = q.get('error_description') ?? q.get('error');
