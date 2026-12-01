@@ -37,7 +37,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     <ar-topbar
       title="Payments"
       [subtitle]="
-        !enabled()
+        !canCollect()
           ? 'Not collecting yet'
           : 'Collecting through ' + gatewayNames() + (testMode() ? ' (test mode)' : '')
       "
@@ -49,10 +49,15 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
         <section class="pm__card">
           <div class="pm__head">
             <h2 class="pm__h">Payment gateways</h2>
-            <ar-chip [tone]="testMode() ? 'amber' : 'good'" [dot]="true">
-              {{ testMode() ? 'Test mode' : 'Live' }}
+            <ar-chip [tone]="!canCollect() ? 'bad' : testMode() ? 'amber' : 'good'" [dot]="true">
+              {{ !canCollect() ? 'Not ready' : testMode() ? 'Test mode' : 'Live' }}
             </ar-chip>
           </div>
+          @if (!canCollect() && missing().length) {
+            <p class="pm__hint" role="status">
+              Payment requests are off until you add: {{ missing().join(', ') }}. Then Save.
+            </p>
+          }
 
           <p class="pm__hint">
             Choose the gateways your customers can pay through. With both on, the customer picks one
@@ -626,6 +631,8 @@ export class ArPaymentsSettings {
   protected readonly payUTestSalt = signal('');
   protected readonly hasPayUTestSalt = signal(false);
   protected readonly enabled = signal(false);
+  /** The server's verdict: enabled AND every ticked gateway has its key + secret for the chosen mode. */
+  protected readonly canCollect = signal(false);
   protected readonly checkingKeys = signal(false);
   protected readonly requests = signal<PaymentRequestDto[]>([]);
   protected readonly saving = signal(false);
@@ -673,8 +680,8 @@ export class ArPaymentsSettings {
       );
       this.apply(g);
       this.notice.set(
-        !g.enabled
-          ? 'Saved.'
+        !g.canCollect
+          ? `Saved, but payment requests stay off until you add: ${this.missing().join(', ')}.`
           : g.testMode
             ? 'Saved. The team can send payment requests in test mode: no real money moves.'
             : 'Saved. The team can now send payment requests.',
@@ -723,7 +730,26 @@ export class ArPaymentsSettings {
     this.webhookUrl.set(g.webhookUrl ?? null);
     this.testMode.set(g.testMode);
     this.enabled.set(g.enabled);
+    this.canCollect.set(!!g.canCollect);
   }
+
+  /** What the server still needs before the inbox can send a request (mirrors PaymentGatewayAccount.CanCollect). */
+  protected readonly missing = computed(() => {
+    const out: string[] = [];
+    const test = this.testMode();
+    const mode = test ? 'test' : 'live';
+    if (!this.useRazorpay() && !this.usePayU()) out.push('tick Razorpay or PayU');
+    if (this.useRazorpay()) {
+      if (!(test ? this.testKeyId() : this.keyId()).trim()) out.push(`Razorpay ${mode} key id`);
+      if (!(test ? this.hasTestSecret() : this.hasLiveSecret())) out.push(`Razorpay ${mode} key secret`);
+    }
+    if (this.usePayU()) {
+      if (!(test ? this.payUTestKey() : this.payUKey()).trim()) out.push(`PayU ${mode} merchant key`);
+      if (!(test ? this.hasPayUTestSalt() : this.hasPayULiveSalt())) out.push(`PayU ${mode} salt`);
+    }
+    if (!this.enabled()) out.push('tick "Let the team send payment requests"');
+    return out;
+  });
 
   protected async cancel(r: PaymentRequestDto): Promise<void> {
     try {
