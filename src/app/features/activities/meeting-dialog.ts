@@ -86,7 +86,9 @@ const REMINDERS: { label: string; minutes: number }[] = [
   template: `
     @if (embedded()) {
       <div class="mt-page-container">
-        <ng-container *ngTemplateOutlet="formContent" />
+        <div class="mt-page-content">
+          <ng-container *ngTemplateOutlet="formContent" />
+        </div>
         <div class="mt-sticky-actions">
           <div class="mt-sticky-actions__inner">
             <button ar-button type="button" variant="ghost" (click)="closed.emit()">Cancel</button>

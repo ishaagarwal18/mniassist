@@ -710,8 +710,8 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
                 <div>
                   <h3 id="wm-db-title" class="wm__db-title">Dedicated database</h3>
                   <p class="wm__p wm__db-intro">
-                    Create an isolated SQL Server database for this workspace. Existing workspace
-                    data in the shared database is not copied.
+                    Create an isolated SQL Server database for this workspace. Its existing data
+                    is copied during setup; the shared database keeps its original rows.
                   </p>
                 </div>
                 @if (d.hasOwnDatabase || createdDatabaseLocation()) {
@@ -768,6 +768,13 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
                     Back to the shared database
                   </button>
                 </div>
+                @if (d.databaseConnectionStringPreview || createdConnectionStringPreview()) {
+                  <div class="wm__db-connection">
+                    <span class="wm__db-label">Saved connection string</span>
+                    <code>{{ createdConnectionStringPreview() || d.databaseConnectionStringPreview }}</code>
+                    <span class="fld__h">Saved for tenant connections. Username and password are masked.</span>
+                  </div>
+                }
               } @else {
                 <label class="fld wm__db-name">
                   <span class="fld__k">Database name</span>
@@ -1037,7 +1044,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     }
     .wm__db-steps small {
       margin-top: 3px;
-      font: 400 11px/1.35 var(--ar-font-sans);
+      font: 400 var(--ar-fs-xs)/1.35 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .wm__db-name {
@@ -1068,6 +1075,21 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     .wm__db-label {
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
+    }
+    .wm__db-connection {
+      display: grid;
+      gap: 6px;
+      margin-top: 2px;
+      padding: 12px;
+      border: 1px solid var(--ar-line-200);
+      border-radius: 8px;
+      background: var(--ar-surface-0, #fff);
+    }
+    .wm__db-connection code {
+      display: block;
+      overflow-wrap: anywhere;
+      font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-mono);
+      color: var(--ar-ink-700);
     }
     .fld {
       display: block;
@@ -1143,6 +1165,7 @@ export class ArWorkspaceManageDialog {
     'idle' | 'checking' | 'available' | 'occupied' | 'creating' | 'migrating' | 'pending' | 'ready' | 'failed'
   >('idle');
   protected readonly createdDatabaseLocation = signal<string | null>(null);
+  protected readonly createdConnectionStringPreview = signal<string | null>(null);
   protected readonly graceRupees = signal('0');
 
   protected readonly summary = computed(() => subscriptionSummary(this.detail()?.subscription));
@@ -1554,6 +1577,19 @@ export class ArWorkspaceManageDialog {
     try {
       const created = await firstValueFrom(this.api.createDatabase(d.id, { name }));
       this.createdDatabaseLocation.set(created.location ?? name);
+      this.createdConnectionStringPreview.set(created.connectionStringPreview ?? null);
+      if (created.status !== 'Connected') {
+        this.error.set(created.message);
+        try {
+          const latest = await firstValueFrom(this.api.get(d.id));
+          this.show(latest);
+          this.changed.set(true);
+        } catch {
+          // Keep the operation result visible if the new database is not readable yet.
+        }
+        this.databaseStep.set('failed');
+        return;
+      }
       this.databaseStep.set('migrating');
       const updated = await firstValueFrom(this.api.migrateDatabase(d.id));
       this.show(updated);

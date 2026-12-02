@@ -14,7 +14,7 @@ import { ArIcon } from '../../ui';
       title="Schedule meeting"
     />
 
-    <div class="smp-container ar-scroll">
+    <div class="smp-container">
       <!-- Breadcrumb Navigation -->
       <nav class="smp-nav" aria-label="Breadcrumb">
         <a routerLink="/meetings" class="smp-back-link">
@@ -58,7 +58,9 @@ import { ArIcon } from '../../ui';
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 20px 24px 60px;
+      display: flex;
+      flex-direction: column;
+      padding: 20px 24px 0;
     }
 
     .smp-nav {
@@ -122,7 +124,12 @@ import { ArIcon } from '../../ui';
     }
 
     .smp-main {
+      display: flex;
+      flex: 1 1 auto;
+      flex-direction: column;
+      min-height: 0;
       max-width: 960px;
+      width: 100%;
       margin: 0 auto;
     }
   `,

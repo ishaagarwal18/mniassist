@@ -136,6 +136,7 @@ export interface WorkspaceDetailDto {
   hasOwnDatabase: boolean;
   databaseSetupStatus: string;
   databaseLocation?: string | null;
+  databaseConnectionStringPreview?: string | null;
   memberCount: number;
   /** The prepaid wallet (M13-2). */
   walletBalanceInPaise: number;
@@ -160,6 +161,7 @@ export interface CreateWorkspaceDatabaseInput {
 export interface WorkspaceDatabaseOperationDto {
   status: string;
   location?: string | null;
+  connectionStringPreview?: string | null;
   message: string;
 }
 
