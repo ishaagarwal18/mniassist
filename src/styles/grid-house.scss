@@ -494,7 +494,7 @@ ejs-grid[arGrid] {
 .e-toast-container.e-toast-top-right {
   position: fixed !important;
   top: calc(var(--ar-topbar-height, 56px) + 12px) !important;
-  right: 16px !important;
+  right: calc(var(--ar-rail-width, 60px) + 16px) !important;
   z-index: 2147483000 !important;
 }
 

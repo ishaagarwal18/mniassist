@@ -7,6 +7,8 @@
 
 :root {
   --ar-topbar-height: 56px;
+  /* Right-hand rail (layout/right-sidebar.scss): toasts sit left of it so they never cover the bell. */
+  --ar-rail-width: 60px;
 }
 
 html,

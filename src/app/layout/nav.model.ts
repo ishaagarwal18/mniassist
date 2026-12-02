@@ -79,14 +79,12 @@ export const NAV: readonly NavGroup[] = [
         icon: 'check',
         route: '/tasks',
         permission: 'AutoReach.Activities',
-        feature: 'PipelineCrm',
       },
       {
         label: 'Meetings',
         icon: 'clock',
         route: '/meetings',
         permission: 'AutoReach.Activities',
-        feature: 'PipelineCrm',
       },
       { label: 'Notifications', icon: 'bell', route: '/notifications', badge: 'alerts', top: true },
       {
@@ -587,7 +585,7 @@ export const NAV: readonly NavGroup[] = [
         icon: 'fault-codes',
         route: '/documents/fault-codes',
         permission: 'AutoReach.FaultCodes',
-        feature: 'DocumentLibrary',
+        feature: 'Helpdesk',
       },
       {
         label: 'Price lists',
