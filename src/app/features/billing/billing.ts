@@ -8,8 +8,10 @@ import { rxResource, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom, forkJoin, map } from 'rxjs';
 import {
+  BillingCycle,
   BillingService,
   PlanUsageDto,
+  type PlanChangeQuoteDto,
   SubscriptionPlan,
   WalletService,
   WalletTransactionType,
@@ -69,6 +71,8 @@ const EMPTY = {
   feeInPaise: 0,
   seats: 0,
   periodEnd: '',
+  cycle: BillingCycle.Monthly as BillingCycle,
+  isTrial: false,
   billed: 0,
   tax: 0,
   free: 0,
@@ -296,6 +300,8 @@ export class ArBilling {
           feeInPaise: r.sub.monthlyFeeInPaise ?? 0,
           seats: r.sub.includedAgentSeats ?? 0,
           periodEnd: r.sub.currentPeriodEndUtc,
+          cycle: r.sub.cycle ?? BillingCycle.Monthly,
+          isTrial: !!r.sub.isTrial,
           billed: r.summary.totalBilledInPaise ?? 0,
           tax: r.summary.taxInPaise ?? 0,
           free: r.summary.freeMessageCount ?? 0,
@@ -496,23 +502,74 @@ export class ArBilling {
     return n >= 2_000_000_000 ? 'Unlimited' : n.toLocaleString('en-IN');
   }
 
-  /** Moves to a plan from the comparison. */
+  /** The cadence the plan cards price and switch on: Annual is 12 months for 10 months' price. */
+  protected readonly cycle = signal<BillingCycle>(BillingCycle.Monthly);
+  protected readonly BillingCycle = BillingCycle;
+
+  /** The dated quote for the plan being chosen; the dialog is open while it is set. */
+  protected readonly quote = signal<PlanChangeQuoteDto | null>(null);
+  private quoteInput: {
+    plan: SubscriptionPlan;
+    planId?: string | null;
+    cycle: BillingCycle;
+  } | null = null;
+
+  /** Moves to a plan from the comparison: price it first, then confirm on the quote. */
   protected async choosePlan(p: PlanDefinitionDto): Promise<void> {
-    if (p.isCurrent) return;
-    if (
-      !(await this.dialogs.confirm({
-        title: `Move to the ${p.name} plan?`,
-        message: `${this.money(p.monthlyFeeInPaise)}/month + GST. The new plan, its modules and limits apply straight away; the difference for the rest of this period is on your next invoice.`,
-        confirmText: 'Change plan',
-      }))
-    )
-      return;
+    if (!this.canChoose(p)) return;
+    await this.openQuote({ plan: p.basePlan, planId: p.id, cycle: this.cycle() });
+  }
+
+  protected async changePlan(plan: SubscriptionPlan): Promise<void> {
+    if (plan === this.d().plan) return;
+    const offered = this.offered().find((o) => o.builtIn === plan);
+    await this.openQuote({ plan, planId: offered?.id, cycle: this.cycle() });
+  }
+
+  protected currentCycle(): BillingCycle {
+    return this.d().cycle ?? BillingCycle.Monthly;
+  }
+
+  /** The card's own plan can still be chosen when only the cadence changes (Monthly → Annual), or to leave a trial. */
+  protected canChoose(p: PlanDefinitionDto): boolean {
+    return !p.isCurrent || this.d().isTrial || this.cycle() !== this.currentCycle();
+  }
+
+  private async openQuote(input: {
+    plan: SubscriptionPlan;
+    planId?: string | null;
+    cycle: BillingCycle;
+  }): Promise<void> {
     this.busy.set(true);
     try {
-      await firstValueFrom(
-        this.billingApi.changePlan({ plan: p.basePlan, planId: p.id }, { skipHandleError: true }),
+      this.quote.set(
+        await firstValueFrom(this.billingApi.previewPlanChange(input, { skipHandleError: true })),
       );
-      this.toasts.success(`You are now on the ${p.name} plan.`, 'Plan changed');
+      this.quoteInput = input;
+    } catch (e: unknown) {
+      this.toasts.error(readApiError(e, 'The price could not be worked out.'), 'Billing');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected closeQuote(): void {
+    this.quote.set(null);
+    this.quoteInput = null;
+  }
+
+  protected async confirmQuote(): Promise<void> {
+    const input = this.quoteInput;
+    const q = this.quote();
+    if (!input || !q) return;
+    this.busy.set(true);
+    try {
+      await firstValueFrom(this.billingApi.changePlan(input, { skipHandleError: true }));
+      this.toasts.success(
+        `You are now on the ${q.selectedPlanName} plan (${this.cycleLabel(q.cycle)}).`,
+        'Plan changed',
+      );
+      this.closeQuote();
       this.tick.update((n) => n + 1);
     } catch (e: unknown) {
       this.toasts.error(readApiError(e, 'The plan could not be changed.'), 'Billing');
@@ -521,23 +578,23 @@ export class ArBilling {
     }
   }
 
-  protected async changePlan(plan: SubscriptionPlan): Promise<void> {
-    if (plan === this.d().plan) return;
-    if (
-      !(await this.dialogs.confirm({
-        title: `Move to the ${this.planLabel(plan)} plan?`,
-        message: 'The new plan and its limits apply straight away.',
-        confirmText: 'Change plan',
-      }))
-    )
-      return;
-    this.busy.set(true);
-    try {
-      await firstValueFrom(this.billingApi.changePlan({ plan }));
-      this.tick.update((n) => n + 1);
-    } finally {
-      this.busy.set(false);
-    }
+  protected cycleLabel(c: BillingCycle | null | undefined): string {
+    return c === BillingCycle.Annual ? 'Annual' : 'Monthly';
+  }
+
+  protected day(iso: string | null | undefined): string {
+    return iso
+      ? new Date(iso).toLocaleDateString('en-IN', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+        })
+      : '—';
+  }
+
+  /** Signed rupees: "+₹1,200.00" for a charge, "−₹1,200.00" for a credit. */
+  protected signed(paise: number): string {
+    return paise < 0 ? `−${inr(-paise)}` : `+${inr(paise)}`;
   }
 }
 

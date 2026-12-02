@@ -1,6 +1,7 @@
 import type {
   BillingSummaryDto,
   ChangePlanInput,
+  PlanChangeQuoteDto,
   PlanUsageDto,
   RateCardDto,
   RateHistoryDto,
@@ -23,6 +24,17 @@ export class BillingService {
         method: 'POST',
         headers: { Accept: 'application/json' },
         url: '/api/auto-reach/billing/change-plan',
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  previewPlanChange = (input: ChangePlanInput, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PlanChangeQuoteDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: '/api/auto-reach/billing/preview-plan-change',
         body: input,
       },
       { apiName: this.apiName, ...config },

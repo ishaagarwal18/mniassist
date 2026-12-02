@@ -512,6 +512,29 @@
             immediately.
           </p>
         </div>
+        <div class="bl-cycle" role="radiogroup" aria-label="Billing cadence">
+          <button
+            ar-button
+            type="button"
+            role="radio"
+            [attr.aria-checked]="cycle() === BillingCycle.Monthly"
+            [variant]="cycle() === BillingCycle.Monthly ? 'primary' : 'ghost'"
+            (click)="cycle.set(BillingCycle.Monthly)"
+          >
+            Monthly
+          </button>
+          <button
+            ar-button
+            type="button"
+            role="radio"
+            [attr.aria-checked]="cycle() === BillingCycle.Annual"
+            [variant]="cycle() === BillingCycle.Annual ? 'primary' : 'ghost'"
+            title="12 months for the price of 10"
+            (click)="cycle.set(BillingCycle.Annual)"
+          >
+            Annual · 2 months free
+          </button>
+        </div>
       </header>
 
       <div class="pcmp-grid">
@@ -592,9 +615,20 @@
             </div>
 
             <footer class="pc-card__foot">
-              @if (p.isCurrent) {
+              @if (!canChoose(p)) {
                 <button ar-button type="button" variant="ghost" [disabled]="true" class="w-full">
                   Current Plan
+                </button>
+              } @else if (p.isCurrent) {
+                <button
+                  ar-button
+                  type="button"
+                  class="w-full"
+                  variant="primary"
+                  [disabled]="busy() || !canManagePlan()"
+                  (click)="choosePlan(p)"
+                >
+                  {{ d().isTrial ? 'Buy' : 'Switch to' }} {{ p.name }} · {{ cycleLabel(cycle()) }}
                 </button>
               } @else {
                 <button
@@ -762,6 +796,182 @@
       </div>
     </section>
   </div>
+}
+
+<!-- Plan quote: everything the change costs, before it is confirmed. -->
+@if (quote(); as q) {
+  <ar-dialog
+    [title]="
+      (q.isFirstPaidPlan ? 'Buy ' : 'Move to ') + q.selectedPlanName + ' · ' + cycleLabel(q.cycle)
+    "
+    (dismiss)="closeQuote()"
+  >
+    <div class="pq">
+      <p class="pq__lead">
+        @if (q.isFirstPaidPlan) {
+          Your paid {{ cycleLabel(q.cycle).toLowerCase() }} term runs
+          <strong>{{ day(q.periodStartUtc) }} – {{ day(q.periodEndUtc) }}</strong
+          >. Trial time is not counted as paid time.
+        } @else {
+          From <strong>{{ q.currentPlanName }}</strong> to <strong>{{ q.selectedPlanName }}</strong
+          >, effective now ({{ day(q.effectiveAtUtc) }}). The new plan's modules and limits apply
+          immediately. Your current term still ends on <strong>{{ day(q.periodEndUtc) }}</strong
+          >; changing plan does not restart it.
+        }
+      </p>
+
+      <table class="pq__table">
+        <caption>
+          Plan price
+        </caption>
+        <tbody>
+          <tr>
+            <th scope="row">Monthly reference price</th>
+            <td>{{ money(q.monthlyReferenceInPaise) }}</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              {{ q.selectedPlanName }} {{ cycleLabel(q.cycle) }}
+              {{ q.cycle === BillingCycle.Annual ? '(12 months; 10 months’ price)' : '(1 month)' }}
+            </th>
+            <td>{{ money(q.periodFeeInPaise) }}</td>
+          </tr>
+          @if (q.annualSavingInPaise > 0) {
+            <tr class="pq__muted">
+              <th scope="row">Included annual saving (already in the price above)</th>
+              <td>{{ money(q.annualSavingInPaise) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+
+      @if (q.isChange && !q.isFirstPaidPlan) {
+        <table class="pq__table">
+          <caption>
+            Mid-term adjustment ·
+            {{
+              q.remainingDays
+            }}
+            of
+            {{
+              q.totalDays
+            }}
+            days left
+          </caption>
+          <tbody>
+            <tr>
+              <th scope="row">Credit for unused {{ q.currentPlanName }}</th>
+              <td>−{{ money(q.oldPlanCreditInPaise) }}</td>
+            </tr>
+            <tr>
+              <th scope="row">{{ q.selectedPlanName }} for the remaining days</th>
+              <td>+{{ money(q.newPlanChargeInPaise) }}</td>
+            </tr>
+            <tr class="pq__strong">
+              <th scope="row">
+                Net {{ q.netProrationInPaise >= 0 ? 'additional charge' : 'credit' }}
+              </th>
+              <td>{{ signed(q.netProrationInPaise) }}</td>
+            </tr>
+          </tbody>
+        </table>
+      }
+
+      <table class="pq__table">
+        <tbody>
+          <tr class="pq__strong">
+            <th scope="row">Due now</th>
+            <td>{{ money(q.dueNowInPaise) }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <table class="pq__table">
+        <caption>
+          {{
+            q.isFirstPaidPlan ? 'First invoice' : 'Estimated next invoice'
+          }}
+          ·
+          {{
+            day(q.nextInvoiceDateUtc)
+          }}
+        </caption>
+        <tbody>
+          <tr>
+            <th scope="row">{{ q.selectedPlanName }} {{ cycleLabel(q.cycle) }}</th>
+            <td>{{ money(q.nextInvoicePlanFeeInPaise) }}</td>
+          </tr>
+          @if (q.nextInvoiceProrationInPaise !== 0) {
+            <tr>
+              <th scope="row">
+                Plan change adjustment{{
+                  q.earlierPendingProrationInPaise !== 0 ? ' (incl. earlier changes)' : ''
+                }}
+              </th>
+              <td>{{ signed(q.nextInvoiceProrationInPaise) }}</td>
+            </tr>
+          }
+          <tr>
+            <th scope="row">Taxable subtotal</th>
+            <td>{{ money(q.nextInvoiceTaxableInPaise) }}</td>
+          </tr>
+          @if (q.isInterState === true) {
+            <tr>
+              <th scope="row">IGST {{ q.gstRateBasisPoints / 100 }}%</th>
+              <td>{{ money(q.igstInPaise) }}</td>
+            </tr>
+          } @else if (q.isInterState === false) {
+            <tr>
+              <th scope="row">CGST {{ q.gstRateBasisPoints / 200 }}%</th>
+              <td>{{ money(q.cgstInPaise) }}</td>
+            </tr>
+            <tr>
+              <th scope="row">SGST {{ q.gstRateBasisPoints / 200 }}%</th>
+              <td>{{ money(q.sgstInPaise) }}</td>
+            </tr>
+          } @else {
+            <tr>
+              <th scope="row">
+                GST {{ q.gstRateBasisPoints / 100 }}% (CGST/SGST or IGST split shown once your
+                Business profile has a state)
+              </th>
+              <td>{{ money(q.gstInPaise) }}</td>
+            </tr>
+          }
+          <tr>
+            <th scope="row">Round-off</th>
+            <td>{{ signed(q.roundOffInPaise) }}</td>
+          </tr>
+          <tr class="pq__strong">
+            <th scope="row">{{ q.isFirstPaidPlan ? 'Invoice total' : 'Estimated total' }}</th>
+            <td>{{ money(q.nextInvoiceTotalInPaise) }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <p class="pq__note">
+        Renews on <strong>{{ day(q.renewalDateUtc) }}</strong> ({{
+          cycleLabel(q.cycle).toLowerCase()
+        }}) at {{ money(q.renewalTotalInPaise) }} including GST at today's rate. Nothing is charged
+        to a card now: the amount is invoiced and paid from Billing → Invoices.
+        @if (!q.isFirstPaidPlan) {
+          Usage charges and tax may change, so this estimate is not the final invoice.
+        }
+      </p>
+    </div>
+    <div dialogActions>
+      <button ar-button type="button" variant="ghost" (click)="closeQuote()">Cancel</button>
+      <button
+        ar-button
+        type="button"
+        variant="primary"
+        [disabled]="busy()"
+        (click)="confirmQuote()"
+      >
+        {{ busy() ? 'Saving…' : q.isFirstPaidPlan ? 'Confirm purchase' : 'Confirm change' }}
+      </button>
+    </div>
+  </ar-dialog>
 }
 
 <!-- Top-up Modal Dialog Template -->

@@ -692,6 +692,7 @@
     "POST /api/auto-reach/billing-plan/save-template",
     "POST /api/auto-reach/billing-plan/save/{}",
     "POST /api/auto-reach/billing/change-plan",
+    "POST /api/auto-reach/billing/preview-plan-change",
     "POST /api/auto-reach/boq-import",
     "POST /api/auto-reach/boq-import/start-from-conversation",
     "POST /api/auto-reach/boq-import/{}/discard",

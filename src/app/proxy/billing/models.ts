@@ -1,3 +1,4 @@
+import type { BillingCycle } from './billing-cycle.enum';
 import type { SubscriptionPlan } from './subscription-plan.enum';
 import type { EntityDto, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 import type { WalletTransactionType } from './wallet-transaction-type.enum';
@@ -27,6 +28,46 @@ export interface ChangePlanInput {
   plan?: SubscriptionPlan;
   /** A plan from PlanCatalogService.getOffered; wins over `plan`. */
   planId?: string | null;
+  /** Cadence going forward; left out, the subscription keeps its cycle (a first plan is monthly). */
+  cycle?: BillingCycle | null;
+}
+
+/** The dated quote shown before a plan is bought or changed (amounts in paise). */
+export interface PlanChangeQuoteDto {
+  currentPlanName?: string | null;
+  selectedPlanName: string;
+  currentCycle?: BillingCycle | null;
+  cycle: BillingCycle;
+  isFirstPaidPlan: boolean;
+  isChange: boolean;
+  effectiveAtUtc: string;
+  periodStartUtc: string;
+  periodEndUtc: string;
+  monthlyReferenceInPaise: number;
+  periodFeeInPaise: number;
+  annualSavingInPaise: number;
+  totalDays: number;
+  remainingDays: number;
+  oldPlanCreditInPaise: number;
+  newPlanChargeInPaise: number;
+  netProrationInPaise: number;
+  earlierPendingProrationInPaise: number;
+  dueNowInPaise: number;
+  nextInvoiceDateUtc: string;
+  nextInvoicePlanFeeInPaise: number;
+  nextInvoiceProrationInPaise: number;
+  nextInvoiceTaxableInPaise: number;
+  gstRateBasisPoints: number;
+  isInterState?: boolean | null;
+  placeOfSupplyStateCode?: string | null;
+  cgstInPaise: number;
+  sgstInPaise: number;
+  igstInPaise: number;
+  gstInPaise: number;
+  roundOffInPaise: number;
+  nextInvoiceTotalInPaise: number;
+  renewalDateUtc: string;
+  renewalTotalInPaise: number;
 }
 
 export interface PlanUsageDto {
@@ -211,6 +252,7 @@ export interface SubscriptionDto extends EntityDto<string> {
   endedAtUtc?: string | null;
   isTrial?: boolean;
   taxRateBasisPoints?: number;
+  cycle?: BillingCycle;
 }
 
 export interface UsageByCategoryDto {
