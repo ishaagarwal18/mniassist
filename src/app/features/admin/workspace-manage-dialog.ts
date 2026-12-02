@@ -705,67 +705,130 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
           }
 
           @case ('Database') {
-            @if (d.hasOwnDatabase) {
-              <p class="wm__p">
-                This workspace has its own database:
-                <span class="ar-mono">{{ d.databaseLocation }}</span
-                >. Run “Create or update tables” after pointing it at a new database, and after each
-                release.
-              </p>
-              <div class="wm__row">
-                <button
-                  ar-button
-                  type="button"
-                  variant="primary"
-                  [disabled]="busy()"
-                  (click)="migrate(d)"
-                >
-                  {{ busy() ? 'Working…' : 'Create or update tables' }}
-                </button>
-                <button
-                  ar-button
-                  type="button"
-                  variant="danger"
-                  [disabled]="busy()"
-                  (click)="removeDatabase(d)"
-                >
-                  Back to the shared database
-                </button>
+            <section class="wm__db" aria-labelledby="wm-db-title">
+              <div class="wm__db-heading">
+                <div>
+                  <h3 id="wm-db-title" class="wm__db-title">Dedicated database</h3>
+                  <p class="wm__p wm__db-intro">
+                    Create an isolated SQL Server database for this workspace. Existing workspace
+                    data in the shared database is not copied.
+                  </p>
+                </div>
+                @if (d.hasOwnDatabase || createdDatabaseLocation()) {
+                  <ar-chip
+                    [dot]="true"
+                    [tone]="databaseStep() === 'ready' ? 'good' : databaseStep() === 'failed' ? 'bad' : databaseStep() === 'pending' ? 'amber' : 'teal'"
+                  >
+                    {{ databaseStep() === 'ready' ? 'Ready' : databaseStep() === 'pending' ? 'Migrations pending' : databaseStep() === 'failed' ? 'Needs attention' : 'Dedicated' }}
+                  </ar-chip>
+                } @else {
+                  <ar-chip [dot]="true">Shared database</ar-chip>
+                }
               </div>
-            } @else {
-              <p class="wm__p">
-                The workspace uses the shared database. To move it to its own, give an empty SQL
-                Server database's connection string, then create its tables. Data already in the
-                shared database is not copied.
-              </p>
-              <label class="fld">
-                <span class="fld__k">Connection string</span>
-                <textarea
-                  class="ar-field__input wm__conn"
-                  autocomplete="off"
-                  spellcheck="false"
-                  maxlength="1024"
-                  placeholder="Server=…;Database=…;User Id=…;Password=…;TrustServerCertificate=True"
-                  [value]="connection()"
-                  (input)="connection.set($any($event.target).value)"
-                ></textarea>
-                <span class="fld__h"
-                  >Kept with the workspace. Only the server and database name are shown again, never
-                  the password.</span
-                >
-              </label>
-              <div class="wm__row">
-                <button
-                  ar-button
-                  type="button"
-                  variant="primary"
-                  [disabled]="busy() || !connection().trim()"
-                  (click)="setDatabase(d)"
-                >
-                  Use this database
-                </button>
-              </div>
-            }
+
+              <ol class="wm__db-steps" aria-label="Database setup steps">
+                <li [class.is-current]="databaseStep() === 'checking'" [class.is-done]="databaseStep() === 'available' || databaseStep() === 'creating' || databaseStep() === 'migrating' || databaseStep() === 'ready'">
+                  <span class="wm__db-stepno">1</span>
+                  <span><strong>Choose a name</strong><small>Use letters, numbers and underscores.</small></span>
+                </li>
+                <li [class.is-current]="databaseStep() === 'checking'" [class.is-done]="databaseStep() === 'available' || databaseStep() === 'creating' || databaseStep() === 'migrating' || databaseStep() === 'ready'">
+                  <span class="wm__db-stepno">2</span>
+                  <span><strong>Check availability</strong><small>The platform checks the configured SQL Server.</small></span>
+                </li>
+                <li [class.is-current]="databaseStep() === 'creating'" [class.is-done]="databaseStep() === 'migrating' || databaseStep() === 'pending' || databaseStep() === 'ready'">
+                  <span class="wm__db-stepno">3</span>
+                  <span><strong>Create database</strong><small>Creates it on the platform SQL Server.</small></span>
+                </li>
+                <li [class.is-current]="databaseStep() === 'migrating' || databaseStep() === 'pending'" [class.is-done]="databaseStep() === 'ready'">
+                  <span class="wm__db-stepno">4</span>
+                  <span><strong>Apply migrations</strong><small>Creates the workspace tables and required seed data.</small></span>
+                </li>
+              </ol>
+
+              @if (d.hasOwnDatabase || createdDatabaseLocation()) {
+                <div class="wm__db-location">
+                  <span class="wm__db-label">Database</span>
+                  <span class="ar-mono">{{ createdDatabaseLocation() || d.databaseLocation }}</span>
+                </div>
+                <p class="wm__db-status" role="status" aria-live="polite">
+                  @switch (databaseStep()) {
+                    @case ('creating') { Creating the database… }
+                    @case ('migrating') { Applying migrations and initializing the workspace… }
+                    @case ('pending') { Database created. Apply migrations to finish setup. }
+                    @case ('ready') { Database created and migrations applied successfully. }
+                    @case ('failed') { Setup needs attention. Review the error above, then retry migrations. }
+                    @default { Dedicated database configured. Run this action to apply any pending migrations. }
+                  }
+                </p>
+                <div class="wm__row">
+                  <button ar-button type="button" variant="primary" [disabled]="busy()" (click)="migrate(d)">
+                    {{ busy() ? 'Working…' : 'Apply or update migrations' }}
+                  </button>
+                  <button ar-button type="button" variant="danger" [disabled]="busy()" (click)="removeDatabase(d)">
+                    Back to the shared database
+                  </button>
+                </div>
+              } @else {
+                <label class="fld wm__db-name">
+                  <span class="fld__k">Database name</span>
+                  <input
+                    class="ar-field__input"
+                    type="text"
+                    autocomplete="off"
+                    spellcheck="false"
+                    maxlength="63"
+                    placeholder="e.g. Workspace_Acme"
+                    [value]="databaseName()"
+                    [disabled]="busy()"
+                    (input)="databaseNameChanged($any($event.target).value)"
+                    aria-describedby="wm-db-name-help"
+                  />
+                  <span id="wm-db-name-help" class="fld__h">
+                    Starts with a letter; then use letters, numbers or underscores. The name must be
+                    unused on this SQL Server.
+                  </span>
+                </label>
+
+                @if (databaseNameAvailability(); as check) {
+                  <p class="wm__db-check" [class.is-good]="check.isAvailable" [class.is-bad]="!check.isAvailable" role="status" aria-live="polite">
+                    {{ check.message }}
+                  </p>
+                }
+
+                @if (databaseStep() === 'creating' || databaseStep() === 'migrating' || databaseStep() === 'pending' || databaseStep() === 'ready' || databaseStep() === 'failed') {
+                  <p class="wm__db-status" role="status" aria-live="polite">
+                    @switch (databaseStep()) {
+                      @case ('creating') { Creating the database… }
+                      @case ('migrating') { Database created. Applying migrations… }
+                      @case ('pending') { Database created. Migrations are pending. }
+                      @case ('ready') { Database setup complete. }
+                      @case ('failed') { Setup stopped. Review the error and retry. }
+                    }
+                  </p>
+                }
+
+                <div class="wm__row">
+                  <button
+                    ar-button
+                    type="button"
+                    variant="quiet"
+                    [disabled]="busy() || !databaseName().trim()"
+                    (click)="checkDatabaseName(d)"
+                  >
+                    {{ databaseStep() === 'checking' ? 'Checking…' : 'Check availability' }}
+                  </button>
+                  <button
+                    ar-button
+                    type="button"
+                    variant="primary"
+                    [disabled]="busy() || !databaseNameAvailability()?.isAvailable"
+                    (click)="createDatabase(d)"
+                  >
+                    {{ busy() ? 'Setting up…' : 'Create database and apply migrations' }}
+                  </button>
+                </div>
+              }
+            </section>
           }
         }
       } @else if (!error()) {
@@ -903,6 +966,109 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       font-family: var(--ar-font-mono);
       width: 100%;
     }
+    .wm__db {
+      display: grid;
+      gap: 16px;
+      margin-top: 8px;
+      padding: 18px;
+      border: 1px solid var(--ar-line-200);
+      border-radius: 10px;
+      background: var(--ar-surface-100);
+    }
+    .wm__db-heading {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .wm__db-title {
+      margin: 0;
+      font: 600 var(--ar-fs-md) var(--ar-font-sans);
+      color: var(--ar-ink-900);
+    }
+    .wm__db-intro {
+      max-width: 560px;
+      margin: 5px 0 0;
+    }
+    .wm__db-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .wm__db-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+      padding: 10px 8px;
+      border: 1px solid var(--ar-line-200);
+      border-radius: 8px;
+      background: var(--ar-surface-0, #fff);
+      color: var(--ar-ink-500);
+    }
+    .wm__db-steps li.is-current {
+      border-color: var(--ar-blue-400, var(--ar-line-300));
+      color: var(--ar-ink-900);
+    }
+    .wm__db-steps li.is-done .wm__db-stepno {
+      background: var(--ar-green-100, var(--ar-surface-100));
+      color: var(--ar-green-800, var(--ar-ink-700));
+    }
+    .wm__db-stepno {
+      display: grid;
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--ar-surface-100);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
+    }
+    .wm__db-steps strong,
+    .wm__db-steps small {
+      display: block;
+    }
+    .wm__db-steps strong {
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
+      color: var(--ar-ink-800);
+    }
+    .wm__db-steps small {
+      margin-top: 3px;
+      font: 400 11px/1.35 var(--ar-font-sans);
+      color: var(--ar-ink-500);
+    }
+    .wm__db-name {
+      max-width: 520px;
+    }
+    .wm__db-name input {
+      width: 100%;
+    }
+    .wm__db-check,
+    .wm__db-status {
+      margin: 0;
+      font: 500 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
+      color: var(--ar-ink-700);
+    }
+    .wm__db-check.is-good {
+      color: var(--ar-green-800, var(--ar-ink-700));
+    }
+    .wm__db-check.is-bad {
+      color: var(--ar-red-700, var(--ar-ink-700));
+    }
+    .wm__db-location {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      padding-top: 4px;
+    }
+    .wm__db-label {
+      font: 500 var(--ar-fs-xs) var(--ar-font-sans);
+      color: var(--ar-ink-500);
+    }
     .fld {
       display: block;
       min-width: 0;
@@ -918,6 +1084,19 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       margin-top: 3px;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
+    }
+    @media (max-width: 680px) {
+      .wm__db {
+        padding: 14px;
+      }
+      .wm__db-steps {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 420px) {
+      .wm__db-steps {
+        grid-template-columns: 1fr;
+      }
     }
   `,
 })
@@ -955,9 +1134,24 @@ export class ArWorkspaceManageDialog {
   protected readonly changed = signal(false);
   protected readonly form = signal<PlanForm>(planFormFrom(null));
   protected readonly connection = signal('');
+  protected readonly databaseName = signal('');
+  protected readonly databaseNameAvailability = signal<{
+    isAvailable: boolean;
+    message: string;
+  } | null>(null);
+  protected readonly databaseStep = signal<
+    'idle' | 'checking' | 'available' | 'occupied' | 'creating' | 'migrating' | 'pending' | 'ready' | 'failed'
+  >('idle');
+  protected readonly createdDatabaseLocation = signal<string | null>(null);
   protected readonly graceRupees = signal('0');
 
   protected readonly summary = computed(() => subscriptionSummary(this.detail()?.subscription));
+
+  protected databaseNameChanged(value: string): void {
+    this.databaseName.set(value);
+    this.databaseNameAvailability.set(null);
+    if (!['creating', 'migrating'].includes(this.databaseStep())) this.databaseStep.set('idle');
+  }
 
   // ---- Users: set a password without the current one -------------------------------
   protected readonly users = signal<WorkspaceUserDto[] | null>(null);
@@ -1149,6 +1343,13 @@ export class ArWorkspaceManageDialog {
 
   private show(d: WorkspaceDetailDto): void {
     this.detail.set(d);
+    this.databaseStep.set(
+      d.databaseSetupStatus === 'Ready'
+        ? 'ready'
+        : d.databaseSetupStatus === 'Pending'
+          ? 'pending'
+          : 'idle',
+    );
     this.form.set(planFormFrom(d.subscription));
     this.selectedCustomPlanId.set(d.subscription?.customPlanId ?? '');
     this.graceRupees.set(String((d.walletGraceOverdraftInPaise ?? 0) / 100));
@@ -1318,30 +1519,73 @@ export class ArWorkspaceManageDialog {
     if (!ok) this.detail.set({ ...d });
   }
 
-  protected async setDatabase(d: WorkspaceDetailDto): Promise<void> {
-    const saved = await this.run(
-      () =>
-        firstValueFrom(this.api.setDatabase(d.id, { connectionString: this.connection().trim() })),
-      `${d.name} now points at its own database.`,
-    );
-    if (!saved) return;
-    this.connection.set('');
-    if (
-      await this.dialogs.confirm({
-        title: 'Create its tables now?',
-        message: 'The workspace cannot work until its database has tables and seed data.',
-        confirmText: 'Create tables',
-      })
-    ) {
-      await this.migrate(this.detail()!);
+  protected async checkDatabaseName(d: WorkspaceDetailDto): Promise<void> {
+    const name = this.databaseName().trim();
+    if (!/^[A-Za-z][A-Za-z0-9_]{0,62}$/.test(name)) {
+      this.error.set('Use 1–63 letters, numbers or underscores for the database name, starting with a letter.');
+      this.databaseNameAvailability.set(null);
+      this.databaseStep.set('idle');
+      return;
+    }
+
+    this.busy.set(true);
+    this.error.set(null);
+    this.databaseStep.set('checking');
+    this.databaseNameAvailability.set(null);
+    try {
+      const result = await firstValueFrom(this.api.checkDatabaseName(d.id, { name }));
+      this.databaseNameAvailability.set(result);
+      this.databaseStep.set(result.isAvailable ? 'available' : 'occupied');
+    } catch (e) {
+      this.error.set(readApiError(e));
+      this.databaseStep.set('failed');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async createDatabase(d: WorkspaceDetailDto): Promise<void> {
+    const name = this.databaseName().trim();
+    if (!this.databaseNameAvailability()?.isAvailable) return;
+
+    this.busy.set(true);
+    this.error.set(null);
+    this.databaseStep.set('creating');
+    try {
+      const created = await firstValueFrom(this.api.createDatabase(d.id, { name }));
+      this.createdDatabaseLocation.set(created.location ?? name);
+      this.databaseStep.set('migrating');
+      const updated = await firstValueFrom(this.api.migrateDatabase(d.id));
+      this.show(updated);
+      this.changed.set(true);
+      this.databaseStep.set('ready');
+      this.databaseNameAvailability.set(null);
+      this.toasts.success(`${d.name}'s database is ready and its tables are up to date.`);
+    } catch (e) {
+      this.error.set(readApiError(e));
+      // The database may already have been created before a migration error. Refresh
+      // the workspace binding so the operator can retry migrations instead of creating
+      // a second database with the same name.
+      try {
+        const latest = await firstValueFrom(this.api.get(d.id));
+        this.show(latest);
+        this.changed.set(true);
+      } catch {
+        // Keep the visible operation status and the original error if the database is
+        // not yet ready for normal workspace reads.
+      }
+      this.databaseStep.set('failed');
+    } finally {
+      this.busy.set(false);
     }
   }
 
   protected async migrate(d: WorkspaceDetailDto): Promise<void> {
-    await this.run(
+    const succeeded = await this.run(
       () => firstValueFrom(this.api.migrateDatabase(d.id)),
       `${d.name}'s database is up to date.`,
     );
+    this.databaseStep.set(succeeded ? 'ready' : 'failed');
   }
 
   protected async removeDatabase(d: WorkspaceDetailDto): Promise<void> {

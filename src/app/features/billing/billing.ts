@@ -564,17 +564,58 @@ export class ArBilling {
     if (!input || !q) return;
     this.busy.set(true);
     try {
-      await firstValueFrom(this.billingApi.changePlan(input, { skipHandleError: true }));
-      this.toasts.success(
-        `You are now on the ${q.selectedPlanName} plan (${this.cycleLabel(q.cycle)}).`,
-        'Plan changed',
+      const sub = await firstValueFrom(
+        this.billingApi.changePlan(input, { skipHandleError: true }),
       );
       this.closeQuote();
       this.tick.update((n) => n + 1);
+      if (sub.issuedInvoiceId) {
+        await this.payIssuedInvoice(sub.issuedInvoiceId, q);
+      } else {
+        this.toasts.success(
+          `You are now on the ${q.selectedPlanName} plan (${this.cycleLabel(q.cycle)}).`,
+          'Plan changed',
+        );
+      }
     } catch (e: unknown) {
       this.toasts.error(readApiError(e, 'The plan could not be changed.'), 'Billing');
     } finally {
       this.busy.set(false);
+    }
+  }
+
+  /** The new term's invoice was issued with the change: pay it now at Razorpay/PayU. */
+  private async payIssuedInvoice(invoiceId: string, q: PlanChangeQuoteDto): Promise<void> {
+    if (this.availableGateways().length === 0) await this.loadGateways();
+    const gateways = this.availableGateways();
+    if (gateways.length === 0) {
+      this.toasts.warning(
+        `The invoice for ${q.selectedPlanName} is issued. Online payment isn't set up yet, so pay it from Billing → Invoices once a platform administrator turns on Razorpay or PayU; the plan starts when it is paid.`,
+        'Invoice issued',
+      );
+      return;
+    }
+    const gateway = this.topUpGateway() || gateways[0].name;
+    const start = await firstValueFrom(
+      this.checkoutApi.startInvoicePayment({ gateway, invoiceId }, { skipHandleError: true }),
+    );
+    const outcome = await this.checkout.pay(start);
+    if (outcome === 'paid') {
+      this.toasts.success(
+        `Payment received. You are on the ${q.selectedPlanName} plan (${this.cycleLabel(q.cycle)}).`,
+        'Plan purchased',
+      );
+      this.tick.update((n) => n + 1);
+    } else if (outcome === 'failed') {
+      this.toasts.error(
+        `The payment did not go through, so you stay on your current plan. The ${q.selectedPlanName} invoice stays open: pay it from Billing → Invoices to start the plan.`,
+        'Payment',
+      );
+    } else if (outcome === 'dismissed') {
+      this.toasts.info(
+        `You stay on your current plan. ${q.selectedPlanName} starts once its invoice is paid (Billing → Invoices).`,
+        'Payment',
+      );
     }
   }
 

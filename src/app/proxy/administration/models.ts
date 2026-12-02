@@ -134,6 +134,7 @@ export interface WorkspaceDetailDto {
   subscription?: WorkspaceSubscriptionDto | null;
   features: WorkspaceFeatureDto[];
   hasOwnDatabase: boolean;
+  databaseSetupStatus: string;
   databaseLocation?: string | null;
   memberCount: number;
   /** The prepaid wallet (M13-2). */
@@ -141,6 +142,25 @@ export interface WorkspaceDetailDto {
   walletGraceOverdraftInPaise: number;
   /** Entries in the workspace's IP allow-list; 0 means it is off. */
   ipAllowListEntries?: number;
+}
+
+export interface CheckWorkspaceDatabaseNameInput {
+  name: string;
+}
+
+export interface WorkspaceDatabaseNameAvailabilityDto {
+  isAvailable: boolean;
+  message: string;
+}
+
+export interface CreateWorkspaceDatabaseInput {
+  name: string;
+}
+
+export interface WorkspaceDatabaseOperationDto {
+  status: string;
+  location?: string | null;
+  message: string;
 }
 
 export interface SetWalletGraceInput {

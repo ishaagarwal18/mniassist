@@ -40,6 +40,8 @@ export interface PlanChangeQuoteDto {
   cycle: BillingCycle;
   isFirstPaidPlan: boolean;
   isChange: boolean;
+  /** A new term starts today (first paid plan or cadence switch): invoiced now and paid at checkout. */
+  startsNewTerm: boolean;
   effectiveAtUtc: string;
   periodStartUtc: string;
   periodEndUtc: string;
@@ -68,6 +70,10 @@ export interface PlanChangeQuoteDto {
   nextInvoiceTotalInPaise: number;
   renewalDateUtc: string;
   renewalTotalInPaise: number;
+  /** Business profile fields to fill in before any plan change; empty when complete. */
+  missingProfileFields: string[];
+  /** False until the platform's GSTIN and legal name are set. */
+  platformInvoicingReady: boolean;
 }
 
 export interface PlanUsageDto {
@@ -253,6 +259,9 @@ export interface SubscriptionDto extends EntityDto<string> {
   isTrial?: boolean;
   taxRateBasisPoints?: number;
   cycle?: BillingCycle;
+  /** Set when the change started a new term: the invoice issued for it, to pay now. */
+  issuedInvoiceId?: string | null;
+  issuedInvoiceTotalInPaise?: number | null;
 }
 
 export interface UsageByCategoryDto {

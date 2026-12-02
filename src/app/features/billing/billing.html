@@ -807,11 +807,30 @@
     (dismiss)="closeQuote()"
   >
     <div class="pq">
+      @if (q.missingProfileFields.length) {
+        <ar-banner tone="warn">
+          Complete your Business profile before changing plan, so the invoice carries your details.
+          Missing: {{ q.missingProfileFields.join(', ') }}.
+          <a routerLink="/settings/business-profile" (click)="closeQuote()"
+            >Open Business profile</a
+          >
+        </ar-banner>
+      } @else if (q.startsNewTerm && !q.platformInvoicingReady) {
+        <ar-banner tone="warn">
+          Plans can't be bought yet: the platform's GST details are still being set up. Please try
+          again shortly.
+        </ar-banner>
+      }
       <p class="pq__lead">
         @if (q.isFirstPaidPlan) {
           Your paid {{ cycleLabel(q.cycle).toLowerCase() }} term runs
           <strong>{{ day(q.periodStartUtc) }} – {{ day(q.periodEndUtc) }}</strong
           >. Trial time is not counted as paid time.
+        } @else if (q.startsNewTerm) {
+          Your new {{ cycleLabel(q.cycle).toLowerCase() }} term starts today and runs
+          <strong>{{ day(q.periodStartUtc) }} – {{ day(q.periodEndUtc) }}</strong
+          >. The unused part of your current {{ cycleLabel(q.currentCycle).toLowerCase() }} period
+          is credited on this invoice.
         } @else {
           From <strong>{{ q.currentPlanName }}</strong> to <strong>{{ q.selectedPlanName }}</strong
           >, effective now ({{ day(q.effectiveAtUtc) }}). The new plan's modules and limits apply
@@ -845,7 +864,7 @@
         </tbody>
       </table>
 
-      @if (q.isChange && !q.isFirstPaidPlan) {
+      @if (q.isChange && !q.isFirstPaidPlan && !q.startsNewTerm) {
         <table class="pq__table">
           <caption>
             Mid-term adjustment ·
@@ -880,7 +899,7 @@
       <table class="pq__table">
         <tbody>
           <tr class="pq__strong">
-            <th scope="row">Due now</th>
+            <th scope="row">{{ q.startsNewTerm ? 'Pay now' : 'Due now' }}</th>
             <td>{{ money(q.dueNowInPaise) }}</td>
           </tr>
         </tbody>
@@ -889,7 +908,7 @@
       <table class="pq__table">
         <caption>
           {{
-            q.isFirstPaidPlan ? 'First invoice' : 'Estimated next invoice'
+            q.startsNewTerm ? 'Invoice issued now' : 'Estimated next invoice'
           }}
           ·
           {{
@@ -904,9 +923,8 @@
           @if (q.nextInvoiceProrationInPaise !== 0) {
             <tr>
               <th scope="row">
-                Plan change adjustment{{
-                  q.earlierPendingProrationInPaise !== 0 ? ' (incl. earlier changes)' : ''
-                }}
+                {{ q.startsNewTerm ? 'Credit for the unused period' : 'Plan change adjustment'
+                }}{{ q.earlierPendingProrationInPaise !== 0 ? ' (incl. earlier changes)' : '' }}
               </th>
               <td>{{ signed(q.nextInvoiceProrationInPaise) }}</td>
             </tr>
@@ -943,7 +961,7 @@
             <td>{{ signed(q.roundOffInPaise) }}</td>
           </tr>
           <tr class="pq__strong">
-            <th scope="row">{{ q.isFirstPaidPlan ? 'Invoice total' : 'Estimated total' }}</th>
+            <th scope="row">{{ q.startsNewTerm ? 'Invoice total' : 'Estimated total' }}</th>
             <td>{{ money(q.nextInvoiceTotalInPaise) }}</td>
           </tr>
         </tbody>
@@ -952,10 +970,15 @@
       <p class="pq__note">
         Renews on <strong>{{ day(q.renewalDateUtc) }}</strong> ({{
           cycleLabel(q.cycle).toLowerCase()
-        }}) at {{ money(q.renewalTotalInPaise) }} including GST at today's rate. Nothing is charged
-        to a card now: the amount is invoiced and paid from Billing → Invoices.
-        @if (!q.isFirstPaidPlan) {
-          Usage charges and tax may change, so this estimate is not the final invoice.
+        }}) at {{ money(q.renewalTotalInPaise) }} including GST at today's rate; the renewal invoice
+        is issued automatically on that day.
+        @if (q.startsNewTerm) {
+          Confirming issues the invoice and opens Razorpay/PayU to pay it.
+          <strong>The new plan starts only once the payment succeeds</strong>; until then you stay
+          on your current plan, and the invoice stays open under Billing → Invoices.
+        } @else {
+          Nothing is charged now: the adjustment goes on your next invoice. Usage charges and tax
+          may change, so this estimate is not the final invoice.
         }
       </p>
     </div>
@@ -965,10 +988,14 @@
         ar-button
         type="button"
         variant="primary"
-        [disabled]="busy()"
+        [disabled]="
+          busy() ||
+          q.missingProfileFields.length > 0 ||
+          (q.startsNewTerm && !q.platformInvoicingReady)
+        "
         (click)="confirmQuote()"
       >
-        {{ busy() ? 'Saving…' : q.isFirstPaidPlan ? 'Confirm purchase' : 'Confirm change' }}
+        {{ busy() ? 'Working…' : q.startsNewTerm ? 'Confirm and pay' : 'Confirm change' }}
       </button>
     </div>
   </ar-dialog>

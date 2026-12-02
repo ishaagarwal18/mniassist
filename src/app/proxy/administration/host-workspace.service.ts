@@ -8,6 +8,10 @@ import type {
   SetWalletGraceInput,
   SetWorkspaceUserPasswordInput,
   SetWorkspaceDatabaseInput,
+  CheckWorkspaceDatabaseNameInput,
+  WorkspaceDatabaseNameAvailabilityDto,
+  CreateWorkspaceDatabaseInput,
+  WorkspaceDatabaseOperationDto,
   SetWorkspaceFeatureInput,
   SuspendWorkspaceInput,
   WorkspaceDetailDto,
@@ -119,6 +123,36 @@ export class HostWorkspaceService {
         method: 'POST',
         headers: { Accept: 'application/json' },
         url: `/api/auto-reach/host-workspace/${id}/set-database`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  checkDatabaseName = (
+    id: string,
+    input: CheckWorkspaceDatabaseNameInput,
+    config?: Partial<Rest.Config>,
+  ) =>
+    this.restService.request<any, WorkspaceDatabaseNameAvailabilityDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `/api/auto-reach/host-workspace/${id}/check-database-name`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  createDatabase = (
+    id: string,
+    input: CreateWorkspaceDatabaseInput,
+    config?: Partial<Rest.Config>,
+  ) =>
+    this.restService.request<any, WorkspaceDatabaseOperationDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `/api/auto-reach/host-workspace/${id}/create-database`,
         body: input,
       },
       { apiName: this.apiName, ...config },

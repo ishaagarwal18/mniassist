@@ -872,6 +872,7 @@
     "POST /api/auto-reach/gstr2b/sign-out-portal",
     "POST /api/auto-reach/gstr2b/verify-portal-otp",
     "POST /api/auto-reach/host-workspace/save-custom-plan",
+    "POST /api/auto-reach/host-wallet/{}/credit",
     "POST /api/auto-reach/host-workspace/{}/assign-plan",
     "POST /api/auto-reach/host-workspace/{}/clear-ip-allow-list",
     "POST /api/auto-reach/host-workspace/{}/download-invoice-pdf/{}",

@@ -21,6 +21,7 @@ import { ArGrid } from '../../ui/grid';
 import { ConfirmService } from '../../core/ui/confirm.service';
 import { ArTenantFeaturesDialog } from './tenant-features-dialog';
 import { ArWorkspaceManageDialog } from './workspace-manage-dialog';
+import { ArWalletCreditDialog } from './wallet-credit-dialog';
 
 /**
  * Host-only workspace management using Syncfusion Grid:
@@ -40,6 +41,7 @@ import { ArWorkspaceManageDialog } from './workspace-manage-dialog';
     GridModule,
     ArTenantFeaturesDialog,
     ArWorkspaceManageDialog,
+    ArWalletCreditDialog,
     PermissionDirective,
     NgTemplateOutlet,
   ],
@@ -94,7 +96,7 @@ import { ArWorkspaceManageDialog } from './workspace-manage-dialog';
                 </e-column>
                 <e-column
                   headerText="Actions"
-                  width="140"
+                  width="180"
                   textAlign="Right"
                   [allowSorting]="false"
                   [allowFiltering]="false"
@@ -110,6 +112,15 @@ import { ArWorkspaceManageDialog } from './workspace-manage-dialog';
                         title="Manage workspace"
                         *abpPermission="'AutoReach.Administration.ManageTenants'"
                         (click)="goManage(t)"
+                      ></button>
+                      <button
+                        ar-button
+                        type="button"
+                        variant="ghost"
+                        icon="card"
+                        title="Credit wallet"
+                        *abpPermission="'AutoReach.Administration.ManageTenants'"
+                        (click)="walletTenant.set(t)"
                       ></button>
                       <button
                         ar-button
@@ -147,6 +158,14 @@ import { ArWorkspaceManageDialog } from './workspace-manage-dialog';
           </ar-card>
         </div>
       </div>
+    }
+
+    @if (walletTenant(); as wt) {
+      <ar-wallet-credit-dialog
+        [tenantId]="wt.id!"
+        [tenantName]="wt.name!"
+        (closed)="walletTenant.set(null)"
+      />
     }
 
     <ng-template #formsTpl>
@@ -376,6 +395,8 @@ export class ArAdminTenants {
   protected readonly featuresTenant = signal<TenantDto | null>(null);
   /** The tenant whose platform controls (status, plan, database, entry) are open. */
   protected readonly manageTenant = signal<TenantDto | null>(null);
+  /** The workspace whose wallet is being credited by hand. */
+  protected readonly walletTenant = signal<TenantDto | null>(null);
 
   protected manageClosed(changed: boolean): void {
     this.close();
