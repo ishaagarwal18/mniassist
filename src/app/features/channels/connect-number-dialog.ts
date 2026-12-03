@@ -12,9 +12,7 @@ import { firstValueFrom } from 'rxjs';
 import { ChannelService as ChannelApi } from '../../proxy/channels';
 import { OnboardingStep } from '../../proxy/channels/onboarding-step.enum';
 import type { OnboardingSessionDto } from '../../proxy/channels/models';
-import { ArButton } from '../../ui/button';
-import { ArDialog } from '../../ui/dialog';
-import { ArTabs } from '../../ui/tabs';
+import { ArButton, ArDialog, ArPasswordField, ArTabs } from '../../ui';
 import { ToastService } from '../../core/ui/toast.service';
 import { ChannelService as ChannelStore } from '../../core/services/channel.service';
 import {
@@ -44,7 +42,7 @@ const PROVIDER_LABELS: readonly string[] = ['WhatsApp with Facebook', 'Existing 
  */
 @Component({
   selector: 'ar-connect-number-dialog',
-  imports: [ArDialog, ArButton, ArTabs],
+  imports: [ArDialog, ArButton, ArPasswordField, ArTabs],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-dialog title="Connect a WhatsApp number" (dismiss)="close.emit()">
@@ -79,17 +77,19 @@ const PROVIDER_LABELS: readonly string[] = ['WhatsApp with Facebook', 'Existing 
             <p class="cn__status">Facebook sign-in complete. Add your PIN to finish.</p>
             <label class="cn__field">
               <span>WhatsApp security PIN (6 digits)</span>
-              <input
-                class="ar-field__input cn__pin"
-                name="twoStepPin"
-                type="password"
-                inputmode="numeric"
-                autocomplete="off"
-                maxlength="6"
-                aria-describedby="whatsapp-pin-help"
-                [value]="pin()"
-                (input)="pin.set($any($event.target).value)"
-              />
+              <ar-password-field>
+                <input
+                  class="ar-field__input cn__pin"
+                  name="twoStepPin"
+                  type="password"
+                  inputmode="numeric"
+                  autocomplete="off"
+                  maxlength="6"
+                  aria-describedby="whatsapp-pin-help"
+                  [value]="pin()"
+                  (input)="pin.set($any($event.target).value)"
+                />
+              </ar-password-field>
               <small id="whatsapp-pin-help">
                 If this number already has a WhatsApp PIN, use it. Otherwise, choose six digits and
                 keep them safe. This is not the verification code sent by SMS.
@@ -130,16 +130,18 @@ const PROVIDER_LABELS: readonly string[] = ['WhatsApp with Facebook', 'Existing 
         </label>
         <label class="cn__field">
           <span>Meta system-user access token</span>
-          <input
-            class="ar-field__input"
-            name="existingAccessToken"
-            type="password"
-            autocomplete="off"
-            maxlength="4096"
-            spellcheck="false"
-            [value]="existingToken()"
-            (input)="existingToken.set($any($event.target).value)"
-          />
+          <ar-password-field>
+            <input
+              class="ar-field__input"
+              name="existingAccessToken"
+              type="password"
+              autocomplete="off"
+              maxlength="4096"
+              spellcheck="false"
+              [value]="existingToken()"
+              (input)="existingToken.set($any($event.target).value)"
+            />
+          </ar-password-field>
           <small
             >Use a token for this Meta app with WhatsApp management and messaging permissions and
             access to this account. It is stored securely and never displayed after

@@ -18,7 +18,7 @@ import { DisplayNameStatus } from '../../proxy/channels/display-name-status.enum
 import { MessagingTier } from '../../proxy/channels/messaging-tier.enum';
 import { QualityRating } from '../../proxy/channels/quality-rating.enum';
 import { ArTopbar } from '../../layout/topbar';
-import { ArBanner, ArButton, ArChip, ArDialog } from '../../ui';
+import { ArBanner, ArButton, ArChip, ArDialog, ArPasswordField } from '../../ui';
 import { errorMessage } from '../activities/activity-logic';
 import { ArConnectNumberDialog } from './connect-number-dialog';
 import { ToastService } from '../../core/ui/toast.service';
@@ -82,6 +82,7 @@ const REVIEW: Record<DisplayNameStatus, NameReviewState> = {
     ArChip,
     ArConnectNumberDialog,
     ArDialog,
+    ArPasswordField,
     NgTemplateOutlet,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,

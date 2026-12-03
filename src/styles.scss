@@ -162,6 +162,11 @@ textarea.ar-field__input {
   border-color: var(--ar-red-500);
 }
 
+ar-password-field > input {
+  width: 100%;
+  padding-inline-end: 38px;
+}
+
 .ar-field-row {
   display: grid;
   grid-template-columns: 1fr 1fr;

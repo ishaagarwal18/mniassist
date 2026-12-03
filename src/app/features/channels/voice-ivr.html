@@ -359,14 +359,16 @@
                 </label>
                 <label class="ar-field"
                   ><span class="ar-field__label">API key:API token</span>
-                  <input
-                    class="ar-field__input"
-                    type="password"
-                    autocomplete="new-password"
-                    [placeholder]="channel() ? 'Leave blank to keep the saved one' : 'key:token'"
-                    [value]="credentialDraft()"
-                    (input)="credentialDraft.set($any($event.target).value)"
-                  />
+                  <ar-password-field>
+                    <input
+                      class="ar-field__input"
+                      type="password"
+                      autocomplete="new-password"
+                      [placeholder]="channel() ? 'Leave blank to keep the saved one' : 'key:token'"
+                      [value]="credentialDraft()"
+                      (input)="credentialDraft.set($any($event.target).value)"
+                    />
+                  </ar-password-field>
                 </label>
                 <div class="vi__row">
                   <button ar-button variant="primary" type="submit" [disabled]="busy()">
@@ -778,14 +780,16 @@
               </label>
               <label class="ar-field"
                 ><span class="ar-field__label">SIP password</span>
-                <input
-                  class="ar-field__input"
-                  type="password"
-                  autocomplete="new-password"
-                  placeholder="Leave blank to keep it"
-                  [value]="sipPasswordDraft()"
-                  (input)="sipPasswordDraft.set($any($event.target).value)"
-                />
+                <ar-password-field>
+                  <input
+                    class="ar-field__input"
+                    type="password"
+                    autocomplete="new-password"
+                    placeholder="Leave blank to keep it"
+                    [value]="sipPasswordDraft()"
+                    (input)="sipPasswordDraft.set($any($event.target).value)"
+                  />
+                </ar-password-field>
               </label>
               <div class="vi__row">
                 <button ar-button variant="primary" [disabled]="busy()" (click)="saveSoftphone()">
@@ -894,13 +898,14 @@
             /></label>
             <label class="ar-field"
               ><span class="ar-field__label">Password</span
-              ><input
-                class="ar-field__input"
-                type="password"
-                autocomplete="new-password"
-                [placeholder]="f.id ? 'Leave blank to keep' : ''"
-                [(ngModel)]="f.password"
-            /></label>
+              ><ar-password-field
+                ><input
+                  class="ar-field__input"
+                  type="password"
+                  autocomplete="new-password"
+                  [placeholder]="f.id ? 'Leave blank to keep' : ''"
+                  [(ngModel)]="f.password" /></ar-password-field
+            ></label>
             <label class="ar-field"
               ><span class="ar-field__label">Addresses it sends calls from</span
               ><input

@@ -8,7 +8,7 @@ import {
 } from '../../proxy/integrations/erp-sync.service';
 import { IntegrationKind } from '../../proxy/integrations/integration-kind.enum';
 import { IntegrationService } from '../../proxy/integrations/integration.service';
-import { ArButton, ArChip, ArDialog, ArState } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArPasswordField, ArState } from '../../ui';
 import { ErpForm, applyErpForm, describeRun, erpFormProblem, readErpForm } from './erp-sync-logic';
 import {
   ErpConnectionFields,
@@ -25,7 +25,7 @@ import { IntegrationState } from '../../proxy/integrations/integration-state.enu
  */
 @Component({
   selector: 'ar-erp-sync-section',
-  imports: [ArButton, ArChip, ArDialog, ArState],
+  imports: [ArButton, ArChip, ArDialog, ArPasswordField, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="erp" aria-label="Tally and SAP record sync">
@@ -218,17 +218,19 @@ import { IntegrationState } from '../../proxy/integrations/integration-state.enu
             </label>
             <label class="ar-field" for="erp-pass">
               <span class="ar-field__label">Password</span>
-              <input
-                id="erp-pass"
-                class="ar-field__input"
-                type="password"
-                autocomplete="new-password"
-                [placeholder]="cf.id ? 'Saved; leave blank to keep' : ''"
-                [class.ar-invalid]="!!connErrors()['password']"
-                [attr.aria-invalid]="!!connErrors()['password']"
-                [value]="cf.fields.password"
-                (input)="patchConnection({ password: $any($event.target).value })"
-              />
+              <ar-password-field>
+                <input
+                  id="erp-pass"
+                  class="ar-field__input"
+                  type="password"
+                  autocomplete="new-password"
+                  [placeholder]="cf.id ? 'Saved; leave blank to keep' : ''"
+                  [class.ar-invalid]="!!connErrors()['password']"
+                  [attr.aria-invalid]="!!connErrors()['password']"
+                  [value]="cf.fields.password"
+                  (input)="patchConnection({ password: $any($event.target).value })"
+                />
+              </ar-password-field>
               @if (connErrors()['password']; as e) {
                 <small class="ar-field__error">{{ e }}</small>
               }

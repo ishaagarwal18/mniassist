@@ -16,7 +16,7 @@ import { readApiError } from '../../core/util/api-error';
 import { workspaceNameProblem, workspaceSlug } from '../../core/util/workspace-slug';
 import { TenantDto, TenantService } from '../../proxy/tenant-management';
 import { ArTopbar } from '../../layout/topbar';
-import { ArBanner, ArButton, ArCard, ArDialog } from '../../ui';
+import { ArBanner, ArButton, ArCard, ArDialog, ArPasswordField } from '../../ui';
 import { ArGrid } from '../../ui/grid';
 import { ConfirmService } from '../../core/ui/confirm.service';
 import { ArTenantFeaturesDialog } from './tenant-features-dialog';
@@ -37,6 +37,7 @@ import { ArWalletCreditDialog } from './wallet-credit-dialog';
     ArButton,
     ArBanner,
     ArDialog,
+    ArPasswordField,
     ArGrid,
     GridModule,
     ArTenantFeaturesDialog,
@@ -219,14 +220,16 @@ import { ArWalletCreditDialog } from './wallet-credit-dialog';
             </label>
             <label class="fld">
               <span class="fld__k">Admin password</span>
-              <input
-                required
-                minlength="6"
-                class="ar-field__input"
-                type="password"
-                [value]="fPassword()"
-                (input)="fPassword.set($any($event.target).value)"
-              />
+              <ar-password-field>
+                <input
+                  required
+                  minlength="6"
+                  class="ar-field__input"
+                  type="password"
+                  [value]="fPassword()"
+                  (input)="fPassword.set($any($event.target).value)"
+                />
+              </ar-password-field>
             </label>
           }
 

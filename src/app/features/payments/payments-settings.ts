@@ -10,7 +10,7 @@ import {
   PaymentRequestStatus,
   PaymentService,
 } from '../../proxy/payments/payment.service';
-import { ArButton, ArChip } from '../../ui';
+import { ArButton, ArChip, ArPasswordField } from '../../ui';
 import { ChipTone } from '../../ui/chip';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '../../ui/grid';
@@ -31,7 +31,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
  */
 @Component({
   selector: 'ar-payments-settings',
-  imports: [ArTopbar, ArButton, ArChip, ArGrid, GridModule],
+  imports: [ArTopbar, ArButton, ArChip, ArPasswordField, ArGrid, GridModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -139,14 +139,16 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
                       <span class="ar-field__opt">(stored, leave empty to keep it)</span>
                     }
                   </span>
-                  <input
-                    id="pm-payu-test-salt"
-                    type="password"
-                    autocomplete="off"
-                    class="ar-field__input"
-                    [value]="payUTestSalt()"
-                    (input)="payUTestSalt.set($any($event.target).value)"
-                  />
+                  <ar-password-field>
+                    <input
+                      id="pm-payu-test-salt"
+                      type="password"
+                      autocomplete="off"
+                      class="ar-field__input"
+                      [value]="payUTestSalt()"
+                      (input)="payUTestSalt.set($any($event.target).value)"
+                    />
+                  </ar-password-field>
                 </label>
               </fieldset>
               <fieldset class="pm__pair" [class.pm__pair--active]="!testMode()">
@@ -167,14 +169,16 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
                       <span class="ar-field__opt">(stored, leave empty to keep it)</span>
                     }
                   </span>
-                  <input
-                    id="pm-payu-live-salt"
-                    type="password"
-                    autocomplete="off"
-                    class="ar-field__input"
-                    [value]="payUSalt()"
-                    (input)="payUSalt.set($any($event.target).value)"
-                  />
+                  <ar-password-field>
+                    <input
+                      id="pm-payu-live-salt"
+                      type="password"
+                      autocomplete="off"
+                      class="ar-field__input"
+                      [value]="payUSalt()"
+                      (input)="payUSalt.set($any($event.target).value)"
+                    />
+                  </ar-password-field>
                 </label>
               </fieldset>
             </div>
@@ -206,14 +210,16 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
                       <span class="ar-field__opt">(stored, leave empty to keep it)</span>
                     }
                   </span>
-                  <input
-                    id="pm-test-secret"
-                    type="password"
-                    autocomplete="off"
-                    class="ar-field__input"
-                    [value]="testKeySecret()"
-                    (input)="testKeySecret.set($any($event.target).value)"
-                  />
+                  <ar-password-field>
+                    <input
+                      id="pm-test-secret"
+                      type="password"
+                      autocomplete="off"
+                      class="ar-field__input"
+                      [value]="testKeySecret()"
+                      (input)="testKeySecret.set($any($event.target).value)"
+                    />
+                  </ar-password-field>
                 </label>
                 <label class="ar-field" for="pm-test-hook">
                   <span class="ar-field__label">
@@ -222,14 +228,16 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
                       <span class="ar-field__opt">(stored, leave empty to keep it)</span>
                     }
                   </span>
-                  <input
-                    id="pm-test-hook"
-                    type="password"
-                    autocomplete="off"
-                    class="ar-field__input"
-                    [value]="testWebhookSecret()"
-                    (input)="testWebhookSecret.set($any($event.target).value)"
-                  />
+                  <ar-password-field>
+                    <input
+                      id="pm-test-hook"
+                      type="password"
+                      autocomplete="off"
+                      class="ar-field__input"
+                      [value]="testWebhookSecret()"
+                      (input)="testWebhookSecret.set($any($event.target).value)"
+                    />
+                  </ar-password-field>
                 </label>
               </fieldset>
               <fieldset class="pm__pair" [class.pm__pair--active]="!testMode()">
@@ -251,14 +259,16 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
                       <span class="ar-field__opt">(stored, leave empty to keep it)</span>
                     }
                   </span>
-                  <input
-                    id="pm-live-secret"
-                    type="password"
-                    autocomplete="off"
-                    class="ar-field__input"
-                    [value]="keySecret()"
-                    (input)="keySecret.set($any($event.target).value)"
-                  />
+                  <ar-password-field>
+                    <input
+                      id="pm-live-secret"
+                      type="password"
+                      autocomplete="off"
+                      class="ar-field__input"
+                      [value]="keySecret()"
+                      (input)="keySecret.set($any($event.target).value)"
+                    />
+                  </ar-password-field>
                 </label>
                 <label class="ar-field" for="pm-live-hook">
                   <span class="ar-field__label">
@@ -267,14 +277,16 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
                       <span class="ar-field__opt">(stored, leave empty to keep it)</span>
                     }
                   </span>
-                  <input
-                    id="pm-live-hook"
-                    type="password"
-                    autocomplete="off"
-                    class="ar-field__input"
-                    [value]="webhookSecret()"
-                    (input)="webhookSecret.set($any($event.target).value)"
-                  />
+                  <ar-password-field>
+                    <input
+                      id="pm-live-hook"
+                      type="password"
+                      autocomplete="off"
+                      class="ar-field__input"
+                      [value]="webhookSecret()"
+                      (input)="webhookSecret.set($any($event.target).value)"
+                    />
+                  </ar-password-field>
                 </label>
               </fieldset>
             </div>

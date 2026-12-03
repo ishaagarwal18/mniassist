@@ -150,27 +150,31 @@
               @if (editingPin() === n.channelId) {
                 <div class="edit">
                   @if (n.hasTwoStepPin) {
+                    <ar-password-field>
+                      <input
+                        class="edit__in edit__in--pin ar-mono"
+                        type="password"
+                        inputmode="numeric"
+                        maxlength="6"
+                        placeholder="Current PIN"
+                        autocomplete="off"
+                        [value]="draftCurrentPin()"
+                        (input)="draftCurrentPin.set($any($event.target).value)"
+                      />
+                    </ar-password-field>
+                  }
+                  <ar-password-field>
                     <input
                       class="edit__in edit__in--pin ar-mono"
                       type="password"
                       inputmode="numeric"
                       maxlength="6"
-                      placeholder="Current PIN"
-                      autocomplete="off"
-                      [value]="draftCurrentPin()"
-                      (input)="draftCurrentPin.set($any($event.target).value)"
+                      placeholder="New six-digit PIN"
+                      autocomplete="new-password"
+                      [value]="draftPin()"
+                      (input)="draftPin.set($any($event.target).value)"
                     />
-                  }
-                  <input
-                    class="edit__in edit__in--pin ar-mono"
-                    type="password"
-                    inputmode="numeric"
-                    maxlength="6"
-                    placeholder="New six-digit PIN"
-                    autocomplete="new-password"
-                    [value]="draftPin()"
-                    (input)="draftPin.set($any($event.target).value)"
-                  />
+                  </ar-password-field>
                   <div class="edit__row">
                     <button ar-button variant="primary" (click)="setPin(n.channelId)">
                       {{ n.hasTwoStepPin || n.isRegistered ? 'Set PIN' : 'Set PIN and register' }}

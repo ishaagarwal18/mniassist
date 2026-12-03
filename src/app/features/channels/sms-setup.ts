@@ -20,7 +20,7 @@ import {
   SmsTemplateDto,
   SmsTemplateStatus,
 } from '../../proxy/sms/sms-channel.service';
-import { ArButton, ArChip } from '../../ui';
+import { ArButton, ArChip, ArPasswordField } from '../../ui';
 import { ChipTone } from '../../ui/chip';
 
 const CATEGORIES: { value: SmsTemplateCategory; label: string }[] = [
@@ -61,7 +61,7 @@ const PROVIDERS: { value: SmsProvider; label: string; note: string }[] = [
  */
 @Component({
   selector: 'ar-sms-setup',
-  imports: [ArTopbar, ArButton, ArChip],
+  imports: [ArTopbar, ArButton, ArChip, ArPasswordField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../shared/work-page.scss',
   styles: `
@@ -194,37 +194,43 @@ const PROVIDERS: { value: SmsProvider; label: string; note: string }[] = [
             </label>
             <label class="wp__field">
               <span>Exotel API key</span>
-              <input
-                class="ar-field__input"
-                type="password"
-                autocomplete="off"
-                [placeholder]="keepPlaceholder()"
-                [value]="authKey()"
-                (input)="authKey.set($any($event.target).value)"
-              />
+              <ar-password-field>
+                <input
+                  class="ar-field__input"
+                  type="password"
+                  autocomplete="off"
+                  [placeholder]="keepPlaceholder()"
+                  [value]="authKey()"
+                  (input)="authKey.set($any($event.target).value)"
+                />
+              </ar-password-field>
             </label>
             <label class="wp__field">
               <span>Exotel API token</span>
-              <input
-                class="ar-field__input"
-                type="password"
-                autocomplete="off"
-                [placeholder]="keepPlaceholder()"
-                [value]="apiToken()"
-                (input)="apiToken.set($any($event.target).value)"
-              />
+              <ar-password-field>
+                <input
+                  class="ar-field__input"
+                  type="password"
+                  autocomplete="off"
+                  [placeholder]="keepPlaceholder()"
+                  [value]="apiToken()"
+                  (input)="apiToken.set($any($event.target).value)"
+                />
+              </ar-password-field>
             </label>
           } @else {
             <label class="wp__field">
               <span>MSG91 auth key</span>
-              <input
-                class="ar-field__input"
-                type="password"
-                autocomplete="off"
-                [placeholder]="keepPlaceholder()"
-                [value]="authKey()"
-                (input)="authKey.set($any($event.target).value)"
-              />
+              <ar-password-field>
+                <input
+                  class="ar-field__input"
+                  type="password"
+                  autocomplete="off"
+                  [placeholder]="keepPlaceholder()"
+                  [value]="authKey()"
+                  (input)="authKey.set($any($event.target).value)"
+                />
+              </ar-password-field>
             </label>
           }
         </div>

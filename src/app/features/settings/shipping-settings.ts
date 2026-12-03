@@ -4,7 +4,7 @@ import { ArTopbar } from '../../layout/topbar';
 import { TemplateStatus } from '../../proxy/messaging/template-status.enum';
 import { TemplateService } from '../../proxy/messaging/template.service';
 import { ShippingService, ShippingSettingsDto } from '../../proxy/shipping/shipping.service';
-import { ArButton, ArCard } from '../../ui';
+import { ArButton, ArCard, ArPasswordField } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { isPincode } from '../reorder/shipping-logic';
 
@@ -15,7 +15,7 @@ function problem(e: unknown, fallback: string): string {
 /** Settings → Shipping: Shiprocket's API user (optional), the pickup PIN code, and how customers are told. */
 @Component({
   selector: 'ar-shipping-settings',
-  imports: [ArTopbar, ArCard, ArButton, ArSelect],
+  imports: [ArTopbar, ArCard, ArButton, ArPasswordField, ArSelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -80,14 +80,16 @@ function problem(e: unknown, fallback: string): string {
                   connected() ? '(blank: keep the saved one)' : ''
                 }}</span></span
               >
-              <input
-                id="ss-pass"
-                class="ar-field__input"
-                type="password"
-                autocomplete="new-password"
-                [value]="password()"
-                (input)="password.set($any($event.target).value)"
-              />
+              <ar-password-field>
+                <input
+                  id="ss-pass"
+                  class="ar-field__input"
+                  type="password"
+                  autocomplete="new-password"
+                  [value]="password()"
+                  (input)="password.set($any($event.target).value)"
+                />
+              </ar-password-field>
             </label>
             <label class="ar-field" for="ss-pin">
               <span class="ar-field__label">Pickup PIN code</span>

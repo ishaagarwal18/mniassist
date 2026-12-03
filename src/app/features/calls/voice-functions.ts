@@ -11,7 +11,7 @@ import {
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { ConfirmService } from '../../core/ui/confirm.service';
-import { ArButton } from '../../ui/button';
+import { ArButton, ArPasswordField } from '../../ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '../../ui/grid';
 
@@ -128,7 +128,7 @@ const blankForm = (): FunctionForm => ({
  */
 @Component({
   selector: 'ar-voice-functions',
-  imports: [FormsModule, ArButton, ArGrid, GridModule],
+  imports: [FormsModule, ArButton, ArPasswordField, ArGrid, GridModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="fns" aria-labelledby="fns-h">
@@ -331,16 +331,19 @@ const blankForm = (): FunctionForm => ({
             /></label>
             <label class="ar-field"
               ><span class="ar-field__label">Header value (kept in secret storage)</span>
-              <input
-                class="ar-field__input"
-                type="password"
-                name="authValue"
-                autocomplete="off"
-                maxlength="2000"
-                [placeholder]="f.hasAuthHeaderValue ? 'Saved; leave blank to keep' : ''"
-                [(ngModel)]="f.authHeaderValue"
-                [disabled]="busy()"
-            /></label>
+              <ar-password-field>
+                <input
+                  class="ar-field__input"
+                  type="password"
+                  name="authValue"
+                  autocomplete="off"
+                  maxlength="2000"
+                  [placeholder]="f.hasAuthHeaderValue ? 'Saved; leave blank to keep' : ''"
+                  [(ngModel)]="f.authHeaderValue"
+                  [disabled]="busy()"
+                />
+              </ar-password-field
+            ></label>
             @if (f.hasAuthHeaderValue) {
               <label class="fns__check"
                 ><input

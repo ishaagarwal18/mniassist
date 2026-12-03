@@ -9,7 +9,7 @@ import { workspaceSlug } from '../../core/util/workspace-slug';
 import { settled } from '../../core/util/resource';
 import { LinkedAccountService } from '../../proxy/identity/linked-account.service';
 import type { LinkedAccountDto } from '../../proxy/identity/models';
-import { ArBanner, ArButton, ArCard } from '../../ui';
+import { ArBanner, ArButton, ArCard, ArPasswordField } from '../../ui';
 
 /**
  * Other accounts the same person owns — in another workspace, or on the platform — linked
@@ -18,7 +18,7 @@ import { ArBanner, ArButton, ArCard } from '../../ui';
  */
 @Component({
   selector: 'ar-linked-accounts-card',
-  imports: [ArCard, ArButton, ArBanner],
+  imports: [ArCard, ArButton, ArBanner, ArPasswordField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-card heading="Linked accounts">
@@ -91,15 +91,17 @@ import { ArBanner, ArButton, ArCard } from '../../ui';
           </label>
           <label class="fld">
             <span class="fld__k">Its password</span>
-            <input
-              required
-              type="password"
-              class="ar-field__input"
-              autocomplete="off"
-              maxlength="128"
-              [value]="password()"
-              (input)="password.set($any($event.target).value)"
-            />
+            <ar-password-field>
+              <input
+                required
+                type="password"
+                class="ar-field__input"
+                autocomplete="off"
+                maxlength="128"
+                [value]="password()"
+                (input)="password.set($any($event.target).value)"
+              />
+            </ar-password-field>
           </label>
           <label class="fld">
             <span class="fld__k">Authentication code (if it uses two-step verification)</span>

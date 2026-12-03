@@ -20,7 +20,7 @@ import {
   GstPortalSettingsService,
   GstPortalTestResultDto,
 } from '../../../proxy/finance';
-import { ArBanner, ArButton, ArCard, ArChip } from '../../../ui';
+import { ArBanner, ArButton, ArCard, ArChip, ArPasswordField } from '../../../ui';
 import { PORTAL_MODES } from './gst-portal.logic';
 
 /**
@@ -30,7 +30,7 @@ import { PORTAL_MODES } from './gst-portal.logic';
 @Component({
   selector: 'ar-gst-portal-connection',
   standalone: true,
-  imports: [FormsModule, RouterLink, ArTopbar, ArCard, ArButton, ArChip, ArBanner],
+  imports: [FormsModule, RouterLink, ArTopbar, ArCard, ArButton, ArChip, ArBanner, ArPasswordField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -124,16 +124,18 @@ import { PORTAL_MODES } from './gst-portal.logic';
                     <span class="ar-field__req">*</span>
                   }
                 </span>
-                <input
-                  class="ar-field__input"
-                  type="password"
-                  name="password"
-                  autocomplete="new-password"
-                  maxlength="256"
-                  [placeholder]="settings()?.hasPassword ? 'Leave empty to keep the saved one' : ''"
-                  [(ngModel)]="password"
-                  [readOnly]="!canEdit()"
-                />
+                <ar-password-field>
+                  <input
+                    class="ar-field__input"
+                    type="password"
+                    name="password"
+                    autocomplete="new-password"
+                    maxlength="256"
+                    [placeholder]="settings()?.hasPassword ? 'Leave empty to keep the saved one' : ''"
+                    [(ngModel)]="password"
+                    [readOnly]="!canEdit()"
+                  />
+                </ar-password-field>
               </label>
             </div>
           </ar-card>

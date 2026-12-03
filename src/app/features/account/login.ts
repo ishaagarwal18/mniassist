@@ -24,7 +24,7 @@ import {
 import { beginExternalLogin, beginSsoLogin } from '../../core/auth/external-login';
 import { SsoService } from '../../proxy/controllers/sso.service';
 import type { SsoDiscoveryDto } from '../../proxy/identity/models';
-import { ArButton, ArIcon } from '../../ui';
+import { ArButton, ArIcon, ArPasswordField } from '../../ui';
 import { ArThemeToggle } from '../../layout/theme-toggle';
 import { ArLanguageSwitch } from '../../layout/language-switch';
 import { LanguageService } from '../../core/i18n/language.service';
@@ -44,7 +44,7 @@ export function looksLikeEmail(value: string): boolean {
  */
 @Component({
   selector: 'ar-login',
-  imports: [ArButton, ArIcon, RouterLink, ArThemeToggle, ArLanguageSwitch, ArAuthShowcase, ArBrand],
+  imports: [ArButton, ArIcon, ArPasswordField, RouterLink, ArThemeToggle, ArLanguageSwitch, ArAuthShowcase, ArBrand],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-auth-showcase class="lg__show" />
@@ -140,26 +140,30 @@ export function looksLikeEmail(value: string): boolean {
 
           <label class="lg__field">
             <span>{{ i18n.t('New password') }}</span>
-            <input
-              class="ar-field__input"
-              type="password"
-              name="newPassword"
-              autocomplete="new-password"
-              data-autofocus
-              [value]="newPassword()"
-              (input)="newPassword.set($any($event.target).value)"
-            />
+            <ar-password-field>
+              <input
+                class="ar-field__input"
+                type="password"
+                name="newPassword"
+                autocomplete="new-password"
+                data-autofocus
+                [value]="newPassword()"
+                (input)="newPassword.set($any($event.target).value)"
+              />
+            </ar-password-field>
           </label>
           <label class="lg__field">
             <span>{{ i18n.t('Type it again') }}</span>
-            <input
-              class="ar-field__input"
-              type="password"
-              name="confirmNewPassword"
-              autocomplete="new-password"
-              [value]="confirmNewPassword()"
-              (input)="confirmNewPassword.set($any($event.target).value)"
-            />
+            <ar-password-field>
+              <input
+                class="ar-field__input"
+                type="password"
+                name="confirmNewPassword"
+                autocomplete="new-password"
+                [value]="confirmNewPassword()"
+                (input)="confirmNewPassword.set($any($event.target).value)"
+              />
+            </ar-password-field>
           </label>
 
           <button
@@ -278,18 +282,20 @@ export function looksLikeEmail(value: string): boolean {
           @if (!ssoEnforced()) {
             <div class="lg__field">
               <label for="login-password">{{ i18n.t('Password') }}</label>
-              <input
-                class="ar-field__input"
-                id="login-password"
-                type="password"
-                name="password"
-                autocomplete="current-password"
-                required
-                [attr.aria-invalid]="passwordMissing() ? 'true' : null"
-                [attr.aria-describedby]="passwordMissing() ? 'login-password-error' : null"
-                [value]="password()"
-                (input)="password.set($any($event.target).value)"
-              />
+              <ar-password-field>
+                <input
+                  class="ar-field__input"
+                  id="login-password"
+                  type="password"
+                  name="password"
+                  autocomplete="current-password"
+                  required
+                  [attr.aria-invalid]="passwordMissing() ? 'true' : null"
+                  [attr.aria-describedby]="passwordMissing() ? 'login-password-error' : null"
+                  [value]="password()"
+                  (input)="password.set($any($event.target).value)"
+                />
+              </ar-password-field>
               @if (passwordMissing()) {
                 <p class="lg__field-error" id="login-password-error">
                   {{ i18n.t('Enter your password.') }}

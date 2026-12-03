@@ -7,7 +7,7 @@ import {
   EmailSyncResultDto,
 } from '../../proxy/email/email-channel.service';
 import { EmailOAuthProvider, EmailOAuthService } from '../../proxy/email/email-oauth.service';
-import { ArBanner, ArButton, ArState } from '../../ui';
+import { ArBanner, ArButton, ArPasswordField, ArState } from '../../ui';
 import { ArSelect } from '../../ui/select';
 import { ConfirmService } from '../../core/ui/confirm.service';
 
@@ -20,7 +20,7 @@ type Route = 'shared' | 'own';
  */
 @Component({
   selector: 'ar-email-sending',
-  imports: [ArTopbar, ArBanner, ArButton, ArSelect, ArState],
+  imports: [ArTopbar, ArBanner, ArButton, ArPasswordField, ArSelect, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './email-sending.html',
   styleUrl: './email-sending.scss',

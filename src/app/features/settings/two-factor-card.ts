@@ -6,7 +6,7 @@ import { settled } from '../../core/util/resource';
 import { ToastService } from '../../core/ui/toast.service';
 import { TwoFactorService } from '../../proxy/identity/two-factor.service';
 import type { AuthenticatorSetupDto, TwoFactorStatusDto } from '../../proxy/identity/models';
-import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '../../ui';
+import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArPasswordField } from '../../ui';
 import { ArQrCode } from '../../ui/qr-code';
 
 type Dialog = 'setup' | 'codes' | 'regenerate' | 'disable' | null;
@@ -23,7 +23,7 @@ const LOW_RECOVERY_CODES = 3;
  */
 @Component({
   selector: 'ar-two-factor-card',
-  imports: [ArCard, ArButton, ArChip, ArBanner, ArDialog, ArQrCode],
+  imports: [ArCard, ArButton, ArChip, ArBanner, ArDialog, ArPasswordField, ArQrCode],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-card heading="Two-step verification">
@@ -203,15 +203,17 @@ const LOW_RECOVERY_CODES = 3;
         @if (status().hasPassword) {
           <label class="fld">
             <span class="fld__k">Your password</span>
-            <input
-              required
-              class="ar-field__input"
-              type="password"
-              autocomplete="current-password"
-              data-autofocus
-              [value]="password()"
-              (input)="password.set($any($event.target).value)"
-            />
+            <ar-password-field>
+              <input
+                required
+                class="ar-field__input"
+                type="password"
+                autocomplete="current-password"
+                data-autofocus
+                [value]="password()"
+                (input)="password.set($any($event.target).value)"
+              />
+            </ar-password-field>
           </label>
         } @else {
           <label class="fld">

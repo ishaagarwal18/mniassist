@@ -152,7 +152,7 @@ export class HostWorkspaceService {
       {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        url: `/api/auto-reach/host-workspace/${id}/create-database`,
+        url: `/api/auto-reach/host-workspace/${id}/database`,
         body: input,
       },
       { apiName: this.apiName, ...config },

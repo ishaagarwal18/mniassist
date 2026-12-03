@@ -6,7 +6,7 @@ import { PermissionDirective } from '@abp/ng.core';
 import { readApiError } from '../../core/util/api-error';
 import { IdentityRoleDto, IdentityUserDto, IdentityUserService } from '../../proxy/identity';
 import { ArTopbar } from '../../layout/topbar';
-import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '../../ui';
+import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArPasswordField } from '../../ui';
 import { ArGrid } from '../../ui/grid';
 import { ConfirmService } from '../../core/ui/confirm.service';
 import { ArUserSecurityDialog } from './user-security-dialog';
@@ -30,6 +30,7 @@ interface Row extends IdentityUserDto {
     ArChip,
     ArBanner,
     ArDialog,
+    ArPasswordField,
     ArGrid,
     GridModule,
     ArUserSecurityDialog,
@@ -235,14 +236,16 @@ interface Row extends IdentityUserDto {
         @if (mode === 'create') {
           <label class="fld">
             <span class="fld__k">Password</span>
-            <input
-              required
-              minlength="6"
-              class="ar-field__input"
-              type="password"
-              [value]="fPassword()"
-              (input)="fPassword.set($any($event.target).value)"
-            />
+            <ar-password-field>
+              <input
+                required
+                minlength="6"
+                class="ar-field__input"
+                type="password"
+                [value]="fPassword()"
+                (input)="fPassword.set($any($event.target).value)"
+              />
+            </ar-password-field>
           </label>
         }
         <div class="chk-row">

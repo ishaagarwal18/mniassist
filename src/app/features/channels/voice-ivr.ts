@@ -29,7 +29,7 @@ import {
   IvrSimulationStepDto,
 } from '../../proxy/voice';
 import { ArTopbar } from '../../layout/topbar';
-import { ArButton, ArChip, ArDialog, ArIcon, ArTabs, ArState } from '../../ui';
+import { ArButton, ArChip, ArDialog, ArIcon, ArPasswordField, ArTabs, ArState } from '../../ui';
 import { buildMenuTree, setupStatus, VoiceIvrTab } from './voice-ivr.logic';
 import { ArSelect } from '../../ui/select';
 import { ChipTone } from '../../ui/chip';
@@ -88,6 +88,7 @@ const STATE_TONE: Record<ChannelState, ChipTone> = {
     ArChip,
     ArDialog,
     ArIcon,
+    ArPasswordField,
     ArTabs,
     ArSelect,
     RouterLink,

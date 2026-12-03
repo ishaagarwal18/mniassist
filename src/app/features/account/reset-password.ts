@@ -3,7 +3,7 @@ import { Location } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AccountRecoveryService } from '../../proxy/identity/account-recovery.service';
-import { ArButton } from '../../ui';
+import { ArButton, ArPasswordField } from '../../ui';
 
 type State = 'opening' | 'invalid' | 'ready' | 'done';
 
@@ -15,7 +15,7 @@ type State = 'opening' | 'invalid' | 'ready' | 'done';
  */
 @Component({
   selector: 'ar-reset-password',
-  imports: [ArButton, RouterLink],
+  imports: [ArButton, ArPasswordField, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './recovery.scss',
   template: `
@@ -60,25 +60,29 @@ type State = 'opening' | 'invalid' | 'ready' | 'done';
 
             <label class="rc__field">
               <span>New password</span>
-              <input
-                class="ar-field__input"
-                type="password"
-                name="password"
-                autocomplete="new-password"
-                [value]="password()"
-                (input)="password.set($any($event.target).value)"
-              />
+              <ar-password-field>
+                <input
+                  class="ar-field__input"
+                  type="password"
+                  name="password"
+                  autocomplete="new-password"
+                  [value]="password()"
+                  (input)="password.set($any($event.target).value)"
+                />
+              </ar-password-field>
             </label>
             <label class="rc__field">
               <span>Confirm new password</span>
-              <input
-                class="ar-field__input"
-                type="password"
-                name="confirm"
-                autocomplete="new-password"
-                [value]="confirm()"
-                (input)="confirm.set($any($event.target).value)"
-              />
+              <ar-password-field>
+                <input
+                  class="ar-field__input"
+                  type="password"
+                  name="confirm"
+                  autocomplete="new-password"
+                  [value]="confirm()"
+                  (input)="confirm.set($any($event.target).value)"
+                />
+              </ar-password-field>
             </label>
             @if (confirm() && !matches()) {
               <p class="rc__error">The two passwords don't match.</p>

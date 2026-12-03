@@ -15,7 +15,7 @@ import { ConfirmService } from '../../core/ui/confirm.service';
 import { ToastService } from '../../core/ui/toast.service';
 import { UserSecurityAdminService } from '../../proxy/identity/user-security-admin.service';
 import type { UserSecurityStatusDto } from '../../proxy/identity/models';
-import { ArBanner, ArButton, ArChip, ArDialog, ArState } from '../../ui';
+import { ArBanner, ArButton, ArChip, ArDialog, ArPasswordField, ArState } from '../../ui';
 
 /** Fifty years ahead reads as "until someone unlocks it". */
 const FOREVER_MS = 50 * 365 * 24 * 3_600_000;
@@ -27,7 +27,7 @@ const FOREVER_MS = 50 * 365 * 24 * 3_600_000;
  */
 @Component({
   selector: 'ar-user-security-dialog',
-  imports: [ArDialog, ArButton, ArChip, ArBanner, DatePipe, ArState],
+  imports: [ArDialog, ArButton, ArChip, ArBanner, ArPasswordField, DatePipe, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-dialog
@@ -99,13 +99,15 @@ const FOREVER_MS = 50 * 365 * 24 * 3_600_000;
         <div class="us__row">
           <label class="fld">
             <span class="fld__k">New password</span>
-            <input
-              class="ar-field__input"
-              type="password"
-              autocomplete="new-password"
-              [value]="newPassword()"
-              (input)="newPassword.set($any($event.target).value)"
-            />
+            <ar-password-field>
+              <input
+                class="ar-field__input"
+                type="password"
+                autocomplete="new-password"
+                [value]="newPassword()"
+                (input)="newPassword.set($any($event.target).value)"
+              />
+            </ar-password-field>
           </label>
           <button
             ar-button

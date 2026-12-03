@@ -35,6 +35,7 @@ import {
   ArDialog,
   ArTabs,
   ArDateInput,
+  ArPasswordField,
   ArSelect,
   ArState,
 } from '../../ui';
@@ -76,6 +77,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     ArGrid,
     GridModule,
     ArDateInput,
+    ArPasswordField,
     ArSelect,
     ArState,
   ],
@@ -514,23 +516,27 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
                   <div class="wm__pw">
                     <label class="fld">
                       <span class="fld__k">New password for {{ u.name || u.userName }}</span>
-                      <input
-                        class="ar-field__input"
-                        type="password"
-                        autocomplete="new-password"
-                        [value]="pwNew()"
-                        (input)="pwNew.set($any($event.target).value)"
-                      />
+                      <ar-password-field>
+                        <input
+                          class="ar-field__input"
+                          type="password"
+                          autocomplete="new-password"
+                          [value]="pwNew()"
+                          (input)="pwNew.set($any($event.target).value)"
+                        />
+                      </ar-password-field>
                     </label>
                     <label class="fld">
                       <span class="fld__k">Type it again</span>
-                      <input
-                        class="ar-field__input"
-                        type="password"
-                        autocomplete="new-password"
-                        [value]="pwAgain()"
-                        (input)="pwAgain.set($any($event.target).value)"
-                      />
+                      <ar-password-field>
+                        <input
+                          class="ar-field__input"
+                          type="password"
+                          autocomplete="new-password"
+                          [value]="pwAgain()"
+                          (input)="pwAgain.set($any($event.target).value)"
+                        />
+                      </ar-password-field>
                     </label>
                     <label class="wm__check">
                       <input

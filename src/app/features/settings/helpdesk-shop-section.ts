@@ -6,7 +6,7 @@ import { IntegrationKind } from '../../proxy/integrations/integration-kind.enum'
 import { IntegrationService } from '../../proxy/integrations/integration.service';
 import { IntegrationState } from '../../proxy/integrations/integration-state.enum';
 import { IntegrationConnectionDto } from '../../proxy/integrations/models';
-import { ArButton } from '../../ui/button';
+import { ArButton, ArPasswordField } from '../../ui';
 import { FieldErrors, hasErrors, helpdeskShopErrors, hostOf } from './connector-validation';
 
 type HelpdeskShopKind =
@@ -49,7 +49,7 @@ interface ConnectionForm {
  */
 @Component({
   selector: 'ar-helpdesk-shop-section',
-  imports: [FormsModule, ArButton],
+  imports: [FormsModule, ArButton, ArPasswordField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="hs" aria-labelledby="hs-h">
@@ -134,17 +134,19 @@ interface ConnectionForm {
           }
           <label class="ar-field"
             ><span class="ar-field__label">{{ kindOf(f.kind).credential }}</span>
-            <input
-              class="ar-field__input"
-              type="password"
-              name="credential"
-              autocomplete="off"
-              [placeholder]="f.id ? 'Saved; leave blank to keep' : ''"
-              [class.ar-invalid]="!!errors()['credential']"
-              [attr.aria-invalid]="!!errors()['credential']"
-              [(ngModel)]="f.credential"
-              [disabled]="busy()"
-            />
+            <ar-password-field>
+              <input
+                class="ar-field__input"
+                type="password"
+                name="credential"
+                autocomplete="off"
+                [placeholder]="f.id ? 'Saved; leave blank to keep' : ''"
+                [class.ar-invalid]="!!errors()['credential']"
+                [attr.aria-invalid]="!!errors()['credential']"
+                [(ngModel)]="f.credential"
+                [disabled]="busy()"
+              />
+            </ar-password-field>
             @if (errors()['credential']; as e) {
               <small class="ar-field__error">{{ e }}</small>
             }

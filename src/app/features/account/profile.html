@@ -94,33 +94,39 @@
 
           <label class="pf__field">
             <span>Current password</span>
-            <input
-              class="ar-field__input"
-              type="password"
-              autocomplete="current-password"
-              [value]="currentPassword()"
-              (input)="currentPassword.set($any($event.target).value)"
-            />
+            <ar-password-field>
+              <input
+                class="ar-field__input"
+                type="password"
+                autocomplete="current-password"
+                [value]="currentPassword()"
+                (input)="currentPassword.set($any($event.target).value)"
+              />
+            </ar-password-field>
           </label>
           <label class="pf__field">
             <span>New password</span>
-            <input
-              class="ar-field__input"
-              type="password"
-              autocomplete="new-password"
-              [value]="newPassword()"
-              (input)="newPassword.set($any($event.target).value)"
-            />
+            <ar-password-field>
+              <input
+                class="ar-field__input"
+                type="password"
+                autocomplete="new-password"
+                [value]="newPassword()"
+                (input)="newPassword.set($any($event.target).value)"
+              />
+            </ar-password-field>
           </label>
           <label class="pf__field">
             <span>Confirm new password</span>
-            <input
-              class="ar-field__input"
-              type="password"
-              autocomplete="new-password"
-              [value]="confirmPassword()"
-              (input)="confirmPassword.set($any($event.target).value)"
-            />
+            <ar-password-field>
+              <input
+                class="ar-field__input"
+                type="password"
+                autocomplete="new-password"
+                [value]="confirmPassword()"
+                (input)="confirmPassword.set($any($event.target).value)"
+              />
+            </ar-password-field>
           </label>
           @if (newPassword() && confirmPassword() && newPassword() !== confirmPassword()) {
             <p class="pf__mismatch">The new passwords do not match.</p>

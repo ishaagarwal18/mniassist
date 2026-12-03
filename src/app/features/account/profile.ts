@@ -5,7 +5,7 @@ import { CurrentUserService } from '../../core/services/current-user.service';
 import { readApiError } from '../../core/util/api-error';
 import { ArTopbar } from '../../layout/topbar';
 import { ArThemeToggle } from '../../layout/theme-toggle';
-import { ArBanner, ArButton, ArCard, ArState } from '../../ui';
+import { ArBanner, ArButton, ArCard, ArPasswordField, ArState } from '../../ui';
 import { ArEmailConfirmationBanner } from './email-confirmation-banner';
 import { ArGoogleCalendarCard } from './google-calendar-card';
 import { ArProfilePictureCard } from './profile-picture-card';
@@ -28,6 +28,7 @@ import { ArCallingNumberCard } from './calling-number-card';
     ArProfilePictureCard,
     ArCallingNumberCard,
     ArMyTeamsCard,
+    ArPasswordField,
     ArState,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,

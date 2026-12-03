@@ -18,6 +18,7 @@ import {
 } from '../../proxy/payments/payment.service';
 import { ArButton } from '../../ui/button';
 import { ArChip, ChipTone } from '../../ui/chip';
+import { ArPasswordField } from '../../ui/password-field';
 import { ArTabs } from '../../ui/tabs';
 import { ArGrid } from '../../ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
@@ -70,7 +71,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
  */
 @Component({
   selector: 'ar-payment-gateways',
-  imports: [FormsModule, ArTopbar, ArButton, ArChip, ArTabs, ArGrid, GridModule],
+  imports: [FormsModule, ArTopbar, ArButton, ArChip, ArPasswordField, ArTabs, ArGrid, GridModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -168,15 +169,17 @@ const SECRET_LABEL: Record<SecretField, string> = {
                 </label>
                 <label class="ar-field">
                   <span>Key secret</span>
-                  <input
-                    class="ar-field__input"
-                    type="password"
-                    name="rzpTestKeySecret"
-                    autocomplete="new-password"
-                    [placeholder]="secretPlaceholder(c.razorpay.testKeySecretSource)"
-                    [(ngModel)]="rzp.testKeySecret"
-                    [disabled]="busy()"
-                  />
+                  <ar-password-field>
+                    <input
+                      class="ar-field__input"
+                      type="password"
+                      name="rzpTestKeySecret"
+                      autocomplete="new-password"
+                      [placeholder]="secretPlaceholder(c.razorpay.testKeySecretSource)"
+                      [(ngModel)]="rzp.testKeySecret"
+                      [disabled]="busy()"
+                    />
+                  </ar-password-field>
                   <small>{{ sourceText(c.razorpay.testKeySecretSource, 'key secret') }}</small>
                 </label>
                 @if (c.razorpay.testKeySecretSource === 'saved') {
@@ -194,15 +197,17 @@ const SECRET_LABEL: Record<SecretField, string> = {
                 }
                 <label class="ar-field">
                   <span>Webhook secret</span>
-                  <input
-                    class="ar-field__input"
-                    type="password"
-                    name="rzpTestWebhookSecret"
-                    autocomplete="new-password"
-                    [placeholder]="secretPlaceholder(c.razorpay.testWebhookSecretSource)"
-                    [(ngModel)]="rzp.testWebhookSecret"
-                    [disabled]="busy()"
-                  />
+                  <ar-password-field>
+                    <input
+                      class="ar-field__input"
+                      type="password"
+                      name="rzpTestWebhookSecret"
+                      autocomplete="new-password"
+                      [placeholder]="secretPlaceholder(c.razorpay.testWebhookSecretSource)"
+                      [(ngModel)]="rzp.testWebhookSecret"
+                      [disabled]="busy()"
+                    />
+                  </ar-password-field>
                   <small>{{
                     sourceText(c.razorpay.testWebhookSecretSource, 'webhook secret')
                   }}</small>
@@ -239,15 +244,17 @@ const SECRET_LABEL: Record<SecretField, string> = {
                 </label>
                 <label class="ar-field">
                   <span>Key secret</span>
-                  <input
-                    class="ar-field__input"
-                    type="password"
-                    name="rzpKeySecret"
-                    autocomplete="new-password"
-                    [placeholder]="secretPlaceholder(c.razorpay.keySecretSource)"
-                    [(ngModel)]="rzp.keySecret"
-                    [disabled]="busy()"
-                  />
+                  <ar-password-field>
+                    <input
+                      class="ar-field__input"
+                      type="password"
+                      name="rzpKeySecret"
+                      autocomplete="new-password"
+                      [placeholder]="secretPlaceholder(c.razorpay.keySecretSource)"
+                      [(ngModel)]="rzp.keySecret"
+                      [disabled]="busy()"
+                    />
+                  </ar-password-field>
                   <small>{{ sourceText(c.razorpay.keySecretSource, 'key secret') }}</small>
                 </label>
                 @if (c.razorpay.keySecretSource === 'saved') {
@@ -265,15 +272,17 @@ const SECRET_LABEL: Record<SecretField, string> = {
                 }
                 <label class="ar-field">
                   <span>Webhook secret</span>
-                  <input
-                    class="ar-field__input"
-                    type="password"
-                    name="rzpWebhookSecret"
-                    autocomplete="new-password"
-                    [placeholder]="secretPlaceholder(c.razorpay.webhookSecretSource)"
-                    [(ngModel)]="rzp.webhookSecret"
-                    [disabled]="busy()"
-                  />
+                  <ar-password-field>
+                    <input
+                      class="ar-field__input"
+                      type="password"
+                      name="rzpWebhookSecret"
+                      autocomplete="new-password"
+                      [placeholder]="secretPlaceholder(c.razorpay.webhookSecretSource)"
+                      [(ngModel)]="rzp.webhookSecret"
+                      [disabled]="busy()"
+                    />
+                  </ar-password-field>
                   <small>{{ sourceText(c.razorpay.webhookSecretSource, 'webhook secret') }}</small>
                 </label>
                 @if (c.razorpay.webhookSecretSource === 'saved') {
@@ -392,15 +401,17 @@ const SECRET_LABEL: Record<SecretField, string> = {
               </label>
               <label class="ar-field">
                 <span>Merchant salt</span>
-                <input
-                  class="ar-field__input"
-                  type="password"
-                  name="payuSalt"
-                  autocomplete="new-password"
-                  [placeholder]="secretPlaceholder(c.payU.merchantSaltSource)"
-                  [(ngModel)]="payu.merchantSalt"
-                  [disabled]="busy()"
-                />
+                <ar-password-field>
+                  <input
+                    class="ar-field__input"
+                    type="password"
+                    name="payuSalt"
+                    autocomplete="new-password"
+                    [placeholder]="secretPlaceholder(c.payU.merchantSaltSource)"
+                    [(ngModel)]="payu.merchantSalt"
+                    [disabled]="busy()"
+                  />
+                </ar-password-field>
                 <small>{{ sourceText(c.payU.merchantSaltSource, 'merchant salt') }}</small>
               </label>
               @if (c.payU.merchantSaltSource === 'saved') {

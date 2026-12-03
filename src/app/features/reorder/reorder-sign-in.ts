@@ -8,6 +8,7 @@ import {
 } from '../../proxy/reorder/reorder-public.service';
 import { apiMessage } from '../signing/signing-logic';
 import { sessionKeyFor, writeSession } from './reorder-logic';
+import { ArPasswordField } from '../../ui';
 import { ArState } from '../../ui/state';
 
 type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
@@ -18,7 +19,7 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
  */
 @Component({
   selector: 'ar-reorder-sign-in',
-  imports: [ArState],
+  imports: [ArState, ArPasswordField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="si">
@@ -55,13 +56,15 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
                 (input)="phone.set($any($event.target).value)"
               />
               <label for="si-password">Password</label>
-              <input
-                id="si-password"
-                type="password"
-                autocomplete="current-password"
-                [value]="password()"
-                (input)="password.set($any($event.target).value)"
-              />
+              <ar-password-field>
+                <input
+                  id="si-password"
+                  type="password"
+                  autocomplete="current-password"
+                  [value]="password()"
+                  (input)="password.set($any($event.target).value)"
+                />
+              </ar-password-field>
               @if (problem(); as p) {
                 <p class="si__bad" role="alert">{{ p }}</p>
               }
@@ -117,13 +120,15 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
                   >New password
                   <span class="si__soft">(8 or more characters, a letter and a number)</span></label
                 >
-                <input
-                  id="si-new"
-                  type="password"
-                  autocomplete="new-password"
-                  [value]="password()"
-                  (input)="password.set($any($event.target).value)"
-                />
+                <ar-password-field>
+                  <input
+                    id="si-new"
+                    type="password"
+                    autocomplete="new-password"
+                    [value]="password()"
+                    (input)="password.set($any($event.target).value)"
+                  />
+                </ar-password-field>
                 @if (problem(); as p) {
                   <p class="si__bad" role="alert">{{ p }}</p>
                 }

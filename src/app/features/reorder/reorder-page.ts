@@ -23,6 +23,7 @@ import {
   writeSession,
 } from './reorder-logic';
 import { deliveryLabel } from './shipping-logic';
+import { ArPasswordField } from '../../ui';
 
 type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
 
@@ -309,13 +310,15 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
                   >Password
                   <span class="rp__soft">(8 or more characters, a letter and a number)</span></label
                 >
-                <input
-                  id="rp-newpass"
-                  type="password"
-                  autocomplete="new-password"
-                  [value]="newPassword()"
-                  (input)="newPassword.set($any($event.target).value)"
-                />
+                <ar-password-field>
+                  <input
+                    id="rp-newpass"
+                    type="password"
+                    autocomplete="new-password"
+                    [value]="newPassword()"
+                    (input)="newPassword.set($any($event.target).value)"
+                  />
+                </ar-password-field>
                 <div class="rp__actions">
                   <button
                     type="button"
@@ -734,7 +737,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       }
     }
   `,
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, ArPasswordField],
 })
 export class ArReorderPage {
   private readonly api = inject(ReorderPublicService);

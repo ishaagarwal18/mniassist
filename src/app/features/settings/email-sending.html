@@ -149,13 +149,15 @@
                 <span class="ar-field__opt">(saved — leave blank to keep it)</span>
               }
             </span>
-            <input
-              class="ar-field__input"
-              type="password"
-              autocomplete="new-password"
-              [value]="password()"
-              (input)="password.set($any($event.target).value)"
-            />
+            <ar-password-field>
+              <input
+                class="ar-field__input"
+                type="password"
+                autocomplete="new-password"
+                [value]="password()"
+                (input)="password.set($any($event.target).value)"
+              />
+            </ar-password-field>
           </label>
         </div>
         <p class="es__hint">
@@ -361,13 +363,15 @@
                 <span class="ar-field__opt">(saved — leave blank to keep it)</span>
               }
             </span>
-            <input
-              class="ar-field__input"
-              type="password"
-              autocomplete="new-password"
-              [value]="imapPassword()"
-              (input)="imapPassword.set($any($event.target).value)"
-            />
+            <ar-password-field>
+              <input
+                class="ar-field__input"
+                type="password"
+                autocomplete="new-password"
+                [value]="imapPassword()"
+                (input)="imapPassword.set($any($event.target).value)"
+              />
+            </ar-password-field>
           </label>
           <label class="ar-field">
             <span class="ar-field__label"
