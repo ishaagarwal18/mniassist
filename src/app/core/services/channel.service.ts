@@ -28,7 +28,10 @@ export class ChannelService {
   );
 
   private readonly channelsResource = rxResource({
-    params: () => (this.user.isAuthenticated() ? { health: this.canViewHealth() } : undefined),
+    params: () =>
+      this.user.isAuthenticated()
+        ? { tenantId: this.user.tenantId(), health: this.canViewHealth() }
+        : undefined,
     stream: ({ params }) =>
       forkJoin({
         list: this.api.getList({ skipCount: 0, maxResultCount: 50 }),

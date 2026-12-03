@@ -1,5 +1,5 @@
 import { Injectable, effect, inject, signal } from '@angular/core';
-import { catchError, of } from 'rxjs';
+import { catchError, firstValueFrom, of } from 'rxjs';
 import { BillingService, PlanUsageDto, SubscriptionPlan } from '../../proxy/billing';
 import { CurrentUserService } from './current-user.service';
 
@@ -81,19 +81,24 @@ export class PlanService {
   );
 
   readonly loading = signal<boolean>(false);
+  private requestVersion = 0;
 
   constructor() {
     // Refresh plan usage whenever the user or tenant changes
     effect(() => {
       const isAuth = this.account.isAuthenticated();
       const isHostAdmin = this.account.isHostAdmin();
+      this.account.tenantId();
+      const version = ++this.requestVersion;
 
       if (isAuth) {
         if (isHostAdmin) {
           this.setHostPlan();
         } else {
-          void this.refresh();
+          void this.refresh(version);
         }
+      } else {
+        this.resetPlan();
       }
     });
   }
@@ -104,37 +109,48 @@ export class PlanService {
     this.features.set(new Set(all.map((f) => f.toLowerCase())));
   }
 
+  private resetPlan(): void {
+    this.plan.set(SubscriptionPlan.Starter);
+    this.features.set(new Set());
+    this.loading.set(false);
+  }
+
   /** Reloads plan limits and unlocked features from the server */
-  async refresh(): Promise<void> {
+  async refresh(version = ++this.requestVersion): Promise<void> {
     if (this.account.isHostAdmin()) {
       this.setHostPlan();
       return;
     }
 
+    if (!this.account.isAuthenticated()) {
+      this.resetPlan();
+      return;
+    }
+
     this.loading.set(true);
     try {
-      this.billingApi
-        .getPlanUsage()
-        .pipe(
-          catchError((err) => {
-            console.warn('[PlanService] Failed to load plan usage, falling back to Starter:', err);
-            return of({
-              plan: SubscriptionPlan.Starter,
-              features: [],
-            } as PlanUsageDto);
-          }),
-        )
-        .subscribe((usage) => {
-          const resolvedPlan: SubscriptionPlan =
-            (usage.plan as SubscriptionPlan) ?? SubscriptionPlan.Starter;
-          this.plan.set(resolvedPlan);
-
-          const featureList = usage.features ?? DEFAULT_PLAN_FEATURES[resolvedPlan] ?? [];
-          this.features.set(new Set(featureList.map((f) => f.toLowerCase())));
-          this.loading.set(false);
-        });
+      const usage = await firstValueFrom(
+        this.billingApi
+          .getPlanUsage()
+          .pipe(
+            catchError((err) => {
+              console.warn(
+                '[PlanService] Failed to load plan usage, falling back to Starter:',
+                err,
+              );
+              return of({ plan: SubscriptionPlan.Starter, features: [] } as PlanUsageDto);
+            }),
+          ),
+      );
+      if (version !== this.requestVersion || !this.account.isAuthenticated()) return;
+      const resolvedPlan = (usage.plan as SubscriptionPlan) ?? SubscriptionPlan.Starter;
+      this.plan.set(resolvedPlan);
+      const featureList = usage.features ?? DEFAULT_PLAN_FEATURES[resolvedPlan] ?? [];
+      this.features.set(new Set(featureList.map((f) => f.toLowerCase())));
     } catch {
-      this.loading.set(false);
+      // Keep the existing plan if an explicitly requested refresh fails.
+    } finally {
+      if (version === this.requestVersion) this.loading.set(false);
     }
   }
 

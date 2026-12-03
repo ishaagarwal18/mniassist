@@ -3,6 +3,7 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { AnalyticsService as AnalyticsApi, DashboardDto } from '../../proxy/analytics';
 import { ChannelHealthDto, QualityRating } from '../../proxy/channels';
 import { settled } from '../util/resource';
+import { CurrentUserService } from './current-user.service';
 
 /** A client-side "needs you today" item derived from the dashboard snapshot. */
 export interface ActionItem {
@@ -87,9 +88,13 @@ function normalise(dto: DashboardDto | undefined): Dashboard {
 @Injectable({ providedIn: 'root' })
 export class DashboardStore {
   private readonly api = inject(AnalyticsApi);
+  private readonly account = inject(CurrentUserService);
 
   private readonly resource = rxResource({
-    params: () => ({}),
+    params: () => ({
+      tenantId: this.account.tenantId(),
+      authenticated: this.account.isAuthenticated(),
+    }),
     stream: () => this.api.getDashboard(),
     defaultValue: undefined as DashboardDto | undefined,
   });

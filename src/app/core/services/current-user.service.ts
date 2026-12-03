@@ -1,4 +1,5 @@
-import { Injectable, Injector, computed, inject, signal } from '@angular/core';
+import { DOCUMENT } from '@angular/common';
+import { Injectable, Injector, computed, effect, inject, signal } from '@angular/core';
 import { HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
@@ -38,6 +39,7 @@ import { ToastService } from '../ui/toast.service';
 import { LanguageService } from '../i18n/language.service';
 /** The page a session ended on, to return to after signing in again. */
 const RETURN_URL_KEY = 'ar.returnUrl';
+const APP_CONTEXT_KEY = 'ar.appContext';
 
 /** The shape the whole app reads for "who is signed in". */
 export interface CurrentUser {
@@ -66,6 +68,7 @@ export class CurrentUserService {
   private readonly tenants = inject(AbpTenantService);
   private readonly session = inject(SessionStateService);
   private readonly injector = inject(Injector);
+  private readonly document = inject(DOCUMENT);
 
   /** Multi-tenancy is on — the login form offers a workspace field. */
   readonly tenancyEnabled = true;
@@ -97,6 +100,12 @@ export class CurrentUserService {
 
   private readonly configTenant = toSignal(this.config.getOne$('currentTenant'), {
     initialValue: undefined,
+  });
+
+  /** Reactive tenant identity for tenant-scoped stores and request resources. */
+  readonly tenantId = computed(() => {
+    const t = (this.configTenant() ?? {}) as { id?: string; isAvailable?: boolean };
+    return t.isAvailable ? (t.id ?? null) : null;
   });
 
   /** Invalidates menu checks when grants change without an identity or plan change. */
@@ -132,6 +141,26 @@ export class CurrentUserService {
   readonly isAuthenticated = computed(() => this.user().isAuthenticated);
 
   constructor() {
+    // A same-tab account or workspace switch can leave root-provided resources and
+    // stores alive. Persist the new scope before reloading so this happens only once.
+    effect(() => {
+      if (!this.isAuthenticated() || this.configTenant() === undefined) return;
+      const context = JSON.stringify({
+        userId: this.id(),
+        tenantId: this.tenantId(),
+        host: this.isHost(),
+      });
+      const win = this.document.defaultView;
+      if (!win) return;
+      try {
+        const previous = win.sessionStorage.getItem(APP_CONTEXT_KEY);
+        win.sessionStorage.setItem(APP_CONTEXT_KEY, context);
+        if (previous && previous !== context) win.location.reload();
+      } catch {
+        // Storage may be blocked. Tenant-aware resources still reload where configured.
+      }
+    });
+
     // ABP ends a sign-in by itself when the token expires and cannot be refreshed, or the
     // auth server refuses it: it clears the stored tokens and reloads the app state, but
     // leaves the page up. Treat that like any other ended session and go to sign-in.

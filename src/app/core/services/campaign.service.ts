@@ -13,6 +13,7 @@ import {
 } from '../../proxy/campaigns';
 import { ChannelKind } from '../../proxy/channels/channel-kind.enum';
 import { settled } from '../util/resource';
+import { CurrentUserService } from './current-user.service';
 
 export type CState =
   'draft' | 'scheduled' | 'running' | 'paused' | 'completed' | 'cancelled' | 'suspended';
@@ -177,10 +178,15 @@ function toReport(r: CampaignReportDto): Report {
 @Injectable({ providedIn: 'root' })
 export class CampaignStore {
   private readonly api = inject(CampaignApi);
+  private readonly account = inject(CurrentUserService);
   private readonly tick = signal(0);
 
   private readonly resource = rxResource({
-    params: () => ({ tick: this.tick() }),
+    params: () => ({
+      tick: this.tick(),
+      tenantId: this.account.tenantId(),
+      authenticated: this.account.isAuthenticated(),
+    }),
     stream: () =>
       this.api
         .getList({ skipCount: 0, maxResultCount: 100 })
