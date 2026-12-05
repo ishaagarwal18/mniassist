@@ -10,7 +10,7 @@ import {
   VerificationCodeMethod,
 } from '../../proxy/channels';
 import { ArTopbar } from '../../layout/topbar';
-import { ArButton, ArChip } from '../../ui';
+import { ArButton, ArChip, ArPasswordField } from '../../ui';
 import { ArSelect } from '../../ui/select';
 
 /**
@@ -21,7 +21,7 @@ import { ArSelect } from '../../ui/select';
  */
 @Component({
   selector: 'ar-migrate-number',
-  imports: [ArTopbar, ArButton, ArChip, ArSelect],
+  imports: [ArTopbar, ArButton, ArChip, ArSelect, ArPasswordField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './migrate-number.html',
   styleUrl: './migrate-number.scss',
@@ -43,6 +43,7 @@ export class ArMigrateNumber {
   protected readonly cc = signal('91');
   protected readonly phone = signal('');
   protected readonly waba = signal('');
+  protected readonly token = signal('');
   protected readonly source = signal(NumberMigrationSource.WhatsAppBusinessApp);
   protected readonly provider = signal('');
   protected readonly acknowledged = signal(false);
@@ -108,9 +109,11 @@ export class ArMigrateNumber {
           source: this.source(),
           providerName: this.fromProvider() ? this.provider().trim() : undefined,
           acknowledgeProviderCutover: this.fromProvider(),
+          accessToken: this.token().trim() || undefined,
         }),
       );
       this.acknowledged.set(false);
+      this.token.set('');
       this.tick.update((n) => n + 1);
     } catch (e: unknown) {
       this.error.set(e instanceof Error ? e.message : 'Could not start the migration.');

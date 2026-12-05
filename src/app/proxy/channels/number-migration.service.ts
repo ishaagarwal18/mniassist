@@ -45,6 +45,7 @@ export interface StartNumberMigrationInput {
   source?: NumberMigrationSource;
   providerName?: string;
   acknowledgeProviderCutover?: boolean;
+  accessToken?: string;
 }
 
 @Injectable({ providedIn: 'root' })

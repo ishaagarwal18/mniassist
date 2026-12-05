@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
 import { readApiError } from '../../core/util/api-error';
@@ -13,7 +14,7 @@ import { ArAuthShell } from '../account/auth-shell';
 
 @Component({
   selector: 'ar-api-customer-onboarding',
-  imports: [ArButton, ArCaptcha, ArAuthShell],
+  imports: [ArButton, ArCaptcha, ArAuthShell, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-auth-shell>
@@ -54,6 +55,15 @@ import { ArAuthShell } from '../account/auth-shell';
             </select>
           </label>
 
+          @if (numberSource() === NumberSource.OtherProvider || numberSource() === NumberSource.WhatsAppBusinessApp) {
+            <p class="api-onboard__note">
+              Already have an MNI Assist workspace? You can move the number yourself with
+              <a routerLink="/channels/migrate">Migrate a number</a> (you will be asked to sign in
+              first). It takes the number off {{ numberSource() === NumberSource.OtherProvider ? 'your current provider' : 'the WhatsApp Business app' }}
+              as soon as it completes, so use this request instead if you want us to plan the
+              cutover with you.
+            </p>
+          }
           @if (numberSource() === NumberSource.OtherProvider) {
             <label>Current provider<input class="ar-field__input" required maxlength="128" [value]="providerName()" (input)="providerName.set(value($event))" /></label>
           }
@@ -93,6 +103,8 @@ import { ArAuthShell } from '../account/auth-shell';
     .api-onboard__textarea { min-height: 88px; resize: vertical; }
     .api-onboard__consent { display: flex !important; grid-template-columns: auto 1fr; align-items: start; gap: 8px !important; font-weight: 400 !important; }
     .api-onboard__consent input { margin-top: 3px; }
+    .api-onboard__note { margin: 0; color: var(--ar-ink-600); font: 400 var(--ar-fs-sm)/1.55 var(--ar-font-sans); }
+    .api-onboard__note a { color: var(--ar-ink-900); text-decoration: underline; }
     .api-onboard__error { color: var(--ar-red-600); }
     .api-onboard__reference { padding: 12px; background: var(--ar-blue-100); border-radius: var(--ar-radius-inset); overflow-wrap: anywhere; }
   `,

@@ -25,6 +25,10 @@
 .mn__narrow {
   max-width: 200px;
 }
+.mn__hint {
+  font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
+  color: var(--ar-ink-700);
+}
 .mn__cc {
   max-width: 120px;
 }

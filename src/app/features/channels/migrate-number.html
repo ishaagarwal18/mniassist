@@ -166,6 +166,27 @@
           (input)="waba.set($any($event.target).value)"
         />
       </label>
+      <label class="ar-field">
+        <span class="ar-field__label"
+          >Access token
+          <span class="ar-field__opt"
+            >only if you have no number connected on this WABA yet</span
+          ></span
+        >
+        <ar-password-field>
+          <input
+            class="ar-field__input ar-mono"
+            type="password"
+            autocomplete="off"
+            [value]="token()"
+            (input)="token.set($any($event.target).value)"
+          />
+        </ar-password-field>
+        <small class="mn__hint">
+          A system-user token for the MNI Assist Meta app that can reach this WABA. It is checked
+          before anything starts, used only for this move, and not kept afterwards.
+        </small>
+      </label>
       <button
         ar-button
         variant="primary"

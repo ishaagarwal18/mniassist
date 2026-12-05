@@ -1379,25 +1379,47 @@ export const MESSAGING_TOPICS: Readonly<Record<string, HelpTopic>> = {
   'channels/migrate': {
     benefits: [
       'Keep your existing business number when moving to MNI Assist.',
+      'Move it from the WhatsApp Business app or from another provider (BSP).',
       'Use automation, campaigns and team inboxes on that number.',
       'A guided process, confirmed with you before anything starts.',
     ],
     steps: [
-      'Read Before you start. Chat history in the WhatsApp Business app does not carry over.',
-      'Tick to confirm you understand, enter the country code, number and WABA ID, then Start migration.',
+      'Choose Moving from: the WhatsApp Business app, or Another provider (BSP). For a provider, enter its name.',
+      'Read Before you start. From the app, chat history does not carry over. From a provider, the number stops working there once it moves, so ask them to turn off its two-step PIN first.',
+      'Tick to confirm, enter the country code, number and WABA ID, then Start migration. If you have no number on that WABA yet, paste an access token for it too.',
       'Choose SMS or Voice call for the code, then Request code.',
       'Enter the verification code and a 6-digit two-step PIN, then Verify & finish.',
+      'For a provider, History shows Old provider off once Meta confirms the number is connected here, or Awaiting Meta confirmation until then.',
     ],
     fields: [
       {
+        name: 'Moving from',
+        text: 'The WhatsApp Business app, or another provider (BSP) on the Cloud API.',
+      },
+      {
+        name: 'Current provider',
+        text: 'Only for another provider: who serves the number today. If Meta refuses the move, this is who to ask to turn off the number’s two-step PIN.',
+      },
+      {
         name: 'I understand the chat history will be lost',
-        text: 'Must be ticked to start. Broadcast lists and labels don’t move either, and the app can’t be used with the number afterwards.',
+        text: 'Must be ticked to start from the app. Broadcast lists and labels don’t move either, and the app can’t be used with the number afterwards.',
+      },
+      {
+        name: 'Two-step verification is off at the current provider',
+        text: 'Must be ticked to start from a provider. A number is served by one WhatsApp account at a time, so it stops working at the old provider once it moves. Templates and chat history stay with them.',
       },
       {
         name: 'Country code / Number',
         text: 'The number to move, without the country code in the number box.',
       },
-      { name: 'WABA ID', text: 'The WhatsApp Business Account the number is added to.' },
+      {
+        name: 'WABA ID',
+        text: 'The WhatsApp Business Account the number is added to.',
+      },
+      {
+        name: 'Access token',
+        text: 'Only needed if you have no number connected on this WABA yet. Paste a system-user token for the MNI Assist Meta app that can reach it. It is checked before anything starts, used only for this move, and deleted when the migration finishes or fails.',
+      },
       { name: 'Start migration', text: 'Begins the move.' },
       { name: 'Send code by', text: 'SMS or voice call for Meta’s verification code.' },
       {

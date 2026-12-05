@@ -1623,14 +1623,14 @@ const BASE_TOPICS: Readonly<Record<string, HelpTopic>> = {
   'channels/migrate': {
     benefits: [
       'Keep your existing business number when moving to MNI Assist.',
-      'Use automation, campaigns and team inboxes on that number.',
+      'Move it from the WhatsApp Business app or from another provider.',
       'A guided process, confirmed with you before anything starts.',
     ],
     steps: [
-      'Read Before you start. Chat history in the WhatsApp Business app does not carry over.',
-      'Tick to confirm you understand, then enter the country code and number.',
-      'Choose SMS or Voice call for the code, then enter the verification code.',
-      'Enter the two-step PIN (6 digits) if the number has one.',
+      'Choose Moving from: the WhatsApp Business app, or another provider. For a provider, enter its name.',
+      'Read Before you start and tick to confirm. From the app, chat history does not carry over. From a provider, the number stops working there once it moves, so ask them to turn off its two-step PIN first.',
+      'Enter the country code, number and WABA ID, then Start migration. If you have no number on that WABA yet, paste an access token for it too.',
+      'Choose SMS or Voice call for the code, then enter the verification code and a 6-digit two-step PIN.',
     ],
   },
   'channels/catalogue': {
