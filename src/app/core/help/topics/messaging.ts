@@ -1429,11 +1429,11 @@ export const MESSAGING_TOPICS: Readonly<Record<string, HelpTopic>> = {
       },
       {
         name: 'Templates that were with the old provider',
-        text: 'If the old provider owned the WhatsApp account, ask them for a template export (Meta’s JSON listing) and choose it here. Each template that can be represented becomes a draft; the rest are listed with the reason (image or video headers, named variables, carousels, Flow buttons and one-time-passcode templates are not supported yet). Submit drafts for review sends every draft on the number to Meta, which has to approve them on this account before they can be sent.',
+        text: 'If the old provider owned the WhatsApp account, ask them for a template export (Meta’s JSON listing) and choose it here. Each template that can be represented becomes a draft; the rest are listed with the reason (image or video headers, named variables, carousels, Flow buttons and one-tap or zero-tap passcode buttons are not supported yet). Submit drafts for review sends every draft on the number to Meta, which has to approve them on this account before they can be sent.',
       },
       {
         name: 'Templates panel',
-        text: 'Shows each template on the WhatsApp account with its Meta status and what happened to it: imported, already here, updated, or not imported with the reason (for example named variables, carousels, Flow buttons and one-time-passcode templates are not supported yet). Templates still with the old provider are not here and have to be created again and approved by Meta.',
+        text: 'Shows each template on the WhatsApp account with its Meta status and what happened to it: imported, already here, updated, or not imported with the reason (for example named variables, carousels, Flow buttons and one-tap or zero-tap passcode buttons are not supported yet). Templates still with the old provider are not here and have to be created again and approved by Meta.',
       },
       {
         name: 'History',

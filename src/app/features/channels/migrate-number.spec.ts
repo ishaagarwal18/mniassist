@@ -52,7 +52,7 @@ const report = {
       language: 'en',
       status: 'APPROVED',
       outcome: TemplateSyncOutcome.Skipped,
-      reason: 'Authentication (one-time passcode) templates are not supported yet.',
+      reason: 'A one tap one-time-passcode button is not supported (only copy code).',
     },
     { name: 'welcome', language: 'hi', status: 'PENDING', outcome: TemplateSyncOutcome.Adopted },
   ],
@@ -139,7 +139,7 @@ describe('Migrate a number: templates panel', () => {
     expect(panel.textContent).toContain('1 could not be imported');
     expect(panel.querySelectorAll('.tpl__row').length).toBe(3);
     expect(panel.textContent).toContain(
-      'Authentication (one-time passcode) templates are not supported yet.',
+      'A one tap one-time-passcode button is not supported (only copy code).',
     );
   });
 
