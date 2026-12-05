@@ -21,6 +21,7 @@ import type { EnquiryStage } from '../pipeline/enquiry-stage.enum';
 import type { ReminderKind } from '../pipeline/reminder-kind.enum';
 import type { ConversationState } from './conversation-state.enum';
 import type { WindowOrigin } from './window-origin.enum';
+import type { TemplateSyncOutcome } from './template-sync-outcome.enum';
 import type { TemplateComponentKind } from './template-component-kind.enum';
 import type { TemplateHeaderFormat } from './template-header-format.enum';
 import type { TemplateCategory } from './template-category.enum';
@@ -473,6 +474,26 @@ export interface CsatSettingsDto {
 }
 
 /** What one "submit all drafts" run did. */
+export interface TemplateSyncItemDto {
+  name: string;
+  language: string;
+  /** Meta's category, as Meta wrote it. */
+  category?: string | null;
+  /** Meta's status, as Meta wrote it (APPROVED, PENDING, REJECTED, PAUSED…). */
+  status?: string | null;
+  outcome: TemplateSyncOutcome;
+  reason?: string | null;
+}
+
+/** What reconciling a channel's templates with Meta did to every template on its WhatsApp account. */
+export interface TemplateSyncReportDto {
+  /** How many local templates were created or changed. */
+  changed: number;
+  /** False when the caller may not create templates, so nothing new was imported. */
+  canImport: boolean;
+  items: TemplateSyncItemDto[];
+}
+
 export interface SubmitDraftsResultDto {
   submitted: number;
   /** Drafts Meta (or a local check) refused, each with the reason; they stay drafts. */

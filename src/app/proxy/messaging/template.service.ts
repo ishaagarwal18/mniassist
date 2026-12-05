@@ -8,6 +8,7 @@ import type {
   RenderedTemplateDto,
   TemplateDto,
   SubmitDraftsResultDto,
+  TemplateSyncReportDto,
   TemplateLanguageGroupDto,
   TemplateLintResultDto,
 } from './models';
@@ -171,6 +172,17 @@ export class TemplateService {
         method: 'POST',
         headers: { Accept: 'application/json' },
         url: `/api/auto-reach/template/submit-drafts/${channelId}`,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  /** The same reconciliation as syncFromMeta, reporting what happened to every template on the account. */
+  syncFromMetaWithReport = (channelId: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, TemplateSyncReportDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `/api/auto-reach/template/sync-from-meta-with-report/${channelId}`,
       },
       { apiName: this.apiName, ...config },
     );

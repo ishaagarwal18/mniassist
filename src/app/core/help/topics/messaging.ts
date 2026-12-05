@@ -1390,6 +1390,7 @@ export const MESSAGING_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Choose SMS or Voice call for the code, then Request code.',
       'Enter the verification code and a 6-digit two-step PIN, then Verify & finish.',
       'For a provider, History shows Old provider off once Meta confirms the number is connected here, or Awaiting Meta confirmation until then.',
+      'Read the Templates panel that opens when it finishes: it lists every template on the WhatsApp account, which were imported, and why any could not be. Use Check again, or Check templates in History, to repeat it.',
     ],
     fields: [
       {
@@ -1426,7 +1427,14 @@ export const MESSAGING_TOPICS: Readonly<Record<string, HelpTopic>> = {
         name: 'Verification code / Two-step PIN',
         text: 'The code Meta sent, and a 6-digit PIN to protect the number.',
       },
-      { name: 'History', text: 'Earlier migrations and their status.' },
+      {
+        name: 'Templates panel',
+        text: 'Shows each template on the WhatsApp account with its Meta status and what happened to it: imported, already here, updated, or not imported with the reason (for example named variables, carousels, Flow buttons and one-time-passcode templates are not supported yet). Templates still with the old provider are not here and have to be created again and approved by Meta.',
+      },
+      {
+        name: 'History',
+        text: 'Earlier migrations and their status. Completed ones have Check templates.',
+      },
     ],
   },
   'channels/catalogue': {

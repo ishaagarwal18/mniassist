@@ -9,6 +9,69 @@
     <p class="mn__err">{{ e }}</p>
   }
 
+  @if (reportFor(); as rm) {
+    <section class="tpl" aria-live="polite">
+      <div class="step__head">
+        <h2 class="step__h">Templates on {{ rm.e164 }}</h2>
+        <button ar-button type="button" variant="ghost" (click)="closeReport()">Close</button>
+      </div>
+
+      @if (checking()) {
+        <p class="step__p">Pulling in the templates from the WhatsApp account…</p>
+      }
+      @if (reportError(); as re) {
+        <p class="mn__err">{{ re }}</p>
+      }
+
+      @if (report(); as r) {
+        @if (r.items.length === 0) {
+          <p class="step__p">
+            There are no templates on this WhatsApp account. If the customer's templates were with
+            their old provider, they have to be created again here and approved by Meta before they
+            can be sent outside the 24-hour window.
+          </p>
+        } @else {
+          <p class="step__p">
+            <strong>{{ reportSummary().ready }} ready to send</strong>
+            @if (reportSummary().waiting > 0) {
+              · {{ reportSummary().waiting }} waiting on Meta
+            }
+            @if (reportSummary().blocked > 0) {
+              · {{ reportSummary().blocked }} rejected, paused or disabled
+            }
+            @if (reportSummary().skipped > 0) {
+              · {{ reportSummary().skipped }} could not be imported
+            }
+          </p>
+          @if (!r.canImport) {
+            <p class="mn__hint">
+              You do not have permission to create templates, so nothing was imported. Ask someone
+              who does to check again.
+            </p>
+          }
+          <ul class="tpl__list">
+            @for (i of r.items; track i.name + i.language) {
+              <li class="tpl__row">
+                <div class="tpl__main">
+                  <span class="ar-mono">{{ i.name }}</span>
+                  <span class="tpl__lang">{{ i.language }}</span>
+                </div>
+                <ar-chip [tone]="statusTone(i.status)">{{ i.status }}</ar-chip>
+                <span class="tpl__out">{{ outcomeLabel(i.outcome) }}</span>
+                @if (i.reason) {
+                  <span class="tpl__why">{{ i.reason }}</span>
+                }
+              </li>
+            }
+          </ul>
+        }
+        <button ar-button type="button" [disabled]="checking()" (click)="checkTemplates(rm)">
+          Check again
+        </button>
+      }
+    </section>
+  }
+
   @if (active(); as m) {
     <article class="step">
       <div class="step__head">
@@ -212,6 +275,17 @@
           >
             {{ statusLabel(m.status) }}
           </ar-chip>
+          @if (m.status === S.Completed && m.channelId) {
+            <button
+              ar-button
+              type="button"
+              variant="ghost"
+              [disabled]="checking()"
+              (click)="checkTemplates(m)"
+            >
+              Check templates
+            </button>
+          }
           @if (m.status === S.Completed && m.source === Src.OtherProvider) {
             <ar-chip [tone]="m.cutoverConfirmedAtUtc ? 'good' : 'amber'">
               {{ m.cutoverConfirmedAtUtc ? 'Old provider off' : 'Awaiting Meta confirmation' }}

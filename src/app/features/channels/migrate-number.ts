@@ -9,6 +9,12 @@ import {
   NumberMigrationStatus,
   VerificationCodeMethod,
 } from '../../proxy/channels';
+import {
+  TemplateService,
+  TemplateSyncOutcome,
+  type TemplateSyncItemDto,
+  type TemplateSyncReportDto,
+} from '../../proxy/messaging';
 import { ArTopbar } from '../../layout/topbar';
 import { ArButton, ArChip, ArPasswordField } from '../../ui';
 import { ArSelect } from '../../ui/select';
@@ -28,9 +34,11 @@ import { ArSelect } from '../../ui/select';
 })
 export class ArMigrateNumber {
   private readonly api = inject(NumberMigrationService);
+  private readonly templatesApi = inject(TemplateService);
 
   protected readonly S = NumberMigrationStatus;
   protected readonly Src = NumberMigrationSource;
+  protected readonly Outcome = TemplateSyncOutcome;
   private readonly tick = signal(0);
 
   private readonly resource = rxResource({
@@ -56,6 +64,30 @@ export class ArMigrateNumber {
   protected readonly busy = signal<string | null>(null);
   protected readonly error = signal<string | null>(null);
 
+  // The Templates panel: what the customer's templates did when pulled in from their WhatsApp account.
+  protected readonly reportFor = signal<NumberMigrationDto | null>(null);
+  protected readonly report = signal<TemplateSyncReportDto | null>(null);
+  protected readonly reportError = signal<string | null>(null);
+  protected readonly checking = signal(false);
+
+  protected readonly reportSummary = computed(() => {
+    const items = this.report()?.items ?? [];
+    const skipped = items.filter((i) => this.isNotImported(i)).length;
+    const usable = items.filter((i) => !this.isNotImported(i));
+    return {
+      total: items.length,
+      ready: usable.filter((i) => i.status?.toUpperCase() === 'APPROVED').length,
+      waiting: usable.filter(
+        (i) =>
+          !['APPROVED', 'REJECTED', 'DISABLED', 'PAUSED'].includes(i.status?.toUpperCase() ?? ''),
+      ).length,
+      blocked: usable.filter((i) =>
+        ['REJECTED', 'DISABLED', 'PAUSED'].includes(i.status?.toUpperCase() ?? ''),
+      ).length,
+      skipped,
+    };
+  });
+
   protected readonly active = computed(() =>
     this.migrations().find(
       (m) =>
@@ -78,6 +110,70 @@ export class ArMigrateNumber {
       default:
         return '';
     }
+  }
+
+  private isNotImported(i: TemplateSyncItemDto): boolean {
+    return (
+      i.outcome === TemplateSyncOutcome.Skipped || i.outcome === TemplateSyncOutcome.NotImported
+    );
+  }
+
+  protected outcomeLabel(o: TemplateSyncOutcome): string {
+    switch (o) {
+      case TemplateSyncOutcome.Adopted:
+        return 'Imported';
+      case TemplateSyncOutcome.AlreadyPresent:
+        return 'Already here';
+      case TemplateSyncOutcome.Refreshed:
+        return 'Updated';
+      case TemplateSyncOutcome.Skipped:
+        return 'Not imported';
+      case TemplateSyncOutcome.NotImported:
+        return 'Needs permission';
+    }
+  }
+
+  protected statusTone(status?: string | null): 'good' | 'bad' | 'amber' | 'neutral' {
+    switch (status?.toUpperCase()) {
+      case 'APPROVED':
+        return 'good';
+      case 'REJECTED':
+      case 'DISABLED':
+      case 'PAUSED':
+        return 'bad';
+      case 'PENDING':
+      case 'IN_APPEAL':
+        return 'amber';
+      default:
+        return 'neutral';
+    }
+  }
+
+  /**
+   * Pulls the customer's templates in from their WhatsApp account and lists what happened to each, so
+   * "are their approved templates available?" is answered from the screen. Safe to repeat.
+   */
+  protected async checkTemplates(m: NumberMigrationDto): Promise<void> {
+    if (!m.channelId) return;
+    this.reportFor.set(m);
+    this.report.set(null);
+    this.reportError.set(null);
+    this.checking.set(true);
+    try {
+      this.report.set(await firstValueFrom(this.templatesApi.syncFromMetaWithReport(m.channelId)));
+    } catch (e: unknown) {
+      this.reportError.set(
+        `${e instanceof Error ? e.message : 'The templates could not be checked.'} The number is migrated; you can check again.`,
+      );
+    } finally {
+      this.checking.set(false);
+    }
+  }
+
+  protected closeReport(): void {
+    this.reportFor.set(null);
+    this.report.set(null);
+    this.reportError.set(null);
   }
 
   protected async start(): Promise<void> {
@@ -143,12 +239,18 @@ export class ArMigrateNumber {
     this.busy.set('verify');
     this.error.set(null);
     try {
-      await firstValueFrom(
+      const done = await firstValueFrom(
         this.api.verify(m.id!, { code: this.code().trim(), twoStepPin: this.pin().trim() }),
       );
       this.code.set('');
       this.pin.set('');
       this.tick.update((n) => n + 1);
+      if (done.status === NumberMigrationStatus.Completed && done.channelId) {
+        // The number is moved, and the customer's approved templates come with the account only once
+        // they are imported — do it now and show what happened rather than leaving it to be remembered.
+        this.busy.set(null);
+        await this.checkTemplates(done);
+      }
     } catch (e: unknown) {
       this.error.set(e instanceof Error ? e.message : 'The code could not be verified.');
     } finally {
