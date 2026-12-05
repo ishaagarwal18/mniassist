@@ -10,6 +10,8 @@ export interface ApiKeyDto extends EntityDto<string> {
   createdAtUtc?: string;
   lastUsedAtUtc?: string | null;
   revokedAtUtc?: string | null;
+  currentMonthMessageCount?: number;
+  currentMonthBilledInPaise?: number;
 }
 
 export interface CreateApiKeyDto {

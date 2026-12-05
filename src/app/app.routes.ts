@@ -70,6 +70,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/account/signup').then((m) => m.ArSignup),
   },
   {
+    path: 'api-onboarding',
+    title: 'WhatsApp API onboarding · MNI Assist',
+    loadComponent: () =>
+      import('./features/landing/api-customer-onboarding').then((m) => m.ArApiCustomerOnboarding),
+  },
+  {
     path: 'forgot-password',
     title: 'Reset your password · MNI Assist',
     loadComponent: () =>

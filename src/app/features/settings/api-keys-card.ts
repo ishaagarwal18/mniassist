@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
 import { ConfirmService } from '../../core/ui/confirm.service';
@@ -10,12 +10,12 @@ import { IntegrationService } from '../../proxy/integrations/integration.service
 import { ArButton, ArChip } from '../../ui';
 
 /**
- * API keys for the workspace's own systems to call the public API. A key's secret is shown once, when it is made;
+ * API keys for apps and customers to call the public API. A key's secret is shown once, when it is made;
  * after that only its prefix is listed. Revoking stops it at once.
  */
 @Component({
   selector: 'ar-api-keys-card',
-  imports: [ArButton, ArChip, DatePipe],
+  imports: [ArButton, ArChip, DatePipe, DecimalPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../shared/work-page.scss',
   styles: `
@@ -28,7 +28,7 @@ import { ArButton, ArChip } from '../../ui';
     <section class="wp__card">
       <h2 class="wp__title">API keys</h2>
       <p class="wp__muted">
-        For your own systems to call the API. Each key is shown once, when it is made.
+        Create a separate key for each app or customer to track usage separately. Each key is shown once.
       </p>
 
       <div class="wp__row">
@@ -77,6 +77,11 @@ import { ArButton, ArChip } from '../../ui';
                   k.lastUsedAtUtc
                     ? 'last used ' + (k.lastUsedAtUtc | date: 'd MMM y, HH:mm')
                     : 'never used'
+                }}
+              </span>
+              <span class="wp__sub">
+                This month: {{ k.currentMonthMessageCount ?? 0 }} metered messages · ₹{{
+                  ((k.currentMonthBilledInPaise ?? 0) / 100) | number: '1.2-2'
                 }}
               </span>
             </span>

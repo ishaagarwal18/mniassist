@@ -1,1 +1,2 @@
 export * from './tenant-signup.service';
+export * from './api-customer-onboarding.service';

@@ -18,6 +18,7 @@
       @if (signedIn()) {
         <a class="btn btn--primary" routerLink="/home">Open MNI Assist</a>
       } @else {
+        <a class="btn btn--ghost" routerLink="/api-onboarding">WhatsApp API</a>
         <a class="btn btn--ghost" routerLink="/login">Log in</a>
         <a class="btn btn--primary nav__signup" routerLink="/signup">Create a workspace</a>
       }
@@ -56,6 +57,7 @@
               >Open MNI Assist</a
             >
           } @else {
+            <a class="btn btn--ghost btn--lg" routerLink="/api-onboarding" (click)="closeMobileMenu()">WhatsApp API</a>
             <a class="btn btn--primary btn--lg" routerLink="/signup" (click)="closeMobileMenu()"
               >Create a workspace</a
             >
@@ -294,6 +296,9 @@
             } @else {
               <a class="cta__btn cta__btn--primary" routerLink="/signup">
                 Create a workspace <ar-icon name="chevron" [size]="14" class="cta__arrow" />
+              </a>
+              <a class="cta__btn cta__btn--ghost" routerLink="/api-onboarding">
+                Use the WhatsApp API <ar-icon name="chevron" [size]="14" class="cta__arrow" />
               </a>
             }
             <button type="button" class="cta__btn cta__btn--ghost" (click)="scrollTo('plans')">
