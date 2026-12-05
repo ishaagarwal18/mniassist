@@ -307,7 +307,14 @@ export class ArMigrateNumber {
         // The number is moved, and the customer's approved templates come with the account only once
         // they are imported — do it now and show what happened rather than leaving it to be remembered.
         this.busy.set(null);
-        await this.checkTemplates(done);
+        if (done.templateReport || done.templateReportError) {
+          // The migration already did it on the server; show that, don't ask Meta twice.
+          this.reportFor.set(done);
+          this.report.set(done.templateReport ?? null);
+          this.reportError.set(done.templateReportError ?? null);
+        } else {
+          await this.checkTemplates(done);
+        }
       }
     } catch (e: unknown) {
       this.error.set(e instanceof Error ? e.message : 'The code could not be verified.');

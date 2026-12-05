@@ -1,6 +1,7 @@
 import type { ListResultDto } from '@abp/ng.core';
 import { RestService, Rest } from '@abp/ng.core';
 import { Injectable, inject } from '@angular/core';
+import type { TemplateSyncReportDto } from '../messaging/models';
 
 export enum NumberMigrationStatus {
   Started = 0,
@@ -35,6 +36,10 @@ export interface NumberMigrationDto {
   source?: NumberMigrationSource;
   providerName?: string | null;
   cutoverConfirmedAtUtc?: string | null;
+  /** Only on the result that completes a migration: what happened to each template on the account. Not stored. */
+  templateReport?: TemplateSyncReportDto | null;
+  /** Set instead of the report when the templates could not be read; the migration itself is done. */
+  templateReportError?: string | null;
 }
 
 export interface StartNumberMigrationInput {

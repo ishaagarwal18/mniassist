@@ -329,4 +329,69 @@ describe('Migrate a number: templates panel', () => {
     ).toBe(true);
     translator.stop();
   });
+  it('shows the report the migration already returned instead of asking again', async () => {
+    migrations.getList.mockReturnValue(
+      of({
+        items: [{ ...completed, status: NumberMigrationStatus.CodeRequested, channelId: null }],
+      }),
+    );
+    migrations.verify.mockReturnValueOnce(of({ ...completed, templateReport: report }));
+    const { fixture, root, button } = await open();
+    const [code, pin] = Array.from(
+      root.querySelectorAll<HTMLInputElement>('input.ar-field__input'),
+    );
+    code.value = '123456';
+    code.dispatchEvent(new Event('input'));
+    pin.value = '654321';
+    pin.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    button('Verify & finish')!.click();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(root.querySelector('.tpl')).not.toBeNull();
+    });
+
+    expect(templates.syncFromMetaWithReport).not.toHaveBeenCalled();
+    expect(root.querySelector('.tpl')!.textContent).toContain('1 ready to send');
+  });
+
+  it('says the templates could not be read, keeps the migration, and offers to try again', async () => {
+    migrations.getList.mockReturnValue(
+      of({
+        items: [{ ...completed, status: NumberMigrationStatus.CodeRequested, channelId: null }],
+      }),
+    );
+    migrations.verify.mockReturnValueOnce(
+      of({
+        ...completed,
+        templateReportError: 'The templates could not be read from the WhatsApp account just now.',
+      }),
+    );
+    const { fixture, root, button } = await open();
+    const [code, pin] = Array.from(
+      root.querySelectorAll<HTMLInputElement>('input.ar-field__input'),
+    );
+    code.value = '123456';
+    code.dispatchEvent(new Event('input'));
+    pin.value = '654321';
+    pin.dispatchEvent(new Event('input'));
+    fixture.detectChanges();
+
+    button('Verify & finish')!.click();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(root.querySelector('.tpl')).not.toBeNull();
+    });
+
+    const panel = root.querySelector('.tpl')!;
+    expect(panel.textContent).toContain('could not be read');
+    expect(panel.textContent).toContain('The number is migrated');
+    expect(
+      Array.from(panel.querySelectorAll('button')).some(
+        (b) => b.textContent?.trim() === 'Check again',
+      ),
+    ).toBe(true);
+    expect(templates.syncFromMetaWithReport).not.toHaveBeenCalled();
+  });
 });

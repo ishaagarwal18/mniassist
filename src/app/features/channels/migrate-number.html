@@ -22,6 +22,9 @@
       @if (reportError(); as re) {
         <p class="mn__err">{{ re }}</p>
         <p class="mn__hint">The number is migrated; you can check again.</p>
+        <button ar-button type="button" [disabled]="checking()" (click)="checkTemplates(rm)">
+          Check again
+        </button>
       }
 
       @if (report(); as r) {
