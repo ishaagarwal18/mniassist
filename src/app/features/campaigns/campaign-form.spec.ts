@@ -120,6 +120,23 @@ describe('ArCampaignForm (New Campaign Page)', () => {
     expect(templateApiGetList).toHaveBeenCalledWith(expect.objectContaining({ channelId: 'ch-1' }));
   });
 
+  it('does not offer authentication templates', async () => {
+    templateApiGetList.mockReturnValue(
+      of({
+        items: [
+          { id: 'tmpl-1', name: 'amc_renewal_v1', languageCode: 'en', category: 1 },
+          { id: 'tmpl-otp', name: 'login_code', languageCode: 'en', category: 3 },
+        ],
+        totalCount: 2,
+      }),
+    );
+    const fixture = await createFixture();
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+
+    expect(text).toContain('amc_renewal_v1');
+    expect(text).not.toContain('login_code');
+  });
+
   it('navigates back to /campaigns on cancel', async () => {
     const fixture = await createFixture();
     const cancelButton = [...fixture.nativeElement.querySelectorAll('button')].find((b) =>
