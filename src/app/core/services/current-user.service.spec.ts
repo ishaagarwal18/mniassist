@@ -152,6 +152,14 @@ describe('expired session redirect', () => {
     expect(warning).toHaveBeenCalledTimes(2);
     expect(account.isAuthenticated()).toBe(false);
   });
+  it('remembers the page a signed-out visitor wanted, but never the sign-in page', () => {
+    const account = TestBed.inject(CurrentUserService);
+    sessionStorage.removeItem('ar.returnUrl');
+    account.rememberReturnUrl('/login');
+    expect(sessionStorage.getItem('ar.returnUrl')).toBeNull();
+    account.rememberReturnUrl('/channels/migrate');
+    expect(sessionStorage.getItem('ar.returnUrl')).toBe('/channels/migrate');
+  });
   it('goes to sign-in when ABP drops an expired sign-in by itself', () => {
     const account = TestBed.inject(CurrentUserService);
     expect(account.wasSignedIn()).toBe(true);

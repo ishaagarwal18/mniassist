@@ -416,6 +416,18 @@ export class CurrentUserService {
       : '/home';
   }
 
+  /**
+   * Remembers the page a signed-out visitor was heading for, so signing in brings them to it
+   * instead of home. Same slot a ended session uses; read once by the next sign-in.
+   */
+  rememberReturnUrl(url: string): void {
+    try {
+      if (url && !url.startsWith('/login')) sessionStorage.setItem(RETURN_URL_KEY, url);
+    } catch {
+      /* storage blocked: they land on home instead */
+    }
+  }
+
   private endingSession = false;
 
   /**
