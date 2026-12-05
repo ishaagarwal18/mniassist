@@ -494,6 +494,13 @@ export interface TemplateSyncReportDto {
   items: TemplateSyncItemDto[];
 }
 
+/** A template export from another provider, to be turned into drafts on one channel. */
+export interface ImportTemplatesInput {
+  channelId: string;
+  /** The file's text: Meta's template listing, an array of templates, or one template. */
+  json: string;
+}
+
 export interface SubmitDraftsResultDto {
   submitted: number;
   /** Drafts Meta (or a local check) refused, each with the reason; they stay drafts. */

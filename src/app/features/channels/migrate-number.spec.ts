@@ -58,12 +58,37 @@ const report = {
   ],
 };
 
+const importReport = {
+  changed: 1,
+  canImport: true,
+  items: [
+    {
+      name: 'order_ready',
+      language: 'en',
+      status: 'DRAFT',
+      outcome: TemplateSyncOutcome.Drafted,
+      reason: 'Review it, then submit it to Meta.',
+    },
+    {
+      name: 'with_image',
+      language: 'en',
+      status: 'APPROVED',
+      outcome: TemplateSyncOutcome.Skipped,
+      reason: 'An image or video header cannot be submitted from here yet.',
+    },
+  ],
+};
+
 describe('Migrate a number: templates panel', () => {
   const migrations = {
     getList: vi.fn(() => of<{ items: object[] }>({ items: [completed] })),
     verify: vi.fn(() => of(completed)),
   };
-  const templates = { syncFromMetaWithReport: vi.fn(() => of(report)) };
+  const templates = {
+    syncFromMetaWithReport: vi.fn(() => of(report)),
+    importFromFile: vi.fn(() => of(importReport)),
+    submitDrafts: vi.fn(() => of({ submitted: 1, failed: [] as object[] })),
+  };
 
   beforeEach(() => {
     vi.clearAllMocks();
@@ -198,5 +223,72 @@ describe('Migrate a number: templates panel', () => {
     expect(migrations.verify).toHaveBeenCalledOnce();
     expect(templates.syncFromMetaWithReport).toHaveBeenCalledExactlyOnceWith('channel-1');
     expect(root.querySelector('.tpl')!.textContent).toContain('1 ready to send');
+  });
+  async function openPanel() {
+    const opened = await open();
+    opened.button('Check templates')!.click();
+    await opened.fixture.whenStable();
+    opened.fixture.detectChanges();
+    return opened;
+  }
+
+  async function chooseFile(opened: Awaited<ReturnType<typeof open>>, text: string) {
+    const input = opened.root.querySelector<HTMLInputElement>('input[type="file"]')!;
+    Object.defineProperty(input, 'files', {
+      value: [{ text: async () => text }],
+      configurable: true,
+    });
+    input.dispatchEvent(new Event('change'));
+    await vi.waitFor(() => {
+      opened.fixture.detectChanges();
+      expect(templates.importFromFile).toHaveBeenCalled();
+    });
+    await opened.fixture.whenStable();
+    opened.fixture.detectChanges();
+  }
+
+  it('imports the old provider’s file as drafts and says what could not be imported', async () => {
+    const opened = await openPanel();
+
+    await chooseFile(opened, '{"data":[]}');
+
+    expect(templates.importFromFile).toHaveBeenCalledExactlyOnceWith({
+      channelId: 'channel-1',
+      json: '{"data":[]}',
+    });
+    const text = opened.root.querySelector('.tpl__import')!.textContent!;
+    expect(text).toContain('1 drafts created');
+    expect(text).toContain('1 could not be imported');
+    expect(text).toContain('An image or video header cannot be submitted from here yet.');
+    expect(text).toContain('Draft created');
+    expect(opened.button('Submit drafts for review')).toBeDefined();
+  });
+
+  it('submits the drafts for review and reports what Meta took', async () => {
+    const opened = await openPanel();
+    await chooseFile(opened, '[]');
+
+    opened.button('Submit drafts for review')!.click();
+    await opened.fixture.whenStable();
+    opened.fixture.detectChanges();
+
+    expect(templates.submitDrafts).toHaveBeenCalledExactlyOnceWith('channel-1');
+    expect(opened.root.querySelector('.tpl__import')!.textContent).toContain(
+      '1 sent to Meta for review',
+    );
+  });
+
+  it('shows why a file was refused and offers nothing to submit', async () => {
+    templates.importFromFile.mockReturnValueOnce(
+      throwError(() => new Error('This is not a list of templates.')),
+    );
+    const opened = await openPanel();
+
+    await chooseFile(opened, '{"hello":1}');
+
+    expect(opened.root.querySelector('.tpl__import')!.textContent).toContain(
+      'This is not a list of templates.',
+    );
+    expect(opened.button('Submit drafts for review')).toBeUndefined();
   });
 });

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
+import { NgTemplateOutlet } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
 import {
@@ -12,6 +13,7 @@ import {
 import {
   TemplateService,
   TemplateSyncOutcome,
+  type SubmitDraftsResultDto,
   type TemplateSyncItemDto,
   type TemplateSyncReportDto,
 } from '../../proxy/messaging';
@@ -27,7 +29,7 @@ import { ArSelect } from '../../ui/select';
  */
 @Component({
   selector: 'ar-migrate-number',
-  imports: [ArTopbar, ArButton, ArChip, ArSelect, ArPasswordField],
+  imports: [ArTopbar, ArButton, ArChip, ArSelect, ArPasswordField, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './migrate-number.html',
   styleUrl: './migrate-number.scss',
@@ -69,6 +71,23 @@ export class ArMigrateNumber {
   protected readonly report = signal<TemplateSyncReportDto | null>(null);
   protected readonly reportError = signal<string | null>(null);
   protected readonly checking = signal(false);
+
+  // Templates that were with the old provider: imported from the file they export, as drafts.
+  protected readonly importReport = signal<TemplateSyncReportDto | null>(null);
+  protected readonly importing = signal(false);
+  protected readonly importError = signal<string | null>(null);
+  protected readonly submitResult = signal<SubmitDraftsResultDto | null>(null);
+  protected readonly submitting = signal(false);
+
+  protected readonly importSummary = computed(() => {
+    const items = this.importReport()?.items ?? [];
+    const count = (o: TemplateSyncOutcome) => items.filter((i) => i.outcome === o).length;
+    return {
+      drafted: count(TemplateSyncOutcome.Drafted),
+      already: count(TemplateSyncOutcome.AlreadyPresent),
+      skipped: count(TemplateSyncOutcome.Skipped),
+    };
+  });
 
   protected readonly reportSummary = computed(() => {
     const items = this.report()?.items ?? [];
@@ -130,6 +149,8 @@ export class ArMigrateNumber {
         return 'Not imported';
       case TemplateSyncOutcome.NotImported:
         return 'Needs permission';
+      case TemplateSyncOutcome.Drafted:
+        return 'Draft created';
     }
   }
 
@@ -174,6 +195,45 @@ export class ArMigrateNumber {
     this.reportFor.set(null);
     this.report.set(null);
     this.reportError.set(null);
+    this.importReport.set(null);
+    this.importError.set(null);
+    this.submitResult.set(null);
+  }
+
+  /** Reads the file the old provider exported and turns what it can into drafts on this number. */
+  protected async importFile(event: Event, m: NumberMigrationDto): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file || !m.channelId) return;
+    this.importing.set(true);
+    this.importError.set(null);
+    this.submitResult.set(null);
+    try {
+      const json = await file.text();
+      this.importReport.set(
+        await firstValueFrom(this.templatesApi.importFromFile({ channelId: m.channelId, json })),
+      );
+    } catch (e: unknown) {
+      this.importReport.set(null);
+      this.importError.set(e instanceof Error ? e.message : 'The file could not be imported.');
+    } finally {
+      this.importing.set(false);
+    }
+  }
+
+  /** Sends the drafts on this number to Meta for review. Meta approves them on this account, or does not. */
+  protected async submitDrafts(m: NumberMigrationDto): Promise<void> {
+    if (!m.channelId) return;
+    this.submitting.set(true);
+    this.importError.set(null);
+    try {
+      this.submitResult.set(await firstValueFrom(this.templatesApi.submitDrafts(m.channelId)));
+    } catch (e: unknown) {
+      this.importError.set(e instanceof Error ? e.message : 'The drafts could not be submitted.');
+    } finally {
+      this.submitting.set(false);
+    }
   }
 
   protected async start(): Promise<void> {

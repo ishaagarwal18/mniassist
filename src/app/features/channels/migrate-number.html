@@ -49,28 +49,87 @@
               who does to check again.
             </p>
           }
-          <ul class="tpl__list">
-            @for (i of r.items; track i.name + i.language) {
-              <li class="tpl__row">
-                <div class="tpl__main">
-                  <span class="ar-mono">{{ i.name }}</span>
-                  <span class="tpl__lang">{{ i.language }}</span>
-                </div>
-                <ar-chip [tone]="statusTone(i.status)">{{ i.status }}</ar-chip>
-                <span class="tpl__out">{{ outcomeLabel(i.outcome) }}</span>
-                @if (i.reason) {
-                  <span class="tpl__why">{{ i.reason }}</span>
-                }
-              </li>
-            }
-          </ul>
+          <ng-container *ngTemplateOutlet="rows; context: { $implicit: r.items }" />
         }
         <button ar-button type="button" [disabled]="checking()" (click)="checkTemplates(rm)">
           Check again
         </button>
+
+        <div class="tpl__import">
+          <h3 class="tpl__h">Templates that were with the old provider</h3>
+          <p class="mn__hint">
+            If the old provider owned the WhatsApp account, their templates are not on this one. Ask
+            them for a template export (Meta's JSON listing of templates) and import it here. Each
+            template that can be represented becomes a <strong>draft</strong>: Meta has to approve
+            it on this account before it can be sent, which can take a day.
+          </p>
+          <input
+            type="file"
+            accept=".json,application/json"
+            [disabled]="importing()"
+            (change)="importFile($event, rm)"
+          />
+          @if (importing()) {
+            <p class="step__p">Reading the file…</p>
+          }
+          @if (importError(); as ie) {
+            <p class="mn__err">{{ ie }}</p>
+          }
+          @if (importReport(); as ir) {
+            <p class="step__p">
+              <strong>{{ importSummary().drafted }} drafts created</strong>
+              @if (importSummary().already > 0) {
+                · {{ importSummary().already }} already here
+              }
+              @if (importSummary().skipped > 0) {
+                · {{ importSummary().skipped }} could not be imported
+              }
+            </p>
+            <ng-container *ngTemplateOutlet="rows; context: { $implicit: ir.items }" />
+            @if (importSummary().drafted > 0) {
+              <button
+                ar-button
+                type="button"
+                variant="primary"
+                [disabled]="submitting()"
+                (click)="submitDrafts(rm)"
+              >
+                {{ submitting() ? 'Submitting…' : 'Submit drafts for review' }}
+              </button>
+              <p class="mn__hint">This sends every draft on this number to Meta, not only these.</p>
+            }
+          }
+          @if (submitResult(); as sr) {
+            <p class="step__p">
+              <strong>{{ sr.submitted }} sent to Meta for review.</strong> Use Check again later to
+              see which are approved.
+            </p>
+            @for (f of sr.failed; track f.templateId) {
+              <p class="mn__err">{{ f.name }} ({{ f.languageCode }}): {{ f.reason }}</p>
+            }
+          }
+        </div>
       }
     </section>
   }
+
+  <ng-template #rows let-items>
+    <ul class="tpl__list">
+      @for (i of items; track i.name + i.language) {
+        <li class="tpl__row">
+          <div class="tpl__main">
+            <span class="ar-mono">{{ i.name }}</span>
+            <span class="tpl__lang">{{ i.language }}</span>
+          </div>
+          <ar-chip [tone]="statusTone(i.status)">{{ i.status }}</ar-chip>
+          <span class="tpl__out">{{ outcomeLabel(i.outcome) }}</span>
+          @if (i.reason) {
+            <span class="tpl__why">{{ i.reason }}</span>
+          }
+        </li>
+      }
+    </ul>
+  </ng-template>
 
   @if (active(); as m) {
     <article class="step">

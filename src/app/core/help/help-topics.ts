@@ -1632,6 +1632,7 @@ const BASE_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Enter the country code, number and WABA ID, then Start migration. If you have no number on that WABA yet, paste an access token for it too.',
       'Choose SMS or Voice call for the code, then enter the verification code and a 6-digit two-step PIN.',
       'Read the Templates panel that opens: it shows which of the customer’s templates came across and why any did not.',
+      'If the old provider owned the WhatsApp account, import their template export as drafts and submit them for review.',
     ],
   },
   'channels/catalogue': {

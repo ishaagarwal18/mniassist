@@ -9,6 +9,7 @@ import type {
   TemplateDto,
   SubmitDraftsResultDto,
   TemplateSyncReportDto,
+  ImportTemplatesInput,
   TemplateLanguageGroupDto,
   TemplateLintResultDto,
 } from './models';
@@ -172,6 +173,21 @@ export class TemplateService {
         method: 'POST',
         headers: { Accept: 'application/json' },
         url: `/api/auto-reach/template/submit-drafts/${channelId}`,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  /**
+   * Turns a template export from the customer's previous provider into drafts on the channel. Nothing is
+   * approved: they have to be submitted to Meta and approved on this account.
+   */
+  importFromFile = (input: ImportTemplatesInput, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, TemplateSyncReportDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: '/api/auto-reach/template/import-from-file',
+        body: input,
       },
       { apiName: this.apiName, ...config },
     );

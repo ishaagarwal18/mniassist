@@ -1202,6 +1202,7 @@
     "POST /api/auto-reach/template",
     "POST /api/auto-reach/template/draft",
     "POST /api/auto-reach/template/host-library/{}/copy",
+    "POST /api/auto-reach/template/import-from-file",
     "POST /api/auto-reach/template/lint",
     "POST /api/auto-reach/template/resolve-for-locale/{}",
     "POST /api/auto-reach/template/submit-drafts/{}",

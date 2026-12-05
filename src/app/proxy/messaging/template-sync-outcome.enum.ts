@@ -4,4 +4,5 @@ export enum TemplateSyncOutcome {
   Refreshed = 2,
   Skipped = 3,
   NotImported = 4,
+  Drafted = 5,
 }
