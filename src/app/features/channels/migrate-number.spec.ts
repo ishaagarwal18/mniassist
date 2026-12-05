@@ -7,6 +7,7 @@ import { NumberMigrationService, NumberMigrationStatus } from '../../proxy/chann
 import { TemplateService, TemplateSyncOutcome } from '../../proxy/messaging';
 import { ArTopbar } from '../../layout/topbar';
 import { ArSelect } from '../../ui/select';
+import { ScreenTranslator } from '../../core/i18n/screen-translator';
 import { ArMigrateNumber } from './migrate-number';
 
 // Keep Syncfusion's mixed CJS/ESM widgets out of Node; the topbar and select are stubbed below.
@@ -252,6 +253,10 @@ describe('Migrate a number: templates panel', () => {
 
     await chooseFile(opened, '{"data":[]}');
 
+    // The file chooser has a name a screen reader can announce.
+    expect(
+      opened.root.querySelector('input[type="file"]')!.closest('label')!.textContent,
+    ).toContain('Template export file');
     expect(templates.importFromFile).toHaveBeenCalledExactlyOnceWith({
       channelId: 'channel-1',
       json: '{"data":[]}',
@@ -290,5 +295,38 @@ describe('Migrate a number: templates panel', () => {
       'This is not a list of templates.',
     );
     expect(opened.button('Submit drafts for review')).toBeUndefined();
+  });
+  it('renders its text so the screen translator can match it, including counts and the separator dot', async () => {
+    const { fixture, root, button } = await open();
+    button('Check templates')!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    // Entries as the dictionary holds them: whole text nodes, {0} for a value.
+    const translator = new ScreenTranslator(root);
+    translator.use(
+      new Map([
+        ['Check again', 'फिर से जाँचें'],
+        ['Templates on {0}', '{0} पर टेम्पलेट'],
+        ['{0} ready to send', '{0} भेजने के लिए तैयार'],
+        ['· {0} waiting on Meta', '· {0} Meta की प्रतीक्षा में'],
+        ['· {0} could not be imported', '· {0} आयात नहीं हो सके'],
+        ['Template export file', 'टेम्पलेट एक्सपोर्ट फ़ाइल'],
+        ['Moving from {0}.', '{0} से स्थानांतरित किया जा रहा है।'],
+      ]),
+    );
+
+    const text = root.querySelector('.tpl')!.textContent!;
+    expect(text).toContain('+919812345678 पर टेम्पलेट');
+    expect(text).toContain('1 भेजने के लिए तैयार');
+    expect(text).toContain('· 1 Meta की प्रतीक्षा में');
+    expect(text).toContain('· 1 आयात नहीं हो सके');
+    expect(text).toContain('टेम्पलेट एक्सपोर्ट फ़ाइल');
+    expect(
+      Array.from(root.querySelectorAll('button')).some(
+        (b) => b.textContent?.trim() === 'फिर से जाँचें',
+      ),
+    ).toBe(true);
+    translator.stop();
   });
 });

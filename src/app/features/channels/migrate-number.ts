@@ -183,9 +183,7 @@ export class ArMigrateNumber {
     try {
       this.report.set(await firstValueFrom(this.templatesApi.syncFromMetaWithReport(m.channelId)));
     } catch (e: unknown) {
-      this.reportError.set(
-        `${e instanceof Error ? e.message : 'The templates could not be checked.'} The number is migrated; you can check again.`,
-      );
+      this.reportError.set(e instanceof Error ? e.message : 'The templates could not be checked.');
     } finally {
       this.checking.set(false);
     }

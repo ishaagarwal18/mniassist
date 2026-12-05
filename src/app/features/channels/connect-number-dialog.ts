@@ -73,10 +73,13 @@ const PROVIDER_LABELS: readonly string[] = [
             connected until its access or message routing is changed in Meta.
           </p>
           <p class="cn__p">
-            Want to move the number off your current provider instead? Use the
+            Want to move the number off your current provider instead? The guided number migration
+            switches the old provider off once the number is registered here.
+          </p>
+          <p class="cn__p">
             <a class="cn__link" routerLink="/channels/migrate" (click)="close.emit()"
-              >guided number migration</a
-            >. It switches the old provider off once the number is registered here.
+              >Open guided number migration</a
+            >
           </p>
         } @else {
           <p class="cn__p">Meta opens its secure sign-in window. Return here when you finish.</p>

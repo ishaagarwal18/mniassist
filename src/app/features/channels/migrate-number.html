@@ -21,6 +21,7 @@
       }
       @if (reportError(); as re) {
         <p class="mn__err">{{ re }}</p>
+        <p class="mn__hint">The number is migrated; you can check again.</p>
       }
 
       @if (report(); as r) {
@@ -60,15 +61,18 @@
           <p class="mn__hint">
             If the old provider owned the WhatsApp account, their templates are not on this one. Ask
             them for a template export (Meta's JSON listing of templates) and import it here. Each
-            template that can be represented becomes a <strong>draft</strong>: Meta has to approve
-            it on this account before it can be sent, which can take a day.
+            template that can be represented becomes a draft: Meta has to approve it on this account
+            before it can be sent, which can take a day.
           </p>
-          <input
-            type="file"
-            accept=".json,application/json"
-            [disabled]="importing()"
-            (change)="importFile($event, rm)"
-          />
+          <label class="ar-field">
+            <span class="ar-field__label">Template export file</span>
+            <input
+              type="file"
+              accept=".json,application/json"
+              [disabled]="importing()"
+              (change)="importFile($event, rm)"
+            />
+          </label>
           @if (importing()) {
             <p class="step__p">Reading the file…</p>
           }
@@ -222,11 +226,11 @@
       <h2 class="warn__h">Before you start</h2>
       @if (fromProvider()) {
         <p class="warn__p">
-          Registering this number here <strong>switches it off at your current provider</strong>. A
-          number is served by one WhatsApp account at a time, so messaging through them stops as
-          soon as the move completes. Before you continue, ask them to turn off the number's
-          <strong>two-step verification PIN</strong>, and pause any campaigns that send through
-          them. Message templates and chat history stay with the old provider.
+          Registering this number here switches it off at your current provider. A number is served
+          by one WhatsApp account at a time, so messaging through them stops as soon as the move
+          completes. Before you continue, ask them to turn off the number's two-step verification
+          PIN, and pause any campaigns that send through them. Message templates and chat history
+          stay with the old provider.
         </p>
         <label class="warn__ack">
           <input
