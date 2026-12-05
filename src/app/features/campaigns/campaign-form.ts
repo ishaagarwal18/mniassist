@@ -18,6 +18,7 @@ import { readApiError } from '../../core/util/api-error';
 import { ArTopbar } from '../../layout/topbar';
 import type { TemplateDto } from '../../proxy/messaging/models';
 import { TemplateStatus } from '../../proxy/messaging/template-status.enum';
+import { withoutAuthentication } from '../templates/template-pickable';
 import { TemplateService as TemplateApi } from '../../proxy/messaging/template.service';
 import { ArBanner } from '../../ui/banner';
 import { ArButton } from '../../ui/button';
@@ -187,7 +188,7 @@ export class ArCampaignForm implements OnInit {
 
       if (channelId !== this.draft().channelId) return; // channel changed meanwhile
 
-      const list = [...(page.items ?? [])].sort((a, b) =>
+      const list = [...withoutAuthentication(page.items ?? [])].sort((a, b) =>
         (a.name ?? '').localeCompare(b.name ?? ''),
       );
       this.approvedTemplates.set(list);

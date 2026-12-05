@@ -19,6 +19,7 @@ import { CampaignState } from '../../proxy/campaigns/campaign-state.enum';
 import type { CampaignAbTestReportDto, CampaignDto } from '../../proxy/campaigns/models';
 import { TemplateService } from '../../proxy/messaging/template.service';
 import { TemplateStatus } from '../../proxy/messaging/template-status.enum';
+import { withoutAuthentication } from '../templates/template-pickable';
 import type { TemplateDto } from '../../proxy/messaging/models';
 import { ArButton, ArChip } from '../../ui';
 
@@ -263,7 +264,7 @@ export class ArAbTestPage implements OnInit {
             maxResultCount: 200,
           }),
         );
-        this.templates.set(page.items ?? []);
+        this.templates.set(withoutAuthentication(page.items ?? []));
       }
     } catch {
       return;

@@ -22,6 +22,7 @@ import { ArTopbar } from '../../layout/topbar';
 import { ContactService } from '../../proxy/contacts/contact.service';
 import { CustomerAccountService } from '../../proxy/contacts/customer-account.service';
 import { TemplateStatus } from '../../proxy/messaging/template-status.enum';
+import { withoutAuthentication } from '../templates/template-pickable';
 import { TemplateService } from '../../proxy/messaging/template.service';
 import {
   CustomerCommunicationService,
@@ -1016,15 +1017,17 @@ export class ArCustomerMessage {
           ? (await firstValueFrom(this.smsApi.getTemplates()))
               .filter((t) => t.status === SmsTemplateStatus.Approved)
               .map((t) => ({ id: t.id, name: t.name, text: t.content, variables: t.variableNames }))
-          : ((
-              await firstValueFrom(
-                this.templateApi.getList({
-                  channelId: this.channelId,
-                  status: TemplateStatus.Approved,
-                  maxResultCount: 200,
-                }),
-              )
-            ).items?.map((t) => ({
+          : withoutAuthentication(
+              (
+                await firstValueFrom(
+                  this.templateApi.getList({
+                    channelId: this.channelId,
+                    status: TemplateStatus.Approved,
+                    maxResultCount: 200,
+                  }),
+                )
+              ).items ?? [],
+            ).map((t) => ({
               id: t.id!,
               name: t.name ?? '',
               text: t.components?.map((c) => c.text ?? '').join('\n') ?? '',
@@ -1032,7 +1035,7 @@ export class ArCustomerMessage {
                 { length: t.components?.find((c) => c.kind === 1)?.variableCount ?? 0 },
                 (_, i) => String(i + 1),
               ),
-            })) ?? []);
+            }));
       if (sequence === this.templateSequence) this.templates.set(list);
     } catch (e) {
       if (sequence === this.templateSequence)
