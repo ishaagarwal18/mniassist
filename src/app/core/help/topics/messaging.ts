@@ -1429,7 +1429,7 @@ export const MESSAGING_TOPICS: Readonly<Record<string, HelpTopic>> = {
       },
       {
         name: 'Templates that were with the old provider',
-        text: 'If the old provider owned the WhatsApp account, ask them for a template export (Meta’s JSON listing) and choose it here. Each template that can be represented becomes a draft; the rest are listed with the reason (image or video headers, named variables, carousels, Flow buttons and one-tap or zero-tap passcode buttons are not supported yet). Submit drafts for review sends every draft on the number to Meta, which has to approve them on this account before they can be sent.',
+        text: 'If the old provider owned the WhatsApp account, ask them for a template export (Meta’s JSON listing) and choose it here. Each template that can be represented becomes a draft; named variables are numbered 1, 2 and so on, and the reason says what each became; the rest are listed with the reason (video headers, carousels, Flow buttons and one-tap or zero-tap passcode buttons are not supported yet). Submit drafts for review sends every draft on the number to Meta, which has to approve them on this account before they can be sent.',
       },
       {
         name: 'Templates panel',
