@@ -1,7 +1,7 @@
 <ar-topbar
   title="Migrate a number"
-  subtitle="From the WhatsApp Business app to the Cloud API"
-  help="Moves a number onto the Cloud API MNI Assist uses. Existing chat history does not carry over — that's confirmed with you before anything starts."
+  subtitle="From the WhatsApp Business app or another provider to the Cloud API"
+  help="Moves a number onto the Cloud API MNI Assist uses. From the WhatsApp Business app, chat history does not carry over. From another provider, the number stops working there once it moves. Either way it is confirmed with you before anything starts."
 />
 
 <div class="mn ar-scroll">
@@ -15,6 +15,9 @@
         <h2 class="step__h">{{ m.e164 }}</h2>
         <ar-chip tone="amber">{{ statusLabel(m.status) }}</ar-chip>
       </div>
+      @if (m.source === Src.OtherProvider && m.providerName) {
+        <p class="step__p">Moving from {{ m.providerName }}.</p>
+      }
 
       @if (m.status === S.WarningAcknowledged) {
         <p class="step__p">
@@ -69,21 +72,66 @@
       }
     </article>
   } @else {
+    <section class="form">
+      <label class="ar-field mn__narrow">
+        <span class="ar-field__label">Moving from</span>
+        <select
+          class="ar-field__input"
+          [value]="source()"
+          (change)="source.set(+$any($event.target).value); acknowledged.set(false)"
+        >
+          <option [value]="0">The WhatsApp Business app</option>
+          <option [value]="1">Another provider (BSP)</option>
+        </select>
+      </label>
+      @if (fromProvider()) {
+        <label class="ar-field">
+          <span class="ar-field__label">Current provider</span>
+          <input
+            class="ar-field__input"
+            [value]="provider()"
+            (input)="provider.set($any($event.target).value)"
+          />
+        </label>
+      }
+    </section>
+
     <section class="warn">
       <h2 class="warn__h">Before you start</h2>
-      <p class="warn__p">
-        Your <strong>chat history in the WhatsApp Business app will not come across</strong>. The
-        number arrives on the Cloud API with no past conversations, and the app can no longer be
-        used with this number afterwards. Broadcast lists and labels do not migrate either.
-      </p>
-      <label class="warn__ack">
-        <input
-          type="checkbox"
-          [checked]="acknowledged()"
-          (change)="acknowledged.set($any($event.target).checked)"
-        />
-        <span>I understand the WhatsApp Business app chat history will be lost.</span>
-      </label>
+      @if (fromProvider()) {
+        <p class="warn__p">
+          Registering this number here <strong>switches it off at your current provider</strong>. A
+          number is served by one WhatsApp account at a time, so messaging through them stops as
+          soon as the move completes. Before you continue, ask them to turn off the number's
+          <strong>two-step verification PIN</strong>, and pause any campaigns that send through
+          them. Message templates and chat history stay with the old provider.
+        </p>
+        <label class="warn__ack">
+          <input
+            type="checkbox"
+            [checked]="acknowledged()"
+            (change)="acknowledged.set($any($event.target).checked)"
+          />
+          <span>
+            Two-step verification is off at the current provider, and I accept that the number stops
+            working there once it moves.
+          </span>
+        </label>
+      } @else {
+        <p class="warn__p">
+          Your <strong>chat history in the WhatsApp Business app will not come across</strong>. The
+          number arrives on the Cloud API with no past conversations, and the app can no longer be
+          used with this number afterwards. Broadcast lists and labels do not migrate either.
+        </p>
+        <label class="warn__ack">
+          <input
+            type="checkbox"
+            [checked]="acknowledged()"
+            (change)="acknowledged.set($any($event.target).checked)"
+          />
+          <span>I understand the WhatsApp Business app chat history will be lost.</span>
+        </label>
+      }
     </section>
 
     <section class="form">
@@ -135,11 +183,19 @@
       @for (m of migrations(); track m.id) {
         <div class="hist__row">
           <span class="ar-mono">{{ m.e164 }}</span>
+          @if (m.source === Src.OtherProvider && m.providerName) {
+            <span class="hist__from">from {{ m.providerName }}</span>
+          }
           <ar-chip
             [tone]="m.status === S.Completed ? 'good' : m.status === S.Failed ? 'bad' : 'neutral'"
           >
             {{ statusLabel(m.status) }}
           </ar-chip>
+          @if (m.status === S.Completed && m.source === Src.OtherProvider) {
+            <ar-chip [tone]="m.cutoverConfirmedAtUtc ? 'good' : 'amber'">
+              {{ m.cutoverConfirmedAtUtc ? 'Old provider off' : 'Awaiting Meta confirmation' }}
+            </ar-chip>
+          }
         </div>
       }
     </section>

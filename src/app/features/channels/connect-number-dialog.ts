@@ -8,6 +8,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ChannelService as ChannelApi } from '../../proxy/channels';
 import { OnboardingStep } from '../../proxy/channels/onboarding-step.enum';
@@ -33,7 +34,11 @@ const STEP_LABEL: Record<OnboardingStep, string> = {
   [OnboardingStep.StarterTemplatesSubmitted]: 'Submit the starter templates',
 };
 
-const PROVIDER_LABELS: readonly string[] = ['WhatsApp with Facebook', 'Existing Cloud API account'];
+const PROVIDER_LABELS: readonly string[] = [
+  'New WhatsApp number',
+  'From another BSP',
+  'Existing Cloud API account',
+];
 
 /**
  * The "connect a number" entry point: Meta's embedded signup, or attaching an account that is
@@ -42,20 +47,40 @@ const PROVIDER_LABELS: readonly string[] = ['WhatsApp with Facebook', 'Existing 
  */
 @Component({
   selector: 'ar-connect-number-dialog',
-  imports: [ArDialog, ArButton, ArPasswordField, ArTabs],
+  imports: [ArDialog, ArButton, ArPasswordField, ArTabs, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-dialog title="Connect a WhatsApp number" (dismiss)="close.emit()">
       <ar-tabs [tabs]="providerTabs" [active]="provider()" (activeChange)="provider.set($event)" />
 
-      @if (provider() === providerTabs[0]) {
+      @if (provider() !== providerTabs[2]) {
         <ol class="cn__steps">
-          <li>Sign in with Facebook and choose your business and WhatsApp number.</li>
-          <li>Enter your WhatsApp security PIN to finish connecting.</li>
+          @if (provider() === providerTabs[1]) {
+            <li>
+              Sign in with the Meta account that manages your current WhatsApp account. Select its
+              existing business portfolio, WhatsApp account and number, then allow AutoReach access.
+            </li>
+          } @else {
+            <li>Sign in with Meta and follow the prompts to add your WhatsApp number.</li>
+          }
+          <li>Enter the number’s WhatsApp security PIN to finish connecting.</li>
         </ol>
-        <p class="cn__p">
-          Facebook opens its own secure sign-in window. Return here when you finish.
-        </p>
+        @if (provider() === providerTabs[1]) {
+          <p class="cn__p">
+            Meta now onboards existing provider numbers by sharing the WhatsApp account with
+            AutoReach. If the account is not listed, ask its business admin to share it with the
+            Meta business shown during signup, then try again. The current provider may remain
+            connected until its access or message routing is changed in Meta.
+          </p>
+          <p class="cn__p">
+            Want to move the number off your current provider instead? Use the
+            <a class="cn__link" routerLink="/channels/migrate" (click)="close.emit()"
+              >guided number migration</a
+            >. It switches the old provider off once the number is registered here.
+          </p>
+        } @else {
+          <p class="cn__p">Meta opens its secure sign-in window. Return here when you finish.</p>
+        }
 
         @if (metaBusy()) {
           <p class="cn__status" role="status">{{ metaBusyLabel() }}</p>
@@ -158,7 +183,7 @@ const PROVIDER_LABELS: readonly string[] = ['WhatsApp with Facebook', 'Existing 
 
       <div dialogActions>
         <button ar-button type="button" variant="ghost" (click)="close.emit()">Close</button>
-        @if (provider() === providerTabs[0]) {
+        @if (provider() !== providerTabs[2]) {
           @if (metaSession(); as s) {
             @if (!s.completed && pendingSignup()) {
               <button
@@ -222,6 +247,10 @@ const PROVIDER_LABELS: readonly string[] = ['WhatsApp with Facebook', 'Existing 
       margin: 0 0 12px;
       font: 400 var(--ar-fs-sm)/1.6 var(--ar-font-sans);
       color: var(--ar-ink-700);
+    }
+    .cn__link {
+      color: var(--ar-ink-900);
+      text-decoration: underline;
     }
     .cn__steps {
       margin: 0 0 12px;
@@ -529,7 +558,7 @@ export class ArConnectNumberDialog implements OnInit {
       error: dto.lastError ?? undefined,
       signup:
         appId && configId
-          ? { appId, configId, graphVersion: dto.graphVersion?.trim() || 'v23.0' }
+          ? { appId, configId, graphVersion: dto.graphVersion?.trim() || 'v27.0' }
           : undefined,
     });
   }

@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import {
   NumberMigrationDto,
   NumberMigrationService,
+  NumberMigrationSource,
   NumberMigrationStatus,
   VerificationCodeMethod,
 } from '../../proxy/channels';
@@ -13,9 +14,10 @@ import { ArButton, ArChip } from '../../ui';
 import { ArSelect } from '../../ui/select';
 
 /**
- * Guided migration of a number from the WhatsApp Business app to the Cloud API
- * (M02-8). The first step is the explicit chat-history-loss warning — it is a real
- * checkbox, and the API refuses to start without it.
+ * Guided migration of a number onto the Cloud API (M02-8), from the WhatsApp Business app
+ * or from another provider (BSP). The first step is an explicit, recorded acknowledgement —
+ * chat-history loss for the app, or the cutover for another provider — and the API refuses
+ * to start without it.
  */
 @Component({
   selector: 'ar-migrate-number',
@@ -28,6 +30,7 @@ export class ArMigrateNumber {
   private readonly api = inject(NumberMigrationService);
 
   protected readonly S = NumberMigrationStatus;
+  protected readonly Src = NumberMigrationSource;
   private readonly tick = signal(0);
 
   private readonly resource = rxResource({
@@ -40,7 +43,12 @@ export class ArMigrateNumber {
   protected readonly cc = signal('91');
   protected readonly phone = signal('');
   protected readonly waba = signal('');
+  protected readonly source = signal(NumberMigrationSource.WhatsAppBusinessApp);
+  protected readonly provider = signal('');
   protected readonly acknowledged = signal(false);
+  protected readonly fromProvider = computed(
+    () => this.source() === NumberMigrationSource.OtherProvider,
+  );
   protected readonly method = signal(VerificationCodeMethod.Sms);
   protected readonly code = signal('');
   protected readonly pin = signal('');
@@ -73,7 +81,15 @@ export class ArMigrateNumber {
 
   protected async start(): Promise<void> {
     if (!this.acknowledged()) {
-      this.error.set('You must acknowledge the chat-history warning to continue.');
+      this.error.set(
+        this.fromProvider()
+          ? 'You must confirm the cutover to continue.'
+          : 'You must acknowledge the chat-history warning to continue.',
+      );
+      return;
+    }
+    if (this.fromProvider() && !this.provider().trim()) {
+      this.error.set('Enter the provider the number is moving from.');
       return;
     }
     if (!this.phone().trim() || !this.waba().trim()) {
@@ -88,9 +104,13 @@ export class ArMigrateNumber {
           countryCode: this.cc().trim(),
           phoneNumber: this.phone().trim(),
           wabaId: this.waba().trim(),
-          acknowledgeChatHistoryLoss: true,
+          acknowledgeChatHistoryLoss: !this.fromProvider(),
+          source: this.source(),
+          providerName: this.fromProvider() ? this.provider().trim() : undefined,
+          acknowledgeProviderCutover: this.fromProvider(),
         }),
       );
+      this.acknowledged.set(false);
       this.tick.update((n) => n + 1);
     } catch (e: unknown) {
       this.error.set(e instanceof Error ? e.message : 'Could not start the migration.');

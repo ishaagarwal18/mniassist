@@ -140,7 +140,8 @@ export type EmbeddedSignupEvent =
 
 /**
  * Reads one WA_EMBEDDED_SIGNUP postMessage from a facebook.com window; anything else is
- * ignored (null). sessionInfoVersion 3 shape.
+ * ignored (null). The event fields used here are also the fields documented by
+ * Embedded Signup v4.
  */
 export function parseEmbeddedSignupMessage(event: MessageEvent): EmbeddedSignupEvent | null {
   let host: string;
@@ -202,7 +203,10 @@ export function openEmbeddedSignup(
         config_id: configId,
         response_type: 'code',
         override_default_response_type: true,
-        extras: { sessionInfoVersion: '3' },
+        // Embedded Signup v4 is configured in Meta's Facebook Login for Business
+        // configuration. v2/v3 sessionInfoVersion flags are deprecated; v4 uses
+        // the configured product flow and an empty setup object.
+        extras: { setup: {} },
       },
     );
   });

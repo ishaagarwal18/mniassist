@@ -10,6 +10,11 @@ export enum NumberMigrationStatus {
   Failed = 4,
 }
 
+export enum NumberMigrationSource {
+  WhatsAppBusinessApp = 0,
+  OtherProvider = 1,
+}
+
 export enum VerificationCodeMethod {
   Sms = 0,
   Voice = 1,
@@ -27,6 +32,9 @@ export interface NumberMigrationDto {
   codeRequestedAtUtc?: string | null;
   channelId?: string | null;
   failureReason?: string | null;
+  source?: NumberMigrationSource;
+  providerName?: string | null;
+  cutoverConfirmedAtUtc?: string | null;
 }
 
 export interface StartNumberMigrationInput {
@@ -34,6 +42,9 @@ export interface StartNumberMigrationInput {
   phoneNumber: string;
   wabaId: string;
   acknowledgeChatHistoryLoss: boolean;
+  source?: NumberMigrationSource;
+  providerName?: string;
+  acknowledgeProviderCutover?: boolean;
 }
 
 @Injectable({ providedIn: 'root' })

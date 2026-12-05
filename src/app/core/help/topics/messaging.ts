@@ -982,7 +982,7 @@ export const MESSAGING_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'Display name & PIN', text: 'Manage the name customers see and the two-step PIN.' },
       {
         name: 'Connect a number',
-        text: 'Sign in with Facebook and pick your business and WhatsApp number, or connect an existing Cloud API account with its IDs and access token. Starter templates are added as drafts.',
+        text: 'Sign in with Meta and select your existing business portfolio, WhatsApp account and number, or connect an existing Cloud API account with its IDs and access token. If another provider currently has access, the business admin may need to share the WhatsApp account with AutoReach first. Starter templates are added as drafts.',
       },
       {
         name: 'WhatsApp security PIN',
