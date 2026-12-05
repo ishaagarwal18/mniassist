@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { PermissionService } from '@abp/ng.core';
 import { routes } from './app.routes';
 import { CurrentUserService } from './core/services/current-user.service';
@@ -48,7 +48,12 @@ describe('application route permissions', () => {
         ),
         {
           provide: CurrentUserService,
-          useValue: { isAuthenticated: () => true, isHost: () => false, isHostAdmin: () => false },
+          useValue: {
+            isAuthenticated: () => true,
+            isHost: () => false,
+            isHostAdmin: () => false,
+            rememberReturnUrl: () => undefined,
+          },
         },
         {
           provide: PermissionService,
@@ -65,6 +70,8 @@ describe('application route permissions', () => {
 });
 
 describe('application fallback route', () => {
+  const rememberReturnUrl = vi.fn();
+
   function setup(isAuthenticated: boolean) {
     TestBed.configureTestingModule({
       providers: [
@@ -73,7 +80,10 @@ describe('application fallback route', () => {
             route.path === 'login' ? { path: 'login', component: LoginStub } : route,
           ),
         ),
-        { provide: CurrentUserService, useValue: { isAuthenticated: () => isAuthenticated } },
+        {
+          provide: CurrentUserService,
+          useValue: { isAuthenticated: () => isAuthenticated, rememberReturnUrl },
+        },
       ],
     });
     return RouterTestingHarness.create();
@@ -94,5 +104,7 @@ describe('application fallback route', () => {
     const harness = await setup(false);
     await harness.navigateByUrl('/home', LoginStub);
     expect(TestBed.inject(Router).url).toBe('/login');
+    // Signing in should bring them back to the page they were after.
+    expect(rememberReturnUrl).toHaveBeenCalledWith('/home');
   });
 });
