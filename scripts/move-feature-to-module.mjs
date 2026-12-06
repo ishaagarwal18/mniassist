@@ -34,14 +34,19 @@ if (!mod) {
   process.exit(2);
 }
 
-// old absolute dir -> new absolute dir
+// old absolute dir -> new absolute dir. A feature may be flat (features/<f>) or already in another module's folder
+// (features/<other>/<f>), e.g. after the map changed which module owns it.
 const moves = new Map();
+const groups = Object.keys(manifest.modules);
 for (const f of mod.web.features) {
-  const from = path.join(features, f);
   const to = path.join(features, moduleId, f);
-  if (fs.existsSync(from) && !fs.existsSync(to)) {
-    moves.set(from, to);
-  }
+  if (fs.existsSync(to)) continue;
+  const flat = path.join(features, f);
+  // features/<f> is a source unless it is the module folder of a feature that shares its name (features/billing/billing).
+  const flatIsGroup = groups.includes(f) && fs.existsSync(path.join(flat, f));
+  const candidates = [flatIsGroup ? null : flat, ...groups.map((g) => path.join(features, g, f))];
+  const from = candidates.find((c) => c && c !== to && fs.existsSync(c) && fs.statSync(c).isDirectory());
+  if (from) moves.set(from, to);
 }
 if (moves.size === 0) {
   console.log(`Nothing to move for "${moduleId}": its features are already grouped (or have no folder).`);

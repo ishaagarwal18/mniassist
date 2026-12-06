@@ -77,7 +77,7 @@ const EMPTY: Draft = {
   selector: 'ar-consent-texts',
   imports: [ArTopbar, ArButton, ArChip, DatePipe, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: '../shared/work-page.scss',
+  styleUrl: '../../platform/shared/work-page.scss',
   template: `
     <ar-topbar
       title="Consent wording"

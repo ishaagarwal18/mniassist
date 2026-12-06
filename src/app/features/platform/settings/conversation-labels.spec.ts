@@ -1,4 +1,4 @@
-import { versionState } from '../compliance/consent-texts';
+import { versionState } from '../../communication/compliance/consent-texts';
 import { toggleId } from '../../communication/inbox/conversation-label-picker';
 import { labelProblem } from './conversation-labels';
 

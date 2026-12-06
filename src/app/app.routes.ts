@@ -55,14 +55,17 @@ export const routes: Routes = [
     // The public status page (T-19): no sign-in and no shell, so it opens when sign-in is what is broken.
     path: 'status',
     title: 'System status · MNI Assist',
-    loadComponent: () => import('./features/platform/status/status-page').then((m) => m.ArStatusPage),
+    loadComponent: () =>
+      import('./features/platform/status/status-page').then((m) => m.ArStatusPage),
   },
   {
     // Where Google / Microsoft send the browser back after "Sign in with…" (M01-7).
     path: 'login/external',
     title: 'Signing in · MNI Assist',
     loadComponent: () =>
-      import('./features/platform/account/external-login-callback').then((m) => m.ArExternalLoginCallback),
+      import('./features/platform/account/external-login-callback').then(
+        (m) => m.ArExternalLoginCallback,
+      ),
   },
   {
     path: 'signup',
@@ -73,13 +76,16 @@ export const routes: Routes = [
     path: 'api-onboarding',
     title: 'WhatsApp API onboarding · MNI Assist',
     loadComponent: () =>
-      import('./features/onboarding/landing/api-customer-onboarding').then((m) => m.ArApiCustomerOnboarding),
+      import('./features/onboarding/landing/api-customer-onboarding').then(
+        (m) => m.ArApiCustomerOnboarding,
+      ),
   },
   {
     // The API customer's own page: signed in by an emailed code, no AutoReach login and no app shell.
     path: 'api-portal',
     title: 'API portal · MNI Assist',
-    loadComponent: () => import('./features/onboarding/landing/api-portal').then((m) => m.ArApiPortal),
+    loadComponent: () =>
+      import('./features/onboarding/landing/api-portal').then((m) => m.ArApiPortal),
   },
   {
     path: 'forgot-password',
@@ -90,7 +96,8 @@ export const routes: Routes = [
   {
     path: 'reset-password',
     title: 'Choose a new password · MNI Assist',
-    loadComponent: () => import('./features/platform/account/reset-password').then((m) => m.ArResetPassword),
+    loadComponent: () =>
+      import('./features/platform/account/reset-password').then((m) => m.ArResetPassword),
   },
   {
     // Where an invitation email's link lands (WorkspaceMemberAppService builds it): no login, no shell.
@@ -102,19 +109,22 @@ export const routes: Routes = [
   {
     path: 'confirm-email',
     title: 'Confirm your email · MNI Assist',
-    loadComponent: () => import('./features/platform/account/confirm-email').then((m) => m.ArConfirmEmail),
+    loadComponent: () =>
+      import('./features/platform/account/confirm-email').then((m) => m.ArConfirmEmail),
   },
   {
     // The customer's page to sign a FAT, SAT or commissioning certificate: no login, no app shell.
     path: 'sign/test/:token',
     title: 'Sign the certificate · MNI Assist',
-    loadComponent: () => import('./features/service/signing/test-signing').then((m) => m.ArTestSigning),
+    loadComponent: () =>
+      import('./features/service/signing/test-signing').then((m) => m.ArTestSigning),
   },
   {
     // The customer's signing page: no login, no app shell. The link is the credential.
     path: 'sign/:token',
     title: 'Review and sign · MNI Assist',
-    loadComponent: () => import('./features/service/signing/quote-signing').then((m) => m.ArQuoteSigning),
+    loadComponent: () =>
+      import('./features/service/signing/quote-signing').then((m) => m.ArQuoteSigning),
   },
   {
     // A lead-capture form's public page: no login, no app shell. The address is all a visitor holds.
@@ -132,7 +142,8 @@ export const routes: Routes = [
     // The public "raise a ticket" page: no login, no app shell, the same way a lead-capture form's page works.
     path: 't/:code',
     title: 'Raise a ticket',
-    loadComponent: () => import('./features/service/helpdesk/ticket-portal').then((m) => m.ArTicketPortal),
+    loadComponent: () =>
+      import('./features/service/helpdesk/ticket-portal').then((m) => m.ArTicketPortal),
   },
   {
     // The page a machine's QR sticker opens: no login, no app shell. Report a breakdown, ask for service, see cover after a WhatsApp code.
@@ -158,27 +169,32 @@ export const routes: Routes = [
     // A distributor's public catalogue: anyone looks up parts and sends an enquiry. No login, no app shell.
     path: 'catalogue/:code',
     title: 'Spares catalogue',
-    loadComponent: () => import('./features/crm/reorder/catalogue-page').then((m) => m.ArCataloguePage),
+    loadComponent: () =>
+      import('./features/crm/reorder/catalogue-page').then((m) => m.ArCataloguePage),
   },
   {
     path: 'roi',
     title: 'ROI calculator · MNI Assist',
-    loadComponent: () => import('./features/onboarding/landing/roi-calculator').then((m) => m.ArRoiCalculator),
+    loadComponent: () =>
+      import('./features/onboarding/landing/roi-calculator').then((m) => m.ArRoiCalculator),
   },
   {
     path: 'industries',
     title: 'Industries · MNI Assist',
-    loadComponent: () => import('./features/onboarding/landing/industry-page').then((m) => m.ArIndustryPage),
+    loadComponent: () =>
+      import('./features/onboarding/landing/industry-page').then((m) => m.ArIndustryPage),
   },
   {
     path: 'industries/:segment',
     title: 'Industries · MNI Assist',
-    loadComponent: () => import('./features/onboarding/landing/industry-page').then((m) => m.ArIndustryPage),
+    loadComponent: () =>
+      import('./features/onboarding/landing/industry-page').then((m) => m.ArIndustryPage),
   },
   {
     path: 'privacy',
     title: 'Privacy Policy · MNI Assist',
-    loadComponent: () => import('./features/platform/legal/privacy-policy').then((m) => m.ArPrivacyPolicy),
+    loadComponent: () =>
+      import('./features/platform/legal/privacy-policy').then((m) => m.ArPrivacyPolicy),
   },
   {
     path: 'terms',
@@ -192,14 +208,18 @@ export const routes: Routes = [
     title: 'Confirm subscription · MNI Assist',
     data: { mode: 'confirm' },
     loadComponent: () =>
-      import('./features/engagement/newsletter/newsletter-link-page').then((m) => m.ArNewsletterLinkPage),
+      import('./features/engagement/newsletter/newsletter-link-page').then(
+        (m) => m.ArNewsletterLinkPage,
+      ),
   },
   {
     path: 'newsletter/unsubscribe',
     title: 'Unsubscribe · MNI Assist',
     data: { mode: 'unsubscribe' },
     loadComponent: () =>
-      import('./features/engagement/newsletter/newsletter-link-page').then((m) => m.ArNewsletterLinkPage),
+      import('./features/engagement/newsletter/newsletter-link-page').then(
+        (m) => m.ArNewsletterLinkPage,
+      ),
   },
   {
     // The field engineer's phone app: signed in, but no app shell. Works offline once loaded.
@@ -228,7 +248,8 @@ export const routes: Routes = [
         path: 'home',
         data: { preload: true },
         title: 'Home · MNI Assist',
-        loadComponent: () => import('./features/analytics/dashboard/dashboard').then((m) => m.ArDashboard),
+        loadComponent: () =>
+          import('./features/analytics/dashboard/dashboard').then((m) => m.ArDashboard),
       },
       {
         path: 'inbox',
@@ -240,7 +261,8 @@ export const routes: Routes = [
         path: 'contacts',
         data: { preload: true },
         title: 'Contacts · MNI Assist',
-        loadComponent: () => import('./features/communication/contacts/contacts').then((m) => m.ArContacts),
+        loadComponent: () =>
+          import('./features/communication/contacts/contacts').then((m) => m.ArContacts),
       },
       {
         path: 'contacts/new',
@@ -257,12 +279,14 @@ export const routes: Routes = [
       {
         path: 'contacts/segments',
         title: 'Audience builder · MNI Assist',
-        loadComponent: () => import('./features/communication/contacts/segments').then((m) => m.ArSegments),
+        loadComponent: () =>
+          import('./features/communication/contacts/segments').then((m) => m.ArSegments),
       },
       {
         path: 'contacts/accounts',
         title: 'Accounts · MNI Assist',
-        loadComponent: () => import('./features/communication/contacts/accounts').then((m) => m.ArAccounts),
+        loadComponent: () =>
+          import('./features/communication/contacts/accounts').then((m) => m.ArAccounts),
       },
       {
         path: 'contacts/accounts/new',
@@ -304,7 +328,9 @@ export const routes: Routes = [
         path: 'contacts/:id/message',
         title: 'Message customer · MNI Assist',
         loadComponent: () =>
-          import('./features/communication/contacts/customer-message').then((m) => m.ArCustomerMessage),
+          import('./features/communication/contacts/customer-message').then(
+            (m) => m.ArCustomerMessage,
+          ),
       },
       {
         path: 'contacts/:id/360',
@@ -315,13 +341,16 @@ export const routes: Routes = [
       {
         path: 'contacts/duplicates',
         title: 'Duplicates · MNI Assist',
-        loadComponent: () => import('./features/communication/contacts/duplicates').then((m) => m.ArDuplicates),
+        loadComponent: () =>
+          import('./features/communication/contacts/duplicates').then((m) => m.ArDuplicates),
       },
       {
         path: 'campaigns',
         title: 'Campaigns · MNI Assist',
         loadComponent: () =>
-          import('./features/engagement/campaigns/campaign-builder').then((m) => m.ArCampaignBuilder),
+          import('./features/engagement/campaigns/campaign-builder').then(
+            (m) => m.ArCampaignBuilder,
+          ),
       },
       {
         path: 'campaigns/:id/ab-test',
@@ -338,24 +367,30 @@ export const routes: Routes = [
       {
         path: 'templates',
         title: 'Templates · MNI Assist',
-        loadComponent: () => import('./features/communication/templates/templates').then((m) => m.ArTemplates),
+        loadComponent: () =>
+          import('./features/communication/templates/templates').then((m) => m.ArTemplates),
       },
       {
         path: 'templates/new',
         title: 'New template · MNI Assist',
         loadComponent: () =>
-          import('./features/communication/templates/template-composer').then((m) => m.ArTemplateComposer),
+          import('./features/communication/templates/template-composer').then(
+            (m) => m.ArTemplateComposer,
+          ),
       },
       {
         path: 'templates/:id/edit',
         title: 'Edit template · MNI Assist',
         loadComponent: () =>
-          import('./features/communication/templates/template-composer').then((m) => m.ArTemplateComposer),
+          import('./features/communication/templates/template-composer').then(
+            (m) => m.ArTemplateComposer,
+          ),
       },
       {
         path: 'analytics',
         title: 'Analytics · MNI Assist',
-        loadComponent: () => import('./features/analytics/analytics/analytics').then((m) => m.ArAnalytics),
+        loadComponent: () =>
+          import('./features/analytics/analytics/analytics').then((m) => m.ArAnalytics),
       },
       formPage('analytics/drilldown', 'Conversion drill-down', 'drilldown', () =>
         import('./features/analytics/analytics/analytics').then((m) => m.ArAnalytics),
@@ -364,7 +399,9 @@ export const routes: Routes = [
         path: 'analytics/campaigns',
         title: 'Campaign results · MNI Assist',
         loadComponent: () =>
-          import('./features/analytics/analytics/campaign-results').then((m) => m.ArCampaignResults),
+          import('./features/analytics/analytics/campaign-results').then(
+            (m) => m.ArCampaignResults,
+          ),
       },
       {
         path: 'analytics/ads',
@@ -442,7 +479,9 @@ export const routes: Routes = [
         path: 'billing/retention',
         title: 'Retention · MNI Assist',
         loadComponent: () =>
-          import('./features/accounting/project-billing/retention-page').then((m) => m.ArRetentionPage),
+          import('./features/accounting/project-billing/retention-page').then(
+            (m) => m.ArRetentionPage,
+          ),
       },
       {
         path: 'oem/registrations',
@@ -509,25 +548,33 @@ export const routes: Routes = [
         path: 'projects/report',
         title: 'Project report · MNI Assist',
         loadComponent: () =>
-          import('./features/operations/projects/project-report-page').then((m) => m.ArProjectReportPage),
+          import('./features/operations/projects/project-report-page').then(
+            (m) => m.ArProjectReportPage,
+          ),
       },
       {
         path: 'projects/competitors',
         title: 'Competitor brands · MNI Assist',
         loadComponent: () =>
-          import('./features/operations/projects/competitors-page').then((m) => m.ArCompetitorsPage),
+          import('./features/operations/projects/competitors-page').then(
+            (m) => m.ArCompetitorsPage,
+          ),
       },
       {
         path: 'projects/new',
         title: 'New project · MNI Assist',
         loadComponent: () =>
-          import('./features/operations/projects/project-form-page').then((m) => m.ArProjectFormPage),
+          import('./features/operations/projects/project-form-page').then(
+            (m) => m.ArProjectFormPage,
+          ),
       },
       {
         path: 'projects/:id/edit',
         title: 'Edit project · MNI Assist',
         loadComponent: () =>
-          import('./features/operations/projects/project-form-page').then((m) => m.ArProjectFormPage),
+          import('./features/operations/projects/project-form-page').then(
+            (m) => m.ArProjectFormPage,
+          ),
       },
       {
         path: 'projects/:id',
@@ -543,7 +590,8 @@ export const routes: Routes = [
       {
         path: 'quotations',
         title: 'Quotations · MNI Assist',
-        loadComponent: () => import('./features/crm/pipeline/quotations').then((m) => m.ArQuotations),
+        loadComponent: () =>
+          import('./features/crm/pipeline/quotations').then((m) => m.ArQuotations),
       },
       {
         path: 'quotations/new',
@@ -591,7 +639,9 @@ export const routes: Routes = [
         path: 'pipeline/ai-negotiator',
         title: 'Autonomous AI Negotiator · MNI Assist',
         loadComponent: () =>
-          import('./features/crm/pipeline/ai-negotiator/ai-negotiator').then((m) => m.ArAiNegotiator),
+          import('./features/crm/pipeline/ai-negotiator/ai-negotiator').then(
+            (m) => m.ArAiNegotiator,
+          ),
       },
       {
         path: 'pipeline/projection-plan',
@@ -604,37 +654,48 @@ export const routes: Routes = [
       {
         path: 'sales/orders',
         title: 'Sales orders · MNI Assist',
-        loadComponent: () => import('./features/accounting/sales/orders/orders').then((m) => m.ArSalesOrders),
+        loadComponent: () =>
+          import('./features/accounting/sales/orders/orders').then((m) => m.ArSalesOrders),
       },
       {
         path: 'sales/orders/new',
         title: 'New sales order · MNI Assist',
         loadComponent: () =>
-          import('./features/accounting/sales/new-sales-record-pages').then((m) => m.ArNewSalesOrderPage),
+          import('./features/accounting/sales/new-sales-record-pages').then(
+            (m) => m.ArNewSalesOrderPage,
+          ),
       },
       {
         path: 'sales/orders/:id/edit',
         title: 'Edit sales order · MNI Assist',
         loadComponent: () =>
-          import('./features/accounting/sales/new-sales-record-pages').then((m) => m.ArEditSalesOrderPage),
+          import('./features/accounting/sales/new-sales-record-pages').then(
+            (m) => m.ArEditSalesOrderPage,
+          ),
       },
       {
         path: 'sales/orders/:id',
         title: 'Sales order · MNI Assist',
         loadComponent: () =>
-          import('./features/accounting/sales/orders/sales-order-page').then((m) => m.ArSalesOrderPage),
+          import('./features/accounting/sales/orders/sales-order-page').then(
+            (m) => m.ArSalesOrderPage,
+          ),
       },
       {
         path: 'sales/challans',
         title: 'Delivery challans · MNI Assist',
         loadComponent: () =>
-          import('./features/accounting/sales/challans/delivery-challans').then((m) => m.ArDeliveryChallans),
+          import('./features/accounting/sales/challans/delivery-challans').then(
+            (m) => m.ArDeliveryChallans,
+          ),
       },
       {
         path: 'sales/challans/new',
         title: 'New delivery challan · MNI Assist',
         loadComponent: () =>
-          import('./features/accounting/sales/new-sales-record-pages').then((m) => m.ArNewDeliveryChallanPage),
+          import('./features/accounting/sales/new-sales-record-pages').then(
+            (m) => m.ArNewDeliveryChallanPage,
+          ),
       },
       {
         path: 'sales/challans/:id/edit',
@@ -656,19 +717,25 @@ export const routes: Routes = [
         path: 'sales/invoices',
         title: 'Sales invoices · MNI Assist',
         loadComponent: () =>
-          import('./features/accounting/sales/invoices/sales-invoices').then((m) => m.ArSalesInvoices),
+          import('./features/accounting/sales/invoices/sales-invoices').then(
+            (m) => m.ArSalesInvoices,
+          ),
       },
       {
         path: 'sales/invoices/new',
         title: 'New invoice · MNI Assist',
         loadComponent: () =>
-          import('./features/accounting/sales/new-sales-record-pages').then((m) => m.ArNewSalesInvoicePage),
+          import('./features/accounting/sales/new-sales-record-pages').then(
+            (m) => m.ArNewSalesInvoicePage,
+          ),
       },
       {
         path: 'sales/invoices/:id',
         title: 'Sales invoice · MNI Assist',
         loadComponent: () =>
-          import('./features/accounting/sales/invoices/sales-invoice-page').then((m) => m.ArSalesInvoicePage),
+          import('./features/accounting/sales/invoices/sales-invoice-page').then(
+            (m) => m.ArSalesInvoicePage,
+          ),
       },
       {
         path: 'renewals',
@@ -689,7 +756,8 @@ export const routes: Routes = [
       {
         path: 'collections',
         title: 'Collections · MNI Assist',
-        loadComponent: () => import('./features/billing/payments/collections').then((m) => m.ArCollections),
+        loadComponent: () =>
+          import('./features/billing/payments/collections').then((m) => m.ArCollections),
       },
       {
         path: 'collections/settings',
@@ -713,12 +781,14 @@ export const routes: Routes = [
       {
         path: 'reports',
         title: 'Reports · MNI Assist',
-        loadComponent: () => import('./features/analytics/reports/reports-hub').then((m) => m.ArReportsHub),
+        loadComponent: () =>
+          import('./features/analytics/reports/reports-hub').then((m) => m.ArReportsHub),
       },
       {
         path: 'reports/exports',
         title: 'My exports · MNI Assist',
-        loadComponent: () => import('./features/analytics/reports/my-exports').then((m) => m.ArMyExports),
+        loadComponent: () =>
+          import('./features/analytics/reports/my-exports').then((m) => m.ArMyExports),
       },
       {
         path: 'reports/business',
@@ -729,7 +799,8 @@ export const routes: Routes = [
       {
         path: 'purchasing',
         title: 'Purchasing · MNI Assist',
-        loadComponent: () => import('./features/operations/inventory/purchasing').then((m) => m.ArPurchasing),
+        loadComponent: () =>
+          import('./features/operations/inventory/purchasing').then((m) => m.ArPurchasing),
       },
       {
         path: 'purchasing/suppliers/new',
@@ -767,7 +838,9 @@ export const routes: Routes = [
         path: 'purchasing/bills/new',
         title: 'Record supplier bill · MNI Assist',
         loadComponent: () =>
-          import('./features/operations/purchasing/bills/new-vendor-bill').then((m) => m.ArNewVendorBillPage),
+          import('./features/operations/purchasing/bills/new-vendor-bill').then(
+            (m) => m.ArNewVendorBillPage,
+          ),
       },
       {
         path: 'purchasing/debit-notes/new',
@@ -789,13 +862,17 @@ export const routes: Routes = [
         path: 'purchasing/grn/:id/inspect',
         title: 'QC inspection · MNI Assist',
         loadComponent: () =>
-          import('./features/operations/purchasing/grn/grn-inspect-page').then((m) => m.ArGrnInspectPage),
+          import('./features/operations/purchasing/grn/grn-inspect-page').then(
+            (m) => m.ArGrnInspectPage,
+          ),
       },
       {
         path: 'purchasing/grn/:id',
         title: 'Goods receipt · MNI Assist',
         loadComponent: () =>
-          import('./features/operations/purchasing/grn/grn-detail-page').then((m) => m.ArGrnDetailPage),
+          import('./features/operations/purchasing/grn/grn-detail-page').then(
+            (m) => m.ArGrnDetailPage,
+          ),
       },
       {
         path: 'purchasing/grn',
@@ -809,13 +886,17 @@ export const routes: Routes = [
         path: 'purchasing/bills/:id',
         title: 'Vendor bill · MNI Assist',
         loadComponent: () =>
-          import('./features/operations/purchasing/bills/bill-detail-page').then((m) => m.ArBillDetailPage),
+          import('./features/operations/purchasing/bills/bill-detail-page').then(
+            (m) => m.ArBillDetailPage,
+          ),
       },
       {
         path: 'purchasing/bills',
         title: 'Vendor bills · MNI Assist',
         loadComponent: () =>
-          import('./features/operations/purchasing/bills/vendor-bills').then((m) => m.VendorBillsComponent),
+          import('./features/operations/purchasing/bills/vendor-bills').then(
+            (m) => m.VendorBillsComponent,
+          ),
       },
       {
         path: 'purchasing/debit-notes/:id',
@@ -837,13 +918,17 @@ export const routes: Routes = [
         path: 'purchasing/vendor-360',
         title: 'Vendor 360 · MNI Assist',
         loadComponent: () =>
-          import('./features/operations/purchasing/vendor-360/vendor-360').then((m) => m.Vendor360Component),
+          import('./features/operations/purchasing/vendor-360/vendor-360').then(
+            (m) => m.Vendor360Component,
+          ),
       },
       {
         path: 'purchasing/vendor-360/:id',
         title: 'Vendor 360 · MNI Assist',
         loadComponent: () =>
-          import('./features/operations/purchasing/vendor-360/vendor-360').then((m) => m.Vendor360Component),
+          import('./features/operations/purchasing/vendor-360/vendor-360').then(
+            (m) => m.Vendor360Component,
+          ),
       },
       {
         path: 'manufacturing/bom',
@@ -857,19 +942,25 @@ export const routes: Routes = [
         path: 'manufacturing/bom/new',
         title: 'Create Bill of Materials · MNI Assist',
         loadComponent: () =>
-          import('./features/operations/manufacturing/bom/new-bom-page').then((m) => m.ArNewBomPage),
+          import('./features/operations/manufacturing/bom/new-bom-page').then(
+            (m) => m.ArNewBomPage,
+          ),
       },
       {
         path: 'manufacturing/bom/:id/edit',
         title: 'Edit Bill of Materials · MNI Assist',
         loadComponent: () =>
-          import('./features/operations/manufacturing/bom/new-bom-page').then((m) => m.ArNewBomPage),
+          import('./features/operations/manufacturing/bom/new-bom-page').then(
+            (m) => m.ArNewBomPage,
+          ),
       },
       {
         path: 'manufacturing/bom/:id',
         title: 'BOM Details · MNI Assist',
         loadComponent: () =>
-          import('./features/operations/manufacturing/bom/bom-detail-page').then((m) => m.ArBomDetailPage),
+          import('./features/operations/manufacturing/bom/bom-detail-page').then(
+            (m) => m.ArBomDetailPage,
+          ),
       },
       {
         path: 'manufacturing/work-orders/new',
@@ -891,7 +982,9 @@ export const routes: Routes = [
         path: 'field-service/amc',
         title: 'AMC contracts · MNI Assist',
         loadComponent: () =>
-          import('./features/service/field-service/amc/amc-contracts').then((m) => m.AmcContractsComponent),
+          import('./features/service/field-service/amc/amc-contracts').then(
+            (m) => m.AmcContractsComponent,
+          ),
       },
       {
         path: 'field-service/amc/new',
@@ -1052,13 +1145,17 @@ export const routes: Routes = [
         path: 'reorders/settings',
         title: 'Re-order portal settings · MNI Assist',
         loadComponent: () =>
-          import('./features/crm/reorder/reorder-settings-page').then((m) => m.ArReorderSettingsPage),
+          import('./features/crm/reorder/reorder-settings-page').then(
+            (m) => m.ArReorderSettingsPage,
+          ),
       },
       {
         path: 'reorders/dispatch/:quotationId',
         title: 'Dispatch an order · MNI Assist',
         loadComponent: () =>
-          import('./features/crm/reorder/reorder-dispatch-page').then((m) => m.ArReorderDispatchPage),
+          import('./features/crm/reorder/reorder-dispatch-page').then(
+            (m) => m.ArReorderDispatchPage,
+          ),
       },
       {
         path: 'network',
@@ -1095,7 +1192,8 @@ export const routes: Routes = [
       {
         path: 'compliance/dpdp',
         title: 'DPDP readiness · MNI Assist',
-        loadComponent: () => import('./features/platform/compliance/dpdp').then((m) => m.ArDpdp),
+        loadComponent: () =>
+          import('./features/communication/compliance/dpdp').then((m) => m.ArDpdp),
       },
       {
         path: 'installed-base',
@@ -1133,7 +1231,9 @@ export const routes: Routes = [
         path: 'documents/lifecycle',
         title: 'Lifecycle rules · MNI Assist',
         loadComponent: () =>
-          import('./features/crm/pipeline/obsolescence/lifecycle-page').then((m) => m.ArLifecyclePage),
+          import('./features/crm/pipeline/obsolescence/lifecycle-page').then(
+            (m) => m.ArLifecyclePage,
+          ),
       },
       {
         path: 'installed-base/:id',
@@ -1144,13 +1244,14 @@ export const routes: Routes = [
       {
         path: 'compliance',
         title: 'Compliance · MNI Assist',
-        loadComponent: () => import('./features/platform/compliance/compliance').then((m) => m.ArCompliance),
+        loadComponent: () =>
+          import('./features/communication/compliance/compliance').then((m) => m.ArCompliance),
       },
       formPage('compliance/requests/new', 'Log a DPDP request · MNI Assist', 'new', () =>
-        import('./features/platform/compliance/compliance').then((m) => m.ArCompliance),
+        import('./features/communication/compliance/compliance').then((m) => m.ArCompliance),
       ),
       formPage('compliance/breaches/new', 'Log a data breach', 'breach', () =>
-        import('./features/platform/compliance/compliance').then((m) => m.ArCompliance),
+        import('./features/communication/compliance/compliance').then((m) => m.ArCompliance),
       ),
       {
         path: 'automations',
@@ -1174,7 +1275,9 @@ export const routes: Routes = [
         path: 'automations/:id',
         title: 'Automation builder · MNI Assist',
         loadComponent: () =>
-          import('./features/engagement/automations/automation-builder').then((m) => m.ArAutomationBuilder),
+          import('./features/engagement/automations/automation-builder').then(
+            (m) => m.ArAutomationBuilder,
+          ),
       },
       {
         path: 'flows',
@@ -1184,7 +1287,8 @@ export const routes: Routes = [
       {
         path: 'flows/:id',
         title: 'Flow designer · MNI Assist',
-        loadComponent: () => import('./features/engagement/flows/flow-designer').then((m) => m.ArFlowDesigner),
+        loadComponent: () =>
+          import('./features/engagement/flows/flow-designer').then((m) => m.ArFlowDesigner),
       },
       {
         path: 'tasks',
@@ -1280,7 +1384,8 @@ export const routes: Routes = [
       {
         path: 'helpdesk',
         title: 'Helpdesk · MNI Assist',
-        loadComponent: () => import('./features/service/helpdesk/helpdesk').then((m) => m.ArHelpdesk),
+        loadComponent: () =>
+          import('./features/service/helpdesk/helpdesk').then((m) => m.ArHelpdesk),
       },
       {
         path: 'helpdesk/new',
@@ -1306,7 +1411,9 @@ export const routes: Routes = [
         path: 'helpdesk/:id',
         title: 'Ticket Details · MNI Assist',
         loadComponent: () =>
-          import('./features/service/helpdesk/ticket-detail-page').then((m) => m.ArTicketDetailPage),
+          import('./features/service/helpdesk/ticket-detail-page').then(
+            (m) => m.ArTicketDetailPage,
+          ),
       },
       {
         path: 'meetings',
@@ -1314,12 +1421,15 @@ export const routes: Routes = [
         loadComponent: () => import('./features/crm/activities/meetings').then((m) => m.ArMeetings),
       },
       formPage('meetings/new', 'Schedule meeting', 'new', () =>
-        import('./features/crm/activities/schedule-meeting-page').then((m) => m.ArScheduleMeetingPage),
+        import('./features/crm/activities/schedule-meeting-page').then(
+          (m) => m.ArScheduleMeetingPage,
+        ),
       ),
       {
         path: 'documents',
         title: 'Documents · MNI Assist',
-        loadComponent: () => import('./features/platform/documents/documents').then((m) => m.ArDocuments),
+        loadComponent: () =>
+          import('./features/platform/documents/documents').then((m) => m.ArDocuments),
       },
       formPage('documents/new', 'Upload a document', 'new', () =>
         import('./features/platform/documents/documents').then((m) => m.ArDocuments),
@@ -1327,7 +1437,8 @@ export const routes: Routes = [
       {
         path: 'documents/products',
         title: 'Products · MNI Assist',
-        loadComponent: () => import('./features/platform/documents/products').then((m) => m.ArProducts),
+        loadComponent: () =>
+          import('./features/platform/documents/products').then((m) => m.ArProducts),
       },
       formPage('documents/products/new', 'New product', 'new', () =>
         import('./features/platform/documents/products').then((m) => m.ArProducts),
@@ -1344,7 +1455,8 @@ export const routes: Routes = [
       {
         path: 'documents/price-lists',
         title: 'Price lists · MNI Assist',
-        loadComponent: () => import('./features/platform/documents/price-lists').then((m) => m.ArPriceLists),
+        loadComponent: () =>
+          import('./features/platform/documents/price-lists').then((m) => m.ArPriceLists),
       },
       formPage('documents/price-lists/new', 'New price list', 'new', () =>
         import('./features/platform/documents/price-lists').then((m) => m.ArPriceLists),
@@ -1372,7 +1484,8 @@ export const routes: Routes = [
       {
         path: 'channels',
         title: 'Channels · MNI Assist',
-        loadComponent: () => import('./features/communication/channels/channels').then((m) => m.ArChannels),
+        loadComponent: () =>
+          import('./features/communication/channels/channels').then((m) => m.ArChannels),
       },
       formPage('channels/connect', 'Connect channel', 'connect', () =>
         import('./features/communication/channels/channels').then((m) => m.ArChannels),
@@ -1384,7 +1497,9 @@ export const routes: Routes = [
         path: 'channels/social',
         title: 'Messenger & Instagram · MNI Assist',
         loadComponent: () =>
-          import('./features/communication/channels/social-channels').then((m) => m.ArSocialChannels),
+          import('./features/communication/channels/social-channels').then(
+            (m) => m.ArSocialChannels,
+          ),
       },
       {
         // Meta returns here after Facebook Login (Messenger:Api:RedirectUri).
@@ -1392,7 +1507,9 @@ export const routes: Routes = [
         title: 'Connecting Messenger · MNI Assist',
         data: { callback: 'messenger', authenticatedOnly: true },
         loadComponent: () =>
-          import('./features/communication/channels/social-channels').then((m) => m.ArSocialChannels),
+          import('./features/communication/channels/social-channels').then(
+            (m) => m.ArSocialChannels,
+          ),
       },
       {
         // Meta returns here after Instagram Business Login (Instagram:Api:RedirectUri).
@@ -1400,12 +1517,15 @@ export const routes: Routes = [
         title: 'Connecting Instagram · MNI Assist',
         data: { callback: 'instagram', authenticatedOnly: true },
         loadComponent: () =>
-          import('./features/communication/channels/social-channels').then((m) => m.ArSocialChannels),
+          import('./features/communication/channels/social-channels').then(
+            (m) => m.ArSocialChannels,
+          ),
       },
       {
         path: 'channels/sms',
         title: 'SMS set-up · MNI Assist',
-        loadComponent: () => import('./features/communication/channels/sms-setup').then((m) => m.ArSmsSetup),
+        loadComponent: () =>
+          import('./features/communication/channels/sms-setup').then((m) => m.ArSmsSetup),
       },
       {
         path: 'channels/:id/health',
@@ -1422,7 +1542,8 @@ export const routes: Routes = [
       {
         path: 'channels/numbers',
         title: 'Display name & PIN · MNI Assist',
-        loadComponent: () => import('./features/communication/channels/numbers').then((m) => m.ArNumbers),
+        loadComponent: () =>
+          import('./features/communication/channels/numbers').then((m) => m.ArNumbers),
       },
       formPage('channels/numbers/connect', 'Connect number', 'connect', () =>
         import('./features/communication/channels/numbers').then((m) => m.ArNumbers),
@@ -1433,7 +1554,8 @@ export const routes: Routes = [
       {
         path: 'channels/telecom',
         title: 'Telecom & Reseller Numbers · MNI Assist',
-        loadComponent: () => import('./features/communication/channels/telecom').then((m) => m.ArTelecom),
+        loadComponent: () =>
+          import('./features/communication/channels/telecom').then((m) => m.ArTelecom),
       },
       formPage('channels/telecom/new', 'Add telecom number', 'new', () =>
         import('./features/communication/channels/telecom').then((m) => m.ArTelecom),
@@ -1453,7 +1575,8 @@ export const routes: Routes = [
       {
         path: 'resellers',
         title: 'Reseller programme · MNI Assist',
-        loadComponent: () => import('./features/platform/resellers/resellers').then((m) => m.ArResellers),
+        loadComponent: () =>
+          import('./features/platform/resellers/resellers').then((m) => m.ArResellers),
       },
       formPage('resellers/register', 'Register partner', 'register', () =>
         import('./features/platform/resellers/resellers').then((m) => m.ArResellers),
@@ -1473,13 +1596,15 @@ export const routes: Routes = [
       {
         path: 'channels/lead-forms',
         title: 'Lead forms · MNI Assist',
-        loadComponent: () => import('./features/communication/channels/lead-forms').then((m) => m.ArLeadForms),
+        loadComponent: () =>
+          import('./features/communication/channels/lead-forms').then((m) => m.ArLeadForms),
       },
       {
         // Facebook sends the person back here after "Connect a Facebook Page".
         path: 'channels/lead-forms/callback',
         title: 'Lead forms · MNI Assist',
-        loadComponent: () => import('./features/communication/channels/lead-forms').then((m) => m.ArLeadForms),
+        loadComponent: () =>
+          import('./features/communication/channels/lead-forms').then((m) => m.ArLeadForms),
       },
       {
         path: 'channels/widget',
@@ -1496,7 +1621,8 @@ export const routes: Routes = [
       {
         path: 'channels/catalogue',
         title: 'Catalogue · MNI Assist',
-        loadComponent: () => import('./features/communication/channels/catalogue').then((m) => m.ArCatalogue),
+        loadComponent: () =>
+          import('./features/communication/channels/catalogue').then((m) => m.ArCatalogue),
       },
       formPage('channels/catalogue/new', 'Add catalogue product', 'new', () =>
         import('./features/communication/channels/catalogue').then((m) => m.ArCatalogue),
@@ -1510,19 +1636,24 @@ export const routes: Routes = [
       {
         path: 'channels/voice-ivr',
         title: 'Voice / IVR · MNI Assist',
-        loadComponent: () => import('./features/communication/channels/voice-ivr').then((m) => m.ArVoiceIvr),
+        loadComponent: () =>
+          import('./features/communication/channels/voice-ivr').then((m) => m.ArVoiceIvr),
       },
       {
         path: 'channels/voice-ivr/prompts/new',
         title: 'New IVR Prompt · MNI Assist',
         loadComponent: () =>
-          import('./features/communication/channels/ivr-prompt-page').then((m) => m.ArIvrPromptPage),
+          import('./features/communication/channels/ivr-prompt-page').then(
+            (m) => m.ArIvrPromptPage,
+          ),
       },
       {
         path: 'channels/voice-ivr/prompts/:id',
         title: 'Edit IVR Prompt · MNI Assist',
         loadComponent: () =>
-          import('./features/communication/channels/ivr-prompt-page').then((m) => m.ArIvrPromptPage),
+          import('./features/communication/channels/ivr-prompt-page').then(
+            (m) => m.ArIvrPromptPage,
+          ),
       },
       {
         path: 'notifications',
@@ -1533,7 +1664,8 @@ export const routes: Routes = [
       {
         path: 'billing/invoices',
         title: 'Invoices · MNI Assist',
-        loadComponent: () => import('./features/billing/billing/invoices').then((m) => m.ArInvoices),
+        loadComponent: () =>
+          import('./features/billing/billing/invoices').then((m) => m.ArInvoices),
       },
       formPage('billing/invoices/generate', 'Generate invoice · MNI Assist', 'generate', () =>
         import('./features/billing/billing/invoices').then((m) => m.ArInvoices),
@@ -1544,7 +1676,8 @@ export const routes: Routes = [
       {
         path: 'settings',
         title: 'Settings · MNI Assist',
-        loadComponent: () => import('./features/platform/settings/settings').then((m) => m.ArSettings),
+        loadComponent: () =>
+          import('./features/platform/settings/settings').then((m) => m.ArSettings),
       },
       {
         path: 'settings/profile',
@@ -1554,24 +1687,28 @@ export const routes: Routes = [
       {
         path: 'settings/members',
         title: 'Members & invites · MNI Assist',
-        loadComponent: () => import('./features/platform/settings/members').then((m) => m.ArMembers),
+        loadComponent: () =>
+          import('./features/platform/settings/members').then((m) => m.ArMembers),
       },
       {
         path: 'settings/labels',
         title: 'Conversation labels · MNI Assist',
         loadComponent: () =>
-          import('./features/platform/settings/conversation-labels').then((m) => m.ArConversationLabels),
+          import('./features/platform/settings/conversation-labels').then(
+            (m) => m.ArConversationLabels,
+          ),
       },
       {
         path: 'compliance/consent-text',
         title: 'Consent wording · MNI Assist',
         loadComponent: () =>
-          import('./features/platform/compliance/consent-texts').then((m) => m.ArConsentTexts),
+          import('./features/communication/compliance/consent-texts').then((m) => m.ArConsentTexts),
       },
       {
         path: 'settings/pick-lists',
         title: 'Pick lists · MNI Assist',
-        loadComponent: () => import('./features/platform/settings/pick-lists').then((m) => m.ArPickLists),
+        loadComponent: () =>
+          import('./features/platform/settings/pick-lists').then((m) => m.ArPickLists),
       },
       {
         path: 'settings/teams',
@@ -1593,12 +1730,14 @@ export const routes: Routes = [
       {
         path: 'settings/branding',
         title: 'Branding · MNI Assist',
-        loadComponent: () => import('./features/platform/settings/branding').then((m) => m.ArBranding),
+        loadComponent: () =>
+          import('./features/platform/settings/branding').then((m) => m.ArBranding),
       },
       {
         path: 'admin/tenants',
         title: 'Workspaces · MNI Assist',
-        loadComponent: () => import('./features/platform/admin/tenants').then((m) => m.ArAdminTenants),
+        loadComponent: () =>
+          import('./features/platform/admin/tenants').then((m) => m.ArAdminTenants),
       },
       formPage('admin/tenants/new', 'New workspace · MNI Assist', 'new', () =>
         import('./features/platform/admin/tenants').then((m) => m.ArAdminTenants),
@@ -1640,7 +1779,8 @@ export const routes: Routes = [
       {
         path: 'admin/audit-logs',
         title: 'Audit log · MNI Assist',
-        loadComponent: () => import('./features/platform/admin/audit-logs').then((m) => m.ArAdminAuditLogs),
+        loadComponent: () =>
+          import('./features/platform/admin/audit-logs').then((m) => m.ArAdminAuditLogs),
       },
       {
         path: 'settings/reports',
@@ -1705,7 +1845,9 @@ export const routes: Routes = [
         path: 'settings/shipping',
         title: 'Shipping · MNI Assist',
         loadComponent: () =>
-          import('./features/platform/settings/shipping-settings').then((m) => m.ArShippingSettings),
+          import('./features/platform/settings/shipping-settings').then(
+            (m) => m.ArShippingSettings,
+          ),
       },
       {
         // The workspace's own Razorpay account for customer payment links. Not platform/payment-gateways, which holds
@@ -1738,7 +1880,8 @@ export const routes: Routes = [
       {
         path: 'platform',
         title: 'Platform · MNI Assist',
-        loadComponent: () => import('./features/platform/platform/console').then((m) => m.ArPlatformConsole),
+        loadComponent: () =>
+          import('./features/platform/platform/console').then((m) => m.ArPlatformConsole),
       },
       formPage('platform/rates/new', 'Schedule rate card · MNI Assist', 'rates-new', () =>
         import('./features/platform/platform/console').then((m) => m.ArPlatformConsole),
@@ -1752,7 +1895,8 @@ export const routes: Routes = [
       {
         path: 'platform/plans',
         title: 'Plans · MNI Assist',
-        loadComponent: () => import('./features/platform/platform/plans-page').then((m) => m.ArPlansPage),
+        loadComponent: () =>
+          import('./features/platform/platform/plans-page').then((m) => m.ArPlansPage),
       },
       {
         path: 'platform/newsletter',
@@ -1814,7 +1958,9 @@ export const routes: Routes = [
         path: 'contacts/exports/:id',
         title: 'Contact export · MNI Assist',
         loadComponent: () =>
-          import('./features/communication/contacts/contact-export-page').then((m) => m.ArContactExportPage),
+          import('./features/communication/contacts/contact-export-page').then(
+            (m) => m.ArContactExportPage,
+          ),
       },
       { path: 'contacts/:id', redirectTo: 'contacts/:id/360', pathMatch: 'full' },
       {
@@ -1835,6 +1981,7 @@ export const routes: Routes = [
   {
     path: '**',
     title: 'Page not found · MNI Assist',
-    loadComponent: () => import('./features/platform/not-found/not-found').then((m) => m.ArNotFound),
+    loadComponent: () =>
+      import('./features/platform/not-found/not-found').then((m) => m.ArNotFound),
   },
 ];
