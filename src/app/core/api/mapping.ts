@@ -3,6 +3,7 @@ import {
   ChannelDto,
   ChannelHealthDto,
   ChannelState,
+  CoexistenceSyncState,
   DisplayNameStatus,
   MessagingTier as ApiMessagingTier,
   QualityRating as ApiQualityRating,
@@ -20,7 +21,12 @@ import {
   MessageStatus,
 } from '../../proxy/messaging';
 import { environment } from '../../../environments/environment';
-import { Channel, MessagingTier, QualityRating } from '../models/channel.model';
+import {
+  Channel,
+  CoexistenceSyncStatus,
+  MessagingTier,
+  QualityRating,
+} from '../models/channel.model';
 import { Contact, ConsentSource, Segment } from '../models/contact.model';
 import { Conversation, Message, MessageMedia } from '../models/conversation.model';
 
@@ -104,8 +110,22 @@ export function toChannel(dto: ChannelDto, health?: ChannelHealthDto): Channel {
     used24h: health?.used24h ?? 0,
     throughput: dto.throughputMps ?? 0,
     restricted: dto.state === ChannelState.Restricted || dto.state === ChannelState.Suspended,
+    coexistence: dto.isCoexistence
+      ? {
+          sync: COEXISTENCE_SYNC[dto.coexistenceSyncState ?? 0],
+          message: dto.coexistenceSyncMessage ?? null,
+        }
+      : undefined,
   };
 }
+
+const COEXISTENCE_SYNC: Record<CoexistenceSyncState, CoexistenceSyncStatus> = {
+  [CoexistenceSyncState.NotApplicable]: 'complete',
+  [CoexistenceSyncState.Pending]: 'pending',
+  [CoexistenceSyncState.Syncing]: 'syncing',
+  [CoexistenceSyncState.Complete]: 'complete',
+  [CoexistenceSyncState.Failed]: 'failed',
+};
 
 export function toSegment(dto: SegmentDto): Segment {
   return {

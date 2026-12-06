@@ -38,4 +38,14 @@ export interface Channel {
   /** Messages per second Meta reports for this number. */
   readonly throughput: number;
   readonly restricted: boolean;
+  /** Present for a number that stays on the WhatsApp Business app and is connected here too. */
+  readonly coexistence?: CoexistenceStatus;
+}
+
+export type CoexistenceSyncStatus = 'pending' | 'syncing' | 'complete' | 'failed';
+
+export interface CoexistenceStatus {
+  readonly sync: CoexistenceSyncStatus;
+  /** What was shared and what was not, or why it failed. */
+  readonly message: string | null;
 }

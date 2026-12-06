@@ -38,6 +38,7 @@ const PROVIDER_LABELS: readonly string[] = [
   'New WhatsApp number',
   'From another BSP',
   'Existing Cloud API account',
+  'Keep my WhatsApp Business app',
 ];
 
 /**
@@ -51,38 +52,86 @@ const PROVIDER_LABELS: readonly string[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-dialog title="Connect a WhatsApp number" (dismiss)="close.emit()">
-      <ar-tabs [tabs]="providerTabs" [active]="provider()" (activeChange)="provider.set($event)" />
+      <ar-tabs
+        [tabs]="providerTabs"
+        [active]="provider()"
+        (activeChange)="selectProvider($event)"
+      />
 
       @if (provider() !== providerTabs[2]) {
-        <ol class="cn__steps">
-          @if (provider() === providerTabs[1]) {
+        @if (coexistence()) {
+          <p class="cn__p">
+            Use the same number in the WhatsApp Business app and in AutoReach. The number is not
+            moved: it stays on the app, and Meta shares your recent one-to-one chats and contacts
+            with AutoReach.
+          </p>
+          <ol class="cn__steps">
             <li>
-              Sign in with the Meta account that manages your current WhatsApp account. Select its
-              existing business portfolio, WhatsApp account and number, then allow AutoReach access.
+              Sign in with Meta. Installing WhatsApp Business does not need a Facebook account, but
+              connecting it here does: the business owner or an admin signs in with Meta to allow
+              AutoReach access.
             </li>
-          } @else {
-            <li>Sign in with Meta and follow the prompts to add your WhatsApp number.</li>
-          }
-          <li>Enter the number’s WhatsApp security PIN to finish connecting.</li>
-        </ol>
-        @if (provider() === providerTabs[1]) {
-          <p class="cn__p">
-            Meta now onboards existing provider numbers by sharing the WhatsApp account with
-            AutoReach. If the account is not listed, ask its business admin to share it with the
-            Meta business shown during signup, then try again. The current provider may remain
-            connected until its access or message routing is changed in Meta.
-          </p>
-          <p class="cn__p">
-            Want to move the number off your current provider instead? The guided number migration
-            switches the old provider off once the number is registered here.
-          </p>
+            <li>
+              Choose your WhatsApp Business app number and follow Meta’s Connect prompts in the app
+              (version 2.24.17 or later). You choose whether to share your chat history.
+            </li>
+            <li>
+              Keep the WhatsApp Business app open while your chats and contacts sync. Meta allows up
+              to 24 hours.
+            </li>
+          </ol>
+          <ul class="cn__steps">
+            <li>
+              The regular WhatsApp Messenger app cannot share a number with AutoReach. Use a
+              separate number for Messenger.
+            </li>
+            <li>
+              Groups are not synced, and some WhatsApp Business app tools have no equivalent in
+              AutoReach.
+            </li>
+            <li>Linked devices may need to be linked again after connecting.</li>
+            <li>
+              Messages sent from AutoReach on this number go out at up to 20 per second, are billed
+              at WhatsApp Business Platform rates, and follow the customer-service window rules.
+            </li>
+          </ul>
           <p class="cn__p">
             <a class="cn__link" routerLink="/channels/migrate" (click)="close.emit()"
               >Open guided number migration</a
             >
           </p>
         } @else {
-          <p class="cn__p">Meta opens its secure sign-in window. Return here when you finish.</p>
+          <ol class="cn__steps">
+            @if (provider() === providerTabs[1]) {
+              <li>
+                Sign in with the Meta account that manages your current WhatsApp account. Select its
+                existing business portfolio, WhatsApp account and number, then allow AutoReach
+                access.
+              </li>
+            } @else {
+              <li>Sign in with Meta and follow the prompts to add your WhatsApp number.</li>
+            }
+            <li>Enter the number’s WhatsApp security PIN to finish connecting.</li>
+          </ol>
+          @if (provider() === providerTabs[1]) {
+            <p class="cn__p">
+              Meta now onboards existing provider numbers by sharing the WhatsApp account with
+              AutoReach. If the account is not listed, ask its business admin to share it with the
+              Meta business shown during signup, then try again. The current provider may remain
+              connected until its access or message routing is changed in Meta.
+            </p>
+            <p class="cn__p">
+              Want to move the number off your current provider instead? The guided number migration
+              switches the old provider off once the number is registered here.
+            </p>
+            <p class="cn__p">
+              <a class="cn__link" routerLink="/channels/migrate" (click)="close.emit()"
+                >Open guided number migration</a
+              >
+            </p>
+          } @else {
+            <p class="cn__p">Meta opens its secure sign-in window. Return here when you finish.</p>
+          }
         }
 
         @if (metaBusy()) {
@@ -331,6 +380,19 @@ export class ArConnectNumberDialog implements OnInit {
 
   protected readonly providerTabs = PROVIDER_LABELS;
   protected readonly provider = signal<string>(PROVIDER_LABELS[0]);
+  /** Keep the number on the WhatsApp Business app and connect it here too (Meta coexistence), not move it. */
+  protected readonly coexistence = computed(() => this.provider() === PROVIDER_LABELS[3]);
+
+  protected selectProvider(tab: string): void {
+    if (tab === this.provider()) return;
+    this.provider.set(tab);
+    // What one route collected must never be finished by another: a coexistence sign-in has no PIN and
+    // a standard one cannot be completed as coexistence.
+    this.pendingSignup.set(null);
+    this.pin.set('');
+    this.facebookRetry.set(false);
+    this.patchMetaError('');
+  }
 
   protected readonly existingWabaId = signal('');
   protected readonly existingPhoneId = signal('');
@@ -381,7 +443,13 @@ export class ArConnectNumberDialog implements OnInit {
     nextLabel: string;
     error?: string;
     /** Present when the platform has a Meta app and Embedded Signup configuration. */
-    signup?: { appId: string; configId: string; graphVersion: string };
+    signup?: {
+      appId: string;
+      configId: string;
+      /** The configuration made for WhatsApp Business app onboarding, when the platform has one. */
+      coexistenceConfigId?: string;
+      graphVersion: string;
+    };
   } | null>(null);
   protected readonly pin = signal('');
   protected readonly pinValid = computed(() => /^[0-9]{6}$/.test(this.pin()));
@@ -458,7 +526,13 @@ export class ArConnectNumberDialog implements OnInit {
     this.metaBusy.set(true);
     this.metaBusyLabel.set('Finish sign-in in the Facebook window…');
     try {
-      const { code, status } = await this.facebook.launch(session.signup.configId);
+      const coexistence = this.coexistence();
+      const { code, status } = await this.facebook.launch(
+        coexistence
+          ? (session.signup.coexistenceConfigId ?? session.signup.configId)
+          : session.signup.configId,
+        { coexistence },
+      );
       if (this.destroyed) return;
       if (!code) {
         if (status === 'sdk_missing') {
@@ -494,6 +568,25 @@ export class ArConnectNumberDialog implements OnInit {
         return;
       }
 
+      if (coexistence) {
+        if (!finish.coexistence) {
+          this.patchMetaError(
+            'Meta did not connect your WhatsApp Business app number. Choose Try Facebook again and pick your WhatsApp Business app number.',
+          );
+          this.facebookRetry.set(true);
+          return;
+        }
+        await this.connectCoexistence(session.id, code, finish);
+        return;
+      }
+      if (finish.coexistence || !finish.phoneNumberId) {
+        this.patchMetaError(
+          'Facebook did not return your number details. Choose Try Facebook again.',
+        );
+        this.facebookRetry.set(true);
+        return;
+      }
+
       this.pendingSignup.set({ sessionId: session.id, authorizationCode: code, finish });
     } catch (e) {
       this.facebookRetry.set(true);
@@ -501,6 +594,36 @@ export class ArConnectNumberDialog implements OnInit {
     } finally {
       this.acceptingSignupEvents = false;
       this.metaBusy.set(false);
+    }
+  }
+
+  /** The WhatsApp Business app route: no PIN and no registration, the number stays on the app. */
+  private async connectCoexistence(
+    sessionId: string,
+    code: string,
+    finish: EmbeddedSignupFinish,
+  ): Promise<void> {
+    this.metaBusyLabel.set('Connecting your WhatsApp Business app number…');
+    try {
+      const dto = await firstValueFrom(
+        this.api.completeCoexistenceSignup(sessionId, {
+          authorizationCode: code,
+          wabaId: finish.wabaId,
+          phoneNumberId: finish.phoneNumberId,
+          businessPortfolioId: finish.businessId!,
+        }),
+      );
+      this.applyMetaSession(dto);
+      if (dto.completedAtUtc != null) {
+        this.channels.reload();
+        this.toasts.success(
+          'Number connected. Keep the WhatsApp Business app open while your chats and contacts sync, which can take up to 24 hours.',
+          'Connect a number',
+        );
+      }
+    } catch (e) {
+      this.facebookRetry.set(true);
+      this.setMetaError(e, 'The number could not be connected. Try again.');
     }
   }
 
@@ -515,7 +638,7 @@ export class ArConnectNumberDialog implements OnInit {
         this.api.completeEmbeddedSignup(pending.sessionId, {
           authorizationCode: pending.authorizationCode,
           wabaId: pending.finish.wabaId,
-          phoneNumberId: pending.finish.phoneNumberId,
+          phoneNumberId: pending.finish.phoneNumberId!,
           businessPortfolioId: pending.finish.businessId!,
           twoStepPin: this.pin(),
         }),
@@ -561,7 +684,12 @@ export class ArConnectNumberDialog implements OnInit {
       error: dto.lastError ?? undefined,
       signup:
         appId && configId
-          ? { appId, configId, graphVersion: dto.graphVersion?.trim() || 'v27.0' }
+          ? {
+              appId,
+              configId,
+              coexistenceConfigId: dto.coexistenceConfigurationId?.trim() || undefined,
+              graphVersion: dto.graphVersion?.trim() || 'v27.0',
+            }
           : undefined,
     });
   }

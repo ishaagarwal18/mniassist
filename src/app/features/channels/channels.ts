@@ -6,13 +6,29 @@ import { grantedPolicy } from '../../core/auth/permission';
 import { ArVoiceAgentDialog } from './voice-agent-dialog';
 
 import { ChannelService } from '../../core/services/channel.service';
-import { Channel, QualityRating, TIER_LABEL, TIER_LIMIT } from '../../core/models/channel.model';
+import { ChannelService as ChannelApi } from '../../proxy/channels';
+import { ToastService } from '../../core/ui/toast.service';
+import { firstValueFrom } from 'rxjs';
+import {
+  Channel,
+  CoexistenceSyncStatus,
+  QualityRating,
+  TIER_LABEL,
+  TIER_LIMIT,
+} from '../../core/models/channel.model';
 import { count } from '../../core/util/format';
 import { ArTopbar } from '../../layout/topbar';
 import { ArButton, ArChip, ArMeter, ArState } from '../../ui';
 import { ChipTone } from '../../ui/chip';
 import { ArConnectNumberDialog } from './connect-number-dialog';
 import { ArSmsInboundCard } from './sms-inbound-card';
+
+const SYNC_TEXT: Record<CoexistenceSyncStatus, string> = {
+  pending: 'Waiting to sync your contacts and chats from the WhatsApp Business app.',
+  syncing: 'Syncing your contacts and chats. Keep the WhatsApp Business app open.',
+  complete: 'Contacts and chats from the WhatsApp Business app are synced.',
+  failed: 'The contact and chat sync did not finish.',
+};
 
 /**
  * Channels overview (M02). One card per connected number with its quality, tier and
@@ -42,6 +58,34 @@ export class ArChannels {
   private readonly store = inject(ChannelService);
   private readonly route = inject(ActivatedRoute, { optional: true });
   private readonly router = inject(Router, { optional: true });
+  private readonly api = inject(ChannelApi);
+  private readonly toasts = inject(ToastService);
+
+  /** The number whose sync is being asked for again. */
+  protected readonly retrying = signal<string | null>(null);
+
+  protected syncText(sync: CoexistenceSyncStatus): string {
+    return SYNC_TEXT[sync];
+  }
+
+  /** Asks Meta again for a WhatsApp Business app number's contacts and chats, while its 24-hour window is open. */
+  protected async retrySync(channelId: string): Promise<void> {
+    if (this.retrying()) return;
+    this.retrying.set(channelId);
+    try {
+      await firstValueFrom(this.api.retryCoexistenceSync(channelId));
+      this.store.reload();
+      this.toasts.success(
+        'Meta has been asked again to share your contacts and chats.',
+        'Retry sync',
+      );
+    } catch (e) {
+      const message = (e as { error?: { error?: { message?: string } } })?.error?.error?.message;
+      this.toasts.warning(message ?? 'The sync could not be requested. Try again.', 'Retry sync');
+    } finally {
+      this.retrying.set(null);
+    }
+  }
 
   protected readonly mode = (this.route?.snapshot?.data?.['mode'] as string | undefined) ?? 'list';
   protected readonly isPage = this.mode !== 'list';

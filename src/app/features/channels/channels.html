@@ -55,8 +55,31 @@
             @if (c.restricted) {
               <ar-chip tone="bad">Restricted</ar-chip>
             }
+            @if (c.coexistence) {
+              <ar-chip tone="neutral">WhatsApp Business app</ar-chip>
+            }
           </div>
         </header>
+
+        @if (c.coexistence; as co) {
+          <div class="chan__sync" [class.chan__sync--bad]="co.sync === 'failed'" role="status">
+            <p>{{ syncText(co.sync) }}</p>
+            @if (co.message) {
+              <p class="chan__sync-detail">{{ co.message }}</p>
+            }
+            @if (co.sync === 'failed' || co.sync === 'pending') {
+              <button
+                ar-button
+                type="button"
+                variant="ghost"
+                [disabled]="retrying() === c.id"
+                (click)="retrySync(c.id)"
+              >
+                Retry sync
+              </button>
+            }
+          </div>
+        }
 
         <div class="chan__body">
           <div class="chan__meter">

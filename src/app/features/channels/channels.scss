@@ -86,3 +86,24 @@
   color: var(--ar-ink-800);
   text-transform: capitalize;
 }
+
+.chan__sync {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ar-ink-200);
+  border-radius: var(--ar-radius-md, 8px);
+  font: 400 var(--ar-fs-sm) / 1.5 var(--ar-font-sans);
+  color: var(--ar-ink-900);
+
+  p {
+    margin: 0 0 6px;
+  }
+
+  &--bad {
+    border-color: var(--ar-warn-600);
+  }
+}
+
+.chan__sync-detail {
+  color: var(--ar-ink-700);
+}

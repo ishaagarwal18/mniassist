@@ -129,9 +129,17 @@ export function loadFacebookSdk(appId: string, graphVersion: string): Promise<vo
 /** What the popup reports once the business has picked (or created) its WABA and number. */
 export interface EmbeddedSignupFinish {
   wabaId: string;
-  phoneNumberId: string;
+  /** Null only for a coexistence finish, where Meta may not name the number (the server finds it on the account). */
+  phoneNumberId: string | null;
   businessId: string | null;
+  /** True for Meta's WhatsApp Business app onboarding event: the number stays on the app and is not registered here. */
+  coexistence: boolean;
 }
+
+/** The finish event Meta sends when a WhatsApp Business app number was connected alongside the Cloud API. */
+export const COEXISTENCE_FEATURE_TYPE = 'whatsapp_business_app_onboarding';
+
+export const COEXISTENCE_FINISH_EVENT = 'FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING';
 
 export type EmbeddedSignupEvent =
   | { kind: 'finish'; data: EmbeddedSignupFinish }
@@ -166,12 +174,14 @@ export function parseEmbeddedSignupMessage(event: MessageEvent): EmbeddedSignupE
   if (ev.startsWith('FINISH')) {
     const wabaId = text(data['waba_id']);
     const phoneNumberId = text(data['phone_number_id']);
-    if (!wabaId || !phoneNumberId) {
+    // Not startsWith: only this exact event is a coexistence onboarding, and it must never be taken for a plain finish.
+    const coexistence = ev === COEXISTENCE_FINISH_EVENT;
+    if (!wabaId || (!phoneNumberId && !coexistence)) {
       return { kind: 'error', message: 'Meta finished without naming a phone number.' };
     }
     return {
       kind: 'finish',
-      data: { wabaId, phoneNumberId, businessId: text(data['business_id']) },
+      data: { wabaId, phoneNumberId, businessId: text(data['business_id']), coexistence },
     };
   }
   if (ev === 'CANCEL') return { kind: 'cancel', step: text(data['current_step']) };
@@ -187,6 +197,7 @@ export function parseEmbeddedSignupMessage(event: MessageEvent): EmbeddedSignupE
  */
 export function openEmbeddedSignup(
   configId: string,
+  options: { coexistence?: boolean } = {},
 ): Promise<{ code: string | null; status: string | null }> {
   return new Promise((resolve) => {
     if (!window.FB) {
@@ -206,7 +217,10 @@ export function openEmbeddedSignup(
         // Embedded Signup v4 is configured in Meta's Facebook Login for Business
         // configuration. v2/v3 sessionInfoVersion flags are deprecated; v4 uses
         // the configured product flow and an empty setup object.
-        extras: { setup: {} },
+        extras: options.coexistence
+          ? // Keep using the WhatsApp Business app on this number: Meta's app-onboarding mode.
+            { setup: {}, featureType: COEXISTENCE_FEATURE_TYPE, sessionInfoVersion: '3' }
+          : { setup: {} },
       },
     );
   });

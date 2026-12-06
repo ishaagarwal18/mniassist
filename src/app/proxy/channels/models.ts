@@ -4,6 +4,7 @@ import type { QualityRating } from './quality-rating.enum';
 import type { MessagingTier } from './messaging-tier.enum';
 import type { ChannelState } from './channel-state.enum';
 import type { OnboardingStep } from './onboarding-step.enum';
+import type { CoexistenceSyncState } from './coexistence-sync-state.enum';
 
 export interface ChannelDto extends AuditedEntityDto<string> {
   wabaId?: string;
@@ -20,6 +21,13 @@ export interface ChannelDto extends AuditedEntityDto<string> {
   registeredAtUtc?: string | null;
   lastQualityChangeUtc?: string | null;
   restrictionReason?: string | null;
+  /** True when the number stays on the WhatsApp Business app and is also connected here (Meta coexistence). */
+  isCoexistence?: boolean;
+  coexistenceSyncState?: CoexistenceSyncState;
+  coexistenceSyncStartedAtUtc?: string | null;
+  coexistenceSyncCompletedAtUtc?: string | null;
+  /** What to tell the customer about the sync: what was and was not shared, or why it failed. */
+  coexistenceSyncMessage?: string | null;
 }
 
 export interface ChannelHealthDto {
@@ -52,6 +60,14 @@ export interface CompleteEmbeddedSignupInput {
   phoneNumberId: string;
   businessPortfolioId: string;
   twoStepPin?: string;
+}
+
+export interface CompleteCoexistenceSignupInput {
+  authorizationCode: string;
+  wabaId: string;
+  /** Null when Meta's finish event did not name the number; the server finds the one on the WhatsApp Business app. */
+  phoneNumberId?: string | null;
+  businessPortfolioId: string;
 }
 
 export interface CompleteOnboardingStepInput {
@@ -87,6 +103,8 @@ export interface OnboardingSessionDto extends EntityDto<string> {
   /** What the browser opens Meta's Embedded Signup popup with; null when the platform hasn't set them. */
   metaAppId?: string | null;
   embeddedSignupConfigurationId?: string | null;
+  /** The Embedded Signup configuration set up for WhatsApp Business app onboarding; null means use the main one with the feature type in the launch. */
+  coexistenceConfigurationId?: string | null;
   graphVersion?: string | null;
 }
 

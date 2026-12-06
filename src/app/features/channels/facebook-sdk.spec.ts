@@ -5,6 +5,41 @@ import { parseEmbeddedSignupMessage } from './facebook-sdk';
 const msg = (origin: string, data: unknown) => new MessageEvent('message', { origin, data });
 
 describe('parseEmbeddedSignupMessage', () => {
+  const finish = (event: string, data: Record<string, string>) =>
+    parseEmbeddedSignupMessage(
+      msg('https://www.facebook.com', { type: 'WA_EMBEDDED_SIGNUP', event, data }),
+    );
+
+  it('recognises the WhatsApp Business app onboarding finish as a coexistence finish', () => {
+    const r = finish('FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING', {
+      waba_id: '222',
+      business_id: '333',
+    });
+    expect(r).toEqual({
+      kind: 'finish',
+      data: { wabaId: '222', phoneNumberId: null, businessId: '333', coexistence: true },
+    });
+  });
+
+  it('keeps the number when a coexistence finish names it', () => {
+    const r = finish('FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING', {
+      waba_id: '222',
+      phone_number_id: '111',
+    });
+    expect(r).toMatchObject({ kind: 'finish', data: { phoneNumberId: '111', coexistence: true } });
+  });
+
+  it('never takes any other FINISH variant for a coexistence finish', () => {
+    for (const event of ['FINISH', 'FINISH_ONLY_WABA', 'FINISH_WHATSAPP_BUSINESS_APP']) {
+      const r = finish(event, { waba_id: '222', phone_number_id: '111' });
+      expect(r).toMatchObject({ kind: 'finish', data: { coexistence: false } });
+    }
+  });
+
+  it('still needs a number from a plain FINISH', () => {
+    expect(finish('FINISH', { waba_id: '222' })?.kind).toBe('error');
+  });
+
   it('reads the WABA, number and business from a FINISH message', () => {
     const r = parseEmbeddedSignupMessage(
       msg(
@@ -18,7 +53,7 @@ describe('parseEmbeddedSignupMessage', () => {
     );
     expect(r).toEqual({
       kind: 'finish',
-      data: { phoneNumberId: '111', wabaId: '222', businessId: '333' },
+      data: { phoneNumberId: '111', wabaId: '222', businessId: '333', coexistence: false },
     });
   });
 
@@ -177,6 +212,25 @@ describe('Facebook sign-in readiness', () => {
       extras: { setup: {} },
     });
     await expect(login).resolves.toEqual({ code: 'one-time-code', status: 'connected' });
+  });
+
+  it('asks Meta for WhatsApp Business app onboarding only when coexistence is wanted', async () => {
+    window.FB = sdk();
+    vi.mocked(window.FB.login).mockImplementation((callback) =>
+      callback({ authResponse: { code: 'c' }, status: 'connected' }),
+    );
+    const { openEmbeddedSignup } = await import('./facebook-sdk');
+    await openEmbeddedSignup('configuration', { coexistence: true });
+    expect(window.FB.login).toHaveBeenCalledWith(
+      expect.any(Function),
+      expect.objectContaining({
+        extras: {
+          setup: {},
+          featureType: 'whatsapp_business_app_onboarding',
+          sessionInfoVersion: '3',
+        },
+      }),
+    );
   });
 
   it('does not interpret an immediate unknown response as proof of a blocked popup', async () => {

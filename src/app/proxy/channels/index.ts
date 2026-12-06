@@ -1,5 +1,6 @@
 export * from './channel-state.enum';
 export * from './channel.service';
+export * from './coexistence-sync-state.enum';
 export * from './display-name-status.enum';
 export * from './messaging-tier.enum';
 export * from './models';

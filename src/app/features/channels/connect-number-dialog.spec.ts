@@ -26,7 +26,12 @@ vi.mock('@syncfusion/ej2-angular-navigations', () => ({
 const facebook = {
   prepare: vi.fn<(appId: string, graphVersion: string) => Promise<void>>(),
   launch:
-    vi.fn<(configuration: string) => Promise<{ code: string | null; status: string | null }>>(),
+    vi.fn<
+      (
+        configuration: string,
+        options?: { coexistence?: boolean },
+      ) => Promise<{ code: string | null; status: string | null }>
+    >(),
 };
 
 @Component({ selector: 'ar-dialog', template: '<ng-content />' })
@@ -59,6 +64,7 @@ describe('guided WhatsApp connection', () => {
     connectExisting: vi.fn(() => of({ displayPhoneNumber: '+91 79845 77527' })),
     getOrStartOnboarding: vi.fn(() => of(session)),
     completeEmbeddedSignup: vi.fn(() => of({ ...session, completedAtUtc: '2026-10-15' })),
+    completeCoexistenceSignup: vi.fn(() => of({ ...session, completedAtUtc: '2026-10-15' })),
   };
   const channels = { reload: vi.fn() };
   const toasts = { success: vi.fn(), warning: vi.fn() };
@@ -115,6 +121,119 @@ describe('guided WhatsApp connection', () => {
     });
   }
 
+  function finishFacebookWith(event: string, data: Record<string, string>) {
+    facebook.launch.mockImplementation(() => {
+      window.dispatchEvent(
+        new MessageEvent('message', {
+          origin: 'https://www.facebook.com',
+          data: JSON.stringify({ type: 'WA_EMBEDDED_SIGNUP', event, data }),
+        }),
+      );
+      return Promise.resolve({ code: 'one-time-code', status: 'connected' });
+    });
+  }
+
+  describe('keeping the WhatsApp Business app (coexistence)', () => {
+    it('explains that the number stays on the app and is not the move flow', async () => {
+      const { fixture, button, waitForFacebook } = create();
+      button('Keep my WhatsApp Business app')!.click();
+      await waitForFacebook();
+      const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+      expect(text).toContain('The number is not moved');
+      expect(text).toContain('Installing WhatsApp Business does not need a Facebook account');
+      expect(text).toContain('regular WhatsApp Messenger app cannot share a number');
+      expect(text).toContain('20 per second');
+      expect(text).toContain('Open guided number migration');
+      expect(fixture.nativeElement.querySelector('input[name=twoStepPin]')).toBeNull();
+    });
+
+    it('asks Meta for app onboarding, then connects without a PIN', async () => {
+      finishFacebookWith('FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING', {
+        waba_id: 'waba',
+        business_id: 'business',
+      });
+      const { fixture, button, waitForFacebook } = create();
+      button('Keep my WhatsApp Business app')!.click();
+      await waitForFacebook();
+      button('Continue with Facebook')!.click();
+      expect(facebook.launch).toHaveBeenCalledWith('configuration', { coexistence: true });
+      await vi.waitFor(() => expect(api.completeCoexistenceSignup).toHaveBeenCalled());
+      expect(api.completeCoexistenceSignup).toHaveBeenCalledExactlyOnceWith('session', {
+        authorizationCode: 'one-time-code',
+        wabaId: 'waba',
+        phoneNumberId: null,
+        businessPortfolioId: 'business',
+      });
+      expect(api.completeEmbeddedSignup).not.toHaveBeenCalled();
+      await fixture.whenStable();
+      expect(channels.reload).toHaveBeenCalledOnce();
+      expect(toasts.success).toHaveBeenCalledWith(
+        expect.stringContaining('Keep the WhatsApp Business app open'),
+        'Connect a number',
+      );
+    });
+
+    it('uses the coexistence configuration when the platform has one', async () => {
+      api.getOrStartOnboarding.mockReturnValueOnce(
+        of({ ...session, coexistenceConfigurationId: 'app-onboarding-config' }),
+      );
+      const { button, waitForFacebook } = create();
+      button('Keep my WhatsApp Business app')!.click();
+      await waitForFacebook();
+      button('Continue with Facebook')!.click();
+      expect(facebook.launch).toHaveBeenCalledWith('app-onboarding-config', { coexistence: true });
+    });
+
+    it('does not connect when Meta finished a plain signup instead', async () => {
+      finishFacebook(); // a plain FINISH with a number: not an app onboarding
+      const { fixture, button, waitForFacebook } = create();
+      button('Keep my WhatsApp Business app')!.click();
+      await waitForFacebook();
+      button('Continue with Facebook')!.click();
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(fixture.nativeElement.textContent).toContain(
+          'Meta did not connect your WhatsApp Business app number',
+        );
+      });
+      expect(api.completeCoexistenceSignup).not.toHaveBeenCalled();
+      expect(api.completeEmbeddedSignup).not.toHaveBeenCalled();
+    });
+
+    it('never finishes a standard signup from an app-onboarding event', async () => {
+      finishFacebookWith('FINISH_WHATSAPP_BUSINESS_APP_ONBOARDING', {
+        waba_id: 'waba',
+        business_id: 'business',
+      });
+      const { fixture, button, waitForFacebook } = create();
+      await waitForFacebook();
+      button('Continue with Facebook')!.click(); // the standard tab
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(fixture.nativeElement.textContent).toContain(
+          'Facebook did not return your number details',
+        );
+      });
+      expect(fixture.nativeElement.querySelector('input[name=twoStepPin]')).toBeNull();
+      expect(api.completeEmbeddedSignup).not.toHaveBeenCalled();
+      expect(api.completeCoexistenceSignup).not.toHaveBeenCalled();
+    });
+
+    it('drops a half-finished standard signup when the customer switches route', async () => {
+      finishFacebook();
+      const { fixture, button, waitForFacebook } = create();
+      await waitForFacebook();
+      button('Continue with Facebook')!.click();
+      await fixture.whenStable();
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('input[name=twoStepPin]')).not.toBeNull();
+      button('Keep my WhatsApp Business app')!.click();
+      fixture.detectChanges();
+      expect(fixture.nativeElement.querySelector('input[name=twoStepPin]')).toBeNull();
+      expect(button('Connect number')).toBeUndefined();
+    });
+  });
+
   it('connects an existing account without Facebook or a PIN and clears the token', async () => {
     const { fixture, button } = create();
     button('Existing Cloud API account')!.click();
@@ -163,7 +282,7 @@ describe('guided WhatsApp connection', () => {
     const { fixture, button, waitForFacebook } = create();
     await waitForFacebook();
     button('Continue with Facebook')!.click();
-    expect(facebook.launch).toHaveBeenCalledWith('configuration');
+    expect(facebook.launch).toHaveBeenCalledWith('configuration', { coexistence: false });
     expect(api.completeEmbeddedSignup).not.toHaveBeenCalled();
     await fixture.whenStable();
     fixture.detectChanges();

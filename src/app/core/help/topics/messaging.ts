@@ -985,6 +985,14 @@ export const MESSAGING_TOPICS: Readonly<Record<string, HelpTopic>> = {
         text: 'Sign in with Meta and select your existing business portfolio, WhatsApp account and number, or connect an existing Cloud API account with its IDs and access token. If another provider currently has access, the business admin may need to share the WhatsApp account with AutoReach first. Starter templates are added as drafts.',
       },
       {
+        name: 'Keep my WhatsApp Business app',
+        text: 'Use the same number in the WhatsApp Business app and here. The number is not moved and there is no PIN: Meta asks you to confirm in the app, then shares your recent chats and contacts. Keep the app open while they sync, up to 24 hours.',
+      },
+      {
+        name: 'Retry sync',
+        text: 'Shown on a WhatsApp Business app number whose contact and chat sync has not finished. It asks Meta again, and only works for 24 hours after connecting.',
+      },
+      {
         name: 'WhatsApp security PIN',
         text: 'Asked for when finishing the connection: the number’s 6-digit two-step PIN.',
       },

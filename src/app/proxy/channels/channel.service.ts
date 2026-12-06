@@ -4,6 +4,7 @@ import type {
   ConnectExistingWhatsAppInput,
   ChannelHealthDto,
   ChannelQualitySnapshotDto,
+  CompleteCoexistenceSignupInput,
   CompleteEmbeddedSignupInput,
   CompleteOnboardingStepInput,
   GetChannelListInput,
@@ -29,6 +30,31 @@ export class ChannelService {
   connectExisting = (input: ConnectExistingWhatsAppInput, config?: Partial<Rest.Config>) =>
     this.restService.request<any, ChannelDto>(
       { method: 'POST', url: '/api/auto-reach/channel/connect-existing', body: input },
+      { apiName: this.apiName, ...config },
+    );
+
+  retryCoexistenceSync = (channelId: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, ChannelDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `/api/auto-reach/channel/retry-coexistence-sync/${channelId}`,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  completeCoexistenceSignup = (
+    sessionId: string,
+    input: CompleteCoexistenceSignupInput,
+    config?: Partial<Rest.Config>,
+  ) =>
+    this.restService.request<any, OnboardingSessionDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `/api/auto-reach/channel/complete-coexistence-signup/${sessionId}`,
+        body: input,
+      },
       { apiName: this.apiName, ...config },
     );
 
