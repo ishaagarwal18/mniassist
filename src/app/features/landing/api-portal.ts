@@ -8,6 +8,7 @@ import { ToastService } from '../../core/ui/toast.service';
 import {
   ApiCustomerPortalService,
   PortalCreatedKey,
+  PortalCreatedWebhook,
   PortalOverview,
 } from '../../proxy/registration';
 import { ArButton } from '../../ui/button';
@@ -44,6 +45,25 @@ const SESSION_KEY = 'ar-api-portal-session';
 
         @if (o.statusMessage) {
           <p class="ap__copy" role="status">{{ o.statusMessage }}</p>
+        }
+
+        @if (newSecret(); as hook) {
+          <div class="ap__notice" role="alert">
+            <h2 class="ap__card-title">Copy this signing secret now</h2>
+            <p class="ap__muted">
+              It is shown once and cannot be read again. Use it to check the signature on each
+              webhook call.
+            </p>
+            <p class="ap__secret" translate="no">{{ hook.signingSecret }}</p>
+            <div class="ap__row">
+              <button ar-button type="button" variant="primary" (click)="copySecret(hook)">
+                Copy secret
+              </button>
+              <button ar-button type="button" variant="ghost" (click)="newSecret.set(null)">
+                I have copied it
+              </button>
+            </div>
+          </div>
         }
 
         @if (newKey(); as key) {
@@ -232,6 +252,7 @@ const SESSION_KEY = 'ar-api-portal-session';
                   <th>Address</th>
                   <th>Events</th>
                   <th>State</th>
+                  <th></th>
                 </tr>
               </thead>
               <tbody>
@@ -240,6 +261,26 @@ const SESSION_KEY = 'ar-api-portal-session';
                     <td translate="no">{{ w.url }}</td>
                     <td translate="no">{{ w.events.join(', ') }}</td>
                     <td>{{ w.isEnabled ? 'On' : 'Off' }}</td>
+                    <td>
+                      <button
+                        ar-button
+                        type="button"
+                        variant="ghost"
+                        [disabled]="busy()"
+                        (click)="toggleWebhook(w.id, !w.isEnabled)"
+                      >
+                        {{ w.isEnabled ? 'Turn off' : 'Turn on' }}
+                      </button>
+                      <button
+                        ar-button
+                        type="button"
+                        variant="ghost"
+                        [disabled]="busy()"
+                        (click)="deleteWebhook(w.id, w.url)"
+                      >
+                        Delete
+                      </button>
+                    </td>
                   </tr>
                 }
               </tbody>
@@ -249,6 +290,39 @@ const SESSION_KEY = 'ar-api-portal-session';
               No webhook is registered. Register one with the API to receive replies and delivery
               updates.
             </p>
+          }
+          @if (o.canManageKeys) {
+            <form class="ap__row" (submit)="addWebhook($event)">
+              <label>
+                Address (https)
+                <input
+                  class="ar-field__input"
+                  type="url"
+                  maxlength="512"
+                  placeholder="https://example.com/whatsapp"
+                  [value]="hookUrl()"
+                  (input)="hookUrl.set(value($event))"
+                />
+              </label>
+              @for (e of hookEvents; track e.value) {
+                <label>
+                  <input
+                    type="checkbox"
+                    [checked]="hookPicked().includes(e.value)"
+                    (change)="pickEvent(e.value)"
+                  />
+                  {{ e.label }}
+                </label>
+              }
+              <button
+                ar-button
+                type="submit"
+                variant="primary"
+                [disabled]="busy() || !hookUrl().startsWith('https://') || !hookPicked().length"
+              >
+                Add webhook
+              </button>
+            </form>
           }
         </section>
 
@@ -373,6 +447,14 @@ export class ArApiPortal implements OnInit {
   protected readonly error = signal<string | null>(null);
   protected readonly overview = signal<PortalOverview | null>(null);
   protected readonly newKey = signal<PortalCreatedKey | null>(null);
+  protected readonly newSecret = signal<PortalCreatedWebhook | null>(null);
+  protected readonly hookUrl = signal('');
+  protected readonly hookPicked = signal<string[]>(['InboundMessage', 'MessageStatusChanged']);
+  protected readonly hookEvents = [
+    { value: 'InboundMessage', label: 'Replies from your customers' },
+    { value: 'MessageStatusChanged', label: 'Delivery and read updates' },
+    { value: 'ContactOptedOut', label: 'A contact opted out' },
+  ];
 
   private token: string | null = null;
 
@@ -485,6 +567,74 @@ export class ArApiPortal implements OnInit {
     }
   }
 
+  protected pickEvent(value: string): void {
+    this.hookPicked.update((l) =>
+      l.includes(value) ? l.filter((x) => x !== value) : [...l, value],
+    );
+  }
+
+  protected async addWebhook(event: Event): Promise<void> {
+    event.preventDefault();
+    if (!this.token || this.busy()) return;
+    this.busy.set(true);
+    try {
+      this.newSecret.set(
+        await firstValueFrom(
+          this.api.createWebhook(this.token, {
+            url: this.hookUrl().trim(),
+            events: this.hookPicked(),
+          }),
+        ),
+      );
+      this.hookUrl.set('');
+      await this.load();
+    } catch (e) {
+      this.toasts.warning(readApiError(e, 'The webhook could not be added.'), 'API portal');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async toggleWebhook(id: string, enabled: boolean): Promise<void> {
+    if (!this.token || this.busy()) return;
+    this.busy.set(true);
+    try {
+      await firstValueFrom(this.api.setWebhookEnabled(this.token, id, enabled));
+      await this.load();
+    } catch (e) {
+      this.toasts.warning(readApiError(e, 'The webhook could not be changed.'), 'API portal');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async deleteWebhook(id: string, url: string): Promise<void> {
+    if (!this.token || this.busy()) return;
+    if (!window.confirm(`Delete the webhook for ${url}? Nothing more is sent to it.`)) return;
+    this.busy.set(true);
+    try {
+      await firstValueFrom(this.api.deleteWebhook(this.token, id));
+      await this.load();
+      this.toasts.success('Webhook deleted.', 'API portal');
+    } catch (e) {
+      this.toasts.warning(readApiError(e, 'The webhook could not be deleted.'), 'API portal');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async copySecret(hook: PortalCreatedWebhook): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(hook.signingSecret);
+      this.toasts.success('Secret copied.', 'API portal');
+    } catch {
+      this.toasts.warning(
+        'The secret could not be copied. Select it and copy it by hand.',
+        'API portal',
+      );
+    }
+  }
+
   protected async revoke(id: string, name: string): Promise<void> {
     if (!this.token || this.busy()) return;
     if (!window.confirm(`Revoke the key “${name}”? Anything still using it stops working at once.`))
@@ -529,6 +679,7 @@ export class ArApiPortal implements OnInit {
     this.token = null;
     this.overview.set(null);
     this.newKey.set(null);
+    this.newSecret.set(null);
     this.step.set('email');
     this.clear();
   }

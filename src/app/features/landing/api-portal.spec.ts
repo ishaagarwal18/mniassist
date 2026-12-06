@@ -60,6 +60,9 @@ describe('API portal', () => {
     createKey: vi.fn(),
     revokeKey: vi.fn(),
     downloadInvoice: vi.fn(),
+    createWebhook: vi.fn(),
+    setWebhookEnabled: vi.fn(),
+    deleteWebhook: vi.fn(),
   };
   const toasts = { success: vi.fn(), warning: vi.fn() };
 
@@ -341,5 +344,88 @@ describe('API portal', () => {
       fixture.detectChanges();
       expect(el.textContent).toContain('No invoice has been issued yet.');
     });
+  });
+
+  it('adds a webhook over https and shows its signing secret once', async () => {
+    sessionStorage.setItem('ar-api-portal-session', 'tok-1');
+    api.getOverview.mockReturnValue(of(overview()));
+    api.createWebhook.mockReturnValue(
+      of({
+        id: 'w1',
+        url: 'https://hooks.example.com/wa',
+        isEnabled: true,
+        events: [],
+        signingSecret: 'sig-secret-1',
+      }),
+    );
+    const { fixture, el, button, type } = create();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(button('Add webhook')).toBeDefined();
+    });
+    expect(button('Add webhook')!.disabled).toBe(true);
+
+    type('input[type="url"]', 'http://insecure.example.com');
+    expect(button('Add webhook')!.disabled).toBe(true);
+    type('input[type="url"]', 'https://hooks.example.com/wa');
+    expect(button('Add webhook')!.disabled).toBe(false);
+
+    button('Add webhook')!.click();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(el.textContent).toContain('sig-secret-1');
+    });
+    expect(api.createWebhook).toHaveBeenCalledExactlyOnceWith('tok-1', {
+      url: 'https://hooks.example.com/wa',
+      events: ['InboundMessage', 'MessageStatusChanged'],
+    });
+    button('I have copied it')!.click();
+    fixture.detectChanges();
+    expect(el.textContent).not.toContain('sig-secret-1');
+  });
+
+  it('switches a webhook off, and deletes one only after the customer agrees', async () => {
+    sessionStorage.setItem('ar-api-portal-session', 'tok-1');
+    api.getOverview.mockReturnValue(
+      of(
+        overview({
+          webhooks: [
+            {
+              id: 'w1',
+              url: 'https://hooks.example.com/wa',
+              isEnabled: true,
+              events: ['InboundMessage'],
+            },
+          ],
+        }),
+      ),
+    );
+    api.setWebhookEnabled.mockReturnValue(of(undefined));
+    api.deleteWebhook.mockReturnValue(of(undefined));
+    const { fixture, button } = create();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(button('Turn off')).toBeDefined();
+    });
+
+    button('Turn off')!.click();
+    await vi.waitFor(() =>
+      expect(api.setWebhookEnabled).toHaveBeenCalledExactlyOnceWith('tok-1', 'w1', false),
+    );
+
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(button('Delete')!.disabled).toBe(false);
+    });
+    vi.spyOn(window, 'confirm').mockReturnValueOnce(false);
+    button('Delete')!.click();
+    await Promise.resolve();
+    expect(api.deleteWebhook).not.toHaveBeenCalled();
+
+    vi.spyOn(window, 'confirm').mockReturnValueOnce(true);
+    button('Delete')!.click();
+    await vi.waitFor(() =>
+      expect(api.deleteWebhook).toHaveBeenCalledExactlyOnceWith('tok-1', 'w1'),
+    );
   });
 });

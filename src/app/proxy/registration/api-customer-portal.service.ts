@@ -70,6 +70,11 @@ export interface PortalInvoice {
   currencyCode: string;
 }
 
+export interface PortalCreatedWebhook extends PortalWebhook {
+  /** Shown once, here; the customer verifies X-AutoReach-Signature-256 with it. */
+  signingSecret: string;
+}
+
 export interface PortalOverview {
   businessName: string;
   /** "active", "suspended" or "being set up". */
@@ -146,6 +151,38 @@ export class ApiCustomerPortalService {
         method: 'GET',
         url: `/api/v1/portal/invoices/${id}/pdf`,
         responseType: 'blob',
+        headers: { [PORTAL_SESSION_HEADER]: token },
+      },
+      { apiName: 'default', skipHandleError: true },
+    );
+
+  createWebhook = (token: string, input: { url: string; name?: string; events: string[] }) =>
+    this.rest.request<unknown, PortalCreatedWebhook>(
+      {
+        method: 'POST',
+        url: '/api/v1/portal/webhooks',
+        body: input,
+        headers: { [PORTAL_SESSION_HEADER]: token },
+      },
+      { apiName: 'default', skipHandleError: true },
+    );
+
+  setWebhookEnabled = (token: string, id: string, enabled: boolean) =>
+    this.rest.request<unknown, void>(
+      {
+        method: 'PUT',
+        url: `/api/v1/portal/webhooks/${id}/enabled`,
+        body: { enabled },
+        headers: { [PORTAL_SESSION_HEADER]: token },
+      },
+      { apiName: 'default', skipHandleError: true },
+    );
+
+  deleteWebhook = (token: string, id: string) =>
+    this.rest.request<unknown, void>(
+      {
+        method: 'DELETE',
+        url: `/api/v1/portal/webhooks/${id}`,
         headers: { [PORTAL_SESSION_HEADER]: token },
       },
       { apiName: 'default', skipHandleError: true },
