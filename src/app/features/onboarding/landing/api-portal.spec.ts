@@ -60,6 +60,8 @@ describe('API portal', () => {
     createKey: vi.fn(),
     revokeKey: vi.fn(),
     downloadInvoice: vi.fn(),
+    startTopUp: vi.fn(),
+    completeTopUp: vi.fn(),
     createWebhook: vi.fn(),
     setWebhookEnabled: vi.fn(),
     deleteWebhook: vi.fn(),
@@ -223,7 +225,7 @@ describe('API portal', () => {
       fixture.detectChanges();
       expect(el.textContent).toContain('Make a key');
     });
-    type('form input', 'Staging');
+    type('input[maxlength="128"]', 'Staging');
 
     button('Make a key')!.click();
     await vi.waitFor(() => {
@@ -427,5 +429,119 @@ describe('API portal', () => {
     await vi.waitFor(() =>
       expect(api.deleteWebhook).toHaveBeenCalledExactlyOnceWith('tok-1', 'w1'),
     );
+  });
+
+  describe('wallet top-up', () => {
+    afterEach(() => delete (window as unknown as { Razorpay?: unknown }).Razorpay);
+
+    const start = {
+      checkoutId: 'co-1',
+      gateway: 'Razorpay',
+      amountInPaise: 250000,
+      currency: 'INR',
+      razorpay: { keyId: 'rzp_key', orderId: 'order_1', name: 'MNI Assist', description: 'Top up' },
+    };
+
+    /** A stand-in for Razorpay Checkout: "pays" as soon as it is opened, or fails, or is closed. */
+    function fakeRazorpay(behaviour: 'pay' | 'fail' | 'close') {
+      (window as unknown as { Razorpay?: unknown }).Razorpay = class {
+        private failed: (() => void) | null = null;
+        constructor(
+          private readonly options: {
+            handler: (r: object) => void;
+            modal: { ondismiss: () => void };
+          },
+        ) {}
+        on(_event: string, cb: () => void) {
+          this.failed = cb;
+        }
+        open() {
+          if (behaviour === 'pay')
+            this.options.handler({
+              razorpay_payment_id: 'pay_1',
+              razorpay_order_id: 'order_1',
+              razorpay_signature: 'sig_1',
+            });
+          else if (behaviour === 'fail') this.failed?.();
+          else this.options.modal.ondismiss();
+        }
+      };
+    }
+
+    async function open() {
+      sessionStorage.setItem('ar-api-portal-session', 'tok-1');
+      api.getOverview.mockReturnValue(of(overview()));
+      const made = create();
+      await vi.waitFor(() => {
+        made.fixture.detectChanges();
+        expect(made.button('Add money')).toBeDefined();
+      });
+      return made;
+    }
+
+    it('only accepts a whole number of rupees between 100 and 10,00,000', async () => {
+      const { fixture, button, type } = await open();
+      for (const [value, ok] of [
+        ['99', false],
+        ['100', true],
+        ['1000000', true],
+        ['1000001', false],
+        ['150.5', false],
+        ['', false],
+      ] as const) {
+        type('input[type="number"]', value);
+        fixture.detectChanges();
+        expect(button('Add money')!.disabled, `₹${value}`).toBe(!ok);
+      }
+    });
+
+    it('starts the top-up in paise, completes it with the payment signature, and reloads the wallet', async () => {
+      fakeRazorpay('pay');
+      api.startTopUp.mockReturnValue(of(start));
+      api.completeTopUp.mockReturnValue(of({ id: 'co-1', status: 1 }));
+      const { fixture, button, type } = await open();
+      type('input[type="number"]', '2500');
+
+      button('Add money')!.click();
+
+      await vi.waitFor(() => expect(api.completeTopUp).toHaveBeenCalled());
+      expect(api.startTopUp).toHaveBeenCalledExactlyOnceWith('tok-1', 250000);
+      expect(api.completeTopUp).toHaveBeenCalledExactlyOnceWith('tok-1', {
+        checkoutId: 'co-1',
+        razorpayPaymentId: 'pay_1',
+        razorpayOrderId: 'order_1',
+        razorpaySignature: 'sig_1',
+      });
+      await vi.waitFor(() => {
+        fixture.detectChanges();
+        expect(toasts.success).toHaveBeenCalled();
+      });
+      expect(api.getOverview.mock.calls.length).toBeGreaterThan(1); // the balance was read again
+    });
+
+    it('says so when the payment fails, and does not credit anything', async () => {
+      fakeRazorpay('fail');
+      api.startTopUp.mockReturnValue(of(start));
+      const { button } = await open();
+
+      button('Add money')!.click();
+
+      await vi.waitFor(() => expect(toasts.warning).toHaveBeenCalled());
+      expect(api.completeTopUp).not.toHaveBeenCalled();
+      expect(toasts.success).not.toHaveBeenCalled();
+    });
+
+    it('stays quiet when the customer closes the payment window', async () => {
+      fakeRazorpay('close');
+      api.startTopUp.mockReturnValue(of(start));
+      const { button } = await open();
+
+      button('Add money')!.click();
+
+      await vi.waitFor(() => expect(api.startTopUp).toHaveBeenCalled());
+      await vi.waitFor(() => expect(button('Add money')!.disabled).toBe(false));
+      expect(toasts.warning).not.toHaveBeenCalled();
+      expect(toasts.success).not.toHaveBeenCalled();
+    });
   });
 });

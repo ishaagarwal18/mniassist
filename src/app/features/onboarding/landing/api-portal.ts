@@ -1,7 +1,15 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
+import { loadRazorpay, razorpayOptions } from '../../../core/services/platform-checkout';
 import { inr } from '../../../core/util/format';
 import { readApiError } from '../../../core/util/api-error';
 import { ToastService } from '../../../core/ui/toast.service';
@@ -90,9 +98,31 @@ const SESSION_KEY = 'ar-api-portal-session';
             <h2 class="ap__card-title">Wallet</h2>
             <span class="ap__big">{{ money(o.wallet.balanceInPaise) }}</span>
             <p class="ap__muted">
-              Messages are paid from this balance. To add funds, use the top-up call of the API or
-              ask your account contact.
+              Messages are paid from this balance. Add funds here by card, UPI or net banking
+              (Razorpay), or use the top-up call of the API.
             </p>
+            <form class="ap__row" (submit)="topUp($event)">
+              <label>
+                Amount to add (₹)
+                <input
+                  class="ar-field__input"
+                  type="number"
+                  min="100"
+                  max="1000000"
+                  step="1"
+                  [value]="topUpAmount()"
+                  (input)="topUpAmount.set(value($event))"
+                />
+              </label>
+              <button
+                ar-button
+                type="submit"
+                variant="primary"
+                [disabled]="busy() || !topUpPaise()"
+              >
+                Add money
+              </button>
+            </form>
             @if (o.wallet.transactions.length) {
               <table class="ap__table">
                 <thead>
@@ -448,6 +478,12 @@ export class ArApiPortal implements OnInit {
   protected readonly overview = signal<PortalOverview | null>(null);
   protected readonly newKey = signal<PortalCreatedKey | null>(null);
   protected readonly newSecret = signal<PortalCreatedWebhook | null>(null);
+  protected readonly topUpAmount = signal('1000');
+  /** The amount in paise, or 0 when it is not a whole number of rupees between ₹100 and ₹10,00,000 (the API's limits). */
+  protected readonly topUpPaise = computed(() => {
+    const rupees = Number(this.topUpAmount());
+    return Number.isInteger(rupees) && rupees >= 100 && rupees <= 1_000_000 ? rupees * 100 : 0;
+  });
   protected readonly hookUrl = signal('');
   protected readonly hookPicked = signal<string[]>(['InboundMessage', 'MessageStatusChanged']);
   protected readonly hookEvents = [
@@ -562,6 +598,64 @@ export class ArApiPortal implements OnInit {
       await this.load();
     } catch (e) {
       this.toasts.warning(readApiError(e, 'The key could not be made.'), 'API portal');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async topUp(event: Event): Promise<void> {
+    event.preventDefault();
+    const token = this.token;
+    const amount = this.topUpPaise();
+    if (!token || !amount || this.busy()) return;
+    this.busy.set(true);
+    try {
+      const start = await firstValueFrom(this.api.startTopUp(token, amount));
+      if (!start.razorpay) throw new Error('Card payment is not available right now.');
+      const Razorpay = await loadRazorpay();
+      const outcome = await new Promise<'paid' | 'failed' | 'dismissed'>((resolve) => {
+        let settled = false;
+        const done = (o: 'paid' | 'failed' | 'dismissed') => {
+          if (!settled) {
+            settled = true;
+            resolve(o);
+          }
+        };
+        const instance = new Razorpay(
+          razorpayOptions(
+            start,
+            async (r) => {
+              try {
+                await firstValueFrom(
+                  this.api.completeTopUp(token, {
+                    checkoutId: start.checkoutId,
+                    razorpayPaymentId: r.razorpay_payment_id,
+                    razorpayOrderId: r.razorpay_order_id,
+                    razorpaySignature: r.razorpay_signature,
+                  }),
+                );
+                done('paid');
+              } catch {
+                done('failed');
+              }
+            },
+            () => done('dismissed'),
+          ),
+        );
+        instance.on('payment.failed', () => done('failed'));
+        instance.open();
+      });
+      if (outcome === 'paid') {
+        await this.load();
+        this.toasts.success('Payment received. Your wallet has been topped up.', 'API portal');
+      } else if (outcome === 'failed') {
+        this.toasts.warning(
+          'The payment did not go through, or could not be confirmed. If money left your account it will be credited shortly; check the balance before paying again.',
+          'API portal',
+        );
+      }
+    } catch (e) {
+      this.toasts.warning(readApiError(e, 'The top-up could not be started.'), 'API portal');
     } finally {
       this.busy.set(false);
     }

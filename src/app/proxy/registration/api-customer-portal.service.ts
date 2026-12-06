@@ -1,6 +1,12 @@
 import { Injectable, inject } from '@angular/core';
 import { RestService } from '@abp/ng.core';
 
+import type {
+  CheckoutStartDto,
+  CheckoutStatusDto,
+  CompleteRazorpayCheckoutInput,
+} from '../billing/platform-checkout.service';
+
 /** The header the portal's session token travels in; its own name so it never collides with the app's sign-in token. */
 export const PORTAL_SESSION_HEADER = 'X-Portal-Session';
 
@@ -151,6 +157,28 @@ export class ApiCustomerPortalService {
         method: 'GET',
         url: `/api/v1/portal/invoices/${id}/pdf`,
         responseType: 'blob',
+        headers: { [PORTAL_SESSION_HEADER]: token },
+      },
+      { apiName: 'default', skipHandleError: true },
+    );
+
+  startTopUp = (token: string, amountInPaise: number) =>
+    this.rest.request<unknown, CheckoutStartDto>(
+      {
+        method: 'POST',
+        url: '/api/v1/portal/top-ups',
+        body: { amountInPaise },
+        headers: { [PORTAL_SESSION_HEADER]: token },
+      },
+      { apiName: 'default', skipHandleError: true },
+    );
+
+  completeTopUp = (token: string, input: CompleteRazorpayCheckoutInput) =>
+    this.rest.request<unknown, CheckoutStatusDto>(
+      {
+        method: 'POST',
+        url: '/api/v1/portal/top-ups/razorpay/complete',
+        body: input,
         headers: { [PORTAL_SESSION_HEADER]: token },
       },
       { apiName: 'default', skipHandleError: true },
