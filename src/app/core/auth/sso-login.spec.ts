@@ -4,8 +4,8 @@ import {
   readCallback,
   type ExternalLoginState,
 } from './external-login';
-import { looksLikeEmail } from '../../features/account/login';
-import { workChipFor } from '../../features/inbox/conversation-work-status';
+import { looksLikeEmail } from '../../features/platform/account/login';
+import { workChipFor } from '../../features/communication/inbox/conversation-work-status';
 import { toConversation } from '../api/mapping';
 
 describe('sign in with SSO', () => {

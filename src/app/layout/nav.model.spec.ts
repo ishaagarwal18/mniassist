@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { REPORT_GROUPS } from '../features/reports/reports-hub';
+import { REPORT_GROUPS } from '../features/analytics/reports/reports-hub';
 import { HUB_ROUTE, NAV } from './nav.model';
 
 const items = NAV.flatMap((g) => g.items);

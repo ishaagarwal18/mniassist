@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { limitsProblem } from './channels/sending-limits-card';
-import { parseLeadDays } from './pipeline/plan-reminders-dialog';
-import { toVariables } from './templates/template-preview-dialog';
+import { limitsProblem } from './communication/channels/sending-limits-card';
+import { parseLeadDays } from './crm/pipeline/plan-reminders-dialog';
+import { toVariables } from './communication/templates/template-preview-dialog';
 import {
   OPEN_ORDER_STATUSES,
   challanLinesFromOrder,
   toChallanLines,
-} from './sales/challans/new-delivery-challan.logic';
+} from './accounting/sales/challans/new-delivery-challan.logic';
 import { SalesOrderStatus } from '../proxy/sales/sales-enums';
 import type { SalesOrderDto } from '../proxy/sales/sales-order.models';
 

@@ -21,7 +21,7 @@ npm run build
 | `src/app/core/models/` | Domain types — channel, messaging, contact, conversation. |
 | `src/app/core/services/` | Signal-backed stores standing in for the API. |
 | `src/app/core/util/` | INR formatting, Indian digit grouping, the ticking clock signal. |
-| `src/app/features/` | Dashboard, inbox, campaign builder, contacts — each lazily routed. |
+| `src/app/features/` | Dashboard, inbox, campaign builder, contacts — each lazily routed. Grouped by business module (`features/<module>/<feature>/`; see `../autoreach-api/docs/architecture/modules.md`). |
 
 ## Component library
 
@@ -151,7 +151,7 @@ or proxy regeneration.
 
 ## Legal pages
 
-`/privacy` (`src/app/features/legal/privacy-policy.ts`) is a public,
+`/privacy` (`src/app/features/platform/legal/privacy-policy.ts`) is a public,
 unauthenticated route — required as the privacy policy URL for WhatsApp
 Business Platform App Review (autoreach-api's go-live tracker item a2) and
 for DPDP Act §5. Content is grounded in the actual backend data model
@@ -164,7 +164,7 @@ the rest of the App Review checklist this page is one piece of.
 
 ## Tenant branding
 
-`/settings/branding` (`src/app/features/settings/branding.ts`) lets a tenant
+`/settings/branding` (`src/app/features/platform/settings/branding.ts`) lets a tenant
 upload a logo and pick two accent colours, backed by autoreach-api's new
 `BrandingAppService` — see that repo's README for the full backend account.
 `BrandingStore` (`src/app/core/services/branding.store.ts`) loads it once and

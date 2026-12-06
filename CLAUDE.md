@@ -10,6 +10,12 @@ Sibling backend: `../autoreach-api` (ABP 10.6 OSS, .NET). See its CLAUDE.md.
 - Also: `npm run check:styles`, `npm run check:devices`.
 - If the user's `ng serve` is running, don't build/test in this folder (shared `.angular/cache`); use a scratch copy with a node_modules junction.
 
+## Modules
+Features are grouped by business module: `src/app/features/<module>/<feature>/` (map: `../autoreach-api/docs/architecture/modules.md`, source of truth `modules.json`, rules in ADR-0001). Routes and URLs are unchanged by the grouping.
+- A new feature goes in its module's folder and is added to that module's `web.features` in `modules.json`; a new API-client folder or `core/services` file needs an entry too. Run `python ../autoreach-api/scripts/check-modules.py` (it fails on unassigned folders and on new wrong-way imports; `--report` shows the table).
+- A feature may import features and stores of modules earlier in the module order (platform first), not later ones. Shared UI goes in `ui/` or `layout/`, shared logic in `core/`.
+- Moving a module's remaining features into its folder: `node scripts/move-feature-to-module.mjs <module> [--dry-run]` (git mv plus import rewrite), then `npx prettier --write` the touched files, `npx ng build`, `npm test`, `node scripts/check-proxy-routes.mjs`, `npm run check:styles`.
+
 ## Conventions
 - Don't commit or push unless asked; when asked, commit as the user with no attribution lines.
 - Never print secret values.

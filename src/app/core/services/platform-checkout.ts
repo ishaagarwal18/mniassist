@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { postToCheckout } from '../../features/payments/payment-logic';
+import { postToCheckout } from '../../features/billing/payments/payment-logic';
 import {
   PlatformCheckoutService,
   type CheckoutGatewayDto,

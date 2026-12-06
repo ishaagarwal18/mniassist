@@ -13,7 +13,7 @@ import { grantedPolicy } from '../core/auth/permission';
 import { formatDuration } from '../core/services/softphone-logic';
 import { SoftphoneService } from '../core/services/softphone.service';
 import { PlanService } from '../core/services/plan.service';
-import { toE164Digits } from '../features/calls/call-logic';
+import { toE164Digits } from '../features/voice/calls/call-logic';
 import { ArButton, ArIcon } from '../ui';
 
 /**

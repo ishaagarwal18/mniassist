@@ -1,4 +1,4 @@
-import { categoryLabel } from '../../features/billing/meta-invoice-logic';
+import { categoryLabel } from '../../features/billing/billing/meta-invoice-logic';
 import {
   InvoiceDto,
   InvoiceState as InvoiceStateDto,

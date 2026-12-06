@@ -8,7 +8,7 @@ import { routes } from './app.routes';
 import { CurrentUserService } from './core/services/current-user.service';
 import { PlanService } from './core/services/plan.service';
 import { ToastService } from './core/ui/toast.service';
-import { ArNotFound } from './features/not-found/not-found';
+import { ArNotFound } from './features/platform/not-found/not-found';
 
 @Component({ template: 'Sign in' })
 class LoginStub {}
