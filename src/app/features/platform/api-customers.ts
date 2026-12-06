@@ -24,6 +24,13 @@ import {
 import { ArButton, ArChip, ArState } from '../../ui';
 import type { ChipTone } from '../../ui/chip';
 
+const ATTENTION_LABEL: Record<NonNullable<ApiCustomerRequest['attention']>, string> = {
+  unreviewed: 'Waiting for review',
+  wallet_low: 'Wallet low',
+  wallet_grace: 'Wallet on grace',
+  wallet_empty: 'Wallet empty',
+};
+
 const STATUS_LABEL: Record<ApiCustomerRequestStatus, string> = {
   [ApiCustomerRequestStatus.Received]: 'Received',
   [ApiCustomerRequestStatus.Reviewing]: 'Reviewing',
@@ -72,6 +79,11 @@ const STATUS_LABEL: Record<ApiCustomerRequestStatus, string> = {
             <span class="ac__muted" translate="no">{{ r.contactName }} · {{ r.email }}</span>
             <span>
               <ar-chip [tone]="tone(r.status)">{{ label(r.status) }}</ar-chip>
+              @if (r.attention) {
+                <ar-chip [tone]="r.attention === 'wallet_empty' ? 'bad' : 'amber'">{{
+                  attentionLabel(r.attention)
+                }}</ar-chip>
+              }
             </span>
           </button>
         }
@@ -353,6 +365,10 @@ export class ArApiCustomers implements OnInit {
 
   protected label(status: ApiCustomerRequestStatus): string {
     return STATUS_LABEL[status] ?? 'Unknown';
+  }
+
+  protected attentionLabel(code: NonNullable<ApiCustomerRequest['attention']>): string {
+    return ATTENTION_LABEL[code];
   }
 
   protected tone(status: ApiCustomerRequestStatus): ChipTone {

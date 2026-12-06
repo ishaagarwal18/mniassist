@@ -38,6 +38,10 @@ export interface ApiCustomerRequest {
   activatedAtUtc?: string | null;
   suspendedAtUtc?: string | null;
   closedAtUtc?: string | null;
+  /** A live customer's wallet balance in paise. On the list only. */
+  walletBalanceInPaise?: number | null;
+  /** What needs the operator now. On the list only. */
+  attention?: 'unreviewed' | 'wallet_low' | 'wallet_grace' | 'wallet_empty' | null;
 }
 
 export interface ApiCustomerReadinessItem {

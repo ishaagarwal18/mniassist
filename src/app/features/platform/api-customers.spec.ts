@@ -370,4 +370,23 @@ describe('Platform › API customers', () => {
 
     expect(api.revokeKey).not.toHaveBeenCalled();
   });
+
+  it('marks the customers that need the operator now', async () => {
+    const { el, fixture } = open([
+      customer({ id: 'a', businessName: 'Waiting Co', attention: 'unreviewed' }),
+      customer({ id: 'b', businessName: 'Low Co', attention: 'wallet_low' }),
+      customer({ id: 'c', businessName: 'Empty Co', attention: 'wallet_empty' }),
+      customer({ id: 'd', businessName: 'Fine Co', attention: null }),
+    ]);
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const rowText = (name: string) =>
+      Array.from(el.querySelectorAll('.ac__row')).find((r) => r.textContent?.includes(name))
+        ?.textContent ?? '';
+    expect(rowText('Waiting Co')).toContain('Waiting for review');
+    expect(rowText('Low Co')).toContain('Wallet low');
+    expect(rowText('Empty Co')).toContain('Wallet empty');
+    expect(rowText('Fine Co')).not.toMatch(/Waiting|Wallet/);
+  });
 });
