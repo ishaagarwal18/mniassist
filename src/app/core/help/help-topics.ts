@@ -2076,6 +2076,25 @@ const BASE_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Live AI calls use the realtime model chosen per agent in its voice agent window.',
     ],
   },
+  'platform/api-customers': {
+    summary:
+      'Customers who use only the API, with no AutoReach login. Review a request, make the workspace behind it, connect their number, confirm billing, issue a key, then activate. Nothing can send until the customer is active.',
+    benefits: [
+      'Every step is recorded with who did it, when and why.',
+      'Activate refuses until the number, billing and key are all in place.',
+      'Suspend or close stops the customer’s keys at once.',
+    ],
+    steps: [
+      'Choose a customer, then Approve for provisioning once you have checked their use case and number.',
+      'Provision workspace makes the workspace behind them; connect their number inside it from Workspaces.',
+      'Confirm billing when the package, rates, tax and wallet top-up are agreed, then Issue API key and copy it.',
+      'Activate when the checklist is complete. Give the customer the key through a secure channel.',
+    ],
+    tips: [
+      'A key is shown once. If it is lost, issue another and close the old one.',
+      'Suspending stops sending within seconds; closing revokes every key and cannot be undone.',
+    ],
+  },
   'platform/payment-gateways': {
     summary:
       'The Razorpay and PayU accounts workspaces pay the platform through when they top up their wallet or pay an invoice. Key secrets and salts go to secret storage and are never shown again.',

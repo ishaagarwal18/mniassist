@@ -1775,6 +1775,12 @@ export const routes: Routes = [
           import('./features/platform/phone-numbers').then((m) => m.ArPhoneNumbers),
       },
       {
+        path: 'platform/api-customers',
+        title: 'API customers · MNI Assist',
+        loadComponent: () =>
+          import('./features/platform/api-customers').then((m) => m.ArApiCustomers),
+      },
+      {
         path: 'platform/ai-providers',
         title: 'AI providers · MNI Assist',
         loadComponent: () =>

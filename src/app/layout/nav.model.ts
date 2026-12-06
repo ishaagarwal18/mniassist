@@ -1085,6 +1085,13 @@ export const NAV: readonly NavGroup[] = [
         hostOnly: true,
       },
       {
+        label: 'API customers',
+        icon: 'link',
+        route: '/platform/api-customers',
+        permission: 'AutoReach.Administration.ManageTenants',
+        hostOnly: true,
+      },
+      {
         label: 'AI providers',
         icon: 'ai-providers',
         route: '/platform/ai-providers',
