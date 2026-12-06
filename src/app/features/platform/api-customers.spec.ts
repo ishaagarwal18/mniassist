@@ -47,14 +47,21 @@ describe('Platform › API customers', () => {
     reactivate: vi.fn(),
     close: vi.fn(),
     getHistory: vi.fn(),
+    getKeys: vi.fn(),
+    revokeKey: vi.fn(),
   };
   const dialogs = { confirm: vi.fn(), prompt: vi.fn() };
   const toasts = { success: vi.fn(), warning: vi.fn() };
 
-  function open(list: ApiCustomerRequest[], ready = { items: [], canActivate: false }) {
+  function open(
+    list: ApiCustomerRequest[],
+    ready = { items: [], canActivate: false },
+    keys: unknown[] = [],
+  ) {
     api.getList.mockReturnValue(of({ items: list }));
     api.getReadiness.mockReturnValue(of(ready));
     api.getHistory.mockReturnValue(of([]));
+    api.getKeys.mockReturnValue(of(keys));
     const fixture = TestBed.createComponent(ArApiCustomers);
     fixture.detectChanges();
     const el = fixture.nativeElement as HTMLElement;
@@ -301,5 +308,66 @@ describe('Platform › API customers', () => {
     await Promise.resolve();
 
     expect(api.close).not.toHaveBeenCalled();
+  });
+
+  it('lists the customer’s keys and revokes one after confirmation', async () => {
+    const live = {
+      id: 'k1',
+      name: 'Production',
+      prefix: 'ark_abc',
+      createdAtUtc: 'x',
+      lastUsedAtUtc: null,
+      revokedAtUtc: null,
+    };
+    const gone = {
+      id: 'k2',
+      name: 'Old',
+      prefix: 'ark_old',
+      createdAtUtc: 'x',
+      lastUsedAtUtc: null,
+      revokedAtUtc: 'y',
+    };
+    const { el, button, choose, fixture } = open(
+      [customer({ status: ApiCustomerRequestStatus.Active, workspaceId: 'w1' })],
+      { items: [], canActivate: false },
+      [live, gone],
+    );
+    api.revokeKey.mockReturnValue(of(undefined));
+    await choose();
+    expect(el.textContent).toContain('Production');
+    expect(el.textContent).toContain('revoked');
+    expect(
+      Array.from(el.querySelectorAll('button')).filter(
+        (b) => b.textContent?.trim() === 'Revoke key',
+      ).length,
+    ).toBe(1);
+
+    button('Revoke key')!.click();
+    await vi.waitFor(() => expect(api.revokeKey).toHaveBeenCalledExactlyOnceWith('r1', 'k1'));
+    fixture.detectChanges();
+  });
+
+  it('does not revoke a key when the question is declined', async () => {
+    const live = {
+      id: 'k1',
+      name: 'Production',
+      prefix: 'ark_abc',
+      createdAtUtc: 'x',
+      lastUsedAtUtc: null,
+      revokedAtUtc: null,
+    };
+    const { button, choose } = open(
+      [customer({ status: ApiCustomerRequestStatus.Active, workspaceId: 'w1' })],
+      { items: [], canActivate: false },
+      [live],
+    );
+    dialogs.confirm.mockResolvedValue(false);
+    await choose();
+
+    button('Revoke key')!.click();
+    await Promise.resolve();
+    await Promise.resolve();
+
+    expect(api.revokeKey).not.toHaveBeenCalled();
   });
 });

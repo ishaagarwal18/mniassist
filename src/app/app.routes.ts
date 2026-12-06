@@ -76,6 +76,12 @@ export const routes: Routes = [
       import('./features/landing/api-customer-onboarding').then((m) => m.ArApiCustomerOnboarding),
   },
   {
+    // The API customer's own page: signed in by an emailed code, no AutoReach login and no app shell.
+    path: 'api-portal',
+    title: 'API portal · MNI Assist',
+    loadComponent: () => import('./features/landing/api-portal').then((m) => m.ArApiPortal),
+  },
+  {
     path: 'forgot-password',
     title: 'Reset your password · MNI Assist',
     loadComponent: () =>

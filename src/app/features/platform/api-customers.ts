@@ -14,6 +14,7 @@ import { readApiError } from '../../core/util/api-error';
 import { ArTopbar } from '../../layout/topbar';
 import {
   ApiCustomerAdminService,
+  ApiCustomerKey,
   ApiCustomerReadiness,
   ApiCustomerRequest,
   ApiCustomerRequestStatus,
@@ -243,6 +244,37 @@ const STATUS_LABEL: Record<ApiCustomerRequestStatus, string> = {
             }
           </div>
 
+          @if (keys().length) {
+            <div class="ac__card">
+              <h2 class="ac__title">API keys</h2>
+              <ul class="ac__history">
+                @for (k of keys(); track k.id) {
+                  <li translate="no">
+                    {{ k.name }} · {{ k.prefix }}… ·
+                    {{
+                      k.revokedAtUtc
+                        ? 'revoked'
+                        : k.lastUsedAtUtc
+                          ? 'last used ' + (k.lastUsedAtUtc | date: 'd MMM y, HH:mm')
+                          : 'never used'
+                    }}
+                    @if (!k.revokedAtUtc) {
+                      <button
+                        ar-button
+                        type="button"
+                        variant="ghost"
+                        [disabled]="busy()"
+                        (click)="revokeKey(k)"
+                      >
+                        Revoke key
+                      </button>
+                    }
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+
           @if (history().length) {
             <div class="ac__card">
               <h2 class="ac__title">History</h2>
@@ -273,6 +305,7 @@ export class ArApiCustomers implements OnInit {
   protected readonly selected = signal<ApiCustomerRequest | null>(null);
   protected readonly readiness = signal<ApiCustomerReadiness | null>(null);
   protected readonly history = signal<ApiCustomerStatusChange[]>([]);
+  protected readonly keys = signal<ApiCustomerKey[]>([]);
   protected readonly newKey = signal<CreatedApiKey | null>(null);
   protected readonly loading = signal(false);
   protected readonly loadError = signal(false);
@@ -362,13 +395,15 @@ export class ArApiCustomers implements OnInit {
 
   private async refreshDetail(id: string): Promise<void> {
     try {
-      const [readiness, history] = await Promise.all([
+      const [readiness, history, keys] = await Promise.all([
         firstValueFrom(this.api.getReadiness(id)),
         firstValueFrom(this.api.getHistory(id)),
+        firstValueFrom(this.api.getKeys(id)),
       ]);
       if (this.selected()?.id !== id) return; // another customer was chosen meanwhile
       this.readiness.set(readiness);
       this.history.set(history);
+      this.keys.set(keys);
     } catch (e) {
       this.toasts.warning(
         readApiError(e, 'The customer’s details could not be loaded.'),
@@ -543,6 +578,21 @@ export class ArApiCustomers implements OnInit {
       () => firstValueFrom(this.api.close(c.id, { reason: answer['reason'] })),
       'Account closed.',
     );
+  }
+
+  protected async revokeKey(key: ApiCustomerKey): Promise<void> {
+    const c = this.selected()!;
+    if (
+      !(await this.dialogs.confirm({
+        title: 'Revoke this key?',
+        message: `“${key.name}” stops working at once. The customer's other keys are not affected.`,
+        confirmText: 'Revoke key',
+      }))
+    )
+      return;
+    await this.run(async () => {
+      await firstValueFrom(this.api.revokeKey(c.id, key.id));
+    }, 'Key revoked.');
   }
 
   protected async copyKey(key: CreatedApiKey): Promise<void> {

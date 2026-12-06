@@ -61,6 +61,16 @@ export interface ApiCustomerStatusChange {
   atUtc: string;
 }
 
+/** One of a customer's keys as listed: never the secret. */
+export interface ApiCustomerKey {
+  id: string;
+  name: string;
+  prefix: string;
+  createdAtUtc: string;
+  lastUsedAtUtc?: string | null;
+  revokedAtUtc?: string | null;
+}
+
 /** A new key; its secret is returned this once and cannot be read again. */
 export interface CreatedApiKey {
   id: string;
@@ -125,6 +135,22 @@ export class ApiCustomerAdminService {
         method: 'POST',
         url: `/api/auto-reach/api-customer-onboarding-admin/${id}/issue-key`,
         body: input,
+      },
+      { apiName: 'default' },
+    );
+
+  getKeys = (id: string, config?: Partial<Rest.Config>) =>
+    this.rest.request<void, ApiCustomerKey[]>(
+      { method: 'GET', url: `/api/auto-reach/api-customer-onboarding-admin/${id}/keys` },
+      { apiName: 'default', ...config },
+    );
+
+  revokeKey = (id: string, keyId: string) =>
+    this.rest.request<unknown, void>(
+      {
+        method: 'POST',
+        url: `/api/auto-reach/api-customer-onboarding-admin/${id}/revoke-key`,
+        params: { keyId },
       },
       { apiName: 'default' },
     );
