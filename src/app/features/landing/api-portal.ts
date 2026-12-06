@@ -251,6 +251,48 @@ const SESSION_KEY = 'ar-api-portal-session';
             </p>
           }
         </section>
+
+        <section class="ap__card" aria-label="Invoices">
+          <h2 class="ap__card-title">Invoices</h2>
+          @if (o.invoices.length) {
+            <table class="ap__table">
+              <thead>
+                <tr>
+                  <th>Invoice</th>
+                  <th>Issued</th>
+                  <th>Due</th>
+                  <th>Total</th>
+                  <th>State</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                @for (i of o.invoices; track i.id) {
+                  <tr>
+                    <td translate="no">{{ i.number }}</td>
+                    <td>{{ i.issuedAtUtc | date: 'd MMM y' }}</td>
+                    <td>{{ i.dueAtUtc | date: 'd MMM y' }}</td>
+                    <td translate="no">{{ money(i.totalInPaise) }}</td>
+                    <td>{{ invoiceState(i.state) }}</td>
+                    <td>
+                      <button
+                        ar-button
+                        type="button"
+                        variant="ghost"
+                        [disabled]="busy()"
+                        (click)="downloadInvoice(i.id, i.number)"
+                      >
+                        Download
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          } @else {
+            <p class="ap__muted">No invoice has been issued yet.</p>
+          }
+        </section>
       </main>
     } @else {
       <ar-auth-shell>
@@ -348,6 +390,28 @@ export class ArApiPortal implements OnInit {
 
   protected money(paise: number): string {
     return inr(paise);
+  }
+
+  protected invoiceState(state: string): string {
+    return state === 'paid' ? 'Paid' : state === 'credited' ? 'Credit note' : 'Payment due';
+  }
+
+  protected async downloadInvoice(id: string, number: string): Promise<void> {
+    if (!this.token || this.busy()) return;
+    this.busy.set(true);
+    try {
+      const blob = await firstValueFrom(this.api.downloadInvoice(this.token, id));
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `${number.replace(/\//g, '-')}.${blob.type.includes('html') ? 'html' : 'pdf'}`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch (e) {
+      this.toasts.warning(readApiError(e, 'The invoice could not be downloaded.'), 'API portal');
+    } finally {
+      this.busy.set(false);
+    }
   }
 
   protected statusLabel(status: string): string {

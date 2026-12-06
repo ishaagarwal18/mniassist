@@ -56,6 +56,20 @@ export interface PortalWebhook {
   events: string[];
 }
 
+export interface PortalInvoice {
+  id: string;
+  number: string;
+  /** "issued", "paid" or "credited". */
+  state: string;
+  periodStartUtc: string;
+  periodEndUtc: string;
+  issuedAtUtc?: string | null;
+  dueAtUtc?: string | null;
+  paidAtUtc?: string | null;
+  totalInPaise: number;
+  currencyCode: string;
+}
+
 export interface PortalOverview {
   businessName: string;
   /** "active", "suspended" or "being set up". */
@@ -72,6 +86,7 @@ export interface PortalOverview {
   usage: PortalUsage;
   keys: PortalKey[];
   webhooks: PortalWebhook[];
+  invoices: PortalInvoice[];
 }
 
 /**
@@ -120,6 +135,17 @@ export class ApiCustomerPortalService {
         method: 'POST',
         url: '/api/v1/portal/keys',
         body: { name },
+        headers: { [PORTAL_SESSION_HEADER]: token },
+      },
+      { apiName: 'default', skipHandleError: true },
+    );
+
+  downloadInvoice = (token: string, id: string) =>
+    this.rest.request<void, Blob>(
+      {
+        method: 'GET',
+        url: `/api/v1/portal/invoices/${id}/pdf`,
+        responseType: 'blob',
         headers: { [PORTAL_SESSION_HEADER]: token },
       },
       { apiName: 'default', skipHandleError: true },

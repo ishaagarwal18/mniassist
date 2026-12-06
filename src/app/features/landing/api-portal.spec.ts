@@ -47,6 +47,7 @@ const overview = (extra: Partial<PortalOverview> = {}): PortalOverview => ({
     },
   ],
   webhooks: [],
+  invoices: [],
   ...extra,
 });
 
@@ -58,6 +59,7 @@ describe('API portal', () => {
     getOverview: vi.fn(),
     createKey: vi.fn(),
     revokeKey: vi.fn(),
+    downloadInvoice: vi.fn(),
   };
   const toasts = { success: vi.fn(), warning: vi.fn() };
 
@@ -291,5 +293,53 @@ describe('API portal', () => {
 
     expect(sessionStorage.getItem('ar-api-portal-session')).toBeNull();
     expect(el.textContent).toContain('Contact email');
+  });
+
+  it('lists the invoices and downloads one with the session', async () => {
+    sessionStorage.setItem('ar-api-portal-session', 'tok-1');
+    api.getOverview.mockReturnValue(
+      of(
+        overview({
+          invoices: [
+            {
+              id: 'inv1',
+              number: 'MNI/26-27/0007',
+              state: 'issued',
+              periodStartUtc: '2026-11-01T00:00:00Z',
+              periodEndUtc: '2026-11-30T00:00:00Z',
+              issuedAtUtc: '2026-12-01T00:00:00Z',
+              dueAtUtc: '2026-12-08T00:00:00Z',
+              totalInPaise: 118000,
+              currencyCode: 'INR',
+            },
+          ],
+        }),
+      ),
+    );
+    api.downloadInvoice.mockReturnValue(of(new Blob(['%PDF'], { type: 'application/pdf' })));
+    URL.createObjectURL = vi.fn(() => 'blob:x');
+    URL.revokeObjectURL = vi.fn();
+    const { fixture, el, button } = create();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(button('Download')).toBeDefined();
+    });
+    expect(el.textContent).toContain('MNI/26-27/0007');
+    expect(el.textContent).toContain('Payment due');
+
+    button('Download')!.click();
+    await vi.waitFor(() =>
+      expect(api.downloadInvoice).toHaveBeenCalledExactlyOnceWith('tok-1', 'inv1'),
+    );
+  });
+
+  it('says so when no invoice has been issued', async () => {
+    sessionStorage.setItem('ar-api-portal-session', 'tok-1');
+    api.getOverview.mockReturnValue(of(overview()));
+    const { fixture, el } = create();
+    await vi.waitFor(() => {
+      fixture.detectChanges();
+      expect(el.textContent).toContain('No invoice has been issued yet.');
+    });
   });
 });
