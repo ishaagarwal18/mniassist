@@ -149,8 +149,7 @@ export class ApiCustomerAdminService {
     this.rest.request<unknown, void>(
       {
         method: 'POST',
-        url: `/api/auto-reach/api-customer-onboarding-admin/${id}/revoke-key`,
-        params: { keyId },
+        url: `/api/auto-reach/api-customer-onboarding-admin/${id}/revoke-key/${keyId}`,
       },
       { apiName: 'default' },
     );

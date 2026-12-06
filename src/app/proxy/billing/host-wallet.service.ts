@@ -32,7 +32,7 @@ export class HostWalletService {
       {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        url: `/api/auto-reach/host-wallet/${workspaceId}/credit`,
+        url: `/api/auto-reach/host-wallet/credit/${workspaceId}`,
         body: input,
       },
       { apiName: this.apiName, ...config },
