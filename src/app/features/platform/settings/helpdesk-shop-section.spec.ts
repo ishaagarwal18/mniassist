@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { IntegrationKind } from '../../../proxy/integrations/integration-kind.enum';
-import { IntegrationState } from '../../../proxy/integrations/integration-state.enum';
-import { IntegrationService } from '../../../proxy/integrations/integration.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { IntegrationKind } from '@autoreach/api/integrations/integration-kind.enum';
+import { IntegrationState } from '@autoreach/api/integrations/integration-state.enum';
+import { IntegrationService } from '@autoreach/api/integrations/integration.service';
 import { ArHelpdeskShopSection } from './helpdesk-shop-section';
 
 describe('Helpdesk and store connections', () => {

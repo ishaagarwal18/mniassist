@@ -2,16 +2,16 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { DatePipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import type { ReminderDto } from '../../../proxy/pipeline/models';
-import { ReminderKind } from '../../../proxy/pipeline/reminder-kind.enum';
-import { ReminderService } from '../../../proxy/pipeline/reminder.service';
-import { ReminderState } from '../../../proxy/pipeline/reminder-state.enum';
-import { ArButton, ArChip } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import type { ReminderDto } from '@autoreach/api/pipeline/models';
+import { ReminderKind } from '@autoreach/api/pipeline/reminder-kind.enum';
+import { ReminderService } from '@autoreach/api/pipeline/reminder.service';
+import { ReminderState } from '@autoreach/api/pipeline/reminder-state.enum';
+import { ArButton, ArChip } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 import { ArPlanRemindersDialog } from './plan-reminders-dialog';
 
 const KIND: Record<ReminderKind, string> = {

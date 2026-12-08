@@ -2,13 +2,16 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { DatePipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import type { SupportImpersonationGrantDto, SupportSessionDto } from '../../../proxy/platform/models';
-import { SupportImpersonationService } from '../../../proxy/platform/support-impersonation.service';
-import { ArButton, ArChip } from '../../../ui';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import type {
+  SupportImpersonationGrantDto,
+  SupportSessionDto,
+} from '@autoreach/api/platform/models';
+import { SupportImpersonationService } from '@autoreach/api/platform/support-impersonation.service';
+import { ArButton, ArChip } from '@autoreach/ui';
 
 /**
  * Platform staff: the access customers have granted to support, starting and ending a support session in a

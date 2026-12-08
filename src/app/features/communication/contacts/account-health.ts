@@ -2,19 +2,19 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { inr } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { inr } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   AccountHealthDto,
   AccountHealthService,
   HealthBand,
   HealthWeightsDto,
   RenewalForecastDto,
-} from '../../../proxy/contacts/account-health.service';
-import { ArButton, ArChip, ArDialog, ArSearchBox } from '../../../ui';
-import type { ChipTone } from '../../../ui/chip';
-import { initialSearch } from '../../../core/util/customer-scope';
+} from '@autoreach/api/contacts/account-health.service';
+import { ArButton, ArChip, ArDialog, ArSearchBox } from '@autoreach/ui';
+import type { ChipTone } from '@autoreach/ui/chip';
+import { initialSearch } from '@autoreach/core/util/customer-scope';
 
 /** The original fixed rules: what a workspace that never tunes anything scores with. */
 const DEFAULT_WEIGHTS: HealthWeightsDto = {

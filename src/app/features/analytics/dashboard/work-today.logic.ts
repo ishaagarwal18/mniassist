@@ -1,4 +1,4 @@
-import { ActionItem } from '../../../core/services/dashboard.service';
+import { ActionItem } from '@autoreach/core/services/dashboard.service';
 
 /** What Home knows about the day's business work: tasks, unpaid invoices and stock. Null = not loaded or not allowed. */
 export interface WorkFacts {

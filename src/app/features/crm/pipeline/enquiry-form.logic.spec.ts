@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LeadSource } from '../../../proxy/pipeline';
+import { LeadSource } from '@autoreach/api/pipeline';
 import {
   BLANK_ENQUIRY_DRAFT,
   EnquiryDraft,

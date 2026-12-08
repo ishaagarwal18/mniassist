@@ -3,15 +3,15 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { inr } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { inr } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   DealerNetworkService,
   NetworkMembershipDto,
   NetworkOfferDto,
   NetworkTranscriptLineDto,
-} from '../../../proxy/network/dealer-network.service';
+} from '@autoreach/api/network/dealer-network.service';
 import {
   DealerLinkDto,
   NetworkLeadDetailDto,
@@ -20,9 +20,9 @@ import {
   NetworkService,
   NetworkSettingsDto,
   TerritoryDto,
-} from '../../../proxy/network/network.service';
-import { ArButton, ArChip, ArDialog, ArTabs } from '../../../ui';
-import type { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/network/network.service';
+import { ArButton, ArChip, ArDialog, ArTabs } from '@autoreach/ui';
+import type { ChipTone } from '@autoreach/ui/chip';
 import {
   describeTerritory,
   LEAD_STATE_LABEL,
@@ -34,9 +34,9 @@ import {
   title,
 } from './network-logic';
 import { ArRouteLeadDialog, problem } from './route-lead-dialog';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 
 const TAB_LEADS = 'Routed leads';
 const TAB_DEALERS = 'Dealers';

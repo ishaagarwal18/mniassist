@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
-import { settled } from '../../../core/util/resource';
-import { AccountRecoveryService } from '../../../proxy/identity/account-recovery.service';
-import { ArBanner, ArButton } from '../../../ui';
+import { settled } from '@autoreach/core/util/resource';
+import { AccountRecoveryService } from '@autoreach/api/identity/account-recovery.service';
+import { ArBanner, ArButton } from '@autoreach/ui';
 
 /**
  * Shown on the profile while the signed-in user's email address is unconfirmed, with a

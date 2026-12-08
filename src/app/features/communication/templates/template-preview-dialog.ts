@@ -9,11 +9,11 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../core/util/api-error';
-import type { RenderedTemplateDto } from '../../../proxy/messaging/models';
-import { TemplateService } from '../../../proxy/messaging/template.service';
-import { ArButton } from '../../../ui';
-import { ArDialog } from '../../../ui/dialog';
+import { readApiError } from '@autoreach/core/util/api-error';
+import type { RenderedTemplateDto } from '@autoreach/api/messaging/models';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { ArButton } from '@autoreach/ui';
+import { ArDialog } from '@autoreach/ui/dialog';
 
 /** The variables {{1}}…{{n}} as the API expects them: keyed by number, blanks left out. */
 export function toVariables(values: readonly string[]): Record<string, string> {

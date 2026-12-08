@@ -1,9 +1,9 @@
-import type { PurchaseOrderDto } from '../../../../proxy/inventory/purchasing.service';
+import type { PurchaseOrderDto } from '@autoreach/api/inventory/purchasing.service';
 import type {
   CreateVendorBillDto,
   GoodsReceiptNoteDto,
   VendorBillReadingDto,
-} from '../../../../proxy/purchasing';
+} from '@autoreach/api/purchasing';
 
 export interface BillFormLine {
   purchaseOrderLineId?: string;

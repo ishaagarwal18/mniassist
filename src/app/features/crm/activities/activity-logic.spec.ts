@@ -1,4 +1,4 @@
-import { AttendeeResponse, CrmTaskStatus, MeetingConflictDto } from '../../../proxy/activities';
+import { AttendeeResponse, CrmTaskStatus, MeetingConflictDto } from '@autoreach/api/activities';
 import {
   addDays,
   conflictLine,

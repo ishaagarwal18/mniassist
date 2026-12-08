@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   EscalationActions,
   EscalationAppliesTo,
@@ -14,8 +14,8 @@ import {
   EscalationPolicyService,
   EscalationStepDto,
   SaveEscalationPolicyInput,
-} from '../../../proxy/support/escalation.service';
-import { ArBanner, ArButton, ArCard } from '../../../ui';
+} from '@autoreach/api/support/escalation.service';
+import { ArBanner, ArButton, ArCard } from '@autoreach/ui';
 import {
   ACTION_FIELDS,
   APPLIES_TO_TEXT,

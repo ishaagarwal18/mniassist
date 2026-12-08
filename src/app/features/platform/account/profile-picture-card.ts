@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 
-import { MyPictureStore } from '../../../core/services/my-picture.store';
-import { readApiError } from '../../../core/util/api-error';
-import { ArAvatar, ArBanner, ArButton, ArCard } from '../../../ui';
+import { MyPictureStore } from '@autoreach/core/services/my-picture.store';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArAvatar, ArBanner, ArButton, ArCard } from '@autoreach/ui';
 
 /** Upload, replace or remove the signed-in person's picture (shown in the sidebar and to teammates). */
 @Component({

@@ -1,24 +1,24 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { PermissionService } from '@abp/ng.core';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ChannelService } from '../../../core/services/channel.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ChannelService } from '@autoreach/core/services/channel.service';
 import { DECISION_ROLES } from '../../communication/contacts/contact-form.logic';
-import { DecisionRole } from '../../../proxy/contacts';
+import { DecisionRole } from '@autoreach/api/contacts';
 import type {
   AssignmentRuleDto,
   CreateUpdateAssignmentRuleDto,
   TeamDto,
   WorkspaceMemberDto,
-} from '../../../proxy/identity/models';
-import { TeamService } from '../../../proxy/identity/team.service';
-import { WorkspaceMemberService } from '../../../proxy/identity/workspace-member.service';
-import { ArButton, ArChip } from '../../../ui';
-import { ArDialog } from '../../../ui/dialog';
+} from '@autoreach/api/identity/models';
+import { TeamService } from '@autoreach/api/identity/team.service';
+import { WorkspaceMemberService } from '@autoreach/api/identity/workspace-member.service';
+import { ArButton, ArChip } from '@autoreach/ui';
+import { ArDialog } from '@autoreach/ui/dialog';
 
 /** The rule being added or edited in the dialog. Empty strings mean "not set". */
 export interface RuleDraft {

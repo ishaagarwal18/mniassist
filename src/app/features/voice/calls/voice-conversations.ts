@@ -15,9 +15,9 @@ import {
   VoiceConversationListItemDto,
   VoiceConversationSnapshotDto,
   WhatsAppCallService,
-} from '../../../proxy/messaging/whats-app-call.service';
-import { ArButton } from '../../../ui/button';
-import { ArDialog } from '../../../ui/dialog';
+} from '@autoreach/api/messaging/whats-app-call.service';
+import { ArButton } from '@autoreach/ui/button';
+import { ArDialog } from '@autoreach/ui/dialog';
 
 @Component({
   selector: 'ar-voice-conversations',

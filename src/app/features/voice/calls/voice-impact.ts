@@ -1,4 +1,4 @@
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { RestService, PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
@@ -11,15 +11,15 @@ import {
   untracked,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ReportPeriodStore } from '../../../core/services/report-period.store';
-import { ArTopbar } from '../../../layout/topbar';
-import { ChannelService } from '../../../proxy/channels/channel.service';
-import { ChannelDto } from '../../../proxy/channels/models';
-import { ArButton } from '../../../ui/button';
-import { ArIcon, IconName } from '../../../ui/icon';
+import { ReportPeriodStore } from '@autoreach/core/services/report-period.store';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ChannelService } from '@autoreach/api/channels/channel.service';
+import { ChannelDto } from '@autoreach/api/channels/models';
+import { ArButton } from '@autoreach/ui/button';
+import { ArIcon, IconName } from '@autoreach/ui/icon';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArCard, ArGrid, ArMeter, ArStatTile } from '../../../ui';
-import { ArPeriodPicker } from '../../../ui/period-picker';
+import { ArCard, ArGrid, ArMeter, ArStatTile } from '@autoreach/ui';
+import { ArPeriodPicker } from '@autoreach/ui/period-picker';
 
 export interface VoiceImpactInput {
   fromDate: string;

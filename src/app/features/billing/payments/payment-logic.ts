@@ -1,7 +1,7 @@
 import {
   PaymentRequestStatus,
   type PaymentCheckoutDto,
-} from '../../../proxy/payments/payment.service';
+} from '@autoreach/api/payments/payment.service';
 
 export const PAYMENT_STATUS_LABEL: Record<PaymentRequestStatus, string> = {
   [PaymentRequestStatus.Pending]: 'Awaiting payment',
@@ -33,27 +33,6 @@ export function amountProblem(text: string): string | null {
   return null;
 }
 
-/** A form that sends the browser to a hosted checkout (PayU's), built off-screen and submitted. */
-export function postToCheckout(
-  doc: Document,
-  actionUrl: string,
-  fields: Record<string, string>,
-): HTMLFormElement {
-  const form = doc.createElement('form');
-  form.method = 'POST';
-  form.action = actionUrl;
-  form.style.display = 'none';
-  for (const [name, value] of Object.entries(fields)) {
-    const input = doc.createElement('input');
-    input.type = 'hidden';
-    input.name = name;
-    input.value = value;
-    form.appendChild(input);
-  }
-  doc.body.appendChild(form);
-  return form;
-}
-
 /** Razorpay Checkout's options for a customer paying a payment request. */
 export function payRequestOptions(
   c: PaymentCheckoutDto,
@@ -77,3 +56,5 @@ export function payRequestOptions(
     modal: { ondismiss: onDismiss },
   };
 }
+
+export { postToCheckout } from '@autoreach/core/util/checkout-form';

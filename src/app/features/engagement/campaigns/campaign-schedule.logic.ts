@@ -1,5 +1,5 @@
-import { RecurrenceKind } from '../../../proxy/campaigns/recurrence-kind.enum';
-import type { ScheduleCampaignInput } from '../../../proxy/campaigns/models';
+import { RecurrenceKind } from '@autoreach/api/campaigns/recurrence-kind.enum';
+import type { ScheduleCampaignInput } from '@autoreach/api/campaigns/models';
 
 /** The schedule dialog's values, as typed. Days are 0 (Sunday) to 6 (Saturday). */
 export interface ScheduleDraft {

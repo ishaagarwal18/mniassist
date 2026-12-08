@@ -1,11 +1,11 @@
 import { inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Observable, firstValueFrom } from 'rxjs';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { readCustomerScope } from '../../../core/util/customer-scope';
-import { CockpitOriginService } from '../../../layout/cockpit-origin.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { readCustomerScope } from '@autoreach/core/util/customer-scope';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
 import { PURCHASE_FORM_STYLES } from '../../operations/purchasing/purchase-form';
 import { listQuery } from './sales-records.logic';
 

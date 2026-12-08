@@ -1,12 +1,12 @@
-import type { NegotiationSessionDto } from '../../../../proxy/pipeline/negotiation-agent.models';
+import type { NegotiationSessionDto } from '@autoreach/api/pipeline/negotiation-agent.models';
 import {
   CustomerPersona,
   NegotiationAction,
   NegotiationSessionStatus,
   NegotiationStrategy,
   OfferSender,
-} from '../../../../proxy/pipeline/negotiation-enums';
-import type { ChipTone } from '../../../../ui/chip';
+} from '@autoreach/api/pipeline/negotiation-enums';
+import type { ChipTone } from '@autoreach/ui/chip';
 
 export const STATUS: Record<NegotiationSessionStatus, { label: string; tone: ChipTone }> = {
   [NegotiationSessionStatus.Negotiating]: { label: 'Negotiating', tone: 'amber' },

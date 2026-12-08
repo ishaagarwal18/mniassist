@@ -9,17 +9,17 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { PickerOption, PipelineStore } from '../../../core/services/pipeline.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { LeadSource } from '../../../proxy/pipeline';
-import { ArBanner } from '../../../ui/banner';
-import { ArButton } from '../../../ui/button';
-import { ArCard } from '../../../ui/card';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { PickerOption, PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { LeadSource } from '@autoreach/api/pipeline';
+import { ArBanner } from '@autoreach/ui/banner';
+import { ArButton } from '@autoreach/ui/button';
+import { ArCard } from '@autoreach/ui/card';
 import { ArContactPicker } from './contact-picker';
-import { ProjectOptionDto, ProjectService } from '../../../proxy/projects/project.service';
+import { ProjectOptionDto, ProjectService } from '@autoreach/api/projects/project.service';
 import {
   BLANK_ENQUIRY_DRAFT,
   EnquiryDraft,

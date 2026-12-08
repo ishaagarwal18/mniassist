@@ -1,4 +1,4 @@
-import type { EmailTemplateVariableDto } from '../../../proxy/text-templates/models';
+import type { EmailTemplateVariableDto } from '@autoreach/api/text-templates/models';
 
 /** A variable as typed into the body: escaped, because its value may come from a person. */
 export function variableSnippet(

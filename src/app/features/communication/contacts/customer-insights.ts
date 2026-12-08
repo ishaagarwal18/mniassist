@@ -11,20 +11,20 @@ import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
 import {
   AccountHealthDto,
   AccountHealthService,
   HealthBand,
-} from '../../../proxy/contacts/account-health.service';
-import { ContactMergeService } from '../../../proxy/contacts/contact-merge.service';
-import { ContactService } from '../../../proxy/contacts/contact.service';
-import { ContactTimelineKind } from '../../../proxy/contacts/contact-timeline-kind.enum';
-import type { ContactTimelineEntryDto } from '../../../proxy/contacts/models';
-import { PriceListDto, PriceListService } from '../../../proxy/library/price-list.service';
-import { ArButton, ArChip, ArIcon } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/contacts/account-health.service';
+import { ContactMergeService } from '@autoreach/api/contacts/contact-merge.service';
+import { ContactService } from '@autoreach/api/contacts/contact.service';
+import { ContactTimelineKind } from '@autoreach/api/contacts/contact-timeline-kind.enum';
+import type { ContactTimelineEntryDto } from '@autoreach/api/contacts/models';
+import { PriceListDto, PriceListService } from '@autoreach/api/library/price-list.service';
+import { ArButton, ArChip, ArIcon } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 
 const BAND: Record<HealthBand, { tone: ChipTone; label: string }> = {
   Healthy: { tone: 'good', label: 'Healthy' },

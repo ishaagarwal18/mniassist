@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ArTopbar } from '../../../layout/topbar';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArMeetingDialog } from './meeting-dialog';
-import { ArIcon } from '../../../ui';
+import { ArIcon } from '@autoreach/ui';
 
 @Component({
   selector: 'ar-schedule-meeting-page',

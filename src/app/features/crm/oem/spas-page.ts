@@ -4,11 +4,11 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { SpaListItemDto, SpaService, SpaStatus } from '../../../proxy/oem/oem-pricing.service';
-import { ArBanner, ArButton, ArCard, ArChip } from '../../../ui';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { SpaListItemDto, SpaService, SpaStatus } from '@autoreach/api/oem/oem-pricing.service';
+import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
 import { SPA_STATUS_TEXT, SPA_STATUS_TONE, rupees } from './oem.logic';
 
 /** Special price agreements: OEM, customer, status, validity, the support approved and what is left. */

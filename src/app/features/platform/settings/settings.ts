@@ -1,21 +1,21 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { checkPolicy } from '../../../core/auth/permission';
-import { EXTERNAL_LOGIN_CALLBACK } from '../../../core/auth/external-login';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { checkPolicy } from '@autoreach/core/auth/permission';
+import { EXTERNAL_LOGIN_CALLBACK } from '@autoreach/core/auth/external-login';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
-import { SettingsStore } from '../../../core/services/settings.service';
-import { SessionStore } from '../../../core/services/session.store';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArCard, ArChip, ArIcon } from '../../../ui';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { SettingsStore } from '@autoreach/core/services/settings.service';
+import { SessionStore } from '@autoreach/core/services/session.store';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArCard, ArChip, ArIcon } from '@autoreach/ui';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { PermissionService } from '@abp/ng.core';
-import { showsInMenu } from '../../../core/auth/nav-access.guard';
-import { PlanService } from '../../../core/services/plan.service';
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import type { IconName } from '../../../ui/icon';
+import { showsInMenu } from '@autoreach/layout/nav-access.guard';
+import { PlanService } from '@autoreach/core/services/plan.service';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import type { IconName } from '@autoreach/ui/icon';
 
 import { ArTwoFactorCard } from './two-factor-card';
 import { ArSignInHistoryCard } from './sign-in-history-card';

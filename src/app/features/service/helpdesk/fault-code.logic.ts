@@ -6,8 +6,8 @@ import {
   FaultExtractionState,
   FaultSeverity,
   SaveFaultCodeInput,
-} from '../../../proxy/support/fault-code.service';
-import type { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/support/fault-code.service';
+import type { ChipTone } from '@autoreach/ui/chip';
 
 export const STATE_TEXT: Record<FaultCodeState, string> = {
   [FaultCodeState.Draft]: 'Draft',

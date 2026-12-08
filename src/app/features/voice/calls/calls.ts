@@ -11,20 +11,20 @@ import {
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   CallLogDto,
   CallOutcome,
   VoiceCallDirection,
   VoiceCallMode,
   VoiceCallStatus,
-} from '../../../proxy/voice';
-import { ArButton, ArChip, ArIcon, ArSearchBox } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/voice';
+import { ArButton, ArChip, ArIcon, ArSearchBox } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 import { errorMessage } from '../../crm/activities/activity-logic';
 import { ArCallOutcomeDialog } from './call-outcome-dialog';
-import { VoiceConversationSnapshotDto } from '../../../proxy/messaging/whats-app-call.service';
+import { VoiceConversationSnapshotDto } from '@autoreach/api/messaging/whats-app-call.service';
 import { CallGateway } from './call-gateway';
 import { ActivityDirectory } from '../../crm/activities/activity-directory';
 import {
@@ -35,7 +35,7 @@ import {
   isLive,
   needsOutcome,
 } from './call-logic';
-import { initialSearch } from '../../../core/util/customer-scope';
+import { initialSearch } from '@autoreach/core/util/customer-scope';
 
 const STATUS_TONE: Record<VoiceCallStatus, ChipTone> = {
   [VoiceCallStatus.Queued]: 'amber',

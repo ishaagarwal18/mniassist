@@ -3,14 +3,14 @@ import { ChangeDetectionStrategy, Component, inject, input, OnInit, signal } fro
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../core/util/api-error';
+import { readApiError } from '@autoreach/core/util/api-error';
 import {
   EngineerDiagnosisDto,
   FaultDiagnosisService,
-} from '../../../proxy/support/fault-diagnosis.service';
-import { FaultCheckRole } from '../../../proxy/support/fault-code.service';
-import type { ServiceTicketDto } from '../../../proxy/support/service-ticket.models';
-import { ArButton, ArCard, ArChip } from '../../../ui';
+} from '@autoreach/api/support/fault-diagnosis.service';
+import { FaultCheckRole } from '@autoreach/api/support/fault-code.service';
+import type { ServiceTicketDto } from '@autoreach/api/support/service-ticket.models';
+import { ArButton, ArCard, ArChip } from '@autoreach/ui';
 import { ROLE_TEXT, SOURCE_TEXT } from './fault-code.logic';
 
 /**

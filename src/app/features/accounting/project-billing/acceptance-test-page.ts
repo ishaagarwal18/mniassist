@@ -4,19 +4,19 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   AcceptanceTestDto,
   AcceptanceTestService,
   AcceptanceTestStatus,
   TestItemResult,
   TestSigningLinkDto,
-} from '../../../proxy/project-billing/acceptance-test.service';
-import { ArBanner, ArButton, ArChip } from '../../../ui';
+} from '@autoreach/api/project-billing/acceptance-test.service';
+import { ArBanner, ArButton, ArChip } from '@autoreach/ui';
 import { ActivityDirectory } from '../../crm/activities/activity-directory';
 import {
   ResultRow,

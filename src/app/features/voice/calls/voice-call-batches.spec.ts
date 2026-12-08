@@ -4,13 +4,13 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ArTopbar } from '../../../layout/topbar';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   VoiceCallBatchDto,
   VoiceCallBatchService,
-} from '../../../proxy/calling/voice-call-batch.service';
-import { ChannelService } from '../../../proxy/channels/channel.service';
-import { ArDialog } from '../../../ui/dialog';
+} from '@autoreach/api/calling/voice-call-batch.service';
+import { ChannelService } from '@autoreach/api/channels/channel.service';
+import { ArDialog } from '@autoreach/ui/dialog';
 import { ArVoiceCallBatches } from './voice-call-batches';
 import { ArContactPicker } from '../../crm/pipeline/contact-picker';
 

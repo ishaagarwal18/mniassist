@@ -8,8 +8,8 @@ import {
   challanLinesFromOrder,
   toChallanLines,
 } from './accounting/sales/challans/new-delivery-challan.logic';
-import { SalesOrderStatus } from '../proxy/sales/sales-enums';
-import type { SalesOrderDto } from '../proxy/sales/sales-order.models';
+import { SalesOrderStatus } from '@autoreach/api/sales/sales-enums';
+import type { SalesOrderDto } from '@autoreach/api/sales/sales-order.models';
 
 describe('sending limits', () => {
   it('accepts the API ranges and refuses the rest', () => {

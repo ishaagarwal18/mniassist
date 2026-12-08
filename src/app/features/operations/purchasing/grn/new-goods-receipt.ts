@@ -10,16 +10,16 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { catchError, firstValueFrom, of } from 'rxjs';
-import { checkPolicy } from '../../../../core/auth/permission';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { readSupplierScope, supplierScopeParams } from '../../../../core/util/supplier-scope';
-import { CockpitOriginService } from '../../../../layout/cockpit-origin.service';
-import { ArTopbar } from '../../../../layout/topbar';
-import { InventoryService, StockLocationDto } from '../../../../proxy/inventory/inventory.service';
-import { PurchaseOrderDto, PurchasingService } from '../../../../proxy/inventory/purchasing.service';
-import { GoodsReceiptNoteService } from '../../../../proxy/purchasing';
-import { ArButton, ArIcon, ArDateInput, ArSelect } from '../../../../ui';
+import { checkPolicy } from '@autoreach/core/auth/permission';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { readSupplierScope, supplierScopeParams } from '@autoreach/core/util/supplier-scope';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { InventoryService, StockLocationDto } from '@autoreach/api/inventory/inventory.service';
+import { PurchaseOrderDto, PurchasingService } from '@autoreach/api/inventory/purchasing.service';
+import { GoodsReceiptNoteService } from '@autoreach/api/purchasing';
+import { ArButton, ArIcon, ArDateInput, ArSelect } from '@autoreach/ui';
 import {
   ArPfSupplier,
   PURCHASE_FORM_STYLES,
@@ -38,7 +38,7 @@ import {
   toCreateGrnDto,
   validateGrnForm,
 } from './new-goods-receipt.logic';
-import { PickListStore } from '../../../../core/pick-lists/pick-list.store';
+import { PickListStore } from '@autoreach/core/pick-lists/pick-list.store';
 
 /**
  * Receive goods (GRN) as its own page (/purchasing/grn/new), opened from Vendor 360 and the Goods receipt list. `?supplier=<id>

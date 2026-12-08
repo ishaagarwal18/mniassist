@@ -2,13 +2,13 @@ import { Component, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ArTopbar } from '../../../layout/topbar';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   PaymentGatewayConfigDto,
   PaymentGatewayConfigService,
-} from '../../../proxy/billing/payment-gateway-config.service';
-import { PaymentService } from '../../../proxy/payments/payment.service';
+} from '@autoreach/api/billing/payment-gateway-config.service';
+import { PaymentService } from '@autoreach/api/payments/payment.service';
 import { ArPaymentGateways } from './payment-gateways';
 
 @Component({ selector: 'ar-topbar', template: '<ng-content />' })

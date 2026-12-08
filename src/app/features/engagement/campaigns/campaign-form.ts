@@ -1,4 +1,4 @@
-import { FeatureFlagStore } from '../../../core/services/feature-flag.store';
+import { FeatureFlagStore } from '@autoreach/core/services/feature-flag.store';
 import { PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
@@ -10,33 +10,33 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { CampaignStore } from '../../../core/services/campaign.service';
-import { ChannelService } from '../../../core/services/channel.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import type { TemplateDto } from '../../../proxy/messaging/models';
-import { TemplateStatus } from '../../../proxy/messaging/template-status.enum';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { CampaignStore } from '@autoreach/core/services/campaign.service';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import type { TemplateDto } from '@autoreach/api/messaging/models';
+import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
 import { withoutAuthentication } from '../../communication/templates/template-pickable';
-import { TemplateService as TemplateApi } from '../../../proxy/messaging/template.service';
-import { ArBanner } from '../../../ui/banner';
-import { ArButton } from '../../../ui/button';
-import { ArCard } from '../../../ui/card';
-import { ArChip } from '../../../ui/chip';
-import { ArIcon } from '../../../ui/icon';
-import { ChannelKind } from '../../../proxy/channels/channel-kind.enum';
-import { EmailChannelService } from '../../../proxy/email/email-channel.service';
+import { TemplateService as TemplateApi } from '@autoreach/api/messaging/template.service';
+import { ArBanner } from '@autoreach/ui/banner';
+import { ArButton } from '@autoreach/ui/button';
+import { ArCard } from '@autoreach/ui/card';
+import { ArChip } from '@autoreach/ui/chip';
+import { ArIcon } from '@autoreach/ui/icon';
+import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
+import { EmailChannelService } from '@autoreach/api/email/email-channel.service';
 import {
   InstagramChannelDto,
   InstagramChannelService,
   SocialChannelState,
-} from '../../../proxy/social/social-channels.service';
+} from '@autoreach/api/social/social-channels.service';
 import {
   SmsChannelService,
   SmsTemplateDto,
   SmsTemplateStatus,
-} from '../../../proxy/sms/sms-channel.service';
+} from '@autoreach/api/sms/sms-channel.service';
 import {
   BLANK_CAMPAIGN_DRAFT,
   CAMPAIGN_KINDS,

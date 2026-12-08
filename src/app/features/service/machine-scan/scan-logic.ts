@@ -1,4 +1,4 @@
-import { TicketStatus } from '../../../proxy/support/ticket-status.enum';
+import { TicketStatus } from '@autoreach/api/support/ticket-status.enum';
 
 /** What went wrong with a call from the scan page, read from the HTTP status and the error code. */
 export type ScanProblem = 'unavailable' | 'revoked' | 'busy' | 'captcha' | 'code' | 'other';

@@ -1,4 +1,4 @@
-import type { Vendor360SupplierDto } from '../../../../proxy/purchasing/vendor-360.models';
+import type { Vendor360SupplierDto } from '@autoreach/api/purchasing/vendor-360.models';
 
 /** The second line of a supplier in the finder: why it may not be usable, then how to tell it apart. */
 export function supplierMatchDetail(s: Vendor360SupplierDto): string {

@@ -11,11 +11,11 @@ import {
 import { DomSanitizer, type SafeHtml } from '@angular/platform-browser';
 import { firstValueFrom } from 'rxjs';
 
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   NewsletterAdminService,
   NewsletterIssueStatus,
@@ -23,8 +23,8 @@ import {
   type NewsletterCountsDto,
   type NewsletterIssueDto,
   type NewsletterSubscriberDto,
-} from '../../../proxy/newsletter/newsletter.service';
-import { ArButton, ArChip, ArDialog } from '../../../ui';
+} from '@autoreach/api/newsletter/newsletter.service';
+import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
 import {
   STARTER_BODY,
   downloadCsv,

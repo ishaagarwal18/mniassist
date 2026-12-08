@@ -12,22 +12,22 @@ import {
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { AccountSwitcher } from '../../../core/auth/account-switch';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { HostWorkspaceService } from '../../../proxy/administration/host-workspace.service';
+import { AccountSwitcher } from '@autoreach/core/auth/account-switch';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { HostWorkspaceService } from '@autoreach/api/administration/host-workspace.service';
 import type {
   CustomPlanDto,
   WorkspaceDetailDto,
   WorkspaceFeatureDto,
   WorkspaceUserDto,
-} from '../../../proxy/administration/models';
-import { WorkspaceFeatureMode } from '../../../proxy/administration/workspace-feature-mode.enum';
-import { BillingCycle } from '../../../proxy/billing/billing-cycle.enum';
-import { InvoiceState } from '../../../proxy/billing/invoice-state.enum';
-import { PlanFeature } from '../../../proxy/billing/plan-feature.enum';
-import type { InvoiceDto } from '../../../proxy/billing/models';
+} from '@autoreach/api/administration/models';
+import { WorkspaceFeatureMode } from '@autoreach/api/administration/workspace-feature-mode.enum';
+import { BillingCycle } from '@autoreach/api/billing/billing-cycle.enum';
+import { InvoiceState } from '@autoreach/api/billing/invoice-state.enum';
+import { PlanFeature } from '@autoreach/api/billing/plan-feature.enum';
+import type { InvoiceDto } from '@autoreach/api/billing/models';
 import {
   ArBanner,
   ArButton,
@@ -38,9 +38,9 @@ import {
   ArPasswordField,
   ArSelect,
   ArState,
-} from '../../../ui';
+} from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 import {
   InvoiceForm,
   MODE_OPTIONS,
@@ -716,16 +716,32 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
                 <div>
                   <h3 id="wm-db-title" class="wm__db-title">Dedicated database</h3>
                   <p class="wm__p wm__db-intro">
-                    Create an isolated SQL Server database for this workspace. Its existing data
-                    is copied during setup; the shared database keeps its original rows.
+                    Create an isolated SQL Server database for this workspace. Its existing data is
+                    copied during setup; the shared database keeps its original rows.
                   </p>
                 </div>
                 @if (d.hasOwnDatabase || createdDatabaseLocation()) {
                   <ar-chip
                     [dot]="true"
-                    [tone]="databaseStep() === 'ready' ? 'good' : databaseStep() === 'failed' ? 'bad' : databaseStep() === 'pending' ? 'amber' : 'teal'"
+                    [tone]="
+                      databaseStep() === 'ready'
+                        ? 'good'
+                        : databaseStep() === 'failed'
+                          ? 'bad'
+                          : databaseStep() === 'pending'
+                            ? 'amber'
+                            : 'teal'
+                    "
                   >
-                    {{ databaseStep() === 'ready' ? 'Ready' : databaseStep() === 'pending' ? 'Migrations pending' : databaseStep() === 'failed' ? 'Needs attention' : 'Dedicated' }}
+                    {{
+                      databaseStep() === 'ready'
+                        ? 'Ready'
+                        : databaseStep() === 'pending'
+                          ? 'Migrations pending'
+                          : databaseStep() === 'failed'
+                            ? 'Needs attention'
+                            : 'Dedicated'
+                    }}
                   </ar-chip>
                 } @else {
                   <ar-chip [dot]="true">Shared database</ar-chip>
@@ -733,21 +749,61 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
               </div>
 
               <ol class="wm__db-steps" aria-label="Database setup steps">
-                <li [class.is-current]="databaseStep() === 'checking'" [class.is-done]="databaseStep() === 'available' || databaseStep() === 'creating' || databaseStep() === 'migrating' || databaseStep() === 'ready'">
+                <li
+                  [class.is-current]="databaseStep() === 'checking'"
+                  [class.is-done]="
+                    databaseStep() === 'available' ||
+                    databaseStep() === 'creating' ||
+                    databaseStep() === 'migrating' ||
+                    databaseStep() === 'ready'
+                  "
+                >
                   <span class="wm__db-stepno">1</span>
-                  <span><strong>Choose a name</strong><small>Use letters, numbers and underscores.</small></span>
+                  <span
+                    ><strong>Choose a name</strong
+                    ><small>Use letters, numbers and underscores.</small></span
+                  >
                 </li>
-                <li [class.is-current]="databaseStep() === 'checking'" [class.is-done]="databaseStep() === 'available' || databaseStep() === 'creating' || databaseStep() === 'migrating' || databaseStep() === 'ready'">
+                <li
+                  [class.is-current]="databaseStep() === 'checking'"
+                  [class.is-done]="
+                    databaseStep() === 'available' ||
+                    databaseStep() === 'creating' ||
+                    databaseStep() === 'migrating' ||
+                    databaseStep() === 'ready'
+                  "
+                >
                   <span class="wm__db-stepno">2</span>
-                  <span><strong>Check availability</strong><small>The platform checks the configured SQL Server.</small></span>
+                  <span
+                    ><strong>Check availability</strong
+                    ><small>The platform checks the configured SQL Server.</small></span
+                  >
                 </li>
-                <li [class.is-current]="databaseStep() === 'creating'" [class.is-done]="databaseStep() === 'migrating' || databaseStep() === 'pending' || databaseStep() === 'ready'">
+                <li
+                  [class.is-current]="databaseStep() === 'creating'"
+                  [class.is-done]="
+                    databaseStep() === 'migrating' ||
+                    databaseStep() === 'pending' ||
+                    databaseStep() === 'ready'
+                  "
+                >
                   <span class="wm__db-stepno">3</span>
-                  <span><strong>Create database</strong><small>Creates it on the platform SQL Server.</small></span>
+                  <span
+                    ><strong>Create database</strong
+                    ><small>Creates it on the platform SQL Server.</small></span
+                  >
                 </li>
-                <li [class.is-current]="databaseStep() === 'migrating' || databaseStep() === 'pending'" [class.is-done]="databaseStep() === 'ready'">
+                <li
+                  [class.is-current]="
+                    databaseStep() === 'migrating' || databaseStep() === 'pending'
+                  "
+                  [class.is-done]="databaseStep() === 'ready'"
+                >
                   <span class="wm__db-stepno">4</span>
-                  <span><strong>Apply migrations</strong><small>Creates the workspace tables and required seed data.</small></span>
+                  <span
+                    ><strong>Apply migrations</strong
+                    ><small>Creates the workspace tables and required seed data.</small></span
+                  >
                 </li>
               </ol>
 
@@ -758,27 +814,56 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
                 </div>
                 <p class="wm__db-status" role="status" aria-live="polite">
                   @switch (databaseStep()) {
-                    @case ('creating') { Creating the database… }
-                    @case ('migrating') { Applying migrations and initializing the workspace… }
-                    @case ('pending') { Database created. Apply migrations to finish setup. }
-                    @case ('ready') { Database created and migrations applied successfully. }
-                    @case ('failed') { Setup needs attention. Review the error above, then retry migrations. }
-                    @default { Dedicated database configured. Run this action to apply any pending migrations. }
+                    @case ('creating') {
+                      Creating the database…
+                    }
+                    @case ('migrating') {
+                      Applying migrations and initializing the workspace…
+                    }
+                    @case ('pending') {
+                      Database created. Apply migrations to finish setup.
+                    }
+                    @case ('ready') {
+                      Database created and migrations applied successfully.
+                    }
+                    @case ('failed') {
+                      Setup needs attention. Review the error above, then retry migrations.
+                    }
+                    @default {
+                      Dedicated database configured. Run this action to apply any pending
+                      migrations.
+                    }
                   }
                 </p>
                 <div class="wm__row">
-                  <button ar-button type="button" variant="primary" [disabled]="busy()" (click)="migrate(d)">
+                  <button
+                    ar-button
+                    type="button"
+                    variant="primary"
+                    [disabled]="busy()"
+                    (click)="migrate(d)"
+                  >
                     {{ busy() ? 'Working…' : 'Apply or update migrations' }}
                   </button>
-                  <button ar-button type="button" variant="danger" [disabled]="busy()" (click)="removeDatabase(d)">
+                  <button
+                    ar-button
+                    type="button"
+                    variant="danger"
+                    [disabled]="busy()"
+                    (click)="removeDatabase(d)"
+                  >
                     Back to the shared database
                   </button>
                 </div>
                 @if (d.databaseConnectionStringPreview || createdConnectionStringPreview()) {
                   <div class="wm__db-connection">
                     <span class="wm__db-label">Saved connection string</span>
-                    <code>{{ createdConnectionStringPreview() || d.databaseConnectionStringPreview }}</code>
-                    <span class="fld__h">Saved for tenant connections. Username and password are masked.</span>
+                    <code>{{
+                      createdConnectionStringPreview() || d.databaseConnectionStringPreview
+                    }}</code>
+                    <span class="fld__h"
+                      >Saved for tenant connections. Username and password are masked.</span
+                    >
                   </div>
                 }
               } @else {
@@ -803,19 +888,41 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
                 </label>
 
                 @if (databaseNameAvailability(); as check) {
-                  <p class="wm__db-check" [class.is-good]="check.isAvailable" [class.is-bad]="!check.isAvailable" role="status" aria-live="polite">
+                  <p
+                    class="wm__db-check"
+                    [class.is-good]="check.isAvailable"
+                    [class.is-bad]="!check.isAvailable"
+                    role="status"
+                    aria-live="polite"
+                  >
                     {{ check.message }}
                   </p>
                 }
 
-                @if (databaseStep() === 'creating' || databaseStep() === 'migrating' || databaseStep() === 'pending' || databaseStep() === 'ready' || databaseStep() === 'failed') {
+                @if (
+                  databaseStep() === 'creating' ||
+                  databaseStep() === 'migrating' ||
+                  databaseStep() === 'pending' ||
+                  databaseStep() === 'ready' ||
+                  databaseStep() === 'failed'
+                ) {
                   <p class="wm__db-status" role="status" aria-live="polite">
                     @switch (databaseStep()) {
-                      @case ('creating') { Creating the database… }
-                      @case ('migrating') { Database created. Applying migrations… }
-                      @case ('pending') { Database created. Migrations are pending. }
-                      @case ('ready') { Database setup complete. }
-                      @case ('failed') { Setup stopped. Review the error and retry. }
+                      @case ('creating') {
+                        Creating the database…
+                      }
+                      @case ('migrating') {
+                        Database created. Applying migrations…
+                      }
+                      @case ('pending') {
+                        Database created. Migrations are pending.
+                      }
+                      @case ('ready') {
+                        Database setup complete.
+                      }
+                      @case ('failed') {
+                        Setup stopped. Review the error and retry.
+                      }
                     }
                   </p>
                 }
@@ -1168,7 +1275,15 @@ export class ArWorkspaceManageDialog {
     message: string;
   } | null>(null);
   protected readonly databaseStep = signal<
-    'idle' | 'checking' | 'available' | 'occupied' | 'creating' | 'migrating' | 'pending' | 'ready' | 'failed'
+    | 'idle'
+    | 'checking'
+    | 'available'
+    | 'occupied'
+    | 'creating'
+    | 'migrating'
+    | 'pending'
+    | 'ready'
+    | 'failed'
   >('idle');
   protected readonly createdDatabaseLocation = signal<string | null>(null);
   protected readonly createdConnectionStringPreview = signal<string | null>(null);
@@ -1551,7 +1666,9 @@ export class ArWorkspaceManageDialog {
   protected async checkDatabaseName(d: WorkspaceDetailDto): Promise<void> {
     const name = this.databaseName().trim();
     if (!/^[A-Za-z][A-Za-z0-9_]{0,62}$/.test(name)) {
-      this.error.set('Use 1–63 letters, numbers or underscores for the database name, starting with a letter.');
+      this.error.set(
+        'Use 1–63 letters, numbers or underscores for the database name, starting with a letter.',
+      );
       this.databaseNameAvailability.set(null);
       this.databaseStep.set('idle');
       return;

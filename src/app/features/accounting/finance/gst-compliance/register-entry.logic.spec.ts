@@ -1,4 +1,4 @@
-import { Gstr1Section } from '../../../../proxy/finance/finance-enums';
+import { Gstr1Section } from '@autoreach/api/finance/finance-enums';
 import {
   RegisterEntryDraft,
   entryProblem,

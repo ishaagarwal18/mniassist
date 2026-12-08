@@ -2,9 +2,9 @@ import { Component, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { ChannelService } from '../../../proxy/channels/channel.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ChannelService } from '@autoreach/api/channels/channel.service';
 import { ArVoiceWebWidgets, VoiceWebWidget, VoiceWebWidgetService } from './voice-web-widgets';
 
 @Component({ selector: 'ar-topbar', template: '' })

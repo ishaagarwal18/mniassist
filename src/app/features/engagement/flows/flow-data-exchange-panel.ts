@@ -10,12 +10,12 @@ import {
 import { DatePipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { FlowDataExchangeService } from '../../../proxy/flows/flow-data-exchange.service';
-import type { FlowEncryptionKeyDto } from '../../../proxy/flows/models';
-import { ArButton, ArChip } from '../../../ui';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { FlowDataExchangeService } from '@autoreach/api/flows/flow-data-exchange.service';
+import type { FlowEncryptionKeyDto } from '@autoreach/api/flows/models';
+import { ArButton, ArChip } from '@autoreach/ui';
 
 /**
  * One WhatsApp number's Flow data-exchange set-up: the encryption key Meta uses to send live Flow requests (rotate

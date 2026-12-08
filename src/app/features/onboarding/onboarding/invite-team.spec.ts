@@ -3,9 +3,9 @@ import { provideRouter } from '@angular/router';
 import { PermissionService } from '@abp/ng.core';
 import { signal } from '@angular/core';
 
-import { WorkspaceStore } from '../../../core/services/workspace.store';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
+import { WorkspaceStore } from '@autoreach/core/services/workspace.store';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 import { ArOnboardingInviteTeam, INVITE_ROLES, inviteEmailProblem } from './invite-team';
 
 describe('Get started invite team: email', () => {

@@ -1,22 +1,22 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Location } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { callbackParams } from '../../../core/auth/third-party-callback';
+import { callbackParams } from '@autoreach/core/auth/third-party-callback';
 import { firstValueFrom } from 'rxjs';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   LeadAdImportStatus,
   LeadAdsService,
   type LeadAdsLeadDto,
   type LeadAdsPageChoiceDto,
   type LeadAdsPageDto,
-} from '../../../proxy/lead-ads/lead-ads.service';
-import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '../../../ui';
+} from '@autoreach/api/lead-ads/lead-ads.service';
+import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 import {
   platformLabel,
   readCallback,

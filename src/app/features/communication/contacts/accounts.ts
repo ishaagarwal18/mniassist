@@ -27,28 +27,28 @@ import {
 } from '@syncfusion/ej2-angular-treegrid';
 import type { ClickEventArgs } from '@syncfusion/ej2-navigations';
 
-import { NavDrawer } from '../../../layout/nav-drawer';
+import { NavDrawer } from '@autoreach/layout/nav-drawer';
 import {
   AccountRow,
   AccountStore,
   CustomerAccount,
   MAX_ACCOUNT_DEPTH,
   moveProblem,
-} from '../../../core/services/account.store';
-import { DecisionRole } from '../../../proxy/contacts';
-import type { ContactDto } from '../../../proxy/contacts/models';
-import { ContactService as ContactApi } from '../../../proxy/contacts/contact.service';
-import { CustomerAccountService } from '../../../proxy/contacts/customer-account.service';
-import { ContactService } from '../../../core/services/contact.service';
+} from '@autoreach/core/services/account.store';
+import { DecisionRole } from '@autoreach/api/contacts';
+import type { ContactDto } from '@autoreach/api/contacts/models';
+import { ContactService as ContactApi } from '@autoreach/api/contacts/contact.service';
+import { CustomerAccountService } from '@autoreach/api/contacts/customer-account.service';
+import { ContactService } from '@autoreach/core/services/contact.service';
 import { ArContactDialog } from './contact-dialog';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArAvatar, ArButton, ArDialog, ArIcon } from '../../../ui';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { registerSyncfusionLicense } from '../../../core/ui/syncfusion-license';
-import { ensureSyncfusionTheme } from '../../../core/ui/syncfusion-theme';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArAvatar, ArButton, ArDialog, ArIcon } from '@autoreach/ui';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { registerSyncfusionLicense } from '@autoreach/core/ui/syncfusion-license';
+import { ensureSyncfusionTheme } from '@autoreach/core/ui/syncfusion-theme';
 import { filterAssignableContacts } from './account-contacts.logic';
 import {
   buildAccountTreeRows,

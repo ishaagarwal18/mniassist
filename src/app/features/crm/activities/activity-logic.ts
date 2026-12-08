@@ -5,7 +5,7 @@ import {
   MeetingKind,
   MeetingStatus,
   TaskPriority,
-} from '../../../proxy/activities';
+} from '@autoreach/api/activities';
 
 // ---- the calendar ------------------------------------------------------------------
 // Everything here works in the browser's local time: that is the day a person means by "today" and "Friday".

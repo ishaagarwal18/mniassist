@@ -3,7 +3,7 @@ import {
   WebFormFieldDto,
   WebFormFieldKind,
   WebFormFieldTarget,
-} from '../../../proxy/web-forms';
+} from '@autoreach/api/web-forms';
 
 /** Names for the kinds of question, in the order the builder offers them. */
 export const KIND_CHOICES: readonly { kind: WebFormFieldKind; label: string }[] = [

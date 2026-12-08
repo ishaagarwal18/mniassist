@@ -1,4 +1,4 @@
-import { AutomationTriggerKind } from '../../../proxy/messaging';
+import { AutomationTriggerKind } from '@autoreach/api/messaging';
 
 /** What an "AI call completed / not connected" trigger waits for. Blank means any (VoiceCallAutomations.Matches). */
 export interface AiCallTriggerConfig {

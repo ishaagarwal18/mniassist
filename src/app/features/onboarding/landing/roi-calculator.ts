@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/c
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
-import { count, inr } from '../../../core/util/format';
-import { ArIcon } from '../../../ui';
+import { count, inr } from '@autoreach/core/util/format';
+import { ArIcon } from '@autoreach/ui';
 import { LANDING_PLANS } from './landing-plans';
 import { ArPublicFrame } from './public-frame';
 import { RoiInputs, roiEstimate } from './roi-logic';

@@ -8,7 +8,7 @@ import {
   signal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ToastService } from '../../../core/ui/toast.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 import {
   ConsentScope,
   ConsentSource,
@@ -17,9 +17,9 @@ import {
   ContactImportStatus,
   ImportDryRunDto,
   ImportPreviewDto,
-} from '../../../proxy/contacts';
-import { ArButton, ArDialog, ArIcon } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+} from '@autoreach/api/contacts';
+import { ArButton, ArDialog, ArIcon } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 import { cardsToCsv, parseVCards } from './vcard';
 
 type Step = 'file' | 'map' | 'check' | 'running' | 'done';

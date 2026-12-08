@@ -1,21 +1,21 @@
-import { AmcContractService } from '../../../../proxy/field-service/amc-contract.service';
-import type { AmcContractDto } from '../../../../proxy/field-service/field-service.models';
-import { AmcStatus } from '../../../../proxy/manufacturing/manufacturing-enums';
+import { AmcContractService } from '@autoreach/api/field-service/amc-contract.service';
+import type { AmcContractDto } from '@autoreach/api/field-service/field-service.models';
+import { AmcStatus } from '@autoreach/api/manufacturing/manufacturing-enums';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { PickerOption } from '../../../../core/services/pipeline.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { ArTopbar } from '../../../../layout/topbar';
-import { ContactService } from '../../../../proxy/contacts/contact.service';
+import { PickerOption } from '@autoreach/core/services/pipeline.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ContactService } from '@autoreach/api/contacts/contact.service';
 import {
   CreateFieldServiceTicketDto,
   FieldServiceTicketService,
   ServiceTicketPriority,
   ServiceTicketType,
-} from '../../../../proxy/field-service';
-import { ArButton, ArCard } from '../../../../ui';
+} from '@autoreach/api/field-service';
+import { ArButton, ArCard } from '@autoreach/ui';
 import { ArSalesCustomer, SalesCustomerChoice } from '../../../accounting/sales/sales-customer';
 import { EMPTY_PARTY, defaultShipIndex, shipToText } from '../../../accounting/sales/sales-party';
 

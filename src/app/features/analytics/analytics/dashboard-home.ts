@@ -1,5 +1,5 @@
-import { DashboardMetricUnit } from '../../../proxy/analytics';
-import { inrCompact } from '../../../core/util/format';
+import { DashboardMetricUnit } from '@autoreach/api/analytics';
+import { inrCompact } from '@autoreach/core/util/format';
 
 /** The dashboard this person pinned to the home page (a per-device preference). */
 export const HOME_DASHBOARD_KEY = 'ar_home_dashboard';

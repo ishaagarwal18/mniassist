@@ -4,10 +4,10 @@ import { firstValueFrom } from 'rxjs';
 import {
   GstPortalSessionDto,
   Gstr2bStatementDto,
-} from '../../../../proxy/finance/gst-compliance.models';
-import { Gstr2bService } from '../../../../proxy/finance/gst-compliance.service';
-import { ArButton } from '../../../../ui/button';
-import { readApiError } from '../../../../core/util/api-error';
+} from '@autoreach/api/finance/gst-compliance.models';
+import { Gstr2bService } from '@autoreach/api/finance/gst-compliance.service';
+import { ArButton } from '@autoreach/ui/button';
+import { readApiError } from '@autoreach/core/util/api-error';
 
 /** The GST portal user name: letters, digits, _ . - and @, as the portal allows. */
 export function portalUsernameProblem(name: string): string | null {

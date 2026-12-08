@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, output, signal } from '@angular/core';
 
-import { ArButton, ArDialog } from '../../../ui';
+import { ArButton, ArDialog } from '@autoreach/ui';
 import { Coordinates, locationErrorText, parseCoordinates } from './location';
 
 export interface SharedLocation extends Coordinates {

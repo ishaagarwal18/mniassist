@@ -2,15 +2,15 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { ProjectStage } from '../../../proxy/projects/project.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ProjectStage } from '@autoreach/api/projects/project.service';
 import {
   ProjectReportDto,
   ProjectReportService,
   ProjectWinRateDto,
-} from '../../../proxy/projects/project-report.service';
-import { ArBanner, ArButton, ArCard, ArStatTile } from '../../../ui';
+} from '@autoreach/api/projects/project-report.service';
+import { ArBanner, ArButton, ArCard, ArStatTile } from '@autoreach/ui';
 import { STAGE_DECIDER, STAGE_TEXT, percent, rupeesShort } from './project.logic';
 
 /** The period choices, in months back from today. */

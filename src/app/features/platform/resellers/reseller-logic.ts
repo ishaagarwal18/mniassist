@@ -1,12 +1,12 @@
-import type { ChipTone } from '../../../ui/chip';
+import type { ChipTone } from '@autoreach/ui/chip';
 import {
   CustomDomainStatus,
   ResellerBillingModel,
   ResellerPartnerStatus,
   ResellerPayoutStatus,
   ResellerTier,
-} from '../../../proxy/resellers/reseller-enums';
-import type { CreateResellerPartnerInput } from '../../../proxy/resellers/reseller.models';
+} from '@autoreach/api/resellers/reseller-enums';
+import type { CreateResellerPartnerInput } from '@autoreach/api/resellers/reseller.models';
 
 const INR = new Intl.NumberFormat('en-IN', {
   style: 'currency',

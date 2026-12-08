@@ -1,5 +1,5 @@
 import { alertTemplateState } from './alert-template-status';
-import { TemplateStatus } from '../../../proxy/messaging/template-status.enum';
+import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
 
 describe('alertTemplateState', () => {
   it('is approved when any number has it approved', () => {

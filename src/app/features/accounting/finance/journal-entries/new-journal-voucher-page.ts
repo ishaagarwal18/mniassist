@@ -3,9 +3,9 @@ import { CommonModule, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { readApiError } from '../../../../core/util/api-error';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { ArTopbar } from '../../../../layout/topbar';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   ChartOfAccountService,
   CreateJournalEntryDto,
@@ -13,8 +13,8 @@ import {
   JournalEntryDto,
   JournalEntryService,
   JournalVoucherType,
-} from '../../../../proxy/finance';
-import { ArButton, ArCard } from '../../../../ui';
+} from '@autoreach/api/finance';
+import { ArButton, ArCard } from '@autoreach/ui';
 
 interface VoucherLineVM {
   accountId: string;

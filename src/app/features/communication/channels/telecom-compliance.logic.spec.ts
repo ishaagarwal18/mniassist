@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { TelecomComplianceAuditResultDto } from '../../../proxy/channels/telecom.models';
+import { TelecomComplianceAuditResultDto } from '@autoreach/api/channels/telecom.models';
 import { auditStanding, checkPassed } from './telecom-compliance.logic';
 
 describe('telecom compliance', () => {

@@ -3,12 +3,12 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
 import { PermissionDirective } from '@abp/ng.core';
-import { readApiError } from '../../../core/util/api-error';
-import { IdentityRoleDto, IdentityUserDto, IdentityUserService } from '../../../proxy/identity';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArPasswordField } from '../../../ui';
-import { ArGrid } from '../../../ui/grid';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { IdentityRoleDto, IdentityUserDto, IdentityUserService } from '@autoreach/api/identity';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArPasswordField } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ArUserSecurityDialog } from './user-security-dialog';
 import { ArPermissionDialog } from './permission-dialog';
 

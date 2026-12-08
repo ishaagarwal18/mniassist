@@ -1,4 +1,4 @@
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ConfigStateService, PermissionService } from '@abp/ng.core';
@@ -10,13 +10,13 @@ import {
   AgencyLinkStatus,
   AgencyService,
   AgencySessionDto,
-} from '../../../proxy/agencies';
-import { AgencyActingStore } from '../../../core/services/agency-acting.store';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip } from '../../../ui';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { HostAccessConfiguration, isHostContext } from '../../../core/auth/host-access';
-import { readApiError } from '../../../core/util/api-error';
+} from '@autoreach/api/agencies';
+import { AgencyActingStore } from '@autoreach/core/services/agency-acting.store';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip } from '@autoreach/ui';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { HostAccessConfiguration, isHostContext } from '@autoreach/core/auth/host-access';
+import { readApiError } from '@autoreach/core/util/api-error';
 
 /** Whether an agency's acting session was ended, is still open, or ran out. */
 export function visitState(

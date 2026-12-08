@@ -1,4 +1,4 @@
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
@@ -13,11 +13,11 @@ import {
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ConversationLabelService } from '../../../proxy/messaging/conversation-label.service';
-import { InboxService as InboxApi } from '../../../proxy/messaging/inbox.service';
-import type { ConversationLabelDto } from '../../../proxy/messaging/models';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ConversationLabelService } from '@autoreach/api/messaging/conversation-label.service';
+import { InboxService as InboxApi } from '@autoreach/api/messaging/inbox.service';
+import type { ConversationLabelDto } from '@autoreach/api/messaging/models';
 
 /** Adds or removes one id, keeping the rest in order. */
 export function toggleId(ids: readonly string[], id: string): string[] {

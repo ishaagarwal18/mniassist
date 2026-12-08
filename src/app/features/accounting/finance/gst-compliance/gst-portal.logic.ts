@@ -1,12 +1,12 @@
-import type { ConfirmService } from '../../../../core/ui/confirm.service';
+import type { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import {
   CancelGstDocumentInput,
   EWayTransportMode,
   GenerateEWayBillInput,
   GstCancelReason,
   GstPortalMode,
-} from '../../../../proxy/finance';
-import type { ChipTone } from '../../../../ui';
+} from '@autoreach/api/finance';
+import type { ChipTone } from '@autoreach/ui';
 
 /** The portal modes a workspace can choose, with what each one means for the numbers it gets. */
 export const PORTAL_MODES: readonly { value: GstPortalMode; label: string; hint: string }[] = [

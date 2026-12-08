@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { QuotationState, QuotePriceSource } from '../../../proxy/pipeline';
+import { QuotationState, QuotePriceSource } from '@autoreach/api/pipeline';
 import {
   QuoteHeader,
   parseEmails,

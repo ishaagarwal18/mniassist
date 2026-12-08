@@ -3,21 +3,21 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { ArTopbar } from '../../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   AccountCategory,
   AccountSubCategory,
   BalanceNature,
   ChartOfAccountDto,
   ChartOfAccountService,
-} from '../../../../proxy/finance';
-import { ArBanner, ArButton, ArChip, ArDialog, ChipTone } from '../../../../ui';
+} from '@autoreach/api/finance';
+import { ArBanner, ArButton, ArChip, ArDialog, ChipTone } from '@autoreach/ui';
 import { PermissionService } from '@abp/ng.core';
-import { grantedPolicy } from '../../../../core/auth/permission';
-import { ConfirmService } from '../../../../core/ui/confirm.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { ArGrid } from '../../../../ui/grid';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArGrid } from '@autoreach/ui/grid';
 
 @Component({
   selector: 'app-chart-of-accounts',

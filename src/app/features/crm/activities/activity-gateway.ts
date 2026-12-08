@@ -4,7 +4,7 @@ import {
   ActivityDirectoryService,
   CrmTaskService,
   MeetingService,
-} from '../../../proxy/activities/activity.service';
+} from '@autoreach/api/activities/activity.service';
 
 /** Where tasks, meetings and the people list come from: the server. */
 @Injectable({ providedIn: 'root' })

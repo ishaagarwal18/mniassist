@@ -39,10 +39,10 @@ not yet on live calls.
 Primary UI sources:
 
 - [Routes](../../src/app/app.routes.ts)
-- [Navigation and access scope](../../src/app/layout/nav.model.ts)
-- [Page-access guard](../../src/app/core/auth/nav-access.guard.ts)
-- [Page help topics](../../src/app/core/help/help-topics.ts)
-- [Confirmation/question behavior](../../src/app/core/ui/confirm.service.ts)
+- [Navigation and access scope](../../libs/layout/nav.model.ts)
+- [Page-access guard](../../libs/core/auth/nav-access.guard.ts)
+- [Page help topics](../../libs/core/help/help-topics.ts)
+- [Confirmation/question behavior](../../libs/core/ui/confirm.service.ts)
 
 Before publishing screenshots, use approved sample data and redact credentials,
 recovery codes, private URLs and personal/customer details. Recheck these counts

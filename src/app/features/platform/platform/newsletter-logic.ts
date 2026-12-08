@@ -1,9 +1,9 @@
-import type { ChipTone } from '../../../ui/chip';
+import type { ChipTone } from '@autoreach/ui/chip';
 import {
   NewsletterIssueStatus,
   NewsletterSubscriberStatus,
   type NewsletterIssueDto,
-} from '../../../proxy/newsletter/newsletter.service';
+} from '@autoreach/api/newsletter/newsletter.service';
 
 export function subscriberStatus(s: NewsletterSubscriberStatus): { label: string; tone: ChipTone } {
   switch (s) {

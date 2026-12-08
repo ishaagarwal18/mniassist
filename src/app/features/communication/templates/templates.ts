@@ -4,22 +4,22 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { TemplateService } from '../../../core/services/template.service';
-import { ChannelService } from '../../../core/services/channel.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { TemplateService } from '@autoreach/core/services/template.service';
+import { ChannelService } from '@autoreach/core/services/channel.service';
 import {
   Template,
   TemplateCategory,
   TemplateQuality,
   TemplateStatus,
-} from '../../../core/models/template.model';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArSearchBox, ArStatTile } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
-import { HostTemplateLibraryDto } from '../../../proxy/messaging/models';
-import { TemplateComponentKind } from '../../../proxy/messaging/template-component-kind.enum';
+} from '@autoreach/core/models/template.model';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArSearchBox, ArStatTile } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
+import { HostTemplateLibraryDto } from '@autoreach/api/messaging/models';
+import { TemplateComponentKind } from '@autoreach/api/messaging/template-component-kind.enum';
 
 const STATUS_TONE: Record<TemplateStatus, ChipTone> = {
   draft: 'neutral',

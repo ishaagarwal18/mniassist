@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { AccountRecoveryService } from '../../../proxy/identity/account-recovery.service';
-import { ArButton } from '../../../ui';
+import { AccountRecoveryService } from '@autoreach/api/identity/account-recovery.service';
+import { ArButton } from '@autoreach/ui';
 
 /**
  * Where the confirmation email's link lands: <c>/confirm-email?user=…&token=…[&tenant=…]</c>.

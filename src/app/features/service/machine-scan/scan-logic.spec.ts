@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { TicketStatus } from '../../../proxy/support/ticket-status.enum';
+import { TicketStatus } from '@autoreach/api/support/ticket-status.enum';
 import {
   looksLikeCode,
   looksLikePhone,

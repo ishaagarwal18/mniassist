@@ -1,8 +1,8 @@
 import { Params } from '@angular/router';
 
-import { scopeParams } from '../../../core/util/customer-scope';
-import { Customer360Dto } from '../../../proxy/sales/customer-360.models';
-import type { IconName } from '../../../ui/icon';
+import { scopeParams } from '@autoreach/core/util/customer-scope';
+import { Customer360Dto } from '@autoreach/api/sales/customer-360.models';
+import type { IconName } from '@autoreach/ui/icon';
 
 /** One way out of the cockpit: a screen, opened on this customer where it can be. */
 export interface CustomerLink {

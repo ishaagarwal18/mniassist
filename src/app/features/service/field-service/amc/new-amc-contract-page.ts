@@ -1,17 +1,22 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { PickerOption } from '../../../../core/services/pipeline.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { ArTopbar } from '../../../../layout/topbar';
+import { PickerOption } from '@autoreach/core/services/pipeline.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   AmcContractService,
   AmcContractType,
   CreateAmcContractDto,
-} from '../../../../proxy/field-service';
-import { ArButton, ArCard } from '../../../../ui';
+} from '@autoreach/api/field-service';
+import { ArButton, ArCard } from '@autoreach/ui';
 import { ArSalesCustomer, SalesCustomerChoice } from '../../../accounting/sales/sales-customer';
-import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '../../../accounting/sales/sales-party';
+import {
+  EMPTY_PARTY,
+  ShipToOption,
+  defaultShipIndex,
+  shipToText,
+} from '../../../accounting/sales/sales-party';
 
 /** A local date (yyyy-mm-dd) some days or years later. */
 function addToDate(iso: string, days: number, years = 0): string {

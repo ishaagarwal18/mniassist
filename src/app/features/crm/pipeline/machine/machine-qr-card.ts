@@ -11,11 +11,11 @@ import {
 import { DomSanitizer } from '@angular/platform-browser';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfirmService } from '../../../../core/ui/confirm.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { MachineQrDto, MachineQrService } from '../../../../proxy/support/machine-qr.service';
-import { ArButton, ArCard } from '../../../../ui';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { MachineQrDto, MachineQrService } from '@autoreach/api/support/machine-qr.service';
+import { ArButton, ArCard } from '@autoreach/ui';
 import { lastScannedText, savePdf, scanActionText } from './machine-qr.logic';
 
 /**

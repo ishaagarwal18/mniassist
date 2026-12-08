@@ -12,8 +12,8 @@ import {
   viewChild,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { inr } from '../../../core/util/format';
-import { ProductDto, ProductService } from '../../../proxy/library/product.service';
+import { inr } from '@autoreach/core/util/format';
+import { ProductDto, ProductService } from '@autoreach/api/library/product.service';
 
 /** Searches the product catalogue for item lines; remembers when the role may not read it, so no line asks again. */
 @Injectable({ providedIn: 'root' })

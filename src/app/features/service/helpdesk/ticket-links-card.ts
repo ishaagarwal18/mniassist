@@ -10,14 +10,14 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { EnquiryService } from '../../../proxy/pipeline/enquiry.service';
-import { InstalledAssetService } from '../../../proxy/pipeline/installed-asset.service';
-import type { EnquiryDto, InstalledAssetDto } from '../../../proxy/pipeline/models';
-import type { ServiceTicketDto } from '../../../proxy/support/service-ticket.models';
-import { ServiceTicketService } from '../../../proxy/support/service-ticket.service';
-import { ArButton, ArCard } from '../../../ui';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { EnquiryService } from '@autoreach/api/pipeline/enquiry.service';
+import { InstalledAssetService } from '@autoreach/api/pipeline/installed-asset.service';
+import type { EnquiryDto, InstalledAssetDto } from '@autoreach/api/pipeline/models';
+import type { ServiceTicketDto } from '@autoreach/api/support/service-ticket.models';
+import { ServiceTicketService } from '@autoreach/api/support/service-ticket.service';
+import { ArButton, ArCard } from '@autoreach/ui';
 
 /**
  * What a ticket is linked to: one of the customer's enquiries (the fix shows in the deal's history) and the machine it is

@@ -3,7 +3,7 @@ import {
   SupplierListItemDto,
   SupplierListSort,
   SupplierListStatus,
-} from '../../../../proxy/inventory/purchasing.service';
+} from '@autoreach/api/inventory/purchasing.service';
 
 /** Rows on one page of Purchasing › Suppliers. */
 export const SUPPLIER_PAGE_SIZE = 50;

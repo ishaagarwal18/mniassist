@@ -3,15 +3,15 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { environment } from '../../../../environments/environment';
+import { environment } from '@env/environment';
 import {
   PublicTestViewDto,
   TestItemResult,
   TestSigningService,
-} from '../../../proxy/project-billing/acceptance-test.service';
+} from '@autoreach/api/project-billing/acceptance-test.service';
 import { ArSignaturePad } from './signature-pad';
 import { apiMessage } from './signing-logic';
-import { ArState } from '../../../ui/state';
+import { ArState } from '@autoreach/ui/state';
 
 /**
  * The page a customer's representative opens from the link, to review a FAT, SAT or commissioning checklist and sign the certificate.

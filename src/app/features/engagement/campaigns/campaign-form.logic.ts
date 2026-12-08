@@ -1,5 +1,5 @@
-import { ChannelKind } from '../../../proxy/channels/channel-kind.enum';
-import type { CreateUpdateCampaignDto } from '../../../proxy/campaigns/models';
+import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
+import type { CreateUpdateCampaignDto } from '@autoreach/api/campaigns/models';
 
 /** The channels a campaign can send on. */
 export const CAMPAIGN_KINDS = [

@@ -11,11 +11,11 @@ import {
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton } from '../../../ui/button';
-import { ArChip } from '../../../ui/chip';
-import { ArIcon } from '../../../ui/icon';
-import { ArStatTile } from '../../../ui/stat-tile';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton } from '@autoreach/ui/button';
+import { ArChip } from '@autoreach/ui/chip';
+import { ArIcon } from '@autoreach/ui/icon';
+import { ArStatTile } from '@autoreach/ui/stat-tile';
 import {
   SharedVoiceAgent,
   SharedVoiceAgentService,
@@ -24,7 +24,7 @@ import {
 } from '../../communication/channels/shared-voice-agent.service';
 import { ArVoiceFunctions } from './voice-functions';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 
 /**
  * Voice agents of the workspace rather than of one number. Each is edited, tested, published and versioned in the same window as a

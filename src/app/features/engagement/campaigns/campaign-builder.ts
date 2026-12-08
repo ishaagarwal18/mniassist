@@ -1,4 +1,4 @@
-import { RecurrenceKind } from '../../../proxy/campaigns/recurrence-kind.enum';
+import { RecurrenceKind } from '@autoreach/api/campaigns/recurrence-kind.enum';
 import {
   ScheduleDraft,
   WEEKDAYS,
@@ -19,13 +19,13 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { readApiError } from '../../../core/util/api-error';
-import { TemplateService as TemplateApi } from '../../../proxy/messaging/template.service';
-import { TemplateStatus } from '../../../proxy/messaging/template-status.enum';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { TemplateService as TemplateApi } from '@autoreach/api/messaging/template.service';
+import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
 import { withoutAuthentication } from '../../communication/templates/template-pickable';
-import type { TemplateDto } from '../../../proxy/messaging/models';
+import type { TemplateDto } from '@autoreach/api/messaging/models';
 
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import {
   Campaign,
   CampaignStore,
@@ -33,16 +33,16 @@ import {
   Preflight,
   Report,
   sendTimeCoverage,
-} from '../../../core/services/campaign.service';
-import { ChannelService } from '../../../core/services/channel.service';
-import { count, inr } from '../../../core/util/format';
-import { CockpitOriginService } from '../../../layout/cockpit-origin.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArDialog, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
-import { ChipTone } from '../../../ui/chip';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
+} from '@autoreach/core/services/campaign.service';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { count, inr } from '@autoreach/core/util/format';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
+import { ChipTone } from '@autoreach/ui/chip';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 import { ArCampaignLinks } from './campaign-links';
 import { ArCampaignSetup } from './campaign-setup';
 import { ArCampaignRecipients } from './campaign-recipients';

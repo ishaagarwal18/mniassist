@@ -1,5 +1,5 @@
-import type { CreateUpdateQuotationDto } from '../../../proxy/pipeline';
-import { QuotationState } from '../../../proxy/pipeline';
+import type { CreateUpdateQuotationDto } from '@autoreach/api/pipeline';
+import { QuotationState } from '@autoreach/api/pipeline';
 import { QuoteRow, percentToBasisPoints, rupeesToPaise, taxBasisPointsOf } from './quote-pricing';
 
 /** A line left at ₹0 for a person to price, still unpriced. */

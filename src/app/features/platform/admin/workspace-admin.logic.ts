@@ -1,13 +1,13 @@
-import { PlanFeature } from '../../../proxy/billing/plan-feature.enum';
-import { SubscriptionPlan } from '../../../proxy/billing/subscription-plan.enum';
-import { BillingCycle } from '../../../proxy/billing/billing-cycle.enum';
-import { WorkspaceFeatureMode } from '../../../proxy/administration/workspace-feature-mode.enum';
-import { InvoiceState } from '../../../proxy/billing/invoice-state.enum';
+import { PlanFeature } from '@autoreach/api/billing/plan-feature.enum';
+import { SubscriptionPlan } from '@autoreach/api/billing/subscription-plan.enum';
+import { BillingCycle } from '@autoreach/api/billing/billing-cycle.enum';
+import { WorkspaceFeatureMode } from '@autoreach/api/administration/workspace-feature-mode.enum';
+import { InvoiceState } from '@autoreach/api/billing/invoice-state.enum';
 import type {
   AssignPlanInput,
   HostGenerateInvoiceInput,
   WorkspaceSubscriptionDto,
-} from '../../../proxy/administration/models';
+} from '@autoreach/api/administration/models';
 
 /** What each plan feature is called on screen. */
 export const FEATURE_LABELS: Record<PlanFeature, string> = {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CustomerAccount, AccountRow } from '../../../core/services/account.store';
+import { CustomerAccount, AccountRow } from '@autoreach/core/services/account.store';
 import {
   buildAccountTreeRows,
   computeAccountStats,

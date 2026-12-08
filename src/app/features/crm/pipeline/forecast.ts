@@ -6,15 +6,15 @@ import type {
   IAxisLabelRenderEventArgs,
   ISharedTooltipRenderEventArgs,
 } from '@syncfusion/ej2-angular-charts';
-import { ArChart } from '../../../ui/chart';
-import { ArChartSeries } from '../../../ui/chart-series';
+import { ArChart } from '@autoreach/ui/chart';
+import { ArChartSeries } from '@autoreach/ui/chart-series';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 
-import { ForecastStore } from '../../../core/services/forecast.store';
-import { chartColours } from '../../../core/ui/chart-colours';
-import { PipelineStore } from '../../../core/services/pipeline.service';
-import { WorkspaceStore } from '../../../core/services/workspace.store';
-import { inrCompact } from '../../../core/util/format';
+import { ForecastStore } from '@autoreach/core/services/forecast.store';
+import { chartColours } from '@autoreach/core/ui/chart-colours';
+import { PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { WorkspaceStore } from '@autoreach/core/services/workspace.store';
+import { inrCompact } from '@autoreach/core/util/format';
 import {
   EnquiryStage,
   ForecastChanceBasis,
@@ -23,11 +23,11 @@ import {
   PipelineWeightsDto,
   SalesPeriodKind,
   StageWeightsDto,
-} from '../../../proxy/pipeline';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArAvatar, ArBanner, ArButton, ArChip, ArDialog, ArIcon } from '../../../ui';
-import { ArGrid } from '../../../ui/grid';
-import { ArSelect } from '../../../ui/select';
+} from '@autoreach/api/pipeline';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArAvatar, ArBanner, ArButton, ArChip, ArDialog, ArIcon } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ArSelect } from '@autoreach/ui/select';
 
 const STAGE_LABEL: Record<number, string> = {
   [EnquiryStage.New]: 'New',

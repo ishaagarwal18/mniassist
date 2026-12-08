@@ -16,10 +16,10 @@ import {
   PublicWebFormFieldDto,
   WebFormFieldKind,
   WebFormPublicService,
-} from '../../../proxy/web-forms';
+} from '@autoreach/api/web-forms';
 import { apiMessage } from '../../service/signing/signing-logic';
 import { campaignTags, checkAnswers, embedded, serverFieldErrors } from './form-logic';
-import { ArState } from '../../../ui/state';
+import { ArState } from '@autoreach/ui/state';
 
 /**
  * The page a visitor fills in to enquire: no login, no app shell. Shown at its own address, or inside a frame on the workspace's website. What

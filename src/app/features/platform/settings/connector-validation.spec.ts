@@ -1,4 +1,4 @@
-import { IntegrationKind } from '../../../proxy/integrations/integration-kind.enum';
+import { IntegrationKind } from '@autoreach/api/integrations/integration-kind.enum';
 import {
   applyErpConnection,
   erpConnectionErrors,

@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { CockpitOriginService } from '../../../layout/cockpit-origin.service';
-import { ArTopbar } from '../../../layout/topbar';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArReorderBuyers } from '../../crm/reorder/reorder-buyers';
 
 /**

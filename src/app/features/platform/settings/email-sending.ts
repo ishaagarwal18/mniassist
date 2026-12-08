@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ArTopbar } from '../../../layout/topbar';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   EmailChannelDto,
   EmailChannelService,
   EmailSyncResultDto,
-} from '../../../proxy/email/email-channel.service';
-import { EmailOAuthProvider, EmailOAuthService } from '../../../proxy/email/email-oauth.service';
-import { ArBanner, ArButton, ArPasswordField, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+} from '@autoreach/api/email/email-channel.service';
+import { EmailOAuthProvider, EmailOAuthService } from '@autoreach/api/email/email-oauth.service';
+import { ArBanner, ArButton, ArPasswordField, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 
 type Route = 'shared' | 'own';
 

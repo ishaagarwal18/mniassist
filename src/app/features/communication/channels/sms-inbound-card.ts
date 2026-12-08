@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { environment } from '../../../../environments/environment';
-import { SmsChannelService } from '../../../proxy/sms/sms-channel.service';
-import { ArButton } from '../../../ui';
+import { environment } from '@env/environment';
+import { SmsChannelService } from '@autoreach/api/sms/sms-channel.service';
+import { ArButton } from '@autoreach/ui';
 
 /**
  * Where customers' SMS replies come in: the MSG91 virtual number they text, and the callback address MSG91 forwards them to.

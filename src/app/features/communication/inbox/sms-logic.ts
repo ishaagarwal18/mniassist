@@ -1,4 +1,4 @@
-import { SmsTemplateDto, SmsTemplateStatus } from '../../../proxy/sms/sms-channel.service';
+import { SmsTemplateDto, SmsTemplateStatus } from '@autoreach/api/sms/sms-channel.service';
 
 /** Only an approved DLT template can be sent. */
 export const sendableSmsTemplates = (templates: readonly SmsTemplateDto[]): SmsTemplateDto[] =>

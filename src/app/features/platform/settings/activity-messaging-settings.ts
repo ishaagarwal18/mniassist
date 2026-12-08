@@ -2,13 +2,13 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { ActivityLinkService } from '../../../proxy/activities';
-import { SmsChannelService, SmsTemplateStatus } from '../../../proxy/sms/sms-channel.service';
-import { ArButton, ArCard } from '../../../ui';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ActivityLinkService } from '@autoreach/api/activities';
+import { SmsChannelService, SmsTemplateStatus } from '@autoreach/api/sms/sms-channel.service';
+import { ArButton, ArCard } from '@autoreach/ui';
 
 /**
  * Settings → Tasks & meetings: how task and meeting reminders and shares go out beyond the bell. WhatsApp uses the two library

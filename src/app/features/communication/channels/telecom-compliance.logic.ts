@@ -1,7 +1,7 @@
 import {
   TelecomComplianceAuditResultDto,
   TelecomEntitySettingsDto,
-} from '../../../proxy/channels/telecom.models';
+} from '@autoreach/api/channels/telecom.models';
 
 /** What the page says about the workspace's telecom standing: never "Compliant" unless the records show it. */
 export type TelecomStanding = 'compliant' | 'gaps' | 'not-audited';

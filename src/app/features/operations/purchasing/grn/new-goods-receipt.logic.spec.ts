@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { PurchaseOrderDto } from '../../../../proxy/inventory/purchasing.service';
+import type { PurchaseOrderDto } from '@autoreach/api/inventory/purchasing.service';
 import {
   GrnForm,
   blankGrnLine,

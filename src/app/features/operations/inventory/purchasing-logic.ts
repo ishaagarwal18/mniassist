@@ -1,5 +1,5 @@
-import type { ChipTone } from '../../../ui/chip';
-import type { PurchaseOrderState } from '../../../proxy/inventory/purchasing.service';
+import type { ChipTone } from '@autoreach/ui/chip';
+import type { PurchaseOrderState } from '@autoreach/api/inventory/purchasing.service';
 
 export const ORDER_STATE: Record<PurchaseOrderState, { label: string; tone: ChipTone }> = {
   Draft: { label: 'Draft', tone: 'neutral' },

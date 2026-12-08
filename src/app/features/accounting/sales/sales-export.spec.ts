@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { SalesExportFormat } from '../../../proxy/sales/sales-enums';
+import { SalesExportFormat } from '@autoreach/api/sales/sales-enums';
 import { blobErrorMessage, exportExtension, safeFileName } from './sales-export.logic';
 
 describe('sales downloads', () => {

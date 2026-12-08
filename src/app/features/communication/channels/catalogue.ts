@@ -13,19 +13,19 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom, of } from 'rxjs';
 
 import { PermissionService } from '@abp/ng.core';
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import {
   CatalogueProductAvailability,
   CatalogueProductDto,
   CatalogueService,
   CatalogueSyncState,
-} from '../../../proxy/commerce';
-import { ChannelService } from '../../../core/services/channel.service';
-import { ProductDto, ProductService } from '../../../proxy/library';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArDialog, ArState } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+} from '@autoreach/api/commerce';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { ProductDto, ProductService } from '@autoreach/api/library';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 
 interface ProductForm {
   retailerId: string;

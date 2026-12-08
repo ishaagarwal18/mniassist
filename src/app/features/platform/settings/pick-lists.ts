@@ -9,13 +9,13 @@ import {
 } from '@angular/core';
 import { PermissionService } from '@abp/ng.core';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { PickListStore } from '../../../core/pick-lists/pick-list.store';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { PickListDto, PickListKind, PickListValueType } from '../../../proxy/pick-lists';
-import { ArBanner, ArButton, ArChip } from '../../../ui';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { PickListStore } from '@autoreach/core/pick-lists/pick-list.store';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { PickListDto, PickListKind, PickListValueType } from '@autoreach/api/pick-lists';
+import { ArBanner, ArButton, ArChip } from '@autoreach/ui';
 
 /** One option as it is being edited. */
 interface Row {

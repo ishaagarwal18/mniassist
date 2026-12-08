@@ -2,27 +2,27 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { rxResource } from '@angular/core/rxjs-interop';
 import { catchError, forkJoin, map, of, switchMap } from 'rxjs';
 import { PermissionService } from '@abp/ng.core';
-import { canAccessNavItem } from '../../../core/auth/permission';
-import { PlanService } from '../../../core/services/plan.service';
-import { NAV, NavItem } from '../../../layout/nav.model';
-import { CrmTaskService } from '../../../proxy/activities/activity.service';
-import { InventoryService } from '../../../proxy/inventory/inventory.service';
-import { SalesInvoiceStatus } from '../../../proxy/sales/sales-enums';
-import { SalesInvoiceService } from '../../../proxy/sales/sales-invoice.service';
+import { canAccessNavItem } from '@autoreach/core/auth/permission';
+import { PlanService } from '@autoreach/core/services/plan.service';
+import { NAV, NavItem } from '@autoreach/layout/nav.model';
+import { CrmTaskService } from '@autoreach/api/activities/activity.service';
+import { InventoryService } from '@autoreach/api/inventory/inventory.service';
+import { SalesInvoiceStatus } from '@autoreach/api/sales/sales-enums';
+import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
 import { overdueInvoices, workItems } from './work-today.logic';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { RouterLink } from '@angular/router';
-import { CustomDashboardService, DashboardRenderDto } from '../../../proxy/analytics';
+import { CustomDashboardService, DashboardRenderDto } from '@autoreach/api/analytics';
 import { formatMetric, pinnedHomeDashboard } from '../analytics/dashboard-home';
-import { ChannelService } from '../../../core/services/channel.service';
-import { DashboardStore } from '../../../core/services/dashboard.service';
-import { CampaignStore } from '../../../core/services/campaign.service';
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { count, inr, inrCompact, pct } from '../../../core/util/format';
-import { TIER_LIMIT } from '../../../core/models/channel.model';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArCard, ArChannelHealthStrip, ArChip, ArIcon, ArStatTile } from '../../../ui';
-import { ArGrid } from '../../../ui/grid';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { DashboardStore } from '@autoreach/core/services/dashboard.service';
+import { CampaignStore } from '@autoreach/core/services/campaign.service';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { count, inr, inrCompact, pct } from '@autoreach/core/util/format';
+import { TIER_LIMIT } from '@autoreach/core/models/channel.model';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArCard, ArChannelHealthStrip, ArChip, ArIcon, ArStatTile } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
 
 @Component({
   selector: 'ar-dashboard',

@@ -11,15 +11,15 @@ import { PermissionService } from '@abp/ng.core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { ConsentTextService } from '../../../proxy/compliance/consent-text.service';
-import type { ConsentTextVersionDto } from '../../../proxy/compliance/models';
-import { ArButton, ArChip } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ConsentTextService } from '@autoreach/api/compliance/consent-text.service';
+import type { ConsentTextVersionDto } from '@autoreach/api/compliance/models';
+import { ArButton, ArChip } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 
 /** The notices most workspaces need; any other key can be typed. */
 export const CONSENT_KEYS = [

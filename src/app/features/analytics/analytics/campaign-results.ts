@@ -2,15 +2,15 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { isPlanRefusal } from '../../../core/http/api-feedback';
-import { ChannelService } from '../../../core/services/channel.service';
-import { ReportPeriodStore, changeOf } from '../../../core/services/report-period.store';
-import { count, inr } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
-import { AnalyticsService, CampaignResultDto, CampaignResultsDto } from '../../../proxy/analytics';
-import { ArBanner, ArCard, ArStatTile, StatTone } from '../../../ui';
-import { ArGrid } from '../../../ui/grid';
-import { ArPeriodPicker } from '../../../ui/period-picker';
+import { isPlanRefusal } from '@autoreach/core/http/api-feedback';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { ReportPeriodStore, changeOf } from '@autoreach/core/services/report-period.store';
+import { count, inr } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { AnalyticsService, CampaignResultDto, CampaignResultsDto } from '@autoreach/api/analytics';
+import { ArBanner, ArCard, ArStatTile, StatTone } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ArPeriodPicker } from '@autoreach/ui/period-picker';
 
 interface Totals {
   sent: number;

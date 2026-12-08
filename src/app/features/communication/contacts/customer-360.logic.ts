@@ -2,8 +2,8 @@ import {
   DeliveryChallanStatus,
   SalesInvoiceStatus,
   SalesOrderStatus,
-} from '../../../proxy/sales/sales-enums';
-import { ChipTone } from '../../../ui';
+} from '@autoreach/api/sales/sales-enums';
+import { ChipTone } from '@autoreach/ui';
 
 /**
  * Calculates credit utilization percentage (0 - 100).

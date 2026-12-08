@@ -1,4 +1,4 @@
-import { SignatureRequestStatus } from '../../../proxy/pipeline';
+import { SignatureRequestStatus } from '@autoreach/api/pipeline';
 import {
   SIGNATURE_STATUS_LABEL,
   apiMessage,

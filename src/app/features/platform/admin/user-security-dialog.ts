@@ -10,12 +10,12 @@ import {
 import { DatePipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../core/util/api-error';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { UserSecurityAdminService } from '../../../proxy/identity/user-security-admin.service';
-import type { UserSecurityStatusDto } from '../../../proxy/identity/models';
-import { ArBanner, ArButton, ArChip, ArDialog, ArPasswordField, ArState } from '../../../ui';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { UserSecurityAdminService } from '@autoreach/api/identity/user-security-admin.service';
+import type { UserSecurityStatusDto } from '@autoreach/api/identity/models';
+import { ArBanner, ArButton, ArChip, ArDialog, ArPasswordField, ArState } from '@autoreach/ui';
 
 /** Fifty years ahead reads as "until someone unlocks it". */
 const FOREVER_MS = 50 * 365 * 24 * 3_600_000;

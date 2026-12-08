@@ -9,9 +9,9 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { ConsentRulesAcceptance, OnboardingStore } from '../../../core/services/onboarding.store';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArButton } from '../../../ui/button';
+import { ConsentRulesAcceptance, OnboardingStore } from '@autoreach/core/services/onboarding.store';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArButton } from '@autoreach/ui/button';
 import { errorMessage } from '../../crm/activities/activity-logic';
 
 /**

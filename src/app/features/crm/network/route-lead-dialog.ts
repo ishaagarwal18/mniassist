@@ -12,8 +12,8 @@ import {
   NetworkLeadDto,
   NetworkService,
   RoutingSuggestionDto,
-} from '../../../proxy/network/network.service';
-import { ArButton, ArDialog } from '../../../ui';
+} from '@autoreach/api/network/network.service';
+import { ArButton, ArDialog } from '@autoreach/ui';
 import { place, title } from './network-logic';
 
 /**

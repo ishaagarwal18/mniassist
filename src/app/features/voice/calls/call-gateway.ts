@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 
-import { CallService } from '../../../proxy/voice/call.service';
+import { CallService } from '@autoreach/api/voice/call.service';
 
 /** Where calls come from: the server. One code path for every page and dialog that shows or starts a call. */
 @Injectable({ providedIn: 'root' })

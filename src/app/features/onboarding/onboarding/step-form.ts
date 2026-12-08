@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
-import { OnboardingChecklistStep as Step } from '../../../proxy/identity/onboarding-checklist-step.enum';
-import { AR_DIALOG_INLINE } from '../../../ui/dialog-inline';
+import { OnboardingChecklistStep as Step } from '@autoreach/api/identity/onboarding-checklist-step.enum';
+import { AR_DIALOG_INLINE } from '@autoreach/ui/dialog-inline';
 import { ArConnectNumberDialog } from '../../communication/channels/connect-number-dialog';
 import { ArContactImport } from '../../communication/contacts/contact-import-dialog';
 

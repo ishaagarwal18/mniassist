@@ -9,14 +9,14 @@ import {
   signal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { AccountStore } from '../../../core/services/account.store';
+import { AccountStore } from '@autoreach/core/services/account.store';
 import {
   CustomerCreditDto,
   ReorderBuyerDto,
   ReorderBuyerRole,
   ReorderPortalService,
-} from '../../../proxy/reorder/reorder-portal.service';
-import { ArButton, ArIcon } from '../../../ui';
+} from '@autoreach/api/reorder/reorder-portal.service';
+import { ArButton, ArIcon } from '@autoreach/ui';
 import { parseDays, parseRupees, rupees } from './reorder-logic';
 
 /** The credit form as typed: rupees and days stay text until saved. */

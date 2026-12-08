@@ -1,4 +1,4 @@
-import { TemplateCategory } from '../../../proxy/messaging/template-category.enum';
+import { TemplateCategory } from '@autoreach/api/messaging/template-category.enum';
 
 /**
  * The templates a person may pick for a campaign or a reply. A one-time-passcode (authentication) template carries its code in a

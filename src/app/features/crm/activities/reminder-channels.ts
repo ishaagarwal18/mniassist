@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, model } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { ReminderChannels } from '../../../proxy/activities';
+import { ReminderChannels } from '@autoreach/api/activities';
 import { CHANNELS, hasChannel, toggleChannel } from './activity-links.logic';
 
 /** Ways a reminder goes out besides the bell, as tick boxes. Extra options (remind the customer) go in as content. */

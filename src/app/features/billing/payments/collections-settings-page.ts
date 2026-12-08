@@ -2,15 +2,15 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ToastService } from '../../../core/ui/toast.service';
-import { CockpitOriginService } from '../../../layout/cockpit-origin.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { CollectionService } from '../../../proxy/integrations/collection.service';
-import { TemplateStatus } from '../../../proxy/messaging/template-status.enum';
-import { TemplateService } from '../../../proxy/messaging/template.service';
-import { AR_DIALOG_INLINE, ArButton, ArDialog, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { CollectionService } from '@autoreach/api/integrations/collection.service';
+import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { AR_DIALOG_INLINE, ArButton, ArDialog, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 
 /**
  * Collection reminders' settings on their own page (/collections/settings): automatic reminders on or off, the approved WhatsApp

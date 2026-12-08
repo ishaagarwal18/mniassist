@@ -1,10 +1,10 @@
-import type { ChipTone } from '../../../ui/chip';
+import type { ChipTone } from '@autoreach/ui/chip';
 import {
   SpaAgeBand,
   SpaClaimLineDto,
   SpaClaimLineState,
   SpaClaimStatus,
-} from '../../../proxy/oem/spa-claim.service';
+} from '@autoreach/api/oem/spa-claim.service';
 
 export const CLAIM_STATUS_TEXT: Record<SpaClaimStatus, string> = {
   [SpaClaimStatus.Draft]: 'Draft',

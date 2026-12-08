@@ -1,4 +1,4 @@
-import { SmsTemplateStatus } from '../../../proxy/sms/sms-channel.service';
+import { SmsTemplateStatus } from '@autoreach/api/sms/sms-channel.service';
 import { previewSms, sendableSmsTemplates, smsVariablesComplete } from './sms-logic';
 
 const template = {

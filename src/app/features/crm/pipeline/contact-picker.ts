@@ -12,10 +12,10 @@ import {
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
 
-import { PickerOption, PipelineStore } from '../../../core/services/pipeline.service';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { readApiError } from '../../../core/util/api-error';
-import { ContactService as ContactApi } from '../../../proxy/contacts/contact.service';
+import { PickerOption, PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ContactService as ContactApi } from '@autoreach/api/contacts/contact.service';
 
 /**
  * Modern typeahead contact picker for enquiry and asset setup:

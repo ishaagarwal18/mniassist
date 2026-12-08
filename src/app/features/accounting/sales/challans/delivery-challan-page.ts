@@ -4,20 +4,20 @@ import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 
-import { ArTopbar } from '../../../../layout/topbar';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   DeliveryChallanDto,
   DispatchDeliveryChallanDto,
-} from '../../../../proxy/sales/delivery-challan.models';
-import { DeliveryChallanService } from '../../../../proxy/sales/delivery-challan.service';
-import { SalesExportFormat } from '../../../../proxy/sales/sales-enums';
-import { SalesInvoiceService } from '../../../../proxy/sales/sales-invoice.service';
-import { ArButton, ArChip, ArIcon } from '../../../../ui';
+} from '@autoreach/api/sales/delivery-challan.models';
+import { DeliveryChallanService } from '@autoreach/api/sales/delivery-challan.service';
+import { SalesExportFormat } from '@autoreach/api/sales/sales-enums';
+import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
+import { ArButton, ArChip, ArIcon } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 import { SALES_RECORD_STYLES, SalesRecordPage } from '../sales-record-page';
 import { PermissionService } from '@abp/ng.core';
-import { grantedPolicy } from '../../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import {
   canCancelChallan,
   canDeliverChallan,

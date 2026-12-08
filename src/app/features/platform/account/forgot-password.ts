@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { AccountRecoveryService } from '../../../proxy/identity/account-recovery.service';
-import { ArButton } from '../../../ui';
+import { AccountRecoveryService } from '@autoreach/api/identity/account-recovery.service';
+import { ArButton } from '@autoreach/ui';
 
 type Mode = 'password' | 'workspace';
 
@@ -14,8 +14,8 @@ type Mode = 'password' | 'workspace';
  * The success message is the same whether or not the address has an account. That is the
  * point: this screen must not become a way to find out who uses AutoReach.
  */
-import { workspaceSlug } from '../../../core/util/workspace-slug';
-import { LanguageService } from '../../../core/i18n/language.service';
+import { workspaceSlug } from '@autoreach/core/util/workspace-slug';
+import { LanguageService } from '@autoreach/core/i18n/language.service';
 import { ArAuthShell } from './auth-shell';
 @Component({
   selector: 'ar-forgot-password',
@@ -25,9 +25,7 @@ import { ArAuthShell } from './auth-shell';
     <ar-auth-shell>
       <form (submit)="submit($event)">
         <h1 class="lg__title">
-          {{
-            i18n.t(mode() === 'password' ? 'Reset your password' : 'Find your workspace')
-          }}
+          {{ i18n.t(mode() === 'password' ? 'Reset your password' : 'Find your workspace') }}
         </h1>
         <p class="lg__sub">
           @if (mode() === 'password') {
@@ -101,9 +99,7 @@ import { ArAuthShell } from './auth-shell';
 
           <button type="button" class="lg__link fp__linkbtn" (click)="switchMode()">
             {{
-              i18n.t(
-                mode() === 'password' ? 'Forgot your workspace?' : 'Reset a password instead'
-              )
+              i18n.t(mode() === 'password' ? 'Forgot your workspace?' : 'Reset a password instead')
             }}
           </button>
         </div>

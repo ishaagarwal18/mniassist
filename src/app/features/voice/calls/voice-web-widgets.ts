@@ -10,15 +10,15 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
-import { environment } from '../../../../environments/environment';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { ChannelService } from '../../../proxy/channels/channel.service';
-import { ChannelDto } from '../../../proxy/channels/models';
-import { ArButton } from '../../../ui/button';
-import { ArChip } from '../../../ui/chip';
-import { ArIcon } from '../../../ui/icon';
-import { ArStatTile } from '../../../ui/stat-tile';
+import { environment } from '@env/environment';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ChannelService } from '@autoreach/api/channels/channel.service';
+import { ChannelDto } from '@autoreach/api/channels/models';
+import { ArButton } from '@autoreach/ui/button';
+import { ArChip } from '@autoreach/ui/chip';
+import { ArIcon } from '@autoreach/ui/icon';
+import { ArStatTile } from '@autoreach/ui/stat-tile';
 
 export interface VoiceWebWidget {
   id: string;

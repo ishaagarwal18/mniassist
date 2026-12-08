@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { TestItemResult } from '../../../proxy/project-billing/acceptance-test.service';
+import { TestItemResult } from '@autoreach/api/project-billing/acceptance-test.service';
 import { ResultRow, signatureProblem } from './tests.logic';
 
 const row = (

@@ -1,8 +1,8 @@
 import { Params } from '@angular/router';
 
-import { supplierScopeParams } from '../../../../core/util/supplier-scope';
-import { Vendor360Dto } from '../../../../proxy/purchasing/vendor-360.models';
-import type { IconName } from '../../../../ui/icon';
+import { supplierScopeParams } from '@autoreach/core/util/supplier-scope';
+import { Vendor360Dto } from '@autoreach/api/purchasing/vendor-360.models';
+import type { IconName } from '@autoreach/ui/icon';
 import { PURCHASING_PERMISSIONS as P } from '../purchasing-permissions';
 
 /** One way out of the cockpit: a screen, opened on this supplier where it can be. */

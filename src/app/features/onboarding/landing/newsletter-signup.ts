@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../core/util/api-error';
-import { NewsletterPublicService } from '../../../proxy/newsletter/newsletter.service';
-import { ArCaptcha } from '../../../ui/captcha';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { NewsletterPublicService } from '@autoreach/api/newsletter/newsletter.service';
+import { ArCaptcha } from '@autoreach/ui/captcha';
 
 /** Loose shape check before the API's own; the API decides. */
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

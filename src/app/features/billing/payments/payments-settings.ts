@@ -2,18 +2,18 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   PaymentGatewayDto,
   PaymentRequestDto,
   PaymentRequestStatus,
   PaymentService,
-} from '../../../proxy/payments/payment.service';
-import { ArButton, ArChip, ArPasswordField } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/payments/payment.service';
+import { ArButton, ArChip, ArPasswordField } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 import { apiMessage } from '../../service/signing/signing-logic';
 import { PAYMENT_STATUS_LABEL, rupees } from './payment-logic';
 
@@ -753,10 +753,12 @@ export class ArPaymentsSettings {
     if (!this.useRazorpay() && !this.usePayU()) out.push('tick Razorpay or PayU');
     if (this.useRazorpay()) {
       if (!(test ? this.testKeyId() : this.keyId()).trim()) out.push(`Razorpay ${mode} key id`);
-      if (!(test ? this.hasTestSecret() : this.hasLiveSecret())) out.push(`Razorpay ${mode} key secret`);
+      if (!(test ? this.hasTestSecret() : this.hasLiveSecret()))
+        out.push(`Razorpay ${mode} key secret`);
     }
     if (this.usePayU()) {
-      if (!(test ? this.payUTestKey() : this.payUKey()).trim()) out.push(`PayU ${mode} merchant key`);
+      if (!(test ? this.payUTestKey() : this.payUKey()).trim())
+        out.push(`PayU ${mode} merchant key`);
       if (!(test ? this.hasPayUTestSalt() : this.hasPayULiveSalt())) out.push(`PayU ${mode} salt`);
     }
     if (!this.enabled()) out.push('tick "Let the team send payment requests"');

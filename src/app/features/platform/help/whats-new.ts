@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { ArTopbar } from '../../../layout/topbar';
+import { ArTopbar } from '@autoreach/layout/topbar';
 
 export interface Release {
   /** yyyy-MM-dd */

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { EWayTransportMode, GstCancelReason, GstPortalMode } from '../../../../proxy/finance';
-import type { ConfirmService } from '../../../../core/ui/confirm.service';
+import { EWayTransportMode, GstCancelReason, GstPortalMode } from '@autoreach/api/finance';
+import type { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import {
   askCancelReason,
   EWayForm,

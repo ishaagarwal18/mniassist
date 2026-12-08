@@ -2,12 +2,12 @@ import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { vi } from 'vitest';
 import { ArCampaignSetup } from './campaign-setup';
-import { CampaignService } from '../../../proxy/campaigns/campaign.service';
-import { SegmentService } from '../../../proxy/contacts/segment.service';
-import { TemplateService } from '../../../proxy/messaging/template.service';
-import { SmsChannelService } from '../../../proxy/sms/sms-channel.service';
-import { ChannelKind } from '../../../proxy/channels/channel-kind.enum';
-import type { CreateUpdateCampaignDto } from '../../../proxy/campaigns/models';
+import { CampaignService } from '@autoreach/api/campaigns/campaign.service';
+import { SegmentService } from '@autoreach/api/contacts/segment.service';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { SmsChannelService } from '@autoreach/api/sms/sms-channel.service';
+import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
+import type { CreateUpdateCampaignDto } from '@autoreach/api/campaigns/models';
 
 describe('Campaign audience and variable controls', () => {
   const campaign = {

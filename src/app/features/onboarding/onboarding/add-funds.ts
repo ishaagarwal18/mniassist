@@ -10,16 +10,16 @@ import {
 import { RouterLink } from '@angular/router';
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
-import { PlatformCheckoutRunner } from '../../../core/services/platform-checkout';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { inr } from '../../../core/util/format';
-import { WalletService } from '../../../proxy/billing';
+import { PlatformCheckoutRunner } from '@autoreach/core/services/platform-checkout';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { inr } from '@autoreach/core/util/format';
+import { WalletService } from '@autoreach/api/billing';
 import {
   PlatformCheckoutService,
   type CheckoutGatewayDto,
-} from '../../../proxy/billing/platform-checkout.service';
-import { ArButton } from '../../../ui/button';
+} from '@autoreach/api/billing/platform-checkout.service';
+import { ArButton } from '@autoreach/ui/button';
 
 /** Quick amounts, in rupees. */
 export const TOP_UP_PRESETS = [1_000, 5_000, 10_000, 25_000] as const;

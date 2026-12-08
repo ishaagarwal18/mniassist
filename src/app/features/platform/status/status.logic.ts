@@ -1,9 +1,9 @@
-import type { ChipTone } from '../../../ui/chip';
+import type { ChipTone } from '@autoreach/ui/chip';
 import {
   ComponentState,
   StatusComponents,
   StatusImpact,
-} from '../../../proxy/platform/platform-status.service';
+} from '@autoreach/api/platform/platform-status.service';
 
 /** The parts of the platform, in the order the page lists them. */
 export const COMPONENTS: { value: StatusComponents; label: string }[] = [

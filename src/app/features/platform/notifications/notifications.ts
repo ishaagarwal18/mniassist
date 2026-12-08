@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { OpsService } from '../../../core/services/ops.service';
-import { NotificationTone } from '../../../core/models/ops.model';
-import { ArTopbar } from '../../../layout/topbar';
+import { OpsService } from '@autoreach/core/services/ops.service';
+import { NotificationTone } from '@autoreach/core/models/ops.model';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArAlertTemplateStatus } from './alert-template-status';
-import { ArButton, ArChip, ArIcon } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
-import { IconName } from '../../../ui/icon';
+import { ArButton, ArChip, ArIcon } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
+import { IconName } from '@autoreach/ui/icon';
 
 type Filter = 'all' | 'unread' | 'critical';
 

@@ -11,8 +11,8 @@ import { firstValueFrom } from 'rxjs';
 import {
   ReorderPortalService,
   SentReorderLinkDto,
-} from '../../../proxy/reorder/reorder-portal.service';
-import { ArButton, ArDialog } from '../../../ui';
+} from '@autoreach/api/reorder/reorder-portal.service';
+import { ArButton, ArDialog } from '@autoreach/ui';
 
 /**
  * Sends one customer their personal re-order link on WhatsApp, and shows the link either way so it can be copied. Used from the

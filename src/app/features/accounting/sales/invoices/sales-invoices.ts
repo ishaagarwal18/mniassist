@@ -5,17 +5,17 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { GridModule, RecordClickEventArgs } from '@syncfusion/ej2-angular-grids';
 import { PermissionService } from '@abp/ng.core';
 
-import { ConfirmService } from '../../../../core/ui/confirm.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { CustomerScope, readCustomerScope } from '../../../../core/util/customer-scope';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { CustomerScope, readCustomerScope } from '@autoreach/core/util/customer-scope';
 import { errorMessage } from '../../../crm/activities/activity-logic';
-import { ArTopbar } from '../../../../layout/topbar';
-import { SalesInvoiceDto } from '../../../../proxy/sales/sales-invoice.models';
-import { SalesInvoiceService } from '../../../../proxy/sales/sales-invoice.service';
-import { SalesExportFormat, SalesInvoiceStatus } from '../../../../proxy/sales/sales-enums';
-import { ArButton, ArChip, ArIcon } from '../../../../ui';
-import { ArGrid } from '../../../../ui/grid';
-import { grantedPolicy } from '../../../../core/auth/permission';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { SalesInvoiceDto } from '@autoreach/api/sales/sales-invoice.models';
+import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
+import { SalesExportFormat, SalesInvoiceStatus } from '@autoreach/api/sales/sales-enums';
+import { ArButton, ArChip, ArIcon } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import {
   canCancelInvoice,
   canIssueInvoice,

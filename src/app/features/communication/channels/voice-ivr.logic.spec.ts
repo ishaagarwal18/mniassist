@@ -1,4 +1,4 @@
-import { IvrBranchAction, IvrPromptDto } from '../../../proxy/voice';
+import { IvrBranchAction, IvrPromptDto } from '@autoreach/api/voice';
 import { buildMenuTree, setupStatus } from './voice-ivr.logic';
 
 const menu = (

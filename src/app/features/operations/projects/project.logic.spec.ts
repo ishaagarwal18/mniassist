@@ -5,7 +5,7 @@ import {
   ProjectRole,
   ProjectStage,
   SpecStatus,
-} from '../../../proxy/projects/project.service';
+} from '@autoreach/api/projects/project.service';
 import {
   eventText,
   formProblem,

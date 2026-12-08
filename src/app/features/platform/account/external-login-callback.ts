@@ -7,14 +7,14 @@ import {
   readCallback,
   takeStart,
   type ExternalLoginState,
-} from '../../../core/auth/external-login';
-import { TwoFactorRequiredError } from '../../../core/auth/two-factor';
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ExternalLoginService } from '../../../proxy/identity/external-login.service';
-import { ArBrand } from '../../../layout/brand';
-import { ArButton } from '../../../ui';
+} from '@autoreach/core/auth/external-login';
+import { TwoFactorRequiredError } from '@autoreach/core/auth/two-factor';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ExternalLoginService } from '@autoreach/api/identity/external-login.service';
+import { ArBrand } from '@autoreach/layout/brand';
+import { ArButton } from '@autoreach/ui';
 
 /** The auth server's refusal text, or the generic one. */
 function grantError(e: unknown): string {

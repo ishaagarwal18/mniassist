@@ -1,5 +1,5 @@
-import { PlanFeature } from '../../../proxy/billing/plan-feature.enum';
-import { SubscriptionPlan } from '../../../proxy/billing/subscription-plan.enum';
+import { PlanFeature } from '@autoreach/api/billing/plan-feature.enum';
+import { SubscriptionPlan } from '@autoreach/api/billing/subscription-plan.enum';
 import { PLAN_MODULES, UNLIMITED, emptyPlanForm, planToForm, readPlanForm } from './plans-page';
 
 describe('plan form', () => {

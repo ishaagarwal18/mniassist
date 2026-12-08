@@ -1,6 +1,6 @@
-import { DecisionRole } from '../../../proxy/contacts';
-import type { CreateUpdateContactDto } from '../../../proxy/contacts/models';
-import { withOptionNames } from '../../../core/pick-lists/option-names';
+import { DecisionRole } from '@autoreach/api/contacts';
+import type { CreateUpdateContactDto } from '@autoreach/api/contacts/models';
+import { withOptionNames } from '@autoreach/core/pick-lists/option-names';
 
 export interface ContactDraft {
   waId: string;

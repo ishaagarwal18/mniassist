@@ -9,12 +9,12 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Subject } from 'rxjs';
 
-import { AR_EMBEDDED_PAGE, ArEmbeddedPage } from '../../../core/ui/embedded-page';
-import { OnboardingChecklistStep as Step } from '../../../proxy/identity/onboarding-checklist-step.enum';
+import { AR_EMBEDDED_PAGE, ArEmbeddedPage } from '@autoreach/core/ui/embedded-page';
+import { OnboardingChecklistStep as Step } from '@autoreach/api/identity/onboarding-checklist-step.enum';
 import { ArBusinessProfile } from '../../platform/settings/business-profile';
 import { ArOnboardingStepForm } from './step-form';
 import { ArTemplateComposer } from '../../communication/templates/template-composer';
-import { ArState } from '../../../ui/state';
+import { ArState } from '@autoreach/ui/state';
 
 /** The steps Get started opens a screen for (verifying email and mobile, accepting the consent rules, adding funds and inviting the team are done on the card). */
 const INLINE = new Set<Step>([

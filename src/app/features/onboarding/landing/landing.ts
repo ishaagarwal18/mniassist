@@ -9,9 +9,9 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { ArIcon, IconName } from '../../../ui';
-import { ArBrand, BRAND_TAGLINE } from '../../../layout/brand';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { ArIcon, IconName } from '@autoreach/ui';
+import { ArBrand, BRAND_TAGLINE } from '@autoreach/layout/brand';
 import { ArLandingAi } from './landing-ai';
 import { ArLandingChat } from './landing-chat';
 import { ArLandingFaq } from './landing-faq';
@@ -22,7 +22,7 @@ import { salesChatUrl } from './sales-chat';
 import { ArNewsletterSignup } from './newsletter-signup';
 import { socialLinks } from './social-links';
 import { cleanAddress, cleanCin } from './company-details';
-import { environment } from '../../../../environments/environment';
+import { environment } from '@env/environment';
 
 interface Pillar {
   readonly icon: IconName;

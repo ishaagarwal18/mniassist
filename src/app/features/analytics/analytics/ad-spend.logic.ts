@@ -1,5 +1,5 @@
-import type { MetaAdAccountDto } from '../../../proxy/meta-ads/meta-ads.service';
-import { inr } from '../../../core/util/format';
+import type { MetaAdAccountDto } from '@autoreach/api/meta-ads/meta-ads.service';
+import { inr } from '@autoreach/core/util/format';
 
 const STATE_KEY = 'ar.metaAds.state';
 

@@ -1,11 +1,11 @@
 import { PermissionService } from '@abp/ng.core';
-import { grantedPolicy } from '../../../../core/auth/permission';
-import { ConfirmService } from '../../../../core/ui/confirm.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { ArTopbar } from '../../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   CompleteRoutingStepDto,
   CompleteWorkOrderDto,
@@ -15,7 +15,7 @@ import {
   WorkOrderRoutingStepDto,
   WorkOrderService,
   WorkOrderStatus,
-} from '../../../../proxy/manufacturing';
+} from '@autoreach/api/manufacturing';
 import {
   ArButton,
   ArCard,
@@ -27,7 +27,7 @@ import {
   ArStatTile,
   ArTabs,
   ChipTone,
-} from '../../../../ui';
+} from '@autoreach/ui';
 import { GridModule, RecordClickEventArgs } from '@syncfusion/ej2-angular-grids';
 
 const STATUS_FILTERS: { value: WorkOrderStatus | null; label: string }[] = [

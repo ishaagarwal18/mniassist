@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../core/util/api-error';
-import { CallService } from '../../../proxy/voice/call.service';
-import { ArBanner, ArButton, ArCard } from '../../../ui';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { CallService } from '@autoreach/api/voice/call.service';
+import { ArBanner, ArButton, ArCard } from '@autoreach/ui';
 
 /** A 10-digit Indian mobile, or any number with a country code (+ and 8–15 digits). */
 export function isCallableNumber(value: string): boolean {

@@ -3,7 +3,7 @@ import { Environment } from '@abp/ng.core';
 /**
  * Production environment. `rootNamespace` must match the RootNamespace in
  * Directory.Build.props — `abp generate-proxy -t ng` reads it to work out the
- * folder layout under src/app/proxy.
+ * folder layout under libs/api.
  */
 export const environment = {
   production: false,

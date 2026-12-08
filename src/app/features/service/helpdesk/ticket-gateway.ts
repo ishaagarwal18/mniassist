@@ -1,6 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 
-import { ServiceTicketService } from '../../../proxy/support/service-ticket.service';
+import { ServiceTicketService } from '@autoreach/api/support/service-ticket.service';
 
 /** Where tickets come from: the server. */
 @Injectable({ providedIn: 'root' })

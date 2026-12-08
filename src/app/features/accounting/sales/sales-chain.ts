@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ArIcon } from '../../../ui';
+import { ArIcon } from '@autoreach/ui';
 import { ChainState, SalesChain } from './sales-chain.logic';
 
 const STATE_TEXT: Record<ChainState, string> = {

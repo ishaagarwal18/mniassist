@@ -4,14 +4,14 @@ import { GridModule, RecordClickEventArgs } from '@syncfusion/ej2-angular-grids'
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
 import type { PagedResultDto } from '@abp/ng.core';
-import { readApiError } from '../../../core/util/api-error';
-import { settled } from '../../../core/util/resource';
-import { AuditLogService } from '../../../proxy/auditing/audit-log.service';
-import { ReportExportService } from '../../../proxy/reports/report-export.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { EntityChangeType } from '../../../proxy/auditing/entity-change-type.enum';
-import { SecurityLogService } from '../../../proxy/identity/security-log.service';
-import type { SecurityLogDto } from '../../../proxy/identity/models';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { settled } from '@autoreach/core/util/resource';
+import { AuditLogService } from '@autoreach/api/auditing/audit-log.service';
+import { ReportExportService } from '@autoreach/api/reports/report-export.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { EntityChangeType } from '@autoreach/api/auditing/entity-change-type.enum';
+import { SecurityLogService } from '@autoreach/api/identity/security-log.service';
+import type { SecurityLogDto } from '@autoreach/api/identity/models';
 import {
   SECURITY_ACTIONS,
   browserSummary,
@@ -23,8 +23,8 @@ import type {
   AuditLogListItemDto,
   AuditLogSummaryDto,
   EntityChangeDto,
-} from '../../../proxy/auditing/models';
-import { ArTopbar } from '../../../layout/topbar';
+} from '@autoreach/api/auditing/models';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   ArBanner,
   ArButton,
@@ -34,9 +34,9 @@ import {
   ArStatTile,
   ArTabs,
   ArState,
-} from '../../../ui';
-import { ArGrid } from '../../../ui/grid';
-import { ArSelect } from '../../../ui/select';
+} from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ArSelect } from '@autoreach/ui/select';
 import {
   AUDIT_WINDOWS,
   AuditWindow,

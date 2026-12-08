@@ -5,12 +5,12 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { CreateUpdatePriceListDto, PriceListDto, PriceListService } from '../../../proxy/library';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArDialog, ArState } from '../../../ui';
-import { ArDateInput } from '../../../ui/date-input';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { CreateUpdatePriceListDto, PriceListDto, PriceListService } from '@autoreach/api/library';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
+import { ArDateInput } from '@autoreach/ui/date-input';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 
 interface ItemRow {
   sku: string;

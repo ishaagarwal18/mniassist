@@ -13,14 +13,14 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { ActivityDirectory } from '../../crm/activities/activity-directory';
-import { ConversationNoteService } from '../../../proxy/messaging/conversation-note.service';
-import type { ConversationNoteDto } from '../../../proxy/messaging/models';
-import { ArButton } from '../../../ui';
+import { ConversationNoteService } from '@autoreach/api/messaging/conversation-note.service';
+import type { ConversationNoteDto } from '@autoreach/api/messaging/models';
+import { ArButton } from '@autoreach/ui';
 import {
   MentionPerson,
   insertMention,

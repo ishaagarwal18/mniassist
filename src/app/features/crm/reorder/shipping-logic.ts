@@ -1,5 +1,5 @@
-import type { ChipTone } from '../../../ui/chip';
-import type { ShipmentStatus } from '../../../proxy/shipping/shipping.service';
+import type { ChipTone } from '@autoreach/ui/chip';
+import type { ShipmentStatus } from '@autoreach/api/shipping/shipping.service';
 
 export const SHIPMENT_STATE: Record<ShipmentStatus, { label: string; tone: ChipTone }> = {
   Dispatched: { label: 'Dispatched', tone: 'teal' },

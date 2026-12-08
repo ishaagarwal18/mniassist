@@ -10,13 +10,13 @@ import {
 } from '@angular/core';
 import { Observable, firstValueFrom, map } from 'rxjs';
 
-import { PurchasingService } from '../../../../proxy/inventory/purchasing.service';
-import { GoodsReceiptNoteService } from '../../../../proxy/purchasing/goods-receipt-note.service';
-import { VendorBillService } from '../../../../proxy/purchasing/vendor-bill.service';
-import { VendorDebitNoteService } from '../../../../proxy/purchasing/vendor-debit-note.service';
-import { DeliveryChallanService } from '../../../../proxy/sales/delivery-challan.service';
-import { SalesInvoiceService } from '../../../../proxy/sales/sales-invoice.service';
-import { SalesOrderService } from '../../../../proxy/sales/sales-order.service';
+import { PurchasingService } from '@autoreach/api/inventory/purchasing.service';
+import { GoodsReceiptNoteService } from '@autoreach/api/purchasing/goods-receipt-note.service';
+import { VendorBillService } from '@autoreach/api/purchasing/vendor-bill.service';
+import { VendorDebitNoteService } from '@autoreach/api/purchasing/vendor-debit-note.service';
+import { DeliveryChallanService } from '@autoreach/api/sales/delivery-challan.service';
+import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
+import { SalesOrderService } from '@autoreach/api/sales/sales-order.service';
 
 /** The document a journal entry points back to. `type` is empty when there is none. */
 export interface DocumentRef {

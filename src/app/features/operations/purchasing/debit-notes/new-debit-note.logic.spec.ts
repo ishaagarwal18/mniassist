@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import type { GoodsReceiptNoteDto } from '../../../../proxy/purchasing/goods-receipt-note.models';
-import type { VendorBillDto } from '../../../../proxy/purchasing/vendor-bill.models';
+import type { GoodsReceiptNoteDto } from '@autoreach/api/purchasing/goods-receipt-note.models';
+import type { VendorBillDto } from '@autoreach/api/purchasing/vendor-bill.models';
 import {
   DebitForm,
   blankDebitLine,

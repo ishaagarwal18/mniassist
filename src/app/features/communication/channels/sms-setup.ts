@@ -8,10 +8,10 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   SmsChannelDto,
   SmsChannelService,
@@ -19,9 +19,9 @@ import {
   SmsTemplateCategory,
   SmsTemplateDto,
   SmsTemplateStatus,
-} from '../../../proxy/sms/sms-channel.service';
-import { ArButton, ArChip, ArPasswordField } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/sms/sms-channel.service';
+import { ArButton, ArChip, ArPasswordField } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 
 const CATEGORIES: { value: SmsTemplateCategory; label: string }[] = [
   { value: SmsTemplateCategory.Transactional, label: 'Transactional' },

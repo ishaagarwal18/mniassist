@@ -1,4 +1,4 @@
-import { grantedPolicy } from '../../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
@@ -11,10 +11,10 @@ import {
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { PickerOption } from '../../../../core/services/pipeline.service';
-import { inrCompact } from '../../../../core/util/format';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { ArTopbar } from '../../../../layout/topbar';
+import { PickerOption } from '@autoreach/core/services/pipeline.service';
+import { inrCompact } from '@autoreach/core/util/format';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   DiagnosticTurnType,
   EquipmentCategory,
@@ -28,8 +28,8 @@ import {
   RemoteMaintenanceService,
   RemoteMaintenanceSessionDto,
   RemoteMaintenanceStatsDto,
-} from '../../../../proxy/maintenance';
-import { ContactService } from '../../../../proxy/contacts/contact.service';
+} from '@autoreach/api/maintenance';
+import { ContactService } from '@autoreach/api/contacts/contact.service';
 import {
   ArButton,
   ArCard,
@@ -41,9 +41,9 @@ import {
   ArTabs,
   ChipTone,
   MeterTone,
-} from '../../../../ui';
+} from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 
 const STATUS_TONES: Record<MaintenanceSessionStatus, ChipTone> = {
   [MaintenanceSessionStatus.Initiated]: 'neutral',

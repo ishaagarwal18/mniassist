@@ -10,12 +10,12 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { ChannelService as ChannelApi } from '../../../proxy/channels';
-import { OnboardingStep } from '../../../proxy/channels/onboarding-step.enum';
-import type { OnboardingSessionDto } from '../../../proxy/channels/models';
-import { ArButton, ArDialog, ArPasswordField, ArTabs } from '../../../ui';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ChannelService as ChannelStore } from '../../../core/services/channel.service';
+import { ChannelService as ChannelApi } from '@autoreach/api/channels';
+import { OnboardingStep } from '@autoreach/api/channels/onboarding-step.enum';
+import type { OnboardingSessionDto } from '@autoreach/api/channels/models';
+import { ArButton, ArDialog, ArPasswordField, ArTabs } from '@autoreach/ui';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ChannelService as ChannelStore } from '@autoreach/core/services/channel.service';
 import {
   type EmbeddedSignupFinish,
   FacebookSdkError,

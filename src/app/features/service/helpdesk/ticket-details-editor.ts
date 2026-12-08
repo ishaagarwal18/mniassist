@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import type { ServiceTicketDto } from '../../../proxy/support/service-ticket.models';
-import { ServiceTicketService } from '../../../proxy/support/service-ticket.service';
-import { ArButton } from '../../../ui';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import type { ServiceTicketDto } from '@autoreach/api/support/service-ticket.models';
+import { ServiceTicketService } from '@autoreach/api/support/service-ticket.service';
+import { ArButton } from '@autoreach/ui';
 
 /** Edits a ticket's subject, description, category and breakdown flag (ServiceTicketAppService.UpdateDetailsAsync). */
 @Component({

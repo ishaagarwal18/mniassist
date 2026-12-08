@@ -1,5 +1,5 @@
-import { readApiError } from '../../../../core/util/api-error';
-import { ArForm } from '../../../../ui/form-validation';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArForm } from '@autoreach/ui/form-validation';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -10,8 +10,8 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { ArTopbar } from '../../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   BillOfMaterialDto,
   BillOfMaterialService,
@@ -19,8 +19,8 @@ import {
   BomType,
   CreateBillOfMaterialDto,
   RoutingStage,
-} from '../../../../proxy/manufacturing';
-import { ArButton, ArCard } from '../../../../ui';
+} from '@autoreach/api/manufacturing';
+import { ArButton, ArCard } from '@autoreach/ui';
 
 @Component({
   selector: 'ar-new-bom-page',

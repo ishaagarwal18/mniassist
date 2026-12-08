@@ -3,11 +3,11 @@ import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { NumberMigrationService, NumberMigrationStatus } from '../../../proxy/channels';
-import { TemplateService, TemplateSyncOutcome } from '../../../proxy/messaging';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArSelect } from '../../../ui/select';
-import { ScreenTranslator } from '../../../core/i18n/screen-translator';
+import { NumberMigrationService, NumberMigrationStatus } from '@autoreach/api/channels';
+import { TemplateService, TemplateSyncOutcome } from '@autoreach/api/messaging';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArSelect } from '@autoreach/ui/select';
+import { ScreenTranslator } from '@autoreach/core/i18n/screen-translator';
 import { ArMigrateNumber } from './migrate-number';
 
 // Keep Syncfusion's mixed CJS/ESM widgets out of Node; the topbar and select are stubbed below.

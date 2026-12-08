@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } fro
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ChannelService } from '../../../proxy/channels/channel.service';
-import { ArButton } from '../../../ui';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ChannelService } from '@autoreach/api/channels/channel.service';
+import { ArButton } from '@autoreach/ui';
 
 /** The share kept back from campaigns, and the send rate. What a draft must satisfy; mirrors the API's ranges. */
 export function limitsProblem(reservedPercent: number, mps: number): string | null {

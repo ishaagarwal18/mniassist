@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { readApiError } from '../../../core/util/api-error';
-import { AutoReplyService } from '../../../proxy/messaging/auto-reply.service';
-import { CsatService } from '../../../proxy/messaging/csat.service';
-import type { AutoReplySettingsDto, CsatSettingsDto } from '../../../proxy/messaging/models';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArCard, ArChip, ArSelect } from '../../../ui';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { AutoReplyService } from '@autoreach/api/messaging/auto-reply.service';
+import { CsatService } from '@autoreach/api/messaging/csat.service';
+import type { AutoReplySettingsDto, CsatSettingsDto } from '@autoreach/api/messaging/models';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArCard, ArChip, ArSelect } from '@autoreach/ui';
 import {
   AutoReplyForm,
   EMPTY_FORM,

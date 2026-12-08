@@ -1,14 +1,14 @@
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import {
   ErpSyncConnectionStatusDto,
   ErpSyncService,
-} from '../../../proxy/integrations/erp-sync.service';
-import { IntegrationKind } from '../../../proxy/integrations/integration-kind.enum';
-import { IntegrationService } from '../../../proxy/integrations/integration.service';
-import { ArButton, ArChip, ArDialog, ArPasswordField, ArState } from '../../../ui';
+} from '@autoreach/api/integrations/erp-sync.service';
+import { IntegrationKind } from '@autoreach/api/integrations/integration-kind.enum';
+import { IntegrationService } from '@autoreach/api/integrations/integration.service';
+import { ArButton, ArChip, ArDialog, ArPasswordField, ArState } from '@autoreach/ui';
 import { ErpForm, applyErpForm, describeRun, erpFormProblem, readErpForm } from './erp-sync-logic';
 import {
   ErpConnectionFields,
@@ -17,7 +17,7 @@ import {
   erpConnectionErrors,
   hasErrors,
 } from './connector-validation';
-import { IntegrationState } from '../../../proxy/integrations/integration-state.enum';
+import { IntegrationState } from '@autoreach/api/integrations/integration-state.enum';
 
 /**
  * Tally and SAP Business One: customers and accepted quotations go in, invoices and what each customer owes come back.

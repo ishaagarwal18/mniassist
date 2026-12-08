@@ -11,7 +11,7 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
-import { ArButton } from '../../../ui/button';
+import { ArButton } from '@autoreach/ui/button';
 import { agentFileName, agentFileText, portableAgent, readAgentFile } from './voice-agent-files';
 import {
   VoiceAgentDefinition,

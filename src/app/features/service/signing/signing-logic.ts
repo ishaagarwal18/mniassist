@@ -1,4 +1,4 @@
-import { SignatureRequestStatus } from '../../../proxy/pipeline';
+import { SignatureRequestStatus } from '@autoreach/api/pipeline';
 
 /** A point on the drawing surface, from where the pointer is on the page. The canvas is drawn at a fixed size and shown scaled. */
 export function padPoint(

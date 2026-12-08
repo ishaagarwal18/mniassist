@@ -1,5 +1,5 @@
-import type { MetaBilledFigureDto } from '../../../proxy/billing/models';
-import { PricingCategory } from '../../../proxy/messaging/pricing-category.enum';
+import type { MetaBilledFigureDto } from '@autoreach/api/billing/models';
+import { PricingCategory } from '@autoreach/api/messaging/pricing-category.enum';
 
 /** The lines on Meta's WhatsApp invoice that are charged. Service and in-window messages are free and aren't entered. */
 export const INVOICE_CATEGORIES: readonly {
@@ -65,12 +65,4 @@ export function metaFigures(
     : { error: 'Enter at least one line from the invoice.' };
 }
 
-/** A category from the API (number or name) as a person reads it. */
-export function categoryLabel(category: unknown): string {
-  if (typeof category === 'number') {
-    return category === PricingCategory.UtilityInWindow
-      ? 'Utility (in window)'
-      : (PricingCategory[category] ?? String(category));
-  }
-  return String(category);
-}
+export { categoryLabel } from '@autoreach/core/util/pricing-category';

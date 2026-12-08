@@ -2,19 +2,19 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { CustomFieldEntity } from '../../../proxy/contacts/custom-field-entity.enum';
-import { CustomFieldService } from '../../../proxy/contacts/custom-field.service';
-import { CustomFieldType } from '../../../proxy/contacts/custom-field-type.enum';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { CustomFieldEntity } from '@autoreach/api/contacts/custom-field-entity.enum';
+import { CustomFieldService } from '@autoreach/api/contacts/custom-field.service';
+import { CustomFieldType } from '@autoreach/api/contacts/custom-field-type.enum';
 import type {
   CreateUpdateCustomFieldDto,
   CustomFieldDefinitionDto,
-} from '../../../proxy/contacts/models';
-import { ArButton, ArChip } from '../../../ui';
-import { ArDialog } from '../../../ui/dialog';
+} from '@autoreach/api/contacts/models';
+import { ArButton, ArChip } from '@autoreach/ui';
+import { ArDialog } from '@autoreach/ui/dialog';
 
 const TYPE: Record<CustomFieldType, string> = {
   [CustomFieldType.Text]: 'Text',

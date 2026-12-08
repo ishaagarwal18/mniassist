@@ -10,10 +10,10 @@ import {
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { EmailChannelService } from '../../../proxy/email/email-channel.service';
-import { ArButton, ArDialog } from '../../../ui';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { EmailChannelService } from '@autoreach/api/email/email-channel.service';
+import { ArButton, ArDialog } from '@autoreach/ui';
 
 /** Escapes text for HTML. */
 function escapeHtml(text: string): string {

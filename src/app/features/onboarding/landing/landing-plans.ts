@@ -1,4 +1,4 @@
-import { count, inr } from '../../../core/util/format';
+import { count, inr } from '@autoreach/core/util/format';
 
 /**
  * The published plan ladder, as the landing page shows it. Figures mirror

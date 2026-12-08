@@ -1,10 +1,10 @@
-import type { ChipTone } from '../../../ui/chip';
+import type { ChipTone } from '@autoreach/ui/chip';
 import {
   DealRegistrationStatus,
   SpaLineDto,
   SpaResaleRule,
   SpaStatus,
-} from '../../../proxy/oem/oem-pricing.service';
+} from '@autoreach/api/oem/oem-pricing.service';
 
 export const SPA_STATUS_TEXT: Record<SpaStatus, string> = {
   [SpaStatus.Requested]: 'Requested',

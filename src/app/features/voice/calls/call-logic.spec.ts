@@ -6,7 +6,7 @@ import {
   VoiceCallDirection,
   VoiceCallMode,
   VoiceCallStatus,
-} from '../../../proxy/voice';
+} from '@autoreach/api/voice';
 import {
   callHeadline,
   displayNumber,

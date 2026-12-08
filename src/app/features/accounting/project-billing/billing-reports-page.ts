@@ -3,14 +3,14 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   BankGuaranteeKind,
   BillingReportDto,
   BillingReportService,
-} from '../../../proxy/project-billing/bank-guarantee.service';
-import { ArBanner, ArCard, ArStatTile } from '../../../ui';
+} from '@autoreach/api/project-billing/bank-guarantee.service';
+import { ArBanner, ArCard, ArStatTile } from '@autoreach/ui';
 import { BG_KIND_TEXT, expiryTone } from './guarantees.logic';
 
 function rupees(paise: number): string {

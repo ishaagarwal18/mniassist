@@ -1,4 +1,4 @@
-import { LeadAdImportStatus } from '../../../proxy/lead-ads/lead-ads.service';
+import { LeadAdImportStatus } from '@autoreach/api/lead-ads/lead-ads.service';
 import { platformLabel, readCallback, statusLabel, statusTone } from './lead-forms.logic';
 
 describe('lead forms logic', () => {

@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { PermissionService } from '@abp/ng.core';
 import { Router, RouterLink } from '@angular/router';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ArTopbar } from '../../../layout/topbar';
-import { AR_DIALOG_INLINE, ArButton } from '../../../ui';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { AR_DIALOG_INLINE, ArButton } from '@autoreach/ui';
 import { ArTicketSettingsDialog } from './ticket-settings-dialog';
 
 @Component({

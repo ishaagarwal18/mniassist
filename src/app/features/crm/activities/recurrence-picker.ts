@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, input, model } from '@angular/core';
 
-import { RecurrenceFrequency, Weekday } from '../../../proxy/activities';
-import { ArDateInput } from '../../../ui/date-input';
-import { ArSelect } from '../../../ui/select';
+import { RecurrenceFrequency, Weekday } from '@autoreach/api/activities';
+import { ArDateInput } from '@autoreach/ui/date-input';
+import { ArSelect } from '@autoreach/ui/select';
 import { DAY_NAMES, NO_REPEAT, RecurrenceDraft, WEEK_ORDER, recurrenceProblem } from './recurrence';
 
 /**

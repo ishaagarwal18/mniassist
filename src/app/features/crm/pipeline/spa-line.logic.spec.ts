@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { QuotePriceSource } from '../../../proxy/pipeline';
-import { SpaMode, SpaOptionDto, SpaResaleRule } from '../../../proxy/oem/oem-pricing.service';
+import { QuotePriceSource } from '@autoreach/api/pipeline';
+import { SpaMode, SpaOptionDto, SpaResaleRule } from '@autoreach/api/oem/oem-pricing.service';
 import { blankRow } from './quote-pricing';
 import { netUnitPaise, spaFindings, spaMargins } from './spa-line.logic';
 

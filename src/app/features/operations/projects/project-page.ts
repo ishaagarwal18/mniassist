@@ -1,14 +1,14 @@
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   PersonAttitude,
   PersonInfluence,
@@ -21,14 +21,14 @@ import {
   ProjectPickListsDto,
   ProjectStage,
   SpecStatus,
-} from '../../../proxy/projects/project.service';
-import { EnquiryService } from '../../../proxy/pipeline/enquiry.service';
+} from '@autoreach/api/projects/project.service';
+import { EnquiryService } from '@autoreach/api/pipeline/enquiry.service';
 import {
   CompetitorBrandDto,
   CompetitorBrandService,
-} from '../../../proxy/projects/competitor-brand.service';
-import { EnquiryStage } from '../../../proxy/pipeline';
-import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '../../../ui';
+} from '@autoreach/api/projects/competitor-brand.service';
+import { EnquiryStage } from '@autoreach/api/pipeline';
+import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '@autoreach/ui';
 import { ArAccountSearch, PickedAccount } from './account-search';
 import {
   ATTITUDE_TEXT,

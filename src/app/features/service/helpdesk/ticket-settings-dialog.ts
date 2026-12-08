@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { TemplateService } from '../../../proxy/messaging/template.service';
-import { TemplateCategory } from '../../../proxy/messaging/template-category.enum';
-import { TemplateStatus } from '../../../proxy/messaging/template-status.enum';
-import { ServiceTicketSettingsDto, TicketPriority } from '../../../proxy/support';
-import { ArButton, ArDialog, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { TemplateCategory } from '@autoreach/api/messaging/template-category.enum';
+import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
+import { ServiceTicketSettingsDto, TicketPriority } from '@autoreach/api/support';
+import { ArButton, ArDialog, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 import { errorMessage } from '../../crm/activities/activity-logic';
 import { PRIORITY_SLA_HOURS } from './ticket-logic';
 import { ServiceTicketGateway } from './ticket-gateway';

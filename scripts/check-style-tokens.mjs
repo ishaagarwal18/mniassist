@@ -9,7 +9,8 @@ import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = fileURLToPath(new URL('../src/app', import.meta.url));
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
+const SCAN = ['src/app', 'libs'].map((d) => join(ROOT, d));
 // Widths the breakpoint mixins replace: use bp.phone / small / tablet / wide instead.
 const COVERED_MAX = new Set([
   480, 520, 560, 600, 640, 720, 760, 767, 768, 800, 860, 880, 900, 960, 980, 1024, 1100, 1120, 1199,
@@ -29,7 +30,7 @@ function* files(dir) {
 }
 
 const problems = [];
-for (const file of files(ROOT)) {
+for (const file of SCAN.flatMap((d) => [...files(d)])) {
   readFileSync(file, 'utf8')
     .split('\n')
     .forEach((line, i) => {

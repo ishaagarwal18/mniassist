@@ -1,11 +1,11 @@
-import { DeliveryChallanDto } from '../../../proxy/sales/delivery-challan.models';
+import { DeliveryChallanDto } from '@autoreach/api/sales/delivery-challan.models';
 import {
   DeliveryChallanStatus,
   SalesInvoiceStatus,
   SalesOrderStatus,
-} from '../../../proxy/sales/sales-enums';
-import { SalesInvoiceDto } from '../../../proxy/sales/sales-invoice.models';
-import { SalesOrderDto, SalesOrderLineDto } from '../../../proxy/sales/sales-order.models';
+} from '@autoreach/api/sales/sales-enums';
+import { SalesInvoiceDto } from '@autoreach/api/sales/sales-invoice.models';
+import { SalesOrderDto, SalesOrderLineDto } from '@autoreach/api/sales/sales-order.models';
 import { challanChain, invoiceChain, orderChain } from './sales-chain.logic';
 
 const line = (dispatched: number, invoiced: number, qty = 10) =>

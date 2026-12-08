@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { Location } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { readApiError } from '../../../core/util/api-error';
-import { WorkspaceMemberService } from '../../../proxy/identity/workspace-member.service';
-import { ArButton, ArPasswordField } from '../../../ui';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { WorkspaceMemberService } from '@autoreach/api/identity/workspace-member.service';
+import { ArButton, ArPasswordField } from '@autoreach/ui';
 
 type State = 'ready' | 'invalid' | 'done';
 

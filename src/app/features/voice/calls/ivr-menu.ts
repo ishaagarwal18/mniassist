@@ -3,7 +3,7 @@ import type {
   WhatsAppIvrOptionDto,
   WhatsAppIvrOptionInput,
   WhatsAppIvrOptionKind,
-} from '../../../proxy/messaging/whats-app-call.service';
+} from '@autoreach/api/messaging/whats-app-call.service';
 
 /**
  * The call menu as the dialog edits it: a tree of options, each a key, a label and what pressing it does (ring a team, open a

@@ -1,4 +1,4 @@
-import type { ChipTone } from '../../../../ui/chip';
+import type { ChipTone } from '@autoreach/ui/chip';
 import {
   BoqConfidence,
   BoqImportDto,
@@ -7,7 +7,7 @@ import {
   BoqLineDecision,
   BoqMatchKind,
   BoqSheetMapDto,
-} from '../../../../proxy/pipeline/boq-import.service';
+} from '@autoreach/api/pipeline/boq-import.service';
 
 /** Files one import takes, as the API enforces. */
 export const MAX_FILES = 12;

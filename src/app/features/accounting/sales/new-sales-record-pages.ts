@@ -1,17 +1,17 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
-import { PickerOption } from '../../../core/services/pipeline.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { CockpitOriginService } from '../../../layout/cockpit-origin.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { DeliveryChallanDto } from '../../../proxy/sales/delivery-challan.models';
-import { SalesInvoiceDto } from '../../../proxy/sales/sales-invoice.models';
-import { DeliveryChallanStatus, SalesOrderStatus } from '../../../proxy/sales/sales-enums';
-import { DeliveryChallanService } from '../../../proxy/sales/delivery-challan.service';
-import { SalesOrderDto } from '../../../proxy/sales/sales-order.models';
-import { SalesOrderService } from '../../../proxy/sales/sales-order.service';
-import { AR_DIALOG_INLINE, ArState } from '../../../ui';
+import { PickerOption } from '@autoreach/core/services/pipeline.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { DeliveryChallanDto } from '@autoreach/api/sales/delivery-challan.models';
+import { SalesInvoiceDto } from '@autoreach/api/sales/sales-invoice.models';
+import { DeliveryChallanStatus, SalesOrderStatus } from '@autoreach/api/sales/sales-enums';
+import { DeliveryChallanService } from '@autoreach/api/sales/delivery-challan.service';
+import { SalesOrderDto } from '@autoreach/api/sales/sales-order.models';
+import { SalesOrderService } from '@autoreach/api/sales/sales-order.service';
+import { AR_DIALOG_INLINE, ArState } from '@autoreach/ui';
 import { ArNewDeliveryChallan } from './challans/new-delivery-challan';
 import { ArNewSalesInvoice } from './invoices/new-sales-invoice';
 import { ArNewSalesOrder } from './orders/new-sales-order';

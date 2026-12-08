@@ -5,17 +5,17 @@ import { RouterLink } from '@angular/router';
 import { ArInvoiceSpaPanel } from '../../../crm/oem/invoice-spa-panel';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 
-import { inr } from '../../../../core/util/format';
-import { ArTopbar } from '../../../../layout/topbar';
-import { SalesExportFormat, SalesInvoiceStatus } from '../../../../proxy/sales/sales-enums';
-import { SalesInvoiceDto } from '../../../../proxy/sales/sales-invoice.models';
-import { SalesInvoiceService } from '../../../../proxy/sales/sales-invoice.service';
-import { ArButton, ArChip, ArIcon } from '../../../../ui';
+import { inr } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { SalesExportFormat, SalesInvoiceStatus } from '@autoreach/api/sales/sales-enums';
+import { SalesInvoiceDto } from '@autoreach/api/sales/sales-invoice.models';
+import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
+import { ArButton, ArChip, ArIcon } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 import { SALES_RECORD_STYLES, SalesRecordPage } from '../sales-record-page';
 import { PermissionService } from '@abp/ng.core';
-import { grantedPolicy } from '../../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import {
   SALES_PAYMENT_MODES,
   SalesPaymentForm,

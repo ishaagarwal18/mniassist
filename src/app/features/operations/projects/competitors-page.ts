@@ -2,16 +2,16 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   CompetitorBrandDto,
   CompetitorBrandService,
   ProjectSettingsDto,
-} from '../../../proxy/projects/competitor-brand.service';
-import { ArBanner, ArButton, ArCard, ArChip } from '../../../ui';
+} from '@autoreach/api/projects/competitor-brand.service';
+import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
 
 /** "a; b , c" → ["a", "b", "c"]. */
 function list(text: string): string[] {

@@ -19,12 +19,12 @@ import {
   ScheduledReportDto,
   ScheduledReportKind,
   ScheduledReportService,
-} from '../../../proxy/analytics';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArDialog, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
+} from '@autoreach/api/analytics';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 
 const KINDS = [
   { value: ScheduledReportKind.ExecutiveSummary, label: 'Executive summary' },

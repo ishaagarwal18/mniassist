@@ -10,28 +10,28 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../../core/auth/permission';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { inr } from '../../../../core/util/format';
-import { ArTopbar } from '../../../../layout/topbar';
-import { QuotationDto, QuotationService, QuotationState } from '../../../../proxy/pipeline';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { inr } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { QuotationDto, QuotationService, QuotationState } from '@autoreach/api/pipeline';
 import type {
   NegotiationOfferDto,
   NegotiationPolicyDto,
   NegotiationSessionDto,
   ProcessChatNegotiationResultDto,
   SimulateNegotiationResultDto,
-} from '../../../../proxy/pipeline/negotiation-agent.models';
-import { NegotiationAgentService } from '../../../../proxy/pipeline/negotiation-agent.service';
+} from '@autoreach/api/pipeline/negotiation-agent.models';
+import { NegotiationAgentService } from '@autoreach/api/pipeline/negotiation-agent.service';
 import {
   CustomerPersona,
   NegotiationAction,
   NegotiationSessionStatus,
   NegotiationStrategy,
   OfferSender,
-} from '../../../../proxy/pipeline/negotiation-enums';
-import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArIcon } from '../../../../ui';
+} from '@autoreach/api/pipeline/negotiation-enums';
+import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArIcon } from '@autoreach/ui';
 import {
   ACTION_LABEL,
   PERSONAS,

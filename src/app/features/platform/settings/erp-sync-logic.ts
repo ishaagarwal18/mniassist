@@ -1,5 +1,5 @@
-import { IntegrationKind } from '../../../proxy/integrations/integration-kind.enum';
-import { ErpSyncRunResultDto } from '../../../proxy/integrations/erp-sync.service';
+import { IntegrationKind } from '@autoreach/api/integrations/integration-kind.enum';
+import { ErpSyncRunResultDto } from '@autoreach/api/integrations/erp-sync.service';
 
 /** What a Tally or SAP Business One connection syncs, and the ERP-side names it posts under. */
 export interface ErpForm {

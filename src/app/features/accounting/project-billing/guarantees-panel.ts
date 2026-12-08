@@ -3,18 +3,18 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
 import {
   BankGuaranteeDto,
   BankGuaranteeKind,
   BankGuaranteeReturnCondition,
   BankGuaranteeService,
   BankGuaranteeStatus,
-} from '../../../proxy/project-billing/bank-guarantee.service';
-import { ArButton, ArChip } from '../../../ui';
+} from '@autoreach/api/project-billing/bank-guarantee.service';
+import { ArButton, ArChip } from '@autoreach/ui';
 import {
   BG_KIND_TEXT,
   BG_RETURN_TEXT,

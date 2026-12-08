@@ -1,5 +1,5 @@
-import { GrnStatus, QcInspectionStatus } from '../../../../proxy/purchasing';
-import type { ChipTone } from '../../../../ui';
+import { GrnStatus, QcInspectionStatus } from '@autoreach/api/purchasing';
+import type { ChipTone } from '@autoreach/ui';
 
 /** How a goods receipt's status and QC result read, and their chip colours. */
 export function grnStatusChip(status: GrnStatus): { label: string; tone: ChipTone } {

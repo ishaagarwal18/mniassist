@@ -1,9 +1,9 @@
 import { inject } from '@angular/core';
 import { Route, Router, Routes } from '@angular/router';
-import { HostBrandStore } from './core/services/host-brand.store';
-import { environment } from '../environments/environment';
-import { appAuthGuard } from './core/auth/auth.guard';
-import { navAccessGuard } from './core/auth/nav-access.guard';
+import { HostBrandStore } from '@autoreach/core/services/host-brand.store';
+import { environment } from '@env/environment';
+import { appAuthGuard } from '@autoreach/core/auth/auth.guard';
+import { navAccessGuard } from '@autoreach/layout/nav-access.guard';
 import { platformRoutes } from './features/platform/platform.routes';
 import { communicationRoutes } from './features/communication/communication.routes';
 import { billingRoutes } from './features/billing/billing.routes';
@@ -222,7 +222,7 @@ export const routes: Routes = [
     path: '',
     // Lazy like every screen: the shell brings the sidebar, call bars and SignalR,
     // which a visitor to the public pages (landing, sign-in, pay links) never needs.
-    loadComponent: () => import('./layout/app-shell').then((m) => m.ArAppShell),
+    loadComponent: () => import('@autoreach/layout/app-shell').then((m) => m.ArAppShell),
     canActivate: [appAuthGuard],
     canActivateChild: [appAuthGuard, navAccessGuard],
     children: [

@@ -1,4 +1,4 @@
-import { QuotePriceSource } from '../../../proxy/pipeline';
+import { QuotePriceSource } from '@autoreach/api/pipeline';
 import {
   QuoteRow,
   belowListPaise,

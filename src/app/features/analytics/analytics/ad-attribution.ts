@@ -3,27 +3,27 @@ import { Location } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
-import { callbackParams } from '../../../core/auth/third-party-callback';
+import { callbackParams } from '@autoreach/core/auth/third-party-callback';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom, map } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { isPlanRefusal } from '../../../core/http/api-feedback';
-import { ChannelService } from '../../../core/services/channel.service';
-import { ReportPeriodStore, changeOf } from '../../../core/services/report-period.store';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { count, inr } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
-import { AdAttributionDto, AnalyticsService } from '../../../proxy/analytics';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { isPlanRefusal } from '@autoreach/core/http/api-feedback';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { ReportPeriodStore, changeOf } from '@autoreach/core/services/report-period.store';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { count, inr } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { AdAttributionDto, AnalyticsService } from '@autoreach/api/analytics';
 import {
   MetaAdsService,
   type MetaAdAccountChoiceDto,
   type MetaAdAccountDto,
-} from '../../../proxy/meta-ads/meta-ads.service';
-import { ArBanner, ArButton, ArCard, ArDialog, ArStatTile, StatTone } from '../../../ui';
-import { ArGrid } from '../../../ui/grid';
-import { ArPeriodPicker } from '../../../ui/period-picker';
+} from '@autoreach/api/meta-ads/meta-ads.service';
+import { ArBanner, ArButton, ArCard, ArDialog, ArStatTile, StatTone } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ArPeriodPicker } from '@autoreach/ui/period-picker';
 import { readCallback } from '../../communication/channels/lead-forms.logic';
 import { accountWarning, money, rememberAdsState, takeAdsState } from './ad-spend.logic';
 

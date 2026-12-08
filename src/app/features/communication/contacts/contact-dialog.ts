@@ -12,17 +12,17 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { AccountStore, CustomerAccount } from '../../../core/services/account.store';
-import { ContactService } from '../../../core/services/contact.service';
-import { BusinessCardService, DecisionRole } from '../../../proxy/contacts';
-import type { ContactDto, CreateUpdateContactDto } from '../../../proxy/contacts/models';
-import { ArButton } from '../../../ui/button';
-import { ArDialog } from '../../../ui/dialog';
-import { ArIcon } from '../../../ui/icon';
+import { AccountStore, CustomerAccount } from '@autoreach/core/services/account.store';
+import { ContactService } from '@autoreach/core/services/contact.service';
+import { BusinessCardService, DecisionRole } from '@autoreach/api/contacts';
+import type { ContactDto, CreateUpdateContactDto } from '@autoreach/api/contacts/models';
+import { ArButton } from '@autoreach/ui/button';
+import { ArDialog } from '@autoreach/ui/dialog';
+import { ArIcon } from '@autoreach/ui/icon';
 import { parseVCards } from './vcard';
-import { shrinkImage } from '../../../core/util/image';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
+import { shrinkImage } from '@autoreach/core/util/image';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
 
 export interface ContactFormData {
   waId: string;

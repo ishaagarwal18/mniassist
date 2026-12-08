@@ -9,10 +9,10 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
-import { ArTopbar } from '../../../layout/topbar';
-import { PlatformAdminService } from '../../../proxy/administration';
-import { ArButton } from '../../../ui/button';
-import { ArDialog } from '../../../ui/dialog';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { PlatformAdminService } from '@autoreach/api/administration';
+import { ArButton } from '@autoreach/ui/button';
+import { ArDialog } from '@autoreach/ui/dialog';
 
 export interface AvailablePhoneNumber {
   phoneNumber: string;

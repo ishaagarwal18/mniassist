@@ -9,29 +9,29 @@ import {
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { TwoFactorRequiredError } from '../../../core/auth/two-factor';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { TwoFactorRequiredError } from '@autoreach/core/auth/two-factor';
 import {
   EmailConfirmationRequiredError,
   PasswordChangeRequiredError,
-} from '../../../core/auth/sign-in-challenge';
-import { AccountRecoveryService } from '../../../proxy/identity/account-recovery.service';
-import { BrandingService } from '../../../proxy/branding';
+} from '@autoreach/core/auth/sign-in-challenge';
+import { AccountRecoveryService } from '@autoreach/api/identity/account-recovery.service';
+import { BrandingService } from '@autoreach/api/branding';
 import {
   ExternalLoginService,
   type ExternalLoginProviderDto,
-} from '../../../proxy/identity/external-login.service';
-import { beginExternalLogin, beginSsoLogin } from '../../../core/auth/external-login';
-import { SsoService } from '../../../proxy/controllers/sso.service';
-import type { SsoDiscoveryDto } from '../../../proxy/identity/models';
-import { ArButton, ArIcon, ArPasswordField } from '../../../ui';
-import { ArThemeToggle } from '../../../layout/theme-toggle';
-import { ArLanguageSwitch } from '../../../layout/language-switch';
-import { LanguageService } from '../../../core/i18n/language.service';
+} from '@autoreach/api/identity/external-login.service';
+import { beginExternalLogin, beginSsoLogin } from '@autoreach/core/auth/external-login';
+import { SsoService } from '@autoreach/api/controllers/sso.service';
+import type { SsoDiscoveryDto } from '@autoreach/api/identity/models';
+import { ArButton, ArIcon, ArPasswordField } from '@autoreach/ui';
+import { ArThemeToggle } from '@autoreach/layout/theme-toggle';
+import { ArLanguageSwitch } from '@autoreach/layout/language-switch';
+import { LanguageService } from '@autoreach/core/i18n/language.service';
 import { ArAuthShowcase } from './auth-showcase';
-import { ArBrand } from '../../../layout/brand';
-import { HostBrandStore } from '../../../core/services/host-brand.store';
-import { workspaceSlug } from '../../../core/util/workspace-slug';
+import { ArBrand } from '@autoreach/layout/brand';
+import { HostBrandStore } from '@autoreach/core/services/host-brand.store';
+import { workspaceSlug } from '@autoreach/core/util/workspace-slug';
 
 /** An address worth asking the server about SSO for; usernames and phone numbers are not. */
 export function looksLikeEmail(value: string): boolean {
@@ -44,7 +44,16 @@ export function looksLikeEmail(value: string): boolean {
  */
 @Component({
   selector: 'ar-login',
-  imports: [ArButton, ArIcon, ArPasswordField, RouterLink, ArThemeToggle, ArLanguageSwitch, ArAuthShowcase, ArBrand],
+  imports: [
+    ArButton,
+    ArIcon,
+    ArPasswordField,
+    RouterLink,
+    ArThemeToggle,
+    ArLanguageSwitch,
+    ArAuthShowcase,
+    ArBrand,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-auth-showcase class="lg__show" />

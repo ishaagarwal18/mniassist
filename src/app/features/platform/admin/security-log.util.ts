@@ -1,4 +1,4 @@
-import type { ChipTone } from '../../../ui';
+import type { ChipTone } from '@autoreach/ui';
 
 /** What ABP's sign-in and AutoReach's own security changes record, in words. */
 export const SECURITY_ACTIONS: readonly { value: string; label: string; tone: ChipTone }[] = [

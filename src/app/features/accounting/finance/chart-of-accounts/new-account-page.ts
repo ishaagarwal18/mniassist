@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { ArTopbar } from '../../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   AccountCategory,
   AccountSubCategory,
   BalanceNature,
   ChartOfAccountService,
   CreateChartOfAccountDto,
-} from '../../../../proxy/finance';
-import { ArButton, ArCard } from '../../../../ui';
+} from '@autoreach/api/finance';
+import { ArButton, ArCard } from '@autoreach/ui';
 
 /**
  * Add a new General Ledger account to the Chart of Accounts.

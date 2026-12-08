@@ -12,31 +12,31 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ChannelService } from '../../../core/services/channel.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { CockpitOriginService } from '../../../layout/cockpit-origin.service';
-import { pathOf } from '../../../layout/cockpit-origin.logic';
-import { ArTopbar } from '../../../layout/topbar';
-import { ContactService } from '../../../proxy/contacts/contact.service';
-import { CustomerAccountService } from '../../../proxy/contacts/customer-account.service';
-import { TemplateStatus } from '../../../proxy/messaging/template-status.enum';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { pathOf } from '@autoreach/layout/cockpit-origin.logic';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ContactService } from '@autoreach/api/contacts/contact.service';
+import { CustomerAccountService } from '@autoreach/api/contacts/customer-account.service';
+import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
 import { withoutAuthentication } from '../templates/template-pickable';
-import { TemplateService } from '../../../proxy/messaging/template.service';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
 import {
   CustomerCommunicationService,
   CustomerDocumentInput,
-} from '../../../proxy/sales/customer-communication.service';
-import { DeliveryChallanService } from '../../../proxy/sales/delivery-challan.service';
-import { SalesInvoiceService } from '../../../proxy/sales/sales-invoice.service';
-import { SalesOrderService } from '../../../proxy/sales/sales-order.service';
-import { SmsChannelService, SmsTemplateStatus } from '../../../proxy/sms/sms-channel.service';
-import { ArAvatar } from '../../../ui/avatar';
-import { ArButton } from '../../../ui/button';
-import { ArIcon } from '../../../ui/icon';
-import { ArState } from '../../../ui/state';
-import { withPlus } from '../../../core/util/format';
+} from '@autoreach/api/sales/customer-communication.service';
+import { DeliveryChallanService } from '@autoreach/api/sales/delivery-challan.service';
+import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
+import { SalesOrderService } from '@autoreach/api/sales/sales-order.service';
+import { SmsChannelService, SmsTemplateStatus } from '@autoreach/api/sms/sms-channel.service';
+import { ArAvatar } from '@autoreach/ui/avatar';
+import { ArButton } from '@autoreach/ui/button';
+import { ArIcon } from '@autoreach/ui/icon';
+import { ArState } from '@autoreach/ui/state';
+import { withPlus } from '@autoreach/core/util/format';
 
 /** One of the customer's sales documents, as the picker shows it. */
 type DocumentChoice = CustomerDocumentInput & {

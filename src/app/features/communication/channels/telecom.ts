@@ -11,18 +11,18 @@ import {
   SimBindingStatus,
   TelecomEntityClassification,
   TelecomKycStatus,
-} from '../../../proxy/channels';
+} from '@autoreach/api/channels';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { TelecomStore } from '../../../core/services/telecom.store';
-import { TelecomService } from '../../../proxy/channels/telecom.service';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { TelecomStore } from '@autoreach/core/services/telecom.store';
+import { TelecomService } from '@autoreach/api/channels/telecom.service';
 import { firstValueFrom } from 'rxjs';
-import { TenantDto, TenantService } from '../../../proxy/tenant-management';
-import { ToastService } from '../../../core/ui/toast.service';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArChip, ArDialog, ArIcon } from '../../../ui';
-import { readApiError } from '../../../core/util/api-error';
+import { TenantDto, TenantService } from '@autoreach/api/tenant-management';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArChip, ArDialog, ArIcon } from '@autoreach/ui';
+import { readApiError } from '@autoreach/core/util/api-error';
 import {
   STANDING_TEXT,
   auditStanding,

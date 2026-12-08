@@ -4,7 +4,7 @@ import {
   EscalationAppliesTo,
   EscalationCondition,
   EscalationStepDto,
-} from '../../../proxy/support/escalation.service';
+} from '@autoreach/api/support/escalation.service';
 
 export const APPLIES_TO_TEXT: Record<EscalationAppliesTo, string> = {
   [EscalationAppliesTo.All]: 'Every breakdown',

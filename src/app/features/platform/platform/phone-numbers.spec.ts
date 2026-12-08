@@ -2,10 +2,10 @@ import { Component, input, output } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ArTopbar } from '../../../layout/topbar';
-import { PlatformAdminService } from '../../../proxy/administration';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { PlatformAdminService } from '@autoreach/api/administration';
 import { ArPhoneNumbers, PhoneNumberPurchaseService } from './phone-numbers';
-import { ArDialog } from '../../../ui/dialog';
+import { ArDialog } from '@autoreach/ui/dialog';
 
 /** The rent confirmation is an ArDialog; this renders its content inline, as the other dialog specs do. */
 @Component({ selector: 'ar-dialog', template: '<ng-content />' })

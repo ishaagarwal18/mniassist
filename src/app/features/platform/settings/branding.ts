@@ -1,4 +1,4 @@
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
@@ -9,9 +9,9 @@ import {
   signal,
 } from '@angular/core';
 
-import { BrandingStore } from '../../../core/services/branding.store';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArBanner } from '../../../ui';
+import { BrandingStore } from '@autoreach/core/services/branding.store';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArBanner } from '@autoreach/ui';
 
 const DEFAULT_PRIMARY = '#1769FF'; // --ar-blue-500
 const DEFAULT_ACCENT = '#1769FF'; // --ar-blue-500, the sidebar's active marker

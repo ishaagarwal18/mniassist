@@ -9,9 +9,9 @@ import {
   signal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ArBanner } from '../../../ui/banner';
-import { ArButton } from '../../../ui/button';
-import { ArCard } from '../../../ui/card';
+import { ArBanner } from '@autoreach/ui/banner';
+import { ArButton } from '@autoreach/ui/button';
+import { ArCard } from '@autoreach/ui/card';
 
 export interface GoogleCalendarStatus {
   available: boolean;

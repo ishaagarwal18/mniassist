@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { readApiError } from '../../../core/util/api-error';
-import { ToastService } from '../../../core/ui/toast.service';
-import { inr } from '../../../core/util/format';
-import { HostWalletService, WalletCreditKind } from '../../../proxy/billing/host-wallet.service';
-import { ArButton, ArDialog } from '../../../ui';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { inr } from '@autoreach/core/util/format';
+import { HostWalletService, WalletCreditKind } from '@autoreach/api/billing/host-wallet.service';
+import { ArButton, ArDialog } from '@autoreach/ui';
 
 /**
  * Platform › Workspaces: add money to a workspace's wallet by hand. A payment received outside the gateways (bank transfer, UPI,

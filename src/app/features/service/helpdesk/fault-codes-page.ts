@@ -3,11 +3,11 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   FaultCheckRole,
   FaultCodeDto,
@@ -20,8 +20,8 @@ import {
   FaultExtractionState,
   FaultSeverity,
   SaveFaultCodeInput,
-} from '../../../proxy/support/fault-code.service';
-import { ArBanner, ArButton, ArCard, ArChip } from '../../../ui';
+} from '@autoreach/api/support/fault-code.service';
+import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
 import { savePdf } from '../../crm/pipeline/machine/machine-qr.logic';
 import {
   CSV_TEMPLATE,

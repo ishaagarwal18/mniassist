@@ -1,4 +1,4 @@
-import { InventoryService, StockLocationDto } from '../../../../proxy/inventory/inventory.service';
+import { InventoryService, StockLocationDto } from '@autoreach/api/inventory/inventory.service';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -11,20 +11,20 @@ import {
   untracked,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { PickerOption } from '../../../../core/services/pipeline.service';
-import type { ProductDto } from '../../../../proxy/library/product.service';
+import { PickerOption } from '@autoreach/core/services/pipeline.service';
+import type { ProductDto } from '@autoreach/api/library/product.service';
 import {
   CreateDeliveryChallanDto,
   DeliveryChallanDto,
-} from '../../../../proxy/sales/delivery-challan.models';
-import { DeliveryChallanService } from '../../../../proxy/sales/delivery-challan.service';
-import type { SalesOrderDto } from '../../../../proxy/sales/sales-order.models';
-import { SalesOrderService } from '../../../../proxy/sales/sales-order.service';
-import { DeliveryChallanType } from '../../../../proxy/sales/sales-enums';
-import { ArButton } from '../../../../ui';
-import { ArIcon } from '../../../../ui/icon';
-import { ArDateInput } from '../../../../ui/date-input';
-import { ArSelect } from '../../../../ui/select';
+} from '@autoreach/api/sales/delivery-challan.models';
+import { DeliveryChallanService } from '@autoreach/api/sales/delivery-challan.service';
+import type { SalesOrderDto } from '@autoreach/api/sales/sales-order.models';
+import { SalesOrderService } from '@autoreach/api/sales/sales-order.service';
+import { DeliveryChallanType } from '@autoreach/api/sales/sales-enums';
+import { ArButton } from '@autoreach/ui';
+import { ArIcon } from '@autoreach/ui/icon';
+import { ArDateInput } from '@autoreach/ui/date-input';
+import { ArSelect } from '@autoreach/ui/select';
 import { errorMessage } from '../../../crm/activities/activity-logic';
 import { ArCatalogueItem, CatalogueSearch } from '../catalogue-item';
 import { ArSalesCustomer, SalesCustomerChoice } from '../sales-customer';
@@ -41,8 +41,8 @@ import {
   toChallanLines,
   unitsFor,
 } from './new-delivery-challan.logic';
-import { withOptionNames } from '../../../../core/pick-lists/option-names';
-import { PickListStore } from '../../../../core/pick-lists/pick-list.store';
+import { withOptionNames } from '@autoreach/core/pick-lists/option-names';
+import { PickListStore } from '@autoreach/core/pick-lists/pick-list.store';
 
 /** Why goods move on a challan — the GST reasons a challan is used instead of an invoice. */
 export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [

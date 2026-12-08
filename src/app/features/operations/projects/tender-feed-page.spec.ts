@@ -1,4 +1,4 @@
-import { TenderAlertStatus } from '../../../proxy/projects/tender-feed.service';
+import { TenderAlertStatus } from '@autoreach/api/projects/tender-feed.service';
 import { alertFilter, daysToClose } from './tender-feed-page';
 
 describe('tender feed', () => {

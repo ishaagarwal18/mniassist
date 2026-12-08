@@ -1,6 +1,6 @@
 import { PermissionService } from '@abp/ng.core';
-import { grantedPolicy } from '../../../../core/auth/permission';
-import { ConfirmService } from '../../../../core/ui/confirm.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { CommonModule, DatePipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -10,17 +10,17 @@ import {
   RecordClickEventArgs,
   RowSelectEventArgs,
 } from '@syncfusion/ej2-angular-grids';
-import { ArTopbar } from '../../../../layout/topbar';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   AmcContractDto,
   AmcContractService,
   AmcContractType,
   AmcStatus,
-} from '../../../../proxy/field-service';
-import { ArBanner, ArButton, ArChip, ChipTone } from '../../../../ui';
-import { readApiError } from '../../../../core/util/api-error';
-import { ArGrid } from '../../../../ui/grid';
-import { initialSearch } from '../../../../core/util/customer-scope';
+} from '@autoreach/api/field-service';
+import { ArBanner, ArButton, ArChip, ChipTone } from '@autoreach/ui';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArGrid } from '@autoreach/ui/grid';
+import { initialSearch } from '@autoreach/core/util/customer-scope';
 
 @Component({
   selector: 'app-amc-contracts',

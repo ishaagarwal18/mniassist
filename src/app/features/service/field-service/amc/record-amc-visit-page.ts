@@ -1,12 +1,12 @@
-import { readApiError } from '../../../../core/util/api-error';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { ArTopbar } from '../../../../layout/topbar';
-import { AmcContractService, CompleteAmcVisitDto } from '../../../../proxy/field-service';
-import { ArButton, ArCard } from '../../../../ui';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { AmcContractService, CompleteAmcVisitDto } from '@autoreach/api/field-service';
+import { ArButton, ArCard } from '@autoreach/ui';
 
 @Component({
   selector: 'ar-record-amc-visit-page',

@@ -2,10 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { FlowFieldType, FlowService } from '../../../proxy/flows';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+import { FlowFieldType, FlowService } from '@autoreach/api/flows';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 
 interface FieldRow {
   name: string;

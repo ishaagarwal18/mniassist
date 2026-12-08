@@ -1,5 +1,5 @@
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { PermissionService } from '@abp/ng.core';
 import { NgTemplateOutlet } from '@angular/common';
 import {
@@ -13,22 +13,22 @@ import {
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { SegmentStore } from '../../../core/services/segment.store';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { SegmentStore } from '@autoreach/core/services/segment.store';
 import {
   SavedSegment,
   SegmentClause,
   SegmentField,
   SegmentGroup,
   isGroup,
-} from '../../../core/models/segment.model';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArChip, ArDialog } from '../../../ui';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+} from '@autoreach/core/models/segment.model';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ArContactImport } from './contact-import-dialog';
 import { ArContactPicker } from '../../crm/pipeline/contact-picker';
-import { PickerOption } from '../../../core/services/pipeline.service';
-import { ArSelect } from '../../../ui/select';
+import { PickerOption } from '@autoreach/core/services/pipeline.service';
+import { ArSelect } from '@autoreach/ui/select';
 
 /**
  * The audience builder.

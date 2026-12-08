@@ -1,4 +1,4 @@
-import { RecurrenceKind } from '../../../proxy/campaigns/recurrence-kind.enum';
+import { RecurrenceKind } from '@autoreach/api/campaigns/recurrence-kind.enum';
 import { defaultScheduleDraft, scheduleProblem, toScheduleInput } from './campaign-schedule.logic';
 
 describe('campaign schedule', () => {

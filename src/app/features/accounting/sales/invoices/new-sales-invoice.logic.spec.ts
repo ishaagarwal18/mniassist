@@ -1,4 +1,4 @@
-import type { ProductDto } from '../../../../proxy/library/product.service';
+import type { ProductDto } from '@autoreach/api/library/product.service';
 import {
   blankInvoiceLine,
   editInvoiceLine,

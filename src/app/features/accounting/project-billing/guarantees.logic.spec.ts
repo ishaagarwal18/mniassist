@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   BankGuaranteeKind,
   BankGuaranteeReturnCondition,
-} from '../../../proxy/project-billing/bank-guarantee.service';
+} from '@autoreach/api/project-billing/bank-guarantee.service';
 import { defaultReturn, expiryTone } from './guarantees.logic';
 
 describe('bank guarantee logic', () => {

@@ -1,4 +1,4 @@
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
@@ -12,9 +12,9 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
 import {
   AdvanceAdjustMode,
   BillingMilestoneDto,
@@ -24,13 +24,13 @@ import {
   BillingPlanTemplateDto,
   BillingTrigger,
   RetentionBase,
-} from '../../../proxy/project-billing/billing-plan.service';
+} from '@autoreach/api/project-billing/billing-plan.service';
 import {
   AdvanceReceiptService,
   AdvanceSummaryDto,
   RetentionReleaseCondition,
-} from '../../../proxy/project-billing/retention.service';
-import { ArButton, ArChip } from '../../../ui';
+} from '@autoreach/api/project-billing/retention.service';
+import { ArButton, ArChip } from '@autoreach/ui';
 import {
   MilestoneRow,
   STATUS_TEXT,

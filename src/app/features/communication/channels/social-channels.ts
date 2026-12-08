@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { DatePipe, Location } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { convertToParamMap } from '@angular/router';
-import { callbackParams } from '../../../core/auth/third-party-callback';
+import { callbackParams } from '@autoreach/core/auth/third-party-callback';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   InstagramChannelDto,
   InstagramChannelService,
@@ -15,9 +15,9 @@ import {
   MessengerChannelDto,
   MessengerChannelService,
   SocialChannelState,
-} from '../../../proxy/social/social-channels.service';
-import { ArButton, ArChip } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/social/social-channels.service';
+import { ArButton, ArChip } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 
 type Kind = 'messenger' | 'instagram';
 

@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { PickerOption } from '../../../../core/services/pipeline.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { ArTopbar } from '../../../../layout/topbar';
-import { BoqImportService } from '../../../../proxy/pipeline/boq-import.service';
-import { ArBanner, ArButton } from '../../../../ui';
+import { PickerOption } from '@autoreach/core/services/pipeline.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { BoqImportService } from '@autoreach/api/pipeline/boq-import.service';
+import { ArBanner, ArButton } from '@autoreach/ui';
 import { ArContactPicker } from '../contact-picker';
 import { ACCEPT, MAX_FILES, isReadable, maxBytes, size } from './boq-import.logic';
 

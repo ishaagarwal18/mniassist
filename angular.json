@@ -177,6 +177,7 @@
           "builder": "@angular/build:unit-test",
           "options": {
             "tsConfig": "tsconfig.spec.json",
+            "include": ["**/*.spec.ts", "../libs/**/*.spec.ts"],
             "buildTarget": "::development",
             "runner": "vitest",
             "runnerConfig": "vitest.config.ts"

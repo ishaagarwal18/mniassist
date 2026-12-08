@@ -3,7 +3,7 @@ import type {
   FieldDayDto,
   FieldJobDto,
   FieldVisitDto,
-} from '../../../proxy/support/field-service.service';
+} from '@autoreach/api/support/field-service.service';
 
 /** One thing the phone still has to tell the server, in the order it happened. */
 export type FieldOp =

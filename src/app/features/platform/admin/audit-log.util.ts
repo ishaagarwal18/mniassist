@@ -1,5 +1,5 @@
-import type { ChipTone } from '../../../ui';
-import { EntityChangeType } from '../../../proxy/auditing/entity-change-type.enum';
+import type { ChipTone } from '@autoreach/ui';
+import { EntityChangeType } from '@autoreach/api/auditing/entity-change-type.enum';
 
 /** How far back the audit screen looks. A log is read by "what happened lately", not by month. */
 export type AuditWindow = '24h' | '7d' | '30d' | '90d';

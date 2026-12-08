@@ -3,16 +3,16 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArTopbar } from '../../../layout/topbar';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   ConsumableRuleDto,
   SaveConsumableRuleInput,
   SparesService,
-} from '../../../proxy/pipeline/spares.service';
-import { ArBanner, ArButton, ArCard, ArChip } from '../../../ui';
-import { readApiError } from '../../../core/util/api-error';
+} from '@autoreach/api/pipeline/spares.service';
+import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
+import { readApiError } from '@autoreach/core/util/api-error';
 
 @Component({
   selector: 'ar-spares-rules-page',

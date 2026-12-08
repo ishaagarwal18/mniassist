@@ -1,4 +1,4 @@
-import { RecurrenceFrequency } from '../../../proxy/activities';
+import { RecurrenceFrequency } from '@autoreach/api/activities';
 import {
   NO_REPEAT,
   RecurrenceDraft,

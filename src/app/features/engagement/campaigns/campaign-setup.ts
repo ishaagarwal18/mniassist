@@ -9,16 +9,16 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
-import { CampaignService } from '../../../proxy/campaigns/campaign.service';
-import { CampaignDto } from '../../../proxy/campaigns/models';
-import { SegmentService } from '../../../proxy/contacts/segment.service';
-import { SegmentDto } from '../../../proxy/contacts/models';
-import { TemplateService } from '../../../proxy/messaging/template.service';
-import { ArButton } from '../../../ui/button';
-import { readApiError } from '../../../core/util/api-error';
-import { ChannelKind } from '../../../proxy/channels/channel-kind.enum';
-import { SmsChannelService } from '../../../proxy/sms/sms-channel.service';
-import { ArState } from '../../../ui/state';
+import { CampaignService } from '@autoreach/api/campaigns/campaign.service';
+import { CampaignDto } from '@autoreach/api/campaigns/models';
+import { SegmentService } from '@autoreach/api/contacts/segment.service';
+import { SegmentDto } from '@autoreach/api/contacts/models';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { ArButton } from '@autoreach/ui/button';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
+import { SmsChannelService } from '@autoreach/api/sms/sms-channel.service';
+import { ArState } from '@autoreach/ui/state';
 
 @Component({
   selector: 'ar-campaign-setup',

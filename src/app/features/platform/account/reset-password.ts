@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { Location } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { AccountRecoveryService } from '../../../proxy/identity/account-recovery.service';
-import { ArButton, ArPasswordField } from '../../../ui';
+import { AccountRecoveryService } from '@autoreach/api/identity/account-recovery.service';
+import { ArButton, ArPasswordField } from '@autoreach/ui';
 
 type State = 'opening' | 'invalid' | 'ready' | 'done';
 

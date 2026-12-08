@@ -3,8 +3,8 @@ import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { ApiCustomerPortalService, PortalOverview } from '../../../proxy/registration';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ApiCustomerPortalService, PortalOverview } from '@autoreach/api/registration';
 import { ArAuthShell } from '../../platform/account/auth-shell';
 import { ArApiPortal } from './api-portal';
 

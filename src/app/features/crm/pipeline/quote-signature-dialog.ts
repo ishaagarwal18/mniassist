@@ -10,17 +10,17 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { TemplateService } from '../../../core/services/template.service';
+import { TemplateService } from '@autoreach/core/services/template.service';
 
 import {
   QuotationSignatureService,
   SignatureRequestDto,
   SignatureRequestStatus,
   SigningDeliveryDto,
-} from '../../../proxy/pipeline';
-import { ArButton, ArChip, ArDialog } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
-import { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/pipeline';
+import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
+import { ChipTone } from '@autoreach/ui/chip';
 import {
   SIGNATURE_STATUS_LABEL,
   apiMessage,
@@ -29,7 +29,7 @@ import {
   signingUrl,
   whatsappShareLink,
 } from '../../service/signing/signing-logic';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 
 const TONE: Record<SignatureRequestStatus, ChipTone> = {
   [SignatureRequestStatus.Pending]: 'amber',

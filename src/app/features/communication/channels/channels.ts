@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { LocalizationPipe, PermissionService } from '@abp/ng.core';
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { ArVoiceAgentDialog } from './voice-agent-dialog';
 
-import { ChannelService } from '../../../core/services/channel.service';
-import { ChannelService as ChannelApi } from '../../../proxy/channels';
-import { ToastService } from '../../../core/ui/toast.service';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { ChannelService as ChannelApi } from '@autoreach/api/channels';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 import { firstValueFrom } from 'rxjs';
 import {
   Channel,
@@ -15,11 +15,11 @@ import {
   QualityRating,
   TIER_LABEL,
   TIER_LIMIT,
-} from '../../../core/models/channel.model';
-import { count } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArMeter, ArState } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+} from '@autoreach/core/models/channel.model';
+import { count } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArMeter, ArState } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 import { ArConnectNumberDialog } from './connect-number-dialog';
 import { ArSmsInboundCard } from './sms-inbound-card';
 

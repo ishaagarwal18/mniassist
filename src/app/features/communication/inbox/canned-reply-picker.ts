@@ -9,8 +9,8 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { CannedReplyService } from '../../../proxy/messaging/canned-reply.service';
-import type { CannedReplyDto } from '../../../proxy/messaging/models';
+import { CannedReplyService } from '@autoreach/api/messaging/canned-reply.service';
+import type { CannedReplyDto } from '@autoreach/api/messaging/models';
 
 /**
  * Saved replies for the composer, filtered by folder and search. Picking one renders it for this conversation

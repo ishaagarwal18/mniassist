@@ -9,11 +9,11 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import type { ServiceTicketDto } from '../../../proxy/support/service-ticket.models';
-import { ServiceTicketService } from '../../../proxy/support/service-ticket.service';
-import { ArButton, ArCard } from '../../../ui';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import type { ServiceTicketDto } from '@autoreach/api/support/service-ticket.models';
+import { ServiceTicketService } from '@autoreach/api/support/service-ticket.service';
+import { ArButton, ArCard } from '@autoreach/ui';
 
 /**
  * A breakdown's fix, recorded by the engineer: the code seen, the real cause, what fixed it and the spares used. Three closed tickets

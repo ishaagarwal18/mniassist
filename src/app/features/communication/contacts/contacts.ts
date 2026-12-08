@@ -1,4 +1,4 @@
-import { ContactExportService } from '../../../proxy/contacts/contact-export.service';
+import { ContactExportService } from '@autoreach/api/contacts/contact-export.service';
 import { PermissionService } from '@abp/ng.core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -13,34 +13,34 @@ import {
   ViewChild,
 } from '@angular/core';
 import { GridComponent, GridModule } from '@syncfusion/ej2-angular-grids';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { AccountStore } from '../../../core/services/account.store';
-import { ContactService } from '../../../core/services/contact.service';
-import { ConsentSource, Contact, Segment } from '../../../core/models/contact.model';
-import { DecisionRole } from '../../../proxy/contacts';
-import { count, withPlus } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton } from '../../../ui/button';
-import { ArChip, ChipTone } from '../../../ui/chip';
-import { ArDialog } from '../../../ui/dialog';
-import { ArIcon } from '../../../ui/icon';
-import { ArSearchBox } from '../../../ui/search-box';
-import { ArGrid } from '../../../ui/grid';
-import { ArSelect } from '../../../ui/select';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { AccountStore } from '@autoreach/core/services/account.store';
+import { ContactService } from '@autoreach/core/services/contact.service';
+import { ConsentSource, Contact, Segment } from '@autoreach/core/models/contact.model';
+import { DecisionRole } from '@autoreach/api/contacts';
+import { count, withPlus } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton } from '@autoreach/ui/button';
+import { ArChip, ChipTone } from '@autoreach/ui/chip';
+import { ArDialog } from '@autoreach/ui/dialog';
+import { ArIcon } from '@autoreach/ui/icon';
+import { ArSearchBox } from '@autoreach/ui/search-box';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ArSelect } from '@autoreach/ui/select';
 import { ArSendReorderLink } from '../../crm/reorder/send-reorder-link';
 import { ArContactImport } from './contact-import-dialog';
 import { ArContactDialog } from './contact-dialog';
 import { parseVCards } from './vcard';
 import { compactCount, segmentIcon, suppressionIcon } from './contacts-segments.logic';
-import { BusinessCardService } from '../../../proxy/contacts';
-import { shrinkImage } from '../../../core/util/image';
-import { persistedToggle } from '../../../core/util/persisted-toggle';
+import { BusinessCardService } from '@autoreach/api/contacts';
+import { shrinkImage } from '@autoreach/core/util/image';
+import { persistedToggle } from '@autoreach/core/util/persisted-toggle';
 import { firstValueFrom } from 'rxjs';
 import { Router, RouterLink } from '@angular/router';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ArState } from '../../../ui/state';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ArState } from '@autoreach/ui/state';
 
 const CONSENT_LABEL: Record<ConsentSource, string> = {
   website: 'Website form',

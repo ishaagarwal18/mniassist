@@ -1,5 +1,5 @@
-import { Campaign } from '../../../core/services/campaign.service';
-import { ChannelKind } from '../../../proxy/channels/channel-kind.enum';
+import { Campaign } from '@autoreach/core/services/campaign.service';
+import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
 import { campaignLinkGroups } from './campaign-links.logic';
 
 const base: Campaign = {

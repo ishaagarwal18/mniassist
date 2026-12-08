@@ -3,7 +3,7 @@ import { Component, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ArTopbar } from '../../../layout/topbar';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import { AiProviderSettings, AiProviderSettingsService, ArAiProviders } from './ai-providers';
 
 @Component({ selector: 'ar-topbar', template: '<ng-content />' })
@@ -94,9 +94,13 @@ describe('AI providers', () => {
     expect(sarvamBox).not.toBeNull();
     expect(root.querySelector('#keys-openai input')).not.toBeNull();
 
-    const needed = [...root.querySelectorAll('tbody button')].find((b) => b.textContent!.includes('Key needed'));
+    const needed = [...root.querySelectorAll('tbody button')].find((b) =>
+      b.textContent!.includes('Key needed'),
+    );
     expect(needed).toBeDefined();
-    expect(root.querySelector('a[href="/calls/ai-agents"]')?.textContent ?? '').not.toContain('Key needed');
+    expect(root.querySelector('a[href="/calls/ai-agents"]')?.textContent ?? '').not.toContain(
+      'Key needed',
+    );
     const scroll = vi.fn();
     (root.querySelector('#keys-sarvam') as HTMLElement).scrollIntoView = scroll;
     (needed as HTMLButtonElement).click();

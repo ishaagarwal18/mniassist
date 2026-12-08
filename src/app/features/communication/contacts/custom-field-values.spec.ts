@@ -1,4 +1,4 @@
-import { CustomFieldDefinitionDto, CustomFieldType } from '../../../proxy/contacts';
+import { CustomFieldDefinitionDto, CustomFieldType } from '@autoreach/api/contacts';
 import { visitStatus } from '../../service/helpdesk/field-visits-card';
 import {
   customFieldAttributes,

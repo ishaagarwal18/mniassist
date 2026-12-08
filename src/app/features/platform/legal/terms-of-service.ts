@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ArBrand } from '../../../layout/brand';
+import { ArBrand } from '@autoreach/layout/brand';
 
 /**
  * Public terms of service — no auth guard, linked from sign-up, sign-in, the

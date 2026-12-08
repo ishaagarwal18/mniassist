@@ -3,10 +3,10 @@ import { provideRouter } from '@angular/router';
 import { PermissionService } from '@abp/ng.core';
 import { of } from 'rxjs';
 
-import { PlatformCheckoutRunner } from '../../../core/services/platform-checkout';
-import { ToastService } from '../../../core/ui/toast.service';
-import { WalletService } from '../../../proxy/billing';
-import { PlatformCheckoutService } from '../../../proxy/billing/platform-checkout.service';
+import { PlatformCheckoutRunner } from '@autoreach/core/services/platform-checkout';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { WalletService } from '@autoreach/api/billing';
+import { PlatformCheckoutService } from '@autoreach/api/billing/platform-checkout.service';
 import { ArOnboardingAddFunds, topUpProblem } from './add-funds';
 
 describe('Get started add funds: amounts', () => {

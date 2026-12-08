@@ -1,4 +1,4 @@
-import { AccountRow, CustomerAccount } from '../../../core/services/account.store';
+import { AccountRow, CustomerAccount } from '@autoreach/core/services/account.store';
 
 export type AccountFilterPreset =
   'all' | 'groups' | 'subsidiaries' | 'with-contacts' | 'needs-contacts';

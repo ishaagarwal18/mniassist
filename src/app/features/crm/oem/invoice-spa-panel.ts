@@ -3,9 +3,9 @@ import { ChangeDetectionStrategy, Component, effect, inject, input, signal } fro
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { SpaMode } from '../../../proxy/oem/oem-pricing.service';
-import { InvoiceSpaLineDto, SpaClaimService } from '../../../proxy/oem/spa-claim.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { SpaMode } from '@autoreach/api/oem/oem-pricing.service';
+import { InvoiceSpaLineDto, SpaClaimService } from '@autoreach/api/oem/spa-claim.service';
 import { LINE_STATE_TEXT } from './claims.logic';
 import { rupees } from './oem.logic';
 

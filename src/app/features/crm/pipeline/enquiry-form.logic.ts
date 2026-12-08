@@ -1,5 +1,5 @@
-import { LeadSource } from '../../../proxy/pipeline';
-import { withOptionNames } from '../../../core/pick-lists/option-names';
+import { LeadSource } from '@autoreach/api/pipeline';
+import { withOptionNames } from '@autoreach/core/pick-lists/option-names';
 
 export interface EnquiryDraft {
   contactId: string;

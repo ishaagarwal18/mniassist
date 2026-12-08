@@ -1,11 +1,18 @@
-import { ChangeDetectionStrategy, Component, HostListener, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  HostListener,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { filter, map, startWith } from 'rxjs';
 
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { ArBrand, PUBLIC_HOME_PATH } from '../../../layout/brand';
-import { ArIcon } from '../../../ui';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { ArBrand, PUBLIC_HOME_PATH } from '@autoreach/layout/brand';
+import { ArIcon } from '@autoreach/ui';
 
 /** The industry pages, by address and name, for the header, footer and landing page. */
 export const INDUSTRY_LINKS = [

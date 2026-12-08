@@ -7,18 +7,18 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
 import { PermissionService } from '@abp/ng.core';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   ServiceTicketDetailDto,
   ServiceTicketDto,
   TicketPriority,
   TicketStatus,
-} from '../../../proxy/support';
-import { ArButton, ArCard, ArChip } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/support';
+import { ArButton, ArCard, ArChip } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 import { ActivityDirectory } from '../../crm/activities/activity-directory';
 import { errorMessage } from '../../crm/activities/activity-logic';
 import {
@@ -33,7 +33,7 @@ import { ServiceTicketGateway } from './ticket-gateway';
 import { ArBreakdownClockCard } from './breakdown-clock-card';
 import { ArRecordFixCard } from './record-fix-card';
 import { ArDiagnosisPanel } from './diagnosis-panel';
-import { TicketSource } from '../../../proxy/support/ticket-source.enum';
+import { TicketSource } from '@autoreach/api/support/ticket-source.enum';
 
 const STATUS_TONE: Record<TicketStatus, ChipTone> = {
   [TicketStatus.Open]: 'amber',

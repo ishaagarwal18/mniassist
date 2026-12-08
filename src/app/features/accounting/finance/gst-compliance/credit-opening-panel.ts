@@ -8,9 +8,9 @@ import {
   signal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { GstComplianceService } from '../../../../proxy/finance/gst-compliance.service';
-import { GstCreditOpeningDto } from '../../../../proxy/finance/gst-compliance.models';
-import { ArButton } from '../../../../ui/button';
+import { GstComplianceService } from '@autoreach/api/finance/gst-compliance.service';
+import { GstCreditOpeningDto } from '@autoreach/api/finance/gst-compliance.models';
+import { ArButton } from '@autoreach/ui/button';
 
 type Head = 'igst' | 'cgst' | 'sgst' | 'cess';
 const HEADS: { key: Head; label: string }[] = [

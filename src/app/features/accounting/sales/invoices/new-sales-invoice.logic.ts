@@ -1,5 +1,5 @@
-import type { ProductDto } from '../../../../proxy/library/product.service';
-import type { CreateSalesInvoiceLineDto } from '../../../../proxy/sales/sales-invoice.models';
+import type { ProductDto } from '@autoreach/api/library/product.service';
+import type { CreateSalesInvoiceLineDto } from '@autoreach/api/sales/sales-invoice.models';
 
 /** One item on a new sales invoice, as typed or picked from the catalogue. */
 export interface InvoiceLine {

@@ -5,17 +5,17 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
-import { ArTopbar } from '../../../../layout/topbar';
-import { checkPolicy } from '../../../../core/auth/permission';
-import { ConfirmService } from '../../../../core/ui/confirm.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { inr } from '../../../../core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { checkPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { inr } from '@autoreach/core/util/format';
 import {
   SupplierScope,
   readSupplierScope,
   supplierScopeParams,
-} from '../../../../core/util/supplier-scope';
+} from '@autoreach/core/util/supplier-scope';
 import { PURCHASING_PERMISSIONS } from '../purchasing-permissions';
 import { ArSupplierScopeBar } from '../supplier-scope-bar';
 import {
@@ -25,9 +25,9 @@ import {
   VendorBillStatus,
   VendorPaymentMode,
   VendorBillService,
-} from '../../../../proxy/purchasing';
-import { ArButton, ArChip, ChipTone } from '../../../../ui';
-import { ArGrid } from '../../../../ui/grid';
+} from '@autoreach/api/purchasing';
+import { ArButton, ArChip, ChipTone } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
 
 @Component({
   standalone: true,

@@ -1,14 +1,14 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 
 import { firstValueFrom } from 'rxjs';
-import { ArBrand } from '../../../layout/brand';
-import { ArThemeToggle } from '../../../layout/theme-toggle';
+import { ArBrand } from '@autoreach/layout/brand';
+import { ArThemeToggle } from '@autoreach/layout/theme-toggle';
 import {
   PlatformStatusService,
   type PlatformStatusDto,
   type StatusIncidentDto,
-} from '../../../proxy/platform/platform-status.service';
-import { ArChip } from '../../../ui';
+} from '@autoreach/api/platform/platform-status.service';
+import { ArChip } from '@autoreach/ui';
 import {
   componentNames,
   impactLabel,

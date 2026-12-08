@@ -1,4 +1,4 @@
-import type { UpdateAutoReplySettingsInput } from '../../../proxy/messaging/models';
+import type { UpdateAutoReplySettingsInput } from '@autoreach/api/messaging/models';
 import {
   EMPTY_FORM,
   formFrom,

@@ -4,11 +4,11 @@ import { provideRouter } from '@angular/router';
 import { of, throwError } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ChannelService as ChannelApi } from '../../../proxy/channels';
-import { ChannelService as ChannelStore } from '../../../core/services/channel.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArDialog } from '../../../ui/dialog';
-import { ArTabs } from '../../../ui/tabs';
+import { ChannelService as ChannelApi } from '@autoreach/api/channels';
+import { ChannelService as ChannelStore } from '@autoreach/core/services/channel.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArDialog } from '@autoreach/ui/dialog';
+import { ArTabs } from '@autoreach/ui/tabs';
 import { ArConnectNumberDialog } from './connect-number-dialog';
 import { FacebookSignupService } from './facebook-signup.service';
 import { FacebookSdkError } from './facebook-sdk';

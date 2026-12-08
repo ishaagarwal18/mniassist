@@ -1,4 +1,7 @@
-import type { PublicReorderPartDto, StockBand } from '../../../proxy/reorder/reorder-public.service';
+import type {
+  PublicReorderPartDto,
+  StockBand,
+} from '@autoreach/api/reorder/reorder-public.service';
 
 /** A part in the customer's list, with the quantity they want. */
 export interface CartLine {

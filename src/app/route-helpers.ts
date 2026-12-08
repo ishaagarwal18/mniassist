@@ -1,5 +1,5 @@
 import { Route } from '@angular/router';
-import { AR_DIALOG_INLINE } from './ui/dialog-inline';
+import { AR_DIALOG_INLINE } from '@autoreach/ui/dialog-inline';
 
 /**
  * A screen's form, written as a dialog, shown as its own page: the same component as the list, told which form to show by

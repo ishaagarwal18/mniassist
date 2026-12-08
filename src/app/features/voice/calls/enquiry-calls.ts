@@ -10,9 +10,9 @@ import {
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { CallLogDto, CallOutcome } from '../../../proxy/voice';
-import { ArButton } from '../../../ui';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { CallLogDto, CallOutcome } from '@autoreach/api/voice';
+import { ArButton } from '@autoreach/ui';
 import { errorMessage } from '../../crm/activities/activity-logic';
 import { ArCallDialog } from './call-dialog';
 import { ArCallOutcomeDialog } from './call-outcome-dialog';

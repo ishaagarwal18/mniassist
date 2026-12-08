@@ -2,13 +2,13 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArTopbar } from '../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   SharedVoiceAgent,
   SharedVoiceAgentService,
 } from '../../communication/channels/shared-voice-agent.service';
-import { ArButton, ArCard } from '../../../ui';
+import { ArButton, ArCard } from '@autoreach/ui';
 
 @Component({
   selector: 'ar-new-voice-agent-page',

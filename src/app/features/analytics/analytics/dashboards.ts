@@ -13,13 +13,13 @@ import {
   DashboardRenderDto,
   DashboardWidgetKind,
   RenderedWidgetDto,
-} from '../../../proxy/analytics';
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArDialog, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { readApiError } from '../../../core/util/api-error';
+} from '@autoreach/api/analytics';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { HOME_DASHBOARD_KEY, formatMetric, pinnedHomeDashboard } from './dashboard-home';
 
 interface WidgetRow {

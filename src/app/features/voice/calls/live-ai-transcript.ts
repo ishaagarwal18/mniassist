@@ -14,8 +14,8 @@ import { firstValueFrom } from 'rxjs';
 import {
   VoiceConversationSnapshotDto,
   WhatsAppCallService,
-} from '../../../proxy/messaging/whats-app-call.service';
-import { ArButton } from '../../../ui';
+} from '@autoreach/api/messaging/whats-app-call.service';
+import { ArButton } from '@autoreach/ui';
 
 /** How often the panel asks the relay for new lines while the call goes on. */
 const POLL_MS = 2000;

@@ -8,20 +8,24 @@ import {
   untracked,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ArChart } from '../../../ui/chart';
-import { ArChartSeries } from '../../../ui/chart-series';
+import { ArChart } from '@autoreach/ui/chart';
+import { ArChartSeries } from '@autoreach/ui/chart-series';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
 
-import { isPlanRefusal } from '../../../core/http/api-feedback';
-import { ReportPeriodStore, UtcRange, changeOf } from '../../../core/services/report-period.store';
-import { ArPeriodPicker } from '../../../ui/period-picker';
-import { chartColours } from '../../../core/ui/chart-colours';
-import { inr, inrCompact } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
-import { BusinessReportService, PaymentReportDto, StockReportDto } from '../../../proxy/reports';
-import { ArBanner, ArCard, ArChip, ArStatTile, ArTabs } from '../../../ui';
-import { ArGrid } from '../../../ui/grid';
+import { isPlanRefusal } from '@autoreach/core/http/api-feedback';
+import {
+  ReportPeriodStore,
+  UtcRange,
+  changeOf,
+} from '@autoreach/core/services/report-period.store';
+import { ArPeriodPicker } from '@autoreach/ui/period-picker';
+import { chartColours } from '@autoreach/core/ui/chart-colours';
+import { inr, inrCompact } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { BusinessReportService, PaymentReportDto, StockReportDto } from '@autoreach/api/reports';
+import { ArBanner, ArCard, ArChip, ArStatTile, ArTabs } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
 
 const TABS = ['Stock', 'Payments'] as const;
 type Tab = (typeof TABS)[number];

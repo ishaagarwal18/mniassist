@@ -9,7 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { Vendor360Service, Vendor360SupplierDto } from '../../../../proxy/purchasing';
+import { Vendor360Service, Vendor360SupplierDto } from '@autoreach/api/purchasing';
 import { supplierMatchDetail } from './supplier-finder.logic';
 
 /**

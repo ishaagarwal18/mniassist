@@ -4,11 +4,11 @@ import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { PermissionService } from '@abp/ng.core';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { TeamService } from '../../../proxy/identity/team.service';
-import type { TeamDto } from '../../../proxy/identity/models';
-import { ArCard, ArChip } from '../../../ui';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { TeamService } from '@autoreach/api/identity/team.service';
+import type { TeamDto } from '@autoreach/api/identity/models';
+import { ArCard, ArChip } from '@autoreach/ui';
 
 /** "Lead" when the signed-in person leads the team, else nothing. */
 export function teamRole(team: TeamDto, myId: string | null | undefined): string | null {

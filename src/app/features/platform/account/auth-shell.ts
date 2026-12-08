@@ -1,11 +1,17 @@
-import { ChangeDetectionStrategy, Component, ViewEncapsulation, inject, input } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ViewEncapsulation,
+  inject,
+  input,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { LanguageService } from '../../../core/i18n/language.service';
-import { HostBrandStore } from '../../../core/services/host-brand.store';
-import { ArBrand } from '../../../layout/brand';
-import { ArLanguageSwitch } from '../../../layout/language-switch';
-import { ArThemeToggle } from '../../../layout/theme-toggle';
-import { ArIcon } from '../../../ui';
+import { LanguageService } from '@autoreach/core/i18n/language.service';
+import { HostBrandStore } from '@autoreach/core/services/host-brand.store';
+import { ArBrand } from '@autoreach/layout/brand';
+import { ArLanguageSwitch } from '@autoreach/layout/language-switch';
+import { ArThemeToggle } from '@autoreach/layout/theme-toggle';
+import { ArIcon } from '@autoreach/ui';
 import { ArAuthShowcase } from './auth-showcase';
 
 /**

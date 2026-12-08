@@ -5,24 +5,24 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { Observable, firstValueFrom } from 'rxjs';
 
-import { checkPolicy } from '../../../../core/auth/permission';
-import { ConfirmService } from '../../../../core/ui/confirm.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { inr } from '../../../../core/util/format';
-import { readSupplierScope, supplierScopeParams } from '../../../../core/util/supplier-scope';
-import { CockpitOriginService } from '../../../../layout/cockpit-origin.service';
-import { ArTopbar } from '../../../../layout/topbar';
+import { checkPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { inr } from '@autoreach/core/util/format';
+import { readSupplierScope, supplierScopeParams } from '@autoreach/core/util/supplier-scope';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   Gstr2bMatchStatus,
   VendorBillDto,
   VendorBillService,
   VendorBillStatus,
   VendorPaymentMode,
-} from '../../../../proxy/purchasing';
-import { ArButton, ArChip, ArIcon, ArDateInput, ArSelect } from '../../../../ui';
+} from '@autoreach/api/purchasing';
+import { ArButton, ArChip, ArIcon, ArDateInput, ArSelect } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 import { PURCHASE_FORM_STYLES, isoDay } from '../purchase-form';
 import { PURCHASING_PERMISSIONS } from '../purchasing-permissions';
 import {

@@ -10,8 +10,8 @@ import {
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   CreateUpdateWebFormDto,
   WebFormDto,
@@ -20,9 +20,9 @@ import {
   WebFormFieldKind,
   WebFormFieldTarget,
   WebFormSubmissionDto,
-} from '../../../proxy/web-forms';
-import { ArButton, ArChip, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+} from '@autoreach/api/web-forms';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 import { errorMessage } from '../activities/activity-logic';
 import {
   KIND_CHOICES,
@@ -33,7 +33,7 @@ import {
   targetsFor,
 } from './form-logic';
 import { WebFormGateway } from './form-gateway';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 
 type View =
   | { mode: 'list' }

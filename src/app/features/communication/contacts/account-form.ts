@@ -9,8 +9,8 @@ import {
 import { ActivatedRoute, Router } from '@angular/router';
 import { PermissionService } from '@abp/ng.core';
 
-import { AccountStore, CustomerAccount, moveProblem } from '../../../core/services/account.store';
-import { AccountMasterDataService } from '../../../core/services/account-master-data.service';
+import { AccountStore, CustomerAccount, moveProblem } from '@autoreach/core/services/account.store';
+import { AccountMasterDataService } from '@autoreach/core/services/account-master-data.service';
 import {
   AccountDraft,
   BLANK_ACCOUNT_DRAFT,
@@ -22,11 +22,11 @@ import {
   handleStateChange,
   validateAccountDraft,
 } from './account-form.logic';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArCard, ArIcon } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
-import { ToastService } from '../../../core/ui/toast.service';
-import { grantedPolicy } from '../../../core/auth/permission';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArCard, ArIcon } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 
 @Component({
   selector: 'ar-account-form',

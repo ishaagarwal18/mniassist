@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input, model, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { ActivityLinkDto, ActivityLinkService, ActivityLinkType } from '../../../proxy/activities';
+import { ActivityLinkDto, ActivityLinkService, ActivityLinkType } from '@autoreach/api/activities';
 import {
   LINK_TYPES,
   MAX_LINKS,

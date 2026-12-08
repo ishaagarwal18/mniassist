@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 
-import { InboxService } from '../../../core/services/inbox.service';
+import { InboxService } from '@autoreach/core/services/inbox.service';
 import type {
   ConversationWorkPriority,
   ConversationWorkStatus,
-} from '../../../core/models/conversation.model';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
+} from '@autoreach/core/models/conversation.model';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
 
 export const WORK_STATUS_LABEL: Record<ConversationWorkStatus, string> = {
   open: 'Open',

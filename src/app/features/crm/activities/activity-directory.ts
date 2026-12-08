@@ -2,9 +2,9 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { ConfigStateService, PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
 
-import { checkPolicy } from '../../../core/auth/permission';
-import { PipelineStore } from '../../../core/services/pipeline.service';
-import { ActivityUserDto } from '../../../proxy/activities';
+import { checkPolicy } from '@autoreach/core/auth/permission';
+import { PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { ActivityUserDto } from '@autoreach/api/activities';
 import { ActivityGateway } from './activity-gateway';
 
 /**

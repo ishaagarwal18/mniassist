@@ -1,12 +1,12 @@
-import { readApiError } from '../../../../core/util/api-error';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { PickerOption } from '../../../../core/services/pipeline.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { ArTopbar } from '../../../../layout/topbar';
+import { PickerOption } from '@autoreach/core/services/pipeline.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   EquipmentCategory,
   equipmentCategoryOptions,
@@ -16,8 +16,8 @@ import {
   MaintenanceSeverity,
   maintenanceSeverityOptions,
   RemoteMaintenanceService,
-} from '../../../../proxy/maintenance';
-import { ArButton, ArCard } from '../../../../ui';
+} from '@autoreach/api/maintenance';
+import { ArButton, ArCard } from '@autoreach/ui';
 import { ArContactPicker } from '../../../crm/pipeline/contact-picker';
 
 @Component({

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BusinessLine, ProjectionPlanItemDto } from '../../../../proxy/projections';
+import { BusinessLine, ProjectionPlanItemDto } from '@autoreach/api/projections';
 import {
   fiscalYearOf,
   fiscalYearOptions,

@@ -9,12 +9,12 @@ import {
   signal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { WhatsAppCallSession, iceGathered } from '../../../core/services/whatsapp-call.session';
+import { WhatsAppCallSession, iceGathered } from '@autoreach/core/services/whatsapp-call.session';
 import {
   VoiceAgentTestDto,
   VoiceAgentTestService,
-} from '../../../proxy/calling/voice-agent-test.service';
-import { ArButton } from '../../../ui/button';
+} from '@autoreach/api/calling/voice-agent-test.service';
+import { ArButton } from '@autoreach/ui/button';
 
 /**
  * A test call with the agent's latest saved draft from this browser: the microphone takes the customer's place, the agent answers

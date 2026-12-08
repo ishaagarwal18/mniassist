@@ -1,15 +1,15 @@
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { ConversationLabelService } from '../../../proxy/messaging/conversation-label.service';
-import type { ConversationLabelDto } from '../../../proxy/messaging/models';
-import { ArButton } from '../../../ui';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ConversationLabelService } from '@autoreach/api/messaging/conversation-label.service';
+import type { ConversationLabelDto } from '@autoreach/api/messaging/models';
+import { ArButton } from '@autoreach/ui';
 
 /** The colours a label can take: distinct from each other and readable as a dot on white or dark. */
 export const LABEL_COLOURS = [

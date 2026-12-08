@@ -3,16 +3,16 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { OemSettingsService, OemSupplierDto } from '../../../proxy/oem/oem-pricing.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { OemSettingsService, OemSupplierDto } from '@autoreach/api/oem/oem-pricing.service';
 import {
   SpaAgeBand,
   SpaClaimListItemDto,
   SpaClaimService,
   SpaClaimStatus,
-} from '../../../proxy/oem/spa-claim.service';
-import { ArBanner, ArButton, ArCard, ArChip, ArStatTile } from '../../../ui';
+} from '@autoreach/api/oem/spa-claim.service';
+import { ArBanner, ArButton, ArCard, ArChip, ArStatTile } from '@autoreach/ui';
 import { AGE_BAND_TEXT, CLAIM_STATUS_TEXT, CLAIM_STATUS_TONE } from './claims.logic';
 import { rupees } from './oem.logic';
 

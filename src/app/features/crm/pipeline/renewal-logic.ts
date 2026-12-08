@@ -1,5 +1,5 @@
-import { AmcRenewalDto, RenewalStatus } from '../../../proxy/pipeline/amc-renewal.service';
-import { ChipTone } from '../../../ui/chip';
+import { AmcRenewalDto, RenewalStatus } from '@autoreach/api/pipeline/amc-renewal.service';
+import { ChipTone } from '@autoreach/ui/chip';
 
 export const RENEWAL_STATUS_LABEL: Record<RenewalStatus, string> = {
   [RenewalStatus.Due]: 'Due',

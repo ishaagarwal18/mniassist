@@ -10,15 +10,15 @@ import {
 import { DecimalPipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../../core/util/api-error';
+import { readApiError } from '@autoreach/core/util/api-error';
 import type {
   EvaluateOfferResultDto,
   NegotiationSessionDto,
-} from '../../../../proxy/pipeline/negotiation-agent.models';
-import { NegotiationAgentService } from '../../../../proxy/pipeline/negotiation-agent.service';
-import { NegotiationAction } from '../../../../proxy/pipeline/negotiation-enums';
-import { ArButton, ArChip } from '../../../../ui';
-import { ChipTone } from '../../../../ui/chip';
+} from '@autoreach/api/pipeline/negotiation-agent.models';
+import { NegotiationAgentService } from '@autoreach/api/pipeline/negotiation-agent.service';
+import { NegotiationAction } from '@autoreach/api/pipeline/negotiation-enums';
+import { ArButton, ArChip } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 
 const ACTION: Record<NegotiationAction, { tone: ChipTone; label: string }> = {
   [NegotiationAction.InitialQuote]: { tone: 'neutral', label: 'Send the quote' },

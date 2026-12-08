@@ -5,11 +5,11 @@ import { firstValueFrom } from 'rxjs';
 import {
   PublicSignedInDto,
   ReorderPublicService,
-} from '../../../proxy/reorder/reorder-public.service';
+} from '@autoreach/api/reorder/reorder-public.service';
 import { apiMessage } from '../../service/signing/signing-logic';
 import { sessionKeyFor, writeSession } from './reorder-logic';
-import { ArPasswordField } from '../../../ui';
-import { ArState } from '../../../ui/state';
+import { ArPasswordField } from '@autoreach/ui';
+import { ArState } from '@autoreach/ui/state';
 
 type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
 

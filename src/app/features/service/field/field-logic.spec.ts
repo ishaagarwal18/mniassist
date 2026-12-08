@@ -1,4 +1,4 @@
-import type { FieldJobDto, FieldVisitDto } from '../../../proxy/support/field-service.service';
+import type { FieldJobDto, FieldVisitDto } from '@autoreach/api/support/field-service.service';
 import {
   FieldOp,
   daySummary,

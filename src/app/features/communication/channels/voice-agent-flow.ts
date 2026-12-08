@@ -1,7 +1,7 @@
 import { LocalizationPipe } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ArButton } from '../../../ui/button';
+import { ArButton } from '@autoreach/ui/button';
 import { stageKey } from './voice-agent-files';
 import { VoiceAgentFlow, VoiceFlowStage } from './voice-agent.service';
 

@@ -1,4 +1,4 @@
-import type { ImportProductRow } from '../../../proxy/library';
+import type { ImportProductRow } from '@autoreach/api/library';
 
 /**
  * Turns pasted spreadsheet rows into products. Columns, in order: part number, name, sales price (₹),

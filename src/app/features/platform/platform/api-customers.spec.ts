@@ -3,14 +3,14 @@ import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArTopbar } from '../../../layout/topbar';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   ApiCustomerAdminService,
   ApiCustomerRequest,
   ApiCustomerRequestStatus,
-} from '../../../proxy/registration';
+} from '@autoreach/api/registration';
 import { ArApiCustomers } from './api-customers';
 
 @Component({ selector: 'ar-topbar', template: '' })

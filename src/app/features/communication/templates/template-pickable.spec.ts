@@ -1,4 +1,4 @@
-import { TemplateCategory } from '../../../proxy/messaging/template-category.enum';
+import { TemplateCategory } from '@autoreach/api/messaging/template-category.enum';
 import { withoutAuthentication } from './template-pickable';
 
 describe('templates a person may pick for a campaign or a reply', () => {

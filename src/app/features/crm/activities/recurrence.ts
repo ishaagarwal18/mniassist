@@ -1,4 +1,4 @@
-import { RecurrenceDto, RecurrenceFrequency, Weekday } from '../../../proxy/activities';
+import { RecurrenceDto, RecurrenceFrequency, Weekday } from '@autoreach/api/activities';
 
 /** What the picker holds: the person's choices, as typed, before they become a rule. */
 export interface RecurrenceDraft {

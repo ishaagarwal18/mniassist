@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { VoiceService } from '../../../core/services/voice.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArCard } from '../../../ui';
+import { VoiceService } from '@autoreach/core/services/voice.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArCard } from '@autoreach/ui';
 
 @Component({
   selector: 'ar-ivr-prompt-page',

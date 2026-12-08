@@ -1,9 +1,9 @@
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { DuplicateStore } from '../../../core/services/duplicate.store';
-import { ChannelKind } from '../../../proxy/channels';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { DuplicateStore } from '@autoreach/core/services/duplicate.store';
+import { ChannelKind } from '@autoreach/api/channels';
 import {
   ChannelMergeMode,
   ContactDuplicatePairDto,
@@ -12,10 +12,10 @@ import {
   DuplicateContactDto,
   DuplicateReason,
   SuppressionReason,
-} from '../../../proxy/contacts';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArDialog, ArSearchBox } from '../../../ui';
-import { withPlus } from '../../../core/util/format';
+} from '@autoreach/api/contacts';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArDialog, ArSearchBox } from '@autoreach/ui';
+import { withPlus } from '@autoreach/core/util/format';
 
 const REASONS: Record<DuplicateReason, string> = {
   [DuplicateReason.SamePhone]: 'Same phone number',

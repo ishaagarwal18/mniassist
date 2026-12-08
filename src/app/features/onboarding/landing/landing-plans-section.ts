@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { ArIcon } from '../../../ui';
+import { ArIcon } from '@autoreach/ui';
 import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from './landing-plans';
 
 /** The landing page's plan cards and billing-cycle toggle. Its own component so

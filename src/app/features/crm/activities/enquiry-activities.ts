@@ -9,8 +9,8 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { CrmTaskDto, CrmTaskStatus, MeetingDto, MeetingStatus } from '../../../proxy/activities';
-import { ArButton } from '../../../ui';
+import { CrmTaskDto, CrmTaskStatus, MeetingDto, MeetingStatus } from '@autoreach/api/activities';
+import { ArButton } from '@autoreach/ui';
 import { ActivityDirectory } from './activity-directory';
 import { addDays, dueLabel, errorMessage, timeRange } from './activity-logic';
 import { ActivityGateway } from './activity-gateway';

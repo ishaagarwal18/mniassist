@@ -2,18 +2,18 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { inr } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { inr } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   CollectionBoardDto,
   CollectionInvoiceDto,
   CollectionService,
-} from '../../../proxy/integrations/collection.service';
-import { ArButton, ArChip, ArState } from '../../../ui';
-import { ArGrid } from '../../../ui/grid';
+} from '@autoreach/api/integrations/collection.service';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import type { ChipTone } from '../../../ui/chip';
+import type { ChipTone } from '@autoreach/ui/chip';
 
 const day = 86_400_000;
 

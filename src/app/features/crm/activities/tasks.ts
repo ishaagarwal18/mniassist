@@ -9,9 +9,14 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { ArTopbar } from '../../../layout/topbar';
-import { CrmTaskDto, CrmTaskStatus, CrmTaskSummaryDto, TaskPriority } from '../../../proxy/activities';
-import { ArButton, ArIcon, ArSearchBox } from '../../../ui';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import {
+  CrmTaskDto,
+  CrmTaskStatus,
+  CrmTaskSummaryDto,
+  TaskPriority,
+} from '@autoreach/api/activities';
+import { ArButton, ArIcon, ArSearchBox } from '@autoreach/ui';
 import { ActivityDirectory } from './activity-directory';
 import { ActivityGateway } from './activity-gateway';
 import {
@@ -26,7 +31,7 @@ import {
 import { ArActivityShareDialog } from './activity-share-dialog';
 import { ArTaskDialog } from './task-dialog';
 import { recurrenceLabel } from './recurrence';
-import { initialSearch } from '../../../core/util/customer-scope';
+import { initialSearch } from '@autoreach/core/util/customer-scope';
 
 /**
  * Tasks: what has to be done, grouped by when. Your own by default; those allowed can look across the team. Ticking a task

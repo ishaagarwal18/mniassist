@@ -3,9 +3,9 @@ import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { FlowService } from '../../../proxy/flows/flow.service';
-import type { FlowResponseDto } from '../../../proxy/flows/models';
-import { ArButton } from '../../../ui';
+import { FlowService } from '@autoreach/api/flows/flow.service';
+import type { FlowResponseDto } from '@autoreach/api/flows/models';
+import { ArButton } from '@autoreach/ui';
 
 /** A submitted Flow's answers as label/value pairs; anything that isn't a flat JSON object is shown raw. */
 export function responseFields(

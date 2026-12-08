@@ -1,5 +1,5 @@
-import type { ChipTone } from '../../../ui/chip';
-import type { NetworkLeadState, TerritoryDto } from '../../../proxy/network/network.service';
+import type { ChipTone } from '@autoreach/ui/chip';
+import type { NetworkLeadState, TerritoryDto } from '@autoreach/api/network/network.service';
 
 /** "Maharashtra, Goa" or one per line → trimmed, de-duplicated entries. */
 export function parseList(text: string): string[] {

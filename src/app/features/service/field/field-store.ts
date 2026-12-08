@@ -1,7 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { FieldDayDto, FieldServiceService } from '../../../proxy/support/field-service.service';
+import { FieldDayDto, FieldServiceService } from '@autoreach/api/support/field-service.service';
 import { FieldOp, LocalVisit, daySummary, enqueue, retryable } from './field-logic';
 
 const DB = 'autoreach-field';

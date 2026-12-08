@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ArIcon, IconName } from '../../../ui';
-import { ArBrand } from '../../../layout/brand';
+import { ArIcon, IconName } from '@autoreach/ui';
+import { ArBrand } from '@autoreach/layout/brand';
 
 interface Highlight {
   readonly icon: IconName;

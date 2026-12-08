@@ -4,9 +4,9 @@ import {
   ShipmentDto,
   ShippingRateDto,
   ShippingService,
-} from '../../../proxy/shipping/shipping.service';
-import { ArButton, ArDialog } from '../../../ui';
-import { ArDateInput } from '../../../ui/date-input';
+} from '@autoreach/api/shipping/shipping.service';
+import { ArButton, ArDialog } from '@autoreach/ui';
+import { ArDateInput } from '@autoreach/ui/date-input';
 import { parseRupees, rupees } from './reorder-logic';
 import { isPincode, isTrackingUrl, parseKg } from './shipping-logic';
 

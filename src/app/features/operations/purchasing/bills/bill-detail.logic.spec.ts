@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import type { VendorBillDto } from '../../../../proxy/purchasing/vendor-bill.models';
-import { VendorBillStatus, VendorPaymentMode } from '../../../../proxy/purchasing/purchasing-enums';
+import type { VendorBillDto } from '@autoreach/api/purchasing/vendor-bill.models';
+import { VendorBillStatus, VendorPaymentMode } from '@autoreach/api/purchasing/purchasing-enums';
 import {
   PaymentForm,
   canApproveBill,

@@ -1,4 +1,4 @@
-import type { ChipTone } from '../../../../ui';
+import type { ChipTone } from '@autoreach/ui';
 import {
   LifecycleAccessoryDto,
   ObsolescenceSettingsDto,
@@ -7,7 +7,7 @@ import {
   RadarRowDto,
   ReplacementRelation,
   RiskBand,
-} from '../../../../proxy/pipeline/obsolescence.service';
+} from '@autoreach/api/pipeline/obsolescence.service';
 
 export const STAGES: readonly LifecycleStage[] = [
   LifecycleStage.Active,

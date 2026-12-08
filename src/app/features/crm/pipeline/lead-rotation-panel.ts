@@ -8,16 +8,16 @@ import {
   signal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { WorkspaceStore } from '../../../core/services/workspace.store';
+import { WorkspaceStore } from '@autoreach/core/services/workspace.store';
 import {
   LeadRotationDto,
   LeadRotationMode,
   LeadRotationService,
   LeadSource,
-} from '../../../proxy/pipeline';
-import { ArButton, ArChip, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
-import { withOptionNames } from '../../../core/pick-lists/option-names';
+} from '@autoreach/api/pipeline';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
+import { withOptionNames } from '@autoreach/core/pick-lists/option-names';
 
 interface Row {
   userId: string;

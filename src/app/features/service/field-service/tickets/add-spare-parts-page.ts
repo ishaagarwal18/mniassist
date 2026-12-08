@@ -2,15 +2,15 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { ArTopbar } from '../../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   FieldServiceTicketDto,
   FieldServiceTicketService,
   RecordSpareConsumedDto,
-} from '../../../../proxy/field-service';
-import { InventoryService, StockItemDto } from '../../../../proxy/inventory/inventory.service';
-import { ArButton, ArCard } from '../../../../ui';
+} from '@autoreach/api/field-service';
+import { InventoryService, StockItemDto } from '@autoreach/api/inventory/inventory.service';
+import { ArButton, ArCard } from '@autoreach/ui';
 
 interface SpareLineItem {
   product: StockItemDto;

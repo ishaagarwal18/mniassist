@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { PickerOption } from '../../../core/services/pipeline.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArTopbar } from '../../../layout/topbar';
+import { PickerOption } from '@autoreach/core/services/pipeline.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArContactPicker } from '../../crm/pipeline/contact-picker';
-import { ServiceTicketService, TicketPriority } from '../../../proxy/support';
-import { ArButton, ArCard } from '../../../ui';
+import { ServiceTicketService, TicketPriority } from '@autoreach/api/support';
+import { ArButton, ArCard } from '@autoreach/ui';
 import { errorMessage } from '../../crm/activities/activity-logic';
 
 @Component({

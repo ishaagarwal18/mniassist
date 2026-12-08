@@ -3,19 +3,19 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { checkPolicy } from '../../../../core/auth/permission';
-import { ConfirmService } from '../../../../core/ui/confirm.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { readSupplierScope, supplierScopeParams } from '../../../../core/util/supplier-scope';
-import { CockpitOriginService } from '../../../../layout/cockpit-origin.service';
-import { ArTopbar } from '../../../../layout/topbar';
+import { checkPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { readSupplierScope, supplierScopeParams } from '@autoreach/core/util/supplier-scope';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   GoodsReceiptNoteDto,
   GoodsReceiptNoteService,
   QcInspectionStatus,
-} from '../../../../proxy/purchasing';
-import { ArButton, ArChip, ArIcon } from '../../../../ui';
+} from '@autoreach/api/purchasing';
+import { ArButton, ArChip, ArIcon } from '@autoreach/ui';
 import { PURCHASE_FORM_STYLES } from '../purchase-form';
 import { PURCHASING_PERMISSIONS } from '../purchasing-permissions';
 import {

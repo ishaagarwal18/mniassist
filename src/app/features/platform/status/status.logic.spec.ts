@@ -1,4 +1,4 @@
-import { ComponentState, StatusComponents } from '../../../proxy/platform/platform-status.service';
+import { ComponentState, StatusComponents } from '@autoreach/api/platform/platform-status.service';
 import {
   componentNames,
   istTime,

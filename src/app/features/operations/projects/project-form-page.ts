@@ -2,18 +2,18 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   ProjectService,
   ProjectUserDto,
   SaveProjectInput,
-} from '../../../proxy/projects/project.service';
-import { ArBanner, ArButton } from '../../../ui';
+} from '@autoreach/api/projects/project.service';
+import { ArBanner, ArButton } from '@autoreach/ui';
 import { ArAccountSearch, PickedAccount } from './account-search';
 import { formProblem, parseRupees, rupeesShort } from './project.logic';
-import { PickListStore } from '../../../core/pick-lists/pick-list.store';
+import { PickListStore } from '@autoreach/core/pick-lists/pick-list.store';
 
 type DateKey =
   | 'identifiedOn'

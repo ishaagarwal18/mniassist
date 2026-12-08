@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import type { ContactDto } from '../../../proxy/contacts/models';
+import type { ContactDto } from '@autoreach/api/contacts/models';
 import {
   buildContactAssignPayload,
   buildContactCreatePayload,

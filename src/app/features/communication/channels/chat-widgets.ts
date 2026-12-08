@@ -1,20 +1,20 @@
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ChannelService } from '../../../core/services/channel.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ChannelService } from '@autoreach/core/services/channel.service';
 import {
   ChatEntryPoint,
   ChatEntryPointAssets,
   ChatWidgetStore,
   ENTRY_POINT_SOURCES,
   SOURCE_LABEL,
-} from '../../../core/services/chat-widget.store';
-import { LeadSource } from '../../../proxy/pipeline/lead-source.enum';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArDialog, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+} from '@autoreach/core/services/chat-widget.store';
+import { LeadSource } from '@autoreach/api/pipeline/lead-source.enum';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 
 interface Draft {
   channelId: string;

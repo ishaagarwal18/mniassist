@@ -9,10 +9,10 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { LanguageService } from '../../../core/i18n/language.service';
-import { SmsChannelService, SmsTemplateStatus } from '../../../proxy/sms/sms-channel.service';
-import { FlowService } from '../../../proxy/flows/flow.service';
-import { FlowState } from '../../../proxy/messaging/flow-state.enum';
+import { LanguageService } from '@autoreach/core/i18n/language.service';
+import { SmsChannelService, SmsTemplateStatus } from '@autoreach/api/sms/sms-channel.service';
+import { FlowService } from '@autoreach/api/flows/flow.service';
+import { FlowState } from '@autoreach/api/messaging/flow-state.enum';
 import {
   AI_CALL_DIRECTIONS,
   AI_CALL_OUTCOMES,
@@ -43,7 +43,7 @@ import {
   setRejoin as setRejoinIn,
   stepsToGraph,
   updateStep,
-} from '../../../core/models/automation-graph';
+} from '@autoreach/core/models/automation-graph';
 import {
   CanvasNode,
   Port,
@@ -62,18 +62,18 @@ import {
   toDtos,
   toNodeDtos,
   unreachable,
-} from '../../../core/models/automation-canvas';
-import { layoutFlowMap } from '../../../core/models/automation-flow-map';
+} from '@autoreach/core/models/automation-canvas';
+import { layoutFlowMap } from '@autoreach/core/models/automation-flow-map';
 import { ArAutomationCanvas, CanvasCard, PaletteItem } from './automation-canvas';
-import { OpsService } from '../../../core/services/ops.service';
-import { PipelineStore } from '../../../core/services/pipeline.service';
-import { TemplateService } from '../../../core/services/template.service';
-import { WorkflowStore } from '../../../core/services/workflow.service';
-import { WorkspaceStore } from '../../../core/services/workspace.store';
-import { AutomationNodeKind, AutomationTriggerKind } from '../../../proxy/messaging';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArIcon, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+import { OpsService } from '@autoreach/core/services/ops.service';
+import { PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { TemplateService } from '@autoreach/core/services/template.service';
+import { WorkflowStore } from '@autoreach/core/services/workflow.service';
+import { WorkspaceStore } from '@autoreach/core/services/workspace.store';
+import { AutomationNodeKind, AutomationTriggerKind } from '@autoreach/api/messaging';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArIcon, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 import {
   MAX_BUTTON_TITLE,
   MAX_BUTTONS,
@@ -81,7 +81,7 @@ import {
   buttonId,
   buttonProblems,
 } from './automation-buttons';
-import { IconName } from '../../../ui/icon';
+import { IconName } from '@autoreach/ui/icon';
 
 const KIND_META: Record<
   AutomationNodeKind,

@@ -4,15 +4,15 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   BillingPlanService,
   BillingTrigger,
   DueMilestoneDto,
-} from '../../../proxy/project-billing/billing-plan.service';
-import { ArButton, ArChip, ArIcon, ChipTone } from '../../../ui';
+} from '@autoreach/api/project-billing/billing-plan.service';
+import { ArButton, ArChip, ArIcon, ChipTone } from '@autoreach/ui';
 import { TRIGGER_TEXT } from './billing.logic';
 
 export type MilestoneFilterStatus = 'all' | 'ready' | 'draft' | 'late';

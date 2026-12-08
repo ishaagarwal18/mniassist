@@ -1,26 +1,26 @@
-import { readApiError } from '../../../core/util/api-error';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArTopbar } from '../../../layout/topbar';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   PaymentConfigSource,
   PaymentGatewayConfigDto,
   PaymentGatewayConfigService,
   PaymentGatewayTestResultDto,
-} from '../../../proxy/billing/payment-gateway-config.service';
+} from '@autoreach/api/billing/payment-gateway-config.service';
 import {
   PaymentRequestDto,
   PaymentRequestStatus,
   PaymentService,
-} from '../../../proxy/payments/payment.service';
-import { ArButton } from '../../../ui/button';
-import { ArChip, ChipTone } from '../../../ui/chip';
-import { ArPasswordField } from '../../../ui/password-field';
-import { ArTabs } from '../../../ui/tabs';
-import { ArGrid } from '../../../ui/grid';
+} from '@autoreach/api/payments/payment.service';
+import { ArButton } from '@autoreach/ui/button';
+import { ArChip, ChipTone } from '@autoreach/ui/chip';
+import { ArPasswordField } from '@autoreach/ui/password-field';
+import { ArTabs } from '@autoreach/ui/tabs';
+import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { PAYMENT_STATUS_LABEL, rupees } from '../../billing/payments/payment-logic';
 import { apiMessage } from '../../service/signing/signing-logic';

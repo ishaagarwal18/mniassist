@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
-import { AccountSwitcher } from '../../../core/auth/account-switch';
-import { beginExternalLogin } from '../../../core/auth/external-login';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { settled } from '../../../core/util/resource';
+import { AccountSwitcher } from '@autoreach/core/auth/account-switch';
+import { beginExternalLogin } from '@autoreach/core/auth/external-login';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { settled } from '@autoreach/core/util/resource';
 import {
   ExternalLoginService,
   type ExternalLoginLinkDto,
   type ExternalLoginProviderDto,
-} from '../../../proxy/identity/external-login.service';
-import { ArButton, ArCard } from '../../../ui';
+} from '@autoreach/api/identity/external-login.service';
+import { ArButton, ArCard } from '@autoreach/ui';
 
 /**
  * Google and Microsoft sign-in for the signed-in person (M01-7): link once — the provider

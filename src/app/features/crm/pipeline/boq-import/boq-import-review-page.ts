@@ -10,11 +10,11 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfirmService } from '../../../../core/ui/confirm.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { inr } from '../../../../core/util/format';
-import { ArTopbar } from '../../../../layout/topbar';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { inr } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   BoqImportDto,
   BoqImportLineDto,
@@ -22,11 +22,11 @@ import {
   BoqImportState,
   BoqLineDecision,
   BoqLineDecisionInput,
-} from '../../../../proxy/pipeline/boq-import.service';
-import { QuotationService } from '../../../../proxy/pipeline/quotation.service';
-import type { CatalogueMatchDto } from '../../../../proxy/pipeline/quote-pricing.models';
-import { ArBanner, ArButton, ArChip, ArState } from '../../../../ui';
-import { ArGrid } from '../../../../ui/grid';
+} from '@autoreach/api/pipeline/boq-import.service';
+import { QuotationService } from '@autoreach/api/pipeline/quotation.service';
+import type { CatalogueMatchDto } from '@autoreach/api/pipeline/quote-pricing.models';
+import { ArBanner, ArButton, ArChip, ArState } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
 import { ArBoqColumnMap } from './boq-column-map';
 import {
   DECISION_LABEL,

@@ -8,20 +8,20 @@ import {
   untracked,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ArChart } from '../../../ui/chart';
-import { ArChartSeries } from '../../../ui/chart-series';
+import { ArChart } from '@autoreach/ui/chart';
+import { ArChartSeries } from '@autoreach/ui/chart-series';
 import { GridModule, RowSelectEventArgs } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
 
-import { isPlanRefusal } from '../../../core/http/api-feedback';
-import { chartColours } from '../../../core/ui/chart-colours';
-import { inr, inrCompact } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
-import { StockPlanDto, StockPlanLineDto, StockPlanningService } from '../../../proxy/reports';
-import { ArBanner, ArButton, ArCard, ArChip, ArStatTile } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
-import { ArGrid } from '../../../ui/grid';
-import { ArSelect } from '../../../ui/select';
+import { isPlanRefusal } from '@autoreach/core/http/api-feedback';
+import { chartColours } from '@autoreach/core/ui/chart-colours';
+import { inr, inrCompact } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { StockPlanDto, StockPlanLineDto, StockPlanningService } from '@autoreach/api/reports';
+import { ArBanner, ArButton, ArCard, ArChip, ArStatTile } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ArSelect } from '@autoreach/ui/select';
 
 type Status = 'Out' | 'OrderNow' | 'OrderSoon' | 'Healthy' | 'Overstock' | 'NoUsage';
 

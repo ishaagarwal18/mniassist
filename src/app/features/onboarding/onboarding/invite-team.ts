@@ -9,11 +9,11 @@ import {
 import { RouterLink } from '@angular/router';
 import { PermissionService } from '@abp/ng.core';
 
-import { WorkspaceStore } from '../../../core/services/workspace.store';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArButton } from '../../../ui/button';
+import { WorkspaceStore } from '@autoreach/core/services/workspace.store';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArButton } from '@autoreach/ui/button';
 
 /**
  * The roles a new teammate usually gets, with what each can do — the same one-liners the API keeps beside each

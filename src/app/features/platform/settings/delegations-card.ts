@@ -2,14 +2,14 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { DatePipe } from '@angular/common';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
-import { AccountSwitcher } from '../../../core/auth/account-switch';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { settled } from '../../../core/util/resource';
-import { DelegationService } from '../../../proxy/identity/delegation.service';
-import type { DelegationDto } from '../../../proxy/identity/models';
-import { ArBanner, ArButton, ArCard, ArChip } from '../../../ui';
+import { AccountSwitcher } from '@autoreach/core/auth/account-switch';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { settled } from '@autoreach/core/util/resource';
+import { DelegationService } from '@autoreach/api/identity/delegation.service';
+import type { DelegationDto } from '@autoreach/api/identity/models';
+import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
 import { MAX_DELEGATION_DAYS, delegationPeriod, indianToday } from './delegation.logic';
 
 /**

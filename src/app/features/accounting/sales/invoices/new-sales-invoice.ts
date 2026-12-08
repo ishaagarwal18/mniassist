@@ -10,22 +10,22 @@ import {
   signal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { AccountMasterDataService } from '../../../../core/services/account-master-data.service';
-import { PickerOption } from '../../../../core/services/pipeline.service';
-import type { ProductDto } from '../../../../proxy/library/product.service';
-import { WorkspaceProfileService } from '../../../../proxy/business/workspace-profile.service';
+import { AccountMasterDataService } from '@autoreach/core/services/account-master-data.service';
+import { PickerOption } from '@autoreach/core/services/pipeline.service';
+import type { ProductDto } from '@autoreach/api/library/product.service';
+import { WorkspaceProfileService } from '@autoreach/api/business/workspace-profile.service';
 import {
   DeliveryChallanStatus,
   SalesInvoiceKind,
   SalesInvoiceStatus,
-} from '../../../../proxy/sales/sales-enums';
-import type { DeliveryChallanDto } from '../../../../proxy/sales/delivery-challan.models';
-import { DeliveryChallanService } from '../../../../proxy/sales/delivery-challan.service';
-import { CreateSalesInvoiceDto, SalesInvoiceDto } from '../../../../proxy/sales/sales-invoice.models';
-import { SalesInvoiceService } from '../../../../proxy/sales/sales-invoice.service';
-import { ArTopbar } from '../../../../layout/topbar';
-import { ArButton } from '../../../../ui';
-import { ArIcon } from '../../../../ui/icon';
+} from '@autoreach/api/sales/sales-enums';
+import type { DeliveryChallanDto } from '@autoreach/api/sales/delivery-challan.models';
+import { DeliveryChallanService } from '@autoreach/api/sales/delivery-challan.service';
+import { CreateSalesInvoiceDto, SalesInvoiceDto } from '@autoreach/api/sales/sales-invoice.models';
+import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton } from '@autoreach/ui';
+import { ArIcon } from '@autoreach/ui/icon';
 import { errorMessage } from '../../../crm/activities/activity-logic';
 import { ArCatalogueItem, CatalogueSearch } from '../catalogue-item';
 import { ArSalesCustomer, SalesCustomerChoice } from '../sales-customer';
@@ -41,7 +41,7 @@ import {
   plusDays,
   toInvoiceLines,
 } from './new-sales-invoice.logic';
-import { PickListStore } from '../../../../core/pick-lists/pick-list.store';
+import { PickListStore } from '@autoreach/core/pick-lists/pick-list.store';
 
 /** Today in the browser's time zone (yyyy-mm-dd); toISOString would give yesterday before 05:30 IST. */
 const localToday = () => plusDays(new Date().toLocaleDateString('en-CA'), 0);

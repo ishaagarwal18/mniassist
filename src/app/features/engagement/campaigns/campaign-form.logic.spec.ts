@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ChannelKind } from '../../../proxy/channels/channel-kind.enum';
+import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
 import {
   BLANK_CAMPAIGN_DRAFT,
   CampaignDraft,

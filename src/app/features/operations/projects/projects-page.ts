@@ -12,10 +12,10 @@ import { Router, RouterLink } from '@angular/router';
 import { GridComponent, GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   GetProjectsInput,
   ProjectBoardColumnDto,
@@ -23,11 +23,11 @@ import {
   ProjectOutcome,
   ProjectService,
   ProjectStage,
-} from '../../../proxy/projects/project.service';
-import { TenderAlertDto, TenderFeedService } from '../../../proxy/projects/tender-feed.service';
-import { ArBanner, ArButton, ArChip } from '../../../ui';
-import { ArIcon } from '../../../ui/icon';
-import { ArGrid } from '../../../ui/grid';
+} from '@autoreach/api/projects/project.service';
+import { TenderAlertDto, TenderFeedService } from '@autoreach/api/projects/tender-feed.service';
+import { ArBanner, ArButton, ArChip } from '@autoreach/ui';
+import { ArIcon } from '@autoreach/ui/icon';
+import { ArGrid } from '@autoreach/ui/grid';
 import {
   OUTCOME_TEXT,
   STAGE_DECIDER,
@@ -36,7 +36,7 @@ import {
   needsDetails,
   rupeesShort,
 } from './project.logic';
-import { PickListStore } from '../../../core/pick-lists/pick-list.store';
+import { PickListStore } from '@autoreach/core/pick-lists/pick-list.store';
 
 type View = 'list' | 'board';
 

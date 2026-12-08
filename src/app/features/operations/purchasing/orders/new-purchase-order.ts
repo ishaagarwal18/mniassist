@@ -10,20 +10,20 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, firstValueFrom, of } from 'rxjs';
-import { checkPolicy } from '../../../../core/auth/permission';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { inr } from '../../../../core/util/format';
-import { readSupplierScope, supplierScopeParams } from '../../../../core/util/supplier-scope';
-import { CockpitOriginService } from '../../../../layout/cockpit-origin.service';
-import { ArTopbar } from '../../../../layout/topbar';
-import { InventoryService, StockLocationDto } from '../../../../proxy/inventory/inventory.service';
+import { checkPolicy } from '@autoreach/core/auth/permission';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { inr } from '@autoreach/core/util/format';
+import { readSupplierScope, supplierScopeParams } from '@autoreach/core/util/supplier-scope';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { InventoryService, StockLocationDto } from '@autoreach/api/inventory/inventory.service';
 import {
   PurchasingService,
   ReorderSuggestionDto,
-} from '../../../../proxy/inventory/purchasing.service';
-import { ProductService } from '../../../../proxy/library/product.service';
-import { ArButton, ArIcon, ArDateInput, ArSelect } from '../../../../ui';
+} from '@autoreach/api/inventory/purchasing.service';
+import { ProductService } from '@autoreach/api/library/product.service';
+import { ArButton, ArIcon, ArDateInput, ArSelect } from '@autoreach/ui';
 import { DraftLine, draftTotal, readLines } from '../../inventory/purchasing-logic';
 import {
   ArPfSupplier,

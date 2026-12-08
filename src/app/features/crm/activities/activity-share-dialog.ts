@@ -10,8 +10,8 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { ActivitySendLineDto, ReminderChannels } from '../../../proxy/activities';
-import { ArButton, ArDialog } from '../../../ui';
+import { ActivitySendLineDto, ReminderChannels } from '@autoreach/api/activities';
+import { ArButton, ArDialog } from '@autoreach/ui';
 import { ActivityDirectory } from './activity-directory';
 import { channelLabel } from './activity-links.logic';
 import { ActivityGateway } from './activity-gateway';

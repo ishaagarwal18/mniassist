@@ -2,10 +2,10 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 
-import { OnboardingStore } from '../../../core/services/onboarding.store';
-import { ToastService } from '../../../core/ui/toast.service';
-import { OnboardingChecklistService } from '../../../proxy/identity';
-import { OnboardingChecklistStep as Step } from '../../../proxy/identity/onboarding-checklist-step.enum';
+import { OnboardingStore } from '@autoreach/core/services/onboarding.store';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { OnboardingChecklistService } from '@autoreach/api/identity';
+import { OnboardingChecklistStep as Step } from '@autoreach/api/identity/onboarding-checklist-step.enum';
 import { ArOnboardingConsentRules, CONSENT_RULES, CONSENT_RULES_VERSION } from './consent-rules';
 
 describe('Get started consent rules', () => {

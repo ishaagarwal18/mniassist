@@ -1,4 +1,4 @@
-import { SpaOptionDto, SpaResaleRule } from '../../../proxy/oem/oem-pricing.service';
+import { SpaOptionDto, SpaResaleRule } from '@autoreach/api/oem/oem-pricing.service';
 import { QuoteRow, percentToBasisPoints, rupeesToPaise } from './quote-pricing';
 
 /** What the special price on a quote line says about it: what stops the issue, and what only needs accepting. */

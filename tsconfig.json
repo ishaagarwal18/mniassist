@@ -13,7 +13,17 @@
     "experimentalDecorators": true,
     "importHelpers": true,
     "target": "ES2022",
-    "module": "preserve"
+    "module": "preserve",
+    "paths": {
+      "@autoreach/api": ["./libs/api/index.ts"],
+      "@autoreach/api/*": ["./libs/api/*"],
+      "@autoreach/core/*": ["./libs/core/*"],
+      "@autoreach/ui": ["./libs/ui/index.ts"],
+      "@autoreach/ui/*": ["./libs/ui/*"],
+      "@autoreach/layout/*": ["./libs/layout/*"],
+      "@app/*": ["./src/app/*"],
+      "@env/*": ["./src/environments/*"]
+    }
   },
   "angularCompilerOptions": {
     "enableI18nLegacyMessageIdFormat": false,

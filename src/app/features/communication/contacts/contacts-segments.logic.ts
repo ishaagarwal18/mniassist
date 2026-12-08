@@ -1,4 +1,4 @@
-import { IconName } from '../../../ui/icon';
+import { IconName } from '@autoreach/ui/icon';
 
 /** Format large counts compactly for mini icons: e.g. 12486 -> '12.5k', 1347 -> '1.3k', 284 -> '284', 1200000 -> '1.2M'. */
 export function compactCount(n: number): string {

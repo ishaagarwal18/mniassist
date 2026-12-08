@@ -6,7 +6,7 @@ import {
   MigrationState,
   RadarRowDto,
   RiskBand,
-} from '../../../../proxy/pipeline/obsolescence.service';
+} from '@autoreach/api/pipeline/obsolescence.service';
 import {
   atRiskSentence,
   formatAccessories,

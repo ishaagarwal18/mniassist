@@ -1,29 +1,29 @@
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ArChart } from '../../../ui/chart';
-import { ArChartSeries } from '../../../ui/chart-series';
+import { ArChart } from '@autoreach/ui/chart';
+import { ArChartSeries } from '@autoreach/ui/chart-series';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
-import { AnalyticsStore, ConversionDimension } from '../../../core/services/analytics.service';
-import { ChannelService } from '../../../core/services/channel.service';
-import { PipelineStore } from '../../../core/services/pipeline.service';
-import { ReportPeriodStore } from '../../../core/services/report-period.store';
-import { chartColours } from '../../../core/ui/chart-colours';
-import { inr } from '../../../core/util/format';
-import { formatKpi, kpiNote } from '../../../core/util/kpi';
-import { ArTopbar } from '../../../layout/topbar';
+import { AnalyticsStore, ConversionDimension } from '@autoreach/core/services/analytics.service';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { ReportPeriodStore } from '@autoreach/core/services/report-period.store';
+import { chartColours } from '@autoreach/core/ui/chart-colours';
+import { inr } from '@autoreach/core/util/format';
+import { formatKpi, kpiNote } from '@autoreach/core/util/kpi';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   AnalyticsExportFormat,
   AnalyticsService,
   ConversionEnquiryDto,
-} from '../../../proxy/analytics';
-import { ArBanner, ArButton, ArDialog, ArIcon, ArStatTile, ArState } from '../../../ui';
-import { ArGrid } from '../../../ui/grid';
-import { ArPeriodPicker } from '../../../ui/period-picker';
-import { ArSelect } from '../../../ui/select';
+} from '@autoreach/api/analytics';
+import { ArBanner, ArButton, ArDialog, ArIcon, ArStatTile, ArState } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ArPeriodPicker } from '@autoreach/ui/period-picker';
+import { ArSelect } from '@autoreach/ui/select';
 
 interface TrendBar {
   readonly date: string;

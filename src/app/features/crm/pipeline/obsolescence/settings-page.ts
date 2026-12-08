@@ -2,16 +2,16 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { ArTopbar } from '../../../../layout/topbar';
-import { TemplateService } from '../../../../proxy/messaging/template.service';
-import { TemplateStatus } from '../../../../proxy/messaging/template-status.enum';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
 import {
   ObsolescenceService,
   ObsolescenceSettingsDto,
-} from '../../../../proxy/pipeline/obsolescence.service';
-import { ArBanner, ArButton, ArCard } from '../../../../ui';
+} from '@autoreach/api/pipeline/obsolescence.service';
+import { ArBanner, ArButton, ArCard } from '@autoreach/ui';
 import { POINT_FIELDS, PointKey, settingsProblem } from './obsolescence.logic';
 
 type NumberKey =

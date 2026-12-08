@@ -3,7 +3,7 @@ import type {
   BusinessDayDto,
   HolidayDto,
   UpdateAutoReplySettingsInput,
-} from '../../../proxy/messaging/models';
+} from '@autoreach/api/messaging/models';
 
 /** Monday first, as Indian businesses write their week; values are .NET's DayOfWeek. */
 export const WEEK: readonly { day: number; label: string }[] = [

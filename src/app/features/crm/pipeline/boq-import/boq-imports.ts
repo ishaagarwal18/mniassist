@@ -4,17 +4,17 @@ import { RouterLink } from '@angular/router';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../../core/util/api-error';
-import { ArTopbar } from '../../../../layout/topbar';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   BoqImportListItemDto,
   BoqImportService,
   BoqImportSource,
   BoqImportState,
-} from '../../../../proxy/pipeline/boq-import.service';
-import type { ChipTone } from '../../../../ui/chip';
-import { ArBanner, ArButton, ArChip, ArState } from '../../../../ui';
-import { ArGrid } from '../../../../ui/grid';
+} from '@autoreach/api/pipeline/boq-import.service';
+import type { ChipTone } from '@autoreach/ui/chip';
+import { ArBanner, ArButton, ArChip, ArState } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
 import { STATE_LABEL, STATE_TONE } from './boq-import.logic';
 
 /** Every file import, newest first: the ones still reading, the ones waiting for review, and those already drafted. */

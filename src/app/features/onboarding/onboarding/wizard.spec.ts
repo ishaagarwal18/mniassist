@@ -2,11 +2,11 @@ import { TestBed } from '@angular/core/testing';
 import { Subject, of } from 'rxjs';
 import { ArOnboardingWizard } from './wizard';
 import { opensInline } from './step-panel';
-import { OnboardingStore } from '../../../core/services/onboarding.store';
-import { OnboardingChecklistService } from '../../../proxy/identity';
-import { AccountRecoveryService } from '../../../proxy/identity/account-recovery.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { OnboardingChecklistStep as Step } from '../../../proxy/identity/onboarding-checklist-step.enum';
+import { OnboardingStore } from '@autoreach/core/services/onboarding.store';
+import { OnboardingChecklistService } from '@autoreach/api/identity';
+import { AccountRecoveryService } from '@autoreach/api/identity/account-recovery.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { OnboardingChecklistStep as Step } from '@autoreach/api/identity/onboarding-checklist-step.enum';
 
 // The topbar brings third-party widgets unrelated to wizard placement.
 vi.mock('@syncfusion/ej2-angular-inputs', () => ({ TextBoxComponent: class {} }));

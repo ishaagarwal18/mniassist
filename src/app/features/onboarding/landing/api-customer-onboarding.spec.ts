@@ -3,7 +3,7 @@ import { TestBed } from '@angular/core/testing';
 import { RouterLink, provideRouter } from '@angular/router';
 import { afterEach, describe, expect, it } from 'vitest';
 
-import { ApiCustomerNumberSource, ApiCustomerOnboardingService } from '../../../proxy/registration';
+import { ApiCustomerNumberSource, ApiCustomerOnboardingService } from '@autoreach/api/registration';
 import { ArApiCustomerOnboarding } from './api-customer-onboarding';
 
 @Component({ selector: 'ar-auth-shell', template: '<ng-content />' })

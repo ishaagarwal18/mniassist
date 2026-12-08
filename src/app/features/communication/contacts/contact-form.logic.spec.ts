@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { DecisionRole } from '../../../proxy/contacts';
+import { DecisionRole } from '@autoreach/api/contacts';
 import {
   BLANK_CONTACT_DRAFT,
   ContactDraft,

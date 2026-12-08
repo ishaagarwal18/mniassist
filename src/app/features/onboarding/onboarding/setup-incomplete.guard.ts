@@ -1,7 +1,7 @@
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 
-import { OnboardingStore } from '../../../core/services/onboarding.store';
+import { OnboardingStore } from '@autoreach/core/services/onboarding.store';
 
 /**
  * Get started is for setting up: once every step of the checklist is done it leaves the menu, and its address goes to Home

@@ -2,11 +2,11 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { canOpenUrl } from '../../../core/auth/nav-access.guard';
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { PlanService } from '../../../core/services/plan.service';
-import { Campaign } from '../../../core/services/campaign.service';
-import { ArIcon } from '../../../ui';
+import { canOpenUrl } from '@autoreach/layout/nav-access.guard';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { PlanService } from '@autoreach/core/services/plan.service';
+import { Campaign } from '@autoreach/core/services/campaign.service';
+import { ArIcon } from '@autoreach/ui';
 import { campaignLinkGroups } from './campaign-links.logic';
 
 /** "Everything about this campaign": its template, audience and every related screen, that the user may open. */

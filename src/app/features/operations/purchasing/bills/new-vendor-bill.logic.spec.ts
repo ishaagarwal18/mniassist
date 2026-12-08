@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import type { PurchaseOrderDto } from '../../../../proxy/inventory/purchasing.service';
-import { GrnStatus, QcInspectionStatus } from '../../../../proxy/purchasing/purchasing-enums';
-import type { GoodsReceiptNoteDto } from '../../../../proxy/purchasing/goods-receipt-note.models';
+import type { PurchaseOrderDto } from '@autoreach/api/inventory/purchasing.service';
+import { GrnStatus, QcInspectionStatus } from '@autoreach/api/purchasing/purchasing-enums';
+import type { GoodsReceiptNoteDto } from '@autoreach/api/purchasing/goods-receipt-note.models';
 import {
   BillForm,
   billTotals,

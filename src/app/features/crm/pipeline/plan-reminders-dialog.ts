@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../core/util/api-error';
-import type { TemplateDto } from '../../../proxy/messaging/models';
-import { TemplateService } from '../../../proxy/messaging/template.service';
-import { TemplateStatus } from '../../../proxy/messaging/template-status.enum';
-import { ReminderService } from '../../../proxy/pipeline/reminder.service';
-import { ArButton } from '../../../ui';
-import { ArDialog } from '../../../ui/dialog';
+import { readApiError } from '@autoreach/core/util/api-error';
+import type { TemplateDto } from '@autoreach/api/messaging/models';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
+import { ReminderService } from '@autoreach/api/pipeline/reminder.service';
+import { ArButton } from '@autoreach/ui';
+import { ArDialog } from '@autoreach/ui/dialog';
 
 /** "30, 7" → [30, 7]: whole days from 1 to 365, largest first, no repeats. Null when the text isn't such a list. */
 export function parseLeadDays(text: string): number[] | null {

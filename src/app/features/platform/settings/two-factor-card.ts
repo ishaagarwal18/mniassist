@@ -1,13 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
-import { readApiError } from '../../../core/util/api-error';
-import { settled } from '../../../core/util/resource';
-import { ToastService } from '../../../core/ui/toast.service';
-import { TwoFactorService } from '../../../proxy/identity/two-factor.service';
-import type { AuthenticatorSetupDto, TwoFactorStatusDto } from '../../../proxy/identity/models';
-import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArPasswordField } from '../../../ui';
-import { ArQrCode } from '../../../ui/qr-code';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { settled } from '@autoreach/core/util/resource';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { TwoFactorService } from '@autoreach/api/identity/two-factor.service';
+import type { AuthenticatorSetupDto, TwoFactorStatusDto } from '@autoreach/api/identity/models';
+import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArPasswordField } from '@autoreach/ui';
+import { ArQrCode } from '@autoreach/ui/qr-code';
 
 type Dialog = 'setup' | 'codes' | 'regenerate' | 'disable' | null;
 

@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angu
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { SpaLineCheckDto, SpaService } from '../../../proxy/oem/oem-pricing.service';
-import { SalesOrderService } from '../../../proxy/sales/sales-order.service';
-import { ArButton, ArChip } from '../../../ui';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { SpaLineCheckDto, SpaService } from '@autoreach/api/oem/oem-pricing.service';
+import { SalesOrderService } from '@autoreach/api/sales/sales-order.service';
+import { ArButton, ArChip } from '@autoreach/ui';
 
 /**
  * Actions on an issued quotation: turn it into a sales order (with the customer's PO), and check its lines against

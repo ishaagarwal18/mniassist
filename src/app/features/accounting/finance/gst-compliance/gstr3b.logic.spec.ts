@@ -5,7 +5,7 @@ import {
   Gstr2bLineDto,
   Gstr2bLineMatch,
   Gstr3bSummaryDto,
-} from '../../../../proxy/finance';
+} from '@autoreach/api/finance';
 import { documentLabel, lineTax, matchLabel } from './gstr2b-panel';
 import { gstr3bTableRows, setOffRows } from './gstr3b.logic';
 

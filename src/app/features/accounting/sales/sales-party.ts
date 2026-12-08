@@ -1,13 +1,13 @@
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { AccountMasterDataService } from '../../../core/services/account-master-data.service';
-import { AccountStore } from '../../../core/services/account.store';
-import { ContactService } from '../../../proxy/contacts/contact.service';
+import { AccountMasterDataService } from '@autoreach/core/services/account-master-data.service';
+import { AccountStore } from '@autoreach/core/services/account.store';
+import { ContactService } from '@autoreach/api/contacts/contact.service';
 import type {
   AccountShippingAddressDto,
   ContactDto,
   CustomerAccountDto,
-} from '../../../proxy/contacts/models';
+} from '@autoreach/api/contacts/models';
 
 /** One place goods can go, as a new invoice or challan offers it. */
 export interface ShipToOption {

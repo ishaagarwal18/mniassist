@@ -8,19 +8,19 @@ import {
   TemplateButtonKind,
   TemplateCategory,
   TemplateHeaderKind,
-} from '../../../core/models/template.model';
+} from '@autoreach/core/models/template.model';
 import {
   TemplateService,
   TemplateDraftTone,
   draftFromTemplate,
   emptyDraft,
-} from '../../../core/services/template.service';
-import { DraftedTemplateDto } from '../../../proxy/messaging';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArIcon, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
-import { IconName } from '../../../ui/icon';
-import { AR_EMBEDDED_PAGE } from '../../../core/ui/embedded-page';
+} from '@autoreach/core/services/template.service';
+import { DraftedTemplateDto } from '@autoreach/api/messaging';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArIcon, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
+import { IconName } from '@autoreach/ui/icon';
+import { AR_EMBEDDED_PAGE } from '@autoreach/core/ui/embedded-page';
 
 interface BodySegment {
   readonly text: string;

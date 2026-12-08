@@ -30,10 +30,10 @@ import {
   removeNode,
   snap,
   wirePath,
-} from '../../../core/models/automation-canvas';
-import { AutomationNodeKind } from '../../../proxy/messaging';
-import { ArIcon } from '../../../ui';
-import { IconName } from '../../../ui/icon';
+} from '@autoreach/core/models/automation-canvas';
+import { AutomationNodeKind } from '@autoreach/api/messaging';
+import { ArIcon } from '@autoreach/ui';
+import { IconName } from '@autoreach/ui/icon';
 
 export interface CanvasCard {
   title: string;

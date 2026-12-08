@@ -1,4 +1,4 @@
-import { ConsentSource } from '../../../proxy/contacts/consent-source.enum';
+import { ConsentSource } from '@autoreach/api/contacts/consent-source.enum';
 import { sourceLabel } from './contact-consent';
 
 describe('sourceLabel', () => {

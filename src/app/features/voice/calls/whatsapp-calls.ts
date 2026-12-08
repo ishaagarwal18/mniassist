@@ -10,19 +10,19 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { formatDuration } from '../../../core/services/softphone-logic';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { formatDuration } from '@autoreach/core/services/softphone-logic';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   WhatsAppCallDto,
   WhatsAppCallService,
-} from '../../../proxy/messaging/whats-app-call.service';
-import { ArButton, ArChip, ArDialog } from '../../../ui';
-import type { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/messaging/whats-app-call.service';
+import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import type { ChipTone } from '@autoreach/ui/chip';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 
 /**
  * M3: every WhatsApp call, both directions: who, when, how long, whether it was handed on, and its recording where one was kept.

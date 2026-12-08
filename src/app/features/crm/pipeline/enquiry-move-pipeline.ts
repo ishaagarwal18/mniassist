@@ -10,12 +10,12 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { EnquiryService } from '../../../proxy/pipeline/enquiry.service';
-import type { SalesPipelineDto } from '../../../proxy/pipeline/models';
-import { SalesPipelineService } from '../../../proxy/pipeline/sales-pipeline.service';
-import { ArButton } from '../../../ui';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { EnquiryService } from '@autoreach/api/pipeline/enquiry.service';
+import type { SalesPipelineDto } from '@autoreach/api/pipeline/models';
+import { SalesPipelineService } from '@autoreach/api/pipeline/sales-pipeline.service';
+import { ArButton } from '@autoreach/ui';
 
 /** Moves an enquiry to another sales pipeline, optionally straight into one of its stages. */
 @Component({

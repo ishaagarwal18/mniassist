@@ -1,5 +1,5 @@
-import { Gstr1Section } from '../../../../proxy/finance/finance-enums';
-import type { CreateGstAuditRegisterDto } from '../../../../proxy/finance/gst-compliance.models';
+import { Gstr1Section } from '@autoreach/api/finance/finance-enums';
+import type { CreateGstAuditRegisterDto } from '@autoreach/api/finance/gst-compliance.models';
 
 /** A register entry as typed: amounts in rupees, the date as yyyy-MM-dd. */
 export interface RegisterEntryDraft {

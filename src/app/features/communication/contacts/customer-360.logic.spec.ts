@@ -18,7 +18,7 @@ import {
   DeliveryChallanStatus,
   SalesInvoiceStatus,
   SalesOrderStatus,
-} from '../../../proxy/sales/sales-enums';
+} from '@autoreach/api/sales/sales-enums';
 
 describe('Customer 360 Logic', () => {
   describe('calculateCreditUtilization', () => {

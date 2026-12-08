@@ -1,6 +1,6 @@
-import { readApiError } from '../../../core/util/api-error';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { ArContactPicker } from '../../crm/pipeline/contact-picker';
-import type { PickerOption } from '../../../core/services/pipeline.service';
+import type { PickerOption } from '@autoreach/core/services/pipeline.service';
 import { LocalizationPipe, PermissionService } from '@abp/ng.core';
 import { DatePipe } from '@angular/common';
 import {
@@ -14,20 +14,20 @@ import {
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { ArTopbar } from '../../../layout/topbar';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   VoiceCallBatchDto,
   VoiceCallBatchService,
   VoiceCallRecipientDto,
-} from '../../../proxy/calling/voice-call-batch.service';
-import { ChannelDto } from '../../../proxy/channels/models';
-import { ChannelService } from '../../../proxy/channels/channel.service';
-import { ArButton } from '../../../ui/button';
-import { ArChip } from '../../../ui/chip';
-import { ArIcon } from '../../../ui/icon';
-import { ArStatTile } from '../../../ui/stat-tile';
+} from '@autoreach/api/calling/voice-call-batch.service';
+import { ChannelDto } from '@autoreach/api/channels/models';
+import { ChannelService } from '@autoreach/api/channels/channel.service';
+import { ArButton } from '@autoreach/ui/button';
+import { ArChip } from '@autoreach/ui/chip';
+import { ArIcon } from '@autoreach/ui/icon';
+import { ArStatTile } from '@autoreach/ui/stat-tile';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 
 interface BatchForm {
   name: string;

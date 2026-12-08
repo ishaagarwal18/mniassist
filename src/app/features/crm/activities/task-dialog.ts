@@ -18,10 +18,10 @@ import {
   RecurrenceFrequency,
   ReminderChannels,
   TaskPriority,
-} from '../../../proxy/activities';
-import { ArButton, ArDialog } from '../../../ui';
-import { ArDateInput } from '../../../ui/date-input';
-import { ArSelect } from '../../../ui/select';
+} from '@autoreach/api/activities';
+import { ArButton, ArDialog } from '@autoreach/ui';
+import { ArDateInput } from '@autoreach/ui/date-input';
+import { ArSelect } from '@autoreach/ui/select';
 import { ActivityDirectory } from './activity-directory';
 import { ActivityGateway } from './activity-gateway';
 import {
@@ -38,7 +38,7 @@ import { linksOf, toLinkInputs } from './activity-links.logic';
 import { ArRecurrencePicker } from './recurrence-picker';
 import { ArReminderChannels } from './reminder-channels';
 import { NO_REPEAT, RecurrenceDraft, recurrenceProblem, toDraft, toRecurrence } from './recurrence';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 
 /** How long before it is due to remind the assignee. */
 const REMINDERS: { label: string; minutes: number | null }[] = [

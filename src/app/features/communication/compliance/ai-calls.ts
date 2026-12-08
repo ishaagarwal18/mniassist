@@ -9,8 +9,8 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
-import { ArButton } from '../../../ui/button';
-import { ArState } from '../../../ui/state';
+import { ArButton } from '@autoreach/ui/button';
+import { ArState } from '@autoreach/ui/state';
 
 /** The workspace's AI call rules: the editable recording notice and the rules every AI call follows. */
 export interface VoiceCompliance {

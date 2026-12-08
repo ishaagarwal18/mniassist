@@ -3,14 +3,14 @@ import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ToastService } from '../../../core/ui/toast.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 import {
   ContactImportJobDto,
   ContactImportService,
   ContactImportStatus,
-} from '../../../proxy/contacts';
-import { ArDialog } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+} from '@autoreach/api/contacts';
+import { ArDialog } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 import { ArContactImport } from './contact-import-dialog';
 
 // The dialog and select are replaced through TestBed below. Keep their third-party

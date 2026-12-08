@@ -1,24 +1,24 @@
 import { Params } from '@angular/router';
 
-import { CustomerScope, scopeParams } from '../../../core/util/customer-scope';
+import { CustomerScope, scopeParams } from '@autoreach/core/util/customer-scope';
 import {
   DeliveryChallanDto,
   DispatchDeliveryChallanDto,
-} from '../../../proxy/sales/delivery-challan.models';
+} from '@autoreach/api/sales/delivery-challan.models';
 import {
   DeliveryChallanStatus,
   DeliveryChallanType,
   SalesInvoiceStatus,
   SalesOrderStatus,
   SalesPaymentMode,
-} from '../../../proxy/sales/sales-enums';
+} from '@autoreach/api/sales/sales-enums';
 import {
   RecordSalesInvoicePaymentDto,
   SalesInvoiceDto,
-} from '../../../proxy/sales/sales-invoice.models';
-import { SalesOrderDto } from '../../../proxy/sales/sales-order.models';
-import type { ChipTone } from '../../../ui';
-import { optionName, withOptionNames } from '../../../core/pick-lists/option-names';
+} from '@autoreach/api/sales/sales-invoice.models';
+import { SalesOrderDto } from '@autoreach/api/sales/sales-order.models';
+import type { ChipTone } from '@autoreach/ui';
+import { optionName, withOptionNames } from '@autoreach/core/pick-lists/option-names';
 
 /**
  * What the sales order, delivery challan and invoice screens share: status labels and tones, which actions a record allows, and the

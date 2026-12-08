@@ -9,9 +9,9 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { FieldServiceService, FieldVisitDto } from '../../../proxy/support/field-service.service';
-import { ArCard } from '../../../ui/card';
-import { ArChip } from '../../../ui/chip';
+import { FieldServiceService, FieldVisitDto } from '@autoreach/api/support/field-service.service';
+import { ArCard } from '@autoreach/ui/card';
+import { ArChip } from '@autoreach/ui/chip';
 
 /** How a visit's state reads to the office, and the chip tone for it. */
 export function visitStatus(state: FieldVisitDto['state']): {

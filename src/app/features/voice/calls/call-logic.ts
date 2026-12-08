@@ -4,8 +4,8 @@ import {
   VoiceCallDirection,
   VoiceCallMode,
   VoiceCallStatus,
-} from '../../../proxy/voice';
-import { optionNames } from '../../../core/pick-lists/option-names';
+} from '@autoreach/api/voice';
+import { optionNames } from '@autoreach/core/pick-lists/option-names';
 
 /** What a rep can say came of a call, in the order the form offers them. */
 export const OUTCOME_CHOICES: readonly CallOutcome[] = [
@@ -59,13 +59,6 @@ export function looksLikeNumber(text: string): boolean {
   return digits.length >= 10 && digits.length <= 15;
 }
 
-/** What a typed number becomes on the wire: a bare 10-digit Indian number gets the country code added; anything else is kept as
- *  typed, digits only. Mirrors the server's own `PhoneNumberRules.Normalise` for the one case a client can resolve without it. */
-export function toE164Digits(typed: string): string {
-  const digits = typed.replace(/\D/g, '');
-  return digits.length === 10 ? `91${digits}` : digits;
-}
-
 /** Digits with the country code shown the way people read them: "+91 98123 45678". */
 export function displayNumber(digits: string | null | undefined): string {
   if (!digits) return '';
@@ -101,3 +94,5 @@ export function outcomeToOffer(c: Pick<CallLogDto, 'outcome' | 'suggestedOutcome
 export function isLive(c: Pick<CallLogDto, 'isOver'>): boolean {
   return !c.isOver;
 }
+
+export { toE164Digits } from '@autoreach/core/util/phone-digits';

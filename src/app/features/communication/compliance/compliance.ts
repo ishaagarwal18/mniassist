@@ -1,8 +1,8 @@
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { firstValueFrom } from 'rxjs';
-import { readApiError } from '../../../core/util/api-error';
-import { ActivityDirectoryService } from '../../../proxy/activities/activity.service';
-import type { ActivityUserDto } from '../../../proxy/activities/activity.models';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ActivityDirectoryService } from '@autoreach/api/activities/activity.service';
+import type { ActivityUserDto } from '@autoreach/api/activities/activity.models';
 import { DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -13,19 +13,19 @@ import {
   ComplianceStore,
   DpdpRequest,
   ReqKind,
-} from '../../../core/services/compliance.service';
-import { BreachSeverity, DataRequestKind } from '../../../proxy/compliance';
-import { ArDateInput } from '../../../ui/date-input';
+} from '@autoreach/core/services/compliance.service';
+import { BreachSeverity, DataRequestKind } from '@autoreach/api/compliance';
+import { ArDateInput } from '@autoreach/ui/date-input';
 import { boardStatus, breachProblem, peopleStatus, toLocalInput } from './breach.logic';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArChip, ArDialog, ArStatTile } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArChip, ArDialog, ArStatTile } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 import { ArAiCallCompliance } from './ai-calls';
-import { ChipTone } from '../../../ui/chip';
+import { ChipTone } from '@autoreach/ui/chip';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../ui/grid';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 
 const KIND_LABEL: Record<ReqKind, string> = {
   access: 'Access',

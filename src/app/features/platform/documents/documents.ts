@@ -4,23 +4,23 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, firstValueFrom, forkJoin, map, of } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import {
   CreateLibraryDocumentDto,
   DocumentVisibility,
   LibraryDocumentDto,
   LibraryService,
-} from '../../../proxy/library';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArDialog, ArSearchBox, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+} from '@autoreach/api/library';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArDialog, ArSearchBox, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../ui/grid';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import type { DocumentDeliveryDto } from '../../../proxy/library/models';
-import { initialSearch } from '../../../core/util/customer-scope';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import type { DocumentDeliveryDto } from '@autoreach/api/library/models';
+import { initialSearch } from '@autoreach/core/util/customer-scope';
 
 interface Doc {
   id: string;

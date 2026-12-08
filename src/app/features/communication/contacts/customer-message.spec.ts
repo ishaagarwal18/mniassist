@@ -3,17 +3,17 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { of } from 'rxjs';
-import { ChannelService } from '../../../core/services/channel.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { CockpitOriginService } from '../../../layout/cockpit-origin.service';
-import { ContactService } from '../../../proxy/contacts/contact.service';
-import { CustomerAccountService } from '../../../proxy/contacts/customer-account.service';
-import { TemplateService } from '../../../proxy/messaging/template.service';
-import { CustomerCommunicationService } from '../../../proxy/sales/customer-communication.service';
-import { DeliveryChallanService } from '../../../proxy/sales/delivery-challan.service';
-import { SalesInvoiceService } from '../../../proxy/sales/sales-invoice.service';
-import { SalesOrderService } from '../../../proxy/sales/sales-order.service';
-import { SmsChannelService } from '../../../proxy/sms/sms-channel.service';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { ContactService } from '@autoreach/api/contacts/contact.service';
+import { CustomerAccountService } from '@autoreach/api/contacts/customer-account.service';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { CustomerCommunicationService } from '@autoreach/api/sales/customer-communication.service';
+import { DeliveryChallanService } from '@autoreach/api/sales/delivery-challan.service';
+import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
+import { SalesOrderService } from '@autoreach/api/sales/sales-order.service';
+import { SmsChannelService } from '@autoreach/api/sms/sms-channel.service';
 import { ArCustomerMessage } from './customer-message';
 
 describe('ArCustomerMessage template choices', () => {

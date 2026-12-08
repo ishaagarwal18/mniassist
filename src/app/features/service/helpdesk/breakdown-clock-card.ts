@@ -9,8 +9,11 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { BreakdownClockDto, BreakdownClockService } from '../../../proxy/support/escalation.service';
-import { ArCard } from '../../../ui';
+import {
+  BreakdownClockDto,
+  BreakdownClockService,
+} from '@autoreach/api/support/escalation.service';
+import { ArCard } from '@autoreach/ui';
 import { ACTION_FIELDS, CONDITION_TEXT, duration, hasAction } from './escalation.logic';
 
 /**

@@ -2,18 +2,18 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { inr } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { inr } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   AmcRenewalDto,
   AmcRenewalService,
   RenewalStatus,
   RenewalSummaryDto,
-} from '../../../proxy/pipeline/amc-renewal.service';
-import { SalesPipelineDto, SalesPipelineService } from '../../../proxy/pipeline';
-import { ArButton, ArChip, ArDialog, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+} from '@autoreach/api/pipeline/amc-renewal.service';
+import { SalesPipelineDto, SalesPipelineService } from '@autoreach/api/pipeline';
+import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 import {
   RENEWAL_STATUS_LABEL,
   daysLeft,
@@ -22,7 +22,7 @@ import {
   upliftBasisPoints,
   upliftPercent,
 } from './renewal-logic';
-import { initialSearch } from '../../../core/util/customer-scope';
+import { initialSearch } from '@autoreach/core/util/customer-scope';
 
 /**
  * The AMC Renewal Desk. Every AMC ending in the next 90 days, from the first reminder to the renewed contract. A customer's tap on

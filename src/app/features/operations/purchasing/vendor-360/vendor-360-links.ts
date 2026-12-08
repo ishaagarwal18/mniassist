@@ -2,12 +2,12 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { canOpenUrl } from '../../../../core/auth/nav-access.guard';
-import { checkPolicy } from '../../../../core/auth/permission';
-import { CurrentUserService } from '../../../../core/services/current-user.service';
-import { PlanService } from '../../../../core/services/plan.service';
-import { Vendor360Dto } from '../../../../proxy/purchasing/vendor-360.models';
-import { ArIcon } from '../../../../ui';
+import { canOpenUrl } from '@autoreach/layout/nav-access.guard';
+import { checkPolicy } from '@autoreach/core/auth/permission';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { PlanService } from '@autoreach/core/services/plan.service';
+import { Vendor360Dto } from '@autoreach/api/purchasing/vendor-360.models';
+import { ArIcon } from '@autoreach/ui';
 import { vendorLinkGroups, visibleVendorLinkGroups } from './vendor-360-links.logic';
 
 /**

@@ -4,23 +4,23 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../../core/auth/permission';
-import { ConfirmService } from '../../../../core/ui/confirm.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { ArTopbar } from '../../../../layout/topbar';
-import { BillOfMaterialService } from '../../../../proxy/manufacturing/bill-of-material.service';
-import type { BillOfMaterialDto } from '../../../../proxy/manufacturing/bill-of-material.models';
-import { InstalledAssetService } from '../../../../proxy/pipeline/installed-asset.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { BillOfMaterialService } from '@autoreach/api/manufacturing/bill-of-material.service';
+import type { BillOfMaterialDto } from '@autoreach/api/manufacturing/bill-of-material.models';
+import { InstalledAssetService } from '@autoreach/api/pipeline/installed-asset.service';
 import {
   ComponentSource,
   CreateUpdateInstalledComponentDto,
   InstalledComponentDto,
   InstalledComponentService,
   MachineCriticality,
-} from '../../../../proxy/pipeline/installed-component.service';
-import type { InstalledAssetDto } from '../../../../proxy/pipeline/models';
-import { ArBanner, ArButton, ArCard, ArChip } from '../../../../ui';
+} from '@autoreach/api/pipeline/installed-component.service';
+import type { InstalledAssetDto } from '@autoreach/api/pipeline/models';
+import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
 import { bandText, stageText, stageTone } from '../obsolescence/obsolescence.logic';
 import { ArMachineQrCard } from './machine-qr-card';
 

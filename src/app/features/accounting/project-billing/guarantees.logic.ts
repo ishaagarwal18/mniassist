@@ -1,9 +1,9 @@
-import type { ChipTone } from '../../../ui/chip';
+import type { ChipTone } from '@autoreach/ui/chip';
 import {
   BankGuaranteeKind,
   BankGuaranteeReturnCondition,
   BankGuaranteeStatus,
-} from '../../../proxy/project-billing/bank-guarantee.service';
+} from '@autoreach/api/project-billing/bank-guarantee.service';
 
 export const BG_KIND_TEXT: Record<BankGuaranteeKind, string> = {
   [BankGuaranteeKind.Advance]: 'Advance',

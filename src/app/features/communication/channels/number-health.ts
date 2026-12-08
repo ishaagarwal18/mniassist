@@ -10,19 +10,19 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { ChannelService } from '../../../proxy/channels/channel.service';
-import { MessagingTier } from '../../../proxy/channels/messaging-tier.enum';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ChannelService } from '@autoreach/api/channels/channel.service';
+import { MessagingTier } from '@autoreach/api/channels/messaging-tier.enum';
 import type {
   BusinessProfileDto,
   ChannelHealthDto,
   ChannelQualitySnapshotDto,
-} from '../../../proxy/channels/models';
-import { QualityRating } from '../../../proxy/channels/quality-rating.enum';
-import { ArButton, ArChip } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/channels/models';
+import { QualityRating } from '@autoreach/api/channels/quality-rating.enum';
+import { ArButton, ArChip } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 import { ArSendingLimitsCard } from './sending-limits-card';
 
 const QUALITY: Record<QualityRating, { tone: ChipTone; label: string }> = {

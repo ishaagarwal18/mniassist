@@ -8,14 +8,14 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { PlatformCheckoutRunner } from '../../../core/services/platform-checkout';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import type { WalletDto } from '../../../proxy/billing/models';
-import { PlatformCheckoutService } from '../../../proxy/billing/platform-checkout.service';
-import { WalletService } from '../../../proxy/billing/wallet.service';
-import { ArButton, ArChip } from '../../../ui';
+import { PlatformCheckoutRunner } from '@autoreach/core/services/platform-checkout';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import type { WalletDto } from '@autoreach/api/billing/models';
+import { PlatformCheckoutService } from '@autoreach/api/billing/platform-checkout.service';
+import { WalletService } from '@autoreach/api/billing/wallet.service';
+import { ArButton, ArChip } from '@autoreach/ui';
 
 /** Rupees typed by a person → paise for the API; NaN and negatives become 0. */
 export function rupeesToPaise(value: string | number): number {

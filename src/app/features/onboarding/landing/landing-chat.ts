@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ArIcon } from '../../../ui';
+import { ArIcon } from '@autoreach/ui';
 
 /** The landing hero's example conversation: a customer reports a fault, AI
  *  suggests the reply, the team acts. Its own component so the landing page's

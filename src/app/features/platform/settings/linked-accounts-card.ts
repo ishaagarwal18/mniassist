@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
-import { AccountSwitcher } from '../../../core/auth/account-switch';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { workspaceSlug } from '../../../core/util/workspace-slug';
-import { settled } from '../../../core/util/resource';
-import { LinkedAccountService } from '../../../proxy/identity/linked-account.service';
-import type { LinkedAccountDto } from '../../../proxy/identity/models';
-import { ArBanner, ArButton, ArCard, ArPasswordField } from '../../../ui';
+import { AccountSwitcher } from '@autoreach/core/auth/account-switch';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { workspaceSlug } from '@autoreach/core/util/workspace-slug';
+import { settled } from '@autoreach/core/util/resource';
+import { LinkedAccountService } from '@autoreach/api/identity/linked-account.service';
+import type { LinkedAccountDto } from '@autoreach/api/identity/models';
+import { ArBanner, ArButton, ArCard, ArPasswordField } from '@autoreach/ui';
 
 /**
  * Other accounts the same person owns — in another workspace, or on the platform — linked

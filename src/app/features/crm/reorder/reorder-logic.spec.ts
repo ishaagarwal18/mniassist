@@ -1,4 +1,4 @@
-import type { PublicReorderPartDto } from '../../../proxy/reorder/reorder-public.service';
+import type { PublicReorderPartDto } from '@autoreach/api/reorder/reorder-public.service';
 import {
   dueLabel,
   parseDays,

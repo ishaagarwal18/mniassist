@@ -5,7 +5,7 @@ import {
   WebFormFieldDto,
   WebFormFieldKind as K,
   WebFormFieldTarget as T,
-} from '../../../proxy/web-forms';
+} from '@autoreach/api/web-forms';
 import {
   campaignTags,
   checkAnswers,

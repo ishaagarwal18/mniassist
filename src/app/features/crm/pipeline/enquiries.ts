@@ -11,20 +11,24 @@ import {
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { DragEventArgs, KanbanModule } from '@syncfusion/ej2-angular-kanban';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { EnquiryCard, PickerOption, PipelineStore } from '../../../core/services/pipeline.service';
-import { LeadSource } from '../../../proxy/pipeline';
-import { registerSyncfusionLicense } from '../../../core/ui/syncfusion-license';
-import { ensureSyncfusionTheme } from '../../../core/ui/syncfusion-theme';
-import { inrCompact } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
-import { LanguageService } from '../../../core/i18n/language.service';
-import { ArButton, ArDialog, ArIcon } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import {
+  EnquiryCard,
+  PickerOption,
+  PipelineStore,
+} from '@autoreach/core/services/pipeline.service';
+import { LeadSource } from '@autoreach/api/pipeline';
+import { registerSyncfusionLicense } from '@autoreach/core/ui/syncfusion-license';
+import { ensureSyncfusionTheme } from '@autoreach/core/ui/syncfusion-theme';
+import { inrCompact } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { LanguageService } from '@autoreach/core/i18n/language.service';
+import { ArButton, ArDialog, ArIcon } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 import { ArEnquiryDrawer } from './enquiry-drawer';
 import { ArContactPicker } from './contact-picker';
-import { ToastService } from '../../../core/ui/toast.service';
-import { withOptionNames } from '../../../core/pick-lists/option-names';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { withOptionNames } from '@autoreach/core/pick-lists/option-names';
 import { L10n } from '@syncfusion/ej2-base';
 
 // Configure professional CRM terminology for empty pipeline stages

@@ -1,23 +1,23 @@
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
 import {
   SupportAccessService,
   SupportEngineerDto,
-} from '../../../proxy/platform/support-access.service';
+} from '@autoreach/api/platform/support-access.service';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 
-import { OpsService } from '../../../core/services/ops.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArChip, ArDialog } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { SupportGrant } from '../../../core/models/ops.model';
-import { ArGrid } from '../../../ui/grid';
+import { OpsService } from '@autoreach/core/services/ops.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { SupportGrant } from '@autoreach/core/models/ops.model';
+import { ArGrid } from '@autoreach/ui/grid';
 
 /**
  * The tenant's view of, and control over, AutoReach support entering their account.

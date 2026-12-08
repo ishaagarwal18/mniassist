@@ -11,11 +11,14 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
 import { FilterService, ToolbarService, TreeGridModule } from '@syncfusion/ej2-angular-treegrid';
 
-import { readApiError } from '../../../core/util/api-error';
-import { GetPermissionListResultDto, PermissionsService } from '../../../proxy/permission-management';
-import { ArBanner, ArButton, ArChip, ArDialog } from '../../../ui';
-import { ensureSyncfusionTheme } from '../../../core/ui/syncfusion-theme';
-import { registerSyncfusionLicense } from '../../../core/ui/syncfusion-license';
+import { readApiError } from '@autoreach/core/util/api-error';
+import {
+  GetPermissionListResultDto,
+  PermissionsService,
+} from '@autoreach/api/permission-management';
+import { ArBanner, ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ensureSyncfusionTheme } from '@autoreach/core/ui/syncfusion-theme';
+import { registerSyncfusionLicense } from '@autoreach/core/ui/syncfusion-license';
 import { describeGroup, describePermission } from './permission-text';
 
 registerSyncfusionLicense();

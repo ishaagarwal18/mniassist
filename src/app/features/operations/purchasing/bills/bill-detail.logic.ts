@@ -5,9 +5,9 @@ import {
   VendorBillDto,
   VendorBillStatus,
   VendorPaymentMode,
-} from '../../../../proxy/purchasing';
-import type { ChipTone } from '../../../../ui';
-import { withOptionNames } from '../../../../core/pick-lists/option-names';
+} from '@autoreach/api/purchasing';
+import type { ChipTone } from '@autoreach/ui';
+import { withOptionNames } from '@autoreach/core/pick-lists/option-names';
 
 type Chip = { label: string; tone: ChipTone };
 

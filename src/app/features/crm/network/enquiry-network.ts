@@ -2,10 +2,10 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { NetworkLeadDto, NetworkService } from '../../../proxy/network/network.service';
-import { ArButton, ArChip } from '../../../ui';
-import type { ChipTone } from '../../../ui/chip';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { NetworkLeadDto, NetworkService } from '@autoreach/api/network/network.service';
+import { ArButton, ArChip } from '@autoreach/ui';
+import type { ChipTone } from '@autoreach/ui/chip';
 import { LEAD_STATE_LABEL, leadTone, timeLeft } from './network-logic';
 import { ArRouteLeadDialog } from './route-lead-dialog';
 

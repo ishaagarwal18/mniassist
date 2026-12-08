@@ -1,4 +1,4 @@
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import { ArAutoTopUpCard } from './auto-top-up-card';
 import { ArRateHistoryCard } from './rate-history-card';
@@ -15,25 +15,28 @@ import {
   SubscriptionPlan,
   WalletService,
   WalletTransactionType,
-} from '../../../proxy/billing';
-import { inr } from '../../../core/util/format';
-import { readApiError } from '../../../core/util/api-error';
-import { PlatformCheckoutRunner, readCheckoutReturn } from '../../../core/services/platform-checkout';
+} from '@autoreach/api/billing';
+import { inr } from '@autoreach/core/util/format';
+import { readApiError } from '@autoreach/core/util/api-error';
+import {
+  PlatformCheckoutRunner,
+  readCheckoutReturn,
+} from '@autoreach/core/services/platform-checkout';
 import {
   PlatformCheckoutService,
   type CheckoutGatewayDto,
-} from '../../../proxy/billing/platform-checkout.service';
-import { ArTopbar } from '../../../layout/topbar';
+} from '@autoreach/api/billing/platform-checkout.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import { planByKey, priceLabel } from '../../onboarding/landing/landing-plans';
-import { ArBanner, ArButton, ArDialog, ArIcon, ArMeter } from '../../../ui';
+import { ArBanner, ArButton, ArDialog, ArIcon, ArMeter } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import {
   PlanCatalogService,
   type PlanDefinitionDto,
-} from '../../../proxy/billing/plan-catalog.service';
-import { ArGrid } from '../../../ui/grid';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
+} from '@autoreach/api/billing/plan-catalog.service';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 
 const PLAN_NAME: Record<SubscriptionPlan, string> = {
   [SubscriptionPlan.Starter]: 'Starter',

@@ -1,10 +1,10 @@
-import { grantedPolicy } from '../../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
-import { ArTopbar } from '../../../../layout/topbar';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   BillOfMaterialDto,
   BillOfMaterialService,
@@ -12,13 +12,13 @@ import {
   BomType,
   CreateBillOfMaterialDto,
   RoutingStage,
-} from '../../../../proxy/manufacturing';
-import { ArButton } from '../../../../ui/button';
-import { ArBanner } from '../../../../ui/banner';
-import { readApiError } from '../../../../core/util/api-error';
-import { ArChip, ChipTone } from '../../../../ui/chip';
-import { ArStatTile } from '../../../../ui/stat-tile';
-import { ArGrid } from '../../../../ui/grid';
+} from '@autoreach/api/manufacturing';
+import { ArButton } from '@autoreach/ui/button';
+import { ArBanner } from '@autoreach/ui/banner';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArChip, ChipTone } from '@autoreach/ui/chip';
+import { ArStatTile } from '@autoreach/ui/stat-tile';
+import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 
 @Component({
@@ -171,7 +171,9 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
             </e-column>
             <e-column headerText="Components" textAlign="Right" width="105">
               <ng-template #template let-b>
-                <span class="font-mono">{{ b.items.length }} part{{ b.items.length === 1 ? '' : 's' }}</span>
+                <span class="font-mono"
+                  >{{ b.items.length }} part{{ b.items.length === 1 ? '' : 's' }}</span
+                >
               </ng-template>
             </e-column>
             <e-column

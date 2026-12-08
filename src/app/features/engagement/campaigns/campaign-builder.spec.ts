@@ -3,13 +3,13 @@ import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, Router } from '@angular/router';
 import { of } from 'rxjs';
-import { ChannelService } from '../../../core/services/channel.service';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { CockpitOriginService } from '../../../layout/cockpit-origin.service';
-import { TemplateService } from '../../../proxy/messaging/template.service';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
 import { ArCampaignBuilder } from './campaign-builder';
-import { CampaignStore } from '../../../core/services/campaign.service';
+import { CampaignStore } from '@autoreach/core/services/campaign.service';
 
 describe('ArCampaignBuilder template choices', () => {
   it('offers approved templates by name and leaves out authentication ones', async () => {

@@ -1,8 +1,8 @@
 import { Params } from '@angular/router';
 
-import { Campaign } from '../../../core/services/campaign.service';
-import { ChannelKind } from '../../../proxy/channels/channel-kind.enum';
-import type { IconName } from '../../../ui/icon';
+import { Campaign } from '@autoreach/core/services/campaign.service';
+import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
+import type { IconName } from '@autoreach/ui/icon';
 
 /** One way out of an open campaign: a screen, opened on this campaign's template or audience where it can be. */
 export interface CampaignLink {

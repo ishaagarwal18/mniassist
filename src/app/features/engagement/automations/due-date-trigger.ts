@@ -1,4 +1,4 @@
-import { AutomationTriggerKind } from '../../../proxy/messaging';
+import { AutomationTriggerKind } from '@autoreach/api/messaging';
 
 /**
  * The date triggers (DueDateAutomations on the API): an invoice overdue by N days, an AMC contract ending in N days,

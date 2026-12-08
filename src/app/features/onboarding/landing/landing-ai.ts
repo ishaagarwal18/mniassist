@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ArIcon } from '../../../ui';
+import { ArIcon } from '@autoreach/ui';
 
 /**
  * The AI section: what the AI actually does in the product (suggested replies,

@@ -4,7 +4,7 @@ import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ArTopbar } from '../../../layout/topbar';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import { SharedVoiceAgentService } from '../../communication/channels/shared-voice-agent.service';
 import { ArVoiceAgentDialog } from '../../communication/channels/voice-agent-dialog';
 import { ArVoiceAgents } from './voice-agents';

@@ -10,17 +10,17 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   PlatformStatusService,
   StatusComponents,
   StatusImpact,
   type StatusIncidentDto,
-} from '../../../proxy/platform/platform-status.service';
-import { ArButton, ArChip, ArDialog } from '../../../ui';
+} from '@autoreach/api/platform/platform-status.service';
+import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
 import {
   COMPONENTS,
   componentNames,

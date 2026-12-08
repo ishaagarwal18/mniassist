@@ -11,16 +11,16 @@ import {
   signal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { TeamService } from '../../../proxy/identity/team.service';
-import type { TeamDto } from '../../../proxy/identity/models';
+import { TeamService } from '@autoreach/api/identity/team.service';
+import type { TeamDto } from '@autoreach/api/identity/models';
 import {
   WhatsAppCallService,
   WhatsAppIvrLookup,
   WhatsAppIvrOptionKind,
   WhatsAppIvrSettingsDto,
-} from '../../../proxy/messaging/whats-app-call.service';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ArBanner, ArButton, ArDialog, ArState } from '../../../ui';
+} from '@autoreach/api/messaging/whats-app-call.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ArBanner, ArButton, ArDialog, ArState } from '@autoreach/ui';
 import {
   IVR_KEYS,
   IvrRow,

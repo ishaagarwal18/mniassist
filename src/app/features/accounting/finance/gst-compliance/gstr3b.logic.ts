@@ -1,4 +1,4 @@
-import type { GstHeadsDto, Gstr3bSummaryDto } from '../../../../proxy/finance';
+import type { GstHeadsDto, Gstr3bSummaryDto } from '@autoreach/api/finance';
 
 export type Gstr3bRowType = 'outward' | 'itc' | 'reversal' | 'info' | 'cash';
 

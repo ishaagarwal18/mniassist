@@ -16,22 +16,22 @@ import {
 import {
   CaseInsensitiveUrlSerializer,
   collectStaticSegments,
-} from './core/util/case-insensitive-url-serializer';
-import { IdlePreloading } from './core/util/idle-preloading';
+} from '@autoreach/core/util/case-insensitive-url-serializer';
+import { IdlePreloading } from '@autoreach/core/util/idle-preloading';
 import { DISABLE_PROJECT_NAME, PermissionService, provideAbpCore, withOptions } from '@abp/ng.core';
 import { provideAbpOAuth } from '@abp/ng.oauth';
 
 import { routes } from './app.routes';
-import { HostBrandStore } from './core/services/host-brand.store';
-import { environment } from '../environments/environment';
-import { AgencyActingInterceptor } from './core/http/agency-acting.interceptor';
-import { ApiFeedbackInterceptor } from './core/http/api-feedback.interceptor';
-import { AutoReachPermissionService } from './core/auth/auto-reach-permission.service';
+import { HostBrandStore } from '@autoreach/core/services/host-brand.store';
+import { environment } from '@env/environment';
+import { AgencyActingInterceptor } from '@autoreach/core/http/agency-acting.interceptor';
+import { ApiFeedbackInterceptor } from '@autoreach/core/http/api-feedback.interceptor';
+import { AutoReachPermissionService } from '@autoreach/core/auth/auto-reach-permission.service';
 import {
   isMixedDevBuildError,
   isStaleChunkError,
   reloadForStaleChunk,
-} from './core/util/stale-chunk';
+} from '@autoreach/core/util/stale-chunk';
 
 /** Dev server only: an open tab mixing two copies of Angular after Vite re-bundled reloads once (see stale-chunk.ts). */
 class DevRebundleErrorHandler extends ErrorHandler {

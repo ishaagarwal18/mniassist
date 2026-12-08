@@ -1,4 +1,4 @@
-import type { ContactDto, CreateUpdateContactDto } from '../../../proxy/contacts/models';
+import type { ContactDto, CreateUpdateContactDto } from '@autoreach/api/contacts/models';
 
 export enum DecisionRole {
   Unknown = 0,

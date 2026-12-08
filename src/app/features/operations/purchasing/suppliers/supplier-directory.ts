@@ -12,19 +12,19 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { canOpenUrl } from '../../../../core/auth/nav-access.guard';
-import { CurrentUserService } from '../../../../core/services/current-user.service';
-import { PlanService } from '../../../../core/services/plan.service';
-import { inr } from '../../../../core/util/format';
+import { canOpenUrl } from '@autoreach/layout/nav-access.guard';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { PlanService } from '@autoreach/core/services/plan.service';
+import { inr } from '@autoreach/core/util/format';
 import {
   PurchasingService,
   SupplierListDto,
   SupplierListItemDto,
   SupplierListSort,
   SupplierListStatus,
-} from '../../../../proxy/inventory/purchasing.service';
-import { ArSearchBox } from '../../../../ui/search-box';
-import { ArGrid } from '../../../../ui/grid';
+} from '@autoreach/api/inventory/purchasing.service';
+import { ArSearchBox } from '@autoreach/ui/search-box';
+import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import {
   SupplierQuery,

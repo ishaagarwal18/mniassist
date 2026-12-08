@@ -2,19 +2,19 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
 
-import { Member, WORKSPACE_ROLES, WorkspaceStore } from '../../../core/services/workspace.store';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArChip, ArDialog, ArState } from '../../../ui';
-import { SessionService } from '../../../proxy/identity/session.service';
-import type { UserSessionDto } from '../../../proxy/identity/models';
-import { readApiError } from '../../../core/util/api-error';
-import { ArHasPermissionDirective } from '../../../core/auth/permission';
-import { ArGrid } from '../../../ui/grid';
-import { ArSelect } from '../../../ui/select';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { AccountSwitcher } from '../../../core/auth/account-switch';
-import { CurrentUserService } from '../../../core/services/current-user.service';
+import { Member, WORKSPACE_ROLES, WorkspaceStore } from '@autoreach/core/services/workspace.store';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
+import { SessionService } from '@autoreach/api/identity/session.service';
+import type { UserSessionDto } from '@autoreach/api/identity/models';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArHasPermissionDirective } from '@autoreach/core/auth/permission';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ArSelect } from '@autoreach/ui/select';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { AccountSwitcher } from '@autoreach/core/auth/account-switch';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
 
 /**
  * Users & roles (M07). Who is in the workspace, what each can do, and who has been

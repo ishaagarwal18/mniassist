@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { RouterLink } from '@angular/router';
 import { PermissionService } from '@abp/ng.core';
 
-import { checkPolicy } from '../../../core/auth/permission';
-import { showsInMenu } from '../../../core/auth/nav-access.guard';
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { PlanService } from '../../../core/services/plan.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArIcon, IconName } from '../../../ui';
+import { checkPolicy } from '@autoreach/core/auth/permission';
+import { showsInMenu } from '@autoreach/layout/nav-access.guard';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { PlanService } from '@autoreach/core/services/plan.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArIcon, IconName } from '@autoreach/ui';
 
 export interface ReportLink {
   readonly title: string;

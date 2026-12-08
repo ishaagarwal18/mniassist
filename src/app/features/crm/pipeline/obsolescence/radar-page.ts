@@ -4,11 +4,11 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../../core/auth/permission';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { count, inr, inrCompact } from '../../../../core/util/format';
-import { ArTopbar } from '../../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { count, inr, inrCompact } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   GetRadarInput,
   LifecycleStage,
@@ -23,8 +23,8 @@ import {
   RadarSummaryDto,
   RadarView,
   RiskBand,
-} from '../../../../proxy/pipeline/obsolescence.service';
-import { ArBanner, ArButton, ArChip, ArStatTile, ArState } from '../../../../ui';
+} from '@autoreach/api/pipeline/obsolescence.service';
+import { ArBanner, ArButton, ArChip, ArStatTile, ArState } from '@autoreach/ui';
 import {
   atRiskSentence,
   bandText,
@@ -35,7 +35,7 @@ import {
   stageTone,
   stateText,
 } from './obsolescence.logic';
-import { PickListStore } from '../../../../core/pick-lists/pick-list.store';
+import { PickListStore } from '@autoreach/core/pick-lists/pick-list.store';
 
 const PAGE = 500;
 

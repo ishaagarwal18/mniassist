@@ -1,20 +1,20 @@
 import { PermissionService } from '@abp/ng.core';
-import { grantedPolicy } from '../../../../core/auth/permission';
-import { ConfirmService } from '../../../../core/ui/confirm.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { CommonModule, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { ArTopbar } from '../../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   BillOfMaterialDto,
   BillOfMaterialService,
   BomStatus,
   RoutingStage,
-} from '../../../../proxy/manufacturing';
-import { ArBanner, ArButton, ArCard, ArChip, ChipTone } from '../../../../ui';
-import { readApiError } from '../../../../core/util/api-error';
-import { ArGrid } from '../../../../ui/grid';
+} from '@autoreach/api/manufacturing';
+import { ArBanner, ArButton, ArCard, ArChip, ChipTone } from '@autoreach/ui';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 
 @Component({

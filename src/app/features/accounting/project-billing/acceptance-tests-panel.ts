@@ -4,17 +4,17 @@ import { ChangeDetectionStrategy, Component, effect, inject, input, signal } fro
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
 import {
   AcceptanceTestKind,
   AcceptanceTestService,
   AcceptanceTestStatus,
   AcceptanceTestSummaryDto,
-} from '../../../proxy/project-billing/acceptance-test.service';
-import { ArButton, ArChip } from '../../../ui';
+} from '@autoreach/api/project-billing/acceptance-test.service';
+import { ArButton, ArChip } from '@autoreach/ui';
 import { TEST_KIND_TEXT, TEST_STATUS_TEXT, TEST_STATUS_TONE } from './tests.logic';
 
 /** The order's FAT, SAT and commissioning records: create one from the standard checklist, open it to record and send for signature. */

@@ -12,16 +12,16 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom, forkJoin, map, of, switchMap } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ChannelService as ChannelApi } from '../../../proxy/channels';
-import { DisplayNameStatus } from '../../../proxy/channels/display-name-status.enum';
-import { MessagingTier } from '../../../proxy/channels/messaging-tier.enum';
-import { QualityRating } from '../../../proxy/channels/quality-rating.enum';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArChip, ArDialog, ArPasswordField } from '../../../ui';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ChannelService as ChannelApi } from '@autoreach/api/channels';
+import { DisplayNameStatus } from '@autoreach/api/channels/display-name-status.enum';
+import { MessagingTier } from '@autoreach/api/channels/messaging-tier.enum';
+import { QualityRating } from '@autoreach/api/channels/quality-rating.enum';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArChip, ArDialog, ArPasswordField } from '@autoreach/ui';
 import { errorMessage } from '../../crm/activities/activity-logic';
 import { ArConnectNumberDialog } from './connect-number-dialog';
-import { ToastService } from '../../../core/ui/toast.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 
 type Quality = 'green' | 'yellow' | 'red' | 'unknown';
 type NameReviewState = 'pending' | 'approved' | 'rejected';

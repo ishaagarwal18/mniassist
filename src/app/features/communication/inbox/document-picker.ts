@@ -8,8 +8,8 @@ import {
 } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
-import { LibraryService } from '../../../proxy/library';
-import { ArDraggable, ArIcon, ArState } from '../../../ui';
+import { LibraryService } from '@autoreach/api/library';
+import { ArDraggable, ArIcon, ArState } from '@autoreach/ui';
 
 export interface PickedDocument {
   id: string;

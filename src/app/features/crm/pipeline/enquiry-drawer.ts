@@ -2,7 +2,7 @@ import { ArEnquiryMovePipeline } from './enquiry-move-pipeline';
 import {
   CompetitorBrandDto,
   CompetitorBrandService,
-} from '../../../proxy/projects/competitor-brand.service';
+} from '@autoreach/api/projects/competitor-brand.service';
 import { PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
@@ -17,23 +17,23 @@ import {
 } from '@angular/core';
 
 import { RouterLink } from '@angular/router';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { EnquiryStage, LeadSource, LostReasonCategory } from '../../../proxy/pipeline';
-import { EnquiryDetail, PipelineStore } from '../../../core/services/pipeline.service';
-import { inrCompact } from '../../../core/util/format';
-import { ArButton, ArChip, ArDialog, ArSelect, ChipTone } from '../../../ui';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { EnquiryStage, LeadSource, LostReasonCategory } from '@autoreach/api/pipeline';
+import { EnquiryDetail, PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { inrCompact } from '@autoreach/core/util/format';
+import { ArButton, ArChip, ArDialog, ArSelect, ChipTone } from '@autoreach/ui';
 import { ArEnquiryActivities } from '../activities/enquiry-activities';
 import { ArEnquiryCalls } from '../../voice/calls/enquiry-calls';
 import { ArEnquiryTickets } from '../../service/helpdesk/enquiry-tickets';
 import { ArEnquiryNetwork } from '../network/enquiry-network';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 import { PROFILE_FIELDS, ProfileField, profileFilled, profileInput } from './enquiry-profile';
 import {
   CustomFieldDefinitionDto,
   CustomFieldEntity,
   CustomFieldService,
-} from '../../../proxy/contacts';
+} from '@autoreach/api/contacts';
 import { ArCustomFieldInputs } from '../../communication/contacts/custom-field-inputs';
 import {
   customFieldAttributes,
@@ -42,7 +42,7 @@ import {
   showCustomValue,
   sortFields,
 } from '../../communication/contacts/custom-field-values';
-import { AccountMasterDataService } from '../../../core/services/account-master-data.service';
+import { AccountMasterDataService } from '@autoreach/core/services/account-master-data.service';
 
 /**
  * Premium Enquiry Details Workspace drawer (slide-over).

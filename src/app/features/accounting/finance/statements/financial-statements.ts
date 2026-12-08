@@ -9,19 +9,19 @@ import {
   untracked,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ArTopbar } from '../../../../layout/topbar';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   BalanceSheetResultDto,
   FinancialStatementService,
   ProfitAndLossResultDto,
   TrialBalanceResultDto,
-} from '../../../../proxy/finance';
-import { ArBanner, ArButton } from '../../../../ui';
-import { readApiError } from '../../../../core/util/api-error';
+} from '@autoreach/api/finance';
+import { ArBanner, ArButton } from '@autoreach/ui';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../../ui/grid';
-import { ArPeriodPicker } from '../../../../ui/period-picker';
-import { ReportPeriodStore } from '../../../../core/services/report-period.store';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ArPeriodPicker } from '@autoreach/ui/period-picker';
+import { ReportPeriodStore } from '@autoreach/core/services/report-period.store';
 
 const EMPTY_TRIAL_BALANCE: TrialBalanceResultDto = {
   items: [],

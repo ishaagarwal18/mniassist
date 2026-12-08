@@ -1,13 +1,13 @@
-import { grantedPolicy } from '../../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ConfirmService } from '../../../../core/ui/confirm.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { ArTopbar } from '../../../../layout/topbar';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   EWayBillStatus,
   EWayTransportMode,
@@ -15,8 +15,8 @@ import {
   GstComplianceService,
   GstPortalMode,
   GstPortalReadinessDto,
-} from '../../../../proxy/finance';
-import { ArBanner, ArButton, ArCard, ArChip } from '../../../../ui';
+} from '@autoreach/api/finance';
+import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
 import {
   askCancelReason,
   EWayForm,

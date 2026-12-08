@@ -3,8 +3,8 @@ import { Component, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ArTopbar } from '../../../layout/topbar';
-import { ChannelService } from '../../../proxy/channels/channel.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ChannelService } from '@autoreach/api/channels/channel.service';
 import { ArVoiceImpact, VoiceImpactReport, VoiceImpactService } from './voice-impact';
 
 @Component({ selector: 'ar-topbar', template: '' })

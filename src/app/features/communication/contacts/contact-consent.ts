@@ -1,4 +1,4 @@
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
@@ -12,14 +12,14 @@ import {
 import { DatePipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ConsentScope } from '../../../proxy/contacts/consent-scope.enum';
-import { ConsentSource } from '../../../proxy/contacts/consent-source.enum';
-import { ContactService } from '../../../proxy/contacts/contact.service';
-import type { ConsentRecordDto } from '../../../proxy/contacts/models';
-import { ArButton, ArChip } from '../../../ui';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ConsentScope } from '@autoreach/api/contacts/consent-scope.enum';
+import { ConsentSource } from '@autoreach/api/contacts/consent-source.enum';
+import { ContactService } from '@autoreach/api/contacts/contact.service';
+import type { ConsentRecordDto } from '@autoreach/api/contacts/models';
+import { ArButton, ArChip } from '@autoreach/ui';
 
 const SOURCE_LABEL: Record<ConsentSource, string> = {
   [ConsentSource.Website]: 'Website form',

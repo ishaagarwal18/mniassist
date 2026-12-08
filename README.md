@@ -16,11 +16,11 @@ npm run build
 |---|---|
 | `src/styles/_tokens.scss` | Every design token as a CSS custom property. Change a value here and it changes everywhere — no component hard-codes a colour. |
 | `src/styles.scss` | Reset, font loading, the `.ar-table` chrome, a couple of utility classes. |
-| `src/app/ui/` | The shared component library. Presentational, no injected services except where noted. |
-| `src/app/layout/` | App shell, sidebar, top bar, the nav model. |
-| `src/app/core/models/` | Domain types — channel, messaging, contact, conversation. |
-| `src/app/core/services/` | Signal-backed stores standing in for the API. |
-| `src/app/core/util/` | INR formatting, Indian digit grouping, the ticking clock signal. |
+| `libs/ui/` | The shared component library. Presentational, no injected services except where noted. |
+| `libs/layout/` | App shell, sidebar, top bar, the nav model. |
+| `libs/core/models/` | Domain types — channel, messaging, contact, conversation. |
+| `libs/core/services/` | Signal-backed stores standing in for the API. |
+| `libs/core/util/` | INR formatting, Indian digit grouping, the ticking clock signal. |
 | `src/app/features/` | Dashboard, inbox, campaign builder, contacts — each lazily routed. Grouped by business module (`features/<module>/<feature>/`; see `../autoreach-api/docs/architecture/modules.md`). |
 
 ## Component library
@@ -112,7 +112,7 @@ reviewable without a database. Set it to `false` (it is already `false` in
 `https://localhost:44320`, and the same screens bind to real data.
 
 Three services read that flag: `ChannelService`, `ContactService` and
-`InboxService` in `src/app/core/services`. Their public signals are identical in
+`InboxService` in `libs/core/services`. Their public signals are identical in
 both modes, so no component knows or cares which one is active.
 
 The one behavioural difference worth knowing: with the API live,
@@ -123,13 +123,13 @@ tenant's other numbers have already consumed today.
 
 ### The proxy layer
 
-`src/app/proxy` holds hand-authored proxies written to the exact conventions
+`libs/api` holds hand-authored proxies written to the exact conventions
 `abp generate-proxy -t ng` emits, so regenerating overwrites them cleanly. See
-`src/app/proxy/README.md` for the regeneration command and which modules are
+`libs/api/README.md` for the regeneration command and which modules are
 covered so far (channels, contacts, messaging, campaigns, analytics, billing —
 the generator will add the rest on its first real run).
 
-`src/app/core/api/mapping.ts` is the single place server DTOs become view models.
+`libs/core/api/mapping.ts` is the single place server DTOs become view models.
 DTOs are generated and will change; view models are hand-shaped for the screens.
 Keeping the translation in one file means a change on either side surfaces as one
 type error rather than a scatter of them.
@@ -167,7 +167,7 @@ the rest of the App Review checklist this page is one piece of.
 `/settings/branding` (`src/app/features/platform/settings/branding.ts`) lets a tenant
 upload a logo and pick two accent colours, backed by autoreach-api's new
 `BrandingAppService` — see that repo's README for the full backend account.
-`BrandingStore` (`src/app/core/services/branding.store.ts`) loads it once and
+`BrandingStore` (`libs/core/services/branding.store.ts`) loads it once and
 applies the colours as CSS custom properties (`--ar-tenant-primary`,
 `--ar-tenant-accent`) on the document root; the sidebar's brand mark and
 active-nav indicator read them with AutoReach's own defaults as a fallback, so

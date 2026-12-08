@@ -8,8 +8,8 @@ import {
   output,
 } from '@angular/core';
 import { Observable, catchError, map } from 'rxjs';
-import { PurchasingService } from '../../../proxy/inventory/purchasing.service';
-import { Vendor360Service } from '../../../proxy/purchasing';
+import { PurchasingService } from '@autoreach/api/inventory/purchasing.service';
+import { Vendor360Service } from '@autoreach/api/purchasing';
 
 /**
  * Shared by the purchasing "new" pages (purchase order, inward GRN, vendor bill, debit note): the page layout, the supplier

@@ -1,5 +1,5 @@
-import type { Breach } from '../../../core/services/compliance.service';
-import type { ChipTone } from '../../../ui/chip';
+import type { Breach } from '@autoreach/core/services/compliance.service';
+import type { ChipTone } from '@autoreach/ui/chip';
 
 /** A short status with the tone of its chip. */
 export interface BreachStatus {

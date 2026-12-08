@@ -1,4 +1,4 @@
-import { AutomationTriggerKind } from '../../../proxy/messaging';
+import { AutomationTriggerKind } from '@autoreach/api/messaging';
 import {
   defaultDueDays,
   dueCallVariables,

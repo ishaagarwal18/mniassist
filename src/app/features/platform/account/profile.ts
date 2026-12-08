@@ -1,11 +1,11 @@
 import { ArMyTeamsCard } from './my-teams-card';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArThemeToggle } from '../../../layout/theme-toggle';
-import { ArBanner, ArButton, ArCard, ArPasswordField, ArState } from '../../../ui';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArThemeToggle } from '@autoreach/layout/theme-toggle';
+import { ArBanner, ArButton, ArCard, ArPasswordField, ArState } from '@autoreach/ui';
 import { ArEmailConfirmationBanner } from './email-confirmation-banner';
 import { ArGoogleCalendarCard } from './google-calendar-card';
 import { ArProfilePictureCard } from './profile-picture-card';

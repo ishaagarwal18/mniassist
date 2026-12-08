@@ -1,12 +1,12 @@
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { IntegrationKind } from '../../../proxy/integrations/integration-kind.enum';
-import { IntegrationService } from '../../../proxy/integrations/integration.service';
-import { IntegrationState } from '../../../proxy/integrations/integration-state.enum';
-import { IntegrationConnectionDto } from '../../../proxy/integrations/models';
-import { ArButton, ArPasswordField } from '../../../ui';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { IntegrationKind } from '@autoreach/api/integrations/integration-kind.enum';
+import { IntegrationService } from '@autoreach/api/integrations/integration.service';
+import { IntegrationState } from '@autoreach/api/integrations/integration-state.enum';
+import { IntegrationConnectionDto } from '@autoreach/api/integrations/models';
+import { ArButton, ArPasswordField } from '@autoreach/ui';
 import { FieldErrors, hasErrors, helpdeskShopErrors, hostOf } from './connector-validation';
 
 type HelpdeskShopKind =

@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ArTopbar } from '../../../layout/topbar';
-import { TemplateStatus } from '../../../proxy/messaging/template-status.enum';
-import { TemplateService } from '../../../proxy/messaging/template.service';
-import { ShippingService, ShippingSettingsDto } from '../../../proxy/shipping/shipping.service';
-import { ArButton, ArCard, ArPasswordField } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { ShippingService, ShippingSettingsDto } from '@autoreach/api/shipping/shipping.service';
+import { ArButton, ArCard, ArPasswordField } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 import { isPincode } from '../../crm/reorder/shipping-logic';
 
 function problem(e: unknown, fallback: string): string {

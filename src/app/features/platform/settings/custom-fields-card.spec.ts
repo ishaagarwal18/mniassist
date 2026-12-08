@@ -1,5 +1,5 @@
-import { CustomFieldEntity } from '../../../proxy/contacts/custom-field-entity.enum';
-import { CustomFieldType } from '../../../proxy/contacts/custom-field-type.enum';
+import { CustomFieldEntity } from '@autoreach/api/contacts/custom-field-entity.enum';
+import { CustomFieldType } from '@autoreach/api/contacts/custom-field-type.enum';
 import {
   FieldDraft,
   draftToInput,

@@ -3,7 +3,7 @@ import {
   GoodsReceiptNoteDto,
   GrnStatus,
   QcInspectionStatus,
-} from '../../../../proxy/purchasing';
+} from '@autoreach/api/purchasing';
 
 /** One received line as the inspector records it. */
 export interface InspectionRow {

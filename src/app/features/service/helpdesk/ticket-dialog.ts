@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { ServiceTicketDto, TicketPriority } from '../../../proxy/support';
-import { ArButton, ArDialog } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+import { ServiceTicketDto, TicketPriority } from '@autoreach/api/support';
+import { ArButton, ArDialog } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 import { errorMessage } from '../../crm/activities/activity-logic';
 import {
   PRIORITY_CHOICES,

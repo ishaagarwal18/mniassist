@@ -9,11 +9,11 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import type { TemplateDto, TemplateLanguageGroupDto } from '../../../proxy/messaging/models';
-import { TemplateService } from '../../../proxy/messaging/template.service';
-import { TemplateStatus } from '../../../proxy/messaging/template-status.enum';
-import { ArButton, ArChip } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+import type { TemplateDto, TemplateLanguageGroupDto } from '@autoreach/api/messaging/models';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
+import { ArButton, ArChip } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 
 const LANGUAGES: Record<string, string> = {
   en: 'English',

@@ -14,19 +14,19 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
-import { readApiError } from '../../../core/util/api-error';
+import { readApiError } from '@autoreach/core/util/api-error';
 
-import { FeatureFlagDto, FeatureFlagService, SetFeatureFlagInput } from '../../../proxy/platform';
-import { PlatformAdminService } from '../../../proxy/administration';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArDialog } from '../../../ui';
-import { ArIcon } from '../../../ui/icon';
-import { ArStatTile } from '../../../ui/stat-tile';
-import { ArSearchBox } from '../../../ui/search-box';
-import { ArBanner } from '../../../ui/banner';
-import { ArGrid } from '../../../ui/grid';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
+import { FeatureFlagDto, FeatureFlagService, SetFeatureFlagInput } from '@autoreach/api/platform';
+import { PlatformAdminService } from '@autoreach/api/administration';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArIcon } from '@autoreach/ui/icon';
+import { ArStatTile } from '@autoreach/ui/stat-tile';
+import { ArSearchBox } from '@autoreach/ui/search-box';
+import { ArBanner } from '@autoreach/ui/banner';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 
 export interface FeatureDef {
   readonly value: string;

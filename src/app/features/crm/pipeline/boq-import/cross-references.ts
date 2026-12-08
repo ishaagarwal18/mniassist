@@ -4,19 +4,19 @@ import { RouterLink } from '@angular/router';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../../core/auth/permission';
-import { ConfirmService } from '../../../../core/ui/confirm.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { ArTopbar } from '../../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   CrossReferenceDto,
   CrossReferenceRelation,
   CrossReferenceService,
   CrossReferenceSource,
-} from '../../../../proxy/pipeline/cross-reference.service';
-import { ArBanner, ArButton, ArChip, ArState } from '../../../../ui';
-import { ArGrid } from '../../../../ui/grid';
+} from '@autoreach/api/pipeline/cross-reference.service';
+import { ArBanner, ArButton, ArChip, ArState } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
 import { CROSS_REFERENCE_TEMPLATE } from './boq-import.logic';
 
 const RELATION_LABEL: Record<CrossReferenceRelation, string> = {

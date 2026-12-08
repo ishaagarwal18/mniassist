@@ -5,17 +5,17 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { AccountMasterDataService } from '../../../core/services/account-master-data.service';
-import { AccountStore } from '../../../core/services/account.store';
-import { ContactService } from '../../../core/services/contact.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArTopbar } from '../../../layout/topbar';
+import { AccountMasterDataService } from '@autoreach/core/services/account-master-data.service';
+import { AccountStore } from '@autoreach/core/services/account.store';
+import { ContactService } from '@autoreach/core/services/contact.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   BusinessCardService,
   ContactService as ContactApi,
   DecisionRole,
-} from '../../../proxy/contacts';
-import { CustomFieldService } from '../../../proxy/contacts';
+} from '@autoreach/api/contacts';
+import { CustomFieldService } from '@autoreach/api/contacts';
 import { ArContactForm } from './contact-form';
 
 @Component({ selector: 'ar-topbar', template: '<ng-content />' })

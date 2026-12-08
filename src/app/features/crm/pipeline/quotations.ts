@@ -12,26 +12,26 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { PipelineStore, QState, Quotation } from '../../../core/services/pipeline.service';
-import { ContactService } from '../../../core/services/contact.service';
-import { readApiError } from '../../../core/util/api-error';
-import { inr } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip } from '../../../ui';
-import { ArIcon } from '../../../ui/icon';
-import { ArGrid } from '../../../ui/grid';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { PipelineStore, QState, Quotation } from '@autoreach/core/services/pipeline.service';
+import { ContactService } from '@autoreach/core/services/contact.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { inr } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip } from '@autoreach/ui';
+import { ArIcon } from '@autoreach/ui/icon';
+import { ArGrid } from '@autoreach/ui/grid';
 import { GridComponent, GridModule } from '@syncfusion/ej2-angular-grids';
 import {
   QuotationSignatureService,
   QuotationSignatureSummaryDto,
   SignatureRequestStatus,
-} from '../../../proxy/pipeline';
+} from '@autoreach/api/pipeline';
 import { SIGNATURE_STATUS_LABEL } from '../../service/signing/signing-logic';
 import { ArQuoteSignatureDialog } from './quote-signature-dialog';
-import { ChipTone } from '../../../ui/chip';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
+import { ChipTone } from '@autoreach/ui/chip';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 
 const STATE_TONE: Record<QState, ChipTone> = {
   draft: 'neutral',

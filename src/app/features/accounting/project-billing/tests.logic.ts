@@ -1,10 +1,10 @@
-import type { ChipTone } from '../../../ui/chip';
+import type { ChipTone } from '@autoreach/ui/chip';
 import {
   AcceptanceTestKind,
   AcceptanceTestStatus,
   AcceptanceTestItemDto,
   TestItemResult,
-} from '../../../proxy/project-billing/acceptance-test.service';
+} from '@autoreach/api/project-billing/acceptance-test.service';
 
 export const TEST_KIND_TEXT: Record<AcceptanceTestKind, string> = {
   [AcceptanceTestKind.Fat]: 'Factory acceptance test (FAT)',

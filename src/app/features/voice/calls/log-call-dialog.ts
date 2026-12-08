@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { CallLogDto, CallOutcome, VoiceCallDirection } from '../../../proxy/voice';
-import { ArButton, ArDialog } from '../../../ui';
-import { ArDateInput } from '../../../ui/date-input';
-import { ArSelect } from '../../../ui/select';
+import { CallLogDto, CallOutcome, VoiceCallDirection } from '@autoreach/api/voice';
+import { ArButton, ArDialog } from '@autoreach/ui';
+import { ArDateInput } from '@autoreach/ui/date-input';
+import { ArSelect } from '@autoreach/ui/select';
 import { errorMessage, fromLocalInput, toLocalInput } from '../../crm/activities/activity-logic';
 import { CallGateway } from './call-gateway';
 import { OUTCOME_CHOICES, OUTCOME_LABEL } from './call-logic';

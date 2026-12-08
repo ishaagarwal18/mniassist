@@ -2,20 +2,23 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { DatePipe } from '@angular/common';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
-import { readApiError } from '../../../core/util/api-error';
-import { settled } from '../../../core/util/resource';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ReportExportService } from '../../../proxy/reports/report-export.service';
-import type { ReportExportDto } from '../../../proxy/reports/models';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArCard, ArChip } from '../../../ui';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { settled } from '@autoreach/core/util/resource';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ReportExportService } from '@autoreach/api/reports/report-export.service';
+import type { ReportExportDto } from '@autoreach/api/reports/models';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArCard, ArChip } from '@autoreach/ui';
 import { RouterLink } from '@angular/router';
 import { PermissionService } from '@abp/ng.core';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ContactExportService } from '../../../proxy/contacts/contact-export.service';
-import { ContactExportStatus } from '../../../proxy/contacts/contact-export-status.enum';
-import type { ContactExportRequestDto } from '../../../proxy/contacts/models';
-import { STATUS as CONTACT_EXPORT_STATUS, exportToken } from '../../communication/contacts/contact-export-page';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ContactExportService } from '@autoreach/api/contacts/contact-export.service';
+import { ContactExportStatus } from '@autoreach/api/contacts/contact-export-status.enum';
+import type { ContactExportRequestDto } from '@autoreach/api/contacts/models';
+import {
+  STATUS as CONTACT_EXPORT_STATUS,
+  exportToken,
+} from '../../communication/contacts/contact-export-page';
 
 /** "1.2 MB" */
 export function fileSize(bytes: number): string {

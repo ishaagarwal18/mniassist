@@ -1,5 +1,5 @@
-import type { ChipTone } from '../../../ui/chip';
-import { LeadAdImportStatus } from '../../../proxy/lead-ads/lead-ads.service';
+import type { ChipTone } from '@autoreach/ui/chip';
+import { LeadAdImportStatus } from '@autoreach/api/lead-ads/lead-ads.service';
 
 const STATE_KEY = 'ar.leadAds.state';
 

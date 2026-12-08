@@ -1,6 +1,6 @@
-import type { SpaOptionDto } from '../../../proxy/oem/oem-pricing.service';
-import type { CatalogueMatchDto, QuotationLineDto } from '../../../proxy/pipeline';
-import { QuotePriceSource } from '../../../proxy/pipeline';
+import type { SpaOptionDto } from '@autoreach/api/oem/oem-pricing.service';
+import type { CatalogueMatchDto, QuotationLineDto } from '@autoreach/api/pipeline';
+import { QuotePriceSource } from '@autoreach/api/pipeline';
 
 /** One editable quotation line. Money is held as the text a person typed (rupees, percent), not as numbers. */
 export interface QuoteRow {

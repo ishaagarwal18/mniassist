@@ -9,15 +9,15 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { CannedReplyService } from '../../../proxy/messaging/canned-reply.service';
-import type { CannedReplyDto, CreateUpdateCannedReplyDto } from '../../../proxy/messaging/models';
-import { ArButton, ArChip } from '../../../ui';
-import { ArDialog } from '../../../ui/dialog';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { CannedReplyService } from '@autoreach/api/messaging/canned-reply.service';
+import type { CannedReplyDto, CreateUpdateCannedReplyDto } from '@autoreach/api/messaging/models';
+import { ArButton, ArChip } from '@autoreach/ui';
+import { ArDialog } from '@autoreach/ui/dialog';
 
 export interface ReplyDraft {
   id?: string;

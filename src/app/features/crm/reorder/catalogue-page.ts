@@ -6,12 +6,12 @@ import {
   PublicCatalogueDto,
   PublicCatalogueItemDto,
   PublicCatalogueService,
-} from '../../../proxy/reorder/public-catalogue.service';
-import { PublicReorderSubmittedDto } from '../../../proxy/reorder/reorder-public.service';
+} from '@autoreach/api/reorder/public-catalogue.service';
+import { PublicReorderSubmittedDto } from '@autoreach/api/reorder/reorder-public.service';
 import { apiMessage } from '../../service/signing/signing-logic';
 import { parseQuantity, rupees, stockText } from './reorder-logic';
 import { isPincode } from './shipping-logic';
-import { ArState } from '../../../ui/state';
+import { ArState } from '@autoreach/ui/state';
 
 type Step = 'loading' | 'unavailable' | 'browse' | 'done';
 

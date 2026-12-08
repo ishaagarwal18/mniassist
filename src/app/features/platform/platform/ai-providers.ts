@@ -11,11 +11,11 @@ import {
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton } from '../../../ui/button';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ArState } from '../../../ui/state';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton } from '@autoreach/ui/button';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ArState } from '@autoreach/ui/state';
 
 export interface AiProviderStatus {
   key: string;

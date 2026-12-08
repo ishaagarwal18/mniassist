@@ -3,11 +3,11 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   DealRegistrationDto,
   DealRegistrationService,
@@ -16,10 +16,10 @@ import {
   OemSupplierDto,
   SaveDealRegistrationInput,
   SpaService,
-} from '../../../proxy/oem/oem-pricing.service';
-import { CustomerAccountService } from '../../../proxy/contacts/customer-account.service';
-import { EnquiryService } from '../../../proxy/pipeline/enquiry.service';
-import { ArBanner, ArButton, ArCard, ArChip } from '../../../ui';
+} from '@autoreach/api/oem/oem-pricing.service';
+import { CustomerAccountService } from '@autoreach/api/contacts/customer-account.service';
+import { EnquiryService } from '@autoreach/api/pipeline/enquiry.service';
+import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
 import { ArAccountSearch, PickedAccount } from '../../operations/projects/account-search';
 import { REG_STATUS_TEXT, REG_STATUS_TONE, indiaDay, rupees, toPaise } from './oem.logic';
 

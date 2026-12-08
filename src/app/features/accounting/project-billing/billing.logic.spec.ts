@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { BillingTrigger } from '../../../proxy/project-billing/billing-plan.service';
+import { BillingTrigger } from '@autoreach/api/project-billing/billing-plan.service';
 import { MilestoneRow, amountsOf, planProblem, toInput, totalBp } from './billing.logic';
 
 const row = (name: string, percent: string, trigger = BillingTrigger.Manual): MilestoneRow => ({

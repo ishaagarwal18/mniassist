@@ -1,4 +1,4 @@
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
@@ -13,26 +13,26 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
 
-import { OpsService } from '../../../core/services/ops.service';
-import { WebhookSubscription } from '../../../core/models/ops.model';
+import { OpsService } from '@autoreach/core/services/ops.service';
+import { WebhookSubscription } from '@autoreach/core/models/ops.model';
 import { ArApiKeysCard } from './api-keys-card';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { readApiError } from '../../../core/util/api-error';
-import { WebhookEvent } from '../../../proxy/integrations/webhook-event.enum';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { WebhookEvent } from '@autoreach/api/integrations/webhook-event.enum';
 import {
   CrmOAuthService,
   CrmSyncConnectionStatusDto,
   CrmSyncService,
   IntegrationService,
-} from '../../../proxy/integrations';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArChip, ArDialog } from '../../../ui';
-import { ArTabs } from '../../../ui/tabs';
-import { ArGrid } from '../../../ui/grid';
-import { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/integrations';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArTabs } from '@autoreach/ui/tabs';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ChipTone } from '@autoreach/ui/chip';
 import { ArErpSyncSection } from './erp-sync-section';
 import { ArHelpdeskShopSection } from './helpdesk-shop-section';
-import { ToastService } from '../../../core/ui/toast.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 
 /** The CRM kinds with real deal/contact sync — matches ICrmDealSync/ICrmContactSync's
  * actual registered implementations, not every IntegrationKind. */

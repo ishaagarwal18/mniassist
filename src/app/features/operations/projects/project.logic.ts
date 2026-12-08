@@ -8,9 +8,9 @@ import {
   ProjectStage,
   SaveProjectInput,
   SpecStatus,
-} from '../../../proxy/projects/project.service';
-import type { ChipTone } from '../../../ui/chip';
-import { optionName, optionNames } from '../../../core/pick-lists/option-names';
+} from '@autoreach/api/projects/project.service';
+import type { ChipTone } from '@autoreach/ui/chip';
+import { optionName, optionNames } from '@autoreach/core/pick-lists/option-names';
 
 export const STAGES: ProjectStage[] = [
   ProjectStage.Identified,

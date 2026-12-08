@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Checks the hand-written API proxies (src/app/proxy/**/*.ts) against the API's real routes.
+// Checks the hand-written API proxies (libs/api/**/*.ts) against the API's real routes.
 //
 // The proxies are written by hand, and a guessed route fails only at runtime with a 404. This compares every
 // `method` + `url` a proxy calls with the routes the API publishes at /api/abp/api-definition.
 //
-//   node scripts/check-proxy-routes.mjs                 check against src/app/proxy/api-routes.snapshot.json (what CI runs)
+//   node scripts/check-proxy-routes.mjs                 check against libs/api/api-routes.snapshot.json (what CI runs)
 //   node scripts/check-proxy-routes.mjs --refresh URL   fetch URL/api/abp/api-definition from a running API and rewrite the snapshot
 //
 // Refresh the snapshot whenever the API's application services change, and commit it with the proxy change.
@@ -13,7 +13,7 @@ import { join, relative, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const proxyDir = join(root, 'src', 'app', 'proxy');
+const proxyDir = join(root, 'libs', 'api');
 const snapshotPath = join(proxyDir, 'api-routes.snapshot.json');
 
 const normalise = (url) =>

@@ -10,17 +10,17 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import {
   ServiceTicketDetailDto,
   ServiceTicketDto,
   TicketPriority,
   TicketStatus,
-} from '../../../proxy/support';
-import { ArButton, ArChip, ArDialog, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
-import { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/support';
+import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
+import { ChipTone } from '@autoreach/ui/chip';
 import { errorMessage } from '../../crm/activities/activity-logic';
 import { ActivityDirectory } from '../../crm/activities/activity-directory';
 import {
@@ -31,7 +31,7 @@ import {
   dueLabel,
   isFinished,
 } from './ticket-logic';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ServiceTicketGateway } from './ticket-gateway';
 
 const STATUS_TONE: Record<TicketStatus, ChipTone> = {

@@ -1,4 +1,4 @@
-import { EntityChangeType } from '../../../proxy/auditing/entity-change-type.enum';
+import { EntityChangeType } from '@autoreach/api/auditing/entity-change-type.enum';
 import {
   changeTypeLabel,
   changeTypeTone,

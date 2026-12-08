@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { ToastService } from '../../../core/ui/toast.service';
-import { CockpitOriginService } from '../../../layout/cockpit-origin.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { ShipmentDto, ShippingService } from '../../../proxy/shipping/shipping.service';
-import { AR_DIALOG_INLINE, ArState } from '../../../ui';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ShipmentDto, ShippingService } from '@autoreach/api/shipping/shipping.service';
+import { AR_DIALOG_INLINE, ArState } from '@autoreach/ui';
 import { REORDER_PAGE_STYLES } from './reorder-pages';
 import { ArReorderDispatch } from './reorder-shipping';
 

@@ -4,15 +4,15 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   DealRegistrationDto,
   DealRegistrationService,
   DealRegistrationStatus,
-} from '../../../proxy/oem/oem-pricing.service';
-import { ArBanner, ArButton, ArCard, ArChip } from '../../../ui';
+} from '@autoreach/api/oem/oem-pricing.service';
+import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
 import { REG_STATUS_TEXT, REG_STATUS_TONE, rupees } from './oem.logic';
 
 /** Deals registered with OEMs: who for, with which OEM, its reference and when it ends. */

@@ -20,12 +20,12 @@ import {
   KnowledgeArticleDto,
   KnowledgeAskResultDto,
   KnowledgeSource,
-} from '../../../proxy/knowledge/ai-assistant.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArChip, ArDialog } from '../../../ui';
-import { ArGrid } from '../../../ui/grid';
-import { ChipTone } from '../../../ui/chip';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+} from '@autoreach/api/knowledge/ai-assistant.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ChipTone } from '@autoreach/ui/chip';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 
 /** The channels the assistant can answer on, in the order the form lists them. */
 export const ASSISTANT_CHANNELS = [

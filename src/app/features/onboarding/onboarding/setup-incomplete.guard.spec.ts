@@ -1,8 +1,8 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, UrlTree, provideRouter } from '@angular/router';
 
-import { OnboardingStore } from '../../../core/services/onboarding.store';
-import { NAV, visibleForSetup } from '../../../layout/nav.model';
+import { OnboardingStore } from '@autoreach/core/services/onboarding.store';
+import { NAV, visibleForSetup } from '@autoreach/layout/nav.model';
 import { setupIncompleteGuard } from './setup-incomplete.guard';
 
 const getStarted = NAV.flatMap((g) => g.items).find((i) => i.route === '/getting-started')!;

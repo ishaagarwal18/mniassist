@@ -2,29 +2,29 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   SupplierScope,
   readSupplierScope,
   supplierScopeParams,
-} from '../../../core/util/supplier-scope';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+} from '@autoreach/core/util/supplier-scope';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ArSupplierScopeBar } from '../purchasing/supplier-scope-bar';
 import { ArSupplierDirectory } from '../purchasing/suppliers/supplier-directory';
-import { InventoryService, StockLocationDto } from '../../../proxy/inventory/inventory.service';
+import { InventoryService, StockLocationDto } from '@autoreach/api/inventory/inventory.service';
 import {
   PurchaseOrderDto,
   PurchasingService,
   ReorderSuggestionDto,
   SupplierDto,
-} from '../../../proxy/inventory/purchasing.service';
-import { ProductService } from '../../../proxy/library/product.service';
-import { ArButton, ArChip, ArDialog } from '../../../ui';
-import { ArGrid } from '../../../ui/grid';
+} from '@autoreach/api/inventory/purchasing.service';
+import { ProductService } from '@autoreach/api/library/product.service';
+import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArDateInput } from '../../../ui/date-input';
-import { ArSelect } from '../../../ui/select';
+import { ArDateInput } from '@autoreach/ui/date-input';
+import { ArSelect } from '@autoreach/ui/select';
 import { rupees } from '../../crm/reorder/reorder-logic';
 import { DraftLine, ORDER_STATE, draftTotal, readLines } from './purchasing-logic';
 import { parseLots, qty } from './stock-logic';

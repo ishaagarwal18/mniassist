@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, inject, input, OnInit, signal } fro
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { AccountProjectDto, ProjectService } from '../../../proxy/projects/project.service';
-import { ArChip } from '../../../ui';
+import { AccountProjectDto, ProjectService } from '@autoreach/api/projects/project.service';
+import { ArChip } from '@autoreach/ui';
 import { OUTCOME_TEXT, STAGE_TEXT, rolesText, rupeesShort } from './project.logic';
 
 /** Customer 360's Projects tab: every project the account is a party to, with its role there. */

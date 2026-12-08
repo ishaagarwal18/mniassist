@@ -9,7 +9,7 @@ import {
   BoqLineDecision,
   BoqMatchKind,
   BoqSheetMapDto,
-} from '../../../../proxy/pipeline/boq-import.service';
+} from '@autoreach/api/pipeline/boq-import.service';
 import {
   acceptableSuggestions,
   ratingsOf,

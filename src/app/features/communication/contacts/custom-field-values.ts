@@ -1,4 +1,4 @@
-import { CustomFieldDefinitionDto, CustomFieldType } from '../../../proxy/contacts';
+import { CustomFieldDefinitionDto, CustomFieldType } from '@autoreach/api/contacts';
 
 /**
  * The workspace's custom fields on a contact or an enquiry. Values live in the record's attributes under

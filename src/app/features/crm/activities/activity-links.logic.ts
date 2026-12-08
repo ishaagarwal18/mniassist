@@ -3,7 +3,7 @@ import {
   ActivityLinkInput,
   ActivityLinkType,
   ReminderChannels,
-} from '../../../proxy/activities';
+} from '@autoreach/api/activities';
 
 /** The record kinds a task or meeting can be linked to, in the order the picker offers them. */
 export const LINK_TYPES: { type: ActivityLinkType; label: string; plural: string }[] = [

@@ -3,8 +3,8 @@ import { ChangeDetectionStrategy, Component, effect, inject, input, signal } fro
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { SpaBillCheckDto, SpaReportService } from '../../../proxy/oem/spa-report.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { SpaBillCheckDto, SpaReportService } from '@autoreach/api/oem/spa-report.service';
 import { rupees } from './oem.logic';
 
 /**

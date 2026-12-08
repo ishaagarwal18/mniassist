@@ -10,10 +10,10 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ArButton, ArPasswordField } from '../../../ui';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ArButton, ArPasswordField } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 
 export interface VoiceFunctionParameter {
   name: string;

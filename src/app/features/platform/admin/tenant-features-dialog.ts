@@ -10,15 +10,15 @@ import {
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../core/util/api-error';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import {
   FeatureDto,
   FeatureGroupDto,
   FeaturesService,
   GetFeatureListResultDto,
-} from '../../../proxy/feature-management';
-import { ArBanner, ArButton, ArCard, ArDialog } from '../../../ui';
+} from '@autoreach/api/feature-management';
+import { ArBanner, ArButton, ArCard, ArDialog } from '@autoreach/ui';
 
 @Component({
   selector: 'ar-tenant-features-dialog',

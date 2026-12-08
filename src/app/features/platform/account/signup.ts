@@ -8,16 +8,16 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { readApiError } from '../../../core/util/api-error';
-import { workspaceNameProblem, workspaceSlug } from '../../../core/util/workspace-slug';
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { TenantSignupService } from '../../../proxy/registration';
-import { SubscriptionPlan } from '../../../proxy/billing/subscription-plan.enum';
-import { ArButton, ArPasswordField } from '../../../ui';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { workspaceNameProblem, workspaceSlug } from '@autoreach/core/util/workspace-slug';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { TenantSignupService } from '@autoreach/api/registration';
+import { SubscriptionPlan } from '@autoreach/api/billing/subscription-plan.enum';
+import { ArButton, ArPasswordField } from '@autoreach/ui';
 import { ArAuthShell } from './auth-shell';
-import { LanguageService } from '../../../core/i18n/language.service';
+import { LanguageService } from '@autoreach/core/i18n/language.service';
 import { planByKey, planKey, priceLabel } from '../../onboarding/landing/landing-plans';
-import { ArCaptcha } from '../../../ui/captcha';
+import { ArCaptcha } from '@autoreach/ui/captcha';
 
 /**
  * Anonymous "create your workspace" screen. Creates the tenant + its admin, then

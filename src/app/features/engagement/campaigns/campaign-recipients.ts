@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } fro
 import { DatePipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../core/util/api-error';
-import { CampaignService } from '../../../proxy/campaigns/campaign.service';
-import type { CampaignRecipientDto } from '../../../proxy/campaigns/models';
-import { MessageStatus } from '../../../proxy/messaging/message-status.enum';
-import { ArButton, ArChip } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { CampaignService } from '@autoreach/api/campaigns/campaign.service';
+import type { CampaignRecipientDto } from '@autoreach/api/campaigns/models';
+import { MessageStatus } from '@autoreach/api/messaging/message-status.enum';
+import { ArButton, ArChip } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 
 export const RECIPIENT_STATUS: Record<MessageStatus, { label: string; tone: ChipTone }> = {
   [MessageStatus.Queued]: { label: 'Queued', tone: 'neutral' },

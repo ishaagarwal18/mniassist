@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../ui/grid';
-import { ErpCustomerLedgerDto, ErpSyncService } from '../../../proxy/integrations/erp-sync.service';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ErpCustomerLedgerDto, ErpSyncService } from '@autoreach/api/integrations/erp-sync.service';
 import { rupees } from '../../billing/payments/payment-logic';
 
 /**

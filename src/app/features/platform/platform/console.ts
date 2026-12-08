@@ -1,23 +1,23 @@
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { IdentityUserService } from '../../../proxy/identity/identity-user.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { IdentityUserService } from '@autoreach/api/identity/identity-user.service';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom, forkJoin, map } from 'rxjs';
-import { PlatformAdminService } from '../../../proxy/administration';
-import { AtRiskStore } from '../../../core/services/at-risk.store';
-import { RateCardDto } from '../../../proxy/billing';
-import { SubscriptionPlan } from '../../../proxy/billing/subscription-plan.enum';
-import { MessagingTier } from '../../../proxy/channels/messaging-tier.enum';
-import { QualityRating } from '../../../proxy/channels/quality-rating.enum';
-import { PricingCategory } from '../../../proxy/messaging/pricing-category.enum';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArChip, ArDialog, ArStatTile } from '../../../ui';
-import { ArDateInput } from '../../../ui/date-input';
-import { ArSelect } from '../../../ui/select';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { PlatformAdminService } from '@autoreach/api/administration';
+import { AtRiskStore } from '@autoreach/core/services/at-risk.store';
+import { RateCardDto } from '@autoreach/api/billing';
+import { SubscriptionPlan } from '@autoreach/api/billing/subscription-plan.enum';
+import { MessagingTier } from '@autoreach/api/channels/messaging-tier.enum';
+import { QualityRating } from '@autoreach/api/channels/quality-rating.enum';
+import { PricingCategory } from '@autoreach/api/messaging/pricing-category.enum';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArChip, ArDialog, ArStatTile } from '@autoreach/ui';
+import { ArDateInput } from '@autoreach/ui/date-input';
+import { ArSelect } from '@autoreach/ui/select';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 
 type Quality = 'green' | 'yellow' | 'red' | 'unknown';
 

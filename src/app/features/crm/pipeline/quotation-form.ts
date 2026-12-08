@@ -1,5 +1,5 @@
 import { ArCatalogueItem } from '../../accounting/sales/catalogue-item';
-import type { ProductDto } from '../../../proxy/library/product.service';
+import type { ProductDto } from '@autoreach/api/library/product.service';
 import { ArQuotationActions } from './quotation-actions';
 import { PermissionService } from '@abp/ng.core';
 import {
@@ -13,34 +13,34 @@ import {
   untracked,
 } from '@angular/core';
 import { ArQuoteRevisions } from './quote-revisions';
-import { SpaOptionDto, SpaService } from '../../../proxy/oem/oem-pricing.service';
+import { SpaOptionDto, SpaService } from '@autoreach/api/oem/oem-pricing.service';
 import { SpaLineFindings, spaFindings, spaMargins } from './spa-line.logic';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { PickerOption, PipelineStore } from '../../../core/services/pipeline.service';
-import { TemplateService } from '../../../core/services/template.service';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { inr } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
-import { CockpitOriginService } from '../../../layout/cockpit-origin.service';
-import { ContactService as ContactApi } from '../../../proxy/contacts/contact.service';
-import { CustomerAccountService } from '../../../proxy/contacts/customer-account.service';
-import type { ContactDto } from '../../../proxy/contacts/models';
-import { PriceListDto } from '../../../proxy/library';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { PickerOption, PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { TemplateService } from '@autoreach/core/services/template.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { inr } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { ContactService as ContactApi } from '@autoreach/api/contacts/contact.service';
+import { CustomerAccountService } from '@autoreach/api/contacts/customer-account.service';
+import type { ContactDto } from '@autoreach/api/contacts/models';
+import { PriceListDto } from '@autoreach/api/library';
 import {
   CatalogueMatchDto,
   QuotationDto,
   QuotationState,
   QuotePriceSource,
   RepriceResultDto,
-} from '../../../proxy/pipeline';
-import { ArBanner, ArButton, ArCard, ArChip, ArState } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/pipeline';
+import { ArBanner, ArButton, ArCard, ArChip, ArState } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 import { ArContactPicker } from './contact-picker';
 import { QuoteContext, QuoteEditorApi } from './quote-editor.api';
 import {

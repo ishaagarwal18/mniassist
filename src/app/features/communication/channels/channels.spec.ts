@@ -6,12 +6,12 @@ import { signal } from '@angular/core';
 import { of, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ChannelService as ChannelStore } from '../../../core/services/channel.service';
-import type { Channel } from '../../../core/models/channel.model';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArMeter } from '../../../ui';
-import { ChannelService as ChannelApi } from '../../../proxy/channels';
+import { ChannelService as ChannelStore } from '@autoreach/core/services/channel.service';
+import type { Channel } from '@autoreach/core/models/channel.model';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArMeter } from '@autoreach/ui';
+import { ChannelService as ChannelApi } from '@autoreach/api/channels';
 import { ArChannels } from './channels';
 import { ArConnectNumberDialog } from './connect-number-dialog';
 import { ArSmsInboundCard } from './sms-inbound-card';

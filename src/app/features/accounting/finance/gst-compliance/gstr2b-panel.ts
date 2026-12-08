@@ -13,10 +13,10 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../../core/auth/permission';
-import { ConfirmService } from '../../../../core/ui/confirm.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { ArGstr2bPortalPull } from './gstr2b-portal-pull';
 import {
   Gstr2bDocumentType,
@@ -25,8 +25,8 @@ import {
   Gstr2bMissingBillDto,
   Gstr2bService,
   Gstr2bStatementDto,
-} from '../../../../proxy/finance';
-import { ArBanner, ArButton, ArCard, ArChip, ChipTone } from '../../../../ui';
+} from '@autoreach/api/finance';
+import { ArBanner, ArButton, ArCard, ArChip, ChipTone } from '@autoreach/ui';
 
 /**
  * A GSTR-2B JSON for a busy month runs to a few megabytes. It travels as an escaped string, about 15% larger, and the

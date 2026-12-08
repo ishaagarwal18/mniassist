@@ -3,24 +3,24 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   RetentionReleaseCondition,
   RetentionRowDto,
   RetentionService,
   RetentionStatus,
-} from '../../../proxy/project-billing/retention.service';
-import { SalesPaymentMode } from '../../../proxy/sales/sales-enums';
+} from '@autoreach/api/project-billing/retention.service';
+import { SalesPaymentMode } from '@autoreach/api/sales/sales-enums';
 import {
   BankGuaranteeDto,
   BankGuaranteeService,
-} from '../../../proxy/project-billing/bank-guarantee.service';
+} from '@autoreach/api/project-billing/bank-guarantee.service';
 import { BG_KIND_TEXT, BG_STATUS_TEXT, BG_STATUS_TONE, expiryTone } from './guarantees.logic';
-import { ArBanner, ArButton, ArCard, ArChip, ArStatTile } from '../../../ui';
-import type { ChipTone } from '../../../ui/chip';
+import { ArBanner, ArButton, ArCard, ArChip, ArStatTile } from '@autoreach/ui';
+import type { ChipTone } from '@autoreach/ui/chip';
 
 const STATUS_TEXT: Record<RetentionStatus, string> = {
   [RetentionStatus.NotDue]: 'Not due',

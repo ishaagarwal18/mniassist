@@ -10,15 +10,15 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
 import {
   BoqFileMappingDto,
   BoqImportDto,
   BoqImportService,
   BoqSheetMapDto,
-} from '../../../../proxy/pipeline/boq-import.service';
-import { ArButton, ArChip } from '../../../../ui';
+} from '@autoreach/api/pipeline/boq-import.service';
+import { ArButton, ArChip } from '@autoreach/ui';
 import {
   COLUMN_ROLES,
   ColumnRole,

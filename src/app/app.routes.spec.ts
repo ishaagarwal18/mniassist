@@ -5,9 +5,9 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { describe, expect, it, vi } from 'vitest';
 import { PermissionService } from '@abp/ng.core';
 import { routes } from './app.routes';
-import { CurrentUserService } from './core/services/current-user.service';
-import { PlanService } from './core/services/plan.service';
-import { ToastService } from './core/ui/toast.service';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { PlanService } from '@autoreach/core/services/plan.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 import { ArNotFound } from './features/platform/not-found/not-found';
 
 @Component({ template: 'Sign in' })

@@ -2,16 +2,16 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   DpdpProfileDto,
   DpdpReadinessDto,
   DpdpReadinessService,
   ReadinessStatus,
-} from '../../../proxy/compliance/dpdp-readiness.service';
-import { ArButton, ArChip, ArState } from '../../../ui';
-import type { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/compliance/dpdp-readiness.service';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
+import type { ChipTone } from '@autoreach/ui/chip';
 
 const NOTICE_LANGUAGES: { code: string; label: string }[] = [
   { code: 'en', label: 'English' },

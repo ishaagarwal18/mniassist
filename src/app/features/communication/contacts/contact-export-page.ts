@@ -10,13 +10,13 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { ContactExportStatus } from '../../../proxy/contacts/contact-export-status.enum';
-import { ContactExportService } from '../../../proxy/contacts/contact-export.service';
-import type { ContactExportRequestDto } from '../../../proxy/contacts/models';
-import { ArButton, ArChip } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ContactExportStatus } from '@autoreach/api/contacts/contact-export-status.enum';
+import { ContactExportService } from '@autoreach/api/contacts/contact-export.service';
+import type { ContactExportRequestDto } from '@autoreach/api/contacts/models';
+import { ArButton, ArChip } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 
 export const STATUS: Record<ContactExportStatus, { tone: ChipTone; label: string }> = {
   [ContactExportStatus.Pending]: { tone: 'neutral', label: 'Waiting to start' },

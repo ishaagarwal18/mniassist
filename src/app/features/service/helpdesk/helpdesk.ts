@@ -10,23 +10,23 @@ import { PermissionService } from '@abp/ng.core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   ServiceTicketDto,
   ServiceTicketSummaryDto,
   TicketPriority,
   TicketStatus,
-} from '../../../proxy/support';
-import { ArButton, ArChip, ArSearchBox, ArStatTile, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
-import { ChipTone } from '../../../ui/chip';
-import { ArGrid } from '../../../ui/grid';
+} from '@autoreach/api/support';
+import { ArButton, ArChip, ArSearchBox, ArStatTile, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
+import { ChipTone } from '@autoreach/ui/chip';
+import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { errorMessage } from '../../crm/activities/activity-logic';
 import { PRIORITY_LABEL, STATUS_LABEL, dueLabel } from './ticket-logic';
 import { ServiceTicketGateway } from './ticket-gateway';
-import { initialSearch } from '../../../core/util/customer-scope';
+import { initialSearch } from '@autoreach/core/util/customer-scope';
 
 const STATUS_TONE: Record<TicketStatus, ChipTone> = {
   [TicketStatus.Open]: 'amber',

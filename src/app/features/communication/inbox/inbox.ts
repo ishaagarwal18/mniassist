@@ -1,7 +1,7 @@
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { VoiceChannelService } from '../../../proxy/voice/voice-channel.service';
-import type { ChipTone } from '../../../ui/chip';
-import { readApiError } from '../../../core/util/api-error';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { VoiceChannelService } from '@autoreach/api/voice/voice-channel.service';
+import type { ChipTone } from '@autoreach/ui/chip';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { ArMyMentions } from './my-mentions';
 import { ArConversationNotes } from './conversation-notes';
 import { ActivityDirectory } from '../../crm/activities/activity-directory';
@@ -21,44 +21,44 @@ import {
   viewChild,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { SmsChannelService, SmsTemplateDto } from '../../../proxy/sms/sms-channel.service';
-import { InboxService } from '../../../core/services/inbox.service';
+import { SmsChannelService, SmsTemplateDto } from '@autoreach/api/sms/sms-channel.service';
+import { InboxService } from '@autoreach/core/services/inbox.service';
 import { previewSms, sendableSmsTemplates, smsVariablesComplete } from './sms-logic';
 import { PermissionService } from '@abp/ng.core';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { PaymentService } from '../../../proxy/payments/payment.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { PaymentService } from '@autoreach/api/payments/payment.service';
 import { amountProblem } from '../../billing/payments/payment-logic';
-import { Conversation } from '../../../core/models/conversation.model';
-import { untilLabel } from '../../../core/util/format';
-import { tickingNow } from '../../../core/util/now';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArAvatar, ArButton, ArChip, ArDialog, ArIcon, ArSearchBox } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
-import { ChannelService } from '../../../core/services/channel.service';
-import { ArChannelHealthStrip } from '../../../ui/channel-health-strip';
+import { Conversation } from '@autoreach/core/models/conversation.model';
+import { untilLabel } from '@autoreach/core/util/format';
+import { tickingNow } from '@autoreach/core/util/now';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArAvatar, ArButton, ArChip, ArDialog, ArIcon, ArSearchBox } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { ArChannelHealthStrip } from '@autoreach/ui/channel-health-strip';
 import { ArDocumentPicker, PickedDocument } from './document-picker';
 import { ArSendReorderLink } from '../../crm/reorder/send-reorder-link';
 import { ArCallDialog } from '../../voice/calls/call-dialog';
-import { InboxService as InboxApi } from '../../../proxy/messaging/inbox.service';
+import { InboxService as InboxApi } from '@autoreach/api/messaging/inbox.service';
 import {
   WhatsAppCallService,
   CallPermissionDto,
-} from '../../../proxy/messaging/whats-app-call.service';
+} from '@autoreach/api/messaging/whats-app-call.service';
 import {
   PhotoDraftDto,
   PhotoQuoteService,
   PhotoReadingDto,
-} from '../../../proxy/pipeline/photo-quote.service';
-import { BoqImportService } from '../../../proxy/pipeline/boq-import.service';
-import { inr } from '../../../core/util/format';
+} from '@autoreach/api/pipeline/photo-quote.service';
+import { BoqImportService } from '@autoreach/api/pipeline/boq-import.service';
+import { inr } from '@autoreach/core/util/format';
 import { RouterLink } from '@angular/router';
-import { WhatsAppCallSession } from '../../../core/services/whatsapp-call.session';
-import { ToastService } from '../../../core/ui/toast.service';
-import { persistedToggle } from '../../../core/util/persisted-toggle';
+import { WhatsAppCallSession } from '@autoreach/core/services/whatsapp-call.session';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { persistedToggle } from '@autoreach/core/util/persisted-toggle';
 
-import { ConversationState } from '../../../proxy/messaging/conversation-state.enum';
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { ArAuthHref, ArAuthSrc } from '../../../core/media/protected-media';
+import { ConversationState } from '@autoreach/api/messaging/conversation-state.enum';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { ArAuthHref, ArAuthSrc } from '@autoreach/core/media/protected-media';
 import { ArShareLocationDialog, SharedLocation } from './share-location-dialog';
 import { ArConversationWorkStatus, workChipFor } from './conversation-work-status';
 import { channelBadge, clockTime, dayHeading, statusTicks } from './thread-display.logic';

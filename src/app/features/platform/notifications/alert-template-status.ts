@@ -2,11 +2,11 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { TemplateService } from '../../../proxy/messaging/template.service';
-import { TemplateStatus } from '../../../proxy/messaging/template-status.enum';
-import type { TemplateDto } from '../../../proxy/messaging/models';
-import { ArChip } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
+import type { TemplateDto } from '@autoreach/api/messaging/models';
+import { ArChip } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 
 /** The library template WhatsApp alerts go out on (NotificationDeliveryWorker / AlertTemplateWorker). */
 export const ALERT_TEMPLATE_NAME = 'ops_alert';

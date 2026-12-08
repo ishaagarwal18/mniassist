@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { CustomerAccountService } from '../../../proxy/contacts/customer-account.service';
+import { CustomerAccountService } from '@autoreach/api/contacts/customer-account.service';
 
 export interface PickedAccount {
   id: string;

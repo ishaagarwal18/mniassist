@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { rxResource } from '@angular/core/rxjs-interop';
-import { settled } from '../../../core/util/resource';
-import { SecurityLogService } from '../../../proxy/identity/security-log.service';
-import type { SecurityLogDto } from '../../../proxy/identity/models';
-import { ArCard, ArChip } from '../../../ui';
+import { settled } from '@autoreach/core/util/resource';
+import { SecurityLogService } from '@autoreach/api/identity/security-log.service';
+import type { SecurityLogDto } from '@autoreach/api/identity/models';
+import { ArCard, ArChip } from '@autoreach/ui';
 import {
   browserSummary,
   securityActionLabel,

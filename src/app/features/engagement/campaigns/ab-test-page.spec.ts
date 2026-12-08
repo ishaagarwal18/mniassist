@@ -2,10 +2,10 @@ import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { of, throwError } from 'rxjs';
-import { ToastService } from '../../../core/ui/toast.service';
-import { CampaignService } from '../../../proxy/campaigns/campaign.service';
-import { TemplateService } from '../../../proxy/messaging/template.service';
-import { ArTopbar } from '../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { CampaignService } from '@autoreach/api/campaigns/campaign.service';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArAbTestPage, abTestProblem } from './ab-test-page';
 
 const v = (label: string, templateId: string, weight = 1) => ({ label, templateId, weight });

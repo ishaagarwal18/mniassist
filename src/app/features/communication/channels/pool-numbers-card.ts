@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, output, signal } fr
 import { DecimalPipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import type { ResellerNumberDto } from '../../../proxy/channels/telecom.models';
-import { TelecomService } from '../../../proxy/channels/telecom.service';
-import { ArButton } from '../../../ui';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import type { ResellerNumberDto } from '@autoreach/api/channels/telecom.models';
+import { TelecomService } from '@autoreach/api/channels/telecom.service';
+import { ArButton } from '@autoreach/ui';
 
 /** Numbers free in the platform's pool, cheapest first; taking one allocates it to this workspace. */
 @Component({

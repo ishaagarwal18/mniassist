@@ -2,19 +2,19 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ToastService } from '../../../core/ui/toast.service';
-import { CockpitOriginService } from '../../../layout/cockpit-origin.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { TemplateCategory } from '../../../proxy/messaging/template-category.enum';
-import { TemplateStatus } from '../../../proxy/messaging/template-status.enum';
-import { TemplateService } from '../../../proxy/messaging/template.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { TemplateCategory } from '@autoreach/api/messaging/template-category.enum';
+import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
 import {
   ReorderPortalService,
   ReorderPortalSettingsDto,
-} from '../../../proxy/reorder/reorder-portal.service';
-import { AR_DIALOG_INLINE, ArButton, ArDialog, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+} from '@autoreach/api/reorder/reorder-portal.service';
+import { AR_DIALOG_INLINE, ArButton, ArDialog, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 import { REORDER_PAGE_STYLES, problem } from './reorder-pages';
 
 /**

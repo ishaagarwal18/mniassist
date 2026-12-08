@@ -9,7 +9,7 @@ import {
   PublicReorderPortalDto,
   PublicReorderSubmittedDto,
   ReorderPublicService,
-} from '../../../proxy/reorder/reorder-public.service';
+} from '@autoreach/api/reorder/reorder-public.service';
 import { apiMessage } from '../../service/signing/signing-logic';
 import {
   CartLine,
@@ -23,7 +23,7 @@ import {
   writeSession,
 } from './reorder-logic';
 import { deliveryLabel } from './shipping-logic';
-import { ArPasswordField } from '../../../ui';
+import { ArPasswordField } from '@autoreach/ui';
 
 type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
 

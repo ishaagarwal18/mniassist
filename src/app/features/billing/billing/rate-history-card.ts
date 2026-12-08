@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
-import { BillingService } from '../../../proxy/billing/billing.service';
-import type { RateHistoryDto } from '../../../proxy/billing/models';
-import { PricingCategory } from '../../../proxy/messaging/pricing-category.enum';
+import { BillingService } from '@autoreach/api/billing/billing.service';
+import type { RateHistoryDto } from '@autoreach/api/billing/models';
+import { PricingCategory } from '@autoreach/api/messaging/pricing-category.enum';
 
 const CATEGORY: Partial<Record<PricingCategory, string>> = {
   [PricingCategory.Marketing]: 'Marketing',

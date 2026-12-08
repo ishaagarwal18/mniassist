@@ -8,12 +8,12 @@ import {
   signal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../../core/auth/permission';
-import { ConfirmService } from '../../../../core/ui/confirm.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { inr, inrCompact } from '../../../../core/util/format';
-import { ArTopbar } from '../../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { inr, inrCompact } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   ExecutiveProjectionDashboardDto,
   ProjectionHorizon,
@@ -23,8 +23,8 @@ import {
   ProjectionPlanStatus,
   ProjectionScenario,
   ScenarioAnalysisResultDto,
-} from '../../../../proxy/projections';
-import { ArBanner, ArButton, ArChip, ArDialog, ArIcon, ChipTone } from '../../../../ui';
+} from '@autoreach/api/projections';
+import { ArBanner, ArButton, ArChip, ArDialog, ArIcon, ChipTone } from '@autoreach/ui';
 import {
   PlanRow,
   fiscalYearOf,

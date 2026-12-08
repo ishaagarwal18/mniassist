@@ -5,16 +5,16 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { FState, Flow, WorkflowStore } from '../../../core/services/workflow.service';
-import { ChannelService } from '../../../core/services/channel.service';
-import { FlowFunnelDto, FlowService } from '../../../proxy/flows';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArDialog, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
-import { ChipTone } from '../../../ui/chip';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { FState, Flow, WorkflowStore } from '@autoreach/core/services/workflow.service';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { FlowFunnelDto, FlowService } from '@autoreach/api/flows';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
+import { ChipTone } from '@autoreach/ui/chip';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 
 const STATE_TONE: Record<FState, ChipTone> = {
   draft: 'neutral',

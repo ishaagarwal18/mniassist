@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@ang
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../core/util/api-error';
-import { ArBrand } from '../../../layout/brand';
-import { NewsletterPublicService } from '../../../proxy/newsletter/newsletter.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArBrand } from '@autoreach/layout/brand';
+import { NewsletterPublicService } from '@autoreach/api/newsletter/newsletter.service';
 
 type Mode = 'confirm' | 'unsubscribe';
 

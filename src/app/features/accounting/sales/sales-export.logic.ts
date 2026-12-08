@@ -1,4 +1,4 @@
-import { SalesExportFormat } from '../../../proxy/sales/sales-enums';
+import { SalesExportFormat } from '@autoreach/api/sales/sales-enums';
 
 /** The extension a downloaded sales file gets, from what the server sent. */
 export function exportExtension(blob: Blob, format: SalesExportFormat): string {

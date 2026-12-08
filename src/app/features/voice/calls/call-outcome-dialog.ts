@@ -9,8 +9,8 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { CallLogDto, CallOutcome } from '../../../proxy/voice';
-import { ArButton, ArDialog } from '../../../ui';
+import { CallLogDto, CallOutcome } from '@autoreach/api/voice';
+import { ArButton, ArDialog } from '@autoreach/ui';
 import { errorMessage } from '../../crm/activities/activity-logic';
 import { CallGateway } from './call-gateway';
 import { OUTCOME_CHOICES, OUTCOME_LABEL, callHeadline, outcomeToOffer } from './call-logic';

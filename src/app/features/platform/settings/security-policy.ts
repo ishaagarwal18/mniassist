@@ -1,16 +1,16 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { readApiError } from '../../../core/util/api-error';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import {
   IpAllowListDto,
   SecurityPolicyService,
-} from '../../../proxy/identity/security-policy.service';
-import type { SecurityPolicyDto, UpdateSecurityPolicyDto } from '../../../proxy/identity/models';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArCard } from '../../../ui';
+} from '@autoreach/api/identity/security-policy.service';
+import type { SecurityPolicyDto, UpdateSecurityPolicyDto } from '@autoreach/api/identity/models';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArCard } from '@autoreach/ui';
 
 const DEFAULTS: SecurityPolicyDto = {
   passwordRequiredLength: 6,

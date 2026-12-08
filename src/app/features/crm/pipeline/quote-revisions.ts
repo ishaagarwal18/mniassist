@@ -2,15 +2,15 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal } fro
 import { DatePipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { inr } from '../../../core/util/format';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { inr } from '@autoreach/core/util/format';
 import {
   QuotationRevisionDiffDto,
   QuotationRevisionDto,
   QuotationService,
-} from '../../../proxy/pipeline/quotation.service';
-import { ArButton, ArCard, ArChip, ArState } from '../../../ui';
+} from '@autoreach/api/pipeline/quotation.service';
+import { ArButton, ArCard, ArChip, ArState } from '@autoreach/ui';
 
 /**
  * Every issue of a quotation, R0, R1, R2…, each with its own PDF, and what changed between any two: lines added, removed or

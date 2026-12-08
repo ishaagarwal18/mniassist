@@ -14,19 +14,19 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { readApiError } from '../../../core/util/api-error';
-import { settled } from '../../../core/util/resource';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { TextTemplateService } from '../../../proxy/text-templates/text-template.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { settled } from '@autoreach/core/util/resource';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { TextTemplateService } from '@autoreach/api/text-templates/text-template.service';
 import type {
   EmailTemplateDto,
   EmailTemplateSummaryDto,
   EmailTemplateVariableDto,
-} from '../../../proxy/text-templates/models';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArState } from '../../../ui';
+} from '@autoreach/api/text-templates/models';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArState } from '@autoreach/ui';
 import { insertAt, variableSnippet } from './email-templates.logic';
 
 const PREVIEW_DELAY_MS = 600;

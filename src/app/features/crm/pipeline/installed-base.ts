@@ -8,24 +8,24 @@ import {
   signal,
 } from '@angular/core';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { Asset, PickerOption, PipelineStore } from '../../../core/services/pipeline.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArDialog, ArState } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { Asset, PickerOption, PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { RenewalStatus } from '../../../proxy/pipeline/amc-renewal.service';
+import { RenewalStatus } from '@autoreach/api/pipeline/amc-renewal.service';
 import { amcCommercials, renewalChip } from './renewal-logic';
-import type { AmcImportResultDto } from '../../../proxy/pipeline/models';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
+import type { AmcImportResultDto } from '@autoreach/api/pipeline/models';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 import { firstValueFrom } from 'rxjs';
-import { readApiError } from '../../../core/util/api-error';
-import { MachineQrService } from '../../../proxy/support/machine-qr.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { MachineQrService } from '@autoreach/api/support/machine-qr.service';
 import { savePdf } from './machine/machine-qr.logic';
-import { InstalledAssetService } from '../../../proxy/pipeline/installed-asset.service';
+import { InstalledAssetService } from '@autoreach/api/pipeline/installed-asset.service';
 
 const MAX_STICKERS = 240;
 

@@ -8,14 +8,14 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { AccountMasterDataService } from '../../../../core/services/account-master-data.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { WorkspaceProfileService } from '../../../../proxy/business/workspace-profile.service';
-import { Gstr1Section } from '../../../../proxy/finance/finance-enums';
-import type { GstAuditRegisterDto } from '../../../../proxy/finance/gst-compliance.models';
-import { GstComplianceService } from '../../../../proxy/finance/gst-compliance.service';
-import { ArButton } from '../../../../ui';
-import { ArDialog } from '../../../../ui/dialog';
+import { AccountMasterDataService } from '@autoreach/core/services/account-master-data.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { WorkspaceProfileService } from '@autoreach/api/business/workspace-profile.service';
+import { Gstr1Section } from '@autoreach/api/finance/finance-enums';
+import type { GstAuditRegisterDto } from '@autoreach/api/finance/gst-compliance.models';
+import { GstComplianceService } from '@autoreach/api/finance/gst-compliance.service';
+import { ArButton } from '@autoreach/ui';
+import { ArDialog } from '@autoreach/ui/dialog';
 import {
   GST_RATES,
   RegisterEntryDraft,

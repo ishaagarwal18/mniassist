@@ -4,7 +4,7 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 
-import { ArIcon, IconName } from '../../../ui';
+import { ArIcon, IconName } from '@autoreach/ui';
 import { ArPublicFrame } from './public-frame';
 
 export interface IndustryPage {

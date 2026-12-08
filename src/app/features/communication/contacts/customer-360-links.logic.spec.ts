@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { Customer360Dto } from '../../../proxy/sales/customer-360.models';
+import { Customer360Dto } from '@autoreach/api/sales/customer-360.models';
 import { customerLinkGroups } from './customer-360-links.logic';
 
 const base: Customer360Dto = {

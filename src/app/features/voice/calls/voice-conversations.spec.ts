@@ -6,8 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   VoiceConversationListItemDto,
   VoiceConversationSnapshotDto,
-} from '../../../proxy/messaging/whats-app-call.service';
-import { ArDialog } from '../../../ui/dialog';
+} from '@autoreach/api/messaging/whats-app-call.service';
+import { ArDialog } from '@autoreach/ui/dialog';
 import { ArVoiceConversations } from './voice-conversations';
 
 vi.mock('@syncfusion/ej2-angular-popups', () => ({ DialogComponent: class {} }));

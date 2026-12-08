@@ -4,10 +4,10 @@ import { Router, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { VoiceCallBatchService } from '../../../proxy/calling/voice-call-batch.service';
-import { ChannelService } from '../../../proxy/channels/channel.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { VoiceCallBatchService } from '@autoreach/api/calling/voice-call-batch.service';
+import { ChannelService } from '@autoreach/api/channels/channel.service';
 import { ArNewVoiceBatchPage } from './new-voice-batch-page';
 
 @Component({ selector: 'ar-topbar', template: '<ng-content />' })

@@ -3,11 +3,11 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { SpaStatus } from '../../../proxy/oem/oem-pricing.service';
-import { SpaReportDto, SpaReportService } from '../../../proxy/oem/spa-report.service';
-import { ArBanner, ArButton, ArCard, ArStatTile } from '../../../ui';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { SpaStatus } from '@autoreach/api/oem/oem-pricing.service';
+import { SpaReportDto, SpaReportService } from '@autoreach/api/oem/spa-report.service';
+import { ArBanner, ArButton, ArCard, ArStatTile } from '@autoreach/ui';
 import { SPA_STATUS_TEXT, rupees } from './oem.logic';
 
 /** OEM pricing reports: claim ageing by OEM, margin recovered, special prices ending soon, and usage against the approved quantity. */

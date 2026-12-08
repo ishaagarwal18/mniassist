@@ -10,7 +10,7 @@ import {
   signal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ArButton } from '../../../ui/button';
+import { ArButton } from '@autoreach/ui/button';
 import { VoiceAgentDefinition, VoiceAgentTools } from './voice-agent.service';
 
 export interface VoicePlaybook {

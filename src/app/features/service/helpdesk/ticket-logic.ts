@@ -3,8 +3,8 @@ import {
   ServiceTicketSettingsDto,
   TicketPriority,
   TicketStatus,
-} from '../../../proxy/support';
-import { optionNames } from '../../../core/pick-lists/option-names';
+} from '@autoreach/api/support';
+import { optionNames } from '@autoreach/core/pick-lists/option-names';
 
 export const STATUS_LABEL: Readonly<Record<TicketStatus, string>> = optionNames<TicketStatus>(
   'ticket.status',

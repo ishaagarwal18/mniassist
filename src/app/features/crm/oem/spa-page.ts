@@ -1,16 +1,16 @@
 import { ArCatalogueItem } from '../../accounting/sales/catalogue-item';
-import type { ProductDto } from '../../../proxy/library/product.service';
+import type { ProductDto } from '@autoreach/api/library/product.service';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { CustomerAccountService } from '../../../proxy/contacts/customer-account.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { CustomerAccountService } from '@autoreach/api/contacts/customer-account.service';
 import {
   DealRegistrationService,
   OemSettingsService,
@@ -23,8 +23,8 @@ import {
   SpaResaleRule,
   SpaService,
   SpaStatus,
-} from '../../../proxy/oem/oem-pricing.service';
-import { ArBanner, ArButton, ArCard, ArChip } from '../../../ui';
+} from '@autoreach/api/oem/oem-pricing.service';
+import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
 import { ArAccountSearch, PickedAccount } from '../../operations/projects/account-search';
 import {
   RESALE_TEXT,

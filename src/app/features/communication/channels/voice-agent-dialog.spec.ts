@@ -3,16 +3,16 @@ import { Component, Pipe, input, output } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Subject, of, throwError } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ActivityDirectoryService } from '../../../proxy/activities/activity.service';
-import { TeamService } from '../../../proxy/identity/team.service';
-import { TemplateService } from '../../../proxy/messaging/template.service';
-import { ArDialog } from '../../../ui/dialog';
-import { isSubmitClick } from '../../../ui/form-validation';
+import { ActivityDirectoryService } from '@autoreach/api/activities/activity.service';
+import { TeamService } from '@autoreach/api/identity/team.service';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { ArDialog } from '@autoreach/ui/dialog';
+import { isSubmitClick } from '@autoreach/ui/form-validation';
 import { ArVoiceAgentDialog } from './voice-agent-dialog';
 import { ArVoiceAgentTest } from './voice-agent-test';
 import { VoiceAgentService, VoiceAgentSettings } from './voice-agent.service';
 import { VoiceFunctionService } from '../../voice/calls/voice-functions';
-import { IntegrationService } from '../../../proxy/integrations/integration.service';
+import { IntegrationService } from '@autoreach/api/integrations/integration.service';
 
 vi.mock('@syncfusion/ej2-angular-popups', () => ({ DialogComponent: class {} }));
 vi.mock('@syncfusion/ej2-angular-navigations', () => ({

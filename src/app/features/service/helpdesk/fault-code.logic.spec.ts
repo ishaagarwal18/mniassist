@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { FaultCheckRole, FaultSeverity } from '../../../proxy/support/fault-code.service';
+import { FaultCheckRole, FaultSeverity } from '@autoreach/api/support/fault-code.service';
 import {
   CSV_TEMPLATE,
   approvalWarning,

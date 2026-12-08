@@ -1,4 +1,4 @@
-import { MachineScanAction } from '../../../../proxy/support/machine-qr.service';
+import { MachineScanAction } from '@autoreach/api/support/machine-qr.service';
 
 const ACTION_TEXT: Record<MachineScanAction, string> = {
   [MachineScanAction.View]: 'Opened',

@@ -3,17 +3,17 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { AccountStore } from '../../../core/services/account.store';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { AccountStore } from '@autoreach/core/services/account.store';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   AccountContactDto,
   CustomerAccountDto,
   CustomerAccountRollupDto,
-} from '../../../proxy/contacts/models';
-import { CustomerAccountService } from '../../../proxy/contacts/customer-account.service';
-import { ArAvatar, ArButton, ArIcon } from '../../../ui';
+} from '@autoreach/api/contacts/models';
+import { CustomerAccountService } from '@autoreach/api/contacts/customer-account.service';
+import { ArAvatar, ArButton, ArIcon } from '@autoreach/ui';
 import { ArErpLedger } from './erp-ledger';
 
 /**

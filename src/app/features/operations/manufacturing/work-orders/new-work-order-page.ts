@@ -2,15 +2,15 @@ import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { ArTopbar } from '../../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   BillOfMaterialDto,
   BillOfMaterialService,
   CreateWorkOrderDto,
   WorkOrderService,
-} from '../../../../proxy/manufacturing';
-import { ArButton, ArCard, ArIcon } from '../../../../ui';
+} from '@autoreach/api/manufacturing';
+import { ArButton, ArCard, ArIcon } from '@autoreach/ui';
 
 const todayLocal = () => new Date().toLocaleDateString('en-CA');
 const plusDaysLocal = (days: number) =>

@@ -1,6 +1,6 @@
 import '@angular/compiler';
 import { describe, expect, it } from 'vitest';
-import { FeatureFlagDto } from '../../../proxy/platform';
+import { FeatureFlagDto } from '@autoreach/api/platform';
 import { FEATURE_DEFINITIONS, computeTenantBucket, evaluateFeatureFlag } from './feature-flags';
 
 describe('Feature Flags logic & evaluator', () => {

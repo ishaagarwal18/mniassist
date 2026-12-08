@@ -22,19 +22,19 @@ import {
 } from '@syncfusion/ej2-angular-schedule';
 import { firstValueFrom } from 'rxjs';
 
-import { registerSyncfusionLicense } from '../../../core/ui/syncfusion-license';
-import { ensureSyncfusionTheme } from '../../../core/ui/syncfusion-theme';
-import { ArTopbar } from '../../../layout/topbar';
+import { registerSyncfusionLicense } from '@autoreach/core/ui/syncfusion-license';
+import { ensureSyncfusionTheme } from '@autoreach/core/ui/syncfusion-theme';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   ActivityLinkDto,
   AttendeeResponse,
   MeetingDto,
   MeetingKind,
   MeetingStatus,
-} from '../../../proxy/activities';
+} from '@autoreach/api/activities';
 import { Router, RouterLink } from '@angular/router';
-import { ArButton, ArChip, ArDialog, ArDraggable, ArIcon } from '../../../ui';
-import { ToastService } from '../../../core/ui/toast.service';
+import { ArButton, ArChip, ArDialog, ArDraggable, ArIcon } from '@autoreach/ui';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 import {
   ZOOM_SCHEDULE_URL,
   googleCalendarUrl,
@@ -44,7 +44,7 @@ import {
   teamsMeetingUrl,
   whatsappUrl,
 } from './meeting-share';
-import { ChipTone } from '../../../ui/chip';
+import { ChipTone } from '@autoreach/ui/chip';
 import { ActivityDirectory } from './activity-directory';
 import { ActivityGateway } from './activity-gateway';
 import {

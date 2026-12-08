@@ -10,17 +10,17 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../../core/auth/permission';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { ArTopbar } from '../../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   GstPortalMode,
   GstPortalSettingsDto,
   GstPortalSettingsService,
   GstPortalTestResultDto,
-} from '../../../../proxy/finance';
-import { ArBanner, ArButton, ArCard, ArChip, ArPasswordField } from '../../../../ui';
+} from '@autoreach/api/finance';
+import { ArBanner, ArButton, ArCard, ArChip, ArPasswordField } from '@autoreach/ui';
 import { PORTAL_MODES } from './gst-portal.logic';
 
 /**
@@ -131,7 +131,9 @@ import { PORTAL_MODES } from './gst-portal.logic';
                     name="password"
                     autocomplete="new-password"
                     maxlength="256"
-                    [placeholder]="settings()?.hasPassword ? 'Leave empty to keep the saved one' : ''"
+                    [placeholder]="
+                      settings()?.hasPassword ? 'Leave empty to keep the saved one' : ''
+                    "
                     [(ngModel)]="password"
                     [readOnly]="!canEdit()"
                   />

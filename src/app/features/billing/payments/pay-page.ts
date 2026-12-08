@@ -7,11 +7,11 @@ import {
   PaymentProvider,
   PaymentRequestStatus,
   PublicPaymentDto,
-} from '../../../proxy/payments/payment.service';
-import { loadRazorpay } from '../../../core/services/platform-checkout';
+} from '@autoreach/api/payments/payment.service';
+import { loadRazorpay } from '@autoreach/core/services/platform-checkout';
 import { apiMessage } from '../../service/signing/signing-logic';
 import { PAYMENT_STATUS_LABEL, payRequestOptions, postToCheckout, rupees } from './payment-logic';
-import { ArState } from '../../../ui/state';
+import { ArState } from '@autoreach/ui/state';
 
 /**
  * The page a customer opens from the link sent in their conversation: who is asking, what for, how much — and a button that

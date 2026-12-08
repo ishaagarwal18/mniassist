@@ -2,9 +2,9 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, output, signal } fr
 import { DatePipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
-import { ConversationNoteService } from '../../../proxy/messaging/conversation-note.service';
-import type { ConversationNoteDto } from '../../../proxy/messaging/models';
-import { ArButton, ArState } from '../../../ui';
+import { ConversationNoteService } from '@autoreach/api/messaging/conversation-note.service';
+import type { ConversationNoteDto } from '@autoreach/api/messaging/models';
+import { ArButton, ArState } from '@autoreach/ui';
 
 /** Internal notes where a teammate @mentioned you, newest first; opening one jumps to its conversation. */
 @Component({

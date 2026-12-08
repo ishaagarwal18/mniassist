@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ArBrand } from '../../../layout/brand';
+import { ArBrand } from '@autoreach/layout/brand';
 
 /**
  * Public privacy policy — no auth guard, reachable by Meta's App Review team
@@ -36,8 +36,8 @@ import { ArBrand } from '../../../layout/brand';
       <main class="pp__doc">
         <h1>Privacy Policy</h1>
         <p class="pp__meta">
-          Last updated: <strong>15 10 2026</strong> · Applies to the MNI Assist platform operated
-          by <strong>Emnisoft Pvt Ltd</strong> ("MNI Assist", "we", "us").
+          Last updated: <strong>15 10 2026</strong> · Applies to the MNI Assist platform operated by
+          <strong>Emnisoft Pvt Ltd</strong> ("MNI Assist", "we", "us").
         </p>
 
         <p>

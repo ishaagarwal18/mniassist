@@ -1,4 +1,4 @@
-import { IvrBranchAction, IvrPromptDto } from '../../../proxy/voice';
+import { IvrBranchAction, IvrPromptDto } from '@autoreach/api/voice';
 
 export type VoiceIvrTab = 'Phone menu' | 'Exotel setup' | 'Other lines';
 

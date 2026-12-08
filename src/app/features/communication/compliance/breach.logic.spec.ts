@@ -1,4 +1,4 @@
-import type { Breach } from '../../../core/services/compliance.service';
+import type { Breach } from '@autoreach/core/services/compliance.service';
 import { boardStatus, breachProblem, peopleStatus, toLocalInput } from './breach.logic';
 
 const base: Breach = {

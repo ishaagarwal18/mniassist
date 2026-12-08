@@ -2,14 +2,14 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { inr } from '../../../core/util/format';
-import { environment } from '../../../../environments/environment';
+import { inr } from '@autoreach/core/util/format';
+import { environment } from '@env/environment';
 import {
   QuoteSigningService,
   SignatureRequestStatus,
   SigningResultDto,
   SigningViewDto,
-} from '../../../proxy/pipeline';
+} from '@autoreach/api/pipeline';
 import { ArSignaturePad } from './signature-pad';
 import { apiMessage, safeColor } from './signing-logic';
 

@@ -11,15 +11,15 @@ import {
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../../core/auth/permission';
-import { inrCompact } from '../../../../core/util/format';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { inrCompact } from '@autoreach/core/util/format';
 import {
   ObsolescenceService,
   RadarRowDto,
   RadarView,
   RiskBand,
-} from '../../../../proxy/pipeline/obsolescence.service';
-import { ArChip } from '../../../../ui';
+} from '@autoreach/api/pipeline/obsolescence.service';
+import { ArChip } from '@autoreach/ui';
 import { bandText, bandTone, stageText, stageTone } from './obsolescence.logic';
 
 /**

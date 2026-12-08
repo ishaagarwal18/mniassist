@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { SpaResaleRule } from '../../../proxy/oem/oem-pricing.service';
+import { SpaResaleRule } from '@autoreach/api/oem/oem-pricing.service';
 import {
   indiaDay,
   parsePastedDecision,

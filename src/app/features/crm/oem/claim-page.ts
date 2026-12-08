@@ -3,18 +3,18 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   SpaClaimDto,
   SpaClaimLineDto,
   SpaClaimLineState,
   SpaClaimService,
   SpaClaimStatus,
-} from '../../../proxy/oem/spa-claim.service';
-import { ArBanner, ArButton, ArCard, ArChip } from '../../../ui';
+} from '@autoreach/api/oem/spa-claim.service';
+import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
 import {
   CLAIM_STATUS_TEXT,
   CLAIM_STATUS_TONE,

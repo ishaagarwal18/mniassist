@@ -1,7 +1,7 @@
-import { ChannelKind } from '../../../proxy/channels/channel-kind.enum';
-import { EmailChannelService } from '../../../proxy/email/email-channel.service';
-import { InstagramChannelService } from '../../../proxy/social/social-channels.service';
-import { SmsChannelService } from '../../../proxy/sms/sms-channel.service';
+import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
+import { EmailChannelService } from '@autoreach/api/email/email-channel.service';
+import { InstagramChannelService } from '@autoreach/api/social/social-channels.service';
+import { SmsChannelService } from '@autoreach/api/sms/sms-channel.service';
 import { PermissionService } from '@abp/ng.core';
 import { Component, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
@@ -9,13 +9,13 @@ import { Router } from '@angular/router';
 import { of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { CampaignStore } from '../../../core/services/campaign.service';
-import { ChannelService } from '../../../core/services/channel.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { TemplateService as TemplateApi } from '../../../proxy/messaging/template.service';
+import { CampaignStore } from '@autoreach/core/services/campaign.service';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { TemplateService as TemplateApi } from '@autoreach/api/messaging/template.service';
 import { ArCampaignForm } from './campaign-form';
-import { FeatureFlagStore } from '../../../core/services/feature-flag.store';
+import { FeatureFlagStore } from '@autoreach/core/services/feature-flag.store';
 
 @Component({ selector: 'ar-topbar', template: '<ng-content />' })
 class TestTopbar {

@@ -1,15 +1,15 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { WorkspaceProfileService } from '../../../proxy/business/workspace-profile.service';
-import type { UpdateWorkspaceProfileInput } from '../../../proxy/business/models';
-import { ArBanner, ArButton } from '../../../ui';
-import { AccountMasterDataService } from '../../../core/services/account-master-data.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { WorkspaceProfileService } from '@autoreach/api/business/workspace-profile.service';
+import type { UpdateWorkspaceProfileInput } from '@autoreach/api/business/models';
+import { ArBanner, ArButton } from '@autoreach/ui';
+import { AccountMasterDataService } from '@autoreach/core/services/account-master-data.service';
 
 /** GST state codes, as the first two digits of a GSTIN carry them. */
 const GSTIN = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;

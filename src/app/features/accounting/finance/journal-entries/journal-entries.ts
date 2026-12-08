@@ -1,4 +1,4 @@
-import { grantedPolicy } from '../../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import { CommonModule, DatePipe, DecimalPipe } from '@angular/common';
 import {
@@ -18,20 +18,20 @@ import {
   RecordClickEventArgs,
   RowSelectEventArgs,
 } from '@syncfusion/ej2-angular-grids';
-import { readApiError } from '../../../../core/util/api-error';
-import { ConfirmService } from '../../../../core/ui/confirm.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { ArTopbar } from '../../../../layout/topbar';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   JournalEntryDto,
   JournalEntryService,
   JournalVoucherStatus,
   JournalVoucherType,
-} from '../../../../proxy/finance';
-import { ArBanner, ArButton, ArChip, ChipTone } from '../../../../ui';
-import { ArGrid } from '../../../../ui/grid';
-import { ArPeriodPicker } from '../../../../ui/period-picker';
-import { ReportPeriodStore } from '../../../../core/services/report-period.store';
+} from '@autoreach/api/finance';
+import { ArBanner, ArButton, ArChip, ChipTone } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ArPeriodPicker } from '@autoreach/ui/period-picker';
+import { ReportPeriodStore } from '@autoreach/core/services/report-period.store';
 
 @Component({
   selector: 'app-journal-entries',

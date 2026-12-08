@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 
-import { ArIcon, IconName } from '../../../ui';
+import { ArIcon, IconName } from '@autoreach/ui';
 
 interface Industry {
   readonly icon: IconName;

@@ -5,12 +5,12 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { PipelineStore } from '../../../core/services/pipeline.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { ContactService as ContactApi } from '../../../proxy/contacts/contact.service';
-import { LeadSource } from '../../../proxy/pipeline';
-import { ProjectService } from '../../../proxy/projects/project.service';
+import { PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ContactService as ContactApi } from '@autoreach/api/contacts/contact.service';
+import { LeadSource } from '@autoreach/api/pipeline';
+import { ProjectService } from '@autoreach/api/projects/project.service';
 import { ArEnquiryForm } from './enquiry-form';
 
 @Component({ selector: 'ar-topbar', template: '<ng-content />' })

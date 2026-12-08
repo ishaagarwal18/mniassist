@@ -9,17 +9,17 @@ import {
   NumberMigrationSource,
   NumberMigrationStatus,
   VerificationCodeMethod,
-} from '../../../proxy/channels';
+} from '@autoreach/api/channels';
 import {
   TemplateService,
   TemplateSyncOutcome,
   type SubmitDraftsResultDto,
   type TemplateSyncItemDto,
   type TemplateSyncReportDto,
-} from '../../../proxy/messaging';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArPasswordField } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+} from '@autoreach/api/messaging';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArPasswordField } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 
 /**
  * Guided migration of a number onto the Cloud API (M02-8), from the WhatsApp Business app

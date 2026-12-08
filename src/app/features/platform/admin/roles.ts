@@ -18,18 +18,18 @@ import {
 } from '@syncfusion/ej2-angular-treegrid';
 import { ActionEventArgs, InPlaceEditorModule } from '@syncfusion/ej2-angular-inplace-editor';
 import { PermissionDirective, PermissionService } from '@abp/ng.core';
-import { readApiError } from '../../../core/util/api-error';
-import { IdentityRoleDto, IdentityRoleService } from '../../../proxy/identity';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { IdentityRoleDto, IdentityRoleService } from '@autoreach/api/identity';
 import {
   GetPermissionListResultDto,
   PermissionGroup,
   PermissionsService,
-} from '../../../proxy/permission-management';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArIcon } from '../../../ui';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ensureSyncfusionTheme } from '../../../core/ui/syncfusion-theme';
-import { registerSyncfusionLicense } from '../../../core/ui/syncfusion-license';
+} from '@autoreach/api/permission-management';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArIcon } from '@autoreach/ui';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ensureSyncfusionTheme } from '@autoreach/core/ui/syncfusion-theme';
+import { registerSyncfusionLicense } from '@autoreach/core/ui/syncfusion-license';
 import { describeGroup, describePermission } from './permission-text';
 
 // Syncfusion checks the licence in each component's constructor, before ours runs.

@@ -1,12 +1,12 @@
 import { PermissionService } from '@abp/ng.core';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { InvoiceService } from '../../../proxy/billing/invoice.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { InvoiceService } from '@autoreach/api/billing/invoice.service';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ActivatedRoute, Router } from '@angular/router';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
-import { ChannelService } from '../../../proxy/channels/channel.service';
+import { ChannelService } from '@autoreach/api/channels/channel.service';
 import {
   INVOICE_CATEGORIES,
   InvoiceLine,
@@ -15,23 +15,23 @@ import {
   monthRange,
 } from './meta-invoice-logic';
 
-import { OpsService } from '../../../core/services/ops.service';
-import { Invoice, InvoiceState, ReconciliationRun } from '../../../core/models/ops.model';
-import { count, inr } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArDialog } from '../../../ui';
-import { ArDateInput } from '../../../ui/date-input';
-import { ArGrid } from '../../../ui/grid';
-import { ArSelect } from '../../../ui/select';
-import { ChipTone } from '../../../ui/chip';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { PlatformCheckoutRunner } from '../../../core/services/platform-checkout';
+import { OpsService } from '@autoreach/core/services/ops.service';
+import { Invoice, InvoiceState, ReconciliationRun } from '@autoreach/core/models/ops.model';
+import { count, inr } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArDateInput } from '@autoreach/ui/date-input';
+import { ArGrid } from '@autoreach/ui/grid';
+import { ArSelect } from '@autoreach/ui/select';
+import { ChipTone } from '@autoreach/ui/chip';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { PlatformCheckoutRunner } from '@autoreach/core/services/platform-checkout';
 import {
   PlatformCheckoutService,
   type CheckoutGatewayDto,
-} from '../../../proxy/billing/platform-checkout.service';
+} from '@autoreach/api/billing/platform-checkout.service';
 
 /** The first day of last month → the last day of last month, as yyyy-mm-dd. */
 function lastMonthRange(): { start: string; end: string } {

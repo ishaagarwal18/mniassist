@@ -9,11 +9,11 @@ import {
   signal,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { PickerOption } from '../../../core/services/pipeline.service';
-import { ContactService } from '../../../proxy/contacts/contact.service';
-import { CustomerAccountService } from '../../../proxy/contacts/customer-account.service';
-import type { ContactDto } from '../../../proxy/contacts/models';
-import { ArSelect } from '../../../ui/select';
+import { PickerOption } from '@autoreach/core/services/pipeline.service';
+import { ContactService } from '@autoreach/api/contacts/contact.service';
+import { CustomerAccountService } from '@autoreach/api/contacts/customer-account.service';
+import type { ContactDto } from '@autoreach/api/contacts/models';
+import { ArSelect } from '@autoreach/ui/select';
 import { ArContactPicker } from '../../crm/pipeline/contact-picker';
 import { EMPTY_PARTY, SalesParty, SalesPartyService, personName } from './sales-party';
 

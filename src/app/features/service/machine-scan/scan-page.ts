@@ -8,8 +8,8 @@ import {
   MachineScanPublicService,
   PublicFaultAnswerDto,
   PublicMachineDto,
-} from '../../../proxy/support/machine-qr.service';
-import { ArCaptcha } from '../../../ui/captcha';
+} from '@autoreach/api/support/machine-qr.service';
+import { ArCaptcha } from '@autoreach/ui/captcha';
 import { readSession, sessionKeyFor, writeSession } from '../../crm/reorder/reorder-logic';
 import {
   looksLikeCode,

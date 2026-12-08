@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 
-import { BrowserNotifications } from '../../../core/services/browser-notifications.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { WebPushScope } from '../../../proxy/notifications/web-push-scope.enum';
-import { ArBanner, ArButton, ArCard, ArChip } from '../../../ui';
+import { BrowserNotifications } from '@autoreach/core/services/browser-notifications.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { WebPushScope } from '@autoreach/api/notifications/web-push-scope.enum';
+import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
 import { ArAlertTemplateStatus } from '../notifications/alert-template-status';
 
 /**

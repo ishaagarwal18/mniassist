@@ -4,7 +4,7 @@ import {
   SupplierListItemDto,
   SupplierListSort,
   SupplierListStatus,
-} from '../../../../proxy/inventory/purchasing.service';
+} from '@autoreach/api/inventory/purchasing.service';
 import {
   BLANK_SUPPLIER_QUERY,
   SUPPLIER_PAGE_SIZE,

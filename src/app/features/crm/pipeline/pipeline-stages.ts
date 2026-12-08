@@ -1,12 +1,12 @@
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { PipelineStore } from '../../../core/services/pipeline.service';
-import { EnquiryStage, PipelineStageDto, SalesPipelineDto } from '../../../proxy/pipeline';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArDialog } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { EnquiryStage, PipelineStageDto, SalesPipelineDto } from '@autoreach/api/pipeline';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 import { ArLeadRotationPanel } from './lead-rotation-panel';
 
 /** What an open stage can count as. Won and Lost are built in and fixed. */

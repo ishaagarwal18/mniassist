@@ -1,18 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { inr } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { inr } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   PlanCatalogService,
   type PlanDefinitionDto,
   type SavePlanDefinitionInput,
-} from '../../../proxy/billing/plan-catalog.service';
-import { PlanFeature } from '../../../proxy/billing/plan-feature.enum';
-import { SubscriptionPlan } from '../../../proxy/billing/subscription-plan.enum';
-import { ArButton, ArChip, ArDialog } from '../../../ui';
+} from '@autoreach/api/billing/plan-catalog.service';
+import { PlanFeature } from '@autoreach/api/billing/plan-feature.enum';
+import { SubscriptionPlan } from '@autoreach/api/billing/subscription-plan.enum';
+import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
 import { featureLabel } from '../../billing/billing/billing';
 
 export const UNLIMITED = 2_147_483_647;

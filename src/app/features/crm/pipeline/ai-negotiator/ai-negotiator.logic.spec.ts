@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { NegotiationSessionDto } from '../../../../proxy/pipeline/negotiation-agent.models';
-import { NegotiationSessionStatus } from '../../../../proxy/pipeline/negotiation-enums';
+import { NegotiationSessionDto } from '@autoreach/api/pipeline/negotiation-agent.models';
+import { NegotiationSessionStatus } from '@autoreach/api/pipeline/negotiation-enums';
 import {
   marginPosition,
   matchesFilter,

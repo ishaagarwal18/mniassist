@@ -17,28 +17,28 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Observable } from 'rxjs';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ArTopbar } from '../../../layout/topbar';
-import { Customer360Dto } from '../../../proxy/sales/customer-360.models';
-import { Customer360Service } from '../../../proxy/sales/customer-360.service';
-import { ContactService } from '../../../proxy/contacts/contact.service';
-import type { ContactDto, CustomerAccountDto } from '../../../proxy/contacts/models';
-import { CustomerAccountService } from '../../../proxy/contacts/customer-account.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { Customer360Dto } from '@autoreach/api/sales/customer-360.models';
+import { Customer360Service } from '@autoreach/api/sales/customer-360.service';
+import { ContactService } from '@autoreach/api/contacts/contact.service';
+import type { ContactDto, CustomerAccountDto } from '@autoreach/api/contacts/models';
+import { CustomerAccountService } from '@autoreach/api/contacts/customer-account.service';
 import {
   DeliveryChallanStatus,
   SalesInvoiceStatus,
   SalesOrderStatus,
-} from '../../../proxy/sales/sales-enums';
-import { ArButton, ArChip, ArIcon, ArSearchBox, ArTabs, ChipTone } from '../../../ui';
+} from '@autoreach/api/sales/sales-enums';
+import { ArButton, ArChip, ArIcon, ArSearchBox, ArTabs, ChipTone } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 import { ArCustomerActions } from './customer-actions';
 import { ArAtRiskCard } from '../../crm/pipeline/obsolescence/at-risk-card';
 import { ArCustomer360Links } from './customer-360-links';
-import { CockpitOriginService } from '../../../layout/cockpit-origin.service';
-import { AccountStore } from '../../../core/services/account.store';
-import { scopeParams } from '../../../core/util/customer-scope';
-import { ToastService } from '../../../core/ui/toast.service';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { AccountStore } from '@autoreach/core/services/account.store';
+import { scopeParams } from '@autoreach/core/util/customer-scope';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 import {
   calculateAvailableCredit,
   calculateCreditUtilization,

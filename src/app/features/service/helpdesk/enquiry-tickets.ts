@@ -10,10 +10,10 @@ import {
 import { PermissionService } from '@abp/ng.core';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ServiceTicketDto, TicketStatus } from '../../../proxy/support';
-import { ArButton, ArChip } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ServiceTicketDto, TicketStatus } from '@autoreach/api/support';
+import { ArButton, ArChip } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
 import { errorMessage } from '../../crm/activities/activity-logic';
 import { ArTicketDetailDialog } from './ticket-detail-dialog';
 import { ArTicketDialog } from './ticket-dialog';

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { SpaClaimLineDto, SpaClaimLineState } from '../../../proxy/oem/spa-claim.service';
+import { SpaClaimLineDto, SpaClaimLineState } from '@autoreach/api/oem/spa-claim.service';
 import { allocationOf, settleableLines } from './claims.logic';
 
 const line = (id: string, state: SpaClaimLineState, amount: number, outstanding: number) =>

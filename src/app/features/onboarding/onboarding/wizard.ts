@@ -9,18 +9,18 @@ import {
   untracked,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { readApiError } from '../../../core/util/api-error';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { firstValueFrom } from 'rxjs';
 
-import { ChecklistItem, OnboardingStore } from '../../../core/services/onboarding.store';
-import { OnboardingChecklistStep } from '../../../proxy/identity/onboarding-checklist-step.enum';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton } from '../../../ui/button';
-import { ArChip } from '../../../ui/chip';
-import { ArMeter } from '../../../ui/meter';
-import { ToastService } from '../../../core/ui/toast.service';
-import { AccountRecoveryService } from '../../../proxy/identity/account-recovery.service';
+import { ChecklistItem, OnboardingStore } from '@autoreach/core/services/onboarding.store';
+import { OnboardingChecklistStep } from '@autoreach/api/identity/onboarding-checklist-step.enum';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton } from '@autoreach/ui/button';
+import { ArChip } from '@autoreach/ui/chip';
+import { ArMeter } from '@autoreach/ui/meter';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { AccountRecoveryService } from '@autoreach/api/identity/account-recovery.service';
 import { errorMessage } from '../../crm/activities/activity-logic';
 import { ArOnboardingStepPanel, opensInline } from './step-panel';
 import { ArOnboardingConsentRules } from './consent-rules';

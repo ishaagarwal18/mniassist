@@ -10,23 +10,23 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, firstValueFrom, of } from 'rxjs';
-import { checkPolicy } from '../../../../core/auth/permission';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { inr } from '../../../../core/util/format';
-import { readSupplierScope, supplierScopeParams } from '../../../../core/util/supplier-scope';
-import { CockpitOriginService } from '../../../../layout/cockpit-origin.service';
-import { ArTopbar } from '../../../../layout/topbar';
-import { PurchasingService } from '../../../../proxy/inventory/purchasing.service';
+import { checkPolicy } from '@autoreach/core/auth/permission';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { inr } from '@autoreach/core/util/format';
+import { readSupplierScope, supplierScopeParams } from '@autoreach/core/util/supplier-scope';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { PurchasingService } from '@autoreach/api/inventory/purchasing.service';
 import {
   GoodsReceiptNoteDto,
   GoodsReceiptNoteService,
   VendorBillService,
-} from '../../../../proxy/purchasing';
-import { VendorBillReaderService } from '../../../../proxy/purchasing';
-import { ArButton, ArDialog, ArIcon, ArDateInput, ArSelect } from '../../../../ui';
+} from '@autoreach/api/purchasing';
+import { VendorBillReaderService } from '@autoreach/api/purchasing';
+import { ArButton, ArDialog, ArIcon, ArDateInput, ArSelect } from '@autoreach/ui';
 import { ArCatalogueItem } from '../../../accounting/sales/catalogue-item';
-import { ProductDto, ProductService } from '../../../../proxy/library/product.service';
+import { ProductDto, ProductService } from '@autoreach/api/library/product.service';
 import {
   ArPfSupplier,
   gstRateOptions,
@@ -49,7 +49,7 @@ import {
   toCreateBillDto,
   validateBillForm,
 } from './new-vendor-bill.logic';
-import { PickListStore } from '../../../../core/pick-lists/pick-list.store';
+import { PickListStore } from '@autoreach/core/pick-lists/pick-list.store';
 
 /**
  * Record a vendor bill (purchase invoice) on its own page (/purchasing/bills/new). `?supplier=<id>&name=` picks the supplier (from

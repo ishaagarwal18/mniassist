@@ -1,7 +1,7 @@
-import { BillingCycle } from '../../../proxy/billing/billing-cycle.enum';
-import { PlanFeature } from '../../../proxy/billing/plan-feature.enum';
-import { SubscriptionPlan } from '../../../proxy/billing/subscription-plan.enum';
-import { InvoiceState } from '../../../proxy/billing/invoice-state.enum';
+import { BillingCycle } from '@autoreach/api/billing/billing-cycle.enum';
+import { PlanFeature } from '@autoreach/api/billing/plan-feature.enum';
+import { SubscriptionPlan } from '@autoreach/api/billing/subscription-plan.enum';
+import { InvoiceState } from '@autoreach/api/billing/invoice-state.enum';
 import {
   assignPlanInput,
   endOfIndianDay,

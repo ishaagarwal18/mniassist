@@ -20,17 +20,17 @@ import {
   MeetingDto,
   MeetingKind,
   SlotDto,
-} from '../../../proxy/activities';
-import { ActivityLinkDto, ActivityLinkType, ReminderChannels } from '../../../proxy/activities';
-import { ArButton, ArDialog, ArIcon } from '../../../ui';
+} from '@autoreach/api/activities';
+import { ActivityLinkDto, ActivityLinkType, ReminderChannels } from '@autoreach/api/activities';
+import { ArButton, ArDialog, ArIcon } from '@autoreach/ui';
 import {
   GOOGLE_MEET_NEW_URL,
   ZOOM_SCHEDULE_URL,
   googleCalendarUrl,
   teamsMeetingUrl,
 } from './meeting-share';
-import { ArDateInput } from '../../../ui/date-input';
-import { ArSelect } from '../../../ui/select';
+import { ArDateInput } from '@autoreach/ui/date-input';
+import { ArSelect } from '@autoreach/ui/select';
 import { ActivityDirectory } from './activity-directory';
 import { ActivityGateway } from './activity-gateway';
 import { ArActivityLinks } from './activity-links-editor';

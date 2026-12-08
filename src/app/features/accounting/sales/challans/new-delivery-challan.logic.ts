@@ -1,10 +1,10 @@
-import type { ProductDto } from '../../../../proxy/library/product.service';
+import type { ProductDto } from '@autoreach/api/library/product.service';
 import type {
   CreateDeliveryChallanLineDto,
   DeliveryChallanLineDto,
-} from '../../../../proxy/sales/delivery-challan.models';
-import { SalesOrderStatus } from '../../../../proxy/sales/sales-enums';
-import type { SalesOrderDto } from '../../../../proxy/sales/sales-order.models';
+} from '@autoreach/api/sales/delivery-challan.models';
+import { SalesOrderStatus } from '@autoreach/api/sales/sales-enums';
+import type { SalesOrderDto } from '@autoreach/api/sales/sales-order.models';
 
 /** One item on a new challan, as typed or picked from the catalogue. */
 export interface ChallanLine {

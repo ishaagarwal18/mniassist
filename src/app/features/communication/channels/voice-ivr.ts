@@ -12,28 +12,39 @@ import {
 import { RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { VoiceService } from '../../../core/services/voice.service';
-import { ChannelService } from '../../../proxy/channels/channel.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { VoiceService } from '@autoreach/core/services/voice.service';
+import { ChannelService } from '@autoreach/api/channels/channel.service';
 import {
   SaveSipTrunkInput,
   SipTrunkDto,
   SipTrunkService,
-} from '../../../proxy/voice/sip-trunk.service';
-import { VoiceChannelService, VoiceLineNumberDto } from '../../../proxy/voice/voice-channel.service';
-import { ChannelState } from '../../../proxy/channels/channel-state.enum';
+} from '@autoreach/api/voice/sip-trunk.service';
+import {
+  VoiceChannelService,
+  VoiceLineNumberDto,
+} from '@autoreach/api/voice/voice-channel.service';
+import { ChannelState } from '@autoreach/api/channels/channel-state.enum';
 import {
   IvrBranchAction,
   IvrIssueDto,
   IvrPromptDto,
   IvrSimulationStepDto,
-} from '../../../proxy/voice';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArChip, ArDialog, ArIcon, ArPasswordField, ArTabs, ArState } from '../../../ui';
+} from '@autoreach/api/voice';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import {
+  ArButton,
+  ArChip,
+  ArDialog,
+  ArIcon,
+  ArPasswordField,
+  ArTabs,
+  ArState,
+} from '@autoreach/ui';
 import { buildMenuTree, setupStatus, VoiceIvrTab } from './voice-ivr.logic';
-import { ArSelect } from '../../../ui/select';
-import { ChipTone } from '../../../ui/chip';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { ArSelect } from '@autoreach/ui/select';
+import { ChipTone } from '@autoreach/ui/chip';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 
 interface PromptDraft {
   name: string;

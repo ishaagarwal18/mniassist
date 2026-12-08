@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { Observable, firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { SalesExportFormat } from '../../../proxy/sales/sales-enums';
-import { ArButton } from '../../../ui';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { SalesExportFormat } from '@autoreach/api/sales/sales-enums';
+import { ArButton } from '@autoreach/ui';
 import { blobErrorMessage, exportExtension, safeFileName } from './sales-export.logic';
 
 /**

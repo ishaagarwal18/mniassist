@@ -4,13 +4,13 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArTopbar } from '../../../../layout/topbar';
-import { checkPolicy } from '../../../../core/auth/permission';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { checkPolicy } from '@autoreach/core/auth/permission';
 import {
   SupplierScope,
   readSupplierScope,
   supplierScopeParams,
-} from '../../../../core/util/supplier-scope';
+} from '@autoreach/core/util/supplier-scope';
 import { PURCHASING_PERMISSIONS } from '../purchasing-permissions';
 import { ArSupplierScopeBar } from '../supplier-scope-bar';
 import {
@@ -18,9 +18,9 @@ import {
   GrnStatus,
   QcInspectionStatus,
   GoodsReceiptNoteService,
-} from '../../../../proxy/purchasing';
-import { ArButton, ArChip, ChipTone } from '../../../../ui';
-import { ArGrid } from '../../../../ui/grid';
+} from '@autoreach/api/purchasing';
+import { ArButton, ArChip, ChipTone } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
 
 @Component({
   standalone: true,

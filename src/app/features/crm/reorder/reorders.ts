@@ -1,20 +1,20 @@
-import { ToastService } from '../../../core/ui/toast.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   ReorderApprovalDto,
   ReorderPortalService,
   ReorderPortalSettingsDto,
   ReorderRequestDto,
-} from '../../../proxy/reorder/reorder-portal.service';
-import { ArButton, ArChip } from '../../../ui';
-import { ArGrid } from '../../../ui/grid';
+} from '@autoreach/api/reorder/reorder-portal.service';
+import { ArButton, ArChip } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import type { ChipTone } from '../../../ui/chip';
+import type { ChipTone } from '@autoreach/ui/chip';
 import { rupees } from './reorder-logic';
 import { problem } from './reorder-pages';
 import { SHIPMENT_STATE } from './shipping-logic';
@@ -22,7 +22,7 @@ import {
   ShipmentDto,
   ShipmentStatus,
   ShippingService,
-} from '../../../proxy/shipping/shipping.service';
+} from '@autoreach/api/shipping/shipping.service';
 
 const STATE: Record<string, { label: string; tone: ChipTone }> = {
   Draft: { label: 'To check and issue', tone: 'amber' },

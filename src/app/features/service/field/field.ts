@@ -8,14 +8,14 @@ import {
 } from '@angular/core';
 
 import { firstValueFrom } from 'rxjs';
-import { FieldJobDto, FieldServiceService } from '../../../proxy/support/field-service.service';
+import { FieldJobDto, FieldServiceService } from '@autoreach/api/support/field-service.service';
 import { LocalVisit, fitWithin, startVisit, visitFor } from './field-logic';
 import { FieldStore } from './field-store';
-import { ArBrand } from '../../../layout/brand';
-import { ArButton, ArChip, ArDialog, ArIcon, ArMeter } from '../../../ui';
-import { ChipTone } from '../../../ui/chip';
-import { helpTopicFor } from '../../../core/help/help-topics';
-import { PickListStore } from '../../../core/pick-lists/pick-list.store';
+import { ArBrand } from '@autoreach/layout/brand';
+import { ArButton, ArChip, ArDialog, ArIcon, ArMeter } from '@autoreach/ui';
+import { ChipTone } from '@autoreach/ui/chip';
+import { helpTopicFor } from '@autoreach/core/help/help-topics';
+import { PickListStore } from '@autoreach/core/pick-lists/pick-list.store';
 
 /** Compresses a camera photo to JPEG within 1600 px. */
 async function shrink(file: File): Promise<Blob> {
@@ -70,362 +70,362 @@ async function shrink(file: File): Promise<Blob> {
       </header>
 
       <main class="field-main">
-      @if (!store.online()) {
-        <p class="offline">
-          You're offline. Notes, ticks and photos are kept on this phone and sent when there is
-          signal.
-        </p>
-      }
-      @if (store.summary().waiting) {
-        <p class="offline offline--wait">
-          {{ store.summary().waiting }} visit{{ store.summary().waiting === 1 ? '' : 's' }}
-          waiting to send.
-        </p>
-      }
-      @for (p of store.problems(); track $index) {
-        <p class="err" role="alert">{{ p }}</p>
-      }
+        @if (!store.online()) {
+          <p class="offline">
+            You're offline. Notes, ticks and photos are kept on this phone and sent when there is
+            signal.
+          </p>
+        }
+        @if (store.summary().waiting) {
+          <p class="offline offline--wait">
+            {{ store.summary().waiting }} visit{{ store.summary().waiting === 1 ? '' : 's' }}
+            waiting to send.
+          </p>
+        }
+        @for (p of store.problems(); track $index) {
+          <p class="err" role="alert">{{ p }}</p>
+        }
 
-      @if (open(); as j) {
-        <!-- ===== One job ===== -->
-        <section class="job" [attr.aria-label]="j.reference">
-          <button type="button" class="back" (click)="openId.set(null)">
-            <ar-icon name="chevron" [size]="14" class="back__icon" /> All jobs
-          </button>
+        @if (open(); as j) {
+          <!-- ===== One job ===== -->
+          <section class="job" [attr.aria-label]="j.reference">
+            <button type="button" class="back" (click)="openId.set(null)">
+              <ar-icon name="chevron" [size]="14" class="back__icon" /> All jobs
+            </button>
 
-          <div class="hero" [class]="'hero hero--' + priorityTone(j.priority)">
-            <div class="hero__chips">
-              <ar-chip [tone]="priorityTone(j.priority)">{{ j.priority }}</ar-chip>
-              <ar-chip tone="neutral" [mono]="true">{{ j.reference }}</ar-chip>
-              @if (j.dueAtUtc) {
-                <ar-chip [tone]="dueSoon(j.dueAtUtc) ? 'warn' : 'neutral'"
-                  >Due {{ time(j.dueAtUtc) }}</ar-chip
-                >
+            <div class="hero" [class]="'hero hero--' + priorityTone(j.priority)">
+              <div class="hero__chips">
+                <ar-chip [tone]="priorityTone(j.priority)">{{ j.priority }}</ar-chip>
+                <ar-chip tone="neutral" [mono]="true">{{ j.reference }}</ar-chip>
+                @if (j.dueAtUtc) {
+                  <ar-chip [tone]="dueSoon(j.dueAtUtc) ? 'warn' : 'neutral'"
+                    >Due {{ time(j.dueAtUtc) }}</ar-chip
+                  >
+                }
+              </div>
+              <h2 class="hero__t">{{ j.subject }}</h2>
+              @if (j.description) {
+                <p class="hero__d">{{ j.description }}</p>
               }
             </div>
-            <h2 class="hero__t">{{ j.subject }}</h2>
-            @if (j.description) {
-              <p class="hero__d">{{ j.description }}</p>
-            }
-          </div>
 
-          <div class="card">
-            <p class="card__k">Customer</p>
-            <b class="card__t">{{ j.companyName || j.customerName }}</b>
-            @if (j.customerName && j.companyName) {
-              <span class="muted">{{ j.customerName }}</span>
-            }
-            @if (j.phone) {
-              <div class="row">
-                <a ar-button variant="ghost" icon="phone" [href]="'tel:' + j.phone">Call</a>
-                <a
-                  ar-button
-                  variant="ghost"
-                  icon="send"
-                  [href]="'https://wa.me/' + digits(j.phone)"
-                  target="_blank"
-                  rel="noopener"
-                  >WhatsApp</a
-                >
-              </div>
-            }
-          </div>
-
-          @if (j.asset; as a) {
             <div class="card">
-              <p class="card__k">Machine</p>
-              <b class="card__t">{{ a.description }}</b>
-              <dl class="facts">
-                @if (a.make || a.model) {
-                  <dt>Model</dt>
-                  <dd>{{ a.make }} {{ a.model }}</dd>
-                }
-                @if (a.serialNumber) {
-                  <dt>Serial</dt>
-                  <dd class="ar-mono">{{ a.serialNumber }}</dd>
-                }
-                @if (a.site) {
-                  <dt>Site</dt>
-                  <dd>{{ a.site }}</dd>
-                }
-                @if (a.amcEndsOn) {
-                  <dt>AMC ends</dt>
-                  <dd>{{ date(a.amcEndsOn) }}</dd>
-                }
-                @if (a.warrantyEndsOn) {
-                  <dt>Warranty ends</dt>
-                  <dd>{{ date(a.warrantyEndsOn) }}</dd>
-                }
-                @if (a.lastServicedOn) {
-                  <dt>Last service</dt>
-                  <dd>{{ date(a.lastServicedOn) }}</dd>
-                }
-              </dl>
-            </div>
-          }
-
-          @if (visit(); as v) {
-            @if (v.state === 'SignedOff') {
-              <div class="done">
-                <ar-icon name="check" [size]="22" />
-                <div>
-                  <b>Signed off by {{ v.signedByName }}</b>
-                  <p>The ticket is resolved. Nothing more to do here.</p>
-                </div>
-              </div>
-            } @else {
-              <div class="card">
-                <p class="card__k">Visit · step 1 of 2</p>
-                <label class="ar-field" for="fv-notes">
-                  <span class="ar-field__label">Work done</span>
-                  <textarea
-                    id="fv-notes"
-                    class="ar-field__input"
-                    rows="5"
-                    placeholder="What you found, what you changed, parts used"
-                    [value]="v.notes"
-                    (change)="setNotes(v, $any($event.target).value)"
-                  ></textarea>
-                </label>
-
-                <div class="checklist">
-                  <div class="checklist__head">
-                    <span class="ar-field__label">Checklist</span>
-                    <span class="muted">{{ doneCount(v) }}/{{ v.checklist.length }}</span>
-                  </div>
-                  <ar-meter
-                    [value]="doneCount(v)"
-                    [max]="v.checklist.length || 1"
-                    tone="good"
-                    [thickness]="5"
-                    label="Checklist progress"
-                  />
-                  @for (c of v.checklist; track $index) {
-                    <label class="check" [class.check--done]="c.done">
-                      <input
-                        type="checkbox"
-                        [checked]="c.done"
-                        (change)="tick(v, $index, $any($event.target).checked)"
-                      />
-                      <span>{{ c.label }}</span>
-                    </label>
-                  }
-                </div>
-
-                <div class="photos">
-                  <span class="ar-field__label">Photos ({{ v.photoIds.length }})</span>
-                  <div class="thumbs">
-                    @for (id of v.photoIds; track id) {
-                      <img [src]="thumbs()[id] || ''" alt="Visit photo" />
-                    }
-                    <label class="thumbs__add" for="fv-photo" title="Take a photo">
-                      <ar-icon name="camera" [size]="22" />
-                      <span>Add</span>
-                    </label>
-                  </div>
-                  <input
-                    id="fv-photo"
-                    type="file"
-                    accept="image/*"
-                    capture="environment"
-                    hidden
-                    (change)="photo(v, $event)"
-                  />
-                </div>
-              </div>
-
-              <div class="card sign">
-                <p class="card__k">Customer sign-off · step 2 of 2</p>
-                @if (!store.online()) {
-                  <p class="muted">
-                    Needs signal: a code is sent to the customer on WhatsApp. Everything else is
-                    saved.
-                  </p>
-                } @else if (v.state !== 'AwaitingSignOff' && !codeSent()) {
-                  <p class="muted">
-                    When the work is done, send the customer a code on WhatsApp to confirm it.
-                  </p>
-                  <button
+              <p class="card__k">Customer</p>
+              <b class="card__t">{{ j.companyName || j.customerName }}</b>
+              @if (j.customerName && j.companyName) {
+                <span class="muted">{{ j.customerName }}</span>
+              }
+              @if (j.phone) {
+                <div class="row">
+                  <a ar-button variant="ghost" icon="phone" [href]="'tel:' + j.phone">Call</a>
+                  <a
                     ar-button
-                    type="button"
-                    variant="primary"
+                    variant="ghost"
                     icon="send"
-                    [disabled]="busy()"
-                    (click)="requestCode(v)"
+                    [href]="'https://wa.me/' + digits(j.phone)"
+                    target="_blank"
+                    rel="noopener"
+                    >WhatsApp</a
                   >
-                    {{ busy() ? 'Sending…' : 'Send sign-off code' }}
-                  </button>
-                } @else {
-                  <p class="muted">
-                    Ask the customer for the 6-digit code they just got on WhatsApp.
-                  </p>
-                  <div class="ar-field-row">
-                    <label class="ar-field" for="fv-code">
-                      <span class="ar-field__label">Code</span>
-                      <input
-                        id="fv-code"
-                        class="ar-field__input code"
-                        inputmode="numeric"
-                        maxlength="6"
-                        autocomplete="one-time-code"
-                        placeholder="••••••"
-                        [value]="code()"
-                        (input)="code.set($any($event.target).value)"
-                      />
-                    </label>
-                    <label class="ar-field" for="fv-name">
-                      <span class="ar-field__label">Signed by</span>
-                      <input
-                        id="fv-name"
-                        class="ar-field__input"
-                        placeholder="Name of the person signing"
-                        [value]="signer()"
-                        (input)="signer.set($any($event.target).value)"
-                      />
-                    </label>
+                </div>
+              }
+            </div>
+
+            @if (j.asset; as a) {
+              <div class="card">
+                <p class="card__k">Machine</p>
+                <b class="card__t">{{ a.description }}</b>
+                <dl class="facts">
+                  @if (a.make || a.model) {
+                    <dt>Model</dt>
+                    <dd>{{ a.make }} {{ a.model }}</dd>
+                  }
+                  @if (a.serialNumber) {
+                    <dt>Serial</dt>
+                    <dd class="ar-mono">{{ a.serialNumber }}</dd>
+                  }
+                  @if (a.site) {
+                    <dt>Site</dt>
+                    <dd>{{ a.site }}</dd>
+                  }
+                  @if (a.amcEndsOn) {
+                    <dt>AMC ends</dt>
+                    <dd>{{ date(a.amcEndsOn) }}</dd>
+                  }
+                  @if (a.warrantyEndsOn) {
+                    <dt>Warranty ends</dt>
+                    <dd>{{ date(a.warrantyEndsOn) }}</dd>
+                  }
+                  @if (a.lastServicedOn) {
+                    <dt>Last service</dt>
+                    <dd>{{ date(a.lastServicedOn) }}</dd>
+                  }
+                </dl>
+              </div>
+            }
+
+            @if (visit(); as v) {
+              @if (v.state === 'SignedOff') {
+                <div class="done">
+                  <ar-icon name="check" [size]="22" />
+                  <div>
+                    <b>Signed off by {{ v.signedByName }}</b>
+                    <p>The ticket is resolved. Nothing more to do here.</p>
                   </div>
-                  <div class="row">
+                </div>
+              } @else {
+                <div class="card">
+                  <p class="card__k">Visit · step 1 of 2</p>
+                  <label class="ar-field" for="fv-notes">
+                    <span class="ar-field__label">Work done</span>
+                    <textarea
+                      id="fv-notes"
+                      class="ar-field__input"
+                      rows="5"
+                      placeholder="What you found, what you changed, parts used"
+                      [value]="v.notes"
+                      (change)="setNotes(v, $any($event.target).value)"
+                    ></textarea>
+                  </label>
+
+                  <div class="checklist">
+                    <div class="checklist__head">
+                      <span class="ar-field__label">Checklist</span>
+                      <span class="muted">{{ doneCount(v) }}/{{ v.checklist.length }}</span>
+                    </div>
+                    <ar-meter
+                      [value]="doneCount(v)"
+                      [max]="v.checklist.length || 1"
+                      tone="good"
+                      [thickness]="5"
+                      label="Checklist progress"
+                    />
+                    @for (c of v.checklist; track $index) {
+                      <label class="check" [class.check--done]="c.done">
+                        <input
+                          type="checkbox"
+                          [checked]="c.done"
+                          (change)="tick(v, $index, $any($event.target).checked)"
+                        />
+                        <span>{{ c.label }}</span>
+                      </label>
+                    }
+                  </div>
+
+                  <div class="photos">
+                    <span class="ar-field__label">Photos ({{ v.photoIds.length }})</span>
+                    <div class="thumbs">
+                      @for (id of v.photoIds; track id) {
+                        <img [src]="thumbs()[id] || ''" alt="Visit photo" />
+                      }
+                      <label class="thumbs__add" for="fv-photo" title="Take a photo">
+                        <ar-icon name="camera" [size]="22" />
+                        <span>Add</span>
+                      </label>
+                    </div>
+                    <input
+                      id="fv-photo"
+                      type="file"
+                      accept="image/*"
+                      capture="environment"
+                      hidden
+                      (change)="photo(v, $event)"
+                    />
+                  </div>
+                </div>
+
+                <div class="card sign">
+                  <p class="card__k">Customer sign-off · step 2 of 2</p>
+                  @if (!store.online()) {
+                    <p class="muted">
+                      Needs signal: a code is sent to the customer on WhatsApp. Everything else is
+                      saved.
+                    </p>
+                  } @else if (v.state !== 'AwaitingSignOff' && !codeSent()) {
+                    <p class="muted">
+                      When the work is done, send the customer a code on WhatsApp to confirm it.
+                    </p>
                     <button
                       ar-button
                       type="button"
                       variant="primary"
-                      icon="check"
-                      [disabled]="busy() || code().length !== 6 || !signer().trim()"
-                      (click)="confirm(v)"
-                    >
-                      {{ busy() ? 'Checking…' : 'Confirm sign-off' }}
-                    </button>
-                    <button
-                      ar-button
-                      type="button"
-                      variant="ghost"
+                      icon="send"
                       [disabled]="busy()"
                       (click)="requestCode(v)"
                     >
-                      Send a new code
+                      {{ busy() ? 'Sending…' : 'Send sign-off code' }}
                     </button>
-                  </div>
-                }
-                @if (signError(); as e) {
-                  <p class="err" role="alert">{{ e }}</p>
-                }
-              </div>
-            }
-          } @else {
-            <button ar-button type="button" variant="primary" class="wide" (click)="arrive(j)">
-              I've arrived — start the visit
-            </button>
-          }
-        </section>
-      } @else {
-        <!-- ===== Today ===== -->
-        <div class="today">
-          <h1>Today's jobs</h1>
-          <p class="muted">{{ todayLabel }}</p>
-        </div>
-        <section class="tiles" aria-label="Today at a glance">
-          <div class="tile">
-            <b>{{ jobs().length }}</b
-            ><span>jobs</span>
-          </div>
-          <div class="tile">
-            <b>{{ dueSoonCount() }}</b
-            ><span>due in 4 h</span>
-          </div>
-          <div class="tile">
-            <b>{{ signedCount() }}</b
-            ><span>signed off</span>
-          </div>
-        </section>
-
-        <ul class="jobs">
-          @for (j of jobs(); track j.ticketId) {
-            <li>
-              <button
-                type="button"
-                class="jobrow"
-                [class]="'jobrow jobrow--' + priorityTone(j.priority)"
-                (click)="openId.set(j.ticketId)"
-              >
-                <span class="jobrow__main">
-                  <span class="jobrow__chips">
-                    <ar-chip [tone]="priorityTone(j.priority)">{{ j.priority }}</ar-chip>
-                    @if (stateLabel(j); as s) {
-                      <ar-chip [tone]="s === 'Signed off' ? 'good' : 'teal'">{{ s }}</ar-chip>
-                    }
-                  </span>
-                  <b class="jobrow__t">{{ j.subject }}</b>
-                  <span class="muted">{{ j.companyName || j.customerName }}</span>
-                  <span class="jobrow__meta">
-                    @if (j.asset?.site) {
-                      <span>{{ j.asset?.site }}</span>
-                    }
-                    @if (j.dueAtUtc) {
-                      <span [class.late]="dueSoon(j.dueAtUtc)">Due {{ time(j.dueAtUtc) }}</span>
-                    }
-                    <span class="ar-mono">{{ j.reference }}</span>
-                  </span>
-                </span>
-                <ar-icon name="chevron" [size]="16" class="jobrow__go" />
+                  } @else {
+                    <p class="muted">
+                      Ask the customer for the 6-digit code they just got on WhatsApp.
+                    </p>
+                    <div class="ar-field-row">
+                      <label class="ar-field" for="fv-code">
+                        <span class="ar-field__label">Code</span>
+                        <input
+                          id="fv-code"
+                          class="ar-field__input code"
+                          inputmode="numeric"
+                          maxlength="6"
+                          autocomplete="one-time-code"
+                          placeholder="••••••"
+                          [value]="code()"
+                          (input)="code.set($any($event.target).value)"
+                        />
+                      </label>
+                      <label class="ar-field" for="fv-name">
+                        <span class="ar-field__label">Signed by</span>
+                        <input
+                          id="fv-name"
+                          class="ar-field__input"
+                          placeholder="Name of the person signing"
+                          [value]="signer()"
+                          (input)="signer.set($any($event.target).value)"
+                        />
+                      </label>
+                    </div>
+                    <div class="row">
+                      <button
+                        ar-button
+                        type="button"
+                        variant="primary"
+                        icon="check"
+                        [disabled]="busy() || code().length !== 6 || !signer().trim()"
+                        (click)="confirm(v)"
+                      >
+                        {{ busy() ? 'Checking…' : 'Confirm sign-off' }}
+                      </button>
+                      <button
+                        ar-button
+                        type="button"
+                        variant="ghost"
+                        [disabled]="busy()"
+                        (click)="requestCode(v)"
+                      >
+                        Send a new code
+                      </button>
+                    </div>
+                  }
+                  @if (signError(); as e) {
+                    <p class="err" role="alert">{{ e }}</p>
+                  }
+                </div>
+              }
+            } @else {
+              <button ar-button type="button" variant="primary" class="wide" (click)="arrive(j)">
+                I've arrived — start the visit
               </button>
-            </li>
-          } @empty {
-            <li class="empty">
-              <ar-icon name="check" [size]="22" />
-              {{
-                store.day()
-                  ? 'No open tickets are assigned to you. Enjoy the quiet.'
-                  : 'Connect once to download today’s jobs; after that they work offline.'
-              }}
-            </li>
-          }
-        </ul>
-        @if (store.lastSyncedAt(); as at) {
-          <p class="muted small">Last synced {{ time(at) }}</p>
-        }
-      }
-
-      @if (helpOpen() && helpTopic; as t) {
-        <ar-dialog
-          title="Help · Field Service"
-          width="min(540px, calc(100vw - 32px))"
-          (dismiss)="helpOpen.set(false)"
-        >
-          <div class="fhelp">
-            @if (t.summary) {
-              <p class="fhelp__summary">{{ t.summary }}</p>
             }
+          </section>
+        } @else {
+          <!-- ===== Today ===== -->
+          <div class="today">
+            <h1>Today's jobs</h1>
+            <p class="muted">{{ todayLabel }}</p>
+          </div>
+          <section class="tiles" aria-label="Today at a glance">
+            <div class="tile">
+              <b>{{ jobs().length }}</b
+              ><span>jobs</span>
+            </div>
+            <div class="tile">
+              <b>{{ dueSoonCount() }}</b
+              ><span>due in 4 h</span>
+            </div>
+            <div class="tile">
+              <b>{{ signedCount() }}</b
+              ><span>signed off</span>
+            </div>
+          </section>
 
-            <p class="fhelp__label">Key Benefits</p>
-            <ul class="fhelp__list">
-              @for (b of t.benefits; track b) {
-                <li>{{ b }}</li>
+          <ul class="jobs">
+            @for (j of jobs(); track j.ticketId) {
+              <li>
+                <button
+                  type="button"
+                  class="jobrow"
+                  [class]="'jobrow jobrow--' + priorityTone(j.priority)"
+                  (click)="openId.set(j.ticketId)"
+                >
+                  <span class="jobrow__main">
+                    <span class="jobrow__chips">
+                      <ar-chip [tone]="priorityTone(j.priority)">{{ j.priority }}</ar-chip>
+                      @if (stateLabel(j); as s) {
+                        <ar-chip [tone]="s === 'Signed off' ? 'good' : 'teal'">{{ s }}</ar-chip>
+                      }
+                    </span>
+                    <b class="jobrow__t">{{ j.subject }}</b>
+                    <span class="muted">{{ j.companyName || j.customerName }}</span>
+                    <span class="jobrow__meta">
+                      @if (j.asset?.site) {
+                        <span>{{ j.asset?.site }}</span>
+                      }
+                      @if (j.dueAtUtc) {
+                        <span [class.late]="dueSoon(j.dueAtUtc)">Due {{ time(j.dueAtUtc) }}</span>
+                      }
+                      <span class="ar-mono">{{ j.reference }}</span>
+                    </span>
+                  </span>
+                  <ar-icon name="chevron" [size]="16" class="jobrow__go" />
+                </button>
+              </li>
+            } @empty {
+              <li class="empty">
+                <ar-icon name="check" [size]="22" />
+                {{
+                  store.day()
+                    ? 'No open tickets are assigned to you. Enjoy the quiet.'
+                    : 'Connect once to download today’s jobs; after that they work offline.'
+                }}
+              </li>
+            }
+          </ul>
+          @if (store.lastSyncedAt(); as at) {
+            <p class="muted small">Last synced {{ time(at) }}</p>
+          }
+        }
+
+        @if (helpOpen() && helpTopic; as t) {
+          <ar-dialog
+            title="Help · Field Service"
+            width="min(540px, calc(100vw - 32px))"
+            (dismiss)="helpOpen.set(false)"
+          >
+            <div class="fhelp">
+              @if (t.summary) {
+                <p class="fhelp__summary">{{ t.summary }}</p>
               }
-            </ul>
 
-            <p class="fhelp__label">How to use</p>
-            <ol class="fhelp__steps">
-              @for (s of t.steps; track s) {
-                <li>{{ s }}</li>
-              }
-            </ol>
-
-            @if (t.tips?.length) {
-              <p class="fhelp__label">Tips</p>
+              <p class="fhelp__label">Key Benefits</p>
               <ul class="fhelp__list">
-                @for (tip of t.tips; track tip) {
-                  <li>{{ tip }}</li>
+                @for (b of t.benefits; track b) {
+                  <li>{{ b }}</li>
                 }
               </ul>
-            }
-          </div>
-          <div dialogActions>
-            <button ar-button type="button" variant="primary" (click)="helpOpen.set(false)">
-              Got it
-            </button>
-          </div>
-        </ar-dialog>
-      }
+
+              <p class="fhelp__label">How to use</p>
+              <ol class="fhelp__steps">
+                @for (s of t.steps; track s) {
+                  <li>{{ s }}</li>
+                }
+              </ol>
+
+              @if (t.tips?.length) {
+                <p class="fhelp__label">Tips</p>
+                <ul class="fhelp__list">
+                  @for (tip of t.tips; track tip) {
+                    <li>{{ tip }}</li>
+                  }
+                </ul>
+              }
+            </div>
+            <div dialogActions>
+              <button ar-button type="button" variant="primary" (click)="helpOpen.set(false)">
+                Got it
+              </button>
+            </div>
+          </ar-dialog>
+        }
       </main>
     </div>
   `,

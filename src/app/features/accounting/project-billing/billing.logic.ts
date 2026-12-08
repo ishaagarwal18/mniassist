@@ -1,9 +1,9 @@
-import type { ChipTone } from '../../../ui/chip';
+import type { ChipTone } from '@autoreach/ui/chip';
 import {
   BillingMilestoneStatus,
   BillingTrigger,
   SaveBillingMilestoneInput,
-} from '../../../proxy/project-billing/billing-plan.service';
+} from '@autoreach/api/project-billing/billing-plan.service';
 
 export const TRIGGER_TEXT: Record<BillingTrigger, string> = {
   [BillingTrigger.OrderConfirmed]: 'Order confirmed',

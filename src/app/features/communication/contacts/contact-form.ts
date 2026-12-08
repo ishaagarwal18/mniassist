@@ -10,25 +10,25 @@ import {
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { Contact } from '../../../core/models/contact.model';
-import { AccountMasterDataService } from '../../../core/services/account-master-data.service';
-import { AccountStore, CustomerAccount } from '../../../core/services/account.store';
-import { ContactService } from '../../../core/services/contact.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { shrinkImage } from '../../../core/util/image';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { Contact } from '@autoreach/core/models/contact.model';
+import { AccountMasterDataService } from '@autoreach/core/services/account-master-data.service';
+import { AccountStore, CustomerAccount } from '@autoreach/core/services/account.store';
+import { ContactService } from '@autoreach/core/services/contact.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { shrinkImage } from '@autoreach/core/util/image';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   BusinessCardService,
   ContactService as ContactApi,
   DecisionRole,
-} from '../../../proxy/contacts';
+} from '@autoreach/api/contacts';
 import {
   CustomFieldDefinitionDto,
   CustomFieldEntity,
   CustomFieldService,
-} from '../../../proxy/contacts';
+} from '@autoreach/api/contacts';
 import { ArCustomFieldInputs } from './custom-field-inputs';
 import {
   customFieldAttributes,
@@ -36,10 +36,10 @@ import {
   customFieldValuesOf,
   sortFields,
 } from './custom-field-values';
-import { ArBanner } from '../../../ui/banner';
-import { ArButton } from '../../../ui/button';
-import { ArChip } from '../../../ui/chip';
-import { ArIcon } from '../../../ui/icon';
+import { ArBanner } from '@autoreach/ui/banner';
+import { ArButton } from '@autoreach/ui/button';
+import { ArChip } from '@autoreach/ui/chip';
+import { ArIcon } from '@autoreach/ui/icon';
 import {
   BLANK_CONTACT_DRAFT,
   ContactDraft,

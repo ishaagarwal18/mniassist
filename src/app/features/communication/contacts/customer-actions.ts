@@ -12,18 +12,18 @@ import {
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { Customer360Dto } from '../../../proxy/sales/customer-360.models';
-import { SalesOrderService } from '../../../proxy/sales/sales-order.service';
-import { DeliveryChallanService } from '../../../proxy/sales/delivery-challan.service';
-import { SalesInvoiceService } from '../../../proxy/sales/sales-invoice.service';
-import { SalesPaymentMode } from '../../../proxy/sales/sales-enums';
-import { SalesOrderDto } from '../../../proxy/sales/sales-order.models';
-import { SalesInvoiceDto } from '../../../proxy/sales/sales-invoice.models';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { readApiError } from '../../../core/util/api-error';
-import { ArButton } from '../../../ui/button';
-import { ArDialog } from '../../../ui/dialog';
-import { ArIcon } from '../../../ui/icon';
+import { Customer360Dto } from '@autoreach/api/sales/customer-360.models';
+import { SalesOrderService } from '@autoreach/api/sales/sales-order.service';
+import { DeliveryChallanService } from '@autoreach/api/sales/delivery-challan.service';
+import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
+import { SalesPaymentMode } from '@autoreach/api/sales/sales-enums';
+import { SalesOrderDto } from '@autoreach/api/sales/sales-order.models';
+import { SalesInvoiceDto } from '@autoreach/api/sales/sales-invoice.models';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArButton } from '@autoreach/ui/button';
+import { ArDialog } from '@autoreach/ui/dialog';
+import { ArIcon } from '@autoreach/ui/icon';
 
 @Component({
   selector: 'ar-customer-actions',

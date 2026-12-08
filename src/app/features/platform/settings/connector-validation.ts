@@ -1,4 +1,4 @@
-import { IntegrationKind } from '../../../proxy/integrations/integration-kind.enum';
+import { IntegrationKind } from '@autoreach/api/integrations/integration-kind.enum';
 
 /**
  * Field-by-field checks for the connections people type in (Freshdesk, Zendesk, Shopify, SAP Business One, Tally). They

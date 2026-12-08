@@ -3,17 +3,17 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   TenderAlertDto,
   TenderAlertStatus,
   TenderFeedService,
   TenderFeedSettingsDto,
-} from '../../../proxy/projects/tender-feed.service';
-import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '../../../ui';
-import type { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/projects/tender-feed.service';
+import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '@autoreach/ui';
+import type { ChipTone } from '@autoreach/ui/chip';
 import { TENDER_STATUS_TEXT, rupeesShort, splitList } from './project.logic';
 
 /** The filter tabs over the recent alerts. */

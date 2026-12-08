@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 
-import { CustomFieldDefinitionDto, CustomFieldType } from '../../../proxy/contacts';
+import { CustomFieldDefinitionDto, CustomFieldType } from '@autoreach/api/contacts';
 import { optionsOf, splitMulti, toggleMulti } from './custom-field-values';
 
 /**

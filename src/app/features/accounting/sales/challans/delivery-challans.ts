@@ -16,17 +16,17 @@ import { ActivatedRoute, NavigationStart, Router } from '@angular/router';
 import { GridComponent, GridModule, RecordClickEventArgs } from '@syncfusion/ej2-angular-grids';
 import { filter } from 'rxjs';
 
-import { grantedPolicy } from '../../../../core/auth/permission';
-import { ConfirmService } from '../../../../core/ui/confirm.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { CustomerScope, readCustomerScope } from '../../../../core/util/customer-scope';
-import { ArTopbar } from '../../../../layout/topbar';
-import { DeliveryChallanDto } from '../../../../proxy/sales/delivery-challan.models';
-import { DeliveryChallanService } from '../../../../proxy/sales/delivery-challan.service';
-import { DeliveryChallanStatus, SalesExportFormat } from '../../../../proxy/sales/sales-enums';
-import { SalesInvoiceService } from '../../../../proxy/sales/sales-invoice.service';
-import { ArButton, ArIcon } from '../../../../ui';
-import { ArGrid } from '../../../../ui/grid';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { CustomerScope, readCustomerScope } from '@autoreach/core/util/customer-scope';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { DeliveryChallanDto } from '@autoreach/api/sales/delivery-challan.models';
+import { DeliveryChallanService } from '@autoreach/api/sales/delivery-challan.service';
+import { DeliveryChallanStatus, SalesExportFormat } from '@autoreach/api/sales/sales-enums';
+import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
+import { ArButton, ArIcon } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
 import { errorMessage } from '../../../crm/activities/activity-logic';
 import { ArSalesExport } from '../sales-export';
 import {

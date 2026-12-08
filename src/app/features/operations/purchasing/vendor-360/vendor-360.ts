@@ -11,13 +11,13 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Params, Router, RouterLink } from '@angular/router';
-import { canOpenUrl } from '../../../../core/auth/nav-access.guard';
-import { checkPolicy } from '../../../../core/auth/permission';
-import { CurrentUserService } from '../../../../core/services/current-user.service';
-import { PlanService } from '../../../../core/services/plan.service';
-import { inr } from '../../../../core/util/format';
-import { ArTopbar } from '../../../../layout/topbar';
-import { CockpitOriginService } from '../../../../layout/cockpit-origin.service';
+import { canOpenUrl } from '@autoreach/layout/nav-access.guard';
+import { checkPolicy } from '@autoreach/core/auth/permission';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { PlanService } from '@autoreach/core/services/plan.service';
+import { inr } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
 import {
   Gstr2bMatchStatus,
   MsmeClassification,
@@ -28,10 +28,10 @@ import {
   Vendor360Dto,
   Vendor360Service,
   GrnStatus,
-} from '../../../../proxy/purchasing';
-import { ArButton, ArChip, ArIcon, ChipTone, IconName } from '../../../../ui';
+} from '@autoreach/api/purchasing';
+import { ArButton, ArChip, ArIcon, ChipTone, IconName } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 import { PURCHASING_PERMISSIONS } from '../purchasing-permissions';
 import { ArSupplierFinder } from './supplier-finder';
 import { ArVendor360Links } from './vendor-360-links';

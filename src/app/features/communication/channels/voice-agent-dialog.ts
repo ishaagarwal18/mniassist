@@ -12,14 +12,14 @@ import {
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
-import { ArButton } from '../../../ui/button';
-import { ArDialog } from '../../../ui/dialog';
-import { ActivityUserDto } from '../../../proxy/activities/activity.models';
-import { ActivityDirectoryService } from '../../../proxy/activities/activity.service';
-import { TemplateDto } from '../../../proxy/messaging/models';
-import { TemplateService } from '../../../proxy/messaging/template.service';
-import { TeamService } from '../../../proxy/identity/team.service';
-import { TemplateStatus } from '../../../proxy/messaging/template-status.enum';
+import { ArButton } from '@autoreach/ui/button';
+import { ArDialog } from '@autoreach/ui/dialog';
+import { ActivityUserDto } from '@autoreach/api/activities/activity.models';
+import { ActivityDirectoryService } from '@autoreach/api/activities/activity.service';
+import { TemplateDto } from '@autoreach/api/messaging/models';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { TeamService } from '@autoreach/api/identity/team.service';
+import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
 import {
   VoiceAgentService,
   VoiceAgentSettings,
@@ -47,8 +47,8 @@ import { ArVoiceAgentCompare } from './voice-agent-compare';
 import { flowProblems } from './voice-agent-files';
 import { ArVoiceAgentFlowEditor } from './voice-agent-flow';
 import { VoiceFunction, VoiceFunctionService } from '../../voice/calls/voice-functions';
-import { IntegrationKind } from '../../../proxy/integrations/integration-kind.enum';
-import { IntegrationService } from '../../../proxy/integrations/integration.service';
+import { IntegrationKind } from '@autoreach/api/integrations/integration-kind.enum';
+import { IntegrationService } from '@autoreach/api/integrations/integration.service';
 
 @Component({
   selector: 'ar-voice-agent-dialog',

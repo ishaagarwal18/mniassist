@@ -1,14 +1,14 @@
-import { readApiError } from '../../../core/util/api-error';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArTopbar } from '../../../layout/topbar';
-import { ArButton, ArCard } from '../../../ui';
-import { VoiceCallBatchService } from '../../../proxy/calling/voice-call-batch.service';
-import { ChannelService } from '../../../proxy/channels/channel.service';
-import { ChannelDto } from '../../../proxy/channels/models';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { ArButton, ArCard } from '@autoreach/ui';
+import { VoiceCallBatchService } from '@autoreach/api/calling/voice-call-batch.service';
+import { ChannelService } from '@autoreach/api/channels/channel.service';
+import { ChannelDto } from '@autoreach/api/channels/models';
 
 type VoiceLine = 'whatsapp' | 'phone' | 'sip';
 

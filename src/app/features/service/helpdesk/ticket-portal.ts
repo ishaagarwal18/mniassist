@@ -4,9 +4,9 @@ import { firstValueFrom } from 'rxjs';
 
 import { serverFieldErrors } from '../../crm/forms/form-logic';
 import { apiMessage } from '../signing/signing-logic';
-import { PublicTicketPortalDto, ServiceTicketPublicService } from '../../../proxy/support';
+import { PublicTicketPortalDto, ServiceTicketPublicService } from '@autoreach/api/support';
 import { checkTicketAnswers } from './ticket-portal-logic';
-import { ArState } from '../../../ui/state';
+import { ArState } from '@autoreach/ui/state';
 
 /**
  * The page a customer fills in to raise a ticket themselves: no login, no app shell. What it asks is fixed (unlike a web form,

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { ArTopbar } from '../../../layout/topbar';
-import { AR_DIALOG_INLINE, ArButton } from '../../../ui';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { AR_DIALOG_INLINE, ArButton } from '@autoreach/ui';
 import { ArVoiceAgentDialog } from '../../communication/channels/voice-agent-dialog';
 
 @Component({

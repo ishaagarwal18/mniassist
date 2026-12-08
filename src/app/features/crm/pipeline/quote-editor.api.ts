@@ -1,8 +1,8 @@
 import { Injectable, inject } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
-import { PipelineStore } from '../../../core/services/pipeline.service';
-import { PriceListDto, PriceListService } from '../../../proxy/library';
+import { PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { PriceListDto, PriceListService } from '@autoreach/api/library';
 import {
   CatalogueMatchDto,
   CreateUpdateQuotationDto,
@@ -11,7 +11,7 @@ import {
   RepriceQuotationInput,
   RepriceResultDto,
   ResolvedPriceDto,
-} from '../../../proxy/pipeline';
+} from '@autoreach/api/pipeline';
 
 /** Whose prices a part is looked up at: a saved quotation's, or (before it is saved) the customer's. */
 export interface QuoteContext {

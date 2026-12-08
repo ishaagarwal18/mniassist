@@ -1,8 +1,8 @@
-import type { ProductDto } from '../../../../proxy/library/product.service';
+import type { ProductDto } from '@autoreach/api/library/product.service';
 import type {
   CreateSalesOrderLineDto,
   SalesOrderLineDto,
-} from '../../../../proxy/sales/sales-order.models';
+} from '@autoreach/api/sales/sales-order.models';
 
 /** One item on a new sales order, as typed or picked from the catalogue. */
 export interface OrderLine {

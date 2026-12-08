@@ -3,21 +3,21 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   OemClaimPeriod,
   OemSettingsService,
   OemSupplierDto,
-} from '../../../proxy/oem/oem-pricing.service';
+} from '@autoreach/api/oem/oem-pricing.service';
 import {
   OemPostingSettingsDto,
   SpaReportService,
   UpdateOemPostingSettingsInput,
-} from '../../../proxy/oem/spa-report.service';
-import { ArBanner, ArButton, ArCard } from '../../../ui';
+} from '@autoreach/api/oem/spa-report.service';
+import { ArBanner, ArButton, ArCard } from '@autoreach/ui';
 
 /** Which suppliers are OEMs, how often claims go to each, and how long after the invoice each accepts a claim. */
 @Component({

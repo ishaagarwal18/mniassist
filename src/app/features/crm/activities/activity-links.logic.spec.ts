@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ActivityLinkType, ReminderChannels } from '../../../proxy/activities';
+import { ActivityLinkType, ReminderChannels } from '@autoreach/api/activities';
 import {
   MAX_LINKS,
   addLink,

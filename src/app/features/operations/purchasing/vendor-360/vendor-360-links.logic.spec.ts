@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { MsmeClassification } from '../../../../proxy/purchasing/purchasing-enums';
-import { Vendor360Dto } from '../../../../proxy/purchasing/vendor-360.models';
+import { MsmeClassification } from '@autoreach/api/purchasing/purchasing-enums';
+import { Vendor360Dto } from '@autoreach/api/purchasing/vendor-360.models';
 import { vendorLinkGroups, vendorParams, visibleVendorLinkGroups } from './vendor-360-links.logic';
 
 const vendor: Vendor360Dto = {

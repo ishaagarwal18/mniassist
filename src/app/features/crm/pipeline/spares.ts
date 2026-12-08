@@ -2,23 +2,23 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { inr } from '../../../core/util/format';
-import { ArTopbar } from '../../../layout/topbar';
-import { TemplateService } from '../../../proxy/messaging/template.service';
-import { TemplateStatus } from '../../../proxy/messaging/template-status.enum';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { inr } from '@autoreach/core/util/format';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
 import {
   ConsumableRuleDto,
   SparesReminderSettingsDto,
   SaveConsumableRuleInput,
   SpareReorderDto,
   SparesService,
-} from '../../../proxy/pipeline/spares.service';
-import { ArButton, ArChip, ArDialog, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
-import type { ChipTone } from '../../../ui/chip';
+} from '@autoreach/api/pipeline/spares.service';
+import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
+import type { ChipTone } from '@autoreach/ui/chip';
 import { ArSendReorderLink } from '../reorder/send-reorder-link';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 
 const EMPTY_RULE: SaveConsumableRuleInput = {
   assetLabel: '',

@@ -1,5 +1,5 @@
-import type { PurchaseOrderDto } from '../../../../proxy/inventory/purchasing.service';
-import type { CreateGoodsReceiptNoteDto } from '../../../../proxy/purchasing';
+import type { PurchaseOrderDto } from '@autoreach/api/inventory/purchasing.service';
+import type { CreateGoodsReceiptNoteDto } from '@autoreach/api/purchasing';
 
 /** One line of goods received at the gate. `orderedQuantity` is set only for lines from a purchase order. */
 export interface GrnFormLine {

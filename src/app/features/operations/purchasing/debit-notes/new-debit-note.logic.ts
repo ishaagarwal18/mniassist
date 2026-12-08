@@ -2,7 +2,7 @@ import type {
   CreateVendorDebitNoteDto,
   GoodsReceiptNoteDto,
   VendorBillDto,
-} from '../../../../proxy/purchasing';
+} from '@autoreach/api/purchasing';
 
 export interface DebitFormLine {
   partNumber: string;

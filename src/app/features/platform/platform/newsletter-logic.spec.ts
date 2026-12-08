@@ -4,7 +4,7 @@ import {
   NewsletterIssueStatus,
   NewsletterSubscriberStatus,
   type NewsletterIssueDto,
-} from '../../../proxy/newsletter/newsletter.service';
+} from '@autoreach/api/newsletter/newsletter.service';
 import { issueProgress, issueStatus, subscriberStatus } from './newsletter-logic';
 
 const issue = (over: Partial<NewsletterIssueDto>): NewsletterIssueDto => ({

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { EscalationActions, EscalationCondition } from '../../../proxy/support/escalation.service';
+import { EscalationActions, EscalationCondition } from '@autoreach/api/support/escalation.service';
 import {
   clockText,
   duration,

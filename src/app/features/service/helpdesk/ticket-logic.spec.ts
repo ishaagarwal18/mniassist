@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { ServiceTicketDto, TicketPriority, TicketStatus } from '../../../proxy/support';
+import { ServiceTicketDto, TicketPriority, TicketStatus } from '@autoreach/api/support';
 import {
   dueLabel,
   hoursByPriority,

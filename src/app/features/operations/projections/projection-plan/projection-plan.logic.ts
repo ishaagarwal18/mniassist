@@ -2,7 +2,7 @@ import {
   BusinessLine,
   CreateUpdateProjectionPlanItemDto,
   ProjectionPlanItemDto,
-} from '../../../../proxy/projections';
+} from '@autoreach/api/projections';
 
 /** How a year's revenue is spread over business lines by default (the same mix the API uses when it generates a plan). */
 export const LINE_MIX: {

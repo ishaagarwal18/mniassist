@@ -5,25 +5,25 @@ import { rxResource } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { grantedPolicy } from '../../../core/auth/permission';
-import { inr } from '../../../core/util/format';
-import { readApiError } from '../../../core/util/api-error';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { inr } from '@autoreach/core/util/format';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { RATING_KEYS, ratingsOf } from '../../crm/pipeline/boq-import/boq-import.logic';
-import { ToastService } from '../../../core/ui/toast.service';
-import { ArTopbar } from '../../../layout/topbar';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   CreateUpdateProductDto,
   ImportProductsResultDto,
   ProductDto,
   ProductService,
   ProductUnitDto,
-} from '../../../proxy/library';
-import { ArButton, ArChip, ArDialog, ArSearchBox, ArState } from '../../../ui';
-import { ArSelect } from '../../../ui/select';
+} from '@autoreach/api/library';
+import { ArButton, ArChip, ArDialog, ArSearchBox, ArState } from '@autoreach/ui';
+import { ArSelect } from '@autoreach/ui/select';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ArGrid } from '../../../ui/grid';
+import { ArGrid } from '@autoreach/ui/grid';
 import { parseProductRows } from './product-import';
-import { ConfirmService } from '../../../core/ui/confirm.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 
 /**
  * The product catalogue: part numbers, what each is called and what it lists for. Quotation lines are

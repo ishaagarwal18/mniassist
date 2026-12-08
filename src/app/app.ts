@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
-import { ThemeService } from './core/services/theme.service';
-import { PwaService } from './core/services/pwa.service';
-import { FeatureFlagStore } from './core/services/feature-flag.store';
+import { ThemeService } from '@autoreach/core/services/theme.service';
+import { PwaService } from '@autoreach/core/services/pwa.service';
+import { FeatureFlagStore } from '@autoreach/core/services/feature-flag.store';
 
 @Component({
   selector: 'app-root',

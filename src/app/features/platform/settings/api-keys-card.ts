@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@ang
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import type { ApiKeyDto } from '../../../proxy/integrations/models';
-import { IntegrationService } from '../../../proxy/integrations/integration.service';
-import { ArButton, ArChip } from '../../../ui';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import type { ApiKeyDto } from '@autoreach/api/integrations/models';
+import { IntegrationService } from '@autoreach/api/integrations/integration.service';
+import { ArButton, ArChip } from '@autoreach/ui';
 
 /**
  * API keys for apps and customers to call the public API. A key's secret is shown once, when it is made;
@@ -28,7 +28,8 @@ import { ArButton, ArChip } from '../../../ui';
     <section class="wp__card">
       <h2 class="wp__title">API keys</h2>
       <p class="wp__muted">
-        Create a separate key for each app or customer to track usage separately. Each key is shown once.
+        Create a separate key for each app or customer to track usage separately. Each key is shown
+        once.
       </p>
 
       <div class="wp__row">
@@ -81,7 +82,7 @@ import { ArButton, ArChip } from '../../../ui';
               </span>
               <span class="wp__sub">
                 This month: {{ k.currentMonthMessageCount ?? 0 }} metered messages · ₹{{
-                  ((k.currentMonthBilledInPaise ?? 0) / 100) | number: '1.2-2'
+                  (k.currentMonthBilledInPaise ?? 0) / 100 | number: '1.2-2'
                 }}
               </span>
             </span>

@@ -1,5 +1,5 @@
 import { PermissionService } from '@abp/ng.core';
-import { grantedPolicy } from '../../../../core/auth/permission';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { ArRegisterEntryDialog } from './register-entry-dialog';
 import { CommonModule, DatePipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
@@ -7,10 +7,10 @@ import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
 import { RouterLink } from '@angular/router';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { ConfirmService } from '../../../../core/ui/confirm.service';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { ArTopbar } from '../../../../layout/topbar';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   EInvoiceStatus,
   EWayBillStatus,
@@ -22,9 +22,9 @@ import {
   Gstr1Section,
   Gstr1SummaryDto,
   Gstr3bSummaryDto,
-} from '../../../../proxy/finance';
-import { ArButton, ArChip, ChipTone } from '../../../../ui';
-import { ArGrid } from '../../../../ui/grid';
+} from '@autoreach/api/finance';
+import { ArButton, ArChip, ChipTone } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
 import { askCancelReason, portalModeLabel, unofficialNumberChip } from './gst-portal.logic';
 import { ArGstr2bPanel } from './gstr2b-panel';
 import { ArCreditOpeningPanel } from './credit-opening-panel';

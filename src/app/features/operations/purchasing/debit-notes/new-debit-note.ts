@@ -10,20 +10,20 @@ import {
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { checkPolicy } from '../../../../core/auth/permission';
-import { ToastService } from '../../../../core/ui/toast.service';
-import { readApiError } from '../../../../core/util/api-error';
-import { inr } from '../../../../core/util/format';
-import { readSupplierScope, supplierScopeParams } from '../../../../core/util/supplier-scope';
-import { CockpitOriginService } from '../../../../layout/cockpit-origin.service';
-import { ArTopbar } from '../../../../layout/topbar';
+import { checkPolicy } from '@autoreach/core/auth/permission';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { inr } from '@autoreach/core/util/format';
+import { readSupplierScope, supplierScopeParams } from '@autoreach/core/util/supplier-scope';
+import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
+import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   GoodsReceiptNoteDto,
   GoodsReceiptNoteService,
   VendorBillDto,
   VendorDebitNoteService,
-} from '../../../../proxy/purchasing';
-import { ArButton, ArIcon, ArSelect } from '../../../../ui';
+} from '@autoreach/api/purchasing';
+import { ArButton, ArIcon, ArSelect } from '@autoreach/ui';
 import {
   ArPfSupplier,
   gstRateOptions,
@@ -43,7 +43,7 @@ import {
   toCreateDebitDto,
   validateDebitForm,
 } from './new-debit-note.logic';
-import { PickListStore } from '../../../../core/pick-lists/pick-list.store';
+import { PickListStore } from '@autoreach/core/pick-lists/pick-list.store';
 
 /**
  * Issue a vendor debit note on its own page (/purchasing/debit-notes/new). `?supplier=<id>&name=` picks the supplier (from Vendor

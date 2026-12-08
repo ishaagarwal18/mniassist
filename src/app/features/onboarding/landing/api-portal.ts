@@ -9,18 +9,18 @@ import {
 import { DatePipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
-import { loadRazorpay, razorpayOptions } from '../../../core/services/platform-checkout';
-import { inr } from '../../../core/util/format';
-import { readApiError } from '../../../core/util/api-error';
-import { ToastService } from '../../../core/ui/toast.service';
+import { loadRazorpay, razorpayOptions } from '@autoreach/core/services/platform-checkout';
+import { inr } from '@autoreach/core/util/format';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 import {
   ApiCustomerPortalService,
   PortalCreatedKey,
   PortalCreatedWebhook,
   PortalOverview,
-} from '../../../proxy/registration';
-import { ArButton } from '../../../ui/button';
-import { ArChip } from '../../../ui/chip';
+} from '@autoreach/api/registration';
+import { ArButton } from '@autoreach/ui/button';
+import { ArChip } from '@autoreach/ui/chip';
 import { ArAuthShell } from '../../platform/account/auth-shell';
 
 const SESSION_KEY = 'ar-api-portal-session';

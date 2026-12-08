@@ -1,4 +1,4 @@
-import { AmcRenewalDto, RenewalStatus } from '../../../proxy/pipeline/amc-renewal.service';
+import { AmcRenewalDto, RenewalStatus } from '@autoreach/api/pipeline/amc-renewal.service';
 import {
   amcCommercials,
   daysLeft,

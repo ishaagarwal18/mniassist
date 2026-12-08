@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { ArBrand, PUBLIC_HOME_PATH } from '../../../layout/brand';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { ArBrand, PUBLIC_HOME_PATH } from '@autoreach/layout/brand';
 
 @Component({
   selector: 'ar-not-found',
@@ -17,7 +17,8 @@ import { ArBrand, PUBLIC_HOME_PATH } from '../../../layout/brand';
         <h1 id="not-found-title">Page not found</h1>
         <p>The page may have moved or the address may be incorrect.</p>
         <a class="home-link" [routerLink]="homePath()"
-          >{{ signedIn() ? 'Go to Home' : 'Go to the homepage' }} <span aria-hidden="true">→</span></a
+          >{{ signedIn() ? 'Go to Home' : 'Go to the homepage' }}
+          <span aria-hidden="true">→</span></a
         >
       </div>
       <div class="error-code" aria-hidden="true">404</div>

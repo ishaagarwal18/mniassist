@@ -2,11 +2,11 @@ import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { canOpenUrl } from '../../../core/auth/nav-access.guard';
-import { CurrentUserService } from '../../../core/services/current-user.service';
-import { PlanService } from '../../../core/services/plan.service';
-import { Customer360Dto } from '../../../proxy/sales/customer-360.models';
-import { ArIcon } from '../../../ui';
+import { canOpenUrl } from '@autoreach/layout/nav-access.guard';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { PlanService } from '@autoreach/core/services/plan.service';
+import { Customer360Dto } from '@autoreach/api/sales/customer-360.models';
+import { ArIcon } from '@autoreach/ui';
 import { customerLinkGroups } from './customer-360-links.logic';
 
 @Component({

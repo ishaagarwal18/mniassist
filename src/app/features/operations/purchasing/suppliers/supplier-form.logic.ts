@@ -1,4 +1,4 @@
-import type { SaveSupplierInput, SupplierDto } from '../../../../proxy/inventory/purchasing.service';
+import type { SaveSupplierInput, SupplierDto } from '@autoreach/api/inventory/purchasing.service';
 
 /** The supplier form as typed: every field text (lead time too), so nothing jumps while editing. */
 export interface SupplierForm {

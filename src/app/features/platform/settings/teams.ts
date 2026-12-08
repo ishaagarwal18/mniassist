@@ -5,18 +5,18 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { PermissionService } from '@abp/ng.core';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
-import { grantedPolicy } from '../../../core/auth/permission';
-import { ChannelService } from '../../../core/services/channel.service';
-import { ConfirmService } from '../../../core/ui/confirm.service';
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { TeamService } from '../../../proxy/identity/team.service';
-import { WorkspaceMemberService } from '../../../proxy/identity/workspace-member.service';
-import { TeamAssignmentStrategy } from '../../../proxy/identity/team-assignment-strategy.enum';
-import type { TeamDto, WorkspaceMemberDto } from '../../../proxy/identity/models';
-import { ArBanner, ArButton, ArChip, ArDialog } from '../../../ui';
-import { ArGrid } from '../../../ui/grid';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { TeamService } from '@autoreach/api/identity/team.service';
+import { WorkspaceMemberService } from '@autoreach/api/identity/workspace-member.service';
+import { TeamAssignmentStrategy } from '@autoreach/api/identity/team-assignment-strategy.enum';
+import type { TeamDto, WorkspaceMemberDto } from '@autoreach/api/identity/models';
+import { ArBanner, ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
 
 const STRATEGIES: readonly { value: TeamAssignmentStrategy; label: string; hint: string }[] = [
   {

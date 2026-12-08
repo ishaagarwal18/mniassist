@@ -10,18 +10,18 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ToastService } from '../../../core/ui/toast.service';
-import { readApiError } from '../../../core/util/api-error';
-import { ArTopbar } from '../../../layout/topbar';
-import { AbTestMetric } from '../../../proxy/campaigns/ab-test-metric.enum';
-import { CampaignService } from '../../../proxy/campaigns/campaign.service';
-import { CampaignState } from '../../../proxy/campaigns/campaign-state.enum';
-import type { CampaignAbTestReportDto, CampaignDto } from '../../../proxy/campaigns/models';
-import { TemplateService } from '../../../proxy/messaging/template.service';
-import { TemplateStatus } from '../../../proxy/messaging/template-status.enum';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import { AbTestMetric } from '@autoreach/api/campaigns/ab-test-metric.enum';
+import { CampaignService } from '@autoreach/api/campaigns/campaign.service';
+import { CampaignState } from '@autoreach/api/campaigns/campaign-state.enum';
+import type { CampaignAbTestReportDto, CampaignDto } from '@autoreach/api/campaigns/models';
+import { TemplateService } from '@autoreach/api/messaging/template.service';
+import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
 import { withoutAuthentication } from '../../communication/templates/template-pickable';
-import type { TemplateDto } from '../../../proxy/messaging/models';
-import { ArButton, ArChip } from '../../../ui';
+import type { TemplateDto } from '@autoreach/api/messaging/models';
+import { ArButton, ArChip } from '@autoreach/ui';
 
 interface VariantRow {
   label: string;
