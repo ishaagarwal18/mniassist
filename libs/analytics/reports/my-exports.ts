@@ -15,10 +15,7 @@ import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { ContactExportService } from '@autoreach/api/contacts/contact-export.service';
 import { ContactExportStatus } from '@autoreach/api/contacts/contact-export-status.enum';
 import type { ContactExportRequestDto } from '@autoreach/api/contacts/models';
-import {
-  STATUS as CONTACT_EXPORT_STATUS,
-  exportToken,
-} from '../../communication/contacts/contact-export-page';
+import { STATUS as CONTACT_EXPORT_STATUS, exportToken } from '@autoreach/communication';
 
 /** "1.2 MB" */
 export function fileSize(bytes: number): string {

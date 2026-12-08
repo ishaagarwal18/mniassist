@@ -24,7 +24,7 @@ import {
 import { ArBanner, ArButton, ArCard, ArDialog, ArStatTile, StatTone } from '@autoreach/ui';
 import { ArGrid } from '@autoreach/ui/grid';
 import { ArPeriodPicker } from '@autoreach/ui/period-picker';
-import { readCallback } from '../../communication/channels/lead-forms.logic';
+import { readCallback } from '@autoreach/communication';
 import { accountWarning, money, rememberAdsState, takeAdsState } from './ad-spend.logic';
 
 function when(utc: string | null | undefined): string {
