@@ -25,7 +25,7 @@ import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArDateInput } from '@autoreach/ui/date-input';
 import { ArSelect } from '@autoreach/ui/select';
-import { rupees } from '../../crm/reorder/reorder-logic';
+import { rupees } from '@autoreach/crm';
 import { DraftLine, ORDER_STATE, draftTotal, readLines } from './purchasing-logic';
 import { parseLots, qty } from './stock-logic';
 

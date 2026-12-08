@@ -25,7 +25,7 @@ import {
 } from '@autoreach/api/purchasing';
 import { VendorBillReaderService } from '@autoreach/api/purchasing';
 import { ArButton, ArDialog, ArIcon, ArDateInput, ArSelect } from '@autoreach/ui';
-import { ArCatalogueItem } from '../../../accounting/sales/catalogue-item';
+import { ArCatalogueItem } from '@autoreach/crm';
 import { ProductDto, ProductService } from '@autoreach/api/library/product.service';
 import {
   ArPfSupplier,

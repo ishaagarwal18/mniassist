@@ -21,7 +21,7 @@ import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArDateInput } from '@autoreach/ui/date-input';
 import { ArSelect } from '@autoreach/ui/select';
-import { parseRupees, rupees } from '../../crm/reorder/reorder-logic';
+import { parseRupees, rupees } from '@autoreach/crm';
 import { MOVE_LABEL, MoveKind, closeLocationBlock, parseLots, parseMove, qty } from './stock-logic';
 
 interface MoveTarget {

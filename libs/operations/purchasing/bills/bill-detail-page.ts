@@ -1,5 +1,5 @@
 import { PermissionService } from '@abp/ng.core';
-import { ArBillSpaPanel } from '../../../crm/oem/bill-spa-panel';
+import { ArBillSpaPanel } from '@autoreach/crm';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';

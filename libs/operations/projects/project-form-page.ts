@@ -11,7 +11,7 @@ import {
   SaveProjectInput,
 } from '@autoreach/api/projects/project.service';
 import { ArBanner, ArButton } from '@autoreach/ui';
-import { ArAccountSearch, PickedAccount } from './account-search';
+import { ArAccountSearch, PickedAccount } from '@autoreach/communication';
 import { formProblem, parseRupees, rupeesShort } from './project.logic';
 import { PickListStore } from '@autoreach/core/pick-lists/pick-list.store';
 

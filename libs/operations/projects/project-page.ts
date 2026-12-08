@@ -29,7 +29,7 @@ import {
 } from '@autoreach/api/projects/competitor-brand.service';
 import { EnquiryStage } from '@autoreach/api/pipeline';
 import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '@autoreach/ui';
-import { ArAccountSearch, PickedAccount } from './account-search';
+import { ArAccountSearch, PickedAccount } from '@autoreach/communication';
 import {
   ATTITUDE_TEXT,
   ATTITUDE_TONE,
