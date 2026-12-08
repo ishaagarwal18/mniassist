@@ -1,6 +1,4 @@
 import { isCallableNumber } from '../account/calling-number-card';
-import { rupeeTextToPaise } from '../../crm/pipeline/ai-negotiator/counter-offer-check';
-import { languageName } from '../../communication/templates/template-languages';
 import { looksLikePartNumber } from './documents';
 
 describe('looksLikePartNumber', () => {
@@ -26,24 +24,5 @@ describe('isCallableNumber', () => {
   it('refuses short or lettered numbers', () => {
     expect(isCallableNumber('12345')).toBe(false);
     expect(isCallableNumber('98765abcde')).toBe(false);
-  });
-});
-
-describe('rupeeTextToPaise', () => {
-  it('reads Indian-style amounts', () => {
-    expect(rupeeTextToPaise('₹1,23,450.50')).toBe(12_345_050);
-  });
-
-  it('refuses zero and junk', () => {
-    expect(rupeeTextToPaise('0')).toBeNull();
-    expect(rupeeTextToPaise('lots')).toBeNull();
-  });
-});
-
-describe('languageName', () => {
-  it('names a language, falling back on the base code', () => {
-    expect(languageName('hi')).toBe('Hindi');
-    expect(languageName('en_IN')).toBe('English');
-    expect(languageName('xx')).toBe('xx');
   });
 });

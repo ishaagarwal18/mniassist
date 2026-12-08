@@ -6,7 +6,7 @@ import { TemplateService } from '@autoreach/api/messaging/template.service';
 import { ShippingService, ShippingSettingsDto } from '@autoreach/api/shipping/shipping.service';
 import { ArButton, ArCard, ArPasswordField } from '@autoreach/ui';
 import { ArSelect } from '@autoreach/ui/select';
-import { isPincode } from '../../crm/reorder/shipping-logic';
+import { isPincode } from './shipping-logic';
 
 function problem(e: unknown, fallback: string): string {
   return (e as { error?: { error?: { message?: string } } })?.error?.error?.message ?? fallback;

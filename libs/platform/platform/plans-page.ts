@@ -13,7 +13,7 @@ import {
 import { PlanFeature } from '@autoreach/api/billing/plan-feature.enum';
 import { SubscriptionPlan } from '@autoreach/api/billing/subscription-plan.enum';
 import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
-import { featureLabel } from '../../billing/billing/billing';
+import { featureLabel } from '@autoreach/core/util/plan-feature-label';
 
 export const UNLIMITED = 2_147_483_647;
 

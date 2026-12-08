@@ -8,7 +8,7 @@ import { firstValueFrom } from 'rxjs';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { inr } from '@autoreach/core/util/format';
 import { readApiError } from '@autoreach/core/util/api-error';
-import { RATING_KEYS, ratingsOf } from '../../crm/pipeline/boq-import/boq-import.logic';
+import { RATING_KEYS, ratingsOf } from '@autoreach/core/util/product-ratings';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import {

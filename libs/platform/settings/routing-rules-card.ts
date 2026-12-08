@@ -7,7 +7,7 @@ import { readApiError } from '@autoreach/core/util/api-error';
 import { PermissionService } from '@abp/ng.core';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { ChannelService } from '@autoreach/core/services/channel.service';
-import { DECISION_ROLES } from '../../communication/contacts/contact-form.logic';
+import { DECISION_ROLES } from '@autoreach/core/util/decision-roles';
 import { DecisionRole } from '@autoreach/api/contacts';
 import type {
   AssignmentRuleDto,
@@ -121,7 +121,7 @@ export function ruleSummary(r: AssignmentRuleDto): string {
   selector: 'ar-routing-rules-card',
   imports: [ArButton, ArChip, ArDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrls: ['../shared/work-page.scss', './routing-rules-card.scss'],
+  styleUrls: ['../../ui/work-page.scss', './routing-rules-card.scss'],
   template: `
     <section class="wp__card">
       <div class="wp__row">

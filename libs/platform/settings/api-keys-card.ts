@@ -17,7 +17,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
   selector: 'ar-api-keys-card',
   imports: [ArButton, ArChip, DatePipe, DecimalPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: '../shared/work-page.scss',
+  styleUrl: '../../ui/work-page.scss',
   styles: `
     :host {
       display: block;

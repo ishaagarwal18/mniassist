@@ -103,7 +103,7 @@ export function draftToInput(d: FieldDraft): CreateUpdateCustomFieldDto {
   selector: 'ar-custom-fields-card',
   imports: [ArButton, ArChip, ArDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrls: ['../shared/work-page.scss', './custom-fields-card.scss'],
+  styleUrls: ['../../ui/work-page.scss', './custom-fields-card.scss'],
   templateUrl: './custom-fields-card.html',
 })
 export class ArCustomFieldsCard implements OnInit {

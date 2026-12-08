@@ -44,7 +44,7 @@ export function labelProblem(
   selector: 'ar-conversation-labels',
   imports: [ArTopbar, ArButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: '../shared/work-page.scss',
+  styleUrl: '../../ui/work-page.scss',
   styles: `
     .lbl__dot {
       display: inline-block;

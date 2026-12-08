@@ -22,8 +22,8 @@ import { ArPasswordField } from '@autoreach/ui/password-field';
 import { ArTabs } from '@autoreach/ui/tabs';
 import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { PAYMENT_STATUS_LABEL, rupees } from '../../billing/payments/payment-logic';
-import { apiMessage } from '../../service/signing/signing-logic';
+import { PAYMENT_STATUS_LABEL, rupees } from '@autoreach/core/util/payment-logic';
+import { apiMessage } from '../signing/signing-logic';
 
 const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
   [PaymentRequestStatus.Pending]: 'amber',

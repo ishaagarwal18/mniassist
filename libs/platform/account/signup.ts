@@ -16,7 +16,7 @@ import { SubscriptionPlan } from '@autoreach/api/billing/subscription-plan.enum'
 import { ArButton, ArPasswordField } from '@autoreach/ui';
 import { ArAuthShell } from './auth-shell';
 import { LanguageService } from '@autoreach/core/i18n/language.service';
-import { planByKey, planKey, priceLabel } from '../../onboarding/landing/landing-plans';
+import { planByKey, planKey, priceLabel } from './landing-plans';
 import { ArCaptcha } from '@autoreach/ui/captcha';
 
 /**

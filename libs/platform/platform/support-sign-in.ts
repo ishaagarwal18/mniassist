@@ -21,7 +21,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
   selector: 'ar-support-sign-in',
   imports: [ArTopbar, ArButton, ArChip, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: '../shared/work-page.scss',
+  styleUrl: '../../ui/work-page.scss',
   template: `
     <ar-topbar
       title="Support sign-in"
