@@ -1,0 +1,1413 @@
+<ar-topbar
+  title="Customer overview"
+  [subtitle]="subtitle()"
+  help="Customer overview unifies all CRM, Sales Order, GST Invoicing, Service Ticket and Machinery equipment data in a single enterprise cockpit."
+>
+  <div actions class="c360-actions-bar">
+    @if (data()) {
+      <button ar-button variant="ghost" (click)="clearCustomer()">Select another customer</button>
+    }
+    <a ar-button variant="ghost" routerLink="/contacts">
+      <ar-icon name="contacts" [size]="14" /> All Contacts
+    </a>
+    <a ar-button variant="ghost" routerLink="/contacts/accounts">
+      <ar-icon name="accounts" [size]="14" /> Accounts
+    </a>
+  </div>
+</ar-topbar>
+
+<div class="c360-shell">
+  @if (data(); as c) {
+    <!-- Executive Customer Identity Header -->
+    <header class="c360-header" aria-label="Customer identity and actions">
+      <div class="c360-header__main">
+        <div class="c360-header__identity">
+          <div
+            class="c360-avatar"
+            [class.c360-avatar--account]="c.isAccountView"
+            aria-hidden="true"
+          >
+            @if (c.isAccountView) {
+              <ar-icon name="accounts" [size]="28" />
+            } @else {
+              {{ c.customerName.charAt(0).toUpperCase() }}
+            }
+          </div>
+          <div class="c360-info">
+            <div class="c360-title-row">
+              <h1 class="c360-name">{{ c.customerName }}</h1>
+              @if (c.isAccountView) {
+                <span class="c360-view-pill c360-view-pill--account">
+                  <ar-icon name="accounts" [size]="12" /> Whole Account View
+                </span>
+                @if (c.contactId) {
+                  <a
+                    class="c360-switch-link"
+                    [routerLink]="['/contacts', c.contactId, '360']"
+                    title="View single contact dossier"
+                  >
+                    View key contact ({{ c.contactName }}) →
+                  </a>
+                }
+              } @else {
+                <span class="c360-view-pill">
+                  <ar-icon name="contacts" [size]="12" /> Contact View
+                </span>
+                @if (c.accountId) {
+                  <a
+                    class="c360-switch-link"
+                    [routerLink]="['/contacts/accounts', c.accountId, '360']"
+                    title="View corporate account dossier"
+                  >
+                    View corporate account view →
+                  </a>
+                }
+              }
+            </div>
+
+            <div class="c360-meta-strip">
+              @if (c.accountName) {
+                <span class="c360-meta-chip">
+                  <ar-icon name="accounts" [size]="13" /> {{ c.accountName }}
+                </span>
+              }
+              @if (c.industry) {
+                <span class="c360-meta-chip">
+                  <ar-icon name="workspaces" [size]="13" /> {{ c.industry }}
+                </span>
+              }
+              @if (c.city) {
+                <span class="c360-meta-chip">
+                  <ar-icon name="globe" [size]="13" /> {{ c.city
+                  }}{{ c.state ? ', ' + c.state : '' }}
+                </span>
+              }
+              @if (c.gstin) {
+                <span class="c360-meta-chip c360-meta-chip--gst">
+                  <ar-icon name="gst-compliance" [size]="13" /> GST: {{ c.gstin }}
+                  <button
+                    type="button"
+                    class="btn-inline-copy"
+                    (click)="copyToClipboard(c.gstin, 'GSTIN')"
+                    title="Copy GSTIN"
+                    aria-label="Copy GSTIN"
+                  >
+                    <ar-icon name="copy" [size]="13" />
+                  </button>
+                </span>
+              }
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Communications & Shortcuts -->
+        <div class="c360-actions-bar" aria-label="Customer direct communication">
+          @if (c.phone) {
+            @if (conversationId(); as conversation) {
+              <!-- The WhatsApp conversation on the platform (to send, use Message customer) -->
+              <a
+                class="c360-comm-link c360-comm-link--whatsapp"
+                routerLink="/inbox"
+                [queryParams]="{ conversation }"
+                title="Open this customer's WhatsApp conversation in the inbox"
+              >
+                <ar-icon name="send" [size]="14" /> Open in inbox
+              </a>
+            }
+            <a
+              class="c360-comm-link"
+              [href]="'tel:' + cleanPhone(c.phone)"
+              title="Call phone number"
+            >
+              <ar-icon name="phone" [size]="14" /> {{ c.phone }}
+            </a>
+          }
+          @if (c.email) {
+            @if (canEmail() && !c.isAccountView && (c.contactId ?? c.id)) {
+              <button
+                type="button"
+                class="c360-comm-link"
+                title="Send an email from your workspace address"
+                (click)="emailing.set(true)"
+              >
+                <ar-icon name="mail" [size]="14" /> Email
+              </button>
+            } @else {
+              <a class="c360-comm-link" [href]="'mailto:' + c.email" title="Send email">
+                <ar-icon name="mail" [size]="14" /> Email
+              </a>
+            }
+          }
+          @if (emailing() && c.email && (c.contactId ?? c.id)) {
+            <ar-email-contact-dialog
+              [contactId]="(c.contactId ?? c.id)!"
+              [name]="c.contactName || c.customerName || ''"
+              [email]="c.email"
+              (closed)="emailing.set(false)"
+            />
+          }
+        </div>
+      </div>
+
+      <!-- Subsidiary Toggle (for accounts) -->
+      @if (c.isAccountView && c.hasSubsidiaries) {
+        <div class="c360-subsidiary-bar">
+          <label class="subsidiary-toggle">
+            <input
+              type="checkbox"
+              [checked]="c.includesSubsidiaries"
+              (change)="setSubsidiaries($any($event.target).checked)"
+            />
+            <span>Include subsidiary corporate accounts and branch manufacturing plants</span>
+          </label>
+          <span class="text-muted text-xs">Aggregates enterprise-wide figures</span>
+        </div>
+      }
+    </header>
+
+    <!-- Operational Actions Ribbon -->
+    <ar-customer-actions [customer]="c" (changed)="refreshCustomer()" />
+
+    <ar-slot
+      [slot]="slot"
+      panel="at-risk"
+      [inputs]="{
+        contactId: c.isAccountView ? null : (c.contactId ?? c.id ?? null),
+        accountId: c.isAccountView ? (c.accountId ?? null) : null,
+      }"
+    />
+
+    @if (isPersonView()) {
+      <!-- A person: selling happens on their account -->
+      <section class="c360-account-note" aria-label="Orders, invoices and service">
+        @if (accountSalesRoute(); as route) {
+          <p>
+            Orders, delivery challans, invoices, payments, installed machines and service tickets
+            are kept on the account <strong translate="no">{{ c.accountName }}</strong
+            >, with its GST, billing address and credit terms.
+          </p>
+          <a ar-button variant="primary" [routerLink]="route">Open account 360</a>
+        } @else {
+          <p>
+            <strong translate="no">{{ c.customerName }}</strong> isn't linked to a company account
+            yet. Orders, delivery challans, invoices, payments, installed machines and service
+            tickets are kept on an account, with its GST, billing address and credit terms.
+            @if (c.installedAssetsCount || c.openTicketsCount) {
+              {{ c.installedAssetsCount }} machine(s) and {{ c.openTicketsCount }} open ticket(s)
+              recorded for this person appear there once they're linked.
+            }
+          </p>
+          <a ar-button variant="primary" [routerLink]="['/contacts', c.contactId ?? c.id, 'edit']"
+            >Link to an account</a
+          >
+          <a ar-button variant="ghost" routerLink="/contacts/accounts/new">Create an account</a>
+        }
+      </section>
+    } @else {
+      @for (t of c.openTickets; track t.id) {
+        @if (t.escalatedToHealth) {
+          <section class="c360-escalated" role="alert">
+            <strong>Machine still down:</strong>
+            <span translate="no">{{ t.ticketNumber }} · {{ t.subject }}</span>
+            is unresolved past its escalation time.
+            <a [routerLink]="['/helpdesk', t.id]">Open the ticket</a>
+          </section>
+        }
+      }
+      <!-- Commercial Credit & Financial Health Ribbon -->
+      <section class="credit-kpi-grid" aria-label="Commercial credit and KPI health">
+        <!-- Credit Limit & Utilization Card -->
+        <div class="kpi-card kpi-card--credit" [class.on-hold]="c.credit.onHold">
+          <div class="kpi-head">
+            <div class="kpi-head-left">
+              <div class="kpi-icon-wrap kpi-icon-wrap--credit">
+                <ar-icon name="billing" [size]="16" />
+              </div>
+              <span class="kpi-lbl">Commercial Credit</span>
+            </div>
+            <ar-chip [tone]="creditTone()" [title]="creditChipTitle()">
+              {{
+                c.credit.onHold ? 'ON HOLD' : creditUtilizationPct() >= 90 ? 'NEAR LIMIT' : 'NORMAL'
+              }}
+            </ar-chip>
+          </div>
+          <div class="kpi-val">
+            @if (c.credit.creditLimitInPaise != null) {
+              ₹{{ c.credit.creditLimitInPaise / 100 | number: '1.0-0' }}
+            } @else {
+              No limit
+            }
+          </div>
+          @if (c.credit.creditLimitInPaise) {
+            <div class="kpi-utilization">
+              <div class="kpi-meter-bar">
+                <div
+                  class="kpi-meter-fill"
+                  [class.kpi-meter-fill--good]="creditUtilizationPct() < 70"
+                  [class.kpi-meter-fill--warn]="
+                    creditUtilizationPct() >= 70 && creditUtilizationPct() < 90
+                  "
+                  [class.kpi-meter-fill--bad]="creditUtilizationPct() >= 90"
+                  [style.width.%]="creditUtilizationPct()"
+                ></div>
+              </div>
+            </div>
+          }
+          <div class="kpi-foot">
+            <span>
+              Terms:
+              {{
+                c.credit.paymentTermsDays === 0
+                  ? 'Advance payment'
+                  : c.credit.paymentTermsDays != null
+                    ? c.credit.paymentTermsDays + ' days net'
+                    : 'Not specified'
+              }}
+            </span>
+            @if (c.credit.creditLimitInPaise) {
+              <span>
+                Available: ₹{{ (availableCreditInPaise() ?? 0) / 100 | number: '1.0-0' }} ({{
+                  100 - creditUtilizationPct()
+                }}% free)
+              </span>
+            }
+            @if (c.credit.onHold && c.credit.holdReason) {
+              <span class="kpi-alert-text">Hold reason: {{ c.credit.holdReason }}</span>
+            }
+          </div>
+        </div>
+
+        <!-- Outstanding Receivables Card -->
+        <div class="kpi-card kpi-card--owed">
+          <div class="kpi-head">
+            <div class="kpi-head-left">
+              <div class="kpi-icon-wrap kpi-icon-wrap--owed">
+                <ar-icon name="collections" [size]="16" />
+              </div>
+              <span class="kpi-lbl">Outstanding Owed</span>
+            </div>
+            @if (c.credit.totalOverdueInPaise > 0) {
+              <ar-chip
+                tone="bad"
+                title="Some of what is owed is past its due date. See Invoices & Aging."
+                >OVERDUE</ar-chip
+              >
+            } @else {
+              <ar-chip tone="good" title="Nothing owed is past its due date.">CURRENT</ar-chip>
+            }
+          </div>
+          <div class="kpi-val" [class.text-danger]="c.credit.totalOwedInPaise > 0">
+            ₹{{ c.credit.totalOwedInPaise / 100 | number: '1.2-2' }}
+          </div>
+          <div class="kpi-foot">
+            <span [class.text-danger]="c.credit.totalOverdueInPaise > 0">
+              Overdue: ₹{{ c.credit.totalOverdueInPaise / 100 | number: '1.2-2' }}
+              @if (c.credit.totalOverdueInPaise > 0) {
+                ({{ overdueRatioPct() }}% of balance)
+              }
+            </span>
+          </div>
+        </div>
+
+        <!-- Active on Order Card -->
+        <div class="kpi-card kpi-card--order">
+          <div class="kpi-head">
+            <div class="kpi-head-left">
+              <div class="kpi-icon-wrap kpi-icon-wrap--order">
+                <ar-icon name="sales-orders" [size]="16" />
+              </div>
+              <span class="kpi-lbl">Active on Order</span>
+            </div>
+            <ar-chip
+              tone="teal"
+              title="Sales orders confirmed, in production or part-dispatched; the amount is what is still to be invoiced on them."
+              >{{ c.activeOrdersCount }} Active</ar-chip
+            >
+          </div>
+          <div class="kpi-val text-primary">
+            ₹{{ c.credit.totalOnOrderInPaise / 100 | number: '1.2-2' }}
+          </div>
+          <div class="kpi-foot">
+            <span
+              >{{ c.activeOrdersCount }} order{{ c.activeOrdersCount === 1 ? '' : 's' }} in
+              production or dispatch</span
+            >
+          </div>
+        </div>
+
+        <!-- Lifetime Revenue (LTV) Card -->
+        <div class="kpi-card kpi-card--ltv">
+          <div class="kpi-head">
+            <div class="kpi-head-left">
+              <div class="kpi-icon-wrap kpi-icon-wrap--ltv">
+                <ar-icon name="analytics-overview" [size]="16" />
+              </div>
+              <span class="kpi-lbl">Lifetime Revenue</span>
+            </div>
+            <ar-chip
+              tone="good"
+              title="Lifetime value: the total of every invoice billed to this customer."
+              >LTV</ar-chip
+            >
+          </div>
+          <div class="kpi-val text-success">
+            ₹{{ c.lifetimeRevenueInPaise / 100 | number: '1.0-0' }}
+          </div>
+          <div class="kpi-foot">
+            <span
+              >{{ c.totalInvoicesCount }} commercial invoice{{
+                c.totalInvoicesCount === 1 ? '' : 's'
+              }}
+              billed</span
+            >
+          </div>
+        </div>
+      </section>
+    }
+
+    <!-- Dossier Navigation Tabs -->
+    <!-- Every related screen, opened on this customer -->
+    <ar-customer-360-links [customer]="c" [conversationId]="conversationId()" />
+
+    @if (c.isAccountView ? c.accountId : c.contactId; as customerId) {
+      <ar-customer-insights
+        [customerId]="customerId"
+        [contactId]="c.isAccountView ? null : c.contactId"
+      />
+    }
+
+    @if (isPersonView() && c.contactId) {
+      <div class="c360-consent">
+        <ar-contact-consent [contactId]="c.contactId" />
+      </div>
+    }
+
+    @if (!isPersonView()) {
+      <nav class="c360-nav-tabs" aria-label="Customer 360 dossier sections">
+        <button
+          type="button"
+          class="nav-tab"
+          [class.active]="activeTab() === 'overview'"
+          (click)="activeTab.set('overview')"
+        >
+          <ar-icon name="analytics-overview" [size]="14" />
+          <span>Overview & Activity</span>
+        </button>
+        @if (!isPersonView()) {
+          <button
+            type="button"
+            class="nav-tab"
+            [class.active]="activeTab() === 'orders'"
+            (click)="activeTab.set('orders')"
+          >
+            <ar-icon name="sales-orders" [size]="14" />
+            <span>Sales Orders</span>
+            <span class="tab-badge">{{ c.totalOrdersCount }}</span>
+          </button>
+          <button
+            type="button"
+            class="nav-tab"
+            [class.active]="activeTab() === 'challans'"
+            (click)="activeTab.set('challans')"
+          >
+            <ar-icon name="delivery-challans" [size]="14" />
+            <span>Delivery Challans</span>
+            <span class="tab-badge">{{ c.totalChallansCount }}</span>
+          </button>
+          <button
+            type="button"
+            class="nav-tab"
+            [class.active]="activeTab() === 'invoices'"
+            (click)="activeTab.set('invoices')"
+          >
+            <ar-icon name="sales-invoices" [size]="14" />
+            <span>Invoices & Aging</span>
+            <span class="tab-badge">{{ c.totalInvoicesCount }}</span>
+          </button>
+        }
+        <button
+          type="button"
+          class="nav-tab"
+          [class.active]="activeTab() === 'assets'"
+          (click)="activeTab.set('assets')"
+        >
+          <ar-icon name="machine" [size]="14" />
+          <span>Installed Machinery</span>
+          <span class="tab-badge">{{ c.installedAssetsCount }}</span>
+        </button>
+        <button
+          type="button"
+          class="nav-tab"
+          [class.active]="activeTab() === 'tickets'"
+          (click)="activeTab.set('tickets')"
+        >
+          <ar-icon name="helpdesk" [size]="14" />
+          <span>Service Tickets</span>
+          <span class="tab-badge">{{ c.openTicketsCount }}</span>
+        </button>
+        @if (c.isAccountView && c.accountId) {
+          <button
+            type="button"
+            class="nav-tab"
+            [class.active]="activeTab() === 'projects'"
+            (click)="activeTab.set('projects')"
+          >
+            <ar-icon name="projects" [size]="14" />
+            <span>Projects</span>
+          </button>
+        }
+      </nav>
+    }
+
+    <!-- TAB 1: OVERVIEW & ACTIVITY -->
+    @if (activeTab() === 'overview') {
+      <div class="overview-grid" [class.overview-grid--single]="isPersonView()">
+        @if (!isPersonView()) {
+          <!-- Left Column: Commercial & Operations Snapshot -->
+          <div class="overview-card">
+            <div class="overview-card__head">
+              <h2 class="overview-card__title">
+                <ar-icon name="bolt" [size]="16" class="overview-head-icon" />
+                <span>Commercial & Operational Snapshot</span>
+              </h2>
+              <span class="text-xs text-muted">Latest records</span>
+            </div>
+
+            <div class="highlights-list">
+              <!-- Latest Order -->
+              @if (c.recentOrders.length > 0) {
+                @let o = c.recentOrders[0];
+                <a
+                  class="highlight-row"
+                  [routerLink]="['/sales/orders', o.id]"
+                  title="View order details"
+                >
+                  <div class="highlight-label">
+                    <span class="highlight-type">Latest Order</span>
+                    <span class="highlight-ref"
+                      >{{ o.orderNumber }} · {{ o.orderDateUtc | date: 'dd MMM yyyy' }}</span
+                    >
+                  </div>
+                  <div class="highlight-meta">
+                    <span class="highlight-val"
+                      >₹{{ o.grandTotalInPaise / 100 | number: '1.2-2' }}</span
+                    >
+                    <ar-chip [tone]="getOrderStatusTone(o.status)">{{
+                      getOrderStatusLabel(o.status)
+                    }}</ar-chip>
+                  </div>
+                </a>
+              }
+
+              <!-- Latest Challan -->
+              @if (c.recentChallans.length > 0) {
+                @let dc = c.recentChallans[0];
+                <a
+                  class="highlight-row"
+                  [routerLink]="['/sales/challans', dc.id]"
+                  title="View challan details"
+                >
+                  <div class="highlight-label">
+                    <span class="highlight-type">Latest Delivery Challan</span>
+                    <span class="highlight-ref"
+                      >{{ dc.challanNumber }} · {{ dc.transporterName || 'Direct' }}</span
+                    >
+                  </div>
+                  <div class="highlight-meta">
+                    <ar-chip [tone]="getChallanStatusTone(dc.status)">{{
+                      getChallanStatusLabel(dc.status)
+                    }}</ar-chip>
+                  </div>
+                </a>
+              }
+
+              <!-- Latest Invoice -->
+              @if (c.recentInvoices.length > 0) {
+                @let inv = c.recentInvoices[0];
+                <a
+                  class="highlight-row"
+                  [routerLink]="['/sales/invoices', inv.id]"
+                  title="View invoice details"
+                >
+                  <div class="highlight-label">
+                    <span class="highlight-type">Latest GST Invoice</span>
+                    <span class="highlight-ref"
+                      >{{ inv.invoiceNumber }} · Due
+                      {{ inv.dueDateUtc | date: 'dd MMM yyyy' }}</span
+                    >
+                  </div>
+                  <div class="highlight-meta">
+                    <span class="highlight-val" [class.text-danger]="inv.balanceDueInPaise > 0">
+                      Bal: ₹{{ inv.balanceDueInPaise / 100 | number: '1.2-2' }}
+                    </span>
+                    <ar-chip [tone]="getInvoiceStatusTone(inv.status)">{{
+                      getInvoiceStatusLabel(inv.status)
+                    }}</ar-chip>
+                  </div>
+                </a>
+              }
+            </div>
+
+            <!-- Machinery & Service status summary -->
+            <div class="c360-summary-pills">
+              <span class="c360-summary-pill">
+                <ar-icon name="machine" [size]="14" />
+                <strong>{{ c.installedAssetsCount }}</strong> Installed Machines at facility
+              </span>
+              <span
+                class="c360-summary-pill"
+                [class.c360-summary-pill--danger]="c.openTicketsCount > 0"
+              >
+                <ar-icon name="helpdesk" [size]="14" />
+                <strong>{{ c.openTicketsCount }}</strong> Open Service Ticket{{
+                  c.openTicketsCount === 1 ? '' : 's'
+                }}
+              </span>
+            </div>
+          </div>
+        }
+
+        <!-- Right Column: Customer Interaction & Communications Timeline -->
+        <div class="overview-card">
+          <div class="overview-card__head">
+            <h2 class="overview-card__title">
+              <ar-icon name="inbox" [size]="16" class="overview-head-icon" />
+              <span>Communications & Timeline Feed</span>
+            </h2>
+            <span class="text-xs text-muted"
+              >{{ c.timeline.length }} interaction{{ c.timeline.length === 1 ? '' : 's' }}</span
+            >
+          </div>
+
+          <div class="timeline-feed">
+            @for (item of c.timeline; track item.id) {
+              <div class="timeline-item">
+                <div
+                  class="timeline-icon-box"
+                  [class.timeline-icon-box--whatsapp]="item.channel.toLowerCase() === 'whatsapp'"
+                  [class.timeline-icon-box--phone]="item.channel.toLowerCase() === 'phone'"
+                  [class.timeline-icon-box--email]="item.channel.toLowerCase() === 'email'"
+                >
+                  @if (item.channel.toLowerCase() === 'whatsapp') {
+                    <ar-icon name="send" [size]="14" />
+                  } @else if (item.channel.toLowerCase() === 'phone') {
+                    <ar-icon name="phone" [size]="14" />
+                  } @else if (item.channel.toLowerCase() === 'email') {
+                    <ar-icon name="mail" [size]="14" />
+                  } @else {
+                    <ar-icon name="document" [size]="14" />
+                  }
+                </div>
+                <div class="timeline-content">
+                  <div class="timeline-header">
+                    <div class="timeline-channel">
+                      {{ item.channel }}
+                      <ar-chip [tone]="item.direction === 'Inbound' ? 'teal' : 'amber'">
+                        {{ item.direction }}
+                      </ar-chip>
+                    </div>
+                    <time class="timeline-time">{{
+                      item.occurredAtUtc | date: 'dd MMM yyyy, hh:mm a'
+                    }}</time>
+                  </div>
+                  <p class="timeline-summary">{{ item.summary }}</p>
+                </div>
+              </div>
+            } @empty {
+              <div class="empty-state">
+                <div class="empty-state__icon-wrap">
+                  <ar-icon name="inbox" [size]="32" />
+                </div>
+                <h3 class="empty-state__title">No communications logged yet</h3>
+                <p class="empty-state__hint">
+                  Use "Message customer" above to reach out via WhatsApp, Email or SMS.
+                </p>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    <!-- TAB 2: SALES ORDERS -->
+    @if (activeTab() === 'orders') {
+      <div class="table-card">
+        <div class="table-toolbar">
+          <div class="table-search">
+            <ar-search-box
+              placeholder="Search by order # or PO #..."
+              [query]="orderSearchQuery()"
+              (queryChange)="orderSearchQuery.set($event)"
+            />
+          </div>
+          <div class="table-stats">
+            Showing {{ filteredOrders().length }} of {{ c.recentOrders.length }} orders
+            @if (moreThanShown(c)) {
+              · (Latest 10 loaded)
+            }
+            <a class="table-stats__all" routerLink="/sales/orders" [queryParams]="scopeParams()"
+              >View all in Sales orders →</a
+            >
+          </div>
+          @if (canCreateOrder()) {
+            <a
+              ar-button
+              variant="primary"
+              icon="plus"
+              routerLink="/sales/orders/new"
+              [queryParams]="newRecordParams()"
+              >New sales order</a
+            >
+          }
+        </div>
+
+        <ejs-grid
+          arGrid="customer-360-orders"
+          [dataSource]="filteredOrders()"
+          aria-label="Recent Sales Orders"
+        >
+          <e-columns>
+            <e-column field="orderNumber" headerText="Order #" width="150">
+              <ng-template #template let-o>
+                <span class="font-mono font-bold text-primary">{{ o.orderNumber }}</span>
+              </ng-template>
+            </e-column>
+            <e-column field="customerPoNumber" headerText="Customer PO" width="160">
+              <ng-template #template let-o>
+                <span class="c360-meta-chip font-mono">{{ o.customerPoNumber || '—' }}</span>
+              </ng-template>
+            </e-column>
+            <e-column field="orderDateUtc" headerText="Order Date" width="130">
+              <ng-template #template let-o>
+                {{ o.orderDateUtc | date: 'dd MMM yyyy' }}
+              </ng-template>
+            </e-column>
+            <e-column
+              field="grandTotalInPaise"
+              headerText="Grand Total"
+              width="140"
+              [textAlign]="'Right'"
+            >
+              <ng-template #template let-o>
+                <span class="font-bold">₹{{ o.grandTotalInPaise / 100 | number: '1.2-2' }}</span>
+              </ng-template>
+            </e-column>
+            <e-column headerText="Status" width="140">
+              <ng-template #template let-o>
+                <ar-chip [tone]="getOrderStatusTone(o.status)">
+                  {{ getOrderStatusLabel(o.status) }}
+                </ar-chip>
+              </ng-template>
+            </e-column>
+            <e-column headerText="Action" width="70">
+              <ng-template #template let-o>
+                <div class="actions-col">
+                  <a
+                    ar-button
+                    variant="ghost"
+                    icon="link"
+                    title="Open order"
+                    [routerLink]="['/sales/orders', o.id]"
+                  ></a>
+                  <a
+                    ar-button
+                    variant="ghost"
+                    icon="send"
+                    [routerLink]="['/contacts', o.customerId, 'message']"
+                    [queryParams]="{ document: 'o:' + o.id }"
+                    title="Send this order to its buyer on WhatsApp or email"
+                  ></a>
+                </div>
+              </ng-template>
+            </e-column>
+          </e-columns>
+        </ejs-grid>
+      </div>
+    }
+
+    <!-- TAB 3: DELIVERY CHALLANS -->
+    @if (activeTab() === 'challans') {
+      <div class="table-card">
+        <div class="table-toolbar">
+          <div class="table-search">
+            <ar-search-box
+              placeholder="Search challan #, transporter, or LR #..."
+              [query]="challanSearchQuery()"
+              (queryChange)="challanSearchQuery.set($event)"
+            />
+          </div>
+          <div class="table-stats">
+            Showing {{ filteredChallans().length }} of {{ c.recentChallans.length }} delivery
+            challans
+            <a class="table-stats__all" routerLink="/sales/challans" [queryParams]="scopeParams()"
+              >View all in Delivery challans →</a
+            >
+          </div>
+          @if (canCreateChallan()) {
+            <a
+              ar-button
+              variant="primary"
+              icon="plus"
+              routerLink="/sales/challans/new"
+              [queryParams]="newRecordParams()"
+              >New delivery challan</a
+            >
+          }
+        </div>
+
+        <ejs-grid
+          arGrid="customer-360-challans"
+          [dataSource]="filteredChallans()"
+          aria-label="Recent Delivery Challans"
+        >
+          <e-columns>
+            <e-column field="challanNumber" headerText="Challan #" width="150">
+              <ng-template #template let-dc>
+                <span class="font-mono font-bold text-primary">{{ dc.challanNumber }}</span>
+              </ng-template>
+            </e-column>
+            <e-column field="salesOrderNumber" headerText="Order Ref" width="140">
+              <ng-template #template let-dc>
+                <span class="font-mono text-xs">{{ dc.salesOrderNumber || 'Direct' }}</span>
+              </ng-template>
+            </e-column>
+            <e-column field="transporterName" headerText="Transporter" width="160">
+              <ng-template #template let-dc>
+                {{ dc.transporterName || '—' }}
+              </ng-template>
+            </e-column>
+            <e-column field="vehicleNumber" headerText="Vehicle #" width="130">
+              <ng-template #template let-dc>
+                <span class="font-mono text-xs">{{ dc.vehicleNumber || '—' }}</span>
+              </ng-template>
+            </e-column>
+            <e-column field="lrNumber" headerText="LR #" width="130">
+              <ng-template #template let-dc>
+                <span class="font-mono text-xs">{{ dc.lrNumber || '—' }}</span>
+              </ng-template>
+            </e-column>
+            <e-column headerText="Status" width="140">
+              <ng-template #template let-dc>
+                <ar-chip [tone]="getChallanStatusTone(dc.status)">
+                  {{ getChallanStatusLabel(dc.status) }}
+                </ar-chip>
+              </ng-template>
+            </e-column>
+            <e-column headerText="Action" width="70">
+              <ng-template #template let-dc>
+                <div class="actions-col">
+                  <a
+                    ar-button
+                    variant="ghost"
+                    icon="link"
+                    title="View challan"
+                    [routerLink]="['/sales/challans', dc.id]"
+                  ></a>
+                  <a
+                    ar-button
+                    variant="ghost"
+                    icon="send"
+                    [routerLink]="['/contacts', dc.customerId, 'message']"
+                    [queryParams]="{ document: 'c:' + dc.id }"
+                    title="Send this challan to its buyer on WhatsApp or email"
+                  ></a>
+                </div>
+              </ng-template>
+            </e-column>
+          </e-columns>
+        </ejs-grid>
+      </div>
+    }
+
+    <!-- TAB 4: INVOICES & AGING -->
+    @if (activeTab() === 'invoices') {
+      <div class="table-card">
+        <div class="table-toolbar">
+          <div class="table-search">
+            <ar-search-box
+              placeholder="Search invoice # or order ref..."
+              [query]="invoiceSearchQuery()"
+              (queryChange)="invoiceSearchQuery.set($event)"
+            />
+          </div>
+          <div class="table-stats">
+            Showing {{ filteredInvoices().length }} of {{ c.recentInvoices.length }} invoices
+            <a class="table-stats__all" routerLink="/sales/invoices" [queryParams]="scopeParams()"
+              >View all in Invoices →</a
+            >
+          </div>
+          @if (canCreateInvoice()) {
+            <a
+              ar-button
+              variant="primary"
+              icon="plus"
+              routerLink="/sales/invoices/new"
+              [queryParams]="newRecordParams()"
+              >New invoice</a
+            >
+          }
+        </div>
+
+        <ejs-grid
+          arGrid="customer-360-invoices"
+          [dataSource]="filteredInvoices()"
+          aria-label="Recent Invoices"
+        >
+          <e-columns>
+            <e-column field="invoiceNumber" headerText="Invoice #" width="150">
+              <ng-template #template let-inv>
+                <span class="font-mono font-bold text-primary">{{ inv.invoiceNumber }}</span>
+              </ng-template>
+            </e-column>
+            <e-column field="salesOrderNumber" headerText="Order Ref" width="140">
+              <ng-template #template let-inv>
+                <span class="font-mono text-xs">{{ inv.salesOrderNumber || '—' }}</span>
+              </ng-template>
+            </e-column>
+            <e-column field="issueDateUtc" headerText="Issue Date" width="130">
+              <ng-template #template let-inv>
+                {{ inv.issueDateUtc | date: 'dd MMM yyyy' }}
+              </ng-template>
+            </e-column>
+            <e-column field="dueDateUtc" headerText="Due Date" width="150">
+              <ng-template #template let-inv>
+                <div>
+                  {{ inv.dueDateUtc | date: 'dd MMM yyyy' }}
+                  @if (isOverdue(inv.balanceDueInPaise, inv.dueDateUtc)) {
+                    <span class="c360-view-pill text-danger">OVERDUE</span>
+                  }
+                </div>
+              </ng-template>
+            </e-column>
+            <e-column
+              field="grandTotalInPaise"
+              headerText="Invoice Total"
+              width="140"
+              [textAlign]="'Right'"
+            >
+              <ng-template #template let-inv>
+                <span class="font-bold">₹{{ inv.grandTotalInPaise / 100 | number: '1.2-2' }}</span>
+              </ng-template>
+            </e-column>
+            <e-column
+              field="balanceDueInPaise"
+              headerText="Balance Due"
+              width="140"
+              [textAlign]="'Right'"
+            >
+              <ng-template #template let-inv>
+                <span class="font-bold" [class.text-danger]="inv.balanceDueInPaise > 0">
+                  ₹{{ inv.balanceDueInPaise / 100 | number: '1.2-2' }}
+                </span>
+              </ng-template>
+            </e-column>
+            <e-column headerText="Status" width="140">
+              <ng-template #template let-inv>
+                <ar-chip [tone]="getInvoiceStatusTone(inv.status)">
+                  {{ getInvoiceStatusLabel(inv.status) }}
+                </ar-chip>
+              </ng-template>
+            </e-column>
+            <e-column headerText="Action" width="70">
+              <ng-template #template let-inv>
+                <div class="actions-col">
+                  <a
+                    ar-button
+                    variant="ghost"
+                    icon="link"
+                    title="View invoice"
+                    [routerLink]="['/sales/invoices', inv.id]"
+                  ></a>
+                  <a
+                    ar-button
+                    variant="ghost"
+                    icon="send"
+                    [routerLink]="['/contacts', inv.customerId, 'message']"
+                    [queryParams]="{ document: 'i:' + inv.id }"
+                    title="Send this invoice to its buyer on WhatsApp or email"
+                  ></a>
+                </div>
+              </ng-template>
+            </e-column>
+          </e-columns>
+        </ejs-grid>
+      </div>
+    }
+
+    <!-- TAB 5: INSTALLED MACHINERY & SPARES -->
+    @if (activeTab() === 'assets') {
+      <div class="table-card">
+        <div class="table-toolbar">
+          <div class="table-search">
+            <ar-search-box
+              placeholder="Search serial # or equipment model..."
+              [query]="assetSearchQuery()"
+              (queryChange)="assetSearchQuery.set($event)"
+            />
+          </div>
+          <div class="table-stats">
+            Showing {{ filteredAssets().length }} of {{ c.installedAssets.length }} equipment items
+            <a class="table-stats__all" routerLink="/installed-base">View installed base →</a>
+          </div>
+          @if (canCreateMachine()) {
+            <a
+              ar-button
+              variant="primary"
+              icon="plus"
+              routerLink="/installed-base/new"
+              [queryParams]="newRecordParams()"
+              >Register a machine</a
+            >
+          }
+        </div>
+
+        <ejs-grid
+          arGrid="customer-360-assets"
+          [dataSource]="filteredAssets()"
+          aria-label="Installed Equipment"
+        >
+          <e-columns>
+            <e-column field="serialNumber" headerText="Serial #" width="150">
+              <ng-template #template let-ast>
+                <span class="font-mono font-bold text-primary">{{ ast.serialNumber }}</span>
+              </ng-template>
+            </e-column>
+            <e-column field="modelName" headerText="Machine / Equipment Model" width="220">
+              <ng-template #template let-ast>
+                <span class="font-semibold">{{ ast.modelName }}</span>
+              </ng-template>
+            </e-column>
+            <e-column field="commissionedDate" headerText="Commissioned" width="140">
+              <ng-template #template let-ast>
+                {{ (ast.commissionedDate | date: 'dd MMM yyyy') || '—' }}
+              </ng-template>
+            </e-column>
+            <e-column headerText="Operational Status" width="160">
+              <ng-template #template let-ast>
+                <ar-chip tone="good">{{ ast.status || 'Operational' }}</ar-chip>
+              </ng-template>
+            </e-column>
+            <e-column headerText="AMC Contract" width="150">
+              <ng-template #template let-ast>
+                <ar-chip [tone]="getAmcStatusTone(ast.amcStatus)">
+                  {{ ast.amcStatus || 'None' }}
+                </ar-chip>
+              </ng-template>
+            </e-column>
+            <e-column headerText="Action" width="50">
+              <ng-template #template let-ast>
+                <a
+                  ar-button
+                  variant="ghost"
+                  icon="machine"
+                  title="Installed base details"
+                  routerLink="/installed-base"
+                  [queryParams]="{ open: ast.id }"
+                ></a>
+              </ng-template>
+            </e-column>
+          </e-columns>
+        </ejs-grid>
+      </div>
+    }
+
+    <!-- TAB 7: PROJECTS (accounts only) -->
+    @if (activeTab() === 'projects' && c.accountId) {
+      <section class="c360-panel">
+        <ar-slot [slot]="slot" panel="projects" [inputs]="{ accountId: c.accountId }" />
+      </section>
+    }
+
+    <!-- TAB 6: SERVICE TICKETS -->
+    @if (activeTab() === 'tickets') {
+      <div class="table-card">
+        <div class="table-toolbar">
+          <div class="table-stats">
+            {{ c.openTickets.length }} ticket{{ c.openTickets.length === 1 ? '' : 's' }} recorded
+            <a class="table-stats__all" routerLink="/helpdesk" [queryParams]="{ q: c.customerName }"
+              >View in Helpdesk →</a
+            >
+          </div>
+        </div>
+
+        <ejs-grid
+          arGrid="customer-360-tickets"
+          [dataSource]="c.openTickets"
+          aria-label="Service Tickets"
+        >
+          <e-columns>
+            <e-column field="ticketNumber" headerText="Ticket #" width="140">
+              <ng-template #template let-t>
+                <span class="font-mono font-bold">{{ t.ticketNumber }}</span>
+              </ng-template>
+            </e-column>
+            <e-column field="subject" headerText="Subject" width="220">
+              <ng-template #template let-t>
+                <span class="font-semibold">{{ t.subject }}</span>
+              </ng-template>
+            </e-column>
+            <e-column headerText="Priority" width="130">
+              <ng-template #template let-t>
+                <ar-chip [tone]="getTicketPriorityTone(t.priority)">{{ t.priority }}</ar-chip>
+              </ng-template>
+            </e-column>
+            <e-column headerText="Status" width="130">
+              <ng-template #template let-t>
+                <ar-chip [tone]="t.status === 'Pending' ? 'warn' : 'teal'">{{ t.status }}</ar-chip>
+              </ng-template>
+            </e-column>
+            <e-column field="creationTime" headerText="Created" width="130">
+              <ng-template #template let-t>
+                {{ t.creationTime | date: 'dd MMM yyyy' }}
+              </ng-template>
+            </e-column>
+            <e-column headerText="Action" width="50">
+              <ng-template #template let-t>
+                <a
+                  ar-button
+                  variant="ghost"
+                  icon="help"
+                  title="Open ticket in Helpdesk"
+                  [routerLink]="['/helpdesk', t.id]"
+                ></a>
+              </ng-template>
+            </e-column>
+          </e-columns>
+        </ejs-grid>
+      </div>
+    }
+  } @else if (loading()) {
+    <div class="state-box" role="status">
+      <p>Loading enterprise customer dossier…</p>
+    </div>
+  } @else {
+    <!-- CRM Customer 360 Directory View -->
+    <div class="c360-dir-container">
+      @if (error(); as e) {
+        <div class="c360-error-banner" role="alert">
+          <ar-icon name="alert" [size]="18" />
+          <span>{{ e }}</span>
+        </div>
+      }
+
+      <!-- Dynamic Summary KPI Cards -->
+      <section class="c360-kpis" aria-label="Directory statistics">
+        <!-- Total Accounts Card -->
+        <div class="c360-kpi-card">
+          <div class="c360-kpi-card__icon c360-kpi-card__icon--blue">
+            <ar-icon name="accounts" [size]="22" />
+          </div>
+          <div class="c360-kpi-card__content">
+            <span class="c360-kpi-card__label">Total accounts</span>
+            <span class="c360-kpi-card__value">{{ totalAccountsCount() | number }}</span>
+            <span class="c360-kpi-card__desc">Active corporate accounts</span>
+          </div>
+        </div>
+
+        <!-- Total Contacts Card -->
+        <div class="c360-kpi-card">
+          <div class="c360-kpi-card__icon c360-kpi-card__icon--teal">
+            <ar-icon name="contacts" [size]="22" />
+          </div>
+          <div class="c360-kpi-card__content">
+            <span class="c360-kpi-card__label">Total contacts</span>
+            <span class="c360-kpi-card__value">{{ totalContactsCount() | number }}</span>
+            <span class="c360-kpi-card__desc">Registered people &amp; buyers</span>
+          </div>
+        </div>
+
+        <!-- Cities Covered Card -->
+        <div class="c360-kpi-card">
+          <div class="c360-kpi-card__icon c360-kpi-card__icon--lavender">
+            <ar-icon name="globe" [size]="22" />
+          </div>
+          <div class="c360-kpi-card__content">
+            <span class="c360-kpi-card__label">Cities covered</span>
+            <span class="c360-kpi-card__value">{{ citiesCoveredCount() | number }}</span>
+            <span class="c360-kpi-card__desc">Geographic business locations</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Main Directory Section -->
+      <section class="c360-directory-box" aria-label="Customer directory">
+        <!-- Segmented Tabs Header -->
+        <div class="c360-dir-header">
+          <div class="c360-segmented-tabs" role="tablist" aria-label="Directory views">
+            <button
+              type="button"
+              role="tab"
+              class="c360-seg-tab"
+              [class.is-active]="pickerTab() === 'Accounts'"
+              [attr.aria-selected]="pickerTab() === 'Accounts'"
+              (click)="setPickerTab('Accounts')"
+            >
+              <ar-icon name="accounts" [size]="16" />
+              <span>Accounts</span>
+              @if (totalAccountsCount(); as total) {
+                <span class="c360-seg-tab__badge">{{ total }}</span>
+              }
+            </button>
+            <button
+              type="button"
+              role="tab"
+              class="c360-seg-tab"
+              [class.is-active]="pickerTab() === 'Contacts'"
+              [attr.aria-selected]="pickerTab() === 'Contacts'"
+              (click)="setPickerTab('Contacts')"
+            >
+              <ar-icon name="contacts" [size]="16" />
+              <span>Contacts</span>
+              @if (totalContactsCount(); as total) {
+                <span class="c360-seg-tab__badge">{{ total }}</span>
+              }
+            </button>
+          </div>
+        </div>
+
+        <!-- Search & Filter Controls -->
+        <div class="c360-toolbar">
+          <div class="c360-search-wrapper">
+            <ar-icon name="search" [size]="16" class="c360-search-icon" />
+            <input
+              type="text"
+              class="c360-search-input"
+              [placeholder]="
+                pickerTab() === 'Accounts'
+                  ? 'Search accounts by name, city, industry or GSTIN…'
+                  : 'Search contacts by name, company or phone…'
+              "
+              [value]="pickerQuery()"
+              (input)="searchPicker($any($event.target).value)"
+            />
+            @if (pickerBusy()) {
+              <div class="c360-search-spinner" aria-hidden="true"></div>
+            } @else if (pickerQuery()) {
+              <button
+                type="button"
+                class="c360-search-clear"
+                (click)="clearSearch()"
+                aria-label="Clear search query"
+              >
+                <ar-icon name="close" [size]="14" />
+              </button>
+            }
+          </div>
+
+          @if (pickerTab() === 'Accounts') {
+            <div class="c360-filters">
+              @if (availableCities().length > 0) {
+                <div class="c360-filter-select-wrap">
+                  <select
+                    class="c360-filter-select"
+                    [ngModel]="selectedCity()"
+                    (ngModelChange)="selectedCity.set($event)"
+                    aria-label="Filter by city"
+                  >
+                    <option value="">All Cities</option>
+                    @for (city of availableCities(); track city) {
+                      <option [value]="city">{{ city }}</option>
+                    }
+                  </select>
+                </div>
+              }
+
+              @if (availableIndustries().length > 0) {
+                <div class="c360-filter-select-wrap">
+                  <select
+                    class="c360-filter-select"
+                    [ngModel]="selectedIndustry()"
+                    (ngModelChange)="selectedIndustry.set($event)"
+                    aria-label="Filter by industry"
+                  >
+                    <option value="">All Industries</option>
+                    @for (ind of availableIndustries(); track ind) {
+                      <option [value]="ind">{{ ind }}</option>
+                    }
+                  </select>
+                </div>
+              }
+
+              @if (hasActiveFilters()) {
+                <button
+                  type="button"
+                  class="c360-filter-reset-btn"
+                  (click)="clearFilters()"
+                  title="Reset all filters"
+                >
+                  <ar-icon name="close" [size]="12" />
+                  <span>Reset</span>
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <!-- Directory Cards / Skeletons -->
+        @if (pickerBusy()) {
+          <div class="c360-card-grid" aria-busy="true" aria-label="Loading directory records">
+            @for (s of [1, 2, 3, 4, 5, 6]; track s) {
+              <div class="c360-account-card c360-card-skeleton">
+                <div class="c360-skeleton-avatar"></div>
+                <div class="c360-skeleton-body">
+                  <div class="c360-skeleton-line c360-skeleton-line--title"></div>
+                  <div class="c360-skeleton-line c360-skeleton-line--meta"></div>
+                </div>
+              </div>
+            }
+          </div>
+        } @else {
+          <div class="c360-card-grid">
+            @if (pickerTab() === 'Accounts') {
+              @for (a of filteredPickerAccounts(); track a.id) {
+                <a
+                  class="c360-account-card"
+                  [routerLink]="['/contacts/accounts', a.id, '360']"
+                  [attr.aria-label]="'Open Customer 360 for ' + a.name"
+                >
+                  <div class="c360-account-card__avatar">
+                    <ar-icon name="accounts" [size]="20" />
+                  </div>
+                  <div class="c360-account-card__main">
+                    <div class="c360-account-card__header-row">
+                      <h3 class="c360-account-card__name">{{ a.name }}</h3>
+                      @if (a.gstin) {
+                        <span class="c360-account-card__gstin">GST: {{ a.gstin }}</span>
+                      }
+                    </div>
+                    <div class="c360-account-card__chips">
+                      @if (a.city) {
+                        <span class="c360-account-chip">
+                          <ar-icon name="globe" [size]="13" />
+                          <span>{{ a.city }}</span>
+                        </span>
+                      }
+                      @if (a.industry) {
+                        <span class="c360-account-chip">
+                          <ar-icon name="products" [size]="13" />
+                          <span>{{ a.industry }}</span>
+                        </span>
+                      }
+                      <span class="c360-account-chip c360-account-chip--contacts">
+                        <ar-icon name="contacts" [size]="13" />
+                        <span
+                          >{{ a.contactCount ?? 0 }}
+                          {{ a.contactCount === 1 ? 'contact' : 'contacts' }}</span
+                        >
+                      </span>
+                    </div>
+                  </div>
+                  <div class="c360-account-card__action">
+                    <span>Open 360</span>
+                    <ar-icon name="chevron" [size]="14" class="c360-account-card__arrow" />
+                  </div>
+                </a>
+              } @empty {
+                <div class="c360-empty-card">
+                  <div class="c360-empty-card__icon">
+                    <ar-icon name="accounts" [size]="24" />
+                  </div>
+                  <h4 class="c360-empty-card__title">No accounts found</h4>
+                  <p class="c360-empty-card__text">
+                    @if (pickerQuery().trim() || selectedCity() || selectedIndustry()) {
+                      No accounts matched your current search and filter criteria.
+                    } @else {
+                      No accounts registered yet in this workspace.
+                    }
+                  </p>
+                  @if (hasActiveFilters()) {
+                    <button type="button" class="c360-btn-clear" (click)="clearFilters()">
+                      Clear filters
+                    </button>
+                  }
+                </div>
+              }
+            } @else {
+              @for (p of pickerResults(); track p.id) {
+                <a
+                  class="c360-account-card"
+                  [routerLink]="['/contacts', p.id, '360']"
+                  [attr.aria-label]="'Open Customer 360 for ' + (p.displayName || p.waId)"
+                >
+                  <div class="c360-account-card__avatar c360-account-card__avatar--person">
+                    <ar-icon name="user" [size]="20" />
+                  </div>
+                  <div class="c360-account-card__main">
+                    <h3 class="c360-account-card__name">{{ p.displayName || p.waId }}</h3>
+                    <div class="c360-account-card__chips">
+                      @if (p.companyName) {
+                        <span class="c360-account-chip">
+                          <ar-icon name="accounts" [size]="13" />
+                          <span>{{ p.companyName }}</span>
+                        </span>
+                      }
+                      <span class="c360-account-chip">
+                        <ar-icon name="phone" [size]="13" />
+                        <span>{{ p.waId }}</span>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="c360-account-card__action">
+                    <span>Open 360</span>
+                    <ar-icon name="chevron" [size]="14" class="c360-account-card__arrow" />
+                  </div>
+                </a>
+              } @empty {
+                <div class="c360-empty-card">
+                  <div class="c360-empty-card__icon">
+                    <ar-icon name="contacts" [size]="24" />
+                  </div>
+                  <h4 class="c360-empty-card__title">No contacts found</h4>
+                  <p class="c360-empty-card__text">
+                    @if (pickerQuery().trim()) {
+                      No contacts matched "{{ pickerQuery() }}".
+                    } @else {
+                      No customer contacts recorded yet.
+                    }
+                  </p>
+                  @if (pickerQuery().trim()) {
+                    <button type="button" class="c360-btn-clear" (click)="clearSearch()">
+                      Clear search
+                    </button>
+                  }
+                </div>
+              }
+            }
+          </div>
+        }
+
+        <!-- Pagination Controls -->
+        <div class="c360-pagination">
+          <div class="c360-pagination__info">
+            <span>Showing</span>
+            <strong class="c360-pagination__bold">{{ pickerPageLabel() }}</strong>
+            <span>{{ pickerTab().toLowerCase() }}</span>
+          </div>
+          <div class="c360-pagination__controls">
+            <button
+              type="button"
+              class="c360-page-btn"
+              [disabled]="pickerPage() === 0 || pickerBusy()"
+              (click)="goPickerPage(pickerPage() - 1)"
+              aria-label="Previous page"
+            >
+              <ar-icon name="chevron" [size]="14" class="c360-rotate-180" />
+              <span>Previous</span>
+            </button>
+            <span class="c360-page-indicator">Page {{ pickerPage() + 1 }}</span>
+            <button
+              type="button"
+              class="c360-page-btn"
+              [disabled]="!pickerHasNext() || pickerBusy()"
+              (click)="goPickerPage(pickerPage() + 1)"
+              aria-label="Next page"
+            >
+              <span>Next</span>
+              <ar-icon name="chevron" [size]="14" />
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  }
+</div>
