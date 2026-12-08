@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { AR_DIALOG_INLINE, ArButton } from '@autoreach/ui';
-import { ArVoiceAgentDialog } from '../../communication/channels/voice-agent-dialog';
+import { ArVoiceAgentDialog } from './voice-agent-dialog';
 
 @Component({
   selector: 'ar-voice-agent-editor-page',

@@ -13,7 +13,7 @@ import { firstValueFrom } from 'rxjs';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { CallLogDto, CallOutcome } from '@autoreach/api/voice';
 import { ArButton } from '@autoreach/ui';
-import { errorMessage } from '../../crm/activities/activity-logic';
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { ArCallDialog } from './call-dialog';
 import { ArCallOutcomeDialog } from './call-outcome-dialog';
 import { CallGateway } from './call-gateway';

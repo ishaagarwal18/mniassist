@@ -13,7 +13,7 @@ import { firstValueFrom } from 'rxjs';
 import { SoftphoneService } from '@autoreach/core/services/softphone.service';
 import { CallLogDto, CallSetupDto } from '@autoreach/api/voice';
 import { ArButton, ArDialog } from '@autoreach/ui';
-import { errorMessage } from '../../crm/activities/activity-logic';
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { CallGateway } from './call-gateway';
 import { displayNumber, looksLikeNumber, toE164Digits } from './call-logic';
 

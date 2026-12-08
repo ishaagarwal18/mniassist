@@ -4,10 +4,7 @@ import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { ArTopbar } from '@autoreach/layout/topbar';
-import {
-  SharedVoiceAgent,
-  SharedVoiceAgentService,
-} from '../../communication/channels/shared-voice-agent.service';
+import { SharedVoiceAgent, SharedVoiceAgentService } from './shared-voice-agent.service';
 import { ArButton, ArCard } from '@autoreach/ui';
 
 @Component({

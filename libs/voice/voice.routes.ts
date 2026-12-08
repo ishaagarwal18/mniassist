@@ -40,6 +40,21 @@ export const voiceRoutes: Routes = [
       import('./calls/voice-agent-editor-page').then((m) => m.ArVoiceAgentEditorPage),
   },
   {
+    path: 'channels/voice-ivr',
+    title: 'Voice / IVR · MNI Assist',
+    loadComponent: () => import('./calls/voice-ivr').then((m) => m.ArVoiceIvr),
+  },
+  {
+    path: 'channels/voice-ivr/prompts/new',
+    title: 'New IVR Prompt · MNI Assist',
+    loadComponent: () => import('./calls/ivr-prompt-page').then((m) => m.ArIvrPromptPage),
+  },
+  {
+    path: 'channels/voice-ivr/prompts/:id',
+    title: 'Edit IVR Prompt · MNI Assist',
+    loadComponent: () => import('./calls/ivr-prompt-page').then((m) => m.ArIvrPromptPage),
+  },
+  {
     path: 'calls/ai-impact',
     title: 'AI impact report · MNI Assist',
     loadComponent: () => import('./calls/voice-impact').then((m) => m.ArVoiceImpact),

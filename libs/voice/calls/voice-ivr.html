@@ -1,0 +1,1021 @@
+<ar-topbar
+  title="Voice / IVR"
+  subtitle="The menu callers hear when they ring your Exotel number, and the lines your agents call on"
+  help="Use WhatsApp for agent calls and Exotel for phone calls with automated IVR. Connect each provider separately. The prompts below are served to Exotel live."
+>
+  @if (canManage() && tab() === 'Phone menu') {
+    <a ar-button variant="primary" icon="plus" routerLink="/channels/voice-ivr/prompts/new">
+      New menu
+    </a>
+  }
+</ar-topbar>
+
+<div class="vi ar-scroll">
+  <!-- Where things stand: four tiles, each opening the part that needs attention -->
+  <section class="vi__status" aria-label="Set-up status">
+    @for (s of status(); track s.label) {
+      <button
+        type="button"
+        class="vi__tile"
+        [class]="'vi__tile vi__tile--' + s.tone"
+        (click)="tab.set(s.tab)"
+      >
+        <span class="vi__tile-icon"
+          ><ar-icon
+            [name]="s.tone === 'good' ? 'check' : s.tone === 'bad' ? 'alert' : 'clock'"
+            [size]="14"
+        /></span>
+        <span class="vi__tile-body">
+          <span class="vi__tile-label">{{ s.label }}</span>
+          <span class="vi__tile-value" translate="no">{{ s.value }}</span>
+        </span>
+      </button>
+    }
+  </section>
+
+  <ar-tabs [tabs]="tabs" [(active)]="tab" />
+
+  @if (error(); as e) {
+    <p class="vi__err" role="alert">{{ e }}</p>
+  }
+
+  @if (loading()) {
+    <ar-state [loading]="true" />
+  } @else if (tab() === 'Phone menu') {
+    <!-- ============================== PHONE MENU ============================== -->
+    <div class="vi__menu">
+      <div class="vi__tree">
+        @if (prompts().length === 0) {
+          <div class="vi__empty">
+            <ar-icon name="phone" [size]="22" />
+            <strong>No menu yet</strong>
+            <p>
+              Create the first menu: what callers hear when they ring, like “Press 1 for sales, 2
+              for service”. It becomes the start of every call.
+            </p>
+            @if (canManage()) {
+              <a
+                ar-button
+                variant="primary"
+                icon="plus"
+                routerLink="/channels/voice-ivr/prompts/new"
+              >
+                New menu
+              </a>
+            }
+          </div>
+        }
+
+        @for (node of tree(); track node.prompt.id) {
+          <article
+            class="vi__node"
+            [class.vi__node--sub]="node.level > 0"
+            [style.--level]="node.level"
+          >
+            @if (node.level > 0) {
+              <span class="vi__via">{{ node.via }}</span>
+            }
+            <div class="vi__card">
+              <header class="vi__card-head">
+                <div class="vi__card-title">
+                  <span class="vi__level">Level {{ node.level + 1 }}</span>
+                  <h3 translate="no">{{ node.prompt.name }}</h3>
+                  @if (node.prompt.isEntryPoint) {
+                    <ar-chip tone="teal" [dot]="true">Start of call</ar-chip>
+                  }
+                </div>
+                @if (canManage()) {
+                  <div class="vi__card-actions">
+                    <a
+                      ar-button
+                      variant="ghost"
+                      icon="edit"
+                      [routerLink]="['/channels/voice-ivr/prompts', node.prompt.id]"
+                    >
+                      Edit
+                    </a>
+                    <button
+                      ar-button
+                      variant="quiet"
+                      icon="trash"
+                      title="Delete menu"
+                      [disabled]="busy()"
+                      (click)="removePrompt(node.prompt)"
+                    ></button>
+                  </div>
+                }
+              </header>
+
+              <p class="vi__say">
+                <ar-icon name="phone" [size]="13" />
+                <span>“{{ node.prompt.sayText }}”</span>
+              </p>
+
+              <ul class="vi__keys-list" aria-label="Keys">
+                @for (b of node.prompt.branches; track b.digit) {
+                  <li class="vi__branch">
+                    <span
+                      class="vi__key-cap"
+                      [class.vi__key-cap--wide]="b.digit === '*'"
+                      translate="no"
+                    >
+                      {{ b.digit === '*' ? 'Other' : b.digit }}
+                    </span>
+                    <span class="vi__branch-text">
+                      <span
+                        class="vi__branch-action"
+                        [class]="'vi__branch-action vi__branch-action--' + actionKind(b.action)"
+                      >
+                        {{ actionLabel(b.action) }}
+                      </span>
+                      <span class="vi__branch-target" translate="no">{{ branchTarget(b) }}</span>
+                    </span>
+                    @if (canManage()) {
+                      <button
+                        ar-button
+                        variant="quiet"
+                        icon="trash"
+                        title="Remove this key"
+                        [disabled]="busy()"
+                        (click)="removeBranch(node.prompt.id!, b.digit)"
+                      ></button>
+                    }
+                  </li>
+                } @empty {
+                  <li class="vi__branch vi__branch--none">
+                    No keys yet: callers hear this and then the call ends.
+                  </li>
+                }
+              </ul>
+
+              <footer class="vi__card-foot">
+                <span class="vi__meta">
+                  Waits {{ node.prompt.inputTimeoutSeconds }}s for
+                  {{
+                    node.prompt.maxDigits === 1
+                      ? 'one key'
+                      : 'up to ' + node.prompt.maxDigits + ' digits'
+                  }}
+                </span>
+                @if (canManage()) {
+                  <button
+                    ar-button
+                    variant="ghost"
+                    icon="plus"
+                    [disabled]="busy()"
+                    (click)="openBranchForm(node.prompt.id!)"
+                  >
+                    Add a key
+                  </button>
+                }
+              </footer>
+            </div>
+          </article>
+        }
+
+        @if (unreached().length) {
+          <section class="vi__unreached" aria-labelledby="vi-unreached">
+            <h2 id="vi-unreached" class="vi__section-title">Not reached by any key</h2>
+            <p class="vi__hint">
+              Callers never hear these. Link one from a key above, or make it the start of the call.
+            </p>
+            @for (p of unreached(); track p.id) {
+              <div class="vi__card vi__card--muted">
+                <header class="vi__card-head">
+                  <h3 translate="no">{{ p.name }}</h3>
+                  @if (canManage()) {
+                    <div class="vi__card-actions">
+                      <button
+                        ar-button
+                        variant="quiet"
+                        [disabled]="busy()"
+                        (click)="makeEntryPoint(p)"
+                      >
+                        Make start of call
+                      </button>
+                      <a
+                        ar-button
+                        variant="ghost"
+                        icon="edit"
+                        [routerLink]="['/channels/voice-ivr/prompts', p.id]"
+                        >Edit</a
+                      >
+                      <button
+                        ar-button
+                        variant="quiet"
+                        icon="trash"
+                        title="Delete menu"
+                        [disabled]="busy()"
+                        (click)="removePrompt(p)"
+                      ></button>
+                    </div>
+                  }
+                </header>
+                <p class="vi__say">
+                  <span>“{{ p.sayText }}”</span>
+                </p>
+              </div>
+            }
+          </section>
+        }
+      </div>
+
+      <aside class="vi__side">
+        <section class="vi__panel">
+          <h2 class="vi__section-title">Try it like a caller</h2>
+          <p class="vi__hint">
+            Pick the key pressed at each level. Leave one empty to try silence.
+          </p>
+          <div class="vi__try">
+            @for (n of [0, 1, 2]; track n) {
+              <label class="vi__try-key">
+                <span>Level {{ n + 1 }}</span>
+                <input
+                  class="ar-field__input vi__key"
+                  maxlength="1"
+                  inputmode="numeric"
+                  placeholder="–"
+                  [attr.aria-label]="'Key pressed at level ' + (n + 1)"
+                  [value]="keys()[n]"
+                  (input)="setKey(n, $any($event.target).value)"
+                />
+              </label>
+            }
+          </div>
+          <button
+            ar-button
+            variant="primary"
+            icon="phone"
+            [disabled]="simulating() || !entryPoint()"
+            (click)="runSimulation()"
+          >
+            {{ simulating() ? 'Calling…' : 'Place test call' }}
+          </button>
+          @if (!entryPoint()) {
+            <p class="vi__hint">Create a menu first.</p>
+          }
+          @if (steps(); as list) {
+            <ol class="vi__sim">
+              @for (st of list; track $index) {
+                <li>
+                  <div class="vi__sim-head">
+                    <strong translate="no">{{ st.promptName }}</strong>
+                    <ar-chip [tone]="outcomeTone(st.outcome)">{{
+                      outcomeLabel(st.outcome)
+                    }}</ar-chip>
+                  </div>
+                  <p class="vi__say">“{{ st.sayText }}”</p>
+                  <p class="vi__meta">
+                    @if (st.keyPressed) {
+                      Caller presses <span class="ar-mono">{{ st.keyPressed }}</span
+                      >.
+                    }
+                    {{ st.detail }}
+                  </p>
+                </li>
+              }
+            </ol>
+          }
+        </section>
+
+        <section class="vi__panel">
+          <h2 class="vi__section-title">Menu check</h2>
+          @if (issues().length === 0) {
+            <p class="vi__ok"><ar-icon name="check" [size]="14" /> Nothing to fix.</p>
+          } @else {
+            <ul class="vi__issues">
+              @for (i of issues(); track $index) {
+                <li>
+                  <ar-chip [tone]="issueTone(i)">{{
+                    i.severity === 2 ? 'Fix' : i.severity === 1 ? 'Check' : 'Note'
+                  }}</ar-chip>
+                  <span>{{ i.message }}</span>
+                </li>
+              }
+            </ul>
+          }
+          <p class="vi__hint">
+            Up to three levels; the third level can only transfer or end the call.
+          </p>
+        </section>
+      </aside>
+    </div>
+  } @else if (tab() === 'Exotel setup') {
+    <!-- ============================== EXOTEL SETUP ============================== -->
+    <ol class="vi__setup">
+      <!-- 1. Account -->
+      <li class="vi__step" [class.vi__step--done]="!!channel()">
+        <span class="vi__step-num">
+          @if (channel()) {
+            <ar-icon name="check" [size]="14" />
+          } @else {
+            1
+          }
+        </span>
+        <div class="vi__step-body">
+          <header class="vi__step-head">
+            <h2 class="vi__section-title">Exotel account</h2>
+            @if (channel(); as ch) {
+              <span class="ar-mono" translate="no">{{ ch.exoPhone }}</span>
+              <ar-chip [tone]="stateTone(ch.state)">{{ ChannelState[ch.state!] }}</ar-chip>
+            }
+          </header>
+          <p class="vi__hint">
+            Your ExoPhone and the API key from Exotel’s dashboard (Settings › API).
+          </p>
+          @if (canManage()) {
+            @if (accountEditing() || !channel()) {
+              <form class="vi__form" (submit)="$event.preventDefault(); saveAccount()">
+                <label class="ar-field"
+                  ><span class="ar-field__label">Exotel phone number</span>
+                  <input
+                    class="ar-field__input"
+                    required
+                    inputmode="tel"
+                    [value]="exoPhoneDraft()"
+                    (input)="exoPhoneDraft.set($any($event.target).value)"
+                  />
+                </label>
+                <label class="ar-field"
+                  ><span class="ar-field__label">Account SID</span>
+                  <input
+                    class="ar-field__input"
+                    required
+                    autocapitalize="none"
+                    [value]="accountSidDraft()"
+                    (input)="accountSidDraft.set($any($event.target).value)"
+                  />
+                </label>
+                <label class="ar-field"
+                  ><span class="ar-field__label">Region</span>
+                  <select
+                    class="ar-field__input"
+                    [value]="subdomainDraft()"
+                    (change)="subdomainDraft.set($any($event.target).value)"
+                  >
+                    <option value="api.in.exotel.com">Mumbai (api.in.exotel.com)</option>
+                    <option value="api.exotel.com">Singapore (api.exotel.com)</option>
+                  </select>
+                </label>
+                <label class="ar-field"
+                  ><span class="ar-field__label">API key:API token</span>
+                  <ar-password-field>
+                    <input
+                      class="ar-field__input"
+                      type="password"
+                      autocomplete="new-password"
+                      [placeholder]="channel() ? 'Leave blank to keep the saved one' : 'key:token'"
+                      [value]="credentialDraft()"
+                      (input)="credentialDraft.set($any($event.target).value)"
+                    />
+                  </ar-password-field>
+                </label>
+                <div class="vi__row">
+                  <button ar-button variant="primary" type="submit" [disabled]="busy()">
+                    Save account
+                  </button>
+                  @if (channel()) {
+                    <button
+                      ar-button
+                      variant="ghost"
+                      type="button"
+                      [disabled]="busy()"
+                      (click)="cancelAccount()"
+                    >
+                      Cancel
+                    </button>
+                  }
+                </div>
+              </form>
+            } @else {
+              <button ar-button variant="ghost" icon="edit" (click)="editAccount()">
+                Change account
+              </button>
+            }
+          }
+        </div>
+      </li>
+
+      @if (channel(); as ch) {
+        @if (!ch.ivrSetup?.ready) {
+          <li class="vi__step">
+            <span class="vi__step-num"><ar-icon name="alert" [size]="14" /></span>
+            <div class="vi__step-body">
+              <p class="vi__hint vi__hint--warn">
+                {{ ch.ivrSetup?.problem ?? 'The Exotel URLs cannot be issued yet.' }} Ask your MNI
+                Assist administrator to fix this.
+              </p>
+            </div>
+          </li>
+        } @else {
+          <!-- 2. Build the flow -->
+          <li class="vi__step" [class.vi__step--done]="!!ch.flowUrl">
+            <span class="vi__step-num">
+              @if (ch.flowUrl) {
+                <ar-icon name="check" [size]="14" />
+              } @else {
+                2
+              }
+            </span>
+            <div class="vi__step-body">
+              <header class="vi__step-head">
+                <h2 class="vi__section-title">
+                  Build the call flow in Exotel <span class="vi__once">once</span>
+                </h2>
+              </header>
+              <p class="vi__hint">
+                This flow is only the wiring. Your menu itself stays here and changes take effect on
+                the next call. In Exotel’s flow builder, add these applets in order and paste each
+                URL into its “application URL”.
+              </p>
+              <ol class="vi__applets">
+                @for (u of ch.ivrSetup!.gatherUrls; track u; let n = $index) {
+                  <li class="vi__applet">
+                    <span class="vi__applet-name">Gather {{ n + 1 }}</span>
+                    <code class="ar-mono" translate="no">{{ u }}</code>
+                    <button ar-button variant="quiet" icon="copy" (click)="copy(u)">
+                      {{ copied() === u ? 'Copied' : 'Copy' }}
+                    </button>
+                  </li>
+                  @if (ch.ivrSetup!.routeUrls[n]; as r) {
+                    <li class="vi__applet">
+                      <span class="vi__applet-name">Passthru {{ n + 1 }}</span>
+                      <code class="ar-mono" translate="no">{{ r }}</code>
+                      <button ar-button variant="quiet" icon="copy" (click)="copy(r)">
+                        {{ copied() === r ? 'Copied' : 'Copy' }}
+                      </button>
+                      <span class="vi__applet-note"
+                        >Not async. 200 → next Gather, 302 → Connect.</span
+                      >
+                    </li>
+                  }
+                }
+                <li class="vi__applet">
+                  <span class="vi__applet-name">Connect</span>
+                  <code class="ar-mono" translate="no">{{ ch.ivrSetup!.connectUrl }}</code>
+                  <button
+                    ar-button
+                    variant="quiet"
+                    icon="copy"
+                    (click)="copy(ch.ivrSetup!.connectUrl!)"
+                  >
+                    {{ copied() === ch.ivrSetup!.connectUrl ? 'Copied' : 'Copy' }}
+                  </button>
+                  <span class="vi__applet-note"
+                    >Paste under “Configure parameters dynamically by providing a URL”, not under
+                    Dial Whom. Gather 3 goes straight here, and each Passthru’s other branch goes to
+                    a Connect with this URL. Send “After the call ends” and “If nobody answers” to a
+                    Hangup applet.</span
+                  >
+                </li>
+                <li class="vi__applet">
+                  <span class="vi__applet-name">Status callback</span>
+                  <code class="ar-mono" translate="no">{{ ch.ivrSetup!.statusCallbackUrl }}</code>
+                  <button
+                    ar-button
+                    variant="quiet"
+                    icon="copy"
+                    (click)="copy(ch.ivrSetup!.statusCallbackUrl!)"
+                  >
+                    {{ copied() === ch.ivrSetup!.statusCallbackUrl ? 'Copied' : 'Copy' }}
+                  </button>
+                  <span class="vi__applet-note"
+                    >Nothing to paste. MNI Assist sends this with every call it places, so Exotel’s
+                    flow builder needs no callback. Do not use it as a Passthru URL.</span
+                  >
+                </li>
+              </ol>
+            </div>
+          </li>
+
+          <!-- 3. Flow URL -->
+          <li class="vi__step" [class.vi__step--done]="!!ch.flowUrl">
+            <span class="vi__step-num">
+              @if (ch.flowUrl) {
+                <ar-icon name="check" [size]="14" />
+              } @else {
+                3
+              }
+            </span>
+            <div class="vi__step-body">
+              <h2 class="vi__section-title">Connect your number to the flow</h2>
+              <p class="vi__hint">
+                In Exotel, point your number’s incoming calls at this flow. Then paste the flow’s
+                URL here so outgoing calls use it too.
+              </p>
+              <div class="vi__row">
+                <input
+                  class="ar-field__input vi__grow"
+                  aria-label="Call flow URL"
+                  placeholder="http://my.exotel.in/exoml/start/12345"
+                  autocapitalize="none"
+                  [value]="flowUrlDraft() || ch.flowUrl || ''"
+                  (focus)="startFlowUrlEdit()"
+                  (input)="flowUrlDraft.set($any($event.target).value)"
+                />
+                <button ar-button variant="primary" [disabled]="busy()" (click)="saveFlowUrl()">
+                  Save
+                </button>
+              </div>
+            </div>
+          </li>
+
+          <!-- 4. AI call flow (optional) -->
+          @if (ch.ivrSetup?.voicebotUrl) {
+            <li class="vi__step" [class.vi__step--done]="!!ch.aiFlowUrl">
+              <span class="vi__step-num">
+                @if (ch.aiFlowUrl) {
+                  <ar-icon name="check" [size]="14" />
+                } @else {
+                  <ar-icon name="sparkle" [size]="14" />
+                }
+              </span>
+              <div class="vi__step-body">
+                <header class="vi__step-head">
+                  <h2 class="vi__section-title">AI agent calls</h2>
+                  <ar-chip tone="ai">Optional</ar-chip>
+                </header>
+                <p class="vi__hint">
+                  Lets an AI voice agent answer and place calls on this line. Exotel turns on its
+                  Voicebot applet on request. Create a second flow with one Voicebot applet, then a
+                  Hangup.
+                </p>
+                <ol class="vi__applets">
+                  <li class="vi__applet">
+                    <span class="vi__applet-name">Voicebot</span>
+                    <code class="ar-mono" translate="no">{{ ch.ivrSetup!.voicebotUrl }}</code>
+                    <button
+                      ar-button
+                      variant="quiet"
+                      icon="copy"
+                      (click)="copy(ch.ivrSetup!.voicebotUrl!)"
+                    >
+                      {{ copied() === ch.ivrSetup!.voicebotUrl ? 'Copied' : 'Copy' }}
+                    </button>
+                  </li>
+                </ol>
+                <div class="vi__row">
+                  <input
+                    class="ar-field__input vi__grow"
+                    aria-label="AI call flow URL"
+                    placeholder="http://my.exotel.in/exoml/start/67890"
+                    autocapitalize="none"
+                    [value]="aiFlowUrlDraft() || ch.aiFlowUrl || ''"
+                    (focus)="startAiFlowUrlEdit()"
+                    (input)="aiFlowUrlDraft.set($any($event.target).value)"
+                  />
+                  <button ar-button variant="primary" [disabled]="busy()" (click)="saveAiFlowUrl()">
+                    Save
+                  </button>
+                </div>
+                <p class="vi__hint">
+                  {{
+                    ch.aiFlowUrl
+                      ? 'Set up. Place an AI call from a conversation’s call menu.'
+                      : 'Until this is saved, AI agents call only over WhatsApp.'
+                  }}
+                </p>
+
+                <h3 class="vi__sub">Who answers</h3>
+                <table class="vi__numbers">
+                  <thead>
+                    <tr>
+                      <th>Number</th>
+                      <th>AI agent</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>
+                        <span translate="no" class="ar-mono">{{ ch.exoPhone }}</span>
+                        <span class="vi__meta">main</span>
+                      </td>
+                      <td>
+                        <select
+                          class="ar-field__input"
+                          aria-label="Agent for the main number"
+                          [disabled]="busy()"
+                          [value]="ch.inboundAiAgentChannelId ?? ''"
+                          (change)="saveInboundAgent($any($event.target).value)"
+                        >
+                          <option value="">Nobody (menu only)</option>
+                          @for (n of agentNumbers(); track n.id) {
+                            <option [value]="n.id" translate="no">
+                              {{ n.verifiedName || n.displayPhoneNumber }}
+                            </option>
+                          }
+                        </select>
+                      </td>
+                      <td></td>
+                    </tr>
+                    @for (n of lineNumbers(); track n.id) {
+                      <tr>
+                        <td>
+                          <span translate="no">{{ n.name || n.number }}</span>
+                          @if (n.name) {
+                            <span class="ar-mono vi__meta" translate="no">{{ n.number }}</span>
+                          }
+                        </td>
+                        <td>
+                          <select
+                            class="ar-field__input"
+                            aria-label="Agent for this number"
+                            [disabled]="busy()"
+                            [value]="n.agentChannelId ?? ''"
+                            (change)="setNumberAgent(n, $any($event.target).value)"
+                          >
+                            <option value="">No agent</option>
+                            @for (a of agentNumbers(); track a.id) {
+                              <option [value]="a.id" translate="no">
+                                {{ a.verifiedName || a.displayPhoneNumber }}
+                              </option>
+                            }
+                          </select>
+                        </td>
+                        <td>
+                          <button
+                            ar-button
+                            variant="quiet"
+                            icon="trash"
+                            title="Remove number"
+                            [disabled]="busy()"
+                            (click)="removeNumber(n)"
+                          ></button>
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+                <div class="vi__row">
+                  <input
+                    class="ar-field__input"
+                    aria-label="Another number"
+                    placeholder="08069990001"
+                    inputmode="tel"
+                    [value]="numberDraft()"
+                    (input)="numberDraft.set($any($event.target).value)"
+                  />
+                  <button
+                    ar-button
+                    variant="ghost"
+                    icon="plus"
+                    [disabled]="busy()"
+                    (click)="addNumber()"
+                  >
+                    Add number
+                  </button>
+                  <button
+                    ar-button
+                    variant="quiet"
+                    icon="refresh"
+                    [disabled]="busy()"
+                    (click)="syncNumbers()"
+                  >
+                    Get numbers from Exotel
+                  </button>
+                </div>
+                @if (numberNote()) {
+                  <p class="vi__hint" role="status" translate="no">{{ numberNote() }}</p>
+                }
+                <p class="vi__hint">
+                  For the AI to answer a number’s incoming calls, point that number at the AI flow
+                  instead of the menu flow in Exotel.
+                </p>
+              </div>
+            </li>
+          }
+        }
+      }
+    </ol>
+  } @else {
+    <!-- ============================== OTHER LINES ============================== -->
+    <div class="vi__lines">
+      <section class="vi__panel">
+        <header class="vi__step-head">
+          <h2 class="vi__section-title">WhatsApp calls</h2>
+        </header>
+        <p class="vi__hint">
+          Your team answers customer calls and calls customers who have given permission. Calling
+          must be turned on for the number in Meta; a connected messaging number alone is not
+          enough.
+        </p>
+        <div class="vi__row">
+          @if (canManage()) {
+            <a ar-button variant="ghost" routerLink="/channels">Connect WhatsApp number</a>
+          }
+          @if (canCall()) {
+            <a ar-button variant="quiet" routerLink="/calls/whatsapp">Calls and recordings</a>
+            <a ar-button variant="quiet" routerLink="/inbox">Call from the inbox</a>
+          }
+        </div>
+      </section>
+
+      @if (channel(); as ch) {
+        <section class="vi__panel">
+          <header class="vi__step-head">
+            <h2 class="vi__section-title">In-browser phone</h2>
+            <ar-chip [tone]="ch.softphoneEnabled ? 'good' : 'neutral'">{{
+              ch.softphoneEnabled ? 'On' : 'Off'
+            }}</ar-chip>
+          </header>
+          <p class="vi__hint">
+            A phone bar inside the app, so reps call and answer without a handset. Uses the
+            SIP/WebRTC details from your voice provider.
+          </p>
+          @if (!softphoneEditing()) {
+            @if (ch.softphoneEnabled) {
+              <code class="ar-mono" translate="no"
+                >sip:{{ ch.sipUsername }}&#64;{{ ch.sipDomain }}</code
+              >
+            }
+            @if (canManage()) {
+              <div class="vi__row">
+                <button
+                  ar-button
+                  variant="ghost"
+                  [disabled]="busy()"
+                  (click)="startSoftphoneEdit()"
+                >
+                  {{ ch.softphoneEnabled ? 'Edit' : 'Turn on' }}
+                </button>
+              </div>
+            }
+          } @else {
+            <div class="vi__form">
+              <label class="vi__checkbox">
+                <input
+                  type="checkbox"
+                  [checked]="softphoneEnabledDraft()"
+                  (change)="softphoneEnabledDraft.set($any($event.target).checked)"
+                />
+                Turn on the in-browser phone
+              </label>
+              <label class="ar-field"
+                ><span class="ar-field__label">SIP domain</span>
+                <input
+                  class="ar-field__input ar-mono"
+                  placeholder="voice.example.com"
+                  [value]="sipDomainDraft()"
+                  (input)="sipDomainDraft.set($any($event.target).value)"
+                />
+              </label>
+              <label class="ar-field"
+                ><span class="ar-field__label">SIP WebSocket server</span>
+                <input
+                  class="ar-field__input ar-mono"
+                  placeholder="wss://voice.example.com/ws"
+                  [value]="sipWsDraft()"
+                  (input)="sipWsDraft.set($any($event.target).value)"
+                />
+              </label>
+              <label class="ar-field"
+                ><span class="ar-field__label">SIP username</span>
+                <input
+                  class="ar-field__input ar-mono"
+                  placeholder="sales"
+                  [value]="sipUsernameDraft()"
+                  (input)="sipUsernameDraft.set($any($event.target).value)"
+                />
+              </label>
+              <label class="ar-field"
+                ><span class="ar-field__label">SIP password</span>
+                <ar-password-field>
+                  <input
+                    class="ar-field__input"
+                    type="password"
+                    autocomplete="new-password"
+                    placeholder="Leave blank to keep it"
+                    [value]="sipPasswordDraft()"
+                    (input)="sipPasswordDraft.set($any($event.target).value)"
+                  />
+                </ar-password-field>
+              </label>
+              <div class="vi__row">
+                <button ar-button variant="primary" [disabled]="busy()" (click)="saveSoftphone()">
+                  {{ busy() ? 'Saving…' : 'Save' }}
+                </button>
+                <button
+                  ar-button
+                  variant="ghost"
+                  [disabled]="busy()"
+                  (click)="softphoneEditing.set(false)"
+                >
+                  Cancel
+                </button>
+              </div>
+            </div>
+          }
+        </section>
+      }
+
+      <section class="vi__panel">
+        <header class="vi__step-head">
+          <h2 class="vi__section-title">SIP trunks</h2>
+          @if (!trunkForm() && canManage()) {
+            <button ar-button variant="ghost" icon="plus" (click)="newTrunk()">
+              Add a SIP trunk
+            </button>
+          }
+        </header>
+        <p class="vi__hint">
+          Your own carrier or PBX (standard SIP, G.711 audio) as a phone line for an AI agent. Point
+          the trunk at the call relay’s SIP address (ask your MNI contact) and list the addresses it
+          sends from.
+        </p>
+        @if (trunks().length) {
+          <table class="vi__numbers">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Agent</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (t of trunks(); track t.id) {
+                <tr>
+                  <td translate="no">
+                    {{ t.name }}
+                    @if (!t.enabled) {
+                      <ar-chip tone="neutral">Off</ar-chip>
+                    }
+                  </td>
+                  <td>
+                    <code class="ar-mono" translate="no">{{ t.host }}:{{ t.port }}</code>
+                  </td>
+                  <td translate="no">{{ agentName(t.agentChannelId) || '—' }}</td>
+                  <td class="vi__actions">
+                    <button
+                      ar-button
+                      variant="quiet"
+                      icon="edit"
+                      title="Edit trunk"
+                      [disabled]="busy()"
+                      (click)="editTrunk(t)"
+                    ></button>
+                    <button
+                      ar-button
+                      variant="quiet"
+                      icon="trash"
+                      title="Remove trunk"
+                      [disabled]="busy()"
+                      (click)="removeTrunk(t)"
+                    ></button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+        @if (trunkForm(); as f) {
+          <div class="vi__trunk">
+            <label class="ar-field"
+              ><span class="ar-field__label">Name</span
+              ><input class="ar-field__input" maxlength="64" [(ngModel)]="f.name"
+            /></label>
+            <label class="ar-field"
+              ><span class="ar-field__label">SIP host</span
+              ><input
+                class="ar-field__input"
+                autocapitalize="none"
+                placeholder="sip.carrier.in"
+                [(ngModel)]="f.host"
+            /></label>
+            <label class="ar-field"
+              ><span class="ar-field__label">Port</span
+              ><input
+                class="ar-field__input"
+                type="number"
+                min="1"
+                max="65535"
+                [(ngModel)]="f.port"
+            /></label>
+            <label class="ar-field"
+              ><span class="ar-field__label">Username</span
+              ><input class="ar-field__input" autocapitalize="none" [(ngModel)]="f.username"
+            /></label>
+            <label class="ar-field"
+              ><span class="ar-field__label">Password</span
+              ><ar-password-field
+                ><input
+                  class="ar-field__input"
+                  type="password"
+                  autocomplete="new-password"
+                  [placeholder]="f.id ? 'Leave blank to keep' : ''"
+                  [(ngModel)]="f.password" /></ar-password-field
+            ></label>
+            <label class="ar-field"
+              ><span class="ar-field__label">Addresses it sends calls from</span
+              ><input
+                class="ar-field__input"
+                placeholder="203.0.113.10, 203.0.113.11"
+                [(ngModel)]="f.addresses"
+            /></label>
+            <label class="ar-field"
+              ><span class="ar-field__label">Caller ID for the agent’s calls</span
+              ><input class="ar-field__input" inputmode="tel" [(ngModel)]="f.callerId"
+            /></label>
+            <label class="ar-field"
+              ><span class="ar-field__label">Agent</span>
+              <select class="ar-field__input" [(ngModel)]="f.agentChannelId">
+                <option [ngValue]="null">No agent</option>
+                @for (a of agentNumbers(); track a.id) {
+                  <option [ngValue]="a.id" translate="no">
+                    {{ a.verifiedName || a.displayPhoneNumber }}
+                  </option>
+                }
+              </select>
+            </label>
+            <label class="vi__checkbox"><input type="checkbox" [(ngModel)]="f.enabled" /> On</label>
+            <div class="vi__row">
+              <button ar-button variant="primary" [disabled]="busy()" (click)="saveTrunk()">
+                Save
+              </button>
+              <button ar-button variant="ghost" (click)="trunkForm.set(null)">Cancel</button>
+            </div>
+          </div>
+        }
+        @if (trunkNote()) {
+          <p class="vi__hint" role="alert">{{ trunkNote() }}</p>
+        }
+      </section>
+    </div>
+  }
+</div>
+
+@if (branchPromptId(); as promptId) {
+  <ar-dialog title="Add a key" (dismiss)="closeBranchForm()">
+    <label class="ar-field">
+      <span class="ar-field__label">Key the caller presses</span>
+      <input
+        required
+        pattern="[0-9*#]"
+        title="One key: 0–9, * or #."
+        class="ar-field__input ar-mono"
+        maxlength="1"
+        placeholder="1, 2… or * for any other key"
+        [value]="branchDraft().digit"
+        (input)="patchBranch('digit', $any($event.target).value)"
+      />
+    </label>
+    <label class="ar-field">
+      <span class="ar-field__label">Then</span>
+      <select
+        required
+        class="ar-field__input"
+        [value]="branchDraft().action"
+        (change)="patchBranch('action', +$any($event.target).value)"
+      >
+        <option [value]="BranchAction.GoToPrompt">Play another menu</option>
+        <option [value]="BranchAction.TransferToAgent">Transfer to a person</option>
+        <option [value]="BranchAction.Hangup">End the call</option>
+      </select>
+    </label>
+
+    @if (branchDraft().action === BranchAction.GoToPrompt) {
+      <label class="ar-field">
+        <span class="ar-field__label">Menu</span>
+        <select
+          required
+          class="ar-field__input"
+          [value]="branchDraft().nextPromptId"
+          (change)="patchBranch('nextPromptId', $any($event.target).value)"
+        >
+          <option value="" disabled>Select a menu…</option>
+          @for (p of otherPrompts(promptId); track p.id) {
+            <option [value]="p.id">{{ p.name }}</option>
+          }
+        </select>
+      </label>
+    } @else if (branchDraft().action === BranchAction.TransferToAgent) {
+      <label class="ar-field">
+        <span class="ar-field__label">Phone number with country code</span>
+        <input
+          required
+          pattern="\+?\d{8,15}"
+          title="The number with country code, e.g. +919820011234."
+          class="ar-field__input ar-mono"
+          inputmode="tel"
+          placeholder="919000000000"
+          [value]="branchDraft().transferToNumber"
+          (input)="patchBranch('transferToNumber', $any($event.target).value)"
+        />
+      </label>
+    }
+
+    <div dialogActions>
+      <button ar-button type="button" variant="ghost" (click)="closeBranchForm()">Cancel</button>
+      <button
+        ar-button
+        type="button"
+        variant="primary"
+        [disabled]="!canSaveBranch() || busy()"
+        (click)="saveBranch()"
+      >
+        {{ busy() ? 'Saving…' : 'Save' }}
+      </button>
+    </div>
+  </ar-dialog>
+}

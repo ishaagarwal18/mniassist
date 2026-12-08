@@ -12,7 +12,7 @@ import {
 import { ChannelService } from '@autoreach/api/channels/channel.service';
 import { ArDialog } from '@autoreach/ui/dialog';
 import { ArVoiceCallBatches } from './voice-call-batches';
-import { ArContactPicker } from '../../crm/pipeline/contact-picker';
+import { ArContactPicker } from '@autoreach/communication';
 
 @Component({ selector: 'ar-contact-picker', template: '' })
 class TestContactPicker {

@@ -5,7 +5,8 @@ import { CallLogDto, CallOutcome, VoiceCallDirection } from '@autoreach/api/voic
 import { ArButton, ArDialog } from '@autoreach/ui';
 import { ArDateInput } from '@autoreach/ui/date-input';
 import { ArSelect } from '@autoreach/ui/select';
-import { errorMessage, fromLocalInput, toLocalInput } from '../../crm/activities/activity-logic';
+import { errorMessage } from '@autoreach/core/util/error-message';
+import { fromLocalInput, toLocalInput } from '@autoreach/crm';
 import { CallGateway } from './call-gateway';
 import { OUTCOME_CHOICES, OUTCOME_LABEL } from './call-logic';
 

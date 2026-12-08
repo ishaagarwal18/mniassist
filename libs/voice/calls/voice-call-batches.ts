@@ -1,5 +1,5 @@
 import { readApiError } from '@autoreach/core/util/api-error';
-import { ArContactPicker } from '../../crm/pipeline/contact-picker';
+import { ArContactPicker } from '@autoreach/communication';
 import type { PickerOption } from '@autoreach/core/services/pipeline.service';
 import { LocalizationPipe, PermissionService } from '@abp/ng.core';
 import { DatePipe } from '@angular/common';

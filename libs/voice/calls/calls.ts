@@ -22,11 +22,11 @@ import {
 } from '@autoreach/api/voice';
 import { ArButton, ArChip, ArIcon, ArSearchBox } from '@autoreach/ui';
 import { ChipTone } from '@autoreach/ui/chip';
-import { errorMessage } from '../../crm/activities/activity-logic';
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { ArCallOutcomeDialog } from './call-outcome-dialog';
 import { VoiceConversationSnapshotDto } from '@autoreach/api/messaging/whats-app-call.service';
 import { CallGateway } from './call-gateway';
-import { ActivityDirectory } from '../../crm/activities/activity-directory';
+import { ActivityDirectory } from '@autoreach/core/services/activity-directory';
 import {
   OUTCOME_LABEL,
   STATUS_LABEL,

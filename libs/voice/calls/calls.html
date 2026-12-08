@@ -1,6 +1,10 @@
 <ar-topbar
   title="Calls"
-  [subtitle]="waitingCount() ? waitingCount() + ' waiting for an outcome' : total() + (total() === 1 ? ' call' : ' calls')"
+  [subtitle]="
+    waitingCount()
+      ? waitingCount() + ' waiting for an outcome'
+      : total() + (total() === 1 ? ' call' : ' calls')
+  "
   help="Every call made from the app, and calls you wrote up from your own phone. Start a call from a contact or a deal: your phone rings first, then the customer's. Say how each call went so the deal's history is complete."
 />
 

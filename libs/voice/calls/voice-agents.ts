@@ -21,7 +21,7 @@ import {
   SharedVoiceAgentService,
   VoiceAgentAssignment,
   VoiceAgentChannel,
-} from '../../communication/channels/shared-voice-agent.service';
+} from './shared-voice-agent.service';
 import { ArVoiceFunctions } from './voice-functions';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '@autoreach/ui/grid';
