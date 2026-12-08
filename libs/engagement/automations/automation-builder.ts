@@ -66,7 +66,7 @@ import {
 import { layoutFlowMap } from '@autoreach/core/models/automation-flow-map';
 import { ArAutomationCanvas, CanvasCard, PaletteItem } from './automation-canvas';
 import { OpsService } from '@autoreach/core/services/ops.service';
-import { PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { PipelineDirectory } from '@autoreach/core/services/pipeline-directory.store';
 import { TemplateService } from '@autoreach/core/services/template.service';
 import { WorkflowStore } from '@autoreach/core/services/workflow.service';
 import { WorkspaceStore } from '@autoreach/core/services/workspace.store';
@@ -268,7 +268,7 @@ export class ArAutomationBuilder {
   private readonly sms = inject(SmsChannelService);
   private readonly i18n = inject(LanguageService);
   private readonly flowsApi = inject(FlowService);
-  protected readonly pipelines = inject(PipelineStore).pipelines;
+  protected readonly pipelines = inject(PipelineDirectory).pipelines;
 
   protected readonly TK = AutomationTriggerKind;
   protected readonly NK = AutomationNodeKind;

@@ -22,7 +22,7 @@ import { firstValueFrom } from 'rxjs';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { TemplateService as TemplateApi } from '@autoreach/api/messaging/template.service';
 import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
-import { withoutAuthentication } from '../../communication/templates/template-pickable';
+import { withoutAuthentication } from '@autoreach/communication';
 import type { TemplateDto } from '@autoreach/api/messaging/models';
 
 import { grantedPolicy } from '@autoreach/core/auth/permission';

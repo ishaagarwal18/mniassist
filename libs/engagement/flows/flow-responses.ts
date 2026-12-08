@@ -33,7 +33,7 @@ export function responseFields(
   selector: 'ar-flow-responses',
   imports: [ArButton, DatePipe, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: '../../platform/shared/work-page.scss',
+  styleUrl: '../../ui/work-page.scss',
   styles: `
     :host {
       display: block;

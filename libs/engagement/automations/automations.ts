@@ -19,7 +19,7 @@ import {
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { Automation, WState, WorkflowStore } from '@autoreach/core/services/workflow.service';
 import { ChannelService } from '@autoreach/core/services/channel.service';
-import { PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { PipelineDirectory } from '@autoreach/core/services/pipeline-directory.store';
 import { AutomationTriggerKind } from '@autoreach/api/messaging';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
@@ -27,8 +27,8 @@ import { ArSelect } from '@autoreach/ui/select';
 import { ChipTone } from '@autoreach/ui/chip';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
-import { ArContactPicker } from '../../crm/pipeline/contact-picker';
-import { PickerOption } from '@autoreach/core/services/pipeline.service';
+import { ArContactPicker } from '@autoreach/communication';
+import { PickerOption } from '@autoreach/core/services/contact-lookup.service';
 
 const STATE_TONE: Record<WState, ChipTone> = { draft: 'neutral', active: 'good', paused: 'amber' };
 
@@ -50,7 +50,7 @@ export class ArAutomations {
   private readonly dialogs = inject(ConfirmService);
   private readonly store = inject(WorkflowStore);
   protected readonly channels = inject(ChannelService).channels;
-  protected readonly pipelines = inject(PipelineStore).pipelines;
+  protected readonly pipelines = inject(PipelineDirectory).pipelines;
 
   protected readonly canCreate = grantedPolicy('AutoReach.Automations.Create', this.permissions);
   protected readonly canUpdate = grantedPolicy('AutoReach.Automations.Update', this.permissions);

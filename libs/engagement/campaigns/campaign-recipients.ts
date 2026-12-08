@@ -25,7 +25,7 @@ const PAGE = 50;
   selector: 'ar-campaign-recipients',
   imports: [ArButton, ArChip, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: '../../platform/shared/work-page.scss',
+  styleUrl: '../../ui/work-page.scss',
   styles: `
     :host {
       display: block;

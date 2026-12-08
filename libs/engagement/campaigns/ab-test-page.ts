@@ -19,7 +19,7 @@ import { CampaignState } from '@autoreach/api/campaigns/campaign-state.enum';
 import type { CampaignAbTestReportDto, CampaignDto } from '@autoreach/api/campaigns/models';
 import { TemplateService } from '@autoreach/api/messaging/template.service';
 import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
-import { withoutAuthentication } from '../../communication/templates/template-pickable';
+import { withoutAuthentication } from '@autoreach/communication';
 import type { TemplateDto } from '@autoreach/api/messaging/models';
 import { ArButton, ArChip } from '@autoreach/ui';
 
@@ -57,7 +57,7 @@ export function abTestProblem(variants: readonly VariantRow[], testPercent: numb
   selector: 'ar-ab-test-page',
   imports: [ArTopbar, ArButton, ArChip, DatePipe, DecimalPipe, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: '../../platform/shared/work-page.scss',
+  styleUrl: '../../ui/work-page.scss',
   template: `
     <ar-topbar
       [title]="'A/B test · ' + (campaign()?.name ?? 'Campaign')"

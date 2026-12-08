@@ -18,7 +18,7 @@ import { readApiError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import type { TemplateDto } from '@autoreach/api/messaging/models';
 import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
-import { withoutAuthentication } from '../../communication/templates/template-pickable';
+import { withoutAuthentication } from '@autoreach/communication';
 import { TemplateService as TemplateApi } from '@autoreach/api/messaging/template.service';
 import { ArBanner } from '@autoreach/ui/banner';
 import { ArButton } from '@autoreach/ui/button';

@@ -25,7 +25,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
   selector: 'ar-flow-data-exchange-panel',
   imports: [ArButton, ArChip, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: '../../platform/shared/work-page.scss',
+  styleUrl: '../../ui/work-page.scss',
   styles: `
     :host {
       display: block;
