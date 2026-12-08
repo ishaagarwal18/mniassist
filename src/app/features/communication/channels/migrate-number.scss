@@ -146,3 +146,18 @@
   border-top: 1px solid var(--ar-line-200);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
+
+.mn__find {
+  font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
+  color: var(--ar-ink-700);
+
+  summary {
+    cursor: pointer;
+    font-weight: 600;
+  }
+}
+
+.mn__find-body p {
+  margin: var(--ar-sp-2, 8px) 0 0;
+  max-width: 75ch;
+}

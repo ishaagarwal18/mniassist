@@ -96,9 +96,7 @@ const PROVIDER_LABELS: readonly string[] = [
             </li>
           </ul>
           <p class="cn__p">
-            <a class="cn__link" routerLink="/channels/migrate" (click)="close.emit()"
-              >Open guided number migration</a
-            >
+            <a class="cn__link" routerLink="/channels/migrate">Open guided number migration</a>
           </p>
         } @else {
           <ol class="cn__steps">
@@ -125,9 +123,7 @@ const PROVIDER_LABELS: readonly string[] = [
               switches the old provider off once the number is registered here.
             </p>
             <p class="cn__p">
-              <a class="cn__link" routerLink="/channels/migrate" (click)="close.emit()"
-                >Open guided number migration</a
-              >
+              <a class="cn__link" routerLink="/channels/migrate">Open guided number migration</a>
             </p>
           } @else {
             <p class="cn__p">Meta opens its secure sign-in window. Return here when you finish.</p>
