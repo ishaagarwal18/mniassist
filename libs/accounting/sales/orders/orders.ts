@@ -29,7 +29,7 @@ import { SalesOrderDto } from '@autoreach/api/sales/sales-order.models';
 import { SalesOrderService } from '@autoreach/api/sales/sales-order.service';
 import { ArButton, ArIcon } from '@autoreach/ui';
 import { ArGrid } from '@autoreach/ui/grid';
-import { errorMessage } from '../../../crm/activities/activity-logic';
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { ArSalesExport } from '../sales-export';
 import {
   canCancelOrder,

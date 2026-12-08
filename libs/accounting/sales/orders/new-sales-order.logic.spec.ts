@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { type SalesParty, defaultShipIndex, shipToText } from '../sales-party';
+import { type SalesParty, defaultShipIndex, shipToText } from '@autoreach/crm';
 import { blankLine, editLine, lineFromProduct, toOrderLines } from './new-sales-order.logic';
 
 const party = (shipTo: SalesParty['shipTo']): SalesParty => ({

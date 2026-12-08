@@ -2,7 +2,7 @@ import { ArSalesChain } from '../sales-chain';
 import { invoiceChain } from '../sales-chain.logic';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { ArInvoiceSpaPanel } from '../../../crm/oem/invoice-spa-panel';
+import { ArInvoiceSpaPanel } from '@autoreach/crm';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 
 import { inr } from '@autoreach/core/util/format';

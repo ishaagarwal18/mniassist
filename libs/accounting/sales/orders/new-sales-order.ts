@@ -18,10 +18,10 @@ import { CreateSalesOrderDto, SalesOrderDto } from '@autoreach/api/sales/sales-o
 import { SalesOrderService } from '@autoreach/api/sales/sales-order.service';
 import { ArBanner, ArButton, ArCard, ArIcon } from '@autoreach/ui';
 import { ArSelect } from '@autoreach/ui/select';
-import { errorMessage } from '../../../crm/activities/activity-logic';
-import { ArCatalogueItem, CatalogueSearch } from '../catalogue-item';
-import { ArSalesCustomer, SalesCustomerChoice } from '../sales-customer';
-import { EMPTY_PARTY, SalesParty, defaultShipIndex, shipToText } from '../sales-party';
+import { errorMessage } from '@autoreach/core/util/error-message';
+import { ArCatalogueItem, CatalogueSearch } from '@autoreach/crm';
+import { ArSalesCustomer, SalesCustomerChoice } from '@autoreach/crm';
+import { EMPTY_PARTY, SalesParty, defaultShipIndex, shipToText } from '@autoreach/crm';
 import {
   DEFAULT_TAX_BPS,
   OrderLine,

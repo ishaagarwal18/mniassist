@@ -27,7 +27,7 @@ import { DeliveryChallanStatus, SalesExportFormat } from '@autoreach/api/sales/s
 import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
 import { ArButton, ArIcon } from '@autoreach/ui';
 import { ArGrid } from '@autoreach/ui/grid';
-import { errorMessage } from '../../../crm/activities/activity-logic';
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { ArSalesExport } from '../sales-export';
 import {
   canCancelChallan,

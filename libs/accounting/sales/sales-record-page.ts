@@ -6,7 +6,7 @@ import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { readCustomerScope } from '@autoreach/core/util/customer-scope';
 import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
-import { PURCHASE_FORM_STYLES } from '../../operations/purchasing/purchase-form';
+import { PURCHASE_FORM_STYLES } from '@autoreach/operations';
 import { listQuery } from './sales-records.logic';
 
 /**

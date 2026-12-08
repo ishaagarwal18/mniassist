@@ -8,7 +8,7 @@ import { PermissionService } from '@abp/ng.core';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { CustomerScope, readCustomerScope } from '@autoreach/core/util/customer-scope';
-import { errorMessage } from '../../../crm/activities/activity-logic';
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { SalesInvoiceDto } from '@autoreach/api/sales/sales-invoice.models';
 import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';

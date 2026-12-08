@@ -26,10 +26,10 @@ import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service'
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArButton } from '@autoreach/ui';
 import { ArIcon } from '@autoreach/ui/icon';
-import { errorMessage } from '../../../crm/activities/activity-logic';
-import { ArCatalogueItem, CatalogueSearch } from '../catalogue-item';
-import { ArSalesCustomer, SalesCustomerChoice } from '../sales-customer';
-import { EMPTY_PARTY, SalesParty, defaultShipIndex, shipToText } from '../sales-party';
+import { errorMessage } from '@autoreach/core/util/error-message';
+import { ArCatalogueItem, CatalogueSearch } from '@autoreach/crm';
+import { ArSalesCustomer, SalesCustomerChoice } from '@autoreach/crm';
+import { EMPTY_PARTY, SalesParty, defaultShipIndex, shipToText } from '@autoreach/crm';
 import {
   InvoiceLine,
   blankInvoiceLine,

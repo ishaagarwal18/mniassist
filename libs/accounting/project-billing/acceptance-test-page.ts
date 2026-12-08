@@ -17,7 +17,7 @@ import {
   TestSigningLinkDto,
 } from '@autoreach/api/project-billing/acceptance-test.service';
 import { ArBanner, ArButton, ArChip } from '@autoreach/ui';
-import { ActivityDirectory } from '../../crm/activities/activity-directory';
+import { ActivityDirectory } from '@autoreach/core/services/activity-directory';
 import {
   ResultRow,
   TEST_KIND_TEXT,
