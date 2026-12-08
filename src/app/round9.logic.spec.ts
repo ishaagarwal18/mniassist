@@ -1,13 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import { limitsProblem } from './communication/channels/sending-limits-card';
-import { parseLeadDays } from './crm/pipeline/plan-reminders-dialog';
-import { toVariables } from './communication/templates/template-preview-dialog';
-import {
-  OPEN_ORDER_STATUSES,
-  challanLinesFromOrder,
-  toChallanLines,
-} from './accounting/sales/challans/new-delivery-challan.logic';
+import { limitsProblem } from '@autoreach/communication';
+import { parseLeadDays } from '@autoreach/crm';
+import { toVariables } from '@autoreach/communication';
+import { OPEN_ORDER_STATUSES, challanLinesFromOrder, toChallanLines } from '@autoreach/accounting';
 import { SalesOrderStatus } from '@autoreach/api/sales/sales-enums';
 import type { SalesOrderDto } from '@autoreach/api/sales/sales-order.models';
 

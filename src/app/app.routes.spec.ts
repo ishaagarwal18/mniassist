@@ -8,7 +8,7 @@ import { routes } from './app.routes';
 import { CurrentUserService } from '@autoreach/core/services/current-user.service';
 import { PlanService } from '@autoreach/core/services/plan.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
-import { ArNotFound } from './features/platform/not-found/not-found';
+import { platformPages } from '@autoreach/platform/routes';
 
 @Component({ template: 'Sign in' })
 class LoginStub {}
@@ -94,7 +94,7 @@ describe('application fallback route', () => {
     async (signedIn) => {
       const harness = await setup(signedIn);
       const url = '/home/unknown-page';
-      await harness.navigateByUrl(url, ArNotFound);
+      await harness.navigateByUrl(url, await platformPages.notFound());
       expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toBe('Page not found');
       expect(TestBed.inject(Router).url).toBe(url);
     },

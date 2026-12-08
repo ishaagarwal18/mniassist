@@ -5,7 +5,7 @@
 // spec file fails with "Vitest failed to find the runner" before a single test runs. Starting from `D:\…` keeps one
 // spelling. Elsewhere (Linux, macOS, an upper-case drive already) this changes nothing.
 //
-// Usage: npm test [-- <ng test options>], e.g. npm test -- --include=src/app/features/inbox/**/*.spec.ts
+// Usage: npm test [-- <ng test options>], e.g. npm test -- --include=../libs/communication/inbox/**/*.spec.ts
 import { spawn } from 'node:child_process';
 import process from 'node:process';
 import { createRequire } from 'node:module';

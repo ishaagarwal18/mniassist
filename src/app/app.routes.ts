@@ -4,21 +4,21 @@ import { HostBrandStore } from '@autoreach/core/services/host-brand.store';
 import { environment } from '@env/environment';
 import { appAuthGuard } from '@autoreach/core/auth/auth.guard';
 import { navAccessGuard } from '@autoreach/layout/nav-access.guard';
-import { platformRoutes } from './features/platform/platform.routes';
-import { communicationRoutes } from './features/communication/communication.routes';
-import { billingRoutes } from './features/billing/billing.routes';
-import { engagementRoutes } from './features/engagement/engagement.routes';
-import { crmRoutes } from './features/crm/crm.routes';
-import { analyticsRoutes } from './features/analytics/analytics.routes';
-import { operationsRoutes } from './features/operations/operations.routes';
-import { serviceRoutes } from './features/service/service.routes';
-import { accountingRoutes } from './features/accounting/accounting.routes';
-import { voiceRoutes } from './features/voice/voice.routes';
-import { onboardingRoutes } from './features/onboarding/onboarding.routes';
+import { platformPages, platformRoutes } from '@autoreach/platform/routes';
+import { communicationRoutes } from '@autoreach/communication/routes';
+import { billingPages, billingRoutes } from '@autoreach/billing/routes';
+import { engagementPages, engagementRoutes } from '@autoreach/engagement/routes';
+import { crmPages, crmRoutes } from '@autoreach/crm/routes';
+import { analyticsRoutes } from '@autoreach/analytics/routes';
+import { operationsRoutes } from '@autoreach/operations/routes';
+import { servicePages, serviceRoutes } from '@autoreach/service/routes';
+import { accountingRoutes } from '@autoreach/accounting/routes';
+import { voiceRoutes } from '@autoreach/voice/routes';
+import { onboardingPages, onboardingRoutes } from '@autoreach/onboarding/routes';
 
 const loginPage: Route = {
   title: 'Sign in · MNI Assist',
-  loadComponent: () => import('./features/platform/account/login').then((m) => m.ArLogin),
+  loadComponent: platformPages.login,
 };
 
 /** Every feature is lazily loaded — the shell and the design system are the
@@ -37,7 +37,7 @@ export const routes: Routes = [
       () => (inject(HostBrandStore).isReseller() ? inject(Router).parseUrl('/login') : true),
     ],
     title: 'MNI Assist · AI Business Engagement Platform for Industrial Companies',
-    loadComponent: () => import('./features/onboarding/landing/landing').then((m) => m.ArLanding),
+    loadComponent: onboardingPages.landing,
   },
   { path: 'account/login', ...loginPage },
   { path: 'login', ...loginPage },
@@ -45,178 +45,149 @@ export const routes: Routes = [
     // The public status page (T-19): no sign-in and no shell, so it opens when sign-in is what is broken.
     path: 'status',
     title: 'System status · MNI Assist',
-    loadComponent: () =>
-      import('./features/platform/status/status-page').then((m) => m.ArStatusPage),
+    loadComponent: platformPages.status,
   },
   {
     // Where Google / Microsoft send the browser back after "Sign in with…" (M01-7).
     path: 'login/external',
     title: 'Signing in · MNI Assist',
-    loadComponent: () =>
-      import('./features/platform/account/external-login-callback').then(
-        (m) => m.ArExternalLoginCallback,
-      ),
+    loadComponent: platformPages.externalLoginCallback,
   },
   {
     path: 'signup',
     title: 'Create a workspace · MNI Assist',
-    loadComponent: () => import('./features/platform/account/signup').then((m) => m.ArSignup),
+    loadComponent: platformPages.signup,
   },
   {
     path: 'api-onboarding',
     title: 'WhatsApp API onboarding · MNI Assist',
-    loadComponent: () =>
-      import('./features/onboarding/landing/api-customer-onboarding').then(
-        (m) => m.ArApiCustomerOnboarding,
-      ),
+    loadComponent: onboardingPages.apiCustomerOnboarding,
   },
   {
     // The API customer's own page: signed in by an emailed code, no AutoReach login and no app shell.
     path: 'api-portal',
     title: 'API portal · MNI Assist',
-    loadComponent: () =>
-      import('./features/onboarding/landing/api-portal').then((m) => m.ArApiPortal),
+    loadComponent: onboardingPages.apiPortal,
   },
   {
     path: 'forgot-password',
     title: 'Reset your password · MNI Assist',
-    loadComponent: () =>
-      import('./features/platform/account/forgot-password').then((m) => m.ArForgotPassword),
+    loadComponent: platformPages.forgotPassword,
   },
   {
     path: 'reset-password',
     title: 'Choose a new password · MNI Assist',
-    loadComponent: () =>
-      import('./features/platform/account/reset-password').then((m) => m.ArResetPassword),
+    loadComponent: platformPages.resetPassword,
   },
   {
     // Where an invitation email's link lands (WorkspaceMemberAppService builds it): no login, no shell.
     path: 'accept-invitation',
     title: 'Join your team · MNI Assist',
-    loadComponent: () =>
-      import('./features/platform/account/accept-invitation').then((m) => m.ArAcceptInvitation),
+    loadComponent: platformPages.acceptInvitation,
   },
   {
     path: 'confirm-email',
     title: 'Confirm your email · MNI Assist',
-    loadComponent: () =>
-      import('./features/platform/account/confirm-email').then((m) => m.ArConfirmEmail),
+    loadComponent: platformPages.confirmEmail,
   },
   {
     // The customer's page to sign a FAT, SAT or commissioning certificate: no login, no app shell.
     path: 'sign/test/:token',
     title: 'Sign the certificate · MNI Assist',
-    loadComponent: () =>
-      import('./features/service/signing/test-signing').then((m) => m.ArTestSigning),
+    loadComponent: platformPages.testSigning,
   },
   {
     // The customer's signing page: no login, no app shell. The link is the credential.
     path: 'sign/:token',
     title: 'Review and sign · MNI Assist',
-    loadComponent: () =>
-      import('./features/service/signing/quote-signing').then((m) => m.ArQuoteSigning),
+    loadComponent: platformPages.quoteSigning,
   },
   {
     // A lead-capture form's public page: no login, no app shell. The address is all a visitor holds.
     path: 'f/:code',
     title: 'Enquiry form',
-    loadComponent: () => import('./features/crm/forms/public-form').then((m) => m.ArPublicForm),
+    loadComponent: crmPages.publicForm,
   },
   {
     // A customer's pay page, from the link sent in their conversation: no login, no app shell.
     path: 'pay/:token',
     title: 'Pay securely',
-    loadComponent: () => import('./features/billing/payments/pay-page').then((m) => m.ArPayPage),
+    loadComponent: billingPages.payPage,
   },
   {
     // The public "raise a ticket" page: no login, no app shell, the same way a lead-capture form's page works.
     path: 't/:code',
     title: 'Raise a ticket',
-    loadComponent: () =>
-      import('./features/service/helpdesk/ticket-portal').then((m) => m.ArTicketPortal),
+    loadComponent: servicePages.ticketPortal,
   },
   {
     // The page a machine's QR sticker opens: no login, no app shell. Report a breakdown, ask for service, see cover after a WhatsApp code.
     path: 'm/:token',
     title: 'Machine service',
-    loadComponent: () =>
-      import('./features/service/machine-scan/scan-page').then((m) => m.ArMachineScanPage),
+    loadComponent: servicePages.machineScan,
   },
   {
     // A customer's spares re-order page, from their personal WhatsApp link: no login, no app shell. A code to their WhatsApp opens it.
     path: 'r/:token',
     title: 'Re-order spares',
-    loadComponent: () => import('./features/crm/reorder/reorder-page').then((m) => m.ArReorderPage),
+    loadComponent: crmPages.reorderPage,
   },
   {
     // A distributor's password sign-in page for the re-order portal: number and password, or a WhatsApp code to set one.
     path: 'reorder/:code',
     title: 'Sign in · Re-order spares',
-    loadComponent: () =>
-      import('./features/crm/reorder/reorder-sign-in').then((m) => m.ArReorderSignIn),
+    loadComponent: crmPages.reorderSignIn,
   },
   {
     // A distributor's public catalogue: anyone looks up parts and sends an enquiry. No login, no app shell.
     path: 'catalogue/:code',
     title: 'Spares catalogue',
-    loadComponent: () =>
-      import('./features/crm/reorder/catalogue-page').then((m) => m.ArCataloguePage),
+    loadComponent: crmPages.cataloguePage,
   },
   {
     path: 'roi',
     title: 'ROI calculator · MNI Assist',
-    loadComponent: () =>
-      import('./features/onboarding/landing/roi-calculator').then((m) => m.ArRoiCalculator),
+    loadComponent: onboardingPages.roiCalculator,
   },
   {
     path: 'industries',
     title: 'Industries · MNI Assist',
-    loadComponent: () =>
-      import('./features/onboarding/landing/industry-page').then((m) => m.ArIndustryPage),
+    loadComponent: onboardingPages.industryPage,
   },
   {
     path: 'industries/:segment',
     title: 'Industries · MNI Assist',
-    loadComponent: () =>
-      import('./features/onboarding/landing/industry-page').then((m) => m.ArIndustryPage),
+    loadComponent: onboardingPages.industryPage,
   },
   {
     path: 'privacy',
     title: 'Privacy Policy · MNI Assist',
-    loadComponent: () =>
-      import('./features/platform/legal/privacy-policy').then((m) => m.ArPrivacyPolicy),
+    loadComponent: platformPages.privacyPolicy,
   },
   {
     path: 'terms',
     title: 'Terms of Service · MNI Assist',
-    loadComponent: () =>
-      import('./features/platform/legal/terms-of-service').then((m) => m.ArTermsOfService),
+    loadComponent: platformPages.termsOfService,
   },
   // The newsletter's email links: the page posts the token (a GET from a mail scanner changes nothing).
   {
     path: 'newsletter/confirm',
     title: 'Confirm subscription · MNI Assist',
     data: { mode: 'confirm' },
-    loadComponent: () =>
-      import('./features/engagement/newsletter/newsletter-link-page').then(
-        (m) => m.ArNewsletterLinkPage,
-      ),
+    loadComponent: engagementPages.newsletterLink,
   },
   {
     path: 'newsletter/unsubscribe',
     title: 'Unsubscribe · MNI Assist',
     data: { mode: 'unsubscribe' },
-    loadComponent: () =>
-      import('./features/engagement/newsletter/newsletter-link-page').then(
-        (m) => m.ArNewsletterLinkPage,
-      ),
+    loadComponent: engagementPages.newsletterLink,
   },
   {
     // The field engineer's phone app: signed in, but no app shell. Works offline once loaded.
     path: 'field',
     title: 'Field · MNI Assist',
     canActivate: [appAuthGuard, navAccessGuard],
-    loadComponent: () => import('./features/service/field/field').then((m) => m.ArField),
+    loadComponent: servicePages.field,
   },
   {
     path: '',
@@ -242,7 +213,6 @@ export const routes: Routes = [
   {
     path: '**',
     title: 'Page not found · MNI Assist',
-    loadComponent: () =>
-      import('./features/platform/not-found/not-found').then((m) => m.ArNotFound),
+    loadComponent: platformPages.notFound,
   },
 ];

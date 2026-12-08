@@ -22,6 +22,7 @@ import { DISABLE_PROJECT_NAME, PermissionService, provideAbpCore, withOptions } 
 import { provideAbpOAuth } from '@abp/ng.oauth';
 
 import { routes } from './app.routes';
+import { slotProviders } from './slots.providers';
 import { HostBrandStore } from '@autoreach/core/services/host-brand.store';
 import { environment } from '@env/environment';
 import { AgencyActingInterceptor } from '@autoreach/core/http/agency-acting.interceptor';
@@ -50,6 +51,7 @@ class DevRebundleErrorHandler extends ErrorHandler {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    ...slotProviders,
     // On a reseller's domain, show their brand from the first screen; never hold the app up for long.
     provideAppInitializer(() =>
       Promise.race([
