@@ -11,9 +11,9 @@ import { Subject } from 'rxjs';
 
 import { AR_EMBEDDED_PAGE, ArEmbeddedPage } from '@autoreach/core/ui/embedded-page';
 import { OnboardingChecklistStep as Step } from '@autoreach/api/identity/onboarding-checklist-step.enum';
-import { ArBusinessProfile } from '../../platform/settings/business-profile';
+import { ArBusinessProfile } from '@autoreach/platform';
 import { ArOnboardingStepForm } from './step-form';
-import { ArTemplateComposer } from '../../communication/templates/template-composer';
+import { ArTemplateComposer } from '@autoreach/communication';
 import { ArState } from '@autoreach/ui/state';
 
 /** The steps Get started opens a screen for (verifying email and mobile, accepting the consent rules, adding funds and inviting the team are done on the card). */

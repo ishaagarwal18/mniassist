@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
 
 import { OnboardingChecklistStep as Step } from '@autoreach/api/identity/onboarding-checklist-step.enum';
 import { AR_DIALOG_INLINE } from '@autoreach/ui/dialog-inline';
-import { ArConnectNumberDialog } from '../../communication/channels/connect-number-dialog';
-import { ArContactImport } from '../../communication/contacts/contact-import-dialog';
+import { ArConnectNumberDialog } from '@autoreach/communication';
+import { ArContactImport } from '@autoreach/communication';
 
 /**
  * Connecting a number and importing contacts are dialogs at their own screens; here they lie in the page, as on the

@@ -21,7 +21,7 @@ import { ArChip } from '@autoreach/ui/chip';
 import { ArMeter } from '@autoreach/ui/meter';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { AccountRecoveryService } from '@autoreach/api/identity/account-recovery.service';
-import { errorMessage } from '../../crm/activities/activity-logic';
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { ArOnboardingStepPanel, opensInline } from './step-panel';
 import { ArOnboardingConsentRules } from './consent-rules';
 import { ArOnboardingAddFunds } from './add-funds';

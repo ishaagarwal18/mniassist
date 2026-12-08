@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { ApiCustomerPortalService, PortalOverview } from '@autoreach/api/registration';
-import { ArAuthShell } from '../../platform/account/auth-shell';
+import { ArAuthShell } from '@autoreach/platform';
 import { ArApiPortal } from './api-portal';
 
 @Component({ selector: 'ar-auth-shell', template: '<ng-content />' })

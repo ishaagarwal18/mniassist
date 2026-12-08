@@ -4,7 +4,7 @@ import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/route
 import { of } from 'rxjs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CurrentUserService } from '@autoreach/core/services/current-user.service';
-import { ArWhatsNew, RELEASES } from '../../platform/help/whats-new';
+import { ArWhatsNew, RELEASES } from '@autoreach/platform';
 import { ArIndustryPage, INDUSTRY_PAGES } from './industry-page';
 import { ArRoiCalculator } from './roi-calculator';
 

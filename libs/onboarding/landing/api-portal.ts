@@ -21,7 +21,7 @@ import {
 } from '@autoreach/api/registration';
 import { ArButton } from '@autoreach/ui/button';
 import { ArChip } from '@autoreach/ui/chip';
-import { ArAuthShell } from '../../platform/account/auth-shell';
+import { ArAuthShell } from '@autoreach/platform';
 
 const SESSION_KEY = 'ar-api-portal-session';
 

@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 
 import { count, inr } from '@autoreach/core/util/format';
 import { ArIcon } from '@autoreach/ui';
-import { LANDING_PLANS } from './landing-plans';
+import { LANDING_PLANS } from '@autoreach/platform';
 import { ArPublicFrame } from './public-frame';
 import { RoiInputs, roiEstimate } from './roi-logic';
 

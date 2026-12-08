@@ -10,7 +10,7 @@ import {
 } from '@autoreach/api/registration';
 import { ArButton } from '@autoreach/ui/button';
 import { ArCaptcha } from '@autoreach/ui/captcha';
-import { ArAuthShell } from '../../platform/account/auth-shell';
+import { ArAuthShell } from '@autoreach/platform';
 
 @Component({
   selector: 'ar-api-customer-onboarding',
