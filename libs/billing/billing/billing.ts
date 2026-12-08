@@ -27,7 +27,7 @@ import {
   type CheckoutGatewayDto,
 } from '@autoreach/api/billing/platform-checkout.service';
 import { ArTopbar } from '@autoreach/layout/topbar';
-import { planByKey, priceLabel } from '../../onboarding/landing/landing-plans';
+import { planByKey, priceLabel } from '@autoreach/platform';
 import { ArBanner, ArButton, ArDialog, ArIcon, ArMeter } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import {
@@ -35,6 +35,7 @@ import {
   type PlanDefinitionDto,
 } from '@autoreach/api/billing/plan-catalog.service';
 import { ArGrid } from '@autoreach/ui/grid';
+import { featureLabel } from '@autoreach/core/util/plan-feature-label';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 
@@ -640,27 +641,4 @@ export class ArBilling {
   protected signed(paise: number): string {
     return paise < 0 ? `−${inr(-paise)}` : `+${inr(paise)}`;
   }
-}
-
-const FEATURE_NAMES: Record<string, string> = {
-  AiAssistant: 'AI assistant',
-  ClickToWhatsAppAttribution: 'Click-to-WhatsApp ad tracking',
-  Email: 'Email',
-  ErpSync: 'ERP sync',
-  FullAnalytics: 'Full analytics',
-  OemNetwork: 'OEM network',
-  OemPricing: 'OEM pricing',
-  PipelineCrm: 'Pipeline CRM',
-  PublicApi: 'Public API',
-  SalesAndPurchasing: 'Sales & purchasing',
-  Sms: 'SMS',
-  Sso: 'Single sign-on (SSO)',
-  Voice: 'Voice calls',
-};
-
-/** "AutomationBuilder" → "Automation builder"; known codes use their proper names. */
-export function featureLabel(code: string): string {
-  if (FEATURE_NAMES[code]) return FEATURE_NAMES[code];
-  const words = code.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase();
-  return words.charAt(0).toUpperCase() + words.slice(1);
 }

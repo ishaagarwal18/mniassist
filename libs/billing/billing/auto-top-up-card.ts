@@ -47,7 +47,7 @@ export function autoTopUpProblem(
   selector: 'ar-auto-top-up-card',
   imports: [ArButton, ArChip],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: '../../platform/shared/work-page.scss',
+  styleUrl: '../../ui/work-page.scss',
   styles: `
     :host {
       display: block;

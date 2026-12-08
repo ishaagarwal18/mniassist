@@ -23,7 +23,7 @@ export function categoryLabel(c: PricingCategory | undefined): string {
   selector: 'ar-rate-history-card',
   imports: [DatePipe, DecimalPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: '../../platform/shared/work-page.scss',
+  styleUrl: '../../ui/work-page.scss',
   styles: `
     :host {
       display: block;
