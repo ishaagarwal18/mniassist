@@ -21,8 +21,8 @@ import {
 import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
 import { ArSelect } from '@autoreach/ui/select';
 import { ChipTone } from '@autoreach/ui/chip';
-import { errorMessage } from '../../crm/activities/activity-logic';
-import { ActivityDirectory } from '../../crm/activities/activity-directory';
+import { errorMessage } from '@autoreach/core/util/error-message';
+import { ActivityDirectory } from '@autoreach/core/services/activity-directory';
 import {
   PRIORITY_CHOICES,
   PRIORITY_LABEL,

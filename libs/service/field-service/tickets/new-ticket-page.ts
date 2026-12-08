@@ -16,8 +16,8 @@ import {
   ServiceTicketType,
 } from '@autoreach/api/field-service';
 import { ArButton, ArCard } from '@autoreach/ui';
-import { ArSalesCustomer, SalesCustomerChoice } from '../../../accounting/sales/sales-customer';
-import { EMPTY_PARTY, defaultShipIndex, shipToText } from '../../../accounting/sales/sales-party';
+import { ArSalesCustomer, SalesCustomerChoice } from '@autoreach/crm';
+import { EMPTY_PARTY, defaultShipIndex, shipToText } from '@autoreach/crm';
 
 /**
  * Raise a field service ticket (/field-service/tickets/new). The customer is an account and its contact person, or a contact

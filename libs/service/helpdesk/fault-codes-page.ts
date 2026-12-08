@@ -22,7 +22,7 @@ import {
   SaveFaultCodeInput,
 } from '@autoreach/api/support/fault-code.service';
 import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
-import { savePdf } from '../../crm/pipeline/machine/machine-qr.logic';
+import { savePdf } from '@autoreach/crm';
 import {
   CSV_TEMPLATE,
   EXTRACTION_TEXT,

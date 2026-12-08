@@ -18,7 +18,7 @@ import {
   RemoteMaintenanceService,
 } from '@autoreach/api/maintenance';
 import { ArButton, ArCard } from '@autoreach/ui';
-import { ArContactPicker } from '../../../crm/pipeline/contact-picker';
+import { ArContactPicker } from '@autoreach/communication';
 
 @Component({
   selector: 'ar-new-diagnostic-session-page',

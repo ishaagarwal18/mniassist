@@ -6,7 +6,7 @@ import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
 import { ServiceTicketSettingsDto, TicketPriority } from '@autoreach/api/support';
 import { ArButton, ArDialog, ArState } from '@autoreach/ui';
 import { ArSelect } from '@autoreach/ui/select';
-import { errorMessage } from '../../crm/activities/activity-logic';
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { PRIORITY_SLA_HOURS } from './ticket-logic';
 import { ServiceTicketGateway } from './ticket-gateway';
 

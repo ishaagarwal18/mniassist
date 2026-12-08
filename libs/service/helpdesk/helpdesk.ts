@@ -23,7 +23,7 @@ import { ArSelect } from '@autoreach/ui/select';
 import { ChipTone } from '@autoreach/ui/chip';
 import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
-import { errorMessage } from '../../crm/activities/activity-logic';
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { PRIORITY_LABEL, STATUS_LABEL, dueLabel } from './ticket-logic';
 import { ServiceTicketGateway } from './ticket-gateway';
 import { initialSearch } from '@autoreach/core/util/customer-scope';

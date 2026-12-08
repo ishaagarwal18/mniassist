@@ -14,7 +14,7 @@ import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { ServiceTicketDto, TicketStatus } from '@autoreach/api/support';
 import { ArButton, ArChip } from '@autoreach/ui';
 import { ChipTone } from '@autoreach/ui/chip';
-import { errorMessage } from '../../crm/activities/activity-logic';
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { ArTicketDetailDialog } from './ticket-detail-dialog';
 import { ArTicketDialog } from './ticket-dialog';
 import { STATUS_LABEL, dueLabel } from './ticket-logic';

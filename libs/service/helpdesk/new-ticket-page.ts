@@ -5,10 +5,10 @@ import { firstValueFrom } from 'rxjs';
 import { PickerOption } from '@autoreach/core/services/pipeline.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { ArTopbar } from '@autoreach/layout/topbar';
-import { ArContactPicker } from '../../crm/pipeline/contact-picker';
+import { ArContactPicker } from '@autoreach/communication';
 import { ServiceTicketService, TicketPriority } from '@autoreach/api/support';
 import { ArButton, ArCard } from '@autoreach/ui';
-import { errorMessage } from '../../crm/activities/activity-logic';
+import { errorMessage } from '@autoreach/core/util/error-message';
 
 @Component({
   selector: 'ar-new-ticket-page',

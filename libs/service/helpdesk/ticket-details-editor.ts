@@ -12,7 +12,7 @@ import { ArButton } from '@autoreach/ui';
   selector: 'ar-ticket-details-editor',
   imports: [ArButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  styleUrl: '../../platform/shared/work-page.scss',
+  styleUrl: '../../ui/work-page.scss',
   styles: `
     :host {
       display: block;

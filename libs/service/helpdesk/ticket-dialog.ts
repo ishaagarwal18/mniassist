@@ -4,7 +4,7 @@ import { firstValueFrom } from 'rxjs';
 import { ServiceTicketDto, TicketPriority } from '@autoreach/api/support';
 import { ArButton, ArDialog } from '@autoreach/ui';
 import { ArSelect } from '@autoreach/ui/select';
-import { errorMessage } from '../../crm/activities/activity-logic';
+import { errorMessage } from '@autoreach/core/util/error-message';
 import {
   PRIORITY_CHOICES,
   PRIORITY_LABEL,

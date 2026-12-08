@@ -10,7 +10,7 @@ import {
   PublicMachineDto,
 } from '@autoreach/api/support/machine-qr.service';
 import { ArCaptcha } from '@autoreach/ui/captcha';
-import { readSession, sessionKeyFor, writeSession } from '../../crm/reorder/reorder-logic';
+import { readSession, sessionKeyFor, writeSession } from '@autoreach/crm';
 import {
   looksLikeCode,
   looksLikePhone,

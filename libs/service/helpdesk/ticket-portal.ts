@@ -2,8 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { serverFieldErrors } from '../../crm/forms/form-logic';
-import { apiMessage } from '../signing/signing-logic';
+import { serverFieldErrors } from '@autoreach/crm';
+import { apiMessage } from '@autoreach/platform';
 import { PublicTicketPortalDto, ServiceTicketPublicService } from '@autoreach/api/support';
 import { checkTicketAnswers } from './ticket-portal-logic';
 import { ArState } from '@autoreach/ui/state';

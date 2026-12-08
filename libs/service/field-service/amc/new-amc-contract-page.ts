@@ -10,13 +10,8 @@ import {
   CreateAmcContractDto,
 } from '@autoreach/api/field-service';
 import { ArButton, ArCard } from '@autoreach/ui';
-import { ArSalesCustomer, SalesCustomerChoice } from '../../../accounting/sales/sales-customer';
-import {
-  EMPTY_PARTY,
-  ShipToOption,
-  defaultShipIndex,
-  shipToText,
-} from '../../../accounting/sales/sales-party';
+import { ArSalesCustomer, SalesCustomerChoice } from '@autoreach/crm';
+import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '@autoreach/crm';
 
 /** A local date (yyyy-mm-dd) some days or years later. */
 function addToDate(iso: string, days: number, years = 0): string {
