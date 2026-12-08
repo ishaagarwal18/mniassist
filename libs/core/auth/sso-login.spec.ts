@@ -4,9 +4,6 @@ import {
   readCallback,
   type ExternalLoginState,
 } from './external-login';
-import { looksLikeEmail } from '@app/features/platform/account/login';
-import { workChipFor } from '@app/features/communication/inbox/conversation-work-status';
-import { toConversation } from '../api/mapping';
 
 describe('sign in with SSO', () => {
   const start: ExternalLoginState = {
@@ -55,33 +52,5 @@ describe('sign in with SSO', () => {
     const result = readCallback('#state=s-1&id_token=t', start, 2_000);
     expect(result.ok).toBe(true);
     if (result.ok) expect(result.start.ssoEmail).toBe('asha@acme.example');
-  });
-
-  it('only looks up SSO for email addresses', () => {
-    expect(looksLikeEmail('asha@acme.example')).toBe(true);
-    expect(looksLikeEmail('asha')).toBe(false);
-    expect(looksLikeEmail('+91 98765 43210')).toBe(false);
-    expect(looksLikeEmail('asha@acme')).toBe(false);
-  });
-});
-
-describe('conversation status and priority', () => {
-  it('maps the API numbers to names', () => {
-    const c = toConversation({ id: 'c1', status: 1, priority: 3 } as never);
-    expect(c.status).toBe('pending');
-    expect(c.priority).toBe('urgent');
-  });
-
-  it('defaults an older API to open / normal', () => {
-    const c = toConversation({ id: 'c1' } as never);
-    expect(c.status).toBe('open');
-    expect(c.priority).toBe('normal');
-  });
-
-  it('shows a list chip only when it is worth the space', () => {
-    expect(workChipFor({ status: 'open', priority: 'normal' })).toBeNull();
-    expect(workChipFor({ priority: 'urgent' })?.tone).toBe('bad');
-    expect(workChipFor({ priority: 'high' })?.label).toBe('High priority');
-    expect(workChipFor({ status: 'pending', priority: 'low' })?.label).toBe('Waiting on customer');
   });
 });

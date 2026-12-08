@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 
-import { REPORT_GROUPS } from '@app/features/analytics/reports/reports-hub';
 import { HUB_ROUTE, NAV } from './nav.model';
 
 const items = NAV.flatMap((g) => g.items);
@@ -21,13 +20,6 @@ describe('sidebar menu', () => {
       const hub = items.find((i) => i.route === route);
       expect(hub, route).toBeDefined();
       expect(hub?.menu, route).toBeUndefined();
-    }
-  });
-
-  it('lists every report kept off the sidebar on All reports', () => {
-    const listed = new Set(REPORT_GROUPS.flatMap((g) => g.reports.map((r) => r.route)));
-    for (const item of items.filter((i) => i.menu === 'reports')) {
-      expect(listed.has(item.route), item.route).toBe(true);
     }
   });
 

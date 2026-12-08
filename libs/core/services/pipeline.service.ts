@@ -22,17 +22,14 @@ import {
   QuotationService,
   QuotationState,
   ReminderKind,
-  SalesPipelineDto,
   SalesPipelineService,
 } from '@autoreach/api/pipeline';
-import { ContactService as ContactApi } from '@autoreach/api/contacts';
+import { ContactLookup } from './contact-lookup.service';
+import { PipelineDirectory } from './pipeline-directory.store';
 import { settled } from '../util/resource';
 
-/** id + a human label, for the contact / enquiry pickers in the create dialogs. */
-export interface PickerOption {
-  id: string;
-  label: string;
-}
+export type { PickerOption } from './contact-lookup.service';
+import type { PickerOption } from './contact-lookup.service';
 
 // ---- View models --------------------------------------------------------------
 
@@ -332,7 +329,7 @@ export class PipelineStore {
   private readonly enquiryApi = inject(EnquiryService);
   private readonly quotationApi = inject(QuotationService);
   private readonly assetApi = inject(InstalledAssetService);
-  private readonly contactApi = inject(ContactApi);
+  private readonly contactLookup = inject(ContactLookup);
   private readonly pipelineApi = inject(SalesPipelineService);
 
   private readonly tick = signal(0);
@@ -340,16 +337,10 @@ export class PipelineStore {
 
   /** The pipeline the board shows. Null means the workspace's default. */
   readonly pipelineId = signal<string | null>(null);
-  private readonly pipelineTick = signal(0);
-
-  private readonly pipelinesResource = rxResource({
-    params: () => ({ tick: this.pipelineTick() }),
-    stream: () => this.pipelineApi.getList().pipe(map((r) => r.items ?? [])),
-    defaultValue: [],
-  });
+  private readonly directory = inject(PipelineDirectory);
 
   /** Every pipeline with its stages, default first. */
-  readonly pipelines = computed<SalesPipelineDto[]>(() => settled(this.pipelinesResource, []));
+  readonly pipelines = this.directory.pipelines;
 
   /** The pipeline on screen: the chosen one, else the default. */
   readonly currentPipeline = computed(() => {
@@ -440,7 +431,7 @@ export class PipelineStore {
   }
 
   reloadPipelines(): void {
-    this.pipelineTick.update((n) => n + 1);
+    this.directory.reload();
   }
 
   // ---- Pipeline and stage administration (settings screen) ---------------------
@@ -601,17 +592,7 @@ export class PipelineStore {
 
   /** Contact typeahead for the enquiry and installed-asset dialogs. */
   async searchContacts(term: string): Promise<PickerOption[]> {
-    const page = await firstValueFrom(
-      this.contactApi.getList({
-        filter: term.trim() || undefined,
-        skipCount: 0,
-        maxResultCount: 10,
-      }),
-    );
-    return (page.items ?? []).map((c) => ({
-      id: c.id!,
-      label: [c.displayName ?? c.waId, c.companyName].filter(Boolean).join(' — '),
-    }));
+    return this.contactLookup.search(term);
   }
 
   /** Open enquiries, for the quotation dialog's picker. */
