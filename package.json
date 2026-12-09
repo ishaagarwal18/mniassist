@@ -9,6 +9,7 @@
     "build:prod": "ng build --configuration production",
     "test": "node scripts/run-tests.mjs",
     "test:browser": "node scripts/browser-acceptance.mjs",
+    "generate:proxy": "node scripts/generate-proxy.mjs",
     "check:routes": "node scripts/check-proxy-routes.mjs",
     "check:styles": "node scripts/check-style-tokens.mjs",
     "check:devices": "node scripts/device-check.mjs",

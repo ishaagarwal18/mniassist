@@ -125,7 +125,7 @@ tenant's other numbers have already consumed today.
 
 `libs/api` holds hand-authored proxies written to the exact conventions
 `abp generate-proxy -t ng` emits, so regenerating overwrites them cleanly. See
-`libs/api/README.md` for the regeneration command and which modules are
+`npm run generate:proxy` (it points the generator's fixed `src/app/proxy` folder at `libs/api` while it runs) for the regeneration command and which modules are
 covered so far (channels, contacts, messaging, campaigns, analytics, billing —
 the generator will add the rest on its first real run).
 

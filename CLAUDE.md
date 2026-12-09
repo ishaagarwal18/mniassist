@@ -6,6 +6,7 @@ Sibling backend: `../autoreach-api` (ABP 10.6 OSS, .NET). See its CLAUDE.md.
 - Dev server: `npm start` (expects API on https://localhost:44320; keep one port everywhere).
 - Tests: `npm test` (or `npm test -- --include=...`; paths are relative to `src`, so library specs are `../libs/core/**/*.spec.ts`). Never bare `npx ng test` — lowercase `d:` cwd breaks Vitest.
 - Build: `npx ng build`. Format: `npx prettier --write <files>`.
+- Regenerating the API clients (`libs/api`): `npm run generate:proxy` with the API running. It generates into `dist/proxy-preview` and leaves `libs/api` alone, then lists the new files; take what you need (new service, enum or DTO plus its index export) and merge by hand, because a full regeneration rewrites hundreds of hand-organised files and does not type-check. `-- --in-place` writes straight into `libs/api`. API URL: `API_URL` or https://localhost:44320 (never production). The ABP generator only knows `src/app/proxy`, so the script links it to the target for the run and removes the link; never run `abp generate-proxy` directly.
 - Proxy route check: `node scripts/check-proxy-routes.mjs`; after API changes refresh with `--refresh http://localhost:52099`.
 - Also: `npm run check:styles`, `npm run check:devices`.
 - If the user's `ng serve` is running, don't build/test in this folder (shared `.angular/cache`); use a scratch copy with a node_modules junction.
