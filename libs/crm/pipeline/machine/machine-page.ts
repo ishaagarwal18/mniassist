@@ -23,6 +23,9 @@ import type { InstalledAssetDto } from '@autoreach/api/pipeline/models';
 import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
 import { bandText, stageText, stageTone } from '../obsolescence/obsolescence.logic';
 import { ArMachineQrCard } from './machine-qr-card';
+import { ArMachineDocuments } from './machine-documents';
+import { ArMachineOverview } from './machine-overview';
+import { ArMachineTimeline } from './machine-timeline';
 
 const SOURCE_LABEL: Record<ComponentSource, string> = {
   [ComponentSource.Typed]: 'Typed',
@@ -52,7 +55,19 @@ function blank(): CreateUpdateInstalledComponentDto {
  */
 @Component({
   selector: 'ar-machine-page',
-  imports: [ArTopbar, ArButton, ArBanner, ArCard, ArChip, RouterLink, DatePipe, ArMachineQrCard],
+  imports: [
+    ArTopbar,
+    ArButton,
+    ArBanner,
+    ArCard,
+    ArChip,
+    RouterLink,
+    DatePipe,
+    ArMachineQrCard,
+    ArMachineTimeline,
+    ArMachineOverview,
+    ArMachineDocuments,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './machine-page.html',
   styleUrl: './machine-page.scss',
@@ -72,6 +87,10 @@ export class ArMachinePage {
   );
   protected readonly canUseBoms = grantedPolicy('AutoReach.BillOfMaterials', this.permissions);
   protected readonly canQr = grantedPolicy('AutoReach.InstalledBase.Qr', this.permissions);
+  protected readonly canTwin = grantedPolicy('AutoReach.InstalledBase.Twin', this.permissions);
+  protected readonly tab = signal<'overview' | 'parts' | 'documents' | 'timeline'>('overview');
+  /** The twin tabs need the twin permission; without it the page is the parts list, as before. */
+  protected readonly shownTab = computed(() => (this.canTwin() ? this.tab() : 'parts'));
 
   protected readonly id = inject(ActivatedRoute).snapshot.paramMap.get('id')!;
 

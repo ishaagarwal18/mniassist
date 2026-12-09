@@ -11,4 +11,8 @@ export const crmSlots = [
     id: 'reorder-link',
     load: () => import('./reorder/send-reorder-link').then((m) => m.ArSendReorderLink),
   }),
+  provideSlotPanel(COMMUNICATION_SLOT, {
+    id: 'site-twins',
+    load: () => import('./pipeline/sites/account-sites').then((m) => m.ArAccountSites),
+  }),
 ];

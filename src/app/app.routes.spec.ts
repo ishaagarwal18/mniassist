@@ -22,6 +22,12 @@ describe('application route permissions', () => {
     ['/inbox;view=all', ['AutoReach.Inbox'], '/inbox;view=all'],
     ['/field', [], '/home'],
     ['/field', ['AutoReach.Helpdesk.Update'], '/field'],
+    ['/field/machine/m1', ['AutoReach.Helpdesk.Update'], '/home'],
+    [
+      '/field/machine/m1',
+      ['AutoReach.Helpdesk.Update', 'AutoReach.InstalledBase.Twin'],
+      '/field/machine/m1',
+    ],
     ['/projects/new', ['AutoReach.Projects'], '/home'],
     ['/projects/new', ['AutoReach.Projects', 'AutoReach.Projects.Create'], '/projects/new'],
   ] as const)('checks %s with grants %j', async (url, grants, expected) => {
@@ -41,7 +47,7 @@ describe('application route permissions', () => {
                 ),
               };
             }
-            return route.path === 'field'
+            return route.path === 'field' || route.path === 'field/machine/:id'
               ? { ...route, loadComponent: undefined, component: PageStub }
               : route;
           }),

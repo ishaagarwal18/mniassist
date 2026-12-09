@@ -1,0 +1,89 @@
+<div class="fm">
+  <header class="fm__bar">
+    <ar-brand size="sm" destination="/home" />
+    <a class="fm__back" routerLink="/field">All jobs</a>
+  </header>
+
+  <main class="fm__main">
+    @if (error(); as e) {
+      <ar-banner tone="bad">{{ e }}</ar-banner>
+    }
+
+    @if (loading()) {
+      <ar-state [loading]="true" />
+    } @else if (header(); as h) {
+      <section class="fm__hero" aria-label="Machine">
+        <h1 class="fm__title" translate="no">{{ h.description }}</h1>
+        <p class="fm__muted" translate="no">
+          @if (h.makeModel) {
+            {{ h.makeModel }}
+          }
+          @if (h.serialNumber) {
+            · <span class="fm__mono">{{ h.serialNumber }}</span>
+          }
+        </p>
+        @if (h.site) {
+          <p class="fm__muted" translate="no">{{ h.site }}</p>
+        }
+      </section>
+
+      <nav class="fm__tabs" role="tablist" aria-label="Machine">
+        @for (t of tabs; track t.id) {
+          <button
+            type="button"
+            role="tab"
+            class="fm__tab"
+            [class.fm__tab--on]="tab() === t.id"
+            [attr.aria-selected]="tab() === t.id"
+            (click)="tab.set(t.id)"
+          >
+            {{ t.label }}
+          </button>
+        }
+      </nav>
+
+      @switch (tab()) {
+        @case ('status') {
+          <ar-machine-overview
+            [assetId]="id"
+            [contactId]="h.contactId"
+            (openParts)="tab.set('parts')"
+          />
+        }
+        @case ('parts') {
+          <section class="fm__card" aria-label="Parts">
+            @if (!parts().length) {
+              <p class="fm__muted">No parts are recorded for this machine yet.</p>
+            }
+            <ul class="fm__parts">
+              @for (p of parts(); track p.id) {
+                <li class="fm__part" [class.fm__part--flag]="p.flagged">
+                  <span class="fm__mono" translate="no">{{ p.partNumber }}</span>
+                  @if (p.quantity > 1) {
+                    <span class="fm__muted">× {{ p.quantity }}</span>
+                  }
+                  <span translate="no">{{ p.description }}</span>
+                  @if (p.position) {
+                    <span class="fm__muted" translate="no">{{ p.position }}</span>
+                  }
+                  @if (p.firmware) {
+                    <span class="fm__muted" translate="no">Firmware {{ p.firmware }}</span>
+                  }
+                  @if (p.flagged) {
+                    <span class="fm__flag">Being phased out</span>
+                  }
+                </li>
+              }
+            </ul>
+          </section>
+        }
+        @case ('timeline') {
+          <ar-machine-timeline [assetId]="id" />
+        }
+        @case ('documents') {
+          <ar-machine-documents [assetId]="id" />
+        }
+      }
+    }
+  </main>
+</div>

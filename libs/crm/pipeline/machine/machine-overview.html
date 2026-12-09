@@ -1,0 +1,151 @@
+<section class="mo" aria-label="Overview">
+  @if (error(); as e) {
+    <ar-banner tone="bad">{{ e }}</ar-banner>
+  }
+
+  @if (loading() && !view()) {
+    <ar-state [loading]="true" />
+  } @else if (view(); as v) {
+    <div class="mo__top">
+      <div
+        class="mo__dial"
+        role="img"
+        [attr.aria-label]="'Health score ' + (v.score ?? 'not scored')"
+      >
+        <svg viewBox="0 0 120 120" width="132" height="132" aria-hidden="true">
+          <circle cx="60" cy="60" [attr.r]="dialRadius" class="mo__track" />
+          <circle
+            cx="60"
+            cy="60"
+            [attr.r]="dialRadius"
+            class="mo__arc"
+            [attr.stroke]="bandColor(v.band)"
+            [attr.stroke-dasharray]="dialDash(v.score)"
+            transform="rotate(-90 60 60)"
+          />
+        </svg>
+        <div class="mo__score">
+          <strong>{{ v.score ?? '—' }}</strong>
+          <ar-chip [tone]="bandTone(v.band)">{{ bandLabel(v.band) }}</ar-chip>
+        </div>
+      </div>
+
+      <div class="mo__why">
+        <h3 class="mo__h">What costs the most points</h3>
+        @if (!deductions().length) {
+          <p class="mo__muted">Nothing is taking points off this machine.</p>
+        } @else {
+          <ul class="mo__list">
+            @for (d of deductions(); track d.signal) {
+              <li>
+                <span>{{ signalText(d.signal) }}</span>
+                <span class="mo__points">−{{ d.points }}</span>
+              </li>
+            }
+          </ul>
+        }
+        <p class="mo__muted">
+          Scored {{ v.computedAtUtc | date: 'd MMM y, h:mm a' }}.
+          <button
+            type="button"
+            class="mo__link"
+            [disabled]="busy() || loading()"
+            (click)="load(true)"
+          >
+            Score again
+          </button>
+          @if (canSettings()) {
+            ·
+            <button type="button" class="mo__link" (click)="toggleWeights()">Health weights</button>
+          }
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <h3 class="mo__h">Do next</h3>
+      @if (!actions().length) {
+        <p class="mo__muted">Nothing needs doing on this machine right now.</p>
+      } @else {
+        <div class="mo__actions">
+          @for (a of actions(); track a.kind) {
+            <button type="button" class="mo__action" (click)="go(a)">
+              <strong>{{ actionLabel(a.kind) }}</strong>
+              <span class="mo__muted">{{ actionHint(a.kind) }}</span>
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <div>
+      <h3 class="mo__h">Key dates</h3>
+      <dl class="mo__dates">
+        @for (
+          row of [
+            { label: 'Warranty ends', iso: v.dates.warrantyEndsOn },
+            { label: 'AMC ends', iso: v.dates.amcEndsOn },
+            { label: 'Calibration due', iso: v.dates.calibrationDueOn },
+            { label: 'Next service due', iso: v.dates.nextPmOn },
+            { label: 'Last serviced', iso: v.dates.lastServicedOn },
+          ];
+          track row.label
+        ) {
+          <div>
+            <dt>{{ row.label }}</dt>
+            <dd>
+              @if (row.iso) {
+                {{ row.iso | date: 'd MMM y' }}
+                @if (row.label !== 'Last serviced' && dateStatus(row.iso) !== 'ok') {
+                  <ar-chip [tone]="dateTone(dateStatus(row.iso))">{{
+                    dateStatus(row.iso) === 'overdue' ? 'Overdue' : 'Soon'
+                  }}</ar-chip>
+                }
+              } @else {
+                —
+              }
+            </dd>
+          </div>
+        }
+      </dl>
+    </div>
+
+    @if (weightsOpen() && weights()) {
+      <form
+        class="mo__weights"
+        (submit)="$event.preventDefault(); saveWeights()"
+        aria-label="Health weights"
+      >
+        <h3 class="mo__h mo__wide">Health weights</h3>
+        <p class="mo__muted mo__wide">
+          Points taken off a machine's score of 100, and where the bands start. These apply to every
+          machine in your workspace.
+        </p>
+        @for (f of weightFields; track f.key) {
+          <label class="ar-field">
+            <span class="ar-field__label">{{ f.label }}</span>
+            <input
+              class="ar-field__input"
+              type="number"
+              inputmode="numeric"
+              [min]="f.min"
+              [max]="f.max"
+              [value]="weightOf(f.key)"
+              (input)="setWeight(f.key, $any($event.target).value)"
+            />
+            <span class="mo__muted">{{ f.hint }}</span>
+          </label>
+        }
+        @if (weightsError(); as problem) {
+          <ar-banner tone="warn" class="mo__wide">{{ problem }}</ar-banner>
+        }
+        <div class="mo__btns mo__wide">
+          <button ar-button type="submit" [disabled]="busy() || !!weightsError()">Save</button>
+          <button ar-button type="button" variant="ghost" (click)="weightsOpen.set(false)">
+            Cancel
+          </button>
+        </div>
+      </form>
+    }
+  }
+</section>

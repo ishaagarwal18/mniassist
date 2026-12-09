@@ -130,3 +130,21 @@
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
+.mp__tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--ar-line-200);
+}
+.mp__tab {
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 6px 12px;
+  cursor: pointer;
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
+  color: var(--ar-ink-500);
+}
+.mp__tab--on {
+  border-bottom-color: var(--ar-ink-900);
+  color: var(--ar-ink-900);
+}

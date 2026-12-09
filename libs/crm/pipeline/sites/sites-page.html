@@ -1,0 +1,190 @@
+<ar-topbar
+  title="Plant sites"
+  [subtitle]="sites().length + ' site' + (sites().length === 1 ? '' : 's')"
+  help="A site is one customer plant. Inside it you build the area, line and panel tree and place each machine, so a customer reads as a tree and not as a flat list. Machines that only have a free-text site name can be turned into sites below; nothing is created until you confirm each one."
+>
+  <a ar-button variant="ghost" routerLink="/installed-base">Installed base</a>
+  @if (canManage()) {
+    <button ar-button type="button" icon="plus" (click)="openNew()">Add a site</button>
+  }
+</ar-topbar>
+
+<div class="st ar-scroll">
+  @if (error(); as e) {
+    <ar-banner tone="bad">{{ e }}</ar-banner>
+  }
+
+  @if (canManage() && proposals().length) {
+    <section class="st__card" aria-label="Sites found on machines">
+      <header class="st__head">
+        <h2 class="st__h">Sites found on your machines</h2>
+        <span class="st__muted"
+          >These come from the free-text site names. Tick the ones that are right: similar names are
+          never merged for you.</span
+        >
+      </header>
+      <table class="st__table">
+        <thead>
+          <tr>
+            <th>
+              <input
+                type="checkbox"
+                aria-label="Select all"
+                [checked]="picked().size === proposals().length"
+                (change)="pickAll($any($event.target).checked)"
+              />
+            </th>
+            <th>Site</th>
+            <th>Customer</th>
+            <th class="st__num">Machines</th>
+            <th>Written as</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (p of proposals(); track p.key) {
+            <tr>
+              <td>
+                <input
+                  type="checkbox"
+                  [attr.aria-label]="'Create ' + p.name"
+                  [checked]="picked().has(p.key)"
+                  (change)="toggle(p.key, $any($event.target).checked)"
+                />
+              </td>
+              <td translate="no">{{ p.name }}{{ p.city ? ', ' + p.city : '' }}</td>
+              <td translate="no">{{ p.accountName || '—' }}</td>
+              <td class="st__num">{{ p.machineCount }}</td>
+              <td class="st__muted" translate="no">{{ p.spellings.join(' · ') }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+      <div class="st__btns">
+        <button
+          ar-button
+          type="button"
+          [disabled]="busy() || !picked().size"
+          (click)="applyBackfill()"
+        >
+          Create {{ picked().size }} site{{ picked().size === 1 ? '' : 's' }} and place the machines
+        </button>
+      </div>
+    </section>
+  }
+
+  @if (formOpen()) {
+    <form class="st__card st__form" (submit)="$event.preventDefault(); save()" aria-label="Site">
+      <label class="ar-field">
+        <span class="ar-field__label">Name</span>
+        <input
+          class="ar-field__input"
+          maxlength="128"
+          placeholder="e.g. Pune plant"
+          [value]="form().name"
+          (input)="patch({ name: $any($event.target).value })"
+        />
+      </label>
+      <label class="ar-field">
+        <span class="ar-field__label">City</span>
+        <input
+          class="ar-field__input"
+          maxlength="64"
+          [value]="form().city"
+          (input)="patch({ city: $any($event.target).value })"
+        />
+      </label>
+      <label class="ar-field">
+        <span class="ar-field__label">Customer</span>
+        <select class="ar-field__input" (change)="patch({ accountId: $any($event.target).value })">
+          <option value="" [selected]="!form().accountId">Not set</option>
+          @for (a of accounts(); track a.id) {
+            <option [value]="a.id" [selected]="form().accountId === a.id" translate="no">
+              {{ a.name }}
+            </option>
+          }
+        </select>
+      </label>
+      <label class="ar-field st__wide">
+        <span class="ar-field__label">Address</span>
+        <input
+          class="ar-field__input"
+          maxlength="512"
+          [value]="form().address"
+          (input)="patch({ address: $any($event.target).value })"
+        />
+      </label>
+      <div class="st__btns st__wide">
+        <button ar-button type="submit" [disabled]="busy()">Save</button>
+        <button ar-button type="button" variant="ghost" (click)="formOpen.set(false)">
+          Cancel
+        </button>
+      </div>
+    </form>
+  }
+
+  <div class="st__bar">
+    <input
+      class="ar-field__input st__search"
+      type="search"
+      placeholder="Search sites"
+      aria-label="Search sites"
+      [value]="filter()"
+      (change)="search($any($event.target).value)"
+    />
+  </div>
+
+  @if (loading()) {
+    <ar-state [loading]="true" />
+  } @else if (!sites().length) {
+    <p class="st__muted st__empty">
+      No sites yet. Add the first plant, or confirm the sites found on your machines above.
+    </p>
+  } @else {
+    <table class="st__table" aria-label="Plant sites">
+      <thead>
+        <tr>
+          <th>Site</th>
+          <th>Customer</th>
+          <th class="st__num">Nodes</th>
+          <th class="st__num">Machines</th>
+          <th>Health</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (s of sites(); track s.id) {
+          <tr>
+            <td translate="no">
+              <a [routerLink]="['/installed-base/sites', s.id]">{{ s.name }}</a>
+              @if (s.city) {
+                <span class="st__muted"> · {{ s.city }}</span>
+              }
+            </td>
+            <td translate="no">{{ s.accountName || '—' }}</td>
+            <td class="st__num">{{ s.nodeCount }}</td>
+            <td class="st__num">{{ s.machineCount }}</td>
+            <td>
+              @if (s.averageHealth !== null) {
+                <ar-chip [tone]="s.atRiskMachines ? 'bad' : s.averageHealth >= 80 ? 'good' : 'warn'"
+                  >{{ s.averageHealth }} average</ar-chip
+                >
+                @if (s.atRiskMachines) {
+                  <span class="st__muted"> {{ s.atRiskMachines }} at risk</span>
+                }
+              } @else {
+                <span class="st__muted">Not scored yet</span>
+              }
+            </td>
+            <td class="st__btns">
+              <a class="st__btn" [routerLink]="['/installed-base/sites', s.id]">Open</a>
+              @if (canManage()) {
+                <button type="button" class="st__btn" (click)="openEdit(s)">Edit</button>
+                <button type="button" class="st__btn" (click)="remove(s)">Delete</button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  }
+</div>

@@ -1,4 +1,6 @@
+import { AssetHealthBand } from '@autoreach/api/pipeline/asset-health-band.enum';
 import type {
+  PublicMachineTwinDto,
   PublicReorderPartDto,
   StockBand,
 } from '@autoreach/api/reorder/reorder-public.service';
@@ -132,4 +134,73 @@ export function writeSession(key: string, value: string | null): void {
   } catch {
     // Private windows can refuse storage; the page still works.
   }
+}
+
+// ---- the machine's twin, as a customer reads it ----------------------------------------------------------------------------
+
+export interface TwinLine {
+  label: string;
+  /** Marks a line that needs the customer's eye (an ended AMC, an overdue service). */
+  attention: boolean;
+}
+
+export interface TwinView {
+  status: { label: string; tone: 'good' | 'warn' | 'bad' } | null;
+  lines: TwinLine[];
+}
+
+function dayOf(iso: string): string {
+  return new Date(iso).toLocaleDateString('en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
+/** A date line: "<what> <date>", flagged when the date has passed. */
+function dated(
+  iso: string | null | undefined,
+  now: Date,
+  future: string,
+  past: string,
+): TwinLine | null {
+  if (!iso || Number.isNaN(new Date(iso).getTime())) return null;
+  const passed = new Date(iso).getTime() < now.getTime();
+  return { label: `${passed ? past : future} ${dayOf(iso)}`, attention: passed };
+}
+
+/**
+ * The twin in the customer's words: how the machine is doing, then its cover and service dates and any open tickets. Nothing about
+ * how the band is worked out. A machine with nothing to say gives no lines at all.
+ */
+export function twinView(
+  twin: PublicMachineTwinDto | null | undefined,
+  now: Date = new Date(),
+): TwinView | null {
+  if (!twin) return null;
+
+  const status =
+    twin.band === AssetHealthBand.Good
+      ? { label: 'In good shape', tone: 'good' as const }
+      : twin.band === AssetHealthBand.Watch
+        ? { label: 'Worth a check', tone: 'warn' as const }
+        : twin.band === AssetHealthBand.AtRisk
+          ? { label: 'Needs attention', tone: 'bad' as const }
+          : null;
+
+  const lines: TwinLine[] = [];
+  const amc = dated(twin.amcEndsOn, now, 'AMC until', 'AMC ended');
+  lines.push(amc ?? { label: 'No AMC on record', attention: false });
+  const warranty = dated(twin.warrantyEndsOn, now, 'Warranty until', 'Warranty ended');
+  if (warranty) lines.push(warranty);
+  const service = dated(twin.nextServiceOn, now, 'Next service due', 'Service was due');
+  if (service) lines.push(service);
+  const last = dated(twin.lastServicedOn, now, 'Last serviced', 'Last serviced');
+  if (last) lines.push({ ...last, attention: false });
+
+  const open = twin.openTickets ?? 0;
+  if (open > 0)
+    lines.push({ label: `${open} open ticket${open === 1 ? '' : 's'} with us`, attention: false });
+
+  return { status, lines };
 }

@@ -27,6 +27,7 @@ export enum PlanFeature {
   Partners = 24,
   OemPricing = 25,
   ProjectBilling = 26,
+  AssetTwinPortal = 27,
 }
 
 export const planFeatureOptions = mapEnumToOptions(PlanFeature);

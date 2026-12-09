@@ -6,6 +6,7 @@ import { firstValueFrom } from 'rxjs';
 import {
   PublicReorderLinkDto,
   PublicReorderPartDto,
+  PublicReorderMachineDto,
   PublicReorderPortalDto,
   PublicReorderSubmittedDto,
   ReorderPublicService,
@@ -20,6 +21,7 @@ import {
   sessionKeyFor,
   stockText,
   totals,
+  twinView,
   writeSession,
 } from './reorder-logic';
 import { deliveryLabel } from '@autoreach/platform';
@@ -189,6 +191,20 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
                 </h2>
                 @if (m.site) {
                   <p class="rp__soft rp__site">{{ m.site }}</p>
+                }
+                @if (twinOf(m); as t) {
+                  <div class="rp__twin" aria-label="Machine status">
+                    @if (t.status; as st) {
+                      <span class="rp__twin-status rp__twin-status--{{ st.tone }}">{{
+                        st.label
+                      }}</span>
+                    }
+                    <ul class="rp__twin-list">
+                      @for (line of t.lines; track $index) {
+                        <li [class.rp__twin-attn]="line.attention">{{ line.label }}</li>
+                      }
+                    </ul>
+                  </div>
                 }
                 @for (part of m.parts; track part.partNumber) {
                   <ng-container
@@ -537,6 +553,41 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
     .rp__small {
       font-size: var(--ar-fs-sm);
     }
+    .rp__twin {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 12px;
+    }
+    .rp__twin-status {
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid currentColor;
+      font-size: var(--ar-fs-xs);
+      font-weight: 600;
+    }
+    .rp__twin-status--good {
+      color: var(--rp-good);
+    }
+    .rp__twin-status--warn {
+      color: var(--rp-warn);
+    }
+    .rp__twin-status--bad {
+      color: var(--rp-bad);
+    }
+    .rp__twin-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2px 14px;
+      font-size: var(--ar-fs-sm);
+    }
+    .rp__twin-attn {
+      color: var(--rp-bad);
+      font-weight: 600;
+    }
     .rp__site {
       margin-top: -6px;
       font-size: var(--ar-fs-sm);
@@ -745,6 +796,10 @@ export class ArReorderPage {
   private readonly sessionKey = sessionKeyFor(this.token);
 
   protected readonly step = signal<Step>('loading');
+  /** The machine's twin in the customer's words; null when the workspace does not show it. */
+  protected twinOf(m: PublicReorderMachineDto) {
+    return twinView(m.twin);
+  }
   protected readonly link = signal<PublicReorderLinkDto | null>(null);
   protected readonly portal = signal<PublicReorderPortalDto | null>(null);
   protected readonly problem = signal<string | null>(null);

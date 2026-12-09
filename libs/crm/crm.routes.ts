@@ -214,6 +214,16 @@ export const crmRoutes: Routes = [
       import('./pipeline/obsolescence/lifecycle-page').then((m) => m.ArLifecyclePage),
   },
   {
+    path: 'installed-base/sites',
+    title: 'Plant sites · MNI Assist',
+    loadComponent: () => import('./pipeline/sites/sites-page').then((m) => m.ArSitesPage),
+  },
+  {
+    path: 'installed-base/sites/:id',
+    title: 'Site · MNI Assist',
+    loadComponent: () => import('./pipeline/sites/site-page').then((m) => m.ArSitePage),
+  },
+  {
     path: 'installed-base/:id',
     title: 'Machine · MNI Assist',
     loadComponent: () => import('./pipeline/machine/machine-page').then((m) => m.ArMachinePage),

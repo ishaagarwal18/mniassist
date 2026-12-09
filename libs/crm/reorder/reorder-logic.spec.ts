@@ -1,3 +1,4 @@
+import { AssetHealthBand } from '@autoreach/api/pipeline/asset-health-band.enum';
 import type { PublicReorderPartDto } from '@autoreach/api/reorder/reorder-public.service';
 import {
   dueLabel,
@@ -7,6 +8,7 @@ import {
   rupees,
   stockText,
   totals,
+  twinView,
 } from './reorder-logic';
 
 const part = (price: number, gst = 1800): PublicReorderPartDto => ({
@@ -84,5 +86,62 @@ describe('re-order logic', () => {
     expect(parseDays(' ')).toBeNull();
     expect(parseDays('400')).toBeUndefined();
     expect(parseDays('2.5')).toBeUndefined();
+  });
+});
+
+describe('machine twin in the portal', () => {
+  const now = new Date('2026-12-09T10:00:00Z');
+
+  it('shows nothing for a workspace without the add-on', () => {
+    expect(twinView(null, now)).toBeNull();
+    expect(twinView(undefined, now)).toBeNull();
+  });
+
+  it('says how the machine is doing in plain words, and nothing when it is not scored', () => {
+    expect(twinView({ band: AssetHealthBand.Good }, now)?.status).toEqual({
+      label: 'In good shape',
+      tone: 'good',
+    });
+    expect(twinView({ band: AssetHealthBand.Watch }, now)?.status).toEqual({
+      label: 'Worth a check',
+      tone: 'warn',
+    });
+    expect(twinView({ band: AssetHealthBand.AtRisk }, now)?.status).toEqual({
+      label: 'Needs attention',
+      tone: 'bad',
+    });
+    expect(twinView({ band: null }, now)?.status).toBeNull();
+  });
+
+  it('lists cover and service dates, flagging an ended AMC and an overdue service', () => {
+    const view = twinView(
+      {
+        band: AssetHealthBand.Watch,
+        amcEndsOn: '2026-11-30T00:00:00Z',
+        warrantyEndsOn: '2027-06-01T00:00:00Z',
+        nextServiceOn: '2026-12-01T00:00:00Z',
+        lastServicedOn: '2026-09-01T00:00:00Z',
+        openTickets: 2,
+      },
+      now,
+    )!;
+    expect(view.lines.map((l) => l.label)).toEqual([
+      expect.stringContaining('AMC ended'),
+      expect.stringContaining('Warranty until'),
+      expect.stringContaining('Service was due'),
+      expect.stringContaining('Last serviced'),
+      '2 open tickets with us',
+    ]);
+    expect(view.lines.map((l) => l.attention)).toEqual([true, false, true, false, false]);
+  });
+
+  it('says so when there is no AMC, and counts one open ticket in the singular', () => {
+    const view = twinView({ openTickets: 1 }, now)!;
+    expect(view.lines.map((l) => l.label)).toEqual(['No AMC on record', '1 open ticket with us']);
+  });
+
+  it('never carries a score or what took points off', () => {
+    const view = twinView({ band: AssetHealthBand.AtRisk, openTickets: 0 }, now)!;
+    expect(JSON.stringify(view)).not.toMatch(/score|deduct|points|weight/i);
   });
 });

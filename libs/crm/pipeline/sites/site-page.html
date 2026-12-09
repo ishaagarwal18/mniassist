@@ -1,0 +1,256 @@
+<ar-topbar
+  [title]="tree()?.name || 'Site'"
+  [subtitle]="
+    tree()
+      ? (tree()!.city ? tree()!.city + ' · ' : '') +
+        tree()!.machineCount +
+        ' machine' +
+        (tree()!.machineCount === 1 ? '' : 's')
+      : ''
+  "
+  help="The plant as a tree: areas hold lines, lines hold cells, cells hold panels. Pick a node to see its machines, add machines to it, or move the node. Machines placed here keep all their other records."
+>
+  <button
+    ar-button
+    type="button"
+    variant="ghost"
+    icon="download"
+    [disabled]="busy() || !tree()"
+    (click)="sharePdf()"
+  >
+    Share as PDF
+  </button>
+  <a ar-button variant="ghost" routerLink="/installed-base/sites">All sites</a>
+</ar-topbar>
+
+<div class="sp ar-scroll">
+  @if (error(); as e) {
+    <ar-banner tone="bad">{{ e }}</ar-banner>
+  }
+
+  @if (loading() && !tree()) {
+    <ar-state [loading]="true" />
+  } @else if (tree()) {
+    @if (summary(); as s) {
+      <section class="sp__stats" aria-label="Site health">
+        <div class="sp__stat">
+          <span class="sp__stat-label">Average health</span>
+          <strong>{{ s.averageHealth ?? '—' }}</strong>
+          <span class="sp__muted">{{ s.scored }} of {{ s.machines }} scored</span>
+        </div>
+        <div class="sp__stat">
+          <span class="sp__stat-label">Good · Watch · At risk</span>
+          <strong>{{ s.good }} · {{ s.watch }} · {{ s.atRisk }}</strong>
+        </div>
+        <div class="sp__stat">
+          <span class="sp__stat-label">Parts out of support</span>
+          <strong>{{ s.atRiskParts }}</strong>
+          <span class="sp__muted">{{ migrationValue() }} to migrate</span>
+        </div>
+        <div class="sp__stat">
+          <span class="sp__stat-label">Under AMC</span>
+          <strong>{{ s.amcCoverPercent }}%</strong>
+          <span class="sp__muted">{{ s.amcCovered }} of {{ s.machines }}</span>
+        </div>
+      </section>
+    }
+
+    <div class="sp__cols">
+      <section class="sp__card" aria-label="Plant tree">
+        <header class="sp__head">
+          <h2 class="sp__h">Plant tree</h2>
+          @if (canManage()) {
+            <button type="button" class="sp__btn" (click)="add(false)">Add at the top</button>
+          }
+        </header>
+        <ul class="sp__tree">
+          <li>
+            <button
+              type="button"
+              class="sp__row"
+              [class.sp__row--on]="selected().kind === 'loose'"
+              (click)="selectLoose()"
+            >
+              <span class="sp__muted">Not in any area</span>
+              <span class="sp__count">{{ looseCount() }}</span>
+            </button>
+          </li>
+          @for (r of rows(); track r.node.id) {
+            <li [style.padding-left.px]="r.depth * 18">
+              <button
+                type="button"
+                class="sp__row"
+                [class.sp__row--on]="isSelected(r.node.id)"
+                (click)="selectNode(r.node.id)"
+              >
+                <span translate="no">{{ r.node.name }}</span>
+                <span class="sp__kind">{{ kindText(r.node.kind) }}</span>
+                <span class="sp__count">{{ totalUnder(r.node.id) }}</span>
+              </button>
+            </li>
+          }
+        </ul>
+        @if (!rows().length) {
+          <p class="sp__muted">No areas yet. Add the first area, for example "Press shop".</p>
+        }
+      </section>
+
+      <section class="sp__card" aria-label="Machines">
+        <header class="sp__head">
+          <h2 class="sp__h" translate="no">{{ selectedTitle() }}</h2>
+        </header>
+
+        @if (canManage()) {
+          <div class="sp__btns">
+            @if (selectedNode()) {
+              <button type="button" class="sp__btn" (click)="add(true)">Add under this</button>
+              <button type="button" class="sp__btn" (click)="startRename()">Rename</button>
+              <button type="button" class="sp__btn" (click)="moveBy(-1)" [disabled]="busy()">
+                Move up
+              </button>
+              <button type="button" class="sp__btn" (click)="moveBy(1)" [disabled]="busy()">
+                Move down
+              </button>
+              <label class="sp__inline">
+                <span class="sp__muted">Move under</span>
+                <select
+                  class="ar-field__input sp__select"
+                  aria-label="Move under"
+                  (change)="moveUnder($any($event.target).value); $any($event.target).value = ''"
+                >
+                  <option value="">Choose…</option>
+                  <option value="top">Top of the site</option>
+                  @for (t of moveTargets(); track t.id) {
+                    <option [value]="t.id" translate="no">{{ t.label }}</option>
+                  }
+                </select>
+              </label>
+              <button type="button" class="sp__btn" (click)="removeNode()">Delete</button>
+            }
+          </div>
+        }
+
+        @if (nodeForm(); as f) {
+          <form
+            class="sp__form"
+            (submit)="$event.preventDefault(); saveNode(addUnderSelected())"
+            aria-label="Node"
+          >
+            <label class="ar-field">
+              <span class="ar-field__label">Name</span>
+              <input
+                class="ar-field__input"
+                maxlength="128"
+                [value]="f.name"
+                (input)="patchForm({ name: $any($event.target).value })"
+              />
+            </label>
+            <label class="ar-field">
+              <span class="ar-field__label">Kind</span>
+              <select
+                class="ar-field__input"
+                (change)="patchForm({ kind: +$any($event.target).value })"
+              >
+                @for (k of kinds; track k) {
+                  <option [value]="k" [selected]="f.kind === k">{{ kindText(k) }}</option>
+                }
+              </select>
+            </label>
+            <div class="sp__btns">
+              <button ar-button type="submit" [disabled]="busy()">Save</button>
+              <button ar-button type="button" variant="ghost" (click)="nodeForm.set(null)">
+                Cancel
+              </button>
+            </div>
+          </form>
+        }
+
+        @if (!shownMachines().length) {
+          <p class="sp__muted">No machines here yet.</p>
+        } @else {
+          <table class="sp__table" aria-label="Machines in this place">
+            <thead>
+              <tr>
+                <th>Machine</th>
+                <th>Make · model</th>
+                <th>Serial</th>
+                <th>Health</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (m of shownMachines(); track m.id) {
+                <tr>
+                  <td translate="no">
+                    <a [routerLink]="['/installed-base', m.id]">{{ m.description }}</a>
+                    @if (m.isRetired) {
+                      <span class="sp__muted"> · retired</span>
+                    }
+                  </td>
+                  <td translate="no">{{ m.makeModel || '—' }}</td>
+                  <td class="ar-mono" translate="no">{{ m.serialNumber || '—' }}</td>
+                  <td>
+                    @if (scoreOf(m.id); as h) {
+                      @if (h.score !== null) {
+                        <ar-chip [tone]="bandTone(h.band)"
+                          >{{ h.score }} · {{ bandLabel(h.band) }}</ar-chip
+                        >
+                      } @else {
+                        <span class="sp__muted">Not scored</span>
+                      }
+                    }
+                  </td>
+                  <td class="sp__btns">
+                    @if (canManage()) {
+                      <select
+                        class="ar-field__input sp__select"
+                        [attr.aria-label]="'Move ' + m.description"
+                        (change)="
+                          placeMachine(m.id, $any($event.target).value || null);
+                          $any($event.target).value = ''
+                        "
+                      >
+                        <option value="">Move to…</option>
+                        @for (r of rows(); track r.node.id) {
+                          <option [value]="r.node.id" translate="no">
+                            {{ '— '.repeat(r.depth) + r.node.name }}
+                          </option>
+                        }
+                      </select>
+                      <button type="button" class="sp__btn" (click)="removeMachine(m.id)">
+                        Take out
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+
+        @if (canManage()) {
+          <div class="sp__find">
+            <label class="ar-field">
+              <span class="ar-field__label">Add a machine here</span>
+              <input
+                class="ar-field__input"
+                type="search"
+                placeholder="Search by name or serial number"
+                [value]="finding()"
+                (input)="findMachines($any($event.target).value)"
+              />
+            </label>
+            @for (a of found(); track a.id) {
+              <div class="sp__found">
+                <span translate="no"
+                  >{{ a.description }} · {{ a.serialNumber || 'no serial' }}</span
+                >
+                <button type="button" class="sp__btn" (click)="addFound(a)">Place here</button>
+              </div>
+            }
+          </div>
+        }
+      </section>
+    </div>
+  }
+</div>

@@ -1,0 +1,98 @@
+<section class="mt" aria-label="Timeline">
+  <header class="mt__head">
+    <div class="mt__filters" role="group" aria-label="Show">
+      @for (g of groups(); track g.id) {
+        <button
+          type="button"
+          class="mt__pill"
+          [class.mt__pill--on]="group() === g.id"
+          [attr.aria-pressed]="group() === g.id"
+          (click)="group.set(g.id)"
+        >
+          {{ g.label }}
+        </button>
+      }
+    </div>
+    @if (canLog()) {
+      <button ar-button type="button" icon="plus" (click)="openForm()">Log a change</button>
+    }
+  </header>
+
+  @if (error(); as e) {
+    <ar-banner tone="bad">{{ e }}</ar-banner>
+  }
+
+  @if (formOpen()) {
+    <form class="mt__form" (submit)="$event.preventDefault(); save()" aria-label="Log a change">
+      <label class="ar-field">
+        <span class="ar-field__label">What kind of change</span>
+        <select class="ar-field__input" (change)="kind.set(+$any($event.target).value)">
+          @for (k of typedKinds; track k) {
+            <option [value]="k" [selected]="kind() === k">{{ kindLabel(k) }}</option>
+          }
+        </select>
+      </label>
+      <label class="ar-field">
+        <span class="ar-field__label">When (empty is now)</span>
+        <input
+          class="ar-field__input"
+          type="date"
+          [max]="today"
+          [value]="date()"
+          (change)="date.set($any($event.target).value)"
+        />
+      </label>
+      <label class="ar-field mt__wide">
+        <span class="ar-field__label">What changed</span>
+        <textarea
+          class="ar-field__input"
+          rows="2"
+          maxlength="512"
+          placeholder="e.g. Replaced the drive with ACS580, firmware 3.2"
+          [value]="summary()"
+          (input)="summary.set($any($event.target).value)"
+        ></textarea>
+      </label>
+      <div class="mt__btns mt__wide">
+        <button ar-button type="submit" [disabled]="busy()">Save</button>
+        <button ar-button type="button" variant="ghost" (click)="formOpen.set(false)">
+          Cancel
+        </button>
+      </div>
+    </form>
+  }
+
+  @if (loading()) {
+    <ar-state [loading]="true" />
+  } @else if (!days().length) {
+    <p class="mt__muted">
+      Nothing on the timeline yet. Tickets, visits, part changes, AMC renewals and sticker scans
+      appear here as they happen.
+    </p>
+  } @else {
+    @for (d of days(); track d.day) {
+      <h3 class="mt__day">{{ d.day + 'T12:00:00' | date: 'EEEE, d MMM y' }}</h3>
+      <ul class="mt__list">
+        @for (e of d.events; track e.id) {
+          <li class="mt__item">
+            <span class="mt__time">{{ e.atUtc | date: 'h:mm a' }}</span>
+            <div class="mt__body">
+              <span class="mt__kind">
+                <ar-chip [tone]="e.typed ? 'teal' : 'neutral'">{{ kindLabel(e.kind) }}</ar-chip>
+              </span>
+              <span class="mt__summary" translate="no">{{ e.summary }}</span>
+              @if (e.userName) {
+                <span class="mt__muted" translate="no">by {{ e.userName }}</span>
+              }
+            </div>
+          </li>
+        }
+      </ul>
+    }
+    @if (canLoadMore()) {
+      <div class="mt__btns">
+        <button ar-button type="button" variant="ghost" (click)="load(true)">Show older</button>
+      </div>
+    }
+  }
+</section>

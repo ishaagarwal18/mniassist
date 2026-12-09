@@ -1,0 +1,96 @@
+@use 'breakpoints' as bp;
+:host {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+}
+.st {
+  flex: 1;
+  min-height: 0;
+  padding: 16px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.st__card {
+  background: var(--ar-white);
+  border: 1px solid var(--ar-line-200);
+  border-radius: var(--ar-radius-card);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.st__form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 14px;
+  @include bp.tablet {
+    grid-template-columns: 1fr;
+  }
+}
+.st__wide {
+  grid-column: 1 / -1;
+}
+.st__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+.st__h {
+  margin: 0;
+  font: 600 var(--ar-fs-md) var(--ar-font-sans);
+  color: var(--ar-ink-900);
+}
+.st__bar {
+  display: flex;
+  gap: 10px;
+}
+.st__search {
+  min-width: 280px;
+}
+.st__muted {
+  color: var(--ar-ink-400);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
+}
+.st__empty {
+  max-width: 620px;
+}
+.st__table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
+}
+.st__table th {
+  text-align: left;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--ar-line-200);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
+  color: var(--ar-ink-400);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.st__table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--ar-line-100);
+  color: var(--ar-ink-800);
+}
+.st__num {
+  text-align: right;
+}
+.st__btns {
+  display: flex;
+  gap: 4px;
+}
+.st__btn {
+  background: var(--ar-white);
+  border: 1px solid var(--ar-line-300);
+  border-radius: var(--ar-radius-control);
+  padding: 3px 9px;
+  cursor: pointer;
+  text-decoration: none;
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
+  color: var(--ar-ink-700);
+}

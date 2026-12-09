@@ -55,6 +55,7 @@ export class ArInstalledBase {
   );
 
   protected readonly canQr = grantedPolicy('AutoReach.InstalledBase.Qr', this.permissions);
+  protected readonly canTwin = grantedPolicy('AutoReach.InstalledBase.Twin', this.permissions);
   private readonly qrApi = inject(MachineQrService);
 
   protected readonly assets = this.store.assets;

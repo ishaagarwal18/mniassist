@@ -1,0 +1,151 @@
+<section class="md" aria-label="Documents">
+  <header class="md__head">
+    <p class="md__muted">
+      Manuals, drawings, PLC program backups and photos for this machine. A file with the same name
+      becomes the next version; the old ones stay.
+    </p>
+    @if (canManage()) {
+      <button ar-button type="button" icon="upload" (click)="openForm()">Add a document</button>
+    }
+  </header>
+
+  @if (error(); as e) {
+    <ar-banner tone="bad">{{ e }}</ar-banner>
+  }
+
+  @if (formOpen()) {
+    <form class="md__form" (submit)="$event.preventDefault(); upload()" aria-label="Add a document">
+      <label class="ar-field md__wide">
+        <span class="ar-field__label">File (up to 50 MB)</span>
+        <input class="ar-field__input" type="file" (change)="pick($event)" />
+        @if (file(); as f) {
+          <span class="md__muted" translate="no">{{ f.name }} · {{ formatSize(f.size) }}</span>
+        }
+      </label>
+      @if (fileError(); as problem) {
+        <ar-banner tone="warn" class="md__wide">{{ problem }}</ar-banner>
+      }
+      <label class="ar-field">
+        <span class="ar-field__label">Kind</span>
+        <select class="ar-field__input" (change)="kind.set(+$any($event.target).value)">
+          @for (k of kinds; track k) {
+            <option [value]="k" [selected]="kind() === k">{{ kindLabel(k) }}</option>
+          }
+        </select>
+      </label>
+      <label class="ar-field">
+        <span class="ar-field__label">Name (empty keeps the file's name)</span>
+        <input
+          class="ar-field__input"
+          maxlength="256"
+          [value]="name()"
+          (input)="name.set($any($event.target).value)"
+        />
+      </label>
+      <label class="ar-field md__wide">
+        <span class="ar-field__label">What changed (optional)</span>
+        <input
+          class="ar-field__input"
+          maxlength="512"
+          placeholder="e.g. Added the new recipe"
+          [value]="note()"
+          (input)="note.set($any($event.target).value)"
+        />
+      </label>
+      <div class="md__btns md__wide">
+        <button ar-button type="submit" [disabled]="busy() || !file() || !!fileError()">
+          Upload
+        </button>
+        <button ar-button type="button" variant="ghost" (click)="formOpen.set(false)">
+          Cancel
+        </button>
+      </div>
+    </form>
+  }
+
+  @if (loading()) {
+    <ar-state [loading]="true" />
+  } @else if (!groups().length) {
+    <p class="md__muted">No documents yet.</p>
+  } @else {
+    <table class="md__table" aria-label="Documents">
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Kind</th>
+          <th>Version</th>
+          <th class="md__num">Size</th>
+          <th>Added</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (g of groups(); track keyOf(g)) {
+          <tr>
+            <td translate="no">
+              {{ g.name }}
+              @if (g.latest.note) {
+                <div class="md__muted">{{ g.latest.note }}</div>
+              }
+            </td>
+            <td>
+              <ar-chip tone="neutral">{{ kindLabel(g.kind) }}</ar-chip>
+            </td>
+            <td>
+              v{{ g.latest.version }}
+              @if (g.older.length) {
+                <button type="button" class="md__link" (click)="toggle(keyOf(g))">
+                  {{ expanded().has(keyOf(g)) ? 'Hide' : g.older.length + ' earlier' }}
+                </button>
+              }
+            </td>
+            <td class="md__num">{{ formatSize(g.latest.sizeBytes) }}</td>
+            <td>
+              {{ g.latest.uploadedAtUtc | date: 'd MMM y' }}
+              @if (g.latest.uploadedByName) {
+                <span class="md__muted" translate="no"> · {{ g.latest.uploadedByName }}</span>
+              }
+            </td>
+            <td class="md__btns">
+              <button
+                type="button"
+                class="md__btn"
+                [disabled]="busy()"
+                (click)="download(g.latest)"
+              >
+                Download
+              </button>
+              @if (canManage()) {
+                <button type="button" class="md__btn" (click)="remove(g.latest)">Remove</button>
+              }
+            </td>
+          </tr>
+          @if (expanded().has(keyOf(g))) {
+            @for (o of g.older; track o.id) {
+              <tr class="md__old">
+                <td class="md__muted" translate="no">
+                  {{ o.name }}
+                  @if (o.note) {
+                    · {{ o.note }}
+                  }
+                </td>
+                <td></td>
+                <td>v{{ o.version }}</td>
+                <td class="md__num">{{ formatSize(o.sizeBytes) }}</td>
+                <td>{{ o.uploadedAtUtc | date: 'd MMM y' }}</td>
+                <td class="md__btns">
+                  <button type="button" class="md__btn" [disabled]="busy()" (click)="download(o)">
+                    Download
+                  </button>
+                  @if (canManage()) {
+                    <button type="button" class="md__btn" (click)="remove(o)">Remove</button>
+                  }
+                </td>
+              </tr>
+            }
+          }
+        }
+      </tbody>
+    </table>
+  }
+</section>

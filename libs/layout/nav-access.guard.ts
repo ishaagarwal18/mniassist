@@ -61,6 +61,7 @@ const ACTION_PERMISSIONS: Readonly<Record<string, string>> = {
   '/platform/status/new': 'AutoReach.Administration.ManageTenants',
   '/platform/status/:id/edit': 'AutoReach.Administration.ManageTenants',
   '/installed-base/new': 'AutoReach.InstalledBase.Create',
+  '/field/machine/:id': 'AutoReach.InstalledBase.Twin',
   '/projects/new': 'AutoReach.Projects.Create',
   '/projects/:id/edit': 'AutoReach.Projects.Update',
   '/documents/new': 'AutoReach.Library.Create',

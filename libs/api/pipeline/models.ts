@@ -1,3 +1,11 @@
+import type { IRemoteStreamContent } from '../volo/abp/content/models';
+import type { AssetDocumentKind } from './asset-document-kind.enum';
+import type { MachineCriticality } from './installed-component.service';
+import type { AssetActionKind } from './asset-action-kind.enum';
+import type { AssetHealthSignal } from './asset-health-signal.enum';
+import type { AssetHealthBand } from './asset-health-band.enum';
+import type { AssetNodeKind } from './asset-node-kind.enum';
+import type { AssetEventKind } from './asset-event-kind.enum';
 import type { SalesPeriodKind } from './sales-period-kind.enum';
 import type { ForecastChanceBasis } from './forecast-chance-basis.enum';
 import type { ForecastValueSource } from './forecast-value-source.enum';
@@ -5,7 +13,12 @@ import type { LeadRotationMode } from './lead-rotation-mode.enum';
 import type { DealScoreBand } from './deal-score-band.enum';
 import type { LeadSource } from './lead-source.enum';
 import type { EnquiryStage } from './enquiry-stage.enum';
-import type { EntityDto, FullAuditedEntityDto, PagedAndSortedResultRequestDto } from '@abp/ng.core';
+import type {
+  EntityDto,
+  FullAuditedEntityDto,
+  PagedAndSortedResultRequestDto,
+  PagedResultRequestDto,
+} from '@abp/ng.core';
 import type { EnquiryEventKind } from './enquiry-event-kind.enum';
 import type { QuotationState } from './quotation-state.enum';
 import type { QuotePriceSource } from './quote-price-source.enum';
@@ -555,4 +568,243 @@ export interface AmcImportResultDto {
   updated: number;
   unchanged: number;
   problems: AmcImportProblemDto[];
+}
+
+export interface ApplySiteBackfillInput {
+  keys?: string[];
+}
+
+export interface AssetNodeDto {
+  id?: string;
+  siteId?: string;
+  parentId?: string | null;
+  name?: string;
+  kind?: AssetNodeKind;
+  sortOrder?: number;
+  machineCount?: number;
+}
+
+export interface AssetSiteDto {
+  id?: string;
+  accountId?: string | null;
+  accountName?: string | null;
+  name?: string;
+  city?: string | null;
+  address?: string | null;
+  geoLat?: number | null;
+  geoLng?: number | null;
+  nodeCount?: number;
+  machineCount?: number;
+  averageHealth?: number | null;
+  atRiskMachines?: number;
+}
+
+export interface AssetSiteMachineDto {
+  id?: string;
+  nodeId?: string | null;
+  description?: string;
+  serialNumber?: string | null;
+  make?: string | null;
+  model?: string | null;
+  isRetired?: boolean;
+}
+
+export interface AssetSiteTreeDto {
+  site?: AssetSiteDto;
+  nodes?: AssetNodeDto[];
+  machines?: AssetSiteMachineDto[];
+}
+
+export interface CreateAssetNodeDto {
+  siteId?: string;
+  parentId?: string | null;
+  name: string;
+  kind?: AssetNodeKind;
+}
+
+export interface CreateUpdateAssetSiteDto {
+  accountId?: string | null;
+  name: string;
+  city?: string | null;
+  address?: string | null;
+  geoLat?: number | null;
+  geoLng?: number | null;
+}
+
+export interface GetAssetSiteListInput extends PagedResultRequestDto {
+  filter?: string | null;
+  accountId?: string | null;
+}
+
+export interface MoveAssetNodeInput {
+  parentId?: string | null;
+  position?: number | null;
+}
+
+export interface PlaceAssetInput {
+  assetId?: string;
+  siteId?: string | null;
+  nodeId?: string | null;
+}
+
+export interface SiteBackfillProposalDto {
+  key?: string;
+  accountId?: string | null;
+  accountName?: string | null;
+  name?: string;
+  city?: string | null;
+  machineCount?: number;
+  spellings?: string[];
+}
+
+export interface SiteBackfillResultDto {
+  sitesCreated?: number;
+  machinesPlaced?: number;
+}
+
+export interface UpdateAssetNodeDto {
+  name: string;
+  kind?: AssetNodeKind;
+}
+
+export interface AssetEventDto {
+  id?: string;
+  assetId?: string;
+  componentId?: string | null;
+  kind?: AssetEventKind;
+  occurredAtUtc?: string;
+  summary?: string;
+  sourceType?: string | null;
+  sourceId?: string | null;
+  userId?: string | null;
+  userName?: string | null;
+}
+
+export interface GetAssetTimelineInput extends PagedResultRequestDto {
+  assetId: string;
+  kind?: AssetEventKind | null;
+}
+
+export interface LogAssetChangeInput {
+  assetId: string;
+  kind?: AssetEventKind;
+  summary: string;
+  componentId?: string | null;
+  occurredAtUtc?: string | null;
+}
+
+export interface GetAssetTwinInput {
+  assetId: string;
+}
+
+export interface AssetTwinOverviewDto {
+  assetId?: string;
+  description?: string;
+  criticality?: MachineCriticality;
+  score?: number | null;
+  band?: AssetHealthBand | null;
+  computedAtUtc?: string;
+  deductions?: HealthDeductionDto[];
+  nextActions?: NextActionDto[];
+  dates?: AssetKeyDatesDto;
+  runHours?: number | null;
+  runHoursRecordedOn?: string | null;
+}
+
+export interface HealthDeductionDto {
+  signal?: AssetHealthSignal;
+  points?: number;
+}
+
+export interface NextActionDto {
+  kind?: AssetActionKind;
+  priority?: number;
+  relatedId?: string | null;
+}
+
+export interface AssetKeyDatesDto {
+  warrantyEndsOn?: string | null;
+  amcEndsOn?: string | null;
+  calibrationDueOn?: string | null;
+  lastServicedOn?: string | null;
+  nextPmOn?: string | null;
+}
+
+export interface AssetHealthSettingsDto {
+  discontinued?: number;
+  endOfSupport?: number;
+  partsCap?: number;
+  openBreakdown?: number;
+  breakdown?: number;
+  breakdownCap?: number;
+  pmOverdue?: number;
+  calibrationOverdue?: number;
+  noCover?: number;
+  componentsUnchecked?: number;
+  goodFrom?: number;
+  watchFrom?: number;
+}
+
+export interface GetAssetDocumentsInput {
+  assetId: string;
+}
+
+export interface DownloadAssetDocumentInput {
+  documentId: string;
+}
+
+export interface AssetDocumentDto {
+  id?: string;
+  assetId?: string;
+  kind?: AssetDocumentKind;
+  name?: string;
+  version?: number;
+  isLatest?: boolean;
+  contentType?: string;
+  sizeBytes?: number;
+  note?: string | null;
+  uploadedByUserId?: string | null;
+  uploadedByName?: string | null;
+  uploadedAtUtc?: string;
+}
+
+export interface UploadAssetDocumentInput {
+  assetId: string;
+  kind?: AssetDocumentKind;
+  name?: string | null;
+  note?: string | null;
+  file: IRemoteStreamContent;
+}
+
+export interface GetSiteSummaryInput {
+  siteId: string;
+}
+
+export interface AssetSiteSummaryDto {
+  siteId?: string;
+  name?: string;
+  city?: string | null;
+  accountName?: string | null;
+  machines?: number;
+  scored?: number;
+  averageHealth?: number | null;
+  good?: number;
+  watch?: number;
+  atRisk?: number;
+  atRiskParts?: number;
+  migrationValueInPaise?: number;
+  amcCovered?: number;
+  amcCoverPercent?: number;
+  machineRows?: AssetSiteSummaryMachineDto[];
+}
+
+export interface AssetSiteSummaryMachineDto {
+  id?: string;
+  description?: string;
+  make?: string | null;
+  model?: string | null;
+  serialNumber?: string | null;
+  score?: number | null;
+  band?: AssetHealthBand | null;
+  amcEndsOn?: string | null;
 }

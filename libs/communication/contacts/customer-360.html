@@ -936,6 +936,9 @@
 
     <!-- TAB 5: INSTALLED MACHINERY & SPARES -->
     @if (activeTab() === 'assets') {
+      @if (c.isAccountView && c.accountId) {
+        <ar-slot [slot]="slot" panel="site-twins" [inputs]="{ accountId: c.accountId }" />
+      }
       <div class="table-card">
         <div class="table-toolbar">
           <div class="table-search">

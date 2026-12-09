@@ -190,6 +190,13 @@ export const routes: Routes = [
     loadComponent: servicePages.field,
   },
   {
+    // One machine's twin on the phone: reached from a job or the machine page, by an engineer who is signed in.
+    path: 'field/machine/:id',
+    title: 'Machine · MNI Assist',
+    canActivate: [appAuthGuard, navAccessGuard],
+    loadComponent: servicePages.fieldMachine,
+  },
+  {
     path: '',
     // Lazy like every screen: the shell brings the sidebar, call bars and SignalR,
     // which a visitor to the public pages (landing, sign-in, pay links) never needs.

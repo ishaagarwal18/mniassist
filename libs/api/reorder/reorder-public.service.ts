@@ -1,3 +1,4 @@
+import type { AssetHealthBand } from '../pipeline/asset-health-band.enum';
 import { Rest, RestService } from '@abp/ng.core';
 import { Injectable, inject } from '@angular/core';
 
@@ -30,11 +31,26 @@ export interface PublicReorderPartDto {
   availableQuantity?: number | null;
 }
 
+/**
+ * What a customer sees of a machine's twin (read-only). Present only when the workspace has the asset-twin portal add-on. There is
+ * deliberately no score, no list of what took points off and no suggested action here.
+ */
+export interface PublicMachineTwinDto {
+  /** Good, Watch or AtRisk; null when the machine has not been scored. */
+  band?: AssetHealthBand | null;
+  warrantyEndsOn?: string | null;
+  amcEndsOn?: string | null;
+  nextServiceOn?: string | null;
+  lastServicedOn?: string | null;
+  openTickets?: number;
+}
+
 export interface PublicReorderMachineDto {
   description: string;
   serialNumber?: string | null;
   site?: string | null;
   parts: PublicReorderPartDto[];
+  twin?: PublicMachineTwinDto | null;
 }
 
 export interface PublicReorderHistoryDto {

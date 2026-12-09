@@ -1,7 +1,7 @@
 import { createSlot } from '@autoreach/core/slots/slot';
 
 /**
- * Panels the communication module shows but later modules own. Ids: `at-risk` (crm), `reorder-link` (crm), `projects` (operations),
+ * Panels the communication module shows but later modules own. Ids: `at-risk` (crm), `reorder-link` (crm), `site-twins` (crm), `projects` (operations),
  * `call-dialog` and `voice-agent-dialog` (voice). Each owner provides its panels in its `<module>.slots.ts`.
  */
 export const COMMUNICATION_SLOT = createSlot('communication');
@@ -11,4 +11,5 @@ export const COMMUNICATION_PANELS = [
   'projects',
   'call-dialog',
   'voice-agent-dialog',
+  'site-twins',
 ] as const;
