@@ -56,6 +56,8 @@ export class ArMachineOverview {
   readonly contactId = input<string | null>(null);
   /** The page switches to its Parts tab when an action is about the parts list. */
   readonly openParts = output<void>();
+  /** The page switches to its Live tab when an action is about a live reading. */
+  readonly openLive = output<void>();
 
   private readonly api = inject(AssetTwinService);
   private readonly router = inject(Router);
@@ -121,6 +123,10 @@ export class ArMachineOverview {
     const target = actionTarget(action, this.contactId());
     if (target.type === 'parts') {
       this.openParts.emit();
+      return;
+    }
+    if (target.type === 'live') {
+      this.openLive.emit();
       return;
     }
     void this.router.navigate([target.url], { queryParams: target.query });

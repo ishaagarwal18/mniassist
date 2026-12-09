@@ -1,0 +1,284 @@
+<section class="ml" aria-label="Live readings">
+  @if (error(); as e) {
+    <ar-banner tone="bad">{{ e }}</ar-banner>
+  }
+
+  @if (loading() && !devices().length && !tags().length) {
+    <ar-state [loading]="true" />
+  } @else {
+    <!-- ===== Devices ===== -->
+    <div class="ml__block">
+      <header class="ml__head">
+        <h3 class="ml__h">Devices</h3>
+        <span class="ml__muted"
+          >An edge agent at the customer's site pushes readings here. AutoReach never connects in to
+          the plant.</span
+        >
+      </header>
+
+      @if (canManage()) {
+        <form
+          class="ml__row"
+          (submit)="$event.preventDefault(); addDevice()"
+          aria-label="Add a device"
+        >
+          <input
+            class="ar-field__input ml__grow"
+            maxlength="128"
+            placeholder="Name, e.g. Line 3 gateway"
+            aria-label="Device name"
+            [value]="newName()"
+            (input)="newName.set($any($event.target).value)"
+          />
+          <button ar-button type="submit" icon="plus" [disabled]="busy()">Add a device</button>
+        </form>
+      }
+
+      @if (issued(); as i) {
+        <div class="ml__token" role="status">
+          <strong>{{ i.name }} is ready.</strong>
+          <span class="ml__muted"
+            >Put these two settings in the agent. The token is shown only now and cannot be read
+            again.</span
+          >
+          <pre class="ml__pre" translate="no">{{ i.settings }}</pre>
+          <div class="ml__btns">
+            <button ar-button type="button" variant="ghost" icon="copy" (click)="copySettings()">
+              Copy
+            </button>
+            <button ar-button type="button" variant="ghost" (click)="issued.set(null)">
+              I have saved it
+            </button>
+          </div>
+        </div>
+      }
+
+      @if (!devices().length) {
+        <p class="ml__muted">No devices yet.</p>
+      } @else {
+        <ul class="ml__list">
+          @for (d of devices(); track d.id) {
+            <li class="ml__item">
+              <span translate="no">{{ d.name }}</span>
+              <ar-chip [tone]="deviceStatus(d).tone">{{ deviceStatus(d).label }}</ar-chip>
+              <span class="ml__muted">Last request {{ ago(d.lastSeenAtUtc) }}</span>
+              @if (d.agentVersion) {
+                <span class="ml__muted" translate="no">{{ d.agentVersion }}</span>
+              }
+              @if (canManage() && d.active) {
+                <button type="button" class="ml__btn" (click)="revoke(d)">Revoke</button>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <!-- ===== Tags ===== -->
+    <div class="ml__block">
+      <header class="ml__head">
+        <h3 class="ml__h">Readings</h3>
+        <span class="ml__muted"
+          >New readings appear here unnamed. Say what each is and set its limits.</span
+        >
+      </header>
+
+      @if (!tags().length) {
+        <p class="ml__muted">Nothing has been reported yet.</p>
+      } @else {
+        <table class="ml__table" aria-label="Readings">
+          <thead>
+            <tr>
+              <th>Reading</th>
+              <th class="ml__num">Now</th>
+              <th>State</th>
+              <th>Updated</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (t of sorted(); track t.id) {
+              <tr [class.ml__row--on]="charted() === t.id">
+                <td translate="no">
+                  <button type="button" class="ml__link" (click)="chartTag(t.id)">
+                    {{ tagName(t) }}
+                  </button>
+                  @if (needsMapping(t)) {
+                    <ar-chip tone="amber">Needs a name</ar-chip>
+                  }
+                  @if (t.isRunHours) {
+                    <span class="ml__muted">run hours</span>
+                  }
+                </td>
+                <td class="ml__num" translate="no">{{ formatValue(t.lastValue, t.unit) }}</td>
+                <td>
+                  <ar-chip [tone]="stateTone(t.state)">{{ stateLabel(t.state) }}</ar-chip>
+                </td>
+                <td class="ml__muted">{{ ago(t.lastAtUtc) }}</td>
+                <td class="ml__btns">
+                  @if (canManage()) {
+                    <button type="button" class="ml__btn" (click)="startEdit(t)">Set up</button>
+                    <button type="button" class="ml__btn" (click)="deleteTag(t)">Delete</button>
+                  }
+                </td>
+              </tr>
+              @if (editing() === t.id && form(); as f) {
+                <tr>
+                  <td colspan="5">
+                    <form
+                      class="ml__form"
+                      (submit)="$event.preventDefault(); saveTag()"
+                      aria-label="Set up the reading"
+                    >
+                      <p class="ml__muted ml__wide" translate="no">
+                        Reported as <span class="ar-mono">{{ t.key }}</span>
+                      </p>
+                      <label class="ar-field">
+                        <span class="ar-field__label">Name</span>
+                        <input
+                          class="ar-field__input"
+                          maxlength="128"
+                          placeholder="e.g. Drive 1 temperature"
+                          [value]="f.label"
+                          (input)="patch({ label: $any($event.target).value })"
+                        />
+                      </label>
+                      <label class="ar-field">
+                        <span class="ar-field__label">Unit</span>
+                        <input
+                          class="ar-field__input"
+                          maxlength="16"
+                          placeholder="°C, rpm, bar"
+                          [value]="f.unit"
+                          (input)="patch({ unit: $any($event.target).value })"
+                        />
+                      </label>
+                      <label class="ar-field">
+                        <span class="ar-field__label">Belongs to part</span>
+                        <select
+                          class="ar-field__input"
+                          (change)="patch({ componentId: $any($event.target).value })"
+                        >
+                          <option value="" [selected]="!f.componentId">Not set</option>
+                          @for (p of parts(); track p.id) {
+                            <option
+                              [value]="p.id"
+                              [selected]="f.componentId === p.id"
+                              translate="no"
+                            >
+                              {{ p.label }}
+                            </option>
+                          }
+                        </select>
+                      </label>
+                      <label class="ml__check ml__wide">
+                        <input
+                          type="checkbox"
+                          [checked]="f.isRunHours"
+                          (change)="patch({ isRunHours: $any($event.target).checked })"
+                        />
+                        This counts the hours the machine has run
+                      </label>
+                      @for (field of limitFields; track field.key) {
+                        <label class="ar-field">
+                          <span class="ar-field__label">{{ field.label }}</span>
+                          <input
+                            class="ar-field__input"
+                            inputmode="decimal"
+                            placeholder="No limit"
+                            [value]="limitOf(field.key)"
+                            (input)="setLimit(field.key, $any($event.target).value)"
+                          />
+                        </label>
+                      }
+                      <label class="ml__check ml__wide">
+                        <input
+                          type="checkbox"
+                          [checked]="f.opensTicket"
+                          (change)="patch({ opensTicket: $any($event.target).checked })"
+                        />
+                        Open a breakdown ticket when this goes critical (not while one is already
+                        open)
+                      </label>
+                      @if (formError(); as problem) {
+                        <ar-banner tone="warn" class="ml__wide">{{ problem }}</ar-banner>
+                      }
+                      <div class="ml__btns ml__wide">
+                        <button ar-button type="submit" [disabled]="busy() || !!formError()">
+                          Save
+                        </button>
+                        <button ar-button type="button" variant="ghost" (click)="editing.set(null)">
+                          Cancel
+                        </button>
+                      </div>
+                    </form>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      }
+    </div>
+
+    <!-- ===== Chart ===== -->
+    @if (chartedTag(); as ct) {
+      <div class="ml__block">
+        <header class="ml__head">
+          <h3 class="ml__h" translate="no">{{ tagName(ct) }}</h3>
+          <div class="ml__ranges" role="group" aria-label="Period">
+            @for (r of ranges; track r.id) {
+              <button
+                type="button"
+                class="ml__pill"
+                [class.ml__pill--on]="range() === r.id"
+                [attr.aria-pressed]="range() === r.id"
+                (click)="setRange(r.id)"
+              >
+                {{ r.label }}
+              </button>
+            }
+          </div>
+        </header>
+        @if (chart(); as c) {
+          @if (c.empty) {
+            <p class="ml__muted">No readings in this period.</p>
+          } @else {
+            <svg
+              class="ml__chart"
+              [attr.viewBox]="'0 0 ' + chartWidth + ' ' + chartHeight"
+              preserveAspectRatio="none"
+              role="img"
+              [attr.aria-label]="
+                'Hourly average of ' +
+                tagName(ct) +
+                ', from ' +
+                formatValue(c.yMin, ct.unit) +
+                ' to ' +
+                formatValue(c.yMax, ct.unit)
+              "
+            >
+              <path class="ml__band" [attr.d]="c.band" />
+              @for (l of c.lines; track $index) {
+                <line
+                  class="ml__limit"
+                  [class.ml__limit--bad]="l.tone === 'bad'"
+                  x1="0"
+                  [attr.x2]="chartWidth"
+                  [attr.y1]="l.y"
+                  [attr.y2]="l.y"
+                />
+              }
+              <path class="ml__line" [attr.d]="c.line" />
+            </svg>
+            <p class="ml__muted" translate="no">
+              Range shown: {{ formatValue(c.yMin, ct.unit) }} to {{ formatValue(c.yMax, ct.unit) }}.
+              The line is the hourly average; the shaded band is each hour's smallest to largest
+              reading.
+            </p>
+          }
+        }
+      </div>
+    }
+  }
+</section>

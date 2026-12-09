@@ -28,6 +28,7 @@ const GOOD_WEIGHTS = {
   calibrationOverdue: 10,
   noCover: 10,
   componentsUnchecked: 5,
+  activeAlarm: 15,
   goodFrom: 80,
   watchFrom: 50,
 };
@@ -117,6 +118,9 @@ describe('machine-overview.logic', () => {
     expect(
       actionTarget({ kind: AssetActionKind.CheckComponents, priority: 30, relatedId: null }, null),
     ).toEqual({ type: 'parts' });
+    expect(
+      actionTarget({ kind: AssetActionKind.InvestigateAlarm, priority: 95, relatedId: null }, null),
+    ).toEqual({ type: 'live' });
   });
 
   it('marks a date overdue, soon (within 60 days), ok or not set', () => {
@@ -136,6 +140,6 @@ describe('machine-overview.logic', () => {
       'Good must start above Watch.',
     );
     expect(weightsProblem({ ...GOOD_WEIGHTS, watchFrom: 0 })).toContain('Watch from');
-    expect(WEIGHT_FIELDS).toHaveLength(12);
+    expect(WEIGHT_FIELDS).toHaveLength(13);
   });
 });

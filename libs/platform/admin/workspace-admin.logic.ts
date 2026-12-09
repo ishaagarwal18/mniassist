@@ -31,6 +31,7 @@ export const FEATURE_LABELS: Record<PlanFeature, string> = {
   [PlanFeature.OemNetwork]: 'OEM dealer network',
   [PlanFeature.ReorderPortal]: 'Spares re-order portal',
   [PlanFeature.AssetTwinPortal]: 'Machine twin in the customer portal',
+  [PlanFeature.Telemetry]: 'Live machine telemetry',
   [PlanFeature.SalesAndPurchasing]: 'Sales and purchasing',
   [PlanFeature.Manufacturing]: 'Manufacturing',
   [PlanFeature.Finance]: 'Finance and GST',

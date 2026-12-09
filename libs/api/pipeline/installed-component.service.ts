@@ -28,6 +28,8 @@ export interface InstalledComponentDto {
   description: string;
   quantity: number;
   firmware?: string | null;
+  /** The namespace the part's live tags report under ("drive1."). On save: undefined leaves it, an empty text clears it. */
+  tagPrefix?: string | null;
   installedOn?: string | null;
   source: ComponentSource;
   migratedOn?: string | null;
@@ -49,6 +51,8 @@ export interface CreateUpdateInstalledComponentDto {
   quantity: number;
   position?: string | null;
   firmware?: string | null;
+  /** The namespace the part's live tags report under ("drive1."). On save: undefined leaves it, an empty text clears it. */
+  tagPrefix?: string | null;
   installedOn?: string | null;
   source?: ComponentSource;
 }

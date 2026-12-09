@@ -102,6 +102,18 @@
           type="button"
           role="tab"
           class="mp__tab"
+          [class.mp__tab--on]="shownTab() === 'live'"
+          [attr.aria-selected]="shownTab() === 'live'"
+          (click)="tab.set('live')"
+        >
+          Live
+        </button>
+      }
+      @if (canTwin()) {
+        <button
+          type="button"
+          role="tab"
+          class="mp__tab"
           [class.mp__tab--on]="shownTab() === 'documents'"
           [attr.aria-selected]="shownTab() === 'documents'"
           (click)="tab.set('documents')"
@@ -128,7 +140,10 @@
         [assetId]="m.id ?? id"
         [contactId]="m.contactId ?? null"
         (openParts)="tab.set('parts')"
+        (openLive)="tab.set('live')"
       />
+    } @else if (shownTab() === 'live') {
+      <ar-machine-live [assetId]="m.id ?? id" />
     } @else if (shownTab() === 'documents') {
       <ar-machine-documents [assetId]="m.id ?? id" />
     } @else if (shownTab() === 'timeline') {

@@ -120,6 +120,7 @@ const SIGNAL_TEXT: Record<AssetHealthSignal, string> = {
   [AssetHealthSignal.CalibrationOverdue]: 'Calibration is overdue',
   [AssetHealthSignal.NoCover]: 'No warranty and no AMC',
   [AssetHealthSignal.ComponentsUnchecked]: 'Parts list not checked in a year',
+  [AssetHealthSignal.ActiveAlarm]: 'A live reading is past its critical line',
 };
 
 export function signalText(signal: AssetHealthSignal): string {
@@ -162,6 +163,10 @@ const ACTION_TEXT: Record<AssetActionKind, { label: string; hint: string }> = {
     label: 'Check the parts list',
     hint: 'Not checked against the machine in a year.',
   },
+  [AssetActionKind.InvestigateAlarm]: {
+    label: 'Look at the live readings',
+    hint: 'A reading is past its critical line right now.',
+  },
 };
 
 export function actionLabel(kind: AssetActionKind): string {
@@ -174,7 +179,9 @@ export function actionHint(kind: AssetActionKind): string {
 
 /** Where an action goes: a page that already exists, or back to this machine's Parts tab. */
 export type ActionTarget =
-  { type: 'link'; url: string; query?: Record<string, string> } | { type: 'parts' };
+  | { type: 'link'; url: string; query?: Record<string, string> }
+  | { type: 'parts' }
+  | { type: 'live' };
 
 export function actionTarget(action: OverviewAction, contactId: string | null): ActionTarget {
   switch (action.kind) {
@@ -193,6 +200,8 @@ export function actionTarget(action: OverviewAction, contactId: string | null): 
       return { type: 'link', url: '/helpdesk/new' };
     case AssetActionKind.AddCover:
       return { type: 'link', url: '/quotations/new' };
+    case AssetActionKind.InvestigateAlarm:
+      return { type: 'live' };
     case AssetActionKind.CheckComponents:
     default:
       return { type: 'parts' };
@@ -294,6 +303,13 @@ export const WEIGHT_FIELDS: readonly WeightField[] = [
     key: 'componentsUnchecked',
     label: 'Parts not checked',
     hint: 'Not checked against the machine in a year.',
+    min: 0,
+    max: 100,
+  },
+  {
+    key: 'activeAlarm',
+    label: 'Live alarm',
+    hint: 'While any live reading is past its critical line.',
     min: 0,
     max: 100,
   },

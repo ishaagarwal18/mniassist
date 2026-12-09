@@ -24,6 +24,7 @@ import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
 import { bandText, stageText, stageTone } from '../obsolescence/obsolescence.logic';
 import { ArMachineQrCard } from './machine-qr-card';
 import { ArMachineDocuments } from './machine-documents';
+import { ArMachineLive } from './machine-live';
 import { ArMachineOverview } from './machine-overview';
 import { ArMachineTimeline } from './machine-timeline';
 
@@ -67,6 +68,7 @@ function blank(): CreateUpdateInstalledComponentDto {
     ArMachineTimeline,
     ArMachineOverview,
     ArMachineDocuments,
+    ArMachineLive,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './machine-page.html',
@@ -88,7 +90,9 @@ export class ArMachinePage {
   protected readonly canUseBoms = grantedPolicy('AutoReach.BillOfMaterials', this.permissions);
   protected readonly canQr = grantedPolicy('AutoReach.InstalledBase.Qr', this.permissions);
   protected readonly canTwin = grantedPolicy('AutoReach.InstalledBase.Twin', this.permissions);
-  protected readonly tab = signal<'overview' | 'parts' | 'documents' | 'timeline'>('overview');
+  protected readonly tab = signal<'overview' | 'parts' | 'live' | 'documents' | 'timeline'>(
+    'overview',
+  );
   /** The twin tabs need the twin permission; without it the page is the parts list, as before. */
   protected readonly shownTab = computed(() => (this.canTwin() ? this.tab() : 'parts'));
 

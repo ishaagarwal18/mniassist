@@ -7,6 +7,7 @@ export enum TicketSource {
   WebForm = 3,
   Voice = 4,
   QrScan = 5,
+  Telemetry = 6,
 }
 
 export const ticketSourceOptions = mapEnumToOptions(TicketSource);

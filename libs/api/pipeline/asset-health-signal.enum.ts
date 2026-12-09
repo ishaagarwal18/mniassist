@@ -8,6 +8,7 @@ export enum AssetHealthSignal {
   CalibrationOverdue = 4,
   NoCover = 5,
   ComponentsUnchecked = 6,
+  ActiveAlarm = 7,
 }
 
 export const assetHealthSignalOptions = mapEnumToOptions(AssetHealthSignal);

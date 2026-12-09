@@ -741,6 +741,8 @@ export interface AssetHealthSettingsDto {
   calibrationOverdue?: number;
   noCover?: number;
   componentsUnchecked?: number;
+  /** Points off while any live tag is past its critical line (telemetry). */
+  activeAlarm?: number;
   goodFrom?: number;
   watchFrom?: number;
 }

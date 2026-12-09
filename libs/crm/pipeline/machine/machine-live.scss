@@ -1,0 +1,195 @@
+@use 'breakpoints' as bp;
+:host {
+  display: block;
+}
+.ml {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.ml__block {
+  background: var(--ar-white);
+  border: 1px solid var(--ar-line-200);
+  border-radius: var(--ar-radius-card);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.ml__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 14px;
+}
+.ml__h {
+  margin: 0;
+  font: 600 var(--ar-fs-md) var(--ar-font-sans);
+  color: var(--ar-ink-900);
+}
+.ml__muted {
+  margin: 0;
+  color: var(--ar-ink-400);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
+}
+.ml__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ml__grow {
+  flex: 1;
+  min-width: 220px;
+}
+.ml__token {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border: 1px solid var(--ar-line-300);
+  border-radius: var(--ar-radius-control);
+  background: var(--ar-line-100);
+}
+.ml__pre {
+  margin: 0;
+  padding: 8px 10px;
+  overflow-x: auto;
+  background: var(--ar-white);
+  border: 1px solid var(--ar-line-200);
+  border-radius: var(--ar-radius-control);
+  font:
+    400 var(--ar-fs-sm) ui-monospace,
+    Consolas,
+    monospace;
+  user-select: all;
+}
+.ml__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ml__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--ar-line-100);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
+  color: var(--ar-ink-800);
+}
+.ml__btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.ml__btn {
+  background: var(--ar-white);
+  border: 1px solid var(--ar-line-300);
+  border-radius: var(--ar-radius-control);
+  padding: 3px 9px;
+  cursor: pointer;
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
+  color: var(--ar-ink-700);
+}
+.ml__link {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-align: left;
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
+  color: var(--ar-ink-900);
+  text-decoration: underline;
+}
+.ml__table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
+}
+.ml__table th {
+  text-align: left;
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--ar-line-200);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
+  color: var(--ar-ink-400);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.ml__table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--ar-line-100);
+  color: var(--ar-ink-800);
+}
+.ml__num {
+  text-align: right;
+}
+.ml__row--on td {
+  background: var(--ar-line-100);
+}
+.ml__form {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px 14px;
+  padding: 8px 0;
+  @include bp.tablet {
+    grid-template-columns: 1fr;
+  }
+}
+.ml__wide {
+  grid-column: 1 / -1;
+}
+.ml__check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
+  color: var(--ar-ink-700);
+}
+.ml__ranges {
+  display: flex;
+  gap: 6px;
+}
+.ml__pill {
+  background: var(--ar-white);
+  border: 1px solid var(--ar-line-300);
+  border-radius: 999px;
+  padding: 3px 11px;
+  cursor: pointer;
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
+  color: var(--ar-ink-700);
+}
+.ml__pill--on {
+  background: var(--ar-line-100);
+  border-color: var(--ar-ink-400);
+  color: var(--ar-ink-900);
+}
+.ml__chart {
+  width: 100%;
+  height: 160px;
+  background: var(--ar-white);
+  border: 1px solid var(--ar-line-200);
+  border-radius: var(--ar-radius-control);
+}
+.ml__band {
+  fill: var(--ar-blue-600);
+  fill-opacity: 0.14;
+}
+.ml__line {
+  fill: none;
+  stroke: var(--ar-blue-600);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.ml__limit {
+  stroke: var(--ar-warn-600);
+  stroke-width: 1;
+  stroke-dasharray: 4 3;
+  vector-effect: non-scaling-stroke;
+}
+.ml__limit--bad {
+  stroke: var(--ar-bad-600);
+}

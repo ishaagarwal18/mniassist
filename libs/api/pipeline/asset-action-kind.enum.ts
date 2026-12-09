@@ -8,6 +8,7 @@ export enum AssetActionKind {
   CalibrationDue = 4,
   AddCover = 5,
   CheckComponents = 6,
+  InvestigateAlarm = 7,
 }
 
 export const assetActionKindOptions = mapEnumToOptions(AssetActionKind);
