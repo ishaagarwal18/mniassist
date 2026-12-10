@@ -28,7 +28,7 @@ export const communicationRoutes: Routes = [
   },
   {
     path: 'contacts/segments',
-    title: 'Audience builder · MNI Assist',
+    title: 'Contact lists · MNI Assist',
     loadComponent: () => import('./contacts/segments').then((m) => m.ArSegments),
   },
   {

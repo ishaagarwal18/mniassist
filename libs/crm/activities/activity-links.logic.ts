@@ -66,7 +66,8 @@ export function linkRoute(link: ActivityLinkDto): { path: string; query?: Record
     case ActivityLinkType.ServiceTicket:
       return { path: '/helpdesk', query: { q: number } };
     default:
-      return { path: '/' };
+      // A link type this build does not know yet: the signed-in home, not the public landing page.
+      return { path: '/home' };
   }
 }
 

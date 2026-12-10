@@ -97,7 +97,7 @@ export const platformRoutes: Routes = [
   },
   {
     path: 'settings/pick-lists',
-    title: 'Pick lists · MNI Assist',
+    title: 'Masters · MNI Assist',
     loadComponent: () => import('./settings/pick-lists').then((m) => m.ArPickLists),
   },
   {
