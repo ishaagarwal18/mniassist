@@ -5,5 +5,6 @@ export const onboardingPages = {
     import('./landing/api-customer-onboarding').then((m) => m.ArApiCustomerOnboarding),
   apiPortal: () => import('./landing/api-portal').then((m) => m.ArApiPortal),
   roiCalculator: () => import('./landing/roi-calculator').then((m) => m.ArRoiCalculator),
+  editionPage: () => import('./landing/edition-page').then((m) => m.ArEditionPage),
   industryPage: () => import('./landing/industry-page').then((m) => m.ArIndustryPage),
 };

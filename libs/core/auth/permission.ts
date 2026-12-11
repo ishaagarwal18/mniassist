@@ -12,6 +12,7 @@ import {
 import { PermissionService } from '@abp/ng.core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { of, switchMap } from 'rxjs';
+import { PlanEdition } from '@autoreach/api/billing/plan-edition.enum';
 import type { SubscriptionPlan } from '@autoreach/api/billing/subscription-plan.enum';
 import type { PlanService } from '../services/plan.service';
 import type { CurrentUserService } from '../services/current-user.service';
@@ -62,11 +63,30 @@ export function registerFlagChecker(check: (key: string) => boolean): void {
 
 /** What a menu item must say for access to be decided; the layout's NavItem satisfies it. */
 export interface NavGate {
+  readonly route?: string;
   readonly hostOnly?: boolean;
   readonly permission?: string;
   readonly plan?: SubscriptionPlan;
   readonly feature?: string;
   readonly flag?: string;
+}
+
+/** The screens a WhatsApp API workspace has: numbers, templates, API keys under Settings, wallet and invoices. */
+const API_EDITION_EXACT = ['/home', '/getting-started', '/notifications', '/channels', '/settings'];
+const API_EDITION_PREFIXES = [
+  '/channels/numbers',
+  '/channels/migrate',
+  '/templates',
+  '/settings/',
+  '/billing',
+  '/admin/',
+  '/compliance',
+];
+
+/** Whether a workspace of this edition has the screen: only the WhatsApp API edition leaves most of the product out. */
+export function editionAllowsRoute(edition: PlanEdition, route: string | undefined): boolean {
+  if (edition !== PlanEdition.WhatsAppApi || !route) return true;
+  return API_EDITION_EXACT.includes(route) || API_EDITION_PREFIXES.some((p) => route.startsWith(p));
 }
 
 export function canAccessNavItem(
@@ -81,6 +101,11 @@ export function canAccessNavItem(
 
   if (account.isHostAdmin()) {
     return true;
+  }
+
+  // 2b. The edition's own menu: a WhatsApp API workspace sees its API screens only
+  if (!editionAllowsRoute(planService.edition(), item.route)) {
+    return false;
   }
 
   // 3. Subscription Plan check

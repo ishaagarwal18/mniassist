@@ -12,6 +12,7 @@ import {
 } from '@autoreach/api/billing/plan-catalog.service';
 import { PlanFeature } from '@autoreach/api/billing/plan-feature.enum';
 import { SubscriptionPlan } from '@autoreach/api/billing/subscription-plan.enum';
+import { EDITIONS, PlanEdition } from '@autoreach/api/billing/plan-edition.enum';
 import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
 import { featureLabel } from '@autoreach/core/util/plan-feature-label';
 
@@ -44,6 +45,7 @@ export interface PlanForm {
   highlights: string;
   isPublic: boolean;
   sortOrder: string;
+  edition: PlanEdition;
 }
 
 export function emptyPlanForm(): PlanForm {
@@ -61,6 +63,7 @@ export function emptyPlanForm(): PlanForm {
     highlights: '',
     isPublic: false,
     sortOrder: '50',
+    edition: PlanEdition.General,
   };
 }
 
@@ -79,6 +82,7 @@ export function planToForm(p: PlanDefinitionDto): PlanForm {
     highlights: p.highlights.join('\n'),
     isPublic: p.isPublic,
     sortOrder: String(p.sortOrder),
+    edition: p.edition ?? PlanEdition.General,
   };
 }
 
@@ -122,6 +126,7 @@ export function readPlanForm(
       highlights,
       isPublic: f.isPublic,
       sortOrder: Number.isNaN(sortOrder) ? 50 : sortOrder,
+      edition: f.edition,
     },
   };
 }
@@ -169,6 +174,9 @@ export function readPlanForm(
               <div class="pp__chips">
                 @if (p.builtIn != null) {
                   <ar-chip tone="neutral">Built-in</ar-chip>
+                }
+                @if (p.edition) {
+                  <ar-chip tone="neutral">{{ editionName(p.edition) }}</ar-chip>
                 }
                 <ar-chip [tone]="p.isPublic ? 'good' : 'amber'">{{
                   p.isPublic ? 'Public' : 'Private'
@@ -351,6 +359,27 @@ export function readPlanForm(
                 <span class="pf__hint">The built-in plan invoices and reports file it under.</span>
               </label>
             }
+            @if (!ed.builtIn) {
+              <label class="ar-field">
+                <span class="ar-field__label">Edition</span>
+                <select
+                  class="ar-field__input"
+                  (change)="set('edition', +$any($event.target).value)"
+                >
+                  <option [value]="0" [selected]="ed.form.edition === 0">
+                    General (the plan ladder)
+                  </option>
+                  @for (e of editionChoices; track e.value) {
+                    <option [value]="e.value" [selected]="e.value === ed.form.edition">
+                      {{ e.name }}
+                    </option>
+                  }
+                </select>
+                <span class="pf__hint"
+                  >Who it is for. An edition's sign-up and pricing page show its public plans.</span
+                >
+              </label>
+            }
             <label class="ar-field">
               <span class="ar-field__label">Order on Billing</span>
               <input
@@ -435,6 +464,15 @@ export class ArPlansPage {
 
   protected limit(n: number): string {
     return n >= UNLIMITED ? 'Unlimited' : n.toLocaleString('en-IN');
+  }
+
+  protected readonly editionChoices = Object.entries(EDITIONS).map(([value, e]) => ({
+    value: Number(value) as PlanEdition,
+    name: e.name,
+  }));
+
+  protected editionName(edition: PlanEdition): string {
+    return EDITIONS[edition as Exclude<PlanEdition, PlanEdition.General>]?.name ?? '';
   }
 
   protected baseName(p: SubscriptionPlan): string {

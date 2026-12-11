@@ -16,6 +16,7 @@ import { SubscriptionPlan } from '@autoreach/api/billing/subscription-plan.enum'
 import { ArButton, ArPasswordField } from '@autoreach/ui';
 import { ArAuthShell } from './auth-shell';
 import { LanguageService } from '@autoreach/core/i18n/language.service';
+import { EDITIONS, PlanEdition, editionFromSlug } from '@autoreach/api/billing/plan-edition.enum';
 import { planByKey, planKey, priceLabel } from './landing-plans';
 import { ArCaptcha } from '@autoreach/ui/captcha';
 
@@ -41,7 +42,14 @@ import { ArCaptcha } from '@autoreach/ui/captcha';
             {{ i18n.t('Set up your workspace to start messaging and managing leads.') }}
           </p>
 
-          @if (plan(); as p) {
+          @if (editionInfo(); as e) {
+            <div class="lg__plan">
+              <span>
+                You're signing up for <strong>{{ e.name }}</strong> · {{ e.tagline }}
+              </span>
+              <a routerLink="/editions" class="lg__plan-change">{{ i18n.t('Change') }}</a>
+            </div>
+          } @else if (plan(); as p) {
             <div class="lg__plan">
               <span>
                 You're getting the <strong>{{ p.name }}</strong> plan · {{ price(p) }}/month + GST
@@ -306,6 +314,15 @@ export class ArSignup {
   protected readonly price = (p: NonNullable<ReturnType<typeof planByKey>>) =>
     priceLabel(p, 'monthly');
 
+  /** The edition chosen on its own page (`?edition=crm`), if the link carried one. */
+  protected readonly edition = signal<PlanEdition | null>(
+    editionFromSlug(inject(ActivatedRoute).snapshot.queryParamMap.get('edition')),
+  );
+  protected readonly editionInfo = computed(() => {
+    const e = this.edition();
+    return e === null || e === PlanEdition.General ? null : EDITIONS[e];
+  });
+
   /** The chosen plan as the API's enum (Starter, Growth, Pro, Enterprise), or null for the default (Starter). */
   private chosenPlan(): SubscriptionPlan | null {
     const name = this.plan()?.name;
@@ -466,7 +483,8 @@ export class ArSignup {
           mobileNumber: this.mobile().trim() || null,
           mobileVerificationId: this.mobileVerified() ? this.verificationId() : null,
           // The trial starts on the plan picked on the landing page: its modules, roles and menus only.
-          plan: this.chosenPlan(),
+          plan: this.edition() === null ? this.chosenPlan() : null,
+          edition: this.edition(),
         }),
       );
       this.done.set(true);
@@ -474,7 +492,7 @@ export class ArSignup {
       // on Get started — a new workspace's dashboard has nothing on it yet.
       await this.account.signIn('admin', this.password(), true, name, '/getting-started');
       // Straight to Billing to activate the plan they picked, if they picked one.
-      const chosen = this.plan();
+      const chosen = this.edition() === null ? this.plan() : null;
       if (chosen) {
         await this.router.navigate(['/billing'], { queryParams: { plan: planKey(chosen) } });
       }

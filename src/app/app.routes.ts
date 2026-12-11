@@ -150,6 +150,16 @@ export const routes: Routes = [
     loadComponent: onboardingPages.roiCalculator,
   },
   {
+    path: 'editions',
+    title: 'Editions · MNI Assist',
+    loadComponent: onboardingPages.editionPage,
+  },
+  {
+    path: 'editions/:slug',
+    title: 'Editions · MNI Assist',
+    loadComponent: onboardingPages.editionPage,
+  },
+  {
     path: 'industries',
     title: 'Industries · MNI Assist',
     loadComponent: onboardingPages.industryPage,

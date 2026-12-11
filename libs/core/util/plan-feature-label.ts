@@ -4,6 +4,7 @@ const FEATURE_NAMES: Record<string, string> = {
   Email: 'Email',
   ErpSync: 'ERP sync',
   FullAnalytics: 'Full analytics',
+  InstalledBase: 'Machines at customers',
   OemNetwork: 'OEM network',
   OemPricing: 'OEM pricing',
   PipelineCrm: 'Pipeline CRM',

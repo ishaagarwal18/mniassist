@@ -1,5 +1,6 @@
 import { RestService, Rest } from '@abp/ng.core';
 import { Injectable, inject } from '@angular/core';
+import { PlanEdition } from '../billing/plan-edition.enum';
 import { SubscriptionPlan } from '../billing/subscription-plan.enum';
 
 export interface TenantSignupDto {
@@ -14,6 +15,23 @@ export interface TenantSignupDto {
   mobileVerificationId?: string | null;
   /** The plan chosen on the landing page; the trial starts on it. Starter when absent. */
   plan?: SubscriptionPlan | null;
+  /** The edition's own sign-up: the trial starts on its published plan, ahead of `plan`. */
+  edition?: PlanEdition | null;
+}
+
+/** A published plan of an edition, as its pricing page shows it. */
+export interface EditionPlanDto {
+  name: string;
+  description?: string | null;
+  edition: PlanEdition;
+  /** In paise, exclusive of GST. */
+  monthlyFeeInPaise: number;
+  includedAgentSeats: number;
+  /** 2147483647 is unlimited. */
+  channelLimit: number;
+  /** 2147483647 is unlimited. */
+  contactLimit: number;
+  highlights: string[];
 }
 
 export interface SignupMobileCodeSentDto {
@@ -35,6 +53,12 @@ export class TenantSignupService {
   register = (input: TenantSignupDto, config?: Partial<Rest.Config>) =>
     this.rest.request<TenantSignupDto, TenantSignupResultDto>(
       { method: 'POST', url: '/api/auto-reach/tenant-signup/register', body: input },
+      { apiName: 'default', skipHandleError: true, ...config },
+    );
+
+  getEditionPlans = (edition: PlanEdition, config?: Partial<Rest.Config>) =>
+    this.rest.request<void, EditionPlanDto[]>(
+      { method: 'GET', url: `/api/auto-reach/tenant-signup/editions/${edition}/plans` },
       { apiName: 'default', skipHandleError: true, ...config },
     );
 

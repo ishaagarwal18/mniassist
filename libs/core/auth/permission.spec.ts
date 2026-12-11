@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { PermissionService } from '@abp/ng.core';
 
+import { PlanEdition } from '@autoreach/api/billing/plan-edition.enum';
 import { SubscriptionPlan } from '@autoreach/api/billing/subscription-plan.enum';
 import { NavItem } from '@autoreach/layout/nav.model';
 import { canAccessNavItem } from './permission';
@@ -31,10 +32,15 @@ function createMockAccount(isHost = false, isHostAdmin = false): CurrentUserServ
   } as unknown as CurrentUserService;
 }
 
-function createMockPlanService(plan: SubscriptionPlan, features: string[] = []): PlanService {
+function createMockPlanService(
+  plan: SubscriptionPlan,
+  features: string[] = [],
+  edition: PlanEdition = PlanEdition.General,
+): PlanService {
   const normFeatures = new Set(features.map((f) => f.toLowerCase()));
   return {
     plan: () => plan,
+    edition: () => edition,
     hasPlan: (minPlan: SubscriptionPlan | undefined | null) => {
       if (minPlan == null) return true;
       return plan >= minPlan;
@@ -186,5 +192,63 @@ describe('canAccessNavItem - Plan and Permission gating', () => {
 
     expect(canAccessNavItem(platformConsoleItem, permissions, plan, account)).toBe(false);
     expect(canAccessNavItem(quotationsItem, permissions, plan, account)).toBe(true);
+  });
+});
+
+describe('canAccessNavItem - editions', () => {
+  const contacts: NavItem = {
+    label: 'Contacts',
+    icon: 'inbox',
+    route: '/contacts',
+    permission: 'AutoReach.Contacts',
+    tenantOnly: true,
+  };
+  const templates: NavItem = {
+    label: 'Templates',
+    icon: 'inbox',
+    route: '/templates',
+    permission: 'AutoReach.Templates',
+    tenantOnly: true,
+  };
+  const channels: NavItem = {
+    label: 'Numbers',
+    icon: 'inbox',
+    route: '/channels/numbers',
+    permission: 'AutoReach.Channels',
+    tenantOnly: true,
+  };
+  const voice: NavItem = {
+    label: 'Voice agents',
+    icon: 'inbox',
+    route: '/calls/ai-agents',
+    permission: 'AutoReach.Voice',
+    tenantOnly: true,
+  };
+  const perms = createMockPermissions({
+    'AutoReach.Contacts': true,
+    'AutoReach.Templates': true,
+    'AutoReach.Channels': true,
+    'AutoReach.Voice': true,
+  });
+  const account = createMockAccount();
+
+  it('leaves a WhatsApp API workspace with its API screens only', () => {
+    const api = createMockPlanService(SubscriptionPlan.Starter, [], PlanEdition.WhatsAppApi);
+    expect(canAccessNavItem(templates, perms, api, account)).toBe(true);
+    expect(canAccessNavItem(channels, perms, api, account)).toBe(true);
+    expect(canAccessNavItem(contacts, perms, api, account)).toBe(false);
+    expect(canAccessNavItem(voice, perms, api, account)).toBe(false);
+  });
+
+  it('shows the whole menu, cut by plan, to every other edition', () => {
+    for (const edition of [PlanEdition.General, PlanEdition.Crm, PlanEdition.Oem]) {
+      const plan = createMockPlanService(SubscriptionPlan.Pro, [], edition);
+      expect(canAccessNavItem(contacts, perms, plan, account)).toBe(true);
+    }
+  });
+
+  it('never narrows the menu for the platform administrator', () => {
+    const api = createMockPlanService(SubscriptionPlan.Starter, [], PlanEdition.WhatsAppApi);
+    expect(canAccessNavItem(contacts, perms, api, createMockAccount(true, true))).toBe(true);
   });
 });

@@ -1,4 +1,5 @@
 import { PlanFeature } from '@autoreach/api/billing/plan-feature.enum';
+import { PlanEdition } from '@autoreach/api/billing/plan-edition.enum';
 import { SubscriptionPlan } from '@autoreach/api/billing/subscription-plan.enum';
 import { PLAN_MODULES, UNLIMITED, emptyPlanForm, planToForm, readPlanForm } from './plans-page';
 
@@ -57,6 +58,7 @@ describe('plan form', () => {
       isPublic: true,
       sortOrder: 30,
       isArchived: false,
+      edition: PlanEdition.General,
       workspaceCount: 2,
       isCurrent: false,
     });

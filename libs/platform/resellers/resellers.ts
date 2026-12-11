@@ -597,6 +597,17 @@ export function bankDetailsJson(v: {
                       >
                         Request payout
                       </button>
+                      @if (p.tenantId) {
+                        <button
+                          ar-button
+                          type="button"
+                          variant="ghost"
+                          [disabled]="p.accruedCommissionPaise <= 0"
+                          (click)="moveToWallet(p)"
+                        >
+                          Move to wallet
+                        </button>
+                      }
                       <span class="sub">{{ money(p.accruedCommissionPaise) }} available</span>
                     </div>
                   }
@@ -2272,6 +2283,32 @@ export class ArResellers {
     await this.act(
       () => firstValueFrom(this.api.requestPayout(p.id, { amountPaise: amount })),
       'Payout requested.',
+    );
+  }
+
+  protected async moveToWallet(p: ResellerPartnerDto): Promise<void> {
+    const v = await this.dialogs.prompt({
+      title: 'Move commission to your wallet',
+      message: `${formatPaise(p.accruedCommissionPaise)} is available. It is credited to your workspace wallet at once, to spend on messages and numbers; there is nothing to approve.`,
+      fields: [
+        {
+          key: 'amount',
+          label: 'Amount (₹)',
+          value: String(p.accruedCommissionPaise / 100),
+          required: true,
+        },
+      ],
+      confirmText: 'Move to wallet',
+    });
+    if (!v) return;
+    const amount = rupeesToPaise(v['amount']);
+    if (amount === null || amount > p.accruedCommissionPaise) {
+      this.toasts.warning(`Enter an amount up to ${formatPaise(p.accruedCommissionPaise)}.`);
+      return;
+    }
+    await this.act(
+      () => firstValueFrom(this.api.moveCommissionToWallet(p.id, { amountPaise: amount })),
+      'Commission moved to your wallet.',
     );
   }
 

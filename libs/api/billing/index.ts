@@ -4,6 +4,7 @@ export * from './invoice-line-kind.enum';
 export * from './invoice-state.enum';
 export * from './invoice.service';
 export * from './models';
+export * from './plan-edition.enum';
 export * from './plan-feature.enum';
 export * from './reconciliation.service';
 export * from './subscription-plan.enum';

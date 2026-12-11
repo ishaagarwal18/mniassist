@@ -1,6 +1,11 @@
 import { Injectable, effect, inject, signal } from '@angular/core';
 import { catchError, firstValueFrom, of } from 'rxjs';
-import { BillingService, PlanUsageDto, SubscriptionPlan } from '@autoreach/api/billing';
+import {
+  BillingService,
+  PlanEdition,
+  PlanUsageDto,
+  SubscriptionPlan,
+} from '@autoreach/api/billing';
 import { CurrentUserService } from './current-user.service';
 
 /** Features unlocked by subscription tiers according to Table 13.4 & SubscriptionPlanCatalog */
@@ -21,6 +26,7 @@ export const DEFAULT_PLAN_FEATURES: Record<SubscriptionPlan, readonly string[]> 
     'FullAnalytics',
     'ClickToWhatsAppAttribution',
     'PipelineCrm',
+    'InstalledBase',
     'PublicApi',
     'Connectors',
     'Payments',
@@ -45,6 +51,7 @@ export const DEFAULT_PLAN_FEATURES: Record<SubscriptionPlan, readonly string[]> 
     'FullAnalytics',
     'ClickToWhatsAppAttribution',
     'PipelineCrm',
+    'InstalledBase',
     'PublicApi',
     'Connectors',
     'Payments',
@@ -74,6 +81,9 @@ export class PlanService {
 
   /** Active plan for the workspace */
   readonly plan = signal<SubscriptionPlan>(SubscriptionPlan.Starter);
+
+  /** Who the workspace's plan is made for; General for the original plan ladder. */
+  readonly edition = signal<PlanEdition>(PlanEdition.General);
 
   /** Normalized set of unlocked feature names (lowercase) */
   readonly features = signal<ReadonlySet<string>>(
@@ -105,12 +115,14 @@ export class PlanService {
 
   private setHostPlan(): void {
     this.plan.set(SubscriptionPlan.Enterprise);
+    this.edition.set(PlanEdition.General);
     const all = Object.values(DEFAULT_PLAN_FEATURES).flatMap((arr) => arr);
     this.features.set(new Set(all.map((f) => f.toLowerCase())));
   }
 
   private resetPlan(): void {
     this.plan.set(SubscriptionPlan.Starter);
+    this.edition.set(PlanEdition.General);
     this.features.set(new Set());
     this.loading.set(false);
   }
@@ -140,6 +152,7 @@ export class PlanService {
       if (version !== this.requestVersion || !this.account.isAuthenticated()) return;
       const resolvedPlan = (usage.plan as SubscriptionPlan) ?? SubscriptionPlan.Starter;
       this.plan.set(resolvedPlan);
+      this.edition.set(usage.edition ?? PlanEdition.General);
       const featureList = usage.features ?? DEFAULT_PLAN_FEATURES[resolvedPlan] ?? [];
       this.features.set(new Set(featureList.map((f) => f.toLowerCase())));
     } catch {

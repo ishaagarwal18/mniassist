@@ -2,6 +2,7 @@ import type { ListResultDto } from '@abp/ng.core';
 import { RestService, Rest } from '@abp/ng.core';
 import { Injectable, inject } from '@angular/core';
 
+import type { PlanEdition } from './plan-edition.enum';
 import type { PlanFeature } from './plan-feature.enum';
 import type { SubscriptionPlan } from './subscription-plan.enum';
 
@@ -26,6 +27,8 @@ export interface PlanDefinitionDto {
   isPublic: boolean;
   sortOrder: number;
   isArchived: boolean;
+  /** Who the plan is made for; `General` for the original ladder. */
+  edition: PlanEdition;
   /** Platform › Plans: workspaces on it now. */
   workspaceCount: number;
   /** Billing: the workspace asking is on it. */
@@ -44,6 +47,7 @@ export interface SavePlanDefinitionInput {
   highlights: string[];
   isPublic: boolean;
   sortOrder: number;
+  edition: PlanEdition;
 }
 
 /** The plans. Routes follow ABP's conventional-controller naming for PlanCatalogAppService. */

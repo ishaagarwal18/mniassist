@@ -1,4 +1,5 @@
 import type { BillingCycle } from './billing-cycle.enum';
+import type { PlanEdition } from './plan-edition.enum';
 import type { SubscriptionPlan } from './subscription-plan.enum';
 import type { EntityDto, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 import type { WalletTransactionType } from './wallet-transaction-type.enum';
@@ -81,6 +82,8 @@ export interface PlanUsageDto {
   /** The plan on Platform › Plans the workspace is on, and its name. */
   planId?: string | null;
   planName?: string | null;
+  /** Who the plan is made for; decides which menu the workspace sees. */
+  edition?: PlanEdition;
   channelLimit?: number;
   channelsUsed?: number;
   seatLimit?: number;

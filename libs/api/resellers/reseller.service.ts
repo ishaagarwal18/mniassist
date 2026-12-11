@@ -288,6 +288,21 @@ export class ResellerService {
       { apiName: this.apiName, ...config },
     );
 
+  /** Moves accrued commission into the partner's own workspace wallet, at once. */
+  moveCommissionToWallet = (
+    partnerId: string,
+    input: RequestPayoutInput,
+    config?: Partial<Rest.Config>,
+  ) =>
+    this.restService.request<RequestPayoutInput, ResellerPayoutDto>(
+      {
+        method: 'POST',
+        url: `/api/auto-reach/reseller/move-commission-to-wallet/${partnerId}`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
   approvePayout = (payoutId: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, ResellerPayoutDto>(
       { method: 'POST', url: `/api/auto-reach/reseller/approve-payout/${payoutId}` },

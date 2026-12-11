@@ -180,7 +180,7 @@ export const NAV: readonly NavGroup[] = [
         icon: 'projection-plan',
         route: '/pipeline/projection-plan',
         permission: 'AutoReach.ProjectionPlans',
-        feature: 'PipelineCrm',
+        feature: 'InstalledBase',
         //tenantOnly: true,
       },
       {
@@ -377,7 +377,7 @@ export const NAV: readonly NavGroup[] = [
         icon: 'installed-base',
         route: '/installed-base',
         permission: 'AutoReach.InstalledBase',
-        feature: 'PipelineCrm',
+        feature: 'InstalledBase',
         //tenantOnly: true,
       },
       {
@@ -385,7 +385,7 @@ export const NAV: readonly NavGroup[] = [
         icon: 'obsolescence-radar',
         route: '/obsolescence',
         permission: 'AutoReach.Obsolescence',
-        feature: 'PipelineCrm',
+        feature: 'InstalledBase',
         //tenantOnly: true,
       },
       {
@@ -393,7 +393,7 @@ export const NAV: readonly NavGroup[] = [
         icon: 'spares-due',
         route: '/spares',
         permission: 'AutoReach.InstalledBase',
-        feature: 'PipelineCrm',
+        feature: 'InstalledBase',
         //tenantOnly: true,
       },
       {
