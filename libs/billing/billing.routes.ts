@@ -23,6 +23,11 @@ export const billingRoutes: Routes = [
     title: 'Billing · MNI Assist',
     loadComponent: () => import('./billing/billing').then((m) => m.ArBilling),
   },
+  {
+    path: 'billing/costs',
+    title: 'Costs · MNI Assist',
+    loadComponent: () => import('./billing/costs').then((m) => m.ArCosts),
+  },
   formPage('billing/top-up', 'Top up wallet · MNI Assist', 'topup', () =>
     import('./billing/billing').then((m) => m.ArBilling),
   ),

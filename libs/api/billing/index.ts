@@ -1,5 +1,6 @@
 export * from './billing-cycle.enum';
 export * from './billing.service';
+export * from './cost-overview.service';
 export * from './invoice-line-kind.enum';
 export * from './invoice-state.enum';
 export * from './invoice.service';

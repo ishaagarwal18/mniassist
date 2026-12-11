@@ -234,6 +234,7 @@
     "GET /api/auto-reach/conversation-label/{}",
     "GET /api/auto-reach/conversation-note",
     "GET /api/auto-reach/conversation-note/my-mentions",
+    "GET /api/auto-reach/cost-overview",
     "GET /api/auto-reach/crm-oauth/{}/callback",
     "GET /api/auto-reach/crm-sync/status",
     "GET /api/auto-reach/crm-task",

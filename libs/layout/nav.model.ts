@@ -1027,6 +1027,13 @@ export const NAV: readonly NavGroup[] = [
         //tenantOnly: true,
       },
       {
+        label: 'Costs',
+        icon: 'billing',
+        route: '/billing/costs',
+        menu: 'settings',
+        permission: 'AutoReach.Billing',
+      },
+      {
         label: 'Invoices',
         icon: 'document',
         route: '/billing/invoices',
