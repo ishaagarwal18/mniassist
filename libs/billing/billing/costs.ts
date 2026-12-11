@@ -1,16 +1,22 @@
+import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { RouterLink } from '@angular/router';
-import { map } from 'rxjs';
+import { firstValueFrom, map } from 'rxjs';
 
 import { CostOverviewDto, CostOverviewService } from '@autoreach/api/billing/cost-overview.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { CampaignStore } from '@autoreach/core/services/campaign.service';
 import { ReportPeriodStore, changeOf } from '@autoreach/core/services/report-period.store';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { count, inr } from '@autoreach/core/util/format';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArBanner, ArButton, ArCard, ArStatTile, StatTone } from '@autoreach/ui';
 import { ArPeriodPicker } from '@autoreach/ui/period-picker';
-import { dailyBars, runwayNote, runwayTone, shareOf } from './costs.logic';
+import { budgetNote, dailyBars, runwayNote, runwayTone, shareOf } from './costs.logic';
+import { rupeesToPaise } from './meta-invoice-logic';
 import { categoryLabel } from './rate-history-card';
 
 /**
@@ -55,6 +61,38 @@ import { categoryLabel } from './rate-history-card';
             </p>
           </ar-card>
         } @else {
+          <ar-card heading="Monthly message budget">
+            @if (canSetBudget()) {
+              <button card-actions ar-button variant="ghost" type="button" (click)="editBudget()">
+                {{ v.budget.budgetInPaise > 0 ? 'Change budget' : 'Set a budget' }}
+              </button>
+            }
+            @if (v.budget.budgetInPaise > 0) {
+              <div
+                class="co__meter"
+                role="progressbar"
+                [attr.aria-valuenow]="v.budget.percentUsed"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                [attr.aria-label]="'Monthly message budget used'"
+              >
+                <div
+                  class="co__meter-fill"
+                  [class.co__meter-fill--warn]="v.budget.level === 2"
+                  [class.co__meter-fill--bad]="v.budget.level === 3"
+                  [style.width.%]="meterWidth(v.budget.percentUsed)"
+                ></div>
+              </div>
+              <p class="co__muted">{{ budgetText() }}</p>
+            } @else {
+              <p class="co__muted">
+                No budget set. Set the most you want to be charged for messages in a month, and
+                campaigns will pause instead of going past it. Replies, one-time codes and reminders
+                already set up are never held back.
+              </p>
+            }
+          </ar-card>
+
           <ar-card heading="Spend each day">
             <div class="co__bars" role="img" [attr.aria-label]="'Message spend for each day'">
               @for (b of bars(); track b.day) {
@@ -177,6 +215,51 @@ export class ArCosts {
   protected readonly view = computed<CostOverviewDto | null>(() =>
     this.data.hasValue() ? this.data.value() : null,
   );
+
+  private readonly permissions = inject(PermissionService);
+  private readonly dialogs = inject(ConfirmService);
+  private readonly toast = inject(ToastService);
+  protected readonly canSetBudget = grantedPolicy('AutoReach.Billing.ManagePlan', this.permissions);
+
+  protected readonly budgetText = computed(() => {
+    const b = this.view()?.budget;
+    return b ? budgetNote(b.spentThisMonthInPaise, b.budgetInPaise, b.percentUsed, b.level) : '';
+  });
+
+  protected meterWidth(percent: number): number {
+    return Math.max(0, Math.min(100, percent));
+  }
+
+  protected async editBudget(): Promise<void> {
+    const current = this.view()?.budget.budgetInPaise ?? 0;
+    const v = await this.dialogs.prompt({
+      title: 'Monthly message budget',
+      message:
+        'The most you want to be charged for messages in a month, before GST. Campaigns pause when it is reached. Enter 0 for no limit.',
+      fields: [
+        {
+          key: 'amount',
+          label: 'Budget (₹)',
+          value: current > 0 ? String(current / 100) : '',
+          required: true,
+        },
+      ],
+      confirmText: 'Save budget',
+    });
+    if (!v) return;
+    const paise = rupeesToPaise(v['amount']);
+    if (paise === null) {
+      this.toast.warning('Enter the budget in rupees, for example 25,000.');
+      return;
+    }
+    try {
+      await firstValueFrom(this.api.setBudget(paise));
+      this.toast.success(paise > 0 ? 'Monthly budget saved.' : 'Monthly budget removed.');
+      this.data.reload();
+    } catch (e) {
+      this.toast.error(readApiError(e, 'The budget could not be saved.'));
+    }
+  }
 
   protected readonly bars = computed(() => {
     const v = this.view();

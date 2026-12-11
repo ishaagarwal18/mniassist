@@ -825,6 +825,7 @@
     "POST /api/auto-reach/conversation-label/set-for-conversation/{}",
     "POST /api/auto-reach/conversation-label/set-status/{}",
     "POST /api/auto-reach/conversation-note",
+    "POST /api/auto-reach/cost-overview/set-budget",
     "POST /api/auto-reach/crm-oauth/{}/start",
     "POST /api/auto-reach/crm-sync/resync/{}",
     "POST /api/auto-reach/crm-task",

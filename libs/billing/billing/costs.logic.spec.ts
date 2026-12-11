@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { dailyBars, runwayNote, runwayTone, shareOf } from './costs.logic';
+import { budgetNote, budgetTone, dailyBars, runwayNote, runwayTone, shareOf } from './costs.logic';
 
 describe('cost screen logic', () => {
   it('worries as the wallet runs low', () => {
@@ -50,5 +50,22 @@ describe('cost screen logic', () => {
   it('works out a share, and none of nothing', () => {
     expect(shareOf(25, 200)).toBe(13);
     expect(shareOf(5, 0)).toBe(0);
+  });
+
+  it('puts the budget in words at each level', () => {
+    expect(budgetNote(10000, 100000, 10, 1)).toBe(
+      '₹100 of ₹1,000 used (10%). ₹900 left this month.',
+    );
+    expect(budgetNote(85000, 100000, 85, 2)).toBe(
+      '₹850 of ₹1,000 used (85%). ₹150 left before campaigns pause.',
+    );
+    expect(budgetNote(100000, 100000, 100, 3)).toContain('campaigns are paused');
+    expect(budgetNote(0, 0, 0, 0)).toBe('');
+  });
+
+  it('colours the bar by level', () => {
+    expect(budgetTone(1)).toBe('neutral');
+    expect(budgetTone(2)).toBe('amber');
+    expect(budgetTone(3)).toBe('bad');
   });
 });

@@ -33,6 +33,16 @@ export interface CostByCampaignDto {
 }
 
 /** Where a workspace's money goes: charged for messages, by day, type, number and campaign, against the period before and the wallet. */
+/** The workspace's own monthly message budget and how much of it is used this Indian month. */
+export interface CostOverviewBudgetDto {
+  /** 0 when no budget is set. */
+  budgetInPaise: number;
+  spentThisMonthInPaise: number;
+  percentUsed: number;
+  /** 0 none, 1 ok, 2 warning (80% or more), 3 reached. */
+  level: number;
+}
+
 export interface CostOverviewDto {
   periodStartUtc: string;
   periodEndUtc: string;
@@ -47,6 +57,7 @@ export interface CostOverviewDto {
   walletBalanceInPaise: number;
   averageDailySpendInPaise: number;
   walletDaysLeft?: number | null;
+  budget: CostOverviewBudgetDto;
   daily: CostByDayDto[];
   byCategory: CostByCategoryDto[];
   byChannel: CostByChannelDto[];
@@ -65,6 +76,17 @@ export class CostOverviewService {
         method: 'GET',
         url: '/api/auto-reach/cost-overview',
         params: { fromUtc, toUtc },
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  /** Sets the most the workspace wants to be charged for messages in a month; 0 removes the limit. */
+  setBudget = (monthlyBudgetInPaise: number, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, CostOverviewBudgetDto>(
+      {
+        method: 'POST',
+        url: '/api/auto-reach/cost-overview/set-budget',
+        body: { monthlyBudgetInPaise },
       },
       { apiName: this.apiName, ...config },
     );

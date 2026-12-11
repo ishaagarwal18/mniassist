@@ -109,6 +109,7 @@ const CHECK: Record<PreflightCheck, string> = {
   [PreflightCheck.TierHeadroom]: 'Tier headroom',
   [PreflightCheck.WalletBalance]: 'Wallet covers the estimate',
   [PreflightCheck.AudienceEngagement]: 'Audience is likely to read it',
+  [PreflightCheck.MessageBudget]: 'Within your monthly message budget',
 };
 
 function toCampaign(c: CampaignDto): Campaign {

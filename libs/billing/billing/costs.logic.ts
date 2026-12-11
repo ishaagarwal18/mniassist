@@ -60,3 +60,21 @@ export function dailyBars(daily: readonly CostByDayDto[], fromUtc: string, toUtc
 export function shareOf(part: number, total: number): number {
   return total > 0 ? Math.round((100 * part) / total) : 0;
 }
+
+/** The budget in words: how much is used, what is left, and what happens next. */
+export function budgetNote(spent: number, budget: number, percent: number, level: number): string {
+  const rupees = (p: number) => '₹' + Math.round(p / 100).toLocaleString('en-IN');
+  if (budget <= 0) return '';
+  if (level === 3) {
+    return `${rupees(spent)} of ${rupees(budget)} used. The budget is reached, so campaigns are paused until you raise it or the month turns.`;
+  }
+  const left = rupees(Math.max(0, budget - spent));
+  return level === 2
+    ? `${rupees(spent)} of ${rupees(budget)} used (${percent}%). ${left} left before campaigns pause.`
+    : `${rupees(spent)} of ${rupees(budget)} used (${percent}%). ${left} left this month.`;
+}
+
+/** The colour of the budget bar. */
+export function budgetTone(level: number): 'neutral' | 'amber' | 'bad' {
+  return level === 3 ? 'bad' : level === 2 ? 'amber' : 'neutral';
+}
