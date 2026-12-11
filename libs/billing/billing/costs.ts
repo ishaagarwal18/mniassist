@@ -69,6 +69,20 @@ import { categoryLabel } from './rate-history-card';
             </p>
           </ar-card>
         } @else {
+          @if (v.advice.length > 0) {
+            <ar-card heading="Ways to spend less">
+              <ul class="co__advice">
+                @for (a of v.advice; track a.kind + a.title) {
+                  <li>
+                    <strong>{{ a.title }}</strong>
+                    <p class="co__muted">{{ a.text }}</p>
+                  </li>
+                }
+              </ul>
+              <a ar-button variant="ghost" routerLink="/billing">Review your plan</a>
+            </ar-card>
+          }
+
           <ar-card heading="Monthly message budget">
             @if (canSetBudget()) {
               <button card-actions ar-button variant="ghost" type="button" (click)="editBudget()">

@@ -43,6 +43,16 @@ export interface CostOverviewBudgetDto {
   level: number;
 }
 
+/** One thing the workspace could do to spend less, or to avoid being stopped by a limit. Advice only. */
+export interface CostAdviceDto {
+  /** annual, smaller-plan or near-limit. */
+  kind: string;
+  title: string;
+  text: string;
+  /** 0 when the advice is not about saving. */
+  savingPerYearInPaise: number;
+}
+
 /** The AI features the workspace has used this month. Not a charge: AI is part of the plan. */
 export interface CostOverviewAiDto {
   callsThisMonth: number;
@@ -68,6 +78,7 @@ export interface CostOverviewDto {
   walletDaysLeft?: number | null;
   budget: CostOverviewBudgetDto;
   ai: CostOverviewAiDto;
+  advice: CostAdviceDto[];
   daily: CostByDayDto[];
   byCategory: CostByCategoryDto[];
   byChannel: CostByChannelDto[];
