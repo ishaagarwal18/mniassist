@@ -440,6 +440,13 @@ export class CurrentUserService {
     if (this.endingSession) return;
     this.endingSession = true;
     const here = this.router.url;
+    // The public front page needs no sign-in: an old, expired session there is dropped quietly
+    // and the visitor stays on the page instead of being sent to the sign-in screen.
+    if (/^\/?(welcome)?([?#].*)?$/.test(here)) {
+      this.clearLocalSession(false);
+      this.endingSession = false;
+      return;
+    }
     try {
       if (here && !here.startsWith('/login')) sessionStorage.setItem(RETURN_URL_KEY, here);
     } catch {
@@ -463,7 +470,7 @@ export class CurrentUserService {
     this.clearLocalSession();
   }
 
-  private clearLocalSession(): void {
+  private clearLocalSession(goToSignIn = true): void {
     this.tenantLookup = undefined;
     this.injector.get(OAuthService).logOut(true);
     this.injector.get(RememberMeService).remove();
@@ -485,7 +492,7 @@ export class CurrentUserService {
       currentTenant: { isAvailable: false },
       auth: { grantedPolicies: {} },
     });
-    void this.router.navigateByUrl('/login', { replaceUrl: true });
+    if (goToSignIn) void this.router.navigateByUrl('/login', { replaceUrl: true });
   }
 
   logout(): void {
