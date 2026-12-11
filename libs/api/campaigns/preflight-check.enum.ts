@@ -6,6 +6,7 @@ export enum PreflightCheck {
   AudienceNotEmpty = 3,
   TierHeadroom = 4,
   WalletBalance = 5,
+  AudienceEngagement = 6,
 }
 
 export const preflightCheckOptions = mapEnumToOptions(PreflightCheck);

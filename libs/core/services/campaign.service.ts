@@ -108,6 +108,7 @@ const CHECK: Record<PreflightCheck, string> = {
   [PreflightCheck.AudienceNotEmpty]: 'Audience not empty',
   [PreflightCheck.TierHeadroom]: 'Tier headroom',
   [PreflightCheck.WalletBalance]: 'Wallet covers the estimate',
+  [PreflightCheck.AudienceEngagement]: 'Audience is likely to read it',
 };
 
 function toCampaign(c: CampaignDto): Campaign {
