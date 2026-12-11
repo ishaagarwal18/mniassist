@@ -230,7 +230,7 @@ export class ArCosts {
     const days = this.view()?.walletDaysLeft;
     if (days == null || days > 7) return null;
     return {
-      tone: days <= 3 ? ('bad' as const) : ('amber' as const),
+      tone: days <= 3 ? ('bad' as const) : ('warn' as const),
       text:
         days <= 3
           ? 'Your wallet may run out within days at this pace. Top up so messages keep going out.'
