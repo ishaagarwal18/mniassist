@@ -78,3 +78,37 @@ export function budgetNote(spent: number, budget: number, percent: number, level
 export function budgetTone(level: number): 'neutral' | 'amber' | 'bad' {
   return level === 3 ? 'bad' : level === 2 ? 'amber' : 'neutral';
 }
+
+const AI_FEATURES: Record<string, string> = {
+  ChatbotResponder: 'Assistant replies to customers',
+  KnowledgeService: 'Answers from your knowledge base',
+  ReportNarrator: 'Report summaries',
+  ModelAiCompletionProvider: 'Reply suggestions and drafts',
+  RfqDocumentReader: 'Quote requests read from files',
+  PhotoQuoteAppService: 'Quotes from photos',
+  BusinessCardAppService: 'Visiting cards read',
+  TenderAlertExtractionJob: 'Tender alerts read',
+  FaultCodeExtractionJob: 'Fault codes read from manuals',
+  CallAssistAppService: 'Call assist for your team',
+  IvrLookupService: 'Phone menu look-ups',
+  VoiceAgentBuilder: 'Voice agent builder',
+  VoiceCallAnalyzer: 'Call summaries',
+  WhatsAppCallAppService: 'WhatsApp call summaries',
+};
+
+/** A feature's code name in words: known ones by name, any other split at its capitals. */
+export function aiFeatureLabel(feature: string): string {
+  if (AI_FEATURES[feature]) return AI_FEATURES[feature];
+  const words = feature.replace(/([a-z0-9])([A-Z])/g, '$1 $2').toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
+/** The AI allowance in words: how much is used, and what happens at the limit. */
+export function aiUseNote(calls: number, cap: number): string {
+  if (cap <= 0)
+    return `${calls.toLocaleString('en-IN')} uses this month. There is no limit on your plan.`;
+  const left = Math.max(0, cap - calls);
+  return left === 0
+    ? `${calls.toLocaleString('en-IN')} of ${cap.toLocaleString('en-IN')} uses this month. The limit is reached; AI features start again next month.`
+    : `${calls.toLocaleString('en-IN')} of ${cap.toLocaleString('en-IN')} uses this month. ${left.toLocaleString('en-IN')} left.`;
+}

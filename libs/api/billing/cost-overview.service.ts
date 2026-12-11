@@ -43,6 +43,15 @@ export interface CostOverviewBudgetDto {
   level: number;
 }
 
+/** The AI features the workspace has used this month. Not a charge: AI is part of the plan. */
+export interface CostOverviewAiDto {
+  callsThisMonth: number;
+  /** 0 when there is no limit. */
+  monthlyCap: number;
+  /** By feature, most used first; the feature is a code name such as ChatbotResponder. */
+  byFeature: { feature: string; calls: number }[];
+}
+
 export interface CostOverviewDto {
   periodStartUtc: string;
   periodEndUtc: string;
@@ -58,6 +67,7 @@ export interface CostOverviewDto {
   averageDailySpendInPaise: number;
   walletDaysLeft?: number | null;
   budget: CostOverviewBudgetDto;
+  ai: CostOverviewAiDto;
   daily: CostByDayDto[];
   byCategory: CostByCategoryDto[];
   byChannel: CostByChannelDto[];

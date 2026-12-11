@@ -53,6 +53,8 @@ export interface AiProviderSettings {
   voiceEngines: string[];
   /** What AI calls cost the platform, for each call's estimated cost. */
   voiceCostRates: VoiceCostRates;
+  /** The most AI uses one workspace may make in an Indian month; 0 is no limit. */
+  monthlyCallCap: number;
 }
 
 /** AI call rates in paise: per million tokens, per minute, or per 1,000 characters spoken. */
@@ -125,12 +127,19 @@ export class AiProviderSettingsService {
     voiceEngineFallback: boolean,
     voiceCostRates?: VoiceCostRates,
     disabledProviders?: string[],
+    monthlyCallCap?: number,
   ) {
     return this.rest.request<unknown, AiProviderSettings>(
       {
         method: 'PUT',
         url: '/api/auto-reach/ai-provider-settings',
-        body: { analysisProvider, voiceEngineFallback, voiceCostRates, disabledProviders },
+        body: {
+          analysisProvider,
+          voiceEngineFallback,
+          voiceCostRates,
+          disabledProviders,
+          monthlyCallCap,
+        },
       },
       { apiName: 'AutoReach' },
     );
@@ -288,6 +297,37 @@ export class AiProviderSettingsService {
           }
           @if (ratesSaved()) {
             <p role="status">Rates saved.</p>
+          }
+        </section>
+
+        <section class="card" aria-labelledby="ai-limit">
+          <h2 id="ai-limit">AI use limit</h2>
+          <p>
+            The most AI uses one workspace may make in an Indian month: replies from the assistant,
+            report summaries, document and card reading and the rest. The AI is paid for by the
+            platform, not by a workspace's wallet, so this stops one workspace running up the bill.
+            0 means no limit. When a workspace reaches it, AI features say so and start again next
+            month; replies already sent are not affected.
+          </p>
+          <label class="ar-field"
+            ><span>Uses per workspace each month</span>
+            <input
+              class="ar-field__input"
+              type="number"
+              min="0"
+              max="100000000"
+              step="1"
+              [ngModel]="callCap()"
+              (ngModelChange)="setCallCap($event)"
+              [disabled]="busy()"
+          /></label>
+          <div class="row">
+            <button ar-button type="button" [disabled]="busy()" (click)="saveCallCap()">
+              {{ busy() ? 'Saving…' : 'Save limit' }}
+            </button>
+          </div>
+          @if (capSaved()) {
+            <p role="status">Limit saved.</p>
           }
         </section>
 
@@ -688,9 +728,42 @@ export class ArAiProviders implements OnInit {
     this.settings.set(settings);
     this.choice.set(settings.analysisProvider);
     this.fallback.set(settings.voiceEngineFallback);
+    this.callCap.set(settings.monthlyCallCap ?? 0);
     const rupees: Record<string, number> = {};
     for (const f of RATE_FIELDS) rupees[f.key] = (settings.voiceCostRates?.[f.key] ?? 0) / 100;
     this.rates.set(rupees);
+  }
+
+  protected readonly callCap = signal<number | null>(0);
+  protected readonly capSaved = signal(false);
+
+  protected setCallCap(value: number | string | null): void {
+    this.callCap.set(value === '' || value == null ? null : Number(value));
+    this.capSaved.set(false);
+  }
+
+  protected async saveCallCap(): Promise<void> {
+    const s = this.settings();
+    const cap = this.callCap();
+    if (this.busy() || !s) return;
+    if (cap == null || !Number.isInteger(cap) || cap < 0 || cap > 100_000_000) {
+      this.toasts.warning('Enter a whole number from 0 up, where 0 means no limit.');
+      return;
+    }
+    this.busy.set(true);
+    try {
+      this.show(
+        await firstValueFrom(
+          this.api.update(null, s.voiceEngineFallback, undefined, undefined, cap),
+        ),
+      );
+      this.capSaved.set(true);
+      this.toasts.success('AI use limit saved.', 'Saved');
+    } catch {
+      this.toasts.error('The limit could not be saved.', 'Not saved');
+    } finally {
+      this.busy.set(false);
+    }
   }
 
   protected setRate(key: string, value: number | string | null): void {

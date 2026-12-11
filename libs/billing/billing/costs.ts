@@ -15,7 +15,15 @@ import { count, inr } from '@autoreach/core/util/format';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArBanner, ArButton, ArCard, ArStatTile, StatTone } from '@autoreach/ui';
 import { ArPeriodPicker } from '@autoreach/ui/period-picker';
-import { budgetNote, dailyBars, runwayNote, runwayTone, shareOf } from './costs.logic';
+import {
+  aiFeatureLabel,
+  aiUseNote,
+  budgetNote,
+  dailyBars,
+  runwayNote,
+  runwayTone,
+  shareOf,
+} from './costs.logic';
 import { rupeesToPaise } from './meta-invoice-logic';
 import { categoryLabel } from './rate-history-card';
 
@@ -91,6 +99,32 @@ import { categoryLabel } from './rate-history-card';
                 already set up are never held back.
               </p>
             }
+          </ar-card>
+
+          <ar-card heading="AI use this month">
+            <p class="co__muted">{{ aiText() }}</p>
+            @if (v.ai.byFeature.length > 0) {
+              <table class="co__table">
+                <thead>
+                  <tr>
+                    <th>Feature</th>
+                    <th class="n">Uses</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (f of v.ai.byFeature; track f.feature) {
+                    <tr>
+                      <td>{{ aiLabel(f.feature) }}</td>
+                      <td class="n">{{ count(f.calls) }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            }
+            <p class="co__muted">
+              AI is part of your plan and is not charged to your wallet. This shows what it was used
+              for.
+            </p>
           </ar-card>
 
           <ar-card heading="Spend each day">
@@ -224,6 +258,12 @@ export class ArCosts {
   protected readonly budgetText = computed(() => {
     const b = this.view()?.budget;
     return b ? budgetNote(b.spentThisMonthInPaise, b.budgetInPaise, b.percentUsed, b.level) : '';
+  });
+
+  protected readonly aiLabel = aiFeatureLabel;
+  protected readonly aiText = computed(() => {
+    const a = this.view()?.ai;
+    return a ? aiUseNote(a.callsThisMonth, a.monthlyCap) : '';
   });
 
   protected meterWidth(percent: number): number {

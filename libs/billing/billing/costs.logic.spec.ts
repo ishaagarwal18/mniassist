@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { budgetNote, budgetTone, dailyBars, runwayNote, runwayTone, shareOf } from './costs.logic';
+import {
+  aiFeatureLabel,
+  aiUseNote,
+  budgetNote,
+  budgetTone,
+  dailyBars,
+  runwayNote,
+  runwayTone,
+  shareOf,
+} from './costs.logic';
 
 describe('cost screen logic', () => {
   it('worries as the wallet runs low', () => {
@@ -67,5 +76,16 @@ describe('cost screen logic', () => {
     expect(budgetTone(1)).toBe('neutral');
     expect(budgetTone(2)).toBe('amber');
     expect(budgetTone(3)).toBe('bad');
+  });
+
+  it('names an AI feature in words, a known one and an unknown one', () => {
+    expect(aiFeatureLabel('ChatbotResponder')).toBe('Assistant replies to customers');
+    expect(aiFeatureLabel('SomeNewJob')).toBe('Some new job');
+  });
+
+  it('puts the AI allowance in words, with and without a limit', () => {
+    expect(aiUseNote(1200, 0)).toBe('1,200 uses this month. There is no limit on your plan.');
+    expect(aiUseNote(300, 1000)).toBe('300 of 1,000 uses this month. 700 left.');
+    expect(aiUseNote(1000, 1000)).toContain('The limit is reached');
   });
 });

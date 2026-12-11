@@ -28,6 +28,7 @@ const fromConfig: AiProviderSettings = {
   ],
   voiceEngineFallback: true,
   voiceEngines: ['realtime'],
+  monthlyCallCap: 0,
   voiceCostRates: {
     realtimeInputPerMillion: 281600,
     realtimeOutputPerMillion: 563200,
