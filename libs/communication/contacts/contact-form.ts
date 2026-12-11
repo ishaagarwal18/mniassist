@@ -49,11 +49,23 @@ import {
   syncAccountToDraft,
   validateContactDraft,
 } from './contact-form.logic';
+import { CARD_LANGUAGES, CardLanguage, recognizeCard } from './card-ocr';
+import { ArCardReview, CardMapping } from './card-review';
+import { CardFields, cardLines, parseCardText } from './card-text';
 import { parseVCards } from './vcard';
 
 @Component({
   selector: 'ar-contact-form',
-  imports: [ArTopbar, ArButton, ArBanner, ArIcon, ArChip, ArCustomFieldInputs, RouterLink],
+  imports: [
+    ArTopbar,
+    ArButton,
+    ArBanner,
+    ArIcon,
+    ArChip,
+    ArCustomFieldInputs,
+    ArCardReview,
+    RouterLink,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact-form.html',
   styleUrl: './contact-form.scss',
@@ -95,7 +107,17 @@ export class ArContactForm implements OnInit {
   protected readonly draft = signal<ContactDraft>({ ...BLANK_CONTACT_DRAFT });
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
-  protected readonly reading = signal<'card' | 'vcard' | null>(null);
+  protected readonly reading = signal<'card' | 'vcard' | 'ocr' | null>(null);
+  /** The free, in-browser card scan: the language on the card, and how far along the read is (0 to 100). */
+  protected readonly cardLanguages = CARD_LANGUAGES;
+  protected readonly ocrLanguage = signal<CardLanguage>('eng');
+  protected readonly ocrPercent = signal(0);
+  /** What the free scan read, waiting for the person to confirm which piece goes into which field. */
+  protected readonly cardReview = signal<{
+    fields: CardFields;
+    lines: string[];
+    hardToRead: boolean;
+  } | null>(null);
   protected readonly filledFrom = signal<string | null>(null);
   protected readonly otherPhones = signal<string[]>([]);
 
@@ -286,6 +308,69 @@ export class ArContactForm implements OnInit {
     } finally {
       this.reading.set(null);
     }
+  }
+
+  protected onOcrLanguage(event: Event): void {
+    this.ocrLanguage.set((event.target as HTMLSelectElement).value as CardLanguage);
+  }
+
+  /**
+   * Read the visiting card photo in the browser with free OCR (Tesseract): the same fields as the AI scan, at no cost, and the
+   * photo never leaves the device. The result is only a suggestion; the person checks it before saving.
+   */
+  protected async readCardFree(event: Event): Promise<void> {
+    const inputEl = event.target as HTMLInputElement;
+    const file = inputEl.files?.[0];
+    inputEl.value = '';
+    if (!file) return;
+
+    if (!file.type.startsWith('image/')) {
+      this.toast.warning('Choose a photo of the card (JPEG or PNG).', 'Visiting card');
+      return;
+    }
+
+    this.reading.set('ocr');
+    this.ocrPercent.set(0);
+    try {
+      const read = await recognizeCard(file, this.ocrLanguage(), (f) =>
+        this.ocrPercent.set(Math.round(f * 100)),
+      );
+      const lines = cardLines(read.text);
+      if (lines.length === 0) {
+        this.toast.warning(
+          'No details could be read from that photo. Try a sharper, well-lit photo, or enter them manually.',
+          'Visiting card',
+        );
+        return;
+      }
+
+      // Nothing goes into the form yet: the person confirms or corrects each field first.
+      this.cardReview.set({
+        fields: parseCardText(read.text, [read.sparse], read.reliable),
+        lines,
+        hardToRead: read.confidence < 60,
+      });
+    } catch {
+      this.toast.error(
+        'The free scan could not read that photo. Please try again, or enter the details manually.',
+        'Visiting card',
+      );
+    } finally {
+      this.reading.set(null);
+    }
+  }
+
+  /** The person confirmed the mapping of the scanned card: put it in the form, with any other numbers noted. */
+  protected applyCardReview(mapping: CardMapping): void {
+    const review = this.cardReview();
+    const chosen = cleanWhatsAppNumber(mapping.waId);
+    const others = (review?.fields.phones ?? []).filter((p) => p !== chosen);
+    this.applySmartFill({ ...mapping }, 'visiting card photo (free scan)', others);
+    this.cardReview.set(null);
+  }
+
+  protected discardCardReview(): void {
+    this.cardReview.set(null);
   }
 
   /** Read vCard (.vcf) shared from mobile/desktop */

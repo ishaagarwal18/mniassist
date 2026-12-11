@@ -29,57 +29,6 @@
       <ar-banner tone="bad" class="form-banner">{{ err }}</ar-banner>
     }
 
-    <!-- 1. Page Header with Breadcrumbs, Title and Quick Actions -->
-    <header class="page-header-card">
-      <div class="page-header-card__left">
-        <nav class="contact-breadcrumb" aria-label="Breadcrumb">
-          <a routerLink="/contacts" class="contact-breadcrumb__link">Customers</a>
-          <span class="contact-breadcrumb__sep"><ar-icon name="chevron" [size]="12" /></span>
-          <a routerLink="/contacts" class="contact-breadcrumb__link">Contacts</a>
-          <span class="contact-breadcrumb__sep"><ar-icon name="chevron" [size]="12" /></span>
-          <span class="contact-breadcrumb__current">{{
-            isEdit() ? 'Edit Contact' : 'New Contact'
-          }}</span>
-        </nav>
-        <div class="page-header-card__title-row">
-          <h1 class="page-header-card__title">{{ isEdit() ? 'Edit Contact' : 'New Contact' }}</h1>
-          @if (isEdit()) {
-            <span class="badge-status badge-status--edit">Editing</span>
-          }
-        </div>
-        <p class="page-header-card__desc">
-          {{
-            isEdit()
-              ? 'Update contact profile, corporate account link, and commercial decision role.'
-              : 'Add a verified business contact with WhatsApp communication and quote capabilities.'
-          }}
-        </p>
-      </div>
-
-      <div class="page-header-card__actions">
-        <button
-          ar-button
-          type="button"
-          variant="ghost"
-          class="btn-header-cancel"
-          (click)="cancel()"
-        >
-          Cancel
-        </button>
-        <button
-          ar-button
-          type="button"
-          variant="primary"
-          icon="check"
-          class="btn-header-save"
-          [disabled]="busy()"
-          (click)="save()"
-        >
-          {{ busy() ? 'Saving…' : isEdit() ? 'Save Changes' : 'Create Contact' }}
-        </button>
-      </div>
-    </header>
-
     <!-- 2. Quick Import Assistant (AI OCR & vCard) -->
     <section class="quick-import-card" aria-label="Quick Import Assistant">
       <div class="quick-import-card__header">
@@ -108,6 +57,38 @@
           />
         </label>
 
+        <label
+          class="import-action-btn"
+          [class.import-action-btn--busy]="reading() === 'ocr'"
+          title="Reads the card on your own device with free text recognition. Nothing is uploaded."
+        >
+          <ar-icon name="camera" [size]="16" />
+          <span>{{ reading() === 'ocr' ? 'Reading card…' : 'Scan Card (Free)' }}</span>
+          @if (reading() === 'ocr') {
+            <span class="import-action-btn__percent">{{ ocrPercent() }}%</span>
+          }
+          <input
+            type="file"
+            accept="image/jpeg,image/png,image/webp,image/*"
+            capture="environment"
+            [disabled]="!!reading() || busy()"
+            (change)="readCardFree($event)"
+          />
+        </label>
+
+        <label class="import-action-lang">
+          <span class="import-action-lang__label">Card language</span>
+          <select
+            [disabled]="!!reading() || busy()"
+            [value]="ocrLanguage()"
+            (change)="onOcrLanguage($event)"
+          >
+            @for (l of cardLanguages; track l.code) {
+              <option [value]="l.code" [selected]="l.code === ocrLanguage()">{{ l.label }}</option>
+            }
+          </select>
+        </label>
+
         <label class="import-action-btn" [class.import-action-btn--busy]="reading() === 'vcard'">
           <ar-icon name="card" [size]="16" />
           <span>{{ reading() === 'vcard' ? 'Reading vCard…' : 'Import vCard (.vcf)' }}</span>
@@ -119,6 +100,16 @@
           />
         </label>
       </div>
+
+      @if (cardReview(); as review) {
+        <ar-card-review
+          [fields]="review.fields"
+          [lines]="review.lines"
+          [hardToRead]="review.hardToRead"
+          (apply)="applyCardReview($event)"
+          (discard)="discardCardReview()"
+        />
+      }
 
       @if (filledFrom(); as source) {
         <div class="import-notice" role="status">
@@ -500,28 +491,6 @@
       <footer class="form-footer-bar">
         <div class="form-footer-bar__note">
           <span class="req-indicator">*</span> Fields marked with an asterisk are required
-        </div>
-        <div class="form-footer-bar__actions">
-          <button
-            ar-button
-            type="button"
-            variant="ghost"
-            class="btn-footer-cancel"
-            (click)="cancel()"
-          >
-            Cancel
-          </button>
-          <button
-            ar-button
-            type="button"
-            variant="primary"
-            icon="check"
-            class="btn-footer-save"
-            [disabled]="busy()"
-            (click)="save()"
-          >
-            {{ busy() ? 'Saving…' : isEdit() ? 'Save Changes' : 'Create Contact' }}
-          </button>
         </div>
       </footer>
     </form>

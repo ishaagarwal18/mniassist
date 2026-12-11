@@ -148,6 +148,14 @@ describe('ArContactForm (New Contact & Edit Contact Page)', () => {
     expect(inputs.length).toBeGreaterThanOrEqual(3);
   });
 
+  it('shows one Create Contact and one Cancel button, not a set in the header and another in the footer', async () => {
+    const fixture = await createFixture();
+    const buttons = [...fixture.nativeElement.querySelectorAll('button')] as HTMLButtonElement[];
+
+    expect(buttons.filter((b) => b.textContent?.trim() === 'Create Contact')).toHaveLength(1);
+    expect(buttons.filter((b) => b.textContent?.trim() === 'Cancel')).toHaveLength(1);
+  });
+
   it('navigates back to /contacts when Cancel is clicked', async () => {
     const fixture = await createFixture();
     const cancelButton = [...fixture.nativeElement.querySelectorAll('button')].find((b) =>

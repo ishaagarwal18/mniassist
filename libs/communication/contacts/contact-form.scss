@@ -713,3 +713,20 @@
     opacity: 1;
   }
 }
+
+.import-action-lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ar-fs-sm, 13px);
+  color: var(--ar-text-muted, #475569);
+}
+
+.import-action-lang select {
+  padding: 8px 10px;
+  border: 1px solid var(--ar-border, #cbd5e1);
+  border-radius: 8px;
+  background: var(--ar-surface, #fff);
+  color: inherit;
+  font: inherit;
+}
