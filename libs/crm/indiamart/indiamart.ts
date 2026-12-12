@@ -1,0 +1,766 @@
+import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { firstValueFrom } from 'rxjs';
+import { ToastService } from '@autoreach/core/ui/toast.service';
+import { readApiError } from '@autoreach/core/util/api-error';
+import { ArTopbar } from '@autoreach/layout/topbar';
+import {
+  IndiaMartLeadStatus,
+  IndiaMartReplyStatus,
+  IndiaMartService,
+  type IndiaMartLeadDetailDto,
+  type IndiaMartLeadDto,
+  type IndiaMartSettingsDto,
+  type IndiaMartSummaryDto,
+  type IndiaMartSyncRunDto,
+} from '@autoreach/api/india-mart/india-mart.service';
+import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '@autoreach/ui';
+import { GridModule } from '@syncfusion/ej2-angular-grids';
+import { ArGrid } from '@autoreach/ui/grid';
+import {
+  channelLabel,
+  leadLabel,
+  leadTone,
+  minuteToTime,
+  outcomeTone,
+  replyLabel,
+  replyTone,
+  timeToMinute,
+} from './indiamart.logic';
+
+function when(utc: string | null | undefined): string {
+  return utc
+    ? new Date(utc).toLocaleString('en-IN', {
+        day: 'numeric',
+        month: 'short',
+        hour: '2-digit',
+        minute: '2-digit',
+      })
+    : '—';
+}
+
+type Tab = 'leads' | 'settings' | 'runs';
+
+/**
+ * IndiaMART buyer enquiries: a dashboard, the lead list and detail, the reply and sync settings, and the sync log.
+ * The IndiaMART API client is not implemented until IndiaMART's documentation and a CRM key are available, so "Fetch now"
+ * reports that plainly instead of pretending. Replies stay off until an administrator turns them on here.
+ */
+@Component({
+  selector: 'ar-indiamart',
+  imports: [
+    ArTopbar,
+    ArButton,
+    ArCard,
+    ArChip,
+    ArBanner,
+    ArDialog,
+    RouterLink,
+    ArGrid,
+    GridModule,
+    FormsModule,
+  ],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <ar-topbar
+      title="IndiaMART leads"
+      subtitle="Buyer enquiries from IndiaMART, answered by WhatsApp and email"
+      help="Leads become contacts and enquiries once. Replies are off until you turn them on in Settings."
+    >
+      <button ar-button variant="primary" [disabled]="busy()" (click)="syncNow()">
+        Fetch leads now
+      </button>
+    </ar-topbar>
+
+    <div class="im ar-scroll">
+      @if (notice(); as n) {
+        <ar-banner [tone]="n.tone">{{ n.text }}</ar-banner>
+      }
+      @if (settings(); as s) {
+        @if (!s.clientAvailable) {
+          <ar-banner tone="warn">
+            The IndiaMART lead connection is not built yet: it needs IndiaMART's API documentation
+            and your CRM key. Settings, replies, approval and the lead list work; fetching leads
+            does not.
+          </ar-banner>
+        }
+      }
+
+      @if (summary(); as m) {
+        <div class="im__tiles">
+          <button class="im__tile" (click)="filterBy({})">
+            <b>{{ m.total }}</b
+            ><span>Total leads</span>
+          </button>
+          <button class="im__tile" (click)="filterBy({ replyStatus: none })">
+            <b>{{ m.new }}</b
+            ><span>New</span>
+          </button>
+          <button class="im__tile" (click)="filterBy({ replyStatus: sent })">
+            <b>{{ m.replied }}</b
+            ><span>Replied</span>
+          </button>
+          <button class="im__tile" (click)="filterBy({ replyStatus: needsApproval })">
+            <b>{{ m.pendingReplies }}</b
+            ><span>Pending replies ({{ m.awaitingApproval }} to approve)</span>
+          </button>
+          <button class="im__tile" (click)="filterBy({ replyStatus: failedReply })">
+            <b>{{ m.failedReplies }}</b
+            ><span>Failed replies</span>
+          </button>
+          <button class="im__tile" (click)="filterBy({})">
+            <b>{{ m.converted }}</b
+            ><span>Converted</span>
+          </button>
+          <button class="im__tile" (click)="filterBy({ followUp: true })">
+            <b>{{ m.followUpRequired }}</b
+            ><span>Follow-up required</span>
+          </button>
+          <button class="im__tile" (click)="filterBy({ status: failedImport })">
+            <b>{{ m.failedImports }}</b
+            ><span>Failed imports</span>
+          </button>
+        </div>
+      }
+
+      <div class="im__tabs" role="tablist">
+        <button role="tab" [attr.aria-selected]="tab() === 'leads'" (click)="tab.set('leads')">
+          Leads
+        </button>
+        <button
+          role="tab"
+          [attr.aria-selected]="tab() === 'settings'"
+          (click)="tab.set('settings')"
+        >
+          Settings
+        </button>
+        <button role="tab" [attr.aria-selected]="tab() === 'runs'" (click)="tab.set('runs')">
+          Sync log
+        </button>
+      </div>
+
+      @switch (tab()) {
+        @case ('leads') {
+          <ar-card heading="Leads">
+            <div class="im__filters">
+              <input
+                type="search"
+                placeholder="Search buyer, mobile, product, lead id"
+                [ngModel]="query()"
+                (ngModelChange)="query.set($event)"
+                (keyup.enter)="loadLeads()"
+                aria-label="Search leads"
+              />
+              <button ar-button variant="ghost" (click)="loadLeads()">Search</button>
+            </div>
+            <ejs-grid arGrid="indiamart-leads" [dataSource]="leads()" aria-label="IndiaMART leads">
+              <e-columns>
+                <e-column headerText="Lead date" width="130">
+                  <ng-template #template let-l>{{
+                    when(l.enquiredAtUtc ?? l.creationTime)
+                  }}</ng-template>
+                </e-column>
+                <e-column headerText="Buyer" width="160">
+                  <ng-template #template let-l>
+                    <div>
+                      {{ l.buyerName || '—' }}<span class="im__muted block">{{ l.company }}</span>
+                    </div>
+                  </ng-template>
+                </e-column>
+                <e-column headerText="Mobile" width="120"
+                  ><ng-template #template let-l>{{ l.mobile || '—' }}</ng-template></e-column
+                >
+                <e-column headerText="Product" width="170"
+                  ><ng-template #template let-l>{{ l.product || '—' }}</ng-template></e-column
+                >
+                <e-column headerText="Requirement" width="220"
+                  ><ng-template #template let-l>{{ l.message || '—' }}</ng-template></e-column
+                >
+                <e-column headerText="Status" width="130">
+                  <ng-template #template let-l
+                    ><ar-chip [tone]="leadTone(l.status, l.converted)">{{
+                      leadLabel(l.status, l.converted)
+                    }}</ar-chip></ng-template
+                  >
+                </e-column>
+                <e-column headerText="Reply" width="140">
+                  <ng-template #template let-l
+                    ><ar-chip [tone]="replyTone(l.replyStatus)">{{
+                      replyLabel(l.replyStatus)
+                    }}</ar-chip></ng-template
+                  >
+                </e-column>
+                <e-column headerText="Source" width="90"
+                  ><ng-template #template>IndiaMART</ng-template></e-column
+                >
+                <e-column headerText="Actions" width="120">
+                  <ng-template #template let-l
+                    ><button ar-button variant="ghost" (click)="open(l)">View</button></ng-template
+                  >
+                </e-column>
+              </e-columns>
+            </ejs-grid>
+          </ar-card>
+        }
+        @case ('settings') {
+          @if (form(); as f) {
+            <ar-card heading="Connection">
+              <div class="im__form">
+                <label
+                  >API key
+                  <input
+                    type="password"
+                    autocomplete="off"
+                    [placeholder]="
+                      settings()?.hasApiKey ? 'Stored — type to replace' : 'Paste the CRM key'
+                    "
+                    [ngModel]="apiKey()"
+                    (ngModelChange)="apiKey.set($event)"
+                /></label>
+                <label
+                  >API base URL
+                  <input
+                    type="url"
+                    [(ngModel)]="f.baseUrl"
+                    placeholder="https://… (from IndiaMART's documentation)"
+                /></label>
+                <label
+                  >First sync from
+                  <input
+                    type="date"
+                    [ngModel]="dateValue(f.initialSyncFromUtc)"
+                    (ngModelChange)="f.initialSyncFromUtc = $event ? $event + 'T00:00:00Z' : null"
+                /></label>
+                <label
+                  >Sync every (minutes)
+                  <input type="number" min="5" max="1440" [(ngModel)]="f.syncIntervalMinutes"
+                /></label>
+                <label
+                  >Retries on a temporary failure
+                  <input type="number" min="0" max="10" [(ngModel)]="f.maxRetries"
+                /></label>
+                <label class="im__check"
+                  ><input type="checkbox" [(ngModel)]="f.syncEnabled" /> Fetch leads
+                  automatically</label
+                >
+              </div>
+              <p class="im__muted">
+                The key is stored encrypted on the server and is never shown again.
+              </p>
+            </ar-card>
+
+            <ar-card heading="Replies">
+              <ar-banner tone="warn"
+                >Automatic replies are off until you turn them on. Nothing is sent to a buyer
+                without a WhatsApp channel and approved template, or email, below.</ar-banner
+              >
+              <div class="im__form">
+                <label class="im__check"
+                  ><input type="checkbox" [(ngModel)]="f.autoReplyEnabled" /> Send replies
+                  automatically</label
+                >
+                <label class="im__check"
+                  ><input type="checkbox" [(ngModel)]="f.requireApproval" /> Ask a person to approve
+                  each reply first</label
+                >
+                <label class="im__check"
+                  ><input type="checkbox" [(ngModel)]="f.replyByEmail" /> Reply by email</label
+                >
+                <label
+                  >WhatsApp channel id
+                  <input [(ngModel)]="f.replyChannelId" placeholder="Channel id (Channels screen)"
+                /></label>
+                <label
+                  >WhatsApp template id
+                  <input
+                    [(ngModel)]="f.whatsAppTemplateId"
+                    placeholder="Approved template; variables: name, product, company"
+                /></label>
+                <label>Company name in replies <input [(ngModel)]="f.companyName" /></label>
+                <label>Email subject <input [(ngModel)]="f.emailSubject" /></label>
+                <label
+                  >Delay before replying (minutes)
+                  <input type="number" min="0" [(ngModel)]="f.replyDelayMinutes"
+                /></label>
+                <label
+                  >Replies per lead, per channel
+                  <input type="number" min="1" max="5" [(ngModel)]="f.maxRepliesPerLead"
+                /></label>
+                <label
+                  >Working hours from
+                  <input
+                    type="time"
+                    [ngModel]="time(f.workStartMinute)"
+                    (ngModelChange)="f.workStartMinute = minute($event)"
+                /></label>
+                <label
+                  >Working hours to
+                  <input
+                    type="time"
+                    [ngModel]="time(f.workEndMinute)"
+                    (ngModelChange)="f.workEndMinute = minute($event)"
+                /></label>
+                <label
+                  >Minutes from UTC (India: 330)
+                  <input type="number" [(ngModel)]="f.utcOffsetMinutes"
+                /></label>
+                <label
+                  >Never reply when the enquiry mentions (comma separated)
+                  <input [(ngModel)]="f.excludedKeywords"
+                /></label>
+                <label class="im__wide"
+                  >Reply text — use &#123;name&#125;, &#123;product&#125;, &#123;company&#125;
+                  <textarea rows="8" [(ngModel)]="f.replyBody"></textarea>
+                </label>
+              </div>
+              <p class="im__muted">
+                The reply can only contain your own text and those three details. It never states
+                prices, stock or delivery.
+              </p>
+              <button ar-button variant="primary" [disabled]="busy()" (click)="saveSettings()">
+                Save settings
+              </button>
+            </ar-card>
+
+            @if (settings(); as s) {
+              <ar-card heading="Status">
+                <p class="im__muted">
+                  Last success {{ when(s.lastSuccessUtc) }} · last failure
+                  {{ when(s.lastFailureUtc) }} · next sync {{ when(s.nextSyncUtc) }}
+                </p>
+                @if (s.lastError) {
+                  <p class="im__error">{{ s.lastError }}</p>
+                }
+              </ar-card>
+            }
+          }
+        }
+        @case ('runs') {
+          <ar-card heading="Sync log">
+            <ejs-grid arGrid="indiamart-runs" [dataSource]="runs()" aria-label="Sync log">
+              <e-columns>
+                <e-column headerText="Started" width="140"
+                  ><ng-template #template let-r
+                    >{{ when(r.startedAtUtc) }}{{ r.manual ? ' (manual)' : '' }}</ng-template
+                  ></e-column
+                >
+                <e-column headerText="Result" width="110"
+                  ><ng-template #template let-r
+                    ><ar-chip [tone]="r.succeeded ? 'good' : 'bad'">{{
+                      r.succeeded ? 'OK' : 'Failed'
+                    }}</ar-chip></ng-template
+                  ></e-column
+                >
+                <e-column headerText="Fetched" field="fetched" width="90" />
+                <e-column headerText="Saved" field="saved" width="90" />
+                <e-column headerText="Duplicates" field="duplicates" width="100" />
+                <e-column headerText="Failed" field="failed" width="90" />
+                <e-column headerText="Error" width="300"
+                  ><ng-template #template let-r
+                    ><span class="im__error">{{ r.error }}</span></ng-template
+                  ></e-column
+                >
+              </e-columns>
+            </ejs-grid>
+          </ar-card>
+        }
+      }
+    </div>
+
+    @if (detail(); as d) {
+      <ar-dialog
+        [title]="d.buyerName || 'IndiaMART lead'"
+        width="min(720px, calc(100vw - 32px))"
+        (dismiss)="detail.set(null)"
+      >
+        <div class="im__detail">
+          <p class="im__muted">
+            Lead {{ d.externalId }} · {{ when(d.enquiredAtUtc ?? d.creationTime) }}
+          </p>
+          <p>
+            <b>{{ d.product || 'No product' }}</b> {{ d.quantity ? '· ' + d.quantity : '' }}
+          </p>
+          <p>{{ d.message }}</p>
+          <p class="im__muted">
+            {{ d.company }} · {{ d.mobile }} · {{ d.email }} · {{ d.city
+            }}{{ d.state ? ', ' + d.state : '' }}
+          </p>
+          @if (d.error) {
+            <p class="im__error">Import: {{ d.error }}</p>
+          }
+          <p>
+            <ar-chip [tone]="leadTone(d.status, d.converted)">{{
+              leadLabel(d.status, d.converted)
+            }}</ar-chip>
+            <ar-chip [tone]="replyTone(d.replyStatus)"
+              >Reply: {{ replyLabel(d.replyStatus) }}</ar-chip
+            >
+            @if (d.enquiryId) {
+              <a [routerLink]="['/enquiries', d.enquiryId]">Open enquiry</a>
+            }
+            @if (d.contactId) {
+              <a [routerLink]="['/contacts', d.contactId]">Open contact</a>
+            }
+          </p>
+          @if (d.replyError) {
+            <p class="im__error">{{ d.replyError }}</p>
+          }
+
+          <h4>Reply history</h4>
+          @for (r of d.replies; track r.id) {
+            <div class="im__reply">
+              <ar-chip [tone]="outcomeTone(r.outcome)">{{ channelLabel(r.channel) }}</ar-chip>
+              {{ when(r.creationTime) }}
+              <pre>{{ r.body }}</pre>
+              @if (r.detail) {
+                <span class="im__error">{{ r.detail }}</span>
+              }
+            </div>
+          } @empty {
+            <p class="im__muted">Nothing sent yet.</p>
+          }
+
+          @if (d.status === imported && d.replyStatus !== sent) {
+            <h4>Reply now</h4>
+            <textarea
+              rows="6"
+              [ngModel]="manualText()"
+              (ngModelChange)="manualText.set($event)"
+              aria-label="Reply text"
+            ></textarea>
+            <p class="im__muted">
+              Goes by email, and by WhatsApp when the buyer wrote to you in the last 24 hours.
+            </p>
+            <button
+              ar-button
+              variant="primary"
+              [disabled]="busy() || !manualText().trim()"
+              (click)="sendManual(d)"
+            >
+              Send reply
+            </button>
+          }
+
+          <h4>Notes</h4>
+          <textarea
+            rows="3"
+            [ngModel]="notes()"
+            (ngModelChange)="notes.set($event)"
+            aria-label="Internal notes"
+          ></textarea>
+          <button ar-button variant="ghost" [disabled]="busy()" (click)="saveNotes(d)">
+            Save notes
+          </button>
+        </div>
+        <div dialogActions>
+          @if (d.status === failedImport) {
+            <button ar-button variant="ghost" [disabled]="busy()" (click)="act(d, 'import')">
+              Retry import
+            </button>
+          }
+          @if (d.replyStatus === needsApproval) {
+            <button ar-button variant="ghost" [disabled]="busy()" (click)="act(d, 'skip')">
+              Don't reply
+            </button>
+            <button ar-button variant="primary" [disabled]="busy()" (click)="act(d, 'approve')">
+              Approve reply
+            </button>
+          }
+          @if (d.replyStatus === failedReply || d.replyStatus === skipped) {
+            <button ar-button variant="ghost" [disabled]="busy()" (click)="act(d, 'retry')">
+              Try reply again
+            </button>
+          }
+          @if (d.followUpDueUtc && !d.followUpDoneUtc) {
+            <button ar-button variant="ghost" [disabled]="busy()" (click)="act(d, 'followup')">
+              Follow-up done
+            </button>
+          }
+          <button ar-button variant="ghost" (click)="detail.set(null)">Close</button>
+        </div>
+      </ar-dialog>
+    }
+  `,
+  styles: `
+    @use 'breakpoints' as bp;
+    .im {
+      display: grid;
+      gap: 14px;
+      padding: 16px 24px 32px;
+      align-content: start;
+    }
+    .im__tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+    }
+    .im__tile {
+      display: grid;
+      gap: 2px;
+      text-align: left;
+      padding: 10px 12px;
+      cursor: pointer;
+      border: 1px solid var(--ar-line-200);
+      border-radius: 8px;
+      background: var(--ar-surface, #fff);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
+      color: var(--ar-ink-500);
+    }
+    .im__tile b {
+      font: 600 var(--ar-fs-xl, 22px) var(--ar-font-sans);
+      color: var(--ar-ink-900, inherit);
+    }
+    .im__tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--ar-line-200);
+    }
+    .im__tabs button {
+      padding: 8px 14px;
+      border: 0;
+      background: none;
+      cursor: pointer;
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
+      border-bottom: 2px solid transparent;
+    }
+    .im__tabs button[aria-selected='true'] {
+      border-bottom-color: var(--ar-teal-600, currentColor);
+    }
+    .im__filters {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .im__filters input {
+      flex: 1;
+    }
+    .im__form {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 10px 16px;
+      margin: 10px 0;
+    }
+    .im__form label {
+      display: grid;
+      gap: 4px;
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
+    }
+    .im__form .im__check {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    .im__wide {
+      grid-column: 1 / -1;
+    }
+    .im__muted {
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
+      color: var(--ar-ink-500);
+    }
+    .im__error {
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
+      color: var(--ar-red-600);
+    }
+    .im__detail {
+      display: grid;
+      gap: 6px;
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
+    }
+    .im__detail textarea,
+    .im__form textarea {
+      width: 100%;
+    }
+    .im__reply pre {
+      margin: 4px 0;
+      white-space: pre-wrap;
+      font: inherit;
+    }
+    @include bp.small {
+      .im {
+        padding: 12px 16px 24px;
+      }
+    }
+  `,
+})
+export class ArIndiaMart {
+  private readonly api = inject(IndiaMartService);
+  private readonly toasts = inject(ToastService);
+
+  protected readonly tab = signal<Tab>('leads');
+  protected readonly settings = signal<IndiaMartSettingsDto | null>(null);
+  protected readonly summary = signal<IndiaMartSummaryDto | null>(null);
+  protected readonly leads = signal<IndiaMartLeadDto[]>([]);
+  protected readonly runs = signal<IndiaMartSyncRunDto[]>([]);
+  protected readonly detail = signal<IndiaMartLeadDetailDto | null>(null);
+  protected readonly busy = signal(false);
+  protected readonly notice = signal<{ tone: 'good' | 'bad' | 'warn'; text: string } | null>(null);
+  protected readonly query = signal('');
+  protected readonly apiKey = signal('');
+  protected readonly manualText = signal('');
+  protected readonly notes = signal('');
+  protected readonly form = signal<IndiaMartSettingsDto | null>(null);
+
+  private filter: {
+    status?: IndiaMartLeadStatus;
+    replyStatus?: IndiaMartReplyStatus;
+    followUp?: boolean;
+  } = {};
+
+  protected readonly imported = IndiaMartLeadStatus.Imported;
+  protected readonly failedImport = IndiaMartLeadStatus.Failed;
+  protected readonly none = IndiaMartReplyStatus.None;
+  protected readonly sent = IndiaMartReplyStatus.Sent;
+  protected readonly needsApproval = IndiaMartReplyStatus.PendingApproval;
+  protected readonly failedReply = IndiaMartReplyStatus.Failed;
+  protected readonly skipped = IndiaMartReplyStatus.Skipped;
+
+  protected readonly when = when;
+  protected readonly leadLabel = leadLabel;
+  protected readonly leadTone = leadTone;
+  protected readonly replyLabel = replyLabel;
+  protected readonly replyTone = replyTone;
+  protected readonly channelLabel = channelLabel;
+  protected readonly outcomeTone = outcomeTone;
+  protected readonly time = minuteToTime;
+  protected readonly minute = timeToMinute;
+
+  constructor() {
+    void this.reload();
+  }
+
+  protected dateValue(utc: string | null | undefined): string {
+    return utc ? utc.slice(0, 10) : '';
+  }
+
+  private async reload(): Promise<void> {
+    try {
+      const [settings, summary, runs] = await Promise.all([
+        firstValueFrom(this.api.getSettings()),
+        firstValueFrom(this.api.getSummary()),
+        firstValueFrom(this.api.getSyncRuns()),
+      ]);
+      this.settings.set(settings);
+      this.form.set({ ...settings });
+      this.summary.set(summary);
+      this.runs.set(runs.items ?? []);
+      await this.loadLeads();
+    } catch {
+      /* the interceptor has shown the error */
+    }
+  }
+
+  protected async loadLeads(): Promise<void> {
+    const r = await firstValueFrom(
+      this.api.getLeads({
+        skipCount: 0,
+        maxResultCount: 100,
+        filter: this.query().trim() || undefined,
+        status: this.filter.status,
+        replyStatus: this.filter.replyStatus,
+        followUpRequired: this.filter.followUp,
+      }),
+    );
+    this.leads.set(r.items ?? []);
+  }
+
+  protected filterBy(f: typeof this.filter): void {
+    this.filter = f;
+    this.tab.set('leads');
+    void this.loadLeads();
+  }
+
+  protected async syncNow(): Promise<void> {
+    this.busy.set(true);
+    try {
+      const r = await firstValueFrom(this.api.syncNow());
+      if (r.succeeded) {
+        this.notice.set(null);
+        this.toasts.success(
+          `${r.saved} new, ${r.duplicates} already here${r.failed ? `, ${r.failed} failed` : ''}.`,
+        );
+      } else {
+        this.notice.set({ tone: 'bad', text: r.error ?? 'The sync failed.' });
+      }
+      await this.reload();
+    } catch (e) {
+      this.notice.set({ tone: 'bad', text: readApiError(e, 'Could not fetch the leads.') });
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async saveSettings(): Promise<void> {
+    const f = this.form();
+    if (!f) return;
+    this.busy.set(true);
+    try {
+      const saved = await firstValueFrom(
+        this.api.updateSettings({ ...f, apiKey: this.apiKey().trim() || null }),
+      );
+      this.apiKey.set('');
+      this.settings.set(saved);
+      this.form.set({ ...saved });
+      this.notice.set(null);
+      this.toasts.success('IndiaMART settings saved.');
+    } catch (e) {
+      this.notice.set({ tone: 'bad', text: readApiError(e, 'Could not save the settings.') });
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async open(l: IndiaMartLeadDto): Promise<void> {
+    const d = await firstValueFrom(this.api.getLead(l.id));
+    this.manualText.set(d.draftReply ?? '');
+    this.notes.set(d.notes ?? '');
+    this.detail.set(d);
+  }
+
+  protected async act(
+    d: IndiaMartLeadDetailDto,
+    what: 'approve' | 'skip' | 'retry' | 'import' | 'followup',
+  ): Promise<void> {
+    this.busy.set(true);
+    try {
+      const calls = {
+        approve: () => this.api.approveReply(d.id),
+        skip: () => this.api.skipReply(d.id),
+        retry: () => this.api.retryReply(d.id),
+        import: () => this.api.retryImport(d.id),
+        followup: () => this.api.completeFollowUp(d.id),
+      };
+      await firstValueFrom(calls[what]());
+      this.detail.set(await firstValueFrom(this.api.getLead(d.id)));
+      await this.refreshLists();
+    } catch (e) {
+      this.toasts.error(readApiError(e, 'That did not work.'));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async sendManual(d: IndiaMartLeadDetailDto): Promise<void> {
+    this.busy.set(true);
+    try {
+      this.detail.set(
+        await firstValueFrom(this.api.sendManualReply(d.id, { body: this.manualText() })),
+      );
+      await this.refreshLists();
+    } catch (e) {
+      this.toasts.error(readApiError(e, 'Could not send the reply.'));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async saveNotes(d: IndiaMartLeadDetailDto): Promise<void> {
+    await firstValueFrom(this.api.updateNotes(d.id, this.notes().trim() || null));
+    this.toasts.success('Notes saved.');
+  }
+
+  private async refreshLists(): Promise<void> {
+    this.summary.set(await firstValueFrom(this.api.getSummary()));
+    await this.loadLeads();
+  }
+}
