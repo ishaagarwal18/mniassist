@@ -66,6 +66,7 @@ describe('ArRightSidebar', () => {
           useValue: {
             plan: signal(null),
             features: signal([]),
+            edition: () => 0,
             hasPlan: () => true,
             hasFeature: () => true,
           },

@@ -60,6 +60,7 @@ describe('ArTopbar responsive breadcrumbs with sidebar collapsed state', () => {
         {
           provide: PlanService,
           useValue: {
+            edition: () => 0,
             hasPlan: () => true,
             hasFeature: () => true,
           },
