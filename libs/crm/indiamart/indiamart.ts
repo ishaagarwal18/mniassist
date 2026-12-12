@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -151,12 +151,17 @@ type Tab = 'leads' | 'settings' | 'runs';
                 placeholder="Search buyer, mobile, product, lead id"
                 [ngModel]="query()"
                 (ngModelChange)="query.set($event)"
-                (keyup.enter)="loadLeads()"
+                (keyup.enter)="search()"
                 aria-label="Search leads"
               />
-              <button ar-button variant="ghost" (click)="loadLeads()">Search</button>
+              <button ar-button variant="ghost" (click)="search()">Search</button>
             </div>
-            <ejs-grid arGrid="indiamart-leads" [dataSource]="leads()" aria-label="IndiaMART leads">
+            <ejs-grid
+              arGrid="indiamart-leads"
+              [arGridTools]="false"
+              [dataSource]="leads()"
+              aria-label="IndiaMART leads"
+            >
               <e-columns>
                 <e-column headerText="Lead date" width="130">
                   <ng-template #template let-l>{{
@@ -203,6 +208,28 @@ type Tab = 'leads' | 'settings' | 'runs';
                 </e-column>
               </e-columns>
             </ejs-grid>
+            <div class="im__pager">
+              <span>{{ pageRange() }}</span>
+              <label
+                >Per page
+                <select [ngModel]="pageSize()" (ngModelChange)="setPageSize($event)">
+                  @for (n of pageSizes; track n) {
+                    <option [ngValue]="n">{{ n }}</option>
+                  }
+                </select></label
+              >
+              <button
+                ar-button
+                variant="ghost"
+                [disabled]="page() === 0"
+                (click)="goTo(page() - 1)"
+              >
+                Previous
+              </button>
+              <button ar-button variant="ghost" [disabled]="!hasNext()" (click)="goTo(page() + 1)">
+                Next
+              </button>
+            </div>
           </ar-card>
         }
         @case ('settings') {
@@ -572,6 +599,14 @@ type Tab = 'leads' | 'settings' | 'runs';
     .im__wide {
       grid-column: 1 / -1;
     }
+    .im__pager {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 12px;
+      padding-top: 8px;
+    }
     .im__muted {
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
@@ -673,11 +708,38 @@ export class ArIndiaMart {
     }
   }
 
+  protected readonly pageSizes = [25, 50, 100];
+  protected readonly page = signal(0);
+  protected readonly pageSize = signal(25);
+  protected readonly total = signal(0);
+  protected readonly hasNext = computed(() => (this.page() + 1) * this.pageSize() < this.total());
+  protected readonly pageRange = computed(() => {
+    const total = this.total();
+    if (!total) return 'No leads';
+    const from = this.page() * this.pageSize() + 1;
+    return `${from}–${Math.min(total, from + this.pageSize() - 1)} of ${total}`;
+  });
+
+  protected search(): void {
+    this.page.set(0);
+    void this.loadLeads();
+  }
+
+  protected goTo(page: number): void {
+    this.page.set(Math.max(0, page));
+    void this.loadLeads();
+  }
+
+  protected setPageSize(size: number): void {
+    this.pageSize.set(size);
+    this.search();
+  }
+
   protected async loadLeads(): Promise<void> {
     const r = await firstValueFrom(
       this.api.getLeads({
-        skipCount: 0,
-        maxResultCount: 100,
+        skipCount: this.page() * this.pageSize(),
+        maxResultCount: this.pageSize(),
         filter: this.query().trim() || undefined,
         status: this.filter.status,
         replyStatus: this.filter.replyStatus,
@@ -685,12 +747,18 @@ export class ArIndiaMart {
       }),
     );
     this.leads.set(r.items ?? []);
+    this.total.set(r.totalCount ?? 0);
+    // A lead list that shrank (a filter, a retry) can leave the page past the end: go back to the last one.
+    if (!(r.items ?? []).length && this.page() > 0) {
+      this.page.set(Math.max(0, Math.ceil((r.totalCount ?? 0) / this.pageSize()) - 1));
+      await this.loadLeads();
+    }
   }
 
   protected filterBy(f: typeof this.filter): void {
     this.filter = f;
     this.tab.set('leads');
-    void this.loadLeads();
+    this.search();
   }
 
   protected async syncNow(): Promise<void> {
