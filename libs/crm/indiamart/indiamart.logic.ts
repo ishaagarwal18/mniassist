@@ -75,3 +75,66 @@ export function timeToMinute(value: string): number | null {
   const m = Number(match[2]);
   return h > 23 || m > 59 ? null : h * 60 + m;
 }
+
+/**
+ * A CSV cell. Buyers type these values, so a cell that starts with = + - @ (or a tab or return) would be run as a formula by a
+ * spreadsheet: it is prefixed with an apostrophe so it opens as text.
+ */
+export function csvCell(value: unknown): string {
+  let text = value === null || value === undefined ? '' : String(value);
+  if (/^[=+\-@\t\r]/.test(text)) text = `'${text}`;
+  return /[",\r\n]/.test(text) ? `"${text.replaceAll('"', '""')}"` : text;
+}
+
+export const LEAD_EXPORT_HEADERS = [
+  'Lead id',
+  'Lead date',
+  'Buyer',
+  'Company',
+  'Mobile',
+  'Email',
+  'City',
+  'Product',
+  'Requirement',
+  'Status',
+  'Reply',
+  'Follow-up due',
+] as const;
+
+/** The leads as CSV text, one row each, in the same words the screen uses for status and reply. */
+export function leadsToCsv(
+  leads: readonly {
+    externalId: string;
+    enquiredAtUtc?: string | null;
+    creationTime: string;
+    buyerName?: string | null;
+    company?: string | null;
+    mobile?: string | null;
+    email?: string | null;
+    city?: string | null;
+    product?: string | null;
+    message?: string | null;
+    status: IndiaMartLeadStatus;
+    replyStatus: IndiaMartReplyStatus;
+    converted: boolean;
+    followUpDueUtc?: string | null;
+  }[],
+): string {
+  const rows = leads.map((l) => [
+    l.externalId,
+    l.enquiredAtUtc ?? l.creationTime,
+    l.buyerName,
+    l.company,
+    l.mobile,
+    l.email,
+    l.city,
+    l.product,
+    l.message,
+    leadLabel(l.status, l.converted),
+    replyLabel(l.replyStatus),
+    l.followUpDueUtc,
+  ]);
+  return [LEAD_EXPORT_HEADERS as readonly unknown[], ...rows]
+    .map((r) => r.map(csvCell).join(','))
+    .join('\r\n');
+}

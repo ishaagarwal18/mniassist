@@ -23,6 +23,7 @@ import { ArGrid } from '@autoreach/ui/grid';
 import {
   channelLabel,
   leadLabel,
+  leadsToCsv,
   leadTone,
   minuteToTime,
   outcomeTone,
@@ -30,6 +31,9 @@ import {
   replyTone,
   timeToMinute,
 } from './indiamart.logic';
+
+/** The most leads one export fetches, so a very large list cannot hang the browser. */
+const MAX_EXPORT = 20000;
 
 function when(utc: string | null | undefined): string {
   return utc
@@ -155,6 +159,14 @@ type Tab = 'leads' | 'settings' | 'runs';
                 aria-label="Search leads"
               />
               <button ar-button variant="ghost" (click)="search()">Search</button>
+              <button
+                ar-button
+                variant="ghost"
+                [disabled]="busy() || !total()"
+                (click)="exportLeads()"
+              >
+                Export
+              </button>
             </div>
             <ejs-grid
               arGrid="indiamart-leads"
@@ -719,6 +731,41 @@ export class ArIndiaMart {
     const from = this.page() * this.pageSize() + 1;
     return `${from}–${Math.min(total, from + this.pageSize() - 1)} of ${total}`;
   });
+
+  /** Every lead matching the current search and tile, not just this page, as a CSV file. */
+  protected async exportLeads(): Promise<void> {
+    this.busy.set(true);
+    try {
+      const all: IndiaMartLeadDto[] = [];
+      const size = 200;
+      for (let skip = 0; skip < MAX_EXPORT; skip += size) {
+        const r = await firstValueFrom(
+          this.api.getLeads({
+            skipCount: skip,
+            maxResultCount: size,
+            filter: this.query().trim() || undefined,
+            status: this.filter.status,
+            replyStatus: this.filter.replyStatus,
+            followUpRequired: this.filter.followUp,
+          }),
+        );
+        all.push(...(r.items ?? []));
+        if (all.length >= (r.totalCount ?? 0) || !(r.items ?? []).length) break;
+      }
+      const blob = new Blob(['\ufeff' + leadsToCsv(all)], { type: 'text/csv;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `indiamart-leads-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      this.toasts.success(`${all.length} leads exported.`);
+    } catch (e) {
+      this.toasts.error(readApiError(e, 'Could not export the leads.'));
+    } finally {
+      this.busy.set(false);
+    }
+  }
 
   protected search(): void {
     this.page.set(0);
