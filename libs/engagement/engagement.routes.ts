@@ -23,6 +23,11 @@ export const engagementRoutes: Routes = [
     loadComponent: () => import('./automations/automations').then((m) => m.ArAutomations),
   },
   {
+    path: 'payment-reminders',
+    title: 'Payment reminders · MNI Assist',
+    loadComponent: () => import('./automations/dunning-schedule').then((m) => m.ArDunningSchedule),
+  },
+  {
     path: 'auto-replies',
     title: 'Auto-replies · MNI Assist',
     loadComponent: () => import('./automations/auto-replies').then((m) => m.ArAutoReplies),
