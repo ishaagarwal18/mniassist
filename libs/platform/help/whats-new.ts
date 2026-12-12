@@ -13,6 +13,40 @@ export interface Release {
 /** Newest first. Add a release at the top when it ships; say what a customer can now do, not how it was built. */
 export const RELEASES: Release[] = [
   {
+    date: '2026-12-12',
+    title: 'See where your money goes, set a monthly budget, and scan cards for free',
+    items: [
+      {
+        text: 'Costs: see what you were charged for WhatsApp messages, compared with the period before, how many messages cost nothing, and how many days your wallet will last.',
+        route: '/billing/costs',
+      },
+      {
+        text: 'Set a monthly message budget. You get a warning at 80% and campaigns pause when it is reached, so a big list never goes past what you chose. Replies, one-time codes and reminders you already set up are never held back.',
+        route: '/billing/costs',
+      },
+      {
+        text: 'Ways to spend less: yearly billing saves two months, a smaller plan is suggested when your use fits it, and you are warned before you reach a limit.',
+        route: '/billing/costs',
+      },
+      {
+        text: 'Campaign check: before you send, see how many people have had several campaigns without reading the last one, and what messaging them would cost.',
+        route: '/campaigns',
+      },
+      {
+        text: 'Scan a visiting card for free, right on your phone or computer. The photo is not uploaded. Check what was read, correct it or pick the right line from the card, then add it to the contact.',
+        route: '/contacts/new',
+      },
+      {
+        text: 'See how much of the AI features you use each month, by feature, on the Costs page.',
+        route: '/billing/costs',
+      },
+      {
+        text: 'Resellers: commission is now credited automatically when a client pays an invoice, and you can move it into your wallet.',
+        route: '/resellers',
+      },
+    ],
+  },
+  {
     date: '2026-12-10',
     title: 'Live readings from your machines',
     items: [
