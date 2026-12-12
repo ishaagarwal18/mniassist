@@ -4,6 +4,8 @@ import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
+import { ChannelService } from '@autoreach/core/services/channel.service';
+import { TemplateService as TemplateApi, TemplateStatus } from '@autoreach/api/messaging';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   IndiaMartLeadStatus,
@@ -268,15 +270,31 @@ type Tab = 'leads' | 'settings' | 'runs';
                   ><input type="checkbox" [(ngModel)]="f.replyByEmail" /> Reply by email</label
                 >
                 <label
-                  >WhatsApp channel id
-                  <input [(ngModel)]="f.replyChannelId" placeholder="Channel id (Channels screen)"
-                /></label>
+                  >WhatsApp number
+                  <select [ngModel]="f.replyChannelId" (ngModelChange)="chooseChannel(f, $event)">
+                    <option [ngValue]="null">None (no WhatsApp reply)</option>
+                    @for (c of channels(); track c.id) {
+                      <option [ngValue]="c.id">{{ c.displayName }} ({{ c.displayPhone }})</option>
+                    }
+                  </select></label
+                >
                 <label
-                  >WhatsApp template id
-                  <input
-                    [(ngModel)]="f.whatsAppTemplateId"
-                    placeholder="Approved template; variables: name, product, company"
-                /></label>
+                  >WhatsApp template
+                  <select [(ngModel)]="f.whatsAppTemplateId" [disabled]="!f.replyChannelId">
+                    <option [ngValue]="null">Choose an approved template…</option>
+                    @for (t of templates(); track t.id) {
+                      <option [ngValue]="t.id">{{ t.name }} ({{ t.language }})</option>
+                    }
+                  </select></label
+                >
+                @if (f.replyChannelId && !templates().length) {
+                  <small>This number has no approved templates yet.</small>
+                } @else {
+                  <small>
+                    The template needs 3 variables, filled with the buyer's name, the product and
+                    your company name.
+                  </small>
+                }
                 <label>Company name in replies <input [(ngModel)]="f.companyName" /></label>
                 <label>Email subject <input [(ngModel)]="f.emailSubject" /></label>
                 <label
@@ -586,6 +604,10 @@ type Tab = 'leads' | 'settings' | 'runs';
 export class ArIndiaMart {
   private readonly api = inject(IndiaMartService);
   private readonly toasts = inject(ToastService);
+  private readonly channelStore = inject(ChannelService);
+  private readonly templateApi = inject(TemplateApi);
+  protected readonly channels = this.channelStore.channels;
+  protected readonly templates = signal<{ id: string; name: string; language: string }[]>([]);
 
   protected readonly tab = signal<Tab>('leads');
   protected readonly settings = signal<IndiaMartSettingsDto | null>(null);
@@ -642,6 +664,7 @@ export class ArIndiaMart {
       ]);
       this.settings.set(settings);
       this.form.set({ ...settings });
+      void this.loadTemplates(settings.replyChannelId);
       this.summary.set(summary);
       this.runs.set(runs.items ?? []);
       await this.loadLeads();
@@ -688,6 +711,32 @@ export class ArIndiaMart {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  /** Approved templates of the chosen number; a template belongs to one number, so a new number clears the choice. */
+  private async loadTemplates(channelId: string | null | undefined): Promise<void> {
+    if (!channelId) {
+      this.templates.set([]);
+      return;
+    }
+    try {
+      const page = await firstValueFrom(
+        this.templateApi.getList({ channelId, skipCount: 0, maxResultCount: 200 }),
+      );
+      this.templates.set(
+        (page.items ?? [])
+          .filter((t) => t.status === TemplateStatus.Approved)
+          .map((t) => ({ id: t.id!, name: t.name ?? '', language: t.languageCode ?? '' })),
+      );
+    } catch {
+      this.templates.set([]);
+    }
+  }
+
+  protected chooseChannel(f: IndiaMartSettingsDto, channelId: string | null): void {
+    f.replyChannelId = channelId;
+    f.whatsAppTemplateId = null;
+    void this.loadTemplates(channelId);
   }
 
   protected async saveSettings(): Promise<void> {
