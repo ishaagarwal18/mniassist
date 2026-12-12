@@ -4,10 +4,10 @@ const CONTACT_FORM: HelpTopic = {
   benefits: [
     'Add or update a customer contact with the WhatsApp number every message goes to.',
     'Link the person to their company account so their deals and activity roll up to it.',
-    'Fill the form from a visiting card photo or a phone vCard instead of typing.',
+    'Fill the form from a visiting card photo (free on your device, or with AI) or a phone vCard instead of typing.',
   ],
   steps: [
-    'Optionally use Scan Visiting Card or Import vCard (.vcf) to fill the form, then check every value.',
+    'Optionally use Scan Card (Free), Scan Visiting Card or Import vCard (.vcf) to fill the form, then check every value.',
     'Enter the WhatsApp number in international format without + or spaces (e.g. 919821012345).',
     'Add the name, designation and email, then choose the company account (or type a company name for a standalone contact) and the decision role.',
     'Choose the state and city, fill any More details, then click Create Contact (or Save Changes).',
@@ -17,6 +17,14 @@ const CONTACT_FORM: HelpTopic = {
     'When a card has several numbers, the extra ones are shown under the notice so you can pick the right WhatsApp number.',
   ],
   fields: [
+    {
+      name: 'Scan Card (Free)',
+      text: 'Reads the card on your own device with free text recognition: nothing is uploaded and nothing is charged. It shows the text it read and a row for each contact field; correct a value, or pick the right line from the card, then choose Add to contact.',
+    },
+    {
+      name: 'Card language',
+      text: 'The language the card is printed in (English, Hindi, Marathi or Gujarati). English is always read as well, for numbers and emails. The first scan in a language downloads its data once.',
+    },
     {
       name: 'Scan Visiting Card',
       text: 'Upload or take a photo of a visiting card. AI reads it and fills the name, number, email and company. Check the values before saving.',

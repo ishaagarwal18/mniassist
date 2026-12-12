@@ -579,6 +579,24 @@ const BASE_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Mark a decision maker who is against us as a Blocker: the project shows them in red.',
     ],
   },
+  'billing/costs': {
+    benefits: [
+      'See what you were charged for WhatsApp messages, how it compares with the period before, and how many messages cost nothing.',
+      'Know how many days your wallet will last at the current pace, before a campaign is held at the check.',
+      'Set a monthly message budget so a large list never goes past what you chose.',
+    ],
+    steps: [
+      'Pick the period at the top. This month also shows where the month is heading.',
+      'Open By message type, By WhatsApp number and What drove the spend to see what the money went on.',
+      'Click Set a budget to choose the most you want to be charged in a month. You are warned at 80% and campaigns pause when it is reached.',
+      'Read Ways to spend less for yearly billing, a smaller plan that fits, and limits you are close to.',
+    ],
+    tips: [
+      'Replies inside the 24-hour window, one-time codes and reminders you already set up are never held back by the budget.',
+      'AI is part of your plan and is not charged to your wallet; AI use this month only shows what it was used for.',
+      'Your plan fee is billed separately and is not counted in the message figures.',
+    ],
+  },
   'billing/due': {
     benefits: [
       'Every billing milestone ready to invoice, across all project orders, in one list.',
