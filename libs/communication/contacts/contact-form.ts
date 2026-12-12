@@ -7,7 +7,7 @@ import {
   OnInit,
   signal,
 } from '@angular/core';
-import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
 import { grantedPolicy } from '@autoreach/core/auth/permission';
@@ -56,16 +56,7 @@ import { parseVCards } from './vcard';
 
 @Component({
   selector: 'ar-contact-form',
-  imports: [
-    ArTopbar,
-    ArButton,
-    ArBanner,
-    ArIcon,
-    ArChip,
-    ArCustomFieldInputs,
-    ArCardReview,
-    RouterLink,
-  ],
+  imports: [ArTopbar, ArButton, ArBanner, ArIcon, ArChip, ArCustomFieldInputs, ArCardReview],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact-form.html',
   styleUrl: './contact-form.scss',
