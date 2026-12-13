@@ -138,7 +138,7 @@ interface Loaded {
                 </label>
                 @for (p of r.params; track $index; let k = $index) {
                   <label>
-                    {{ '{{' + (k + 1) + '}}' }} is
+                    Variable {{ k + 1 }} is
                     <select
                       [ngModel]="p"
                       (ngModelChange)="setParam(r.key, 'params', k, $event)"
