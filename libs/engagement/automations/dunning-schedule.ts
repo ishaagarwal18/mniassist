@@ -1,21 +1,28 @@
+import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { AutomationService } from '@autoreach/api/automation';
+import {
+  AutomationService,
+  PaymentPromiseService,
+  type OverdueInvoiceDto,
+} from '@autoreach/api/automation';
 import { AutomationTriggerKind } from '@autoreach/api/messaging';
 import { AutomationState } from '@autoreach/api/messaging/automation-state.enum';
 import { SmsChannelService, SmsTemplateStatus } from '@autoreach/api/sms/sms-channel.service';
+import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { ChannelService } from '@autoreach/core/services/channel.service';
 import { TemplateService } from '@autoreach/core/services/template.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { anchorsOf } from '@autoreach/core/models/automation-graph';
 import { ArTopbar } from '@autoreach/layout/topbar';
-import { ArBanner, ArButton, ArCard } from '@autoreach/ui';
+import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '@autoreach/ui';
 import {
   CHANNEL_LABEL,
   DUNNING_AUTOMATION_NAME,
+  DUE_MAX_DAYS_BEFORE,
   DUNNING_FIELDS,
   DunningCatalog,
   DunningChannel,
@@ -42,13 +49,13 @@ interface Loaded {
  */
 @Component({
   selector: 'ar-dunning-schedule',
-  imports: [FormsModule, RouterLink, ArTopbar, ArButton, ArCard, ArBanner],
+  imports: [FormsModule, RouterLink, ArTopbar, ArButton, ArCard, ArBanner, ArChip, ArDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
       title="Payment reminders"
       subtitle="Chase unpaid invoices on WhatsApp, email, SMS and by phone"
-      help="Each reminder goes a set number of days after the due date. Nobody is contacted about an invoice that has been paid."
+      help="Each reminder goes a set number of days before or after the due date. Nobody is contacted about an invoice that has been paid."
     >
       <a ar-button variant="ghost" routerLink="/automations">All automations</a>
       <button ar-button variant="primary" [disabled]="busy() || !!locked()" (click)="save()">
@@ -96,17 +103,26 @@ interface Loaded {
           <div class="ds-row">
             <div class="ds-head">
               <label>
-                Day
+                Days
                 <input
                   type="number"
                   min="0"
-                  max="365"
-                  [ngModel]="r.days"
-                  (ngModelChange)="patch(r.key, { days: +$event })"
+                  [max]="side(r) === 'before' ? maxBefore : 365"
+                  [ngModel]="absDays(r)"
+                  (ngModelChange)="setDays(r.key, +$event)"
                   [disabled]="!!locked()"
                 />
               </label>
-              <span class="ds-after">days after the due date, by</span>
+              <select
+                [ngModel]="side(r)"
+                (ngModelChange)="setSide(r.key, $event)"
+                [disabled]="!!locked()"
+                aria-label="Before or after the due date"
+              >
+                <option value="after">after the due date</option>
+                <option value="before">before the due date</option>
+              </select>
+              <span class="ds-after">by</span>
               <select
                 [ngModel]="r.channel"
                 (ngModelChange)="setChannel(r.key, $event)"
@@ -234,6 +250,46 @@ interface Loaded {
                   next reminder.
                 </small>
               }
+              @case ('task') {
+                <label>
+                  Task title
+                  <input
+                    maxlength="250"
+                    [ngModel]="r.taskTitle"
+                    (ngModelChange)="patch(r.key, { taskTitle: $event })"
+                    [disabled]="!!locked()"
+                  />
+                </label>
+                <label>
+                  Notes
+                  <textarea
+                    rows="3"
+                    [ngModel]="r.taskNotes"
+                    (ngModelChange)="patch(r.key, { taskNotes: $event })"
+                    [disabled]="!!locked()"
+                  ></textarea>
+                </label>
+                <label>
+                  Priority
+                  <select
+                    [ngModel]="r.taskPriority"
+                    (ngModelChange)="patch(r.key, { taskPriority: $event })"
+                    [disabled]="!!locked()"
+                  >
+                    @for (p of priorities; track p) {
+                      <option [value]="p">{{ p }}</option>
+                    }
+                  </select>
+                </label>
+                <small>
+                  The task goes to the customer's owner and is due in 24 hours. If the customer has
+                  no owner, no task is created.
+                </small>
+                <small>
+                  You can use {{ '{contact.name}' }}, {{ '{due.number}' }}, {{ '{due.amount}' }},
+                  {{ '{due.date}' }} and {{ '{due.days}' }}.
+                </small>
+              }
             }
             @if (i < rows().length - 1) {
               <hr />
@@ -251,6 +307,109 @@ interface Loaded {
           }
         </div>
       </ar-card>
+
+      <ar-card heading="Overdue invoices">
+        <p class="ds-note">
+          Record when a customer promises to pay. Reminders for that invoice wait until the day is
+          over; if it is still unpaid then, the promise is broken and the reminders carry on.
+        </p>
+        @if (overdue().length) {
+          <table class="ds-table">
+            <thead>
+              <tr>
+                <th>Invoice</th>
+                <th>Customer</th>
+                <th>Amount due</th>
+                <th>Days overdue</th>
+                <th>Promise</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (o of overdue(); track o.invoiceId) {
+                <tr>
+                  <td translate="no">{{ o.number }}</td>
+                  <td translate="no">{{ o.customerName }}</td>
+                  <td translate="no">{{ rupees(o.amountDueInPaise) }}</td>
+                  <td>{{ o.daysOverdue }}</td>
+                  <td>
+                    @if (o.promise; as p) {
+                      <ar-chip [tone]="p.status === 'Standing' ? 'good' : 'bad'">{{
+                        p.status === 'Standing' ? 'Promised' : 'Broken'
+                      }}</ar-chip>
+                      <span translate="no">{{ dateOf(p.promisedDate) }}</span>
+                    } @else {
+                      —
+                    }
+                  </td>
+                  <td>
+                    @if (canManage()) {
+                      @if (o.promise; as p) {
+                        <button
+                          ar-button
+                          variant="ghost"
+                          [disabled]="busy()"
+                          (click)="cancelPromise(p.id)"
+                        >
+                          Cancel promise
+                        </button>
+                      }
+                      <button
+                        ar-button
+                        variant="ghost"
+                        [disabled]="busy()"
+                        (click)="openPromise(o)"
+                      >
+                        Record promise
+                      </button>
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        } @else {
+          <p>No overdue invoices.</p>
+        }
+      </ar-card>
+
+      @if (promising(); as o) {
+        <ar-dialog title="Record promise" (dismiss)="promising.set(null)">
+          <p translate="no">
+            {{ o.number }} · {{ o.customerName }} · {{ rupees(o.amountDueInPaise) }}
+          </p>
+          <label>
+            Promised to pay by
+            <input
+              type="date"
+              [min]="isoDay(0)"
+              [max]="isoDay(90)"
+              [ngModel]="promiseDate()"
+              (ngModelChange)="promiseDate.set($event)"
+            />
+          </label>
+          <label>
+            Note
+            <textarea
+              rows="3"
+              maxlength="500"
+              [ngModel]="promiseNote()"
+              (ngModelChange)="promiseNote.set($event)"
+            ></textarea>
+          </label>
+          <div dialogActions>
+            <button ar-button variant="ghost" (click)="promising.set(null)">Close</button>
+            <button
+              ar-button
+              variant="primary"
+              [disabled]="busy() || !promiseDate()"
+              (click)="savePromise(o)"
+            >
+              Save promise
+            </button>
+          </div>
+        </ar-dialog>
+      }
 
       @if (problems().length && touched()) {
         <ar-banner tone="warn">
@@ -287,6 +446,19 @@ interface Loaded {
     .ds-after {
       padding-bottom: 6px;
     }
+    .ds-note {
+      margin: 0 0 8px;
+    }
+    .ds-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .ds-table th,
+    .ds-table td {
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--ar-border, #e5e5e5);
+    }
     .ds-actions {
       display: flex;
       gap: 8px;
@@ -300,6 +472,9 @@ interface Loaded {
 })
 export class ArDunningSchedule {
   private readonly api = inject(AutomationService);
+  private readonly promiseApi = inject(PaymentPromiseService);
+  private readonly permissions = inject(PermissionService);
+  protected readonly canManage = grantedPolicy('AutoReach.Collections.Manage', this.permissions);
   private readonly sms = inject(SmsChannelService);
   private readonly toasts = inject(ToastService);
   private readonly templateStore = inject(TemplateService);
@@ -309,7 +484,9 @@ export class ArDunningSchedule {
   protected readonly AS = AutomationState;
   protected readonly name = DUNNING_AUTOMATION_NAME;
   protected readonly label = CHANNEL_LABEL;
-  protected readonly channels: DunningChannel[] = ['whatsapp', 'email', 'sms', 'call'];
+  protected readonly channels: DunningChannel[] = ['whatsapp', 'email', 'sms', 'call', 'task'];
+  protected readonly priorities = ['Low', 'Normal', 'High', 'Urgent'] as const;
+  protected readonly maxBefore = DUE_MAX_DAYS_BEFORE;
   protected readonly fields = DUNNING_FIELDS;
 
   protected readonly rows = signal<DunningRow[]>([]);
@@ -336,9 +513,108 @@ export class ArDunningSchedule {
 
   protected readonly problems = computed(() => dunningProblems(this.rows(), this.catalog()));
 
+  protected readonly overdue = signal<OverdueInvoiceDto[]>([]);
+  protected readonly promising = signal<OverdueInvoiceDto | null>(null);
+  protected readonly promiseDate = signal('');
+  protected readonly promiseNote = signal('');
+
   constructor() {
     void this.load();
     void this.loadSms();
+    void this.loadOverdue();
+  }
+
+  // ---- before / after the due date ----------------------------------
+
+  protected side(r: DunningRow): 'before' | 'after' {
+    return r.days < 0 ? 'before' : 'after';
+  }
+
+  protected absDays(r: DunningRow): number {
+    return Math.abs(r.days);
+  }
+
+  protected setDays(key: string, n: number): void {
+    const row = this.rows().find((r) => r.key === key);
+    if (row) this.patch(key, { days: row.days < 0 ? -Math.abs(n) : Math.abs(n) });
+  }
+
+  protected setSide(key: string, side: 'before' | 'after'): void {
+    const row = this.rows().find((r) => r.key === key);
+    if (row)
+      this.patch(key, { days: side === 'before' ? -Math.abs(row.days) : Math.abs(row.days) });
+  }
+
+  // ---- overdue invoices and promises to pay -------------------------
+
+  private async loadOverdue(): Promise<void> {
+    try {
+      this.overdue.set((await firstValueFrom(this.promiseApi.getOverdue())).items ?? []);
+    } catch {
+      // No permission or no invoices: the card says there are none.
+    }
+  }
+
+  protected rupees(paise: number): string {
+    return '₹' + (paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+  }
+
+  protected dateOf(iso: string): string {
+    return new Date(iso).toLocaleDateString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+    });
+  }
+
+  /** Today plus `ahead` days as yyyy-mm-dd, for the date box's limits. */
+  protected isoDay(ahead: number): string {
+    const d = new Date();
+    d.setDate(d.getDate() + ahead);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+  protected openPromise(o: OverdueInvoiceDto): void {
+    this.promiseDate.set(this.isoDay(7));
+    this.promiseNote.set('');
+    this.promising.set(o);
+  }
+
+  protected async savePromise(o: OverdueInvoiceDto): Promise<void> {
+    this.busy.set(true);
+    try {
+      await firstValueFrom(
+        this.promiseApi.record({
+          kind: o.kind,
+          invoiceId: o.invoiceId,
+          promisedDate: this.promiseDate(),
+          note: this.promiseNote().trim() || null,
+        }),
+      );
+      this.promising.set(null);
+      this.toasts.success('Promise recorded.');
+      await this.loadOverdue();
+    } catch (e) {
+      this.notice.set({ tone: 'bad', text: readApiError(e, 'The promise could not be saved.') });
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async cancelPromise(id: string): Promise<void> {
+    this.busy.set(true);
+    try {
+      await firstValueFrom(this.promiseApi.cancel(id));
+      this.toasts.success('Promise cancelled.');
+      await this.loadOverdue();
+    } catch (e) {
+      this.notice.set({
+        tone: 'bad',
+        text: readApiError(e, 'The promise could not be cancelled.'),
+      });
+    } finally {
+      this.busy.set(false);
+    }
   }
 
   private async loadSms(): Promise<void> {

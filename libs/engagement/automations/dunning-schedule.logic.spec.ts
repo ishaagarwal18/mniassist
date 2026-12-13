@@ -100,6 +100,76 @@ describe('dunning schedule', () => {
   });
 
   it('offers a starter schedule across all four channels', () => {
-    expect(starterRows().map((r) => r.channel)).toEqual(['whatsapp', 'email', 'call', 'sms']);
+    expect(starterRows().map((r) => r.channel)).toEqual([
+      'whatsapp',
+      'email',
+      'call',
+      'sms',
+      'task',
+    ]);
+  });
+  it('starts on a negative day for a reminder before the due date and waits the gap to the next', () => {
+    const rows = [{ ...newRow('whatsapp', -3), templateId: 't1' }, { ...newRow('email', 4) }];
+    expect(triggerDays(rows)).toBe(-3);
+    const waits = rowsToNodes(rows, catalog)
+      .filter((x) => x.kind === AutomationNodeKind.Wait)
+      .map((x) => JSON.parse(x.configJson!).days);
+    expect(waits).toEqual([7]);
+  });
+
+  it('reads a before-due reminder back from the stored graph', () => {
+    const rows = [
+      { ...newRow('whatsapp', -3), templateId: 't1' },
+      { ...newRow('sms', 5), smsTemplateId: 's1' },
+    ];
+    const parsed = nodesToRows(asDtos(rows), -3);
+    expect(parsed.representable).toBe(true);
+    if (!parsed.representable) return;
+    expect(parsed.rows.map((r) => [r.days, r.channel])).toEqual([
+      [-3, 'whatsapp'],
+      [5, 'sms'],
+    ]);
+  });
+
+  it('refuses a reminder set more than 90 days before the due date', () => {
+    const problems = dunningProblems([{ ...newRow('whatsapp', -91), templateId: 't1' }], catalog);
+    expect(problems.some((p) => p.includes('up to 90 days before the due date'))).toBe(true);
+    expect(dunningProblems([{ ...newRow('whatsapp', -90), templateId: 't1' }], catalog)).toEqual(
+      [],
+    );
+  });
+
+  it('turns an escalation row into a task step and back', () => {
+    const rows = [
+      { ...newRow('email', 7) },
+      {
+        ...newRow('task', 30),
+        taskTitle: 'Chase {due.number}',
+        taskNotes: 'Call them',
+        taskPriority: 'Urgent' as const,
+      },
+    ];
+    const nodes = rowsToNodes(rows, catalog);
+    const task = nodes.find((x) => x.kind === AutomationNodeKind.CreateTask)!;
+    expect(JSON.parse(task.configJson!)).toEqual({
+      title: 'Chase {due.number}',
+      notes: 'Call them',
+      dueInHours: 24,
+      priority: 'Urgent',
+    });
+    const parsed = nodesToRows(asDtos(rows), 7);
+    expect(parsed.representable).toBe(true);
+    if (!parsed.representable) return;
+    expect(parsed.rows[1]).toMatchObject({
+      channel: 'task',
+      days: 30,
+      taskTitle: 'Chase {due.number}',
+      taskPriority: 'Urgent',
+    });
+  });
+
+  it('wants a title on an escalation task', () => {
+    const problems = dunningProblems([{ ...newRow('task', 30), taskTitle: '  ' }], catalog);
+    expect(problems.some((p) => p.includes('give the task a title'))).toBe(true);
   });
 });

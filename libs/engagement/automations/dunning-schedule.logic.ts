@@ -8,19 +8,23 @@ import {
 } from '@autoreach/core/models/automation-graph';
 import { DUE_MAX_DAYS } from './due-date-trigger';
 
+/** The furthest before the due date a reminder can be set (the API refuses more). */
+export const DUE_MAX_DAYS_BEFORE = 90;
+
 /**
  * The payment-reminder (dunning) schedule: one row per reminder, each "N days after the due date, on this channel".
  * It is stored as an ordinary Invoice overdue automation (trigger, then the reminders with a Wait between them), so the
  * engine's own rules apply to every row: nobody is contacted about an invoice paid since, opt-outs and consent are kept,
  * and calls wait for the calling hours. This file turns the rows into that graph and back.
  */
-export type DunningChannel = 'whatsapp' | 'email' | 'sms' | 'call';
+export type DunningChannel = 'whatsapp' | 'email' | 'sms' | 'call' | 'task';
+export type TaskPriority = 'Low' | 'Normal' | 'High' | 'Urgent';
 export type DunningCallLine = 'phone' | 'sip' | 'whatsapp';
 
 export interface DunningRow {
   /** Local key for the list; not stored. */
   key: string;
-  /** Days after the due date. */
+  /** Days after the due date; a negative number is days before it. */
   days: number;
   channel: DunningChannel;
   /** WhatsApp: the approved template and what fills each {{n}}. */
@@ -35,6 +39,10 @@ export interface DunningRow {
   /** Call: which line the AI agent rings on and what it is told the call is about. */
   line: DunningCallLine;
   purpose: string;
+  /** Escalation: a task for the customer's owner. */
+  taskTitle: string;
+  taskNotes: string;
+  taskPriority: TaskPriority;
 }
 
 /** The values a reminder can fill in, as the engine reads them. */
@@ -45,10 +53,16 @@ export const DUNNING_FIELDS: readonly { value: string; label: string }[] = [
   { value: 'due.amount', label: 'Amount due' },
   { value: 'due.date', label: 'Due date' },
   { value: 'due.days', label: 'Days overdue' },
+  { value: 'due.until', label: 'Days until due' },
 ];
 
 export const DEFAULT_EMAIL_BODY =
   'Hello {contact.name},\n\nThis is a reminder that invoice {due.number} for {due.amount}, due on {due.date}, is still unpaid ({due.days} days overdue).\n\nIf you have already paid, please ignore this message.';
+
+export const DEFAULT_TASK_TITLE = 'Chase unpaid invoice {due.number}';
+
+export const DEFAULT_TASK_NOTES =
+  'Invoice {due.number} for {due.amount} is {due.days} days overdue. Call {contact.name} and agree a payment date.';
 
 export const DUNNING_AUTOMATION_NAME = 'Payment reminders (dunning schedule)';
 
@@ -57,6 +71,7 @@ export const CHANNEL_LABEL: Record<DunningChannel, string> = {
   email: 'Email',
   sms: 'SMS',
   call: 'AI phone call',
+  task: 'Task for your team',
 };
 
 let counter = 0;
@@ -75,12 +90,21 @@ export function newRow(channel: DunningChannel = 'whatsapp', days = 7): DunningR
     smsParams: [],
     line: 'phone',
     purpose: '',
+    taskTitle: DEFAULT_TASK_TITLE,
+    taskNotes: DEFAULT_TASK_NOTES,
+    taskPriority: 'High',
   };
 }
 
-/** A starting schedule: a message at 3 days, an email at 7, a call at 15 and an SMS at 30. */
+/** A starting schedule: a message at 3 days, an email at 7, a call at 15, an SMS at 30 and a task for your team at 45. */
 export function starterRows(): DunningRow[] {
-  return [newRow('whatsapp', 3), newRow('email', 7), newRow('call', 15), newRow('sms', 30)];
+  return [
+    newRow('whatsapp', 3),
+    newRow('email', 7),
+    newRow('call', 15),
+    newRow('sms', 30),
+    newRow('task', 45),
+  ];
 }
 
 export interface DunningCatalog {
@@ -96,7 +120,11 @@ export function dunningProblems(rows: readonly DunningRow[], catalog: DunningCat
   const sorted = sortRows(rows);
   sorted.forEach((r, i) => {
     const at = `Reminder ${i + 1} (${CHANNEL_LABEL[r.channel]}, day ${r.days})`;
-    if (!Number.isInteger(r.days) || r.days < 0 || r.days > DUE_MAX_DAYS)
+    if (Number.isInteger(r.days) && r.days < -DUE_MAX_DAYS_BEFORE)
+      out.push(
+        `${at}: a reminder can be set up to ${DUE_MAX_DAYS_BEFORE} days before the due date.`,
+      );
+    else if (!Number.isInteger(r.days) || r.days > DUE_MAX_DAYS)
       out.push(`${at}: the day must be a whole number from 0 to ${DUE_MAX_DAYS}.`);
     switch (r.channel) {
       case 'whatsapp': {
@@ -118,6 +146,11 @@ export function dunningProblems(rows: readonly DunningRow[], catalog: DunningCat
       case 'call':
         if (r.purpose.length > 500)
           out.push(`${at}: keep the reason for the call under 500 characters.`);
+        break;
+      case 'task':
+        if (!r.taskTitle.trim()) out.push(`${at}: give the task a title.`);
+        else if (r.taskTitle.length > 250)
+          out.push(`${at}: keep the task title under 250 characters.`);
         break;
     }
   });
@@ -181,6 +214,17 @@ function stepOf(row: DunningRow, catalog: DunningCatalog, localId: string): Buil
           purpose: row.purpose.trim(),
           waitHours: 24,
           ...(row.line === 'whatsapp' ? {} : { line: row.line }),
+        },
+      };
+    case 'task':
+      return {
+        localId,
+        kind: AutomationNodeKind.CreateTask,
+        config: {
+          title: row.taskTitle.trim(),
+          notes: row.taskNotes,
+          dueInHours: 24,
+          priority: row.taskPriority,
         },
       };
   }
@@ -272,6 +316,19 @@ export function nodesToRows(
           ...newRow('call', day),
           line: line === 'sip' ? 'sip' : line === 'phone' ? 'phone' : 'whatsapp',
           purpose: text(c, 'purpose'),
+        });
+        break;
+      }
+      case AutomationNodeKind.CreateTask: {
+        const priority = text(c, 'priority');
+        rows.push({
+          ...newRow('task', day),
+          taskTitle: text(c, 'title'),
+          taskNotes: text(c, 'notes'),
+          taskPriority:
+            priority === 'Low' || priority === 'Urgent' || priority === 'High'
+              ? priority
+              : 'Normal',
         });
         break;
       }
