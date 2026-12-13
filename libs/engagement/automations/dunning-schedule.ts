@@ -191,6 +191,11 @@ interface Loaded {
                     </select>
                   </label>
                 }
+                <small>
+                  If the template has quick-reply buttons, they are recorded in order: the first as
+                  "I've paid", the second as "I dispute this invoice", the third as "Send me the
+                  bank details".
+                </small>
               }
               @case ('email') {
                 <label>
@@ -414,7 +419,7 @@ interface Loaded {
                 <th>Schedule</th>
                 <th>Promise</th>
                 <th>Payment</th>
-                <th>Issue</th>
+                <th>Customer issue</th>
                 <th></th>
               </tr>
             </thead>
