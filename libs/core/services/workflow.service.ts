@@ -65,6 +65,7 @@ const TRIGGER: Record<AutomationTriggerKind, string> = {
   [AutomationTriggerKind.InvoiceOverdue]: 'Invoice overdue',
   [AutomationTriggerKind.ContractEnding]: 'Contract ending',
   [AutomationTriggerKind.ServiceVisitDue]: 'Service visit due',
+  [AutomationTriggerKind.PromiseBroken]: 'Promise broken',
 };
 const WSTATE: Record<AutomationState, WState> = {
   [AutomationState.Draft]: 'draft',

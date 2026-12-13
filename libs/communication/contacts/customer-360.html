@@ -379,6 +379,7 @@
     @if (isPersonView() && c.contactId) {
       <div class="c360-consent">
         <ar-contact-consent [contactId]="c.contactId" />
+        <ar-contact-phone-numbers [contactId]="c.contactId" />
       </div>
     }
 

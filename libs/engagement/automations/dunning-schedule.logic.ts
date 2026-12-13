@@ -54,6 +54,9 @@ export const DUNNING_FIELDS: readonly { value: string; label: string }[] = [
   { value: 'due.date', label: 'Due date' },
   { value: 'due.days', label: 'Days overdue' },
   { value: 'due.until', label: 'Days until due' },
+  // What the customer promised on a call; with no promise these give the due date and the amount due.
+  { value: 'due.promised_date', label: 'Promised payment date' },
+  { value: 'due.promised_amount', label: 'Promised amount' },
 ];
 
 export const DEFAULT_EMAIL_BODY =

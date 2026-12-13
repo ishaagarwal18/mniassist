@@ -12,6 +12,18 @@ export interface PaymentPromiseDto {
   creationTime: string;
 }
 
+/** A customer saying they already paid an invoice that still shows as unpaid. "Pending" while the payment is being looked for, "NotReceived" once the days given are over. */
+export interface PaymentClaimDto {
+  id: string;
+  verifyUntil: string;
+  paidOn?: string | null;
+  amountInPaise?: number | null;
+  reference?: string | null;
+  note?: string | null;
+  status: 'Pending' | 'NotReceived';
+  creationTime: string;
+}
+
 /** An unpaid invoice past its due date. `kind` is "erp" (synced) or "sales" (raised in the app). */
 export interface OverdueInvoiceDto {
   kind: 'erp' | 'sales';
@@ -22,6 +34,26 @@ export interface OverdueInvoiceDto {
   dueDate: string;
   daysOverdue: number;
   promise?: PaymentPromiseDto | null;
+  claim?: PaymentClaimDto | null;
+  /** The customer the invoice belongs to, which a schedule can be assigned to. */
+  customerId: string;
+  /** The contact's own risk_tier attribute where set, otherwise worked out from what is overdue. */
+  riskTier: 'low' | 'medium' | 'high';
+  riskReason?: string | null;
+  /** The schedule assigned to this invoice or its customer; absent for the standard one. */
+  scheduleName?: string | null;
+  scheduleScope?: 'invoice' | 'customer' | null;
+  scheduleAssignmentId?: string | null;
+}
+
+export interface RecordPaymentClaimInput {
+  kind: 'erp' | 'sales';
+  invoiceId: string;
+  verifyDays?: number | null;
+  paidOn?: string | null;
+  amountInPaise?: number | null;
+  reference?: string | null;
+  note?: string | null;
 }
 
 export interface RecordPaymentPromiseInput {
@@ -55,6 +87,18 @@ export class PaymentPromiseService {
   cancel = (id: string, config?: Partial<Rest.Config>) =>
     this.restService.request<any, void>(
       { method: 'POST', url: `${this.base}/${id}/cancel` },
+      { apiName: this.apiName, ...config },
+    );
+
+  recordClaim = (input: RecordPaymentClaimInput, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PaymentClaimDto>(
+      { method: 'POST', url: `${this.base}/record-claim`, body: input },
+      { apiName: this.apiName, ...config },
+    );
+
+  cancelClaim = (id: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, void>(
+      { method: 'POST', url: `${this.base}/${id}/cancel-claim` },
       { apiName: this.apiName, ...config },
     );
 }

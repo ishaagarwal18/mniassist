@@ -3,6 +3,7 @@ import {
   defaultDueDays,
   dueCallVariables,
   isDueDateTrigger,
+  minDueDays,
   parseDueDays,
   readDueDays,
 } from './due-date-trigger';
@@ -41,5 +42,19 @@ describe('date triggers', () => {
       'days_overdue',
     ]);
     expect(dueCallVariables(AutomationTriggerKind.ServiceVisitDue)).toContain('visit_date');
+  });
+
+  it('treats a broken promise as a date trigger that counts from the day after the promised day', () => {
+    expect(isDueDateTrigger(AutomationTriggerKind.PromiseBroken)).toBe(true);
+    expect(defaultDueDays(AutomationTriggerKind.PromiseBroken)).toBe(1);
+    expect(minDueDays(AutomationTriggerKind.PromiseBroken)).toBe(1);
+    expect(minDueDays(AutomationTriggerKind.InvoiceOverdue)).toBe(0);
+    expect(parseDueDays('0', minDueDays(AutomationTriggerKind.PromiseBroken))).toBeNull();
+    expect(parseDueDays('1', minDueDays(AutomationTriggerKind.PromiseBroken))).toBe(1);
+    expect(readDueDays(AutomationTriggerKind.PromiseBroken, '{"days":0}')).toBe(1);
+    expect(readDueDays(AutomationTriggerKind.PromiseBroken, '{"days":3}')).toBe(3);
+    expect(dueCallVariables(AutomationTriggerKind.PromiseBroken)).toEqual(
+      expect.arrayContaining(['invoice_number', 'promised_date', 'promised_amount']),
+    );
   });
 });

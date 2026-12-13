@@ -508,6 +508,52 @@
           />
         </label>
       </div>
+      <div class="ar-field-row">
+        <label class="ar-field ab__narrow">
+          <span class="ar-field__label"
+            >Most calls a day <span class="ar-field__opt">(optional)</span></span
+          >
+          <input
+            class="ar-field__input"
+            type="number"
+            min="1"
+            max="20"
+            [value]="cfg(step, 'maxCallsPerDay')"
+            (input)="setLimit(step.localId, 'maxCallsPerDay', $any($event.target).value, 20)"
+          />
+        </label>
+        <label class="ar-field ab__narrow">
+          <span class="ar-field__label"
+            >Minutes between calls <span class="ar-field__opt">(optional)</span></span
+          >
+          <input
+            class="ar-field__input"
+            type="number"
+            min="1"
+            max="1440"
+            [value]="cfg(step, 'minGapMinutes')"
+            (input)="setLimit(step.localId, 'minGapMinutes', $any($event.target).value, 1440)"
+          />
+        </label>
+        <label class="ar-field ab__narrow">
+          <span class="ar-field__label"
+            >Most attempts <span class="ar-field__opt">(optional)</span></span
+          >
+          <input
+            class="ar-field__input"
+            type="number"
+            min="1"
+            max="50"
+            [value]="cfg(step, 'maxAttempts')"
+            (input)="setLimit(step.localId, 'maxAttempts', $any($event.target).value, 50)"
+          />
+        </label>
+      </div>
+      <p class="ar-field__hint">
+        Every outbound call to this customer counts, whoever placed it. A call that would break a
+        limit waits for the next calling window, and once the attempts are used up the journey
+        carries on without calling. Leave a box empty for no limit.
+      </p>
       <p class="node__blurb">
         The voice agent published on this automation's number makes the call, within 09:00–21:00
         India time and only to contacts who gave call permission and haven't opted out. Outside
@@ -558,6 +604,49 @@
         }
       </p>
     }
+  }
+  @if (
+    isDueDateTrigger(trigger()) &&
+    (step.kind === NK.SendSessionMessage ||
+      step.kind === NK.SendTemplate ||
+      step.kind === NK.SendEmail ||
+      step.kind === NK.SendSms ||
+      step.kind === NK.CreateTask ||
+      step.kind === NK.AiCall)
+  ) {
+    <div class="ar-field-row">
+      <label class="ar-field">
+        <span class="ar-field__label">Only for customers of risk tier</span>
+        <select
+          class="ar-field__input"
+          [value]="cfg(step, 'onlyTiers')"
+          (change)="setCfg(step.localId, 'onlyTiers', $any($event.target).value)"
+        >
+          <option value="">Every customer</option>
+          <option value="high">High risk only</option>
+          <option value="medium,high">Medium and high risk</option>
+          <option value="low">Low risk only</option>
+          <option value="low,medium">Low and medium risk</option>
+        </select>
+      </label>
+      <label class="ar-field">
+        <span class="ar-field__label">Days off and holidays</span>
+        <select
+          class="ar-field__input"
+          [value]="cfg(step, 'skipClosedDays')"
+          (change)="setBool(step.localId, 'skipClosedDays', $any($event.target).value === 'true')"
+        >
+          <option value="">Run on any day</option>
+          <option value="true">Wait for the next open day</option>
+        </select>
+      </label>
+    </div>
+    <p class="ar-field__hint">
+      A customer's risk tier is worked out from what they owe: how long the oldest invoice has been
+      overdue, how many are overdue and how many promises were broken. A "risk_tier" attribute (low,
+      medium or high) on the contact overrules it. Days off and holidays come from the Collection
+      calendar. A step for another tier is skipped and the journey carries on.
+    </p>
   }
 </ng-template>
 
@@ -791,13 +880,32 @@
               <input
                 class="ar-field__input"
                 type="number"
-                min="0"
+                [min]="minDueDays(trigger())"
                 [max]="dueMaxDays"
                 step="1"
                 [value]="dueDays()"
                 (input)="dueDays.set($any($event.target).value)"
               />
             </label>
+            @if (trigger() === TK.InvoiceOverdue) {
+              <label class="ar-field">
+                <span class="ar-field__label">Starts for</span>
+                <select
+                  class="ar-field__input"
+                  (change)="assignedOnly.set($any($event.target).value === 'assigned')"
+                >
+                  <option value="all" [selected]="!assignedOnly()">Every customer</option>
+                  <option value="assigned" [selected]="assignedOnly()">
+                    Only customers and invoices assigned to this schedule
+                  </option>
+                </select>
+              </label>
+              <p class="ar-field__hint">
+                Use "only assigned" for a firmer or gentler schedule kept for chosen customers. It
+                starts only for customers and invoices given to it on the Payment reminders screen;
+                the standard schedule starts for everyone else.
+              </p>
+            }
             <p class="node__blurb">{{ dueHint }}</p>
           } @else {
             <p class="node__blurb">Trigger: {{ trigger() }} — configured on the automation list.</p>

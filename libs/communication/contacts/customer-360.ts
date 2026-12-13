@@ -1,5 +1,6 @@
 import { ArEmailContactDialog } from './email-contact-dialog';
 import { ArContactConsent } from './contact-consent';
+import { ArContactPhoneNumbers } from './contact-phone-numbers';
 import { ArCustomerInsights } from './customer-insights';
 import { ArSlot } from '@autoreach/ui/slot';
 import { COMMUNICATION_SLOT } from '../communication.slot';
@@ -67,6 +68,7 @@ export type Customer360Tab =
   imports: [
     ArEmailContactDialog,
     ArContactConsent,
+    ArContactPhoneNumbers,
     ArCustomerInsights,
     CommonModule,
     FormsModule,

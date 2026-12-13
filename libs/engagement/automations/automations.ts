@@ -13,6 +13,7 @@ import {
   defaultDueDays,
   dueDaysLabel,
   isDueDateTrigger,
+  minDueDays,
   parseDueDays,
 } from './due-date-trigger';
 
@@ -88,9 +89,14 @@ export class ArAutomations {
       label: 'AMC contract ending (renewal reminder)',
     },
     { value: AutomationTriggerKind.ServiceVisitDue, label: 'Service visit due (visit reminder)' },
+    {
+      value: AutomationTriggerKind.PromiseBroken,
+      label: 'Payment promise broken (escalation)',
+    },
   ];
   protected readonly isDueDateTrigger = isDueDateTrigger;
   protected readonly dueDaysLabel = dueDaysLabel;
+  protected readonly minDueDays = minDueDays;
   protected readonly dueHint = DUE_TRIGGER_HINT;
   protected readonly dueMaxDays = DUE_MAX_DAYS;
   /** For the date triggers: how many days after the due date / before the end or visit. */
@@ -147,7 +153,7 @@ export class ArAutomations {
       this.toasts.warning('A keyword trigger needs at least one keyword.', 'Automation');
       return;
     }
-    const dueDays = parseDueDays(this.newDueDays());
+    const dueDays = parseDueDays(this.newDueDays(), minDueDays(this.newTrigger()));
     if (isDueDateTrigger(this.newTrigger()) && dueDays === null) {
       this.toasts.warning(`Enter a whole number of days from 0 to ${DUE_MAX_DAYS}.`, 'Automation');
       return;

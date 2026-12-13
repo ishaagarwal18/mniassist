@@ -70,6 +70,8 @@ describe('ArDunningSchedule (Payment reminders screen)', () => {
       getOverdue: vi.fn().mockReturnValue(of({ items: [overdueRow] })),
       record: vi.fn().mockReturnValue(of({ id: 'p-1' })),
       cancel: vi.fn().mockReturnValue(of(undefined)),
+      recordClaim: vi.fn().mockReturnValue(of({ id: 'c-1' })),
+      cancelClaim: vi.fn().mockReturnValue(of(undefined)),
     };
     toast = { success: vi.fn(), error: vi.fn() };
 
@@ -273,6 +275,65 @@ describe('ArDunningSchedule (Payment reminders screen)', () => {
     button(f, 'Cancel promise')!.click();
     await f.whenStable();
     expect(promises['cancel']).toHaveBeenCalledWith('p-1');
+  });
+
+  it('records that a customer says they paid, shows it as being checked, and withdraws it', async () => {
+    const f = await create();
+
+    button(f, 'Customer says paid')!.click();
+    f.detectChanges();
+    expect(text(f)).toContain('Days to look for the payment');
+    button(f, 'Record payment claim')!.click();
+    await f.whenStable();
+
+    // The default is three days, and nothing is sent that the person did not fill in.
+    const sent = promises['recordClaim'].mock.calls[0][0];
+    expect(sent).toMatchObject({
+      kind: 'erp',
+      invoiceId: 'inv-1',
+      verifyDays: 3,
+      paidOn: null,
+      reference: null,
+    });
+
+    promises['getOverdue'].mockReturnValue(
+      of({
+        items: [
+          {
+            ...overdueRow,
+            claim: {
+              id: 'c-1',
+              verifyUntil: '2026-12-16T00:00:00',
+              reference: 'UTR998877',
+              status: 'Pending',
+            },
+          },
+        ],
+      }),
+    );
+    await (f.componentInstance as unknown as { loadOverdue(): Promise<void> }).loadOverdue();
+    f.detectChanges();
+    expect(text(f)).toContain('Checking payment');
+    expect(text(f)).toContain('UTR998877');
+
+    button(f, 'Withdraw claim')!.click();
+    await f.whenStable();
+    expect(promises['cancelClaim']).toHaveBeenCalledWith('c-1');
+  });
+
+  it('flags a payment that did not show up in the days given', async () => {
+    promises['getOverdue'].mockReturnValue(
+      of({
+        items: [
+          {
+            ...overdueRow,
+            claim: { id: 'c-2', verifyUntil: '2026-12-10T00:00:00', status: 'NotReceived' },
+          },
+        ],
+      }),
+    );
+    const f = await create();
+    expect(text(f)).toContain('Not received');
   });
 
   it('says there are no overdue invoices when there are none', async () => {

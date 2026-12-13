@@ -26,6 +26,7 @@ import {
   dueCallVariables,
   dueDaysLabel,
   isDueDateTrigger,
+  minDueDays,
   parseDueDays,
   readDueDays,
 } from './due-date-trigger';
@@ -310,6 +311,7 @@ export class ArAutomationBuilder {
   protected readonly callOutcome = signal('');
   protected readonly isDueDateTrigger = isDueDateTrigger;
   protected readonly dueDaysLabel = dueDaysLabel;
+  protected readonly minDueDays = minDueDays;
   protected readonly dueCallVariables = dueCallVariables;
   protected readonly dueHint = DUE_TRIGGER_HINT;
   protected readonly dueMaxDays = DUE_MAX_DAYS;
@@ -319,6 +321,8 @@ export class ArAutomationBuilder {
   }
   /** A date trigger's number of days, as typed. */
   protected readonly dueDays = signal('7');
+  /** An Invoice overdue schedule that starts only for the customers and invoices assigned to it. */
+  protected readonly assignedOnly = signal(false);
 
   protected stagesOfPipeline() {
     return this.pipelines().find((p) => p.id === this.stagePipelineId())?.stages ?? [];
@@ -464,6 +468,7 @@ export class ArAutomationBuilder {
         this.callDirection.set(tc.direction ?? '');
         this.callOutcome.set(tc.outcome ?? '');
         this.dueDays.set(String(readDueDays(this.trigger(), this.rawTriggerConfig)));
+        this.assignedOnly.set((tc as { assignedOnly?: unknown }).assignedOnly === true);
       } catch {
         this.keywords.set('');
       }
@@ -556,6 +561,27 @@ export class ArAutomationBuilder {
   }
 
   /** Numbers are stored as numbers — the engine reads them with GetValue<int>, which throws on a string. */
+  /** An optional whole-number setting: an empty or invalid box removes it, so "no limit" stays the default. */
+  protected setLimit(id: string, key: string, value: string, max: number): void {
+    const n = Math.floor(Number(value));
+    this.patch(id, (s) => {
+      const config = { ...s.config };
+      if (!value.trim() || !Number.isFinite(n) || n < 1) delete config[key];
+      else config[key] = Math.min(n, max);
+      return { ...s, config };
+    });
+  }
+
+  /** An on/off setting stored as a boolean; off removes the key so the step saves as it did before. */
+  protected setBool(id: string, key: string, on: boolean): void {
+    this.patch(id, (s) => {
+      const config = { ...s.config };
+      if (on) config[key] = true;
+      else delete config[key];
+      return { ...s, config };
+    });
+  }
+
   protected setNum(id: string, key: string, value: string): void {
     const n = Math.max(1, Math.floor(Number(value)) || 1);
     this.patch(id, (s) => ({ ...s, config: { ...s.config, [key]: n } }));
@@ -1188,7 +1214,12 @@ export class ArAutomationBuilder {
     }
     if (isDueDateTrigger(this.trigger())) {
       // An invalid number is sent as typed so the API refuses it with its message, rather than being saved as something else.
-      return JSON.stringify({ days: parseDueDays(this.dueDays()) ?? this.dueDays() });
+      return JSON.stringify({
+        days: parseDueDays(this.dueDays(), minDueDays(this.trigger())) ?? this.dueDays(),
+        ...(this.trigger() === AutomationTriggerKind.InvoiceOverdue && this.assignedOnly()
+          ? { assignedOnly: true }
+          : {}),
+      });
     }
     // Every other trigger (a segment drip's segment, for one) is configured elsewhere: save it back untouched.
     return this.rawTriggerConfig;

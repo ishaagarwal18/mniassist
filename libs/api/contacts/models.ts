@@ -1,6 +1,7 @@
 import type { EntityDto, FullAuditedEntityDto, PagedAndSortedResultRequestDto } from '@abp/ng.core';
 import type { ConsentScope } from './consent-scope.enum';
 import type { ConsentSource } from './consent-source.enum';
+import type { ContactPhoneRole } from './contact-phone-role.enum';
 import type { DecisionRole } from './decision-role.enum';
 import type { SuppressionReason } from './suppression-reason.enum';
 import type { ContactLifecycle } from './contact-lifecycle.enum';
@@ -497,4 +498,45 @@ export interface BusinessCardDto {
 export interface ReadBusinessCardInput {
   content: string;
   mediaType: string;
+}
+
+export interface ContactPhoneNumberDto {
+  id?: string;
+  contactId?: string;
+  number?: string;
+  role?: ContactPhoneRole;
+  label?: string | null;
+  priority?: number;
+  canBeCalled?: boolean;
+  callConsentAtUtc?: string | null;
+  callConsentSource?: ConsentSource | null;
+  callConsentNote?: string | null;
+  optedOutAtUtc?: string | null;
+  optOutReason?: string | null;
+}
+
+export interface AddContactPhoneNumberInput {
+  contactId: string;
+  number: string;
+  role?: ContactPhoneRole;
+  label?: string | null;
+  priority?: number | null;
+  authorisedForBusinessCalls?: boolean;
+  source?: ConsentSource;
+  note?: string | null;
+}
+
+export interface UpdateContactPhoneNumberInput {
+  role?: ContactPhoneRole;
+  label?: string | null;
+  priority?: number;
+}
+
+export interface AuthoriseContactPhoneNumberInput {
+  source?: ConsentSource;
+  note?: string | null;
+}
+
+export interface OptOutContactPhoneNumberInput {
+  reason?: string | null;
 }

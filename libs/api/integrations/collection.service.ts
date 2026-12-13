@@ -3,6 +3,10 @@ import { Injectable, inject } from '@angular/core';
 
 export interface CollectionInvoiceDto {
   id: string;
+  /** Where the invoice comes from: synced from the ERP, or raised in the app. */
+  source?: 'erp' | 'sales';
+  /** The payment reminders schedule is looking after this invoice, so collections send no reminders of their own for it. */
+  coveredBySchedule?: boolean;
   number: string;
   customerId: string;
   customerName?: string | null;

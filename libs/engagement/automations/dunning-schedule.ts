@@ -19,6 +19,9 @@ import { readApiError } from '@autoreach/core/util/api-error';
 import { anchorsOf } from '@autoreach/core/models/automation-graph';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '@autoreach/ui';
+import { CollectionCalendarDialog } from './collection-calendar-dialog';
+import { riskTone, scheduleLabel } from './collection-controls.logic';
+import { CollectionScheduleDialog } from './collection-schedule-dialog';
 import {
   CHANNEL_LABEL,
   DUNNING_AUTOMATION_NAME,
@@ -49,7 +52,18 @@ interface Loaded {
  */
 @Component({
   selector: 'ar-dunning-schedule',
-  imports: [FormsModule, RouterLink, ArTopbar, ArButton, ArCard, ArBanner, ArChip, ArDialog],
+  imports: [
+    FormsModule,
+    RouterLink,
+    ArTopbar,
+    ArButton,
+    ArCard,
+    ArBanner,
+    ArChip,
+    ArDialog,
+    CollectionCalendarDialog,
+    CollectionScheduleDialog,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -58,6 +72,9 @@ interface Loaded {
       help="Each reminder goes a set number of days before or after the due date. Nobody is contacted about an invoice that has been paid."
     >
       <a ar-button variant="ghost" routerLink="/automations">All automations</a>
+      <button ar-button variant="ghost" (click)="calendarOpen.set(true)">
+        Collection calendar
+      </button>
       <button ar-button variant="primary" [disabled]="busy() || !!locked()" (click)="save()">
         Save schedule
       </button>
@@ -99,6 +116,10 @@ interface Loaded {
       </ar-card>
 
       <ar-card heading="Reminders">
+        <p class="ds-note">
+          A customer who cannot receive a reminder on one channel (no WhatsApp number, no consent,
+          no email address) is skipped on that channel and still gets the others.
+        </p>
         @for (r of rows(); track r.key; let i = $index) {
           <div class="ds-row">
             <div class="ds-head">
@@ -313,6 +334,10 @@ interface Loaded {
           Record when a customer promises to pay. Reminders for that invoice wait until the day is
           over; if it is still unpaid then, the promise is broken and the reminders carry on.
         </p>
+        <p class="ds-note">
+          If a customer says they already paid, record that too: every reminder for the invoice
+          waits while the payment is looked for, and carries on if it does not show up.
+        </p>
         @if (overdue().length) {
           <table class="ds-table">
             <thead>
@@ -321,7 +346,10 @@ interface Loaded {
                 <th>Customer</th>
                 <th>Amount due</th>
                 <th>Days overdue</th>
+                <th>Risk</th>
+                <th>Schedule</th>
                 <th>Promise</th>
+                <th>Payment</th>
                 <th></th>
               </tr>
             </thead>
@@ -332,6 +360,10 @@ interface Loaded {
                   <td translate="no">{{ o.customerName }}</td>
                   <td translate="no">{{ rupees(o.amountDueInPaise) }}</td>
                   <td>{{ o.daysOverdue }}</td>
+                  <td [attr.title]="o.riskReason || null">
+                    <ar-chip [tone]="tone(o.riskTier)">{{ riskLabel(o.riskTier) }}</ar-chip>
+                  </td>
+                  <td translate="no">{{ scheduleOf(o) }}</td>
                   <td>
                     @if (o.promise; as p) {
                       <ar-chip [tone]="p.status === 'Standing' ? 'good' : 'bad'">{{
@@ -343,7 +375,41 @@ interface Loaded {
                     }
                   </td>
                   <td>
+                    @if (o.claim; as c) {
+                      <ar-chip [tone]="c.status === 'Pending' ? 'amber' : 'bad'">{{
+                        c.status === 'Pending' ? 'Checking payment' : 'Not received'
+                      }}</ar-chip>
+                      <span translate="no">{{ dateOf(c.verifyUntil) }}</span>
+                      @if (c.reference) {
+                        <span translate="no"> · {{ c.reference }}</span>
+                      }
+                    } @else {
+                      —
+                    }
+                  </td>
+                  <td>
                     @if (canManage()) {
+                      @if (o.claim; as c) {
+                        <button
+                          ar-button
+                          variant="ghost"
+                          [disabled]="busy()"
+                          (click)="cancelClaim(c.id)"
+                        >
+                          Withdraw claim
+                        </button>
+                      }
+                      <button ar-button variant="ghost" [disabled]="busy()" (click)="openClaim(o)">
+                        Customer says paid
+                      </button>
+                      <button
+                        ar-button
+                        variant="ghost"
+                        [disabled]="busy()"
+                        (click)="scheduling.set(o)"
+                      >
+                        Schedule
+                      </button>
                       @if (o.promise; as p) {
                         <button
                           ar-button
@@ -406,6 +472,63 @@ interface Loaded {
               (click)="savePromise(o)"
             >
               Save promise
+            </button>
+          </div>
+        </ar-dialog>
+      }
+
+      @if (calendarOpen()) {
+        <ar-collection-calendar-dialog (closed)="calendarOpen.set(false)" />
+      }
+      @if (scheduling(); as o) {
+        <ar-collection-schedule-dialog
+          [invoice]="o"
+          (closed)="scheduling.set(null); $event && loadOverdue()"
+        />
+      }
+
+      @if (claiming(); as o) {
+        <ar-dialog title="Customer says they paid" (dismiss)="claiming.set(null)">
+          <p translate="no">
+            {{ o.number }} · {{ o.customerName }} · {{ rupees(o.amountDueInPaise) }}
+          </p>
+          <label>
+            Days to look for the payment
+            <input
+              type="number"
+              min="1"
+              max="14"
+              step="1"
+              [ngModel]="claimDays()"
+              (ngModelChange)="claimDays.set($event)"
+            />
+          </label>
+          <label>
+            Paid on (optional)
+            <input
+              type="date"
+              [max]="isoDay(0)"
+              [ngModel]="claimPaidOn()"
+              (ngModelChange)="claimPaidOn.set($event)"
+            />
+          </label>
+          <label>
+            Reference (UTR or cheque number)
+            <input
+              maxlength="100"
+              [ngModel]="claimReference()"
+              (ngModelChange)="claimReference.set($event)"
+            />
+          </label>
+          <div dialogActions>
+            <button ar-button variant="ghost" (click)="claiming.set(null)">Close</button>
+            <button
+              ar-button
+              variant="primary"
+              [disabled]="busy() || !validClaimDays()"
+              (click)="saveClaim(o)"
+            >
+              Record payment claim
             </button>
           </div>
         </ar-dialog>
@@ -517,6 +640,18 @@ export class ArDunningSchedule {
   protected readonly promising = signal<OverdueInvoiceDto | null>(null);
   protected readonly promiseDate = signal('');
   protected readonly promiseNote = signal('');
+  protected readonly calendarOpen = signal(false);
+  protected readonly scheduling = signal<OverdueInvoiceDto | null>(null);
+  protected readonly tone = riskTone;
+  protected readonly scheduleOf = scheduleLabel;
+  protected readonly claiming = signal<OverdueInvoiceDto | null>(null);
+  protected readonly claimDays = signal<number | string>(3);
+  protected readonly claimPaidOn = signal('');
+  protected readonly claimReference = signal('');
+  protected readonly validClaimDays = computed(() => {
+    const n = Number(this.claimDays());
+    return Number.isInteger(n) && n >= 1 && n <= 14;
+  });
 
   constructor() {
     void this.load();
@@ -547,7 +682,11 @@ export class ArDunningSchedule {
 
   // ---- overdue invoices and promises to pay -------------------------
 
-  private async loadOverdue(): Promise<void> {
+  protected riskLabel(tier: string): string {
+    return tier === 'high' ? 'High' : tier === 'medium' ? 'Medium' : 'Low';
+  }
+
+  protected async loadOverdue(): Promise<void> {
     try {
       this.overdue.set((await firstValueFrom(this.promiseApi.getOverdue())).items ?? []);
     } catch {
@@ -611,6 +750,54 @@ export class ArDunningSchedule {
       this.notice.set({
         tone: 'bad',
         text: readApiError(e, 'The promise could not be cancelled.'),
+      });
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected openClaim(o: OverdueInvoiceDto): void {
+    this.claimDays.set(3);
+    this.claimPaidOn.set('');
+    this.claimReference.set('');
+    this.claiming.set(o);
+  }
+
+  protected async saveClaim(o: OverdueInvoiceDto): Promise<void> {
+    this.busy.set(true);
+    try {
+      await firstValueFrom(
+        this.promiseApi.recordClaim({
+          kind: o.kind,
+          invoiceId: o.invoiceId,
+          verifyDays: Number(this.claimDays()),
+          paidOn: this.claimPaidOn() || null,
+          reference: this.claimReference().trim() || null,
+        }),
+      );
+      this.claiming.set(null);
+      this.toasts.success('Payment claim recorded.');
+      await this.loadOverdue();
+    } catch (e) {
+      this.notice.set({
+        tone: 'bad',
+        text: readApiError(e, 'The payment claim could not be saved.'),
+      });
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async cancelClaim(id: string): Promise<void> {
+    this.busy.set(true);
+    try {
+      await firstValueFrom(this.promiseApi.cancelClaim(id));
+      this.toasts.success('Payment claim withdrawn.');
+      await this.loadOverdue();
+    } catch (e) {
+      this.notice.set({
+        tone: 'bad',
+        text: readApiError(e, 'The payment claim could not be withdrawn.'),
       });
     } finally {
       this.busy.set(false);

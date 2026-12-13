@@ -116,7 +116,7 @@
         <input
           class="ar-field__input"
           type="number"
-          min="0"
+          [min]="minDueDays(newTrigger())"
           [max]="dueMaxDays"
           step="1"
           [value]="newDueDays()"
