@@ -30,6 +30,7 @@ import {
   DunningCatalog,
   DunningChannel,
   DunningRow,
+  TIER_CHOICES,
   dunningProblems,
   fitParams,
   newRow,
@@ -72,9 +73,11 @@ interface Loaded {
       help="Each reminder goes a set number of days before or after the due date. Nobody is contacted about an invoice that has been paid."
     >
       <a ar-button variant="ghost" routerLink="/automations">All automations</a>
-      <button ar-button variant="ghost" (click)="calendarOpen.set(true)">
-        Collection calendar
-      </button>
+      @if (canManage()) {
+        <button ar-button variant="ghost" (click)="calendarOpen.set(true)">
+          Collection calendar
+        </button>
+      }
       <button ar-button variant="primary" [disabled]="busy() || !!locked()" (click)="save()">
         Save schedule
       </button>
@@ -311,6 +314,66 @@ interface Loaded {
                   {{ '{due.date}' }} and {{ '{due.days}' }}.
                 </small>
               }
+            }
+            <label>
+              Who gets it
+              <select
+                [ngModel]="r.onlyTiers"
+                (ngModelChange)="patch(r.key, { onlyTiers: $event })"
+                [disabled]="!!locked()"
+              >
+                @for (t of tierChoices; track t.value) {
+                  <option [value]="t.value">{{ t.label }}</option>
+                }
+              </select>
+            </label>
+            <label>
+              Days off and holidays
+              <select
+                [ngModel]="r.skipClosedDays"
+                (ngModelChange)="
+                  patch(r.key, { skipClosedDays: $event === true || $event === 'true' })
+                "
+                [disabled]="!!locked()"
+              >
+                <option [ngValue]="false">Send on any day</option>
+                <option [ngValue]="true">Wait for the next open day</option>
+              </select>
+            </label>
+            @if (r.channel === 'call') {
+              <label>
+                Most calls a day (optional)
+                <input
+                  type="number"
+                  min="1"
+                  max="20"
+                  [ngModel]="r.maxCallsPerDay"
+                  (ngModelChange)="patch(r.key, { maxCallsPerDay: limit($event, 20) })"
+                  [disabled]="!!locked()"
+                />
+              </label>
+              <label>
+                Minutes between calls (optional)
+                <input
+                  type="number"
+                  min="1"
+                  max="1440"
+                  [ngModel]="r.minGapMinutes"
+                  (ngModelChange)="patch(r.key, { minGapMinutes: limit($event, 1440) })"
+                  [disabled]="!!locked()"
+                />
+              </label>
+              <label>
+                Most attempts (optional)
+                <input
+                  type="number"
+                  min="1"
+                  max="50"
+                  [ngModel]="r.maxAttempts"
+                  (ngModelChange)="patch(r.key, { maxAttempts: limit($event, 50) })"
+                  [disabled]="!!locked()"
+                />
+              </label>
             }
             @if (i < rows().length - 1) {
               <hr />
@@ -611,6 +674,7 @@ export class ArDunningSchedule {
   protected readonly priorities = ['Low', 'Normal', 'High', 'Urgent'] as const;
   protected readonly maxBefore = DUE_MAX_DAYS_BEFORE;
   protected readonly fields = DUNNING_FIELDS;
+  protected readonly tierChoices = TIER_CHOICES;
 
   protected readonly rows = signal<DunningRow[]>([]);
   protected readonly loaded = signal<Loaded | null>(null);
@@ -844,6 +908,12 @@ export class ArDunningSchedule {
     } catch (e) {
       this.notice.set({ tone: 'bad', text: readApiError(e, 'The schedule could not be loaded.') });
     }
+  }
+
+  /** An optional whole number from 1 to `max`; an empty or invalid box means no limit. */
+  protected limit(value: unknown, max: number): number | null {
+    const n = Math.floor(Number(value));
+    return value === null || value === '' || !Number.isFinite(n) || n < 1 ? null : Math.min(n, max);
   }
 
   protected patch(key: string, change: Partial<DunningRow>): void {

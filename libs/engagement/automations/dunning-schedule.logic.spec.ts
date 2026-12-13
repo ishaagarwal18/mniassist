@@ -172,4 +172,44 @@ describe('dunning schedule', () => {
     const problems = dunningProblems([{ ...newRow('task', 30), taskTitle: '  ' }], catalog);
     expect(problems.some((p) => p.includes('give the task a title'))).toBe(true);
   });
+
+  it('keeps who-and-when options and the settings it has no box for when the schedule is saved again', () => {
+    const rows = [
+      { ...newRow('whatsapp', 3), templateId: 't1', onlyTiers: 'high', skipClosedDays: true },
+      {
+        ...newRow('call', 15),
+        purpose: 'Ask when payment will be made',
+        maxCallsPerDay: 2,
+        minGapMinutes: 120,
+        maxAttempts: 4,
+        extra: { waitHours: 48, switchAfterUnanswered: 3, saveFieldsAs: 'call_' },
+      },
+    ];
+
+    const parsed = nodesToRows(asDtos(rows), 3);
+    expect(parsed.representable).toBe(true);
+    if (!parsed.representable) return;
+    const [message, call] = parsed.rows;
+    expect([message.onlyTiers, message.skipClosedDays]).toEqual(['high', true]);
+    expect([call.maxCallsPerDay, call.minGapMinutes, call.maxAttempts]).toEqual([2, 120, 4]);
+    expect(call.extra).toEqual({ waitHours: 48, switchAfterUnanswered: 3, saveFieldsAs: 'call_' });
+
+    const saved = rowsToNodes(parsed.rows, catalog).find(
+      (x) => x.kind === AutomationNodeKind.AiCall,
+    )!;
+    expect(JSON.parse(saved.configJson!)).toMatchObject({
+      waitHours: 48,
+      switchAfterUnanswered: 3,
+      saveFieldsAs: 'call_',
+      maxCallsPerDay: 2,
+      minGapMinutes: 120,
+      maxAttempts: 4,
+    });
+  });
+
+  it('leaves the options out of a step that does not use them', () => {
+    const nodes = rowsToNodes([{ ...newRow('call', 5), purpose: 'x' }], catalog);
+    const config = JSON.parse(nodes.find((x) => x.kind === AutomationNodeKind.AiCall)!.configJson!);
+    expect(config).toEqual({ waitHours: 24, purpose: 'x', line: 'phone' });
+  });
 });

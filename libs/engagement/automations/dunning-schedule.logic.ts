@@ -43,7 +43,26 @@ export interface DunningRow {
   taskTitle: string;
   taskNotes: string;
   taskPriority: TaskPriority;
+  /** Any step: only for customers of these risk tiers ("high", "medium,high"…); empty is every customer. */
+  onlyTiers: string;
+  /** Any step: wait for the next open day of the collection calendar instead of going out on a day off or holiday. */
+  skipClosedDays: boolean;
+  /** Call: most calls a day, minutes between calls and most attempts; null is no limit. */
+  maxCallsPerDay: number | null;
+  minGapMinutes: number | null;
+  maxAttempts: number | null;
+  /** Settings of the step this screen has no box for (set in the automation builder), kept as they are when the schedule is saved. */
+  extra: Record<string, unknown>;
 }
+
+/** The risk tiers a step can be limited to, as the engine reads them. */
+export const TIER_CHOICES: readonly { value: string; label: string }[] = [
+  { value: '', label: 'Every customer' },
+  { value: 'high', label: 'High risk only' },
+  { value: 'medium,high', label: 'Medium and high risk' },
+  { value: 'low', label: 'Low risk only' },
+  { value: 'low,medium', label: 'Low and medium risk' },
+];
 
 /** The values a reminder can fill in, as the engine reads them. */
 export const DUNNING_FIELDS: readonly { value: string; label: string }[] = [
@@ -96,6 +115,12 @@ export function newRow(channel: DunningChannel = 'whatsapp', days = 7): DunningR
     taskTitle: DEFAULT_TASK_TITLE,
     taskNotes: DEFAULT_TASK_NOTES,
     taskPriority: 'High',
+    onlyTiers: '',
+    skipClosedDays: false,
+    maxCallsPerDay: null,
+    minGapMinutes: null,
+    maxAttempts: null,
+    extra: {},
   };
 }
 
@@ -175,37 +200,88 @@ export function fitParams(current: readonly string[], count: number): string[] {
   );
 }
 
+/**
+ * A step's settings: this screen's defaults, then the settings it keeps from the builder, then what the row shows, then the step's
+ * who-and-when options (risk tier, closed days). `shown` is what the row has a box for.
+ */
+function withPolicy(
+  row: DunningRow,
+  defaults: Record<string, unknown>,
+  shown: Record<string, unknown> = {},
+): Record<string, unknown> {
+  return {
+    ...defaults,
+    ...row.extra,
+    ...shown,
+    ...(row.onlyTiers ? { onlyTiers: row.onlyTiers } : {}),
+    ...(row.skipClosedDays ? { skipClosedDays: true } : {}),
+  };
+}
+
+/** The settings of a stored step that this screen has no box for, and the options it does show. */
+const MANAGED: Record<DunningChannel, readonly string[]> = {
+  whatsapp: ['templateId', 'parameters'],
+  email: ['subject', 'body'],
+  sms: ['smsTemplateId', 'parameters'],
+  call: ['purpose', 'line', 'maxCallsPerDay', 'minGapMinutes', 'maxAttempts'],
+  task: ['title', 'notes', 'priority'],
+};
+
+function policyOf(channel: DunningChannel, c: Record<string, unknown>): Partial<DunningRow> {
+  const managed = new Set([...MANAGED[channel], 'onlyTiers', 'skipClosedDays']);
+  const whole = (k: string): number | null =>
+    typeof c[k] === 'number' && Number.isInteger(c[k]) && (c[k] as number) > 0
+      ? (c[k] as number)
+      : null;
+  return {
+    onlyTiers: text(c, 'onlyTiers'),
+    skipClosedDays: c['skipClosedDays'] === true || c['skipClosedDays'] === 'true',
+    ...(channel === 'call'
+      ? {
+          maxCallsPerDay: whole('maxCallsPerDay'),
+          minGapMinutes: whole('minGapMinutes'),
+          maxAttempts: whole('maxAttempts'),
+        }
+      : {}),
+    extra: Object.fromEntries(Object.entries(c).filter(([k]) => !managed.has(k))),
+  };
+}
+
 function stepOf(row: DunningRow, catalog: DunningCatalog, localId: string): BuilderStep {
   switch (row.channel) {
     case 'whatsapp':
       return {
         localId,
         kind: AutomationNodeKind.SendTemplate,
-        config: {
+        config: withPolicy(row, {
           templateId: row.templateId,
           parameters: fitParams(
             row.params,
             catalog.whatsapp.get(row.templateId)?.variables ?? row.params.length,
           ),
-        },
+        }),
       };
     case 'email':
       return {
         localId,
         kind: AutomationNodeKind.SendEmail,
-        config: { subject: row.subject.trim(), body: row.body, marketing: 'false' },
+        config: withPolicy(
+          row,
+          { marketing: 'false' },
+          { subject: row.subject.trim(), body: row.body },
+        ),
       };
     case 'sms':
       return {
         localId,
         kind: AutomationNodeKind.SendSms,
-        config: {
+        config: withPolicy(row, {
           smsTemplateId: row.smsTemplateId,
           parameters: fitParams(
             row.smsParams,
             catalog.sms.get(row.smsTemplateId)?.variables ?? row.smsParams.length,
           ),
-        },
+        }),
       };
     case 'call':
       return {
@@ -213,22 +289,27 @@ function stepOf(row: DunningRow, catalog: DunningCatalog, localId: string): Buil
         kind: AutomationNodeKind.AiCall,
         // Both outcomes carry on to the next reminder: an unanswered call must not end the schedule.
         rejoin: true,
-        config: {
-          purpose: row.purpose.trim(),
-          waitHours: 24,
-          ...(row.line === 'whatsapp' ? {} : { line: row.line }),
-        },
+        config: withPolicy(
+          row,
+          { waitHours: 24 },
+          {
+            purpose: row.purpose.trim(),
+            ...(row.line === 'whatsapp' ? {} : { line: row.line }),
+            ...(row.maxCallsPerDay ? { maxCallsPerDay: row.maxCallsPerDay } : {}),
+            ...(row.minGapMinutes ? { minGapMinutes: row.minGapMinutes } : {}),
+            ...(row.maxAttempts ? { maxAttempts: row.maxAttempts } : {}),
+          },
+        ),
       };
     case 'task':
       return {
         localId,
         kind: AutomationNodeKind.CreateTask,
-        config: {
-          title: row.taskTitle.trim(),
-          notes: row.taskNotes,
-          dueInHours: 24,
-          priority: row.taskPriority,
-        },
+        config: withPolicy(
+          row,
+          { dueInHours: 24 },
+          { title: row.taskTitle.trim(), notes: row.taskNotes, priority: row.taskPriority },
+        ),
       };
   }
 }
@@ -296,16 +377,23 @@ export function nodesToRows(
           ...newRow('whatsapp', day),
           templateId: text(c, 'templateId'),
           params: list(c, 'parameters'),
+          ...policyOf('whatsapp', c),
         });
         break;
       case AutomationNodeKind.SendEmail:
-        rows.push({ ...newRow('email', day), subject: text(c, 'subject'), body: text(c, 'body') });
+        rows.push({
+          ...newRow('email', day),
+          subject: text(c, 'subject'),
+          body: text(c, 'body'),
+          ...policyOf('email', c),
+        });
         break;
       case AutomationNodeKind.SendSms:
         rows.push({
           ...newRow('sms', day),
           smsTemplateId: text(c, 'smsTemplateId'),
           smsParams: list(c, 'parameters'),
+          ...policyOf('sms', c),
         });
         break;
       case AutomationNodeKind.AiCall: {
@@ -319,6 +407,7 @@ export function nodesToRows(
           ...newRow('call', day),
           line: line === 'sip' ? 'sip' : line === 'phone' ? 'phone' : 'whatsapp',
           purpose: text(c, 'purpose'),
+          ...policyOf('call', c),
         });
         break;
       }
@@ -332,6 +421,7 @@ export function nodesToRows(
             priority === 'Low' || priority === 'Urgent' || priority === 'High'
               ? priority
               : 'Normal',
+          ...policyOf('task', c),
         });
         break;
       }

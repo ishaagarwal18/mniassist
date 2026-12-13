@@ -382,6 +382,33 @@ const BASE_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Click Save. The line at the top says what a customer writing now would get.',
     ],
   },
+  'payment-reminders': {
+    benefits: [
+      'Chase unpaid invoices on WhatsApp, email, SMS and by phone from one schedule, without anyone remembering to.',
+      'Nobody is contacted about an invoice that has been paid, and a promise to pay or a payment claim holds the reminders.',
+      'Give a customer or one invoice a firmer or gentler schedule, and keep reminders off days off and holidays.',
+    ],
+    steps: [
+      'Add a reminder for each step: the number of days before or after the due date, the channel, and what it says.',
+      'For any reminder, choose who gets it by risk tier and whether it waits for the next open day.',
+      'Click Save schedule, then Switch on. It is checked every hour.',
+      'In the list of overdue invoices, record a promise, a customer-says-paid claim, or give an invoice or customer another schedule.',
+      'Click Collection calendar to set the weekly days off and holidays reminders avoid.',
+    ],
+  },
+  indiamart: {
+    benefits: [
+      'Buyer enquiries from IndiaMART arrive as contacts and enquiries on their own.',
+      'Each lead is created once, however many times it is fetched.',
+      'Buyers can be answered by WhatsApp and email, with a person approving each reply first if you choose.',
+    ],
+    steps: [
+      'Open Settings, paste the IndiaMART CRM key and choose how often to fetch leads.',
+      'Switch on Fetch leads automatically, or fetch once by hand.',
+      'Check the Leads list, and the Sync log if a fetch failed.',
+      'When ready, turn on replies, choose the WhatsApp number and approved template, and decide whether a person approves each one.',
+    ],
+  },
   'canned-replies': {
     benefits: [
       'Answer the questions you get every day in two keystrokes, the same way every time.',
