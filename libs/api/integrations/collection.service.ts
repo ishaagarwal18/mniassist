@@ -36,6 +36,8 @@ export interface CollectionSettingsDto {
   enabled: boolean;
   templateId?: string | null;
   creditDays: number;
+  /** Days a payment is given to show up when a customer says on an AI call that they already paid (1 to 14). */
+  claimVerifyDays?: number;
   includePayLink: boolean;
   /** Read only: the gateway pay links go through, or null when the workspace has none that can collect. */
   payLinkGateway?: string | null;
