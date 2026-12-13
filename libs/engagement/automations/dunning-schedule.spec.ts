@@ -72,6 +72,8 @@ describe('ArDunningSchedule (Payment reminders screen)', () => {
       cancel: vi.fn().mockReturnValue(of(undefined)),
       recordClaim: vi.fn().mockReturnValue(of({ id: 'c-1' })),
       cancelClaim: vi.fn().mockReturnValue(of(undefined)),
+      raiseIssue: vi.fn().mockReturnValue(of({ id: 'i-1' })),
+      resolveIssue: vi.fn().mockReturnValue(of(undefined)),
     };
     toast = { success: vi.fn(), error: vi.fn() };
 
@@ -334,6 +336,88 @@ describe('ArDunningSchedule (Payment reminders screen)', () => {
     );
     const f = await create();
     expect(text(f)).toContain('Not received');
+  });
+
+  it('raises a dispute with the customer note, shows it, and resolves it', async () => {
+    const f = await create();
+
+    button(f, 'Raise issue')!.click();
+    f.detectChanges();
+    expect(text(f)).toContain('What the customer raised');
+    const note = f.nativeElement.querySelector('textarea') as HTMLTextAreaElement;
+    note.value = 'The amount is wrong';
+    note.dispatchEvent(new Event('input'));
+    f.detectChanges();
+    const buttons = [...f.nativeElement.querySelectorAll('button')].filter(
+      (b) => (b.textContent ?? '').trim() === 'Raise issue',
+    ) as HTMLButtonElement[];
+    buttons[buttons.length - 1].click(); // the dialog's own button, after the row's
+    await f.whenStable();
+
+    expect(promises['raiseIssue']).toHaveBeenCalledWith({
+      kind: 'erp',
+      invoiceId: 'inv-1',
+      issue: 'Dispute',
+      note: 'The amount is wrong',
+    });
+
+    promises['getOverdue'].mockReturnValue(
+      of({
+        items: [
+          {
+            ...overdueRow,
+            issue: {
+              id: 'i-1',
+              issue: 'Dispute',
+              note: 'The amount is wrong',
+              holdsReminders: true,
+            },
+          },
+        ],
+      }),
+    );
+    await (f.componentInstance as unknown as { loadOverdue(): Promise<void> }).loadOverdue();
+    f.detectChanges();
+    expect(text(f)).toContain('Disputed');
+    expect(text(f)).toContain('The amount is wrong');
+
+    button(f, 'Resolve issue')!.click();
+    await f.whenStable();
+    expect(promises['resolveIssue']).toHaveBeenCalledWith('i-1');
+  });
+
+  it("shows each invoice's risk tier and the schedule it follows", async () => {
+    promises['getOverdue'].mockReturnValue(
+      of({
+        items: [
+          {
+            ...overdueRow,
+            customerId: 'c-1',
+            riskTier: 'high',
+            riskReason: 'oldest invoice 65 days overdue',
+            scheduleName: 'Firm schedule',
+            scheduleScope: 'customer',
+            scheduleAssignmentId: 'sa-1',
+          },
+          {
+            ...overdueRow,
+            invoiceId: 'inv-2',
+            number: 'INV-1002',
+            customerId: 'c-2',
+            riskTier: 'low',
+          },
+        ],
+      }),
+    );
+    const f = await create();
+
+    expect(text(f)).toContain('High');
+    expect(text(f)).toContain('Firm schedule (this customer)');
+    expect(text(f)).toContain('Low');
+    expect(text(f)).toContain('Standard');
+    expect(
+      f.nativeElement.querySelector('[title="oldest invoice 65 days overdue"]'),
+    ).not.toBeNull();
   });
 
   it('says there are no overdue invoices when there are none', async () => {
