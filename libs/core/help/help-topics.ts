@@ -392,7 +392,7 @@ const BASE_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Add a reminder for each step: the number of days before or after the due date, the channel, and what it says.',
       'For any reminder, choose who gets it by risk tier and whether it waits for the next open day.',
       'Click Save schedule, then Switch on. It is checked every hour.',
-      'In the list of overdue invoices, record a promise, a customer-says-paid claim, or give an invoice or customer another schedule.',
+      'In the list of overdue invoices, record a promise, a customer-says-paid claim, a dispute, a wrong contact or a request for bank details, or give an invoice or customer another schedule.',
       'Click Collection calendar to set the weekly days off and holidays reminders avoid.',
     ],
   },

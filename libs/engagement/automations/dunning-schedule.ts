@@ -7,6 +7,7 @@ import {
   AutomationService,
   PaymentPromiseService,
   type OverdueInvoiceDto,
+  type PaymentIssueKind,
 } from '@autoreach/api/automation';
 import { AutomationTriggerKind } from '@autoreach/api/messaging';
 import { AutomationState } from '@autoreach/api/messaging/automation-state.enum';
@@ -413,6 +414,7 @@ interface Loaded {
                 <th>Schedule</th>
                 <th>Promise</th>
                 <th>Payment</th>
+                <th>Issue</th>
                 <th></th>
               </tr>
             </thead>
@@ -451,6 +453,18 @@ interface Loaded {
                     }
                   </td>
                   <td>
+                    @if (o.issue; as i) {
+                      <ar-chip [tone]="i.holdsReminders ? 'bad' : 'amber'">{{
+                        issueLabel(i.issue)
+                      }}</ar-chip>
+                      @if (i.note) {
+                        <span translate="no">{{ i.note }}</span>
+                      }
+                    } @else {
+                      —
+                    }
+                  </td>
+                  <td>
                     @if (canManage()) {
                       @if (o.claim; as c) {
                         <button
@@ -464,6 +478,19 @@ interface Loaded {
                       }
                       <button ar-button variant="ghost" [disabled]="busy()" (click)="openClaim(o)">
                         Customer says paid
+                      </button>
+                      @if (o.issue; as i) {
+                        <button
+                          ar-button
+                          variant="ghost"
+                          [disabled]="busy()"
+                          (click)="resolveIssue(i.id)"
+                        >
+                          Resolve issue
+                        </button>
+                      }
+                      <button ar-button variant="ghost" [disabled]="busy()" (click)="openIssue(o)">
+                        Raise issue
                       </button>
                       <button
                         ar-button
@@ -548,6 +575,41 @@ interface Loaded {
           [invoice]="o"
           (closed)="scheduling.set(null); $event && loadOverdue()"
         />
+      }
+
+      @if (raising(); as o) {
+        <ar-dialog title="Raise an issue" (dismiss)="raising.set(null)">
+          <p translate="no">
+            {{ o.number }} · {{ o.customerName }} · {{ rupees(o.amountDueInPaise) }}
+          </p>
+          <label>
+            What the customer raised
+            <select [ngModel]="issueKind()" (ngModelChange)="issueKind.set($event)">
+              <option value="Dispute">They dispute the invoice</option>
+              <option value="WrongContact">This is the wrong contact</option>
+              <option value="BankDetails">They want the bank details</option>
+            </select>
+          </label>
+          <label>
+            Note (optional)
+            <textarea
+              rows="3"
+              maxlength="500"
+              [ngModel]="issueNote()"
+              (ngModelChange)="issueNote.set($event)"
+            ></textarea>
+          </label>
+          <p>
+            A dispute or a wrong contact stops every reminder for this invoice until you resolve it.
+            Asking for bank details does not. Your team gets a task either way.
+          </p>
+          <div dialogActions>
+            <button ar-button variant="ghost" (click)="raising.set(null)">Close</button>
+            <button ar-button variant="primary" [disabled]="busy()" (click)="saveIssue(o)">
+              Raise issue
+            </button>
+          </div>
+        </ar-dialog>
       }
 
       @if (claiming(); as o) {
@@ -708,6 +770,9 @@ export class ArDunningSchedule {
   protected readonly scheduling = signal<OverdueInvoiceDto | null>(null);
   protected readonly tone = riskTone;
   protected readonly scheduleOf = scheduleLabel;
+  protected readonly raising = signal<OverdueInvoiceDto | null>(null);
+  protected readonly issueKind = signal<PaymentIssueKind>('Dispute');
+  protected readonly issueNote = signal('');
   protected readonly claiming = signal<OverdueInvoiceDto | null>(null);
   protected readonly claimDays = signal<number | string>(3);
   protected readonly claimPaidOn = signal('');
@@ -815,6 +880,54 @@ export class ArDunningSchedule {
         tone: 'bad',
         text: readApiError(e, 'The promise could not be cancelled.'),
       });
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected issueLabel(issue: PaymentIssueKind): string {
+    return issue === 'Dispute'
+      ? 'Disputed'
+      : issue === 'WrongContact'
+        ? 'Wrong contact'
+        : 'Wants bank details';
+  }
+
+  protected openIssue(o: OverdueInvoiceDto): void {
+    this.issueKind.set('Dispute');
+    this.issueNote.set('');
+    this.raising.set(o);
+  }
+
+  protected async saveIssue(o: OverdueInvoiceDto): Promise<void> {
+    this.busy.set(true);
+    try {
+      await firstValueFrom(
+        this.promiseApi.raiseIssue({
+          kind: o.kind,
+          invoiceId: o.invoiceId,
+          issue: this.issueKind(),
+          note: this.issueNote().trim() || null,
+        }),
+      );
+      this.raising.set(null);
+      this.toasts.success('Issue recorded.');
+      await this.loadOverdue();
+    } catch (e) {
+      this.notice.set({ tone: 'bad', text: readApiError(e, 'The issue could not be saved.') });
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async resolveIssue(id: string): Promise<void> {
+    this.busy.set(true);
+    try {
+      await firstValueFrom(this.promiseApi.resolveIssue(id));
+      this.toasts.success('Issue resolved. Reminders carry on.');
+      await this.loadOverdue();
+    } catch (e) {
+      this.notice.set({ tone: 'bad', text: readApiError(e, 'The issue could not be resolved.') });
     } finally {
       this.busy.set(false);
     }

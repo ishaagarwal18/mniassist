@@ -24,6 +24,24 @@ export interface PaymentClaimDto {
   creationTime: string;
 }
 
+/** A problem a customer raised about an overdue invoice. A dispute or a wrong contact holds its reminders until resolved. */
+export type PaymentIssueKind = 'Dispute' | 'WrongContact' | 'BankDetails';
+
+export interface PaymentIssueDto {
+  id: string;
+  issue: PaymentIssueKind;
+  note?: string | null;
+  holdsReminders: boolean;
+  creationTime: string;
+}
+
+export interface RaisePaymentIssueInput {
+  kind: 'erp' | 'sales';
+  invoiceId: string;
+  issue: PaymentIssueKind;
+  note?: string | null;
+}
+
 /** An unpaid invoice past its due date. `kind` is "erp" (synced) or "sales" (raised in the app). */
 export interface OverdueInvoiceDto {
   kind: 'erp' | 'sales';
@@ -35,6 +53,8 @@ export interface OverdueInvoiceDto {
   daysOverdue: number;
   promise?: PaymentPromiseDto | null;
   claim?: PaymentClaimDto | null;
+  /** The newest problem the customer raised about the invoice that is still open. */
+  issue?: PaymentIssueDto | null;
   /** The customer the invoice belongs to, which a schedule can be assigned to. */
   customerId: string;
   /** The contact's own risk_tier attribute where set, otherwise worked out from what is overdue. */
@@ -93,6 +113,18 @@ export class PaymentPromiseService {
   recordClaim = (input: RecordPaymentClaimInput, config?: Partial<Rest.Config>) =>
     this.restService.request<any, PaymentClaimDto>(
       { method: 'POST', url: `${this.base}/record-claim`, body: input },
+      { apiName: this.apiName, ...config },
+    );
+
+  raiseIssue = (input: RaisePaymentIssueInput, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PaymentIssueDto>(
+      { method: 'POST', url: `${this.base}/raise-issue`, body: input },
+      { apiName: this.apiName, ...config },
+    );
+
+  resolveIssue = (id: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, void>(
+      { method: 'POST', url: `${this.base}/${id}/resolve-issue` },
       { apiName: this.apiName, ...config },
     );
 
