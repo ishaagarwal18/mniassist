@@ -15,6 +15,7 @@ import { servicePages, serviceRoutes } from '@autoreach/service/routes';
 import { accountingRoutes } from '@autoreach/accounting/routes';
 import { voiceRoutes } from '@autoreach/voice/routes';
 import { onboardingPages, onboardingRoutes } from '@autoreach/onboarding/routes';
+import { googleadsRoutes } from '@autoreach/googleads/routes';
 
 const loginPage: Route = {
   title: 'Sign in · MNI Assist',
@@ -225,6 +226,7 @@ export const routes: Routes = [
       ...accountingRoutes,
       ...voiceRoutes,
       ...onboardingRoutes,
+      ...googleadsRoutes,
     ],
   },
   {

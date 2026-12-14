@@ -93,6 +93,10 @@ export class ArAutomations {
       value: AutomationTriggerKind.PromiseBroken,
       label: 'Payment promise broken (escalation)',
     },
+    {
+      value: AutomationTriggerKind.GoogleAdsLeadReceived,
+      label: 'Google Ads lead received (first response)',
+    },
   ];
   protected readonly isDueDateTrigger = isDueDateTrigger;
   protected readonly dueDaysLabel = dueDaysLabel;

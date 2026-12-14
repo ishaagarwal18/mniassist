@@ -66,6 +66,7 @@ const TRIGGER: Record<AutomationTriggerKind, string> = {
   [AutomationTriggerKind.ContractEnding]: 'Contract ending',
   [AutomationTriggerKind.ServiceVisitDue]: 'Service visit due',
   [AutomationTriggerKind.PromiseBroken]: 'Promise broken',
+  [AutomationTriggerKind.GoogleAdsLeadReceived]: 'Google Ads lead received',
 };
 const WSTATE: Record<AutomationState, WState> = {
   [AutomationState.Draft]: 'draft',

@@ -409,6 +409,19 @@ const BASE_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'When ready, turn on replies, choose the WhatsApp number and approved template, and decide whether a person approves each one.',
     ],
   },
+  'google-ads': {
+    benefits: [
+      'Leads from Google Ads lead forms and from your website forms arrive as contacts and enquiries on their own.',
+      'Each lead is stored once, however many times Google sends it, and test leads never become enquiries.',
+      'A qualified lead gets a thank-you email at once and a follow-up task for your team, with no one needing to approve it.',
+    ],
+    steps: [
+      'Open Connections and click New connection. Choose Google lead form or Website form.',
+      "Copy the address, and for a Google form the key, into the form's webhook box in Google Ads. For a website form add the script to your page.",
+      'Switch the connection on and use Send test data in Google Ads: a lead marked Test appears in the Leads list.',
+      'In Settings set the cities you serve, quiet hours and company name, make the ready-made response, then switch on Answer new leads automatically.',
+    ],
+  },
   'canned-replies': {
     benefits: [
       'Answer the questions you get every day in two keystrokes, the same way every time.',

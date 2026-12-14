@@ -45,6 +45,8 @@
       "@autoreach/voice/routes": ["./libs/voice/routes.ts"],
       "@autoreach/onboarding": ["./libs/onboarding/index.ts"],
       "@autoreach/onboarding/routes": ["./libs/onboarding/routes.ts"],
+      "@autoreach/googleads": ["./libs/googleads/index.ts"],
+      "@autoreach/googleads/routes": ["./libs/googleads/routes.ts"],
       "@app/*": ["./src/app/*"],
       "@env/*": ["./src/environments/*"]
     }
