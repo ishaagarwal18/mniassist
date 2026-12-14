@@ -47,6 +47,8 @@
       "@autoreach/onboarding/routes": ["./libs/onboarding/routes.ts"],
       "@autoreach/googleads": ["./libs/googleads/index.ts"],
       "@autoreach/googleads/routes": ["./libs/googleads/routes.ts"],
+      "@autoreach/linkedin": ["./libs/linkedin/index.ts"],
+      "@autoreach/linkedin/routes": ["./libs/linkedin/routes.ts"],
       "@app/*": ["./src/app/*"],
       "@env/*": ["./src/environments/*"]
     }

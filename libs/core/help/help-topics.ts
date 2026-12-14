@@ -422,6 +422,19 @@ const BASE_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'In Settings set the cities you serve, quiet hours and company name, make the ready-made response, then switch on Answer new leads automatically.',
     ],
   },
+  linkedin: {
+    benefits: [
+      'Leads from your LinkedIn Lead Gen Forms arrive as contacts and enquiries on their own, each stored once however often LinkedIn sends it.',
+      'LinkedIn is never messaged automatically. A lead is answered by email when you allow it, otherwise your team gets a task.',
+      'A failed fetch loses nothing: it is tried again, and you can see every fetch and every failure.',
+    ],
+    steps: [
+      'Open Settings and connect LinkedIn. This needs a LinkedIn application that LinkedIn has approved for Lead Sync.',
+      'Give LinkedIn the notification address shown there, and switch on fetching.',
+      'Choose whether each lead is answered by email, and make the ready-made response.',
+      'Watch the Overview, and open Fetching if a fetch failed.',
+    ],
+  },
   'canned-replies': {
     benefits: [
       'Answer the questions you get every day in two keystrokes, the same way every time.',

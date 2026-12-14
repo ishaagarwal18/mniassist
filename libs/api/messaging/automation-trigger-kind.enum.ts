@@ -17,6 +17,7 @@ export enum AutomationTriggerKind {
   ServiceVisitDue = 13,
   PromiseBroken = 14,
   GoogleAdsLeadReceived = 15,
+  LinkedInLeadReceived = 16,
 }
 
 export const automationTriggerKindOptions = mapEnumToOptions(AutomationTriggerKind);

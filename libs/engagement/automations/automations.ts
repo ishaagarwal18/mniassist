@@ -97,6 +97,10 @@ export class ArAutomations {
       value: AutomationTriggerKind.GoogleAdsLeadReceived,
       label: 'Google Ads lead received (first response)',
     },
+    {
+      value: AutomationTriggerKind.LinkedInLeadReceived,
+      label: 'LinkedIn lead received (first response)',
+    },
   ];
   protected readonly isDueDateTrigger = isDueDateTrigger;
   protected readonly dueDaysLabel = dueDaysLabel;
