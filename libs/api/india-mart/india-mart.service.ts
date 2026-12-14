@@ -28,6 +28,18 @@ export enum IndiaMartReplyOutcome {
   Blocked = 2,
 }
 
+export enum IndiaMartReplyMode {
+  Template = 0,
+  AiDraft = 1,
+}
+
+export enum IndiaMartDraftSource {
+  None = 0,
+  Template = 1,
+  Ai = 2,
+  AiFallback = 3,
+}
+
 export interface IndiaMartSettingsDto {
   hasApiKey: boolean;
   baseUrl?: string | null;
@@ -49,6 +61,8 @@ export interface IndiaMartSettingsDto {
   emailSubject?: string | null;
   replyBody?: string | null;
   companyName?: string | null;
+  replyMode: IndiaMartReplyMode;
+  aiGuidance?: string | null;
   syncedThroughUtc?: string | null;
   lastSuccessUtc?: string | null;
   lastFailureUtc?: string | null;
@@ -79,6 +93,8 @@ export interface UpdateIndiaMartSettingsInput {
   emailSubject?: string | null;
   replyBody?: string | null;
   companyName?: string | null;
+  replyMode: IndiaMartReplyMode;
+  aiGuidance?: string | null;
 }
 
 export interface IndiaMartSummaryDto {
@@ -150,6 +166,8 @@ export interface IndiaMartLeadDetailDto extends IndiaMartLeadDto {
   replyAttempts: number;
   replies: IndiaMartReplyDto[];
   draftReply?: string | null;
+  draftSource: IndiaMartDraftSource;
+  draftNote?: string | null;
 }
 
 export interface GetIndiaMartLeadsInput {
@@ -221,6 +239,12 @@ export class IndiaMartService {
     this.restService.request<any, IndiaMartLeadDto>(
       { method: 'POST', url: `${this.base}/${id}/skip-reply` },
       { apiName: this.apiName, ...config },
+    );
+
+  regenerateDraft = (id: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, IndiaMartLeadDetailDto>(
+      { method: 'POST', url: `${this.base}/${id}/regenerate-draft` },
+      { apiName: this.apiName, skipHandleError: true, ...config },
     );
 
   retryReply = (id: string, config?: Partial<Rest.Config>) =>

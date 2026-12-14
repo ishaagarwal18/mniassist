@@ -977,6 +977,7 @@
     "POST /api/auto-reach/india-mart/{}/approve-reply",
     "POST /api/auto-reach/india-mart/{}/complete-follow-up",
     "POST /api/auto-reach/india-mart/{}/retry-import",
+    "POST /api/auto-reach/india-mart/{}/regenerate-draft",
     "POST /api/auto-reach/india-mart/{}/retry-reply",
     "POST /api/auto-reach/india-mart/{}/send-manual-reply",
     "POST /api/auto-reach/india-mart/{}/skip-reply",

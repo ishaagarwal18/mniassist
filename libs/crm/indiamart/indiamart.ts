@@ -334,6 +334,24 @@ type Tab = 'leads' | 'settings' | 'runs';
                     your company name.
                   </small>
                 }
+                <label
+                  >Reply text
+                  <select [(ngModel)]="f.replyMode">
+                    <option [ngValue]="0">Fixed text (your template)</option>
+                    <option [ngValue]="1">Written by AI for each buyer</option>
+                  </select></label
+                >
+                @if (f.replyMode === 1) {
+                  <small>
+                    The AI thanks the buyer and asks up to three clarifying questions. It never
+                    quotes a price, stock, delivery time or warranty; a reply that does is replaced
+                    by your fixed text. AI text goes by email. WhatsApp keeps the approved template.
+                  </small>
+                  <label
+                    >Tone or extra guidance (optional)
+                    <textarea rows="3" maxlength="500" [(ngModel)]="f.aiGuidance"></textarea>
+                  </label>
+                }
                 <label>Company name in replies <input [(ngModel)]="f.companyName" /></label>
                 <label>Email subject <input [(ngModel)]="f.emailSubject" /></label>
                 <label
@@ -463,6 +481,11 @@ type Tab = 'leads' | 'settings' | 'runs';
           @if (d.replyError) {
             <p class="im__error">{{ d.replyError }}</p>
           }
+          @if (d.draftSource) {
+            <p class="im__muted">
+              {{ draftLabel(d.draftSource) }}{{ d.draftNote ? ': ' + d.draftNote : '' }}
+            </p>
+          }
 
           <h4>Reply history</h4>
           @for (r of d.replies; track r.id) {
@@ -486,6 +509,11 @@ type Tab = 'leads' | 'settings' | 'runs';
               (ngModelChange)="manualText.set($event)"
               aria-label="Reply text"
             ></textarea>
+            @if (d.draftSource) {
+              <button ar-button variant="ghost" [disabled]="busy()" (click)="regenerate(d)">
+                Write the draft again
+              </button>
+            }
             <p class="im__muted">
               Goes by email, and by WhatsApp when the buyer wrote to you in the last 24 hours.
             </p>
@@ -899,6 +927,30 @@ export class ArIndiaMart {
       await this.refreshLists();
     } catch (e) {
       this.toasts.error(readApiError(e, 'That did not work.'));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected draftLabel(source: number): string {
+    return (
+      [
+        '',
+        'Draft from your fixed text',
+        'Draft written by AI',
+        'AI draft replaced by your fixed text',
+      ][source] ?? ''
+    );
+  }
+
+  protected async regenerate(d: IndiaMartLeadDetailDto): Promise<void> {
+    this.busy.set(true);
+    try {
+      const again = await firstValueFrom(this.api.regenerateDraft(d.id));
+      this.detail.set(again);
+      this.manualText.set(again.draftReply ?? '');
+    } catch (e) {
+      this.toasts.error(readApiError(e, 'Could not write the draft again.'));
     } finally {
       this.busy.set(false);
     }
