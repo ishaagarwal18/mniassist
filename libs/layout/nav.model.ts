@@ -543,6 +543,20 @@ export const NAV: readonly NavGroup[] = [
         //tenantOnly: true,
       },
       {
+        label: 'Google Ads leads',
+        icon: 'campaign',
+        route: '/google-ads',
+        menu: 'settings',
+        permission: 'AutoReach.Channels',
+      },
+      {
+        label: 'LinkedIn leads',
+        icon: 'campaign',
+        route: '/linkedin',
+        menu: 'settings',
+        permission: 'AutoReach.Channels',
+      },
+      {
         label: 'Web forms',
         icon: 'template',
         route: '/forms',

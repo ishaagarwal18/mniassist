@@ -76,6 +76,19 @@ import { ArSelect } from '@autoreach/ui/select';
               (input)="creditDays.set($any($event.target).value)"
             />
           </label>
+          <label class="ar-field" for="cl-verify">
+            <span class="ar-field__label"
+              >Days to look for a payment a customer says they made
+              <span class="ar-field__opt">(AI calls; 1 to 14)</span></span
+            >
+            <input
+              id="cl-verify"
+              class="ar-field__input"
+              inputmode="numeric"
+              [value]="verifyDays()"
+              (input)="verifyDays.set($any($event.target).value)"
+            />
+          </label>
           @if (gateway(); as g) {
             <label class="cl__check" for="cl-pay">
               <input
@@ -185,6 +198,7 @@ export class ArCollectionsSettingsPage {
   protected readonly enabled = signal(false);
   protected readonly templateId = signal('');
   protected readonly creditDays = signal('30');
+  protected readonly verifyDays = signal('3');
   protected readonly payLink = signal(true);
   /** The gateway pay links go through; null when none is connected (the box is then off and locked). */
   protected readonly gateway = signal<string | null>(null);
@@ -206,6 +220,7 @@ export class ArCollectionsSettingsPage {
       this.enabled.set(s.enabled);
       this.templateId.set(s.templateId ?? '');
       this.creditDays.set(String(s.creditDays));
+      this.verifyDays.set(String(s.claimVerifyDays ?? 3));
       this.payLink.set(s.includePayLink);
       this.gateway.set(s.payLinkGateway ?? null);
       this.templates.set(
@@ -228,6 +243,11 @@ export class ArCollectionsSettingsPage {
       this.settingsError.set('Credit days must be a whole number from 0 to 365.');
       return;
     }
+    const verify = Number(this.verifyDays().trim());
+    if (!Number.isInteger(verify) || verify < 1 || verify > 14) {
+      this.settingsError.set('Days to look for a payment must be a whole number from 1 to 14.');
+      return;
+    }
     if (this.enabled() && !this.templateId()) {
       this.settingsError.set('Choose an approved template before switching reminders on.');
       return;
@@ -240,6 +260,7 @@ export class ArCollectionsSettingsPage {
           enabled: this.enabled(),
           templateId: this.templateId() || null,
           creditDays: days,
+          claimVerifyDays: verify,
           includePayLink: this.payLink(),
         }),
       );

@@ -28,7 +28,7 @@
 .ed__lead {
   margin: 0 0 20px;
   max-width: 60ch;
-  font-size: 18px;
+  font-size: 18px; // style-tokens: allow
   line-height: 1.5;
   color: #334155;
 }
@@ -72,7 +72,7 @@
 .ed__card h2,
 .ed__plan h2 {
   margin: 0 0 6px;
-  font-size: 20px;
+  font-size: var(--ar-fs-xl);
 }
 
 .ed__card span {
@@ -88,14 +88,14 @@
 
 .ed__price span {
   margin-left: 4px;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   font-weight: 500;
   color: #64748b;
 }
 
 .ed__limits {
   color: #475569;
-  font-size: 14px;
+  font-size: var(--ar-fs-md);
 }
 
 .ed__plan ul {

@@ -29,7 +29,7 @@ const day = 86_400_000;
     <ar-topbar
       title="Collections"
       [subtitle]="subtitle()"
-      help="Unpaid invoices from Tally or SAP. When switched on, the customer gets your approved reminder 3 days before the due date, then at 7 and 15 days overdue. Each stage goes once; reminders stop when the ERP shows the invoice paid."
+      help="Unpaid invoices from Tally or SAP and the ones raised in AutoReach. When switched on, the customer gets your approved reminder 3 days before the due date, then at 7 and 15 days overdue. Each stage goes once; reminders stop when the invoice is paid, and wait while the customer's promise to pay stands. While a payment reminders schedule is switched on, it reminds the invoices it covers instead."
     >
       @if (canManage()) {
         <button
@@ -86,7 +86,7 @@ const day = 86_400_000;
       } @else if (rows().length === 0) {
         <p class="cl__hint">
           No unpaid invoices. Invoices arrive from the ERP connection (Integrations → ERP) with
-          their balances.
+          their balances, or are raised in AutoReach (Sales → Invoices).
         </p>
       } @else {
         <ejs-grid arGrid="collections" [dataSource]="rows()" aria-label="Unpaid invoices">
@@ -94,6 +94,9 @@ const day = 86_400_000;
             <e-column field="number" headerText="Invoice" width="160">
               <ng-template #template let-r>
                 <span class="ar-mono">{{ r.number }}</span>
+                @if (r.source === 'sales') {
+                  <span class="cl__src">Raised in AutoReach</span>
+                }
               </ng-template>
             </e-column>
             <e-column field="customerName" headerText="Customer" width="220">
@@ -128,6 +131,9 @@ const day = 86_400_000;
                 {{ r.remindersSent }}
                 @if (r.lastReminderAtUtc) {
                   <span class="cl__muted">· last {{ ago(r.lastReminderAtUtc) }}</span>
+                }
+                @if (r.coveredBySchedule) {
+                  <span class="cl__src">Handled by the payment reminders schedule</span>
                 }
               </ng-template>
             </e-column>
@@ -242,6 +248,11 @@ const day = 86_400_000;
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
+    .cl__src {
+      display: block;
+      font: 400 var(--ar-fs-xs, 11px) / 1.4 var(--ar-font-sans);
+      color: var(--ar-ink-500);
+    }
     .cl__hint {
       margin: 0;
       font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
@@ -283,7 +294,7 @@ export class ArCollections {
     const b = this.board();
     return b
       ? `${b.invoices.length} unpaid invoice${b.invoices.length === 1 ? '' : 's'}`
-      : 'Unpaid ERP invoices';
+      : 'Unpaid invoices';
   });
 
   constructor() {

@@ -382,6 +382,59 @@ const BASE_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'Click Save. The line at the top says what a customer writing now would get.',
     ],
   },
+  'payment-reminders': {
+    benefits: [
+      'Chase unpaid invoices on WhatsApp, email, SMS and by phone from one schedule, without anyone remembering to.',
+      'Nobody is contacted about an invoice that has been paid, and a promise to pay or a payment claim holds the reminders.',
+      'Give a customer or one invoice a firmer or gentler schedule, and keep reminders off days off and holidays.',
+    ],
+    steps: [
+      'Add a reminder for each step: the number of days before or after the due date, the channel, and what it says.',
+      'For any reminder, choose who gets it by risk tier and whether it waits for the next open day.',
+      'Click Save schedule, then Switch on. It is checked every hour.',
+      'In the list of overdue invoices, record a promise, a customer-says-paid claim, a dispute, a wrong contact or a request for bank details, or give an invoice or customer another schedule.',
+      'Click Collection calendar to set the weekly days off and holidays reminders avoid.',
+    ],
+  },
+  indiamart: {
+    benefits: [
+      'Buyer enquiries from IndiaMART arrive as contacts and enquiries on their own.',
+      'Each lead is created once, however many times it is fetched.',
+      'Buyers can be answered by WhatsApp and email, with a person approving each reply first if you choose.',
+    ],
+    steps: [
+      'Open Settings, paste the IndiaMART CRM key and choose how often to fetch leads.',
+      'Switch on Fetch leads automatically, or fetch once by hand.',
+      'Check the Leads list, and the Sync log if a fetch failed.',
+      'When ready, turn on replies, choose the WhatsApp number and approved template, and decide whether a person approves each one.',
+    ],
+  },
+  'google-ads': {
+    benefits: [
+      'Leads from Google Ads lead forms and from your website forms arrive as contacts and enquiries on their own.',
+      'Each lead is stored once, however many times Google sends it, and test leads never become enquiries.',
+      'A qualified lead gets a thank-you email at once and a follow-up task for your team, with no one needing to approve it.',
+    ],
+    steps: [
+      'Open Connections and click New connection. Choose Google lead form or Website form.',
+      "Copy the address, and for a Google form the key, into the form's webhook box in Google Ads. For a website form add the script to your page.",
+      'Switch the connection on and use Send test data in Google Ads: a lead marked Test appears in the Leads list.',
+      'In Settings set the cities you serve, quiet hours and company name, make the ready-made response, then switch on Answer new leads automatically.',
+    ],
+  },
+  linkedin: {
+    benefits: [
+      'Leads from your LinkedIn Lead Gen Forms arrive as contacts and enquiries on their own, each stored once however often LinkedIn sends it.',
+      'LinkedIn is never messaged automatically. A lead is answered by email when you allow it, otherwise your team gets a task.',
+      'A failed fetch loses nothing: it is tried again, and you can see every fetch and every failure.',
+    ],
+    steps: [
+      'Open Settings and connect LinkedIn. This needs a LinkedIn application that LinkedIn has approved for Lead Sync.',
+      'Give LinkedIn the notification address shown there, and switch on fetching.',
+      'Choose whether each lead is answered by email, and make the ready-made response.',
+      'Watch the Overview, and open Fetching if a fetch failed.',
+    ],
+  },
   'canned-replies': {
     benefits: [
       'Answer the questions you get every day in two keystrokes, the same way every time.',

@@ -8,6 +8,8 @@ export * from './contact-import-status.enum';
 export * from './contact-import.service';
 export * from './contact-lifecycle.enum';
 export * from './contact-merge.service';
+export * from './contact-phone-number.service';
+export * from './contact-phone-role.enum';
 export * from './contact-timeline-kind.enum';
 export * from './contact.service';
 export * from './custom-field-entity.enum';

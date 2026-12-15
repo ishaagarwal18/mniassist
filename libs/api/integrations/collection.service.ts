@@ -3,6 +3,10 @@ import { Injectable, inject } from '@angular/core';
 
 export interface CollectionInvoiceDto {
   id: string;
+  /** Where the invoice comes from: synced from the ERP, or raised in the app. */
+  source?: 'erp' | 'sales';
+  /** The payment reminders schedule is looking after this invoice, so collections send no reminders of their own for it. */
+  coveredBySchedule?: boolean;
   number: string;
   customerId: string;
   customerName?: string | null;
@@ -32,6 +36,8 @@ export interface CollectionSettingsDto {
   enabled: boolean;
   templateId?: string | null;
   creditDays: number;
+  /** Days a payment is given to show up when a customer says on an AI call that they already paid (1 to 14). */
+  claimVerifyDays?: number;
   includePayLink: boolean;
   /** Read only: the gateway pay links go through, or null when the workspace has none that can collect. */
   payLinkGateway?: string | null;

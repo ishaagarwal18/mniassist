@@ -3,6 +3,7 @@
   subtitle="Keyword bots, drip sequences and journeys"
   help="Chains of steps that run themselves once a trigger fires. New automations start paused — turn one on once you've tested it with Dry-run."
 >
+  <a ar-button variant="ghost" routerLink="/payment-reminders">Payment reminders</a>
   @if (canCreate()) {
     <button ar-button type="button" variant="primary" icon="plus" (click)="openDialog()">
       New automation
@@ -115,7 +116,7 @@
         <input
           class="ar-field__input"
           type="number"
-          min="0"
+          [min]="minDueDays(newTrigger())"
           [max]="dueMaxDays"
           step="1"
           [value]="newDueDays()"
