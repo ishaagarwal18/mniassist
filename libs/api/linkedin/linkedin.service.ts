@@ -144,6 +144,8 @@ export interface LinkedInDashboardDto {
   failed: number;
   answered: number;
   needPerson: number;
+  assigned: number;
+  pendingFollowUps: number;
   byCampaign: LinkedInCountDto[];
   byDay: LinkedInCountDto[];
 }

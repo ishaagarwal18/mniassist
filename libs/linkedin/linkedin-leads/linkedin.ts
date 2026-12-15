@@ -115,6 +115,14 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
               ><span>Need a person</span></ar-card
             >
             <ar-card
+              ><b>{{ d.assigned }}</b
+              ><span>Assigned</span></ar-card
+            >
+            <ar-card
+              ><b>{{ d.pendingFollowUps }}</b
+              ><span>Follow-ups pending</span></ar-card
+            >
+            <ar-card
               ><b>{{ d.failed }}</b
               ><span>Failed</span></ar-card
             >
