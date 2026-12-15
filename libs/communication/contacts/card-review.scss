@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 .cr {
   display: grid;
   gap: 12px;
@@ -9,14 +10,14 @@
 
 .cr__title {
   margin: 0;
-  font-size: 16px;
+  font-size: var(--ar-fs-lg);
   font-weight: 700;
 }
 
 .cr__hint {
   margin: 0;
   color: var(--ar-text-muted, #475569);
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
 }
 
 .cr__body {
@@ -25,7 +26,7 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 }
 
-@media (max-width: 760px) {
+@include bp.small {
   .cr__body {
     grid-template-columns: 1fr;
   }
@@ -33,7 +34,7 @@
 
 .cr__sub {
   margin: 0 0 6px;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   font-weight: 600;
 }
 
@@ -44,14 +45,14 @@
   overflow: auto;
   border-radius: 8px;
   background: var(--ar-surface-2, #f1f5f9);
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   line-height: 1.6;
 }
 
 .cr__empty {
   margin: 0;
   color: var(--ar-text-muted, #475569);
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
 }
 
 .cr__map {
@@ -67,14 +68,14 @@
   grid-template-columns: 120px minmax(0, 1fr) minmax(0, 190px);
 }
 
-@media (max-width: 760px) {
+@include bp.small {
   .cr__row {
     grid-template-columns: 1fr;
   }
 }
 
 .cr__label {
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
   font-weight: 600;
 }
 
@@ -87,7 +88,7 @@
   background: var(--ar-surface, #fff);
   color: inherit;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
 }
 
 .cr__actions {
@@ -102,5 +103,5 @@
   border-radius: 8px;
   background: #fef3c7;
   color: #78350f;
-  font-size: 13px;
+  font-size: var(--ar-fs-sm);
 }
