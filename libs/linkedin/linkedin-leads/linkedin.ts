@@ -78,8 +78,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
       @if (conn(); as c) {
         @if (c.status !== connected) {
           <ar-banner tone="warn">
-            LinkedIn is not connected ({{ connectionLabel(c.status) }}). Leads are not being
-            fetched. Open Settings to connect.
+            LinkedIn is not connected. Leads are not being fetched. Open Settings to connect.
           </ar-banner>
         }
       }
@@ -301,11 +300,14 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
           </div>
           <ar-card>
             <p class="li__detail">
-              Last successful fetch: <b>{{ when(o.lastSuccessUtc) }}</b
-              >. Next one due: <b>{{ o.nextDueUtc ? when(o.nextDueUtc) : 'not scheduled' }}</b
-              >.
+              <span>Last successful fetch: {{ when(o.lastSuccessUtc) }}.</span>
+              @if (o.nextDueUtc) {
+                <span>Next one due: {{ when(o.nextDueUtc) }}.</span>
+              } @else {
+                <span>Next one is not scheduled.</span>
+              }
               @if (o.lastRun?.error; as e) {
-                <span class="li__error"> Last error: {{ e }}</span>
+                <span class="li__error">Last error: {{ e }}</span>
               }
             </p>
             <div class="li__row">
@@ -425,23 +427,23 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
             <p class="li__detail">
               <ar-chip [tone]="connectionTone(c.status)">{{ connectionLabel(c.status) }}</ar-chip>
               @if (c.accountName || c.adAccountId) {
-                Ad account <b>{{ c.accountName }}</b> ({{ c.adAccountId }})
+                <span>Ad account: {{ c.accountName }} ({{ c.adAccountId }})</span>
               }
             </p>
             @if (c.status !== notConnected) {
               <p class="li__detail">
-                Access {{ expires(c.accessTokenExpiresUtc) }}.
-                {{
-                  c.canRenewAutomatically
-                    ? 'It renews itself.'
-                    : 'It cannot renew itself: connect again before it expires.'
-                }}
-                Last checked {{ when(c.lastCheckedUtc) }}.
+                <span>{{ expires(c.accessTokenExpiresUtc) }}</span>
+                @if (c.canRenewAutomatically) {
+                  <span>It renews itself.</span>
+                } @else {
+                  <span>It cannot renew itself: connect again before it expires.</span>
+                }
+                <span>Last checked: {{ when(c.lastCheckedUtc) }}</span>
               </p>
               <p class="li__detail">
-                Permissions granted: {{ c.grantedScopes.join(', ') || 'none' }}.
+                <span>Permissions granted: {{ c.grantedScopes.join(', ') || '-' }}</span>
                 @if (c.missingScopes.length > 0) {
-                  <span class="li__error"> Missing: {{ c.missingScopes.join(', ') }}.</span>
+                  <span class="li__error">Missing: {{ c.missingScopes.join(', ') }}</span>
                 }
               </p>
             }
@@ -473,12 +475,10 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
                 </button>
               }
             </div>
-            <p class="li__muted">
-              Give LinkedIn this notification address:
-              <code class="li__url">{{ hook() }}</code
-              >. Register <code class="li__url">{{ redirect() }}</code> as the application's
-              redirect address.
-            </p>
+            <p class="li__muted">Give LinkedIn this notification address:</p>
+            <code class="li__url">{{ hook() }}</code>
+            <p class="li__muted">Register this as the application's redirect address:</p>
+            <code class="li__url">{{ redirect() }}</code>
           </ar-card>
         }
 
@@ -515,7 +515,12 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
         @if (journey(); as j) {
           <ar-card>
             <h3 class="li__h">Ready-made response</h3>
-            <p class="li__detail">Steps: {{ j.steps.join(', then ') }}.</p>
+            <p class="li__muted">Steps:</p>
+            <ol class="li__steps">
+              @for (st of j.steps; track st) {
+                <li>{{ st }}</li>
+              }
+            </ol>
             @if (j.automationId) {
               <p class="li__detail">
                 <ar-chip [tone]="j.isActive ? 'good' : 'warn'">{{
@@ -554,10 +559,11 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
             }}{{ d.city ? ' · ' + d.city : '' }}
           </p>
           <p>{{ d.email }} {{ d.phone }}</p>
+          <p class="li__muted">Campaign: {{ d.campaignName || d.campaignId || '—' }}</p>
+          <p class="li__muted">Form: {{ d.formName || '—' }}</p>
+          <p class="li__muted">Submitted: {{ when(d.submittedUtc) }}</p>
           <p class="li__muted">
-            Campaign: {{ d.campaignName || d.campaignId || '—' }} · Form: {{ d.formName || '—' }} ·
-            Submitted {{ when(d.submittedUtc) }} · Came by
-            {{ d.channel === 0 ? 'notification' : 'fetch' }}
+            Came by: <span>{{ d.channel === 0 ? 'Notification' : 'Fetch' }}</span>
           </p>
           <h4 class="li__h">What they answered</h4>
           @for (a of d.answers; track a.question) {
@@ -735,6 +741,11 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
       overflow-wrap: anywhere;
       font: 400 var(--ar-fs-xs) var(--ar-font-mono, monospace);
     }
+    .li__steps {
+      margin: 0 0 8px;
+      padding-left: 20px;
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
+    }
     .li__detail {
       display: grid;
       gap: 6px;
@@ -829,7 +840,7 @@ export class ArLinkedIn {
   }
 
   protected expires(utc: string | null | undefined): string {
-    return expiresIn(utc, Date.now()).toLowerCase();
+    return expiresIn(utc, Date.now());
   }
 
   /** LinkedIn sends the browser back here with ?code and ?state after the administrator agrees (or ?error if they refuse). */
