@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
+import { PhoneCallSession } from '@autoreach/core/services/phone-call.session';
 import { SoftphoneService } from '@autoreach/core/services/softphone.service';
 import { CallLogDto, CallSetupDto } from '@autoreach/api/voice';
 import { ArButton, ArDialog } from '@autoreach/ui';
@@ -33,7 +34,9 @@ import { displayNumber, looksLikeNumber, toE164Digits } from './call-logic';
       } @else if (started(); as call) {
         <p class="cd__ok" role="status">
           Ringing <strong>{{ ringing() }}</strong> now. Pick up, and we connect {{ contactName() }}.
-          The call shows in the log when it ends, and you can say how it went then.
+          Watch the call in the bar at the bottom right of the screen: it shows when your phone is
+          ringing, who you are on with and for how long. The call shows in the log when it ends, and
+          you can say how it went then.
         </p>
       } @else if (softphoneStarted()) {
         <p class="cd__ok" role="status">
@@ -66,6 +69,12 @@ import { displayNumber, looksLikeNumber, toE164Digits } from './call-logic';
             Your phone rings first. When you answer, {{ contactName() }} is rung and connected to
             you. They see the business number, not yours.
           </p>
+          @if (!softphone.configured()) {
+            <p class="cd__hint">
+              To call from this browser instead, an administrator turns on the In-browser phone for
+              the Exotel line under Phone &amp; calls, Voice / IVR.
+            </p>
+          }
 
           <label class="ar-field" for="cd-number">
             <span class="ar-field__label">Ring me on</span>
@@ -201,6 +210,7 @@ import { displayNumber, looksLikeNumber, toE164Digits } from './call-logic';
 export class ArCallDialog implements OnInit {
   private readonly api = inject(CallGateway).api;
   protected readonly softphone = inject(SoftphoneService);
+  private readonly phoneCalls = inject(PhoneCallSession);
 
   readonly contactId = input.required<string>();
   readonly contactName = input('the customer');
@@ -261,6 +271,8 @@ export class ArCallDialog implements OnInit {
       // What was rung is what the rep typed, as the server normalised it.
       this.setup.update((s) => (s ? { ...s, myNumber: toE164Digits(this.number()) } : s));
       this.started.set(call);
+      // The status of the call shows in the bar at the bottom of the screen, so it stays visible after this dialog is closed.
+      this.phoneCalls.begin(call);
     } catch (e: unknown) {
       this.error.set(errorMessage(e, 'The call could not be placed.'));
     } finally {
