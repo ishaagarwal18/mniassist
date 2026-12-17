@@ -13,6 +13,7 @@ import { ArRightSidebar } from './right-sidebar';
 import { NavDrawer } from './nav-drawer';
 import { PageContextService } from './page-context.service';
 import { ArSoftphoneBar } from './softphone-bar';
+import { ArPhoneCallBar } from './phone-call-bar';
 import { ArWhatsAppCallBar } from './whatsapp-call-bar';
 import { ArToastHost } from './toast-host';
 import { ArConfirmHost } from './confirm-host';
@@ -37,6 +38,7 @@ import { ArSubNav } from './sub-nav';
     ArSubNav,
     ArRightSidebar,
     ArSoftphoneBar,
+    ArPhoneCallBar,
     ArWhatsAppCallBar,
     ArToastHost,
     ArConfirmHost,
@@ -109,6 +111,7 @@ import { ArSubNav } from './sub-nav';
     @defer (on idle) {
       <ar-softphone-bar />
       <ar-whatsapp-call-bar />
+      <ar-phone-call-bar />
     }
     @defer (when toasts.hasMessages()) {
       <ar-toast-host />

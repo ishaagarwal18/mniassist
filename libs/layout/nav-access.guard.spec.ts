@@ -26,6 +26,12 @@ describe('navItemForUrl', () => {
     expect(navItemForUrl('/profile', items)).toBeUndefined();
   });
 
+  it('gives Payment reminders the Automations rules, so it can be opened from that page', () => {
+    const found = navItemForUrl('/payment-reminders');
+    expect(found?.route).toBe('/automations');
+    expect(found?.permission).toBe('AutoReach.Automations');
+  });
+
   it('finds the real menu items by default', () => {
     expect(navItemForUrl('/inbox')?.permission).toBe('AutoReach.Inbox');
   });
