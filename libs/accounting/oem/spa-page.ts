@@ -1,4 +1,4 @@
-import { ArCatalogueItem } from '../pipeline/catalogue-item';
+import { ArCatalogueItem } from '@autoreach/crm';
 import type { ProductDto } from '@autoreach/api/library/product.service';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';

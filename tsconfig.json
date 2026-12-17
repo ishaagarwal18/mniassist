@@ -36,6 +36,7 @@
       "@autoreach/analytics": ["./libs/analytics/index.ts"],
       "@autoreach/analytics/routes": ["./libs/analytics/routes.ts"],
       "@autoreach/operations": ["./libs/operations/index.ts"],
+      "@autoreach/operations/slot": ["./libs/operations/operations.slot.ts"],
       "@autoreach/operations/routes": ["./libs/operations/routes.ts"],
       "@autoreach/service": ["./libs/service/index.ts"],
       "@autoreach/service/routes": ["./libs/service/routes.ts"],

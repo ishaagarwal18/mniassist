@@ -6,8 +6,8 @@ import { firstValueFrom, map } from 'rxjs';
 
 import { CostOverviewDto, CostOverviewService } from '@autoreach/api/billing/cost-overview.service';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
-import { CampaignStore } from '@autoreach/core/services/campaign.service';
-import { ReportPeriodStore, changeOf } from '@autoreach/core/services/report-period.store';
+import { CampaignService } from '@autoreach/api/campaigns';
+import { ReportPeriodStore, changeOf } from '@autoreach/core/util/report-period.store';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
@@ -253,7 +253,16 @@ import { categoryLabel } from './rate-history-card';
 export class ArCosts {
   protected readonly period = inject(ReportPeriodStore);
   private readonly api = inject(CostOverviewService);
-  private readonly campaigns = inject(CampaignStore);
+  private readonly campaignApi = inject(CampaignService);
+
+  /** Names for the campaign ids in the cost breakdown (the billing screen reads them from the API, not from the campaigns module's store). */
+  private readonly campaigns = rxResource({
+    stream: () =>
+      this.campaignApi
+        .getList({ skipCount: 0, maxResultCount: 100 })
+        .pipe(map((p) => p.items ?? [])),
+    defaultValue: [],
+  });
 
   protected readonly data = rxResource({
     params: () => this.period.range(),
@@ -385,7 +394,7 @@ export class ArCosts {
 
   protected campaignName(id: string | null | undefined): string {
     if (!id) return 'Replies, automations and API';
-    return this.campaigns.campaigns().find((c) => c.id === id)?.name ?? 'A deleted campaign';
+    return this.campaigns.value().find((c) => c.id === id)?.name ?? 'A deleted campaign';
   }
 
   protected dayLabel(day: string): string {

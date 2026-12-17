@@ -1,5 +1,5 @@
 import { KpiDto, KpiUnit } from '@autoreach/api/analytics';
-import { changeOf } from '../services/report-period.store';
+import { changeOf } from './report-period.store';
 import { count, inr, inrCompact } from './format';
 
 /** How a headline number is coloured. */

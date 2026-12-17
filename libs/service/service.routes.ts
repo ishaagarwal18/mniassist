@@ -99,4 +99,31 @@ export const serviceRoutes: Routes = [
     title: 'Ticket Details · MNI Assist',
     loadComponent: () => import('./helpdesk/ticket-detail-page').then((m) => m.ArTicketDetailPage),
   },
+  {
+    path: 'contacts/accounts/credit',
+    title: 'Buyers & credit · MNI Assist',
+    loadComponent: () => import('./reorder/account-credit').then((m) => m.ArAccountCredit),
+  },
+  {
+    path: 'reorders',
+    title: 'Re-orders · MNI Assist',
+    loadComponent: () => import('./reorder/reorders').then((m) => m.ArReorders),
+  },
+  {
+    path: 'reorders/send',
+    title: 'Send a re-order link · MNI Assist',
+    loadComponent: () => import('./reorder/reorder-send-page').then((m) => m.ArReorderSendPage),
+  },
+  {
+    path: 'reorders/settings',
+    title: 'Re-order portal settings · MNI Assist',
+    loadComponent: () =>
+      import('./reorder/reorder-settings-page').then((m) => m.ArReorderSettingsPage),
+  },
+  {
+    path: 'reorders/dispatch/:quotationId',
+    title: 'Dispatch an order · MNI Assist',
+    loadComponent: () =>
+      import('./reorder/reorder-dispatch-page').then((m) => m.ArReorderDispatchPage),
+  },
 ];

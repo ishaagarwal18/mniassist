@@ -4,7 +4,7 @@ import {
   PERIOD_PRESETS,
   PeriodPreset,
   ReportPeriodStore,
-} from '@autoreach/core/services/report-period.store';
+} from '@autoreach/core/util/report-period.store';
 import { ArDateInput } from './date-input';
 import { ArSelect } from './select';
 

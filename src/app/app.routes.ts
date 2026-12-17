@@ -132,19 +132,19 @@ export const routes: Routes = [
     // A customer's spares re-order page, from their personal WhatsApp link: no login, no app shell. A code to their WhatsApp opens it.
     path: 'r/:token',
     title: 'Re-order spares',
-    loadComponent: crmPages.reorderPage,
+    loadComponent: servicePages.reorderPage,
   },
   {
     // A distributor's password sign-in page for the re-order portal: number and password, or a WhatsApp code to set one.
     path: 'reorder/:code',
     title: 'Sign in · Re-order spares',
-    loadComponent: crmPages.reorderSignIn,
+    loadComponent: servicePages.reorderSignIn,
   },
   {
     // A distributor's public catalogue: anyone looks up parts and sends an enquiry. No login, no app shell.
     path: 'catalogue/:code',
     title: 'Spares catalogue',
-    loadComponent: crmPages.cataloguePage,
+    loadComponent: servicePages.cataloguePage,
   },
   {
     path: 'roi',

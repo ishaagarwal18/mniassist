@@ -31,7 +31,7 @@ import {
 import { ArBanner, ArButton, ArChip, ChipTone } from '@autoreach/ui';
 import { ArGrid } from '@autoreach/ui/grid';
 import { ArPeriodPicker } from '@autoreach/ui/period-picker';
-import { ReportPeriodStore } from '@autoreach/core/services/report-period.store';
+import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
 
 @Component({
   selector: 'app-journal-entries',

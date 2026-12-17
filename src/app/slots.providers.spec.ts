@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { Slot } from '@autoreach/core/slots/slot';
 import { COMMUNICATION_PANELS, COMMUNICATION_SLOT } from '@autoreach/communication/slot';
 import { CRM_PANELS, CRM_SLOT } from '@autoreach/crm/slot';
+import { OPERATIONS_PANELS, OPERATIONS_SLOT } from '@autoreach/operations/slot';
 import { slotProviders } from './slots.providers';
 
 /** Every panel a module asks for in a slot must be provided by exactly one later module, and must load as a component. */
@@ -11,6 +12,7 @@ describe('slot providers', () => {
   const cases: [string, Slot, readonly string[]][] = [
     ['communication', COMMUNICATION_SLOT, COMMUNICATION_PANELS],
     ['crm', CRM_SLOT, CRM_PANELS],
+    ['operations', OPERATIONS_SLOT, OPERATIONS_PANELS],
   ];
 
   for (const [name, slot, ids] of cases) {

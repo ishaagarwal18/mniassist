@@ -14,11 +14,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
 
 import { isPlanRefusal } from '@autoreach/core/http/api-feedback';
-import {
-  ReportPeriodStore,
-  UtcRange,
-  changeOf,
-} from '@autoreach/core/services/report-period.store';
+import { ReportPeriodStore, UtcRange, changeOf } from '@autoreach/core/util/report-period.store';
 import { ArPeriodPicker } from '@autoreach/ui/period-picker';
 import { chartColours } from '@autoreach/core/ui/chart-colours';
 import { inr, inrCompact } from '@autoreach/core/util/format';

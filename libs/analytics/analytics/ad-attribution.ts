@@ -9,7 +9,7 @@ import { firstValueFrom, map } from 'rxjs';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { isPlanRefusal } from '@autoreach/core/http/api-feedback';
 import { ChannelService } from '@autoreach/core/services/channel.service';
-import { ReportPeriodStore, changeOf } from '@autoreach/core/services/report-period.store';
+import { ReportPeriodStore, changeOf } from '@autoreach/core/util/report-period.store';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
