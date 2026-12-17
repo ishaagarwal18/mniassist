@@ -1,5 +1,6 @@
 import { PermissionService } from '@abp/ng.core';
-import { ArBillSpaPanel } from '@autoreach/crm';
+import { ArSlot } from '@autoreach/ui/slot';
+import { OPERATIONS_SLOT } from '../../operations.slot';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -57,7 +58,7 @@ import {
     GridModule,
     ArDateInput,
     ArSelect,
-    ArBillSpaPanel,
+    ArSlot,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -229,7 +230,7 @@ import {
           </section>
 
           @if (b.id) {
-            <ar-bill-spa-panel [billId]="b.id" />
+            <ar-slot [slot]="slot" panel="bill-spa" [inputs]="{ billId: b.id }" />
           }
 
           @if (b.payments.length) {
@@ -574,6 +575,8 @@ import {
   ],
 })
 export class ArBillDetailPage {
+  protected readonly slot = OPERATIONS_SLOT;
+
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
   private readonly toasts = inject(ToastService);

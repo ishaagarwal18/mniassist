@@ -5,6 +5,8 @@ import type {
   StockBand,
 } from '@autoreach/api/reorder/reorder-public.service';
 
+export { parseRupees, rupees } from '@autoreach/core/util/rupees';
+
 /** A part in the customer's list, with the quantity they want. */
 export interface CartLine {
   part: PublicReorderPartDto;
@@ -83,35 +85,12 @@ export function dueLabel(days: number | null | undefined): string {
   return `Due in ${days} day${days === 1 ? '' : 's'}`;
 }
 
-/**
- * Rupees as staff type them ("25000", "25,000", "₹ 25,000.50") to paise. Blank is null (no amount); anything else unreadable is
- * undefined.
- */
-export function parseRupees(text: string): number | null | undefined {
-  const t = text.replace(/[₹,\s]/g, '');
-  if (t === '') return null;
-  if (!/^\d{1,10}(\.\d{1,2})?$/.test(t)) return undefined;
-  return Math.round(Number(t) * 100);
-}
-
 /** Whole days, 0–365, as typed. Blank is null; anything else unreadable is undefined. */
 export function parseDays(text: string): number | null | undefined {
   const t = text.trim();
   if (t === '') return null;
   if (!/^\d{1,3}$/.test(t) || Number(t) > 365) return undefined;
   return Number(t);
-}
-
-/** ₹1,850 or ₹1,850.50, Indian grouping. */
-export function rupees(paise: number): string {
-  const r = paise / 100;
-  return (
-    '₹' +
-    r.toLocaleString('en-IN', {
-      minimumFractionDigits: Number.isInteger(r) ? 0 : 2,
-      maximumFractionDigits: 2,
-    })
-  );
 }
 
 /** Where a link's session is kept in the tab, so a reload (or a password sign-in) doesn't need another code. */

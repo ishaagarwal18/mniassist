@@ -10,7 +10,7 @@ import { firstValueFrom } from 'rxjs';
 import { AnalyticsStore, ConversionDimension } from '@autoreach/core/services/analytics.service';
 import { ChannelService } from '@autoreach/core/services/channel.service';
 import { PipelineStore } from '@autoreach/core/services/pipeline.service';
-import { ReportPeriodStore } from '@autoreach/core/services/report-period.store';
+import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
 import { chartColours } from '@autoreach/core/ui/chart-colours';
 import { inr } from '@autoreach/core/util/format';
 import { formatKpi, kpiNote } from '@autoreach/core/util/kpi';

@@ -25,61 +25,6 @@ export const crmRoutes: Routes = [
     loadComponent: () => import('./pipeline/pipeline-stages').then((m) => m.ArPipelineStages),
   },
   {
-    path: 'contacts/accounts/credit',
-    title: 'Buyers & credit · MNI Assist',
-    loadComponent: () => import('./reorder/account-credit').then((m) => m.ArAccountCredit),
-  },
-  {
-    path: 'oem/registrations',
-    title: 'Deal registrations · MNI Assist',
-    loadComponent: () => import('./oem/registrations-page').then((m) => m.ArRegistrationsPage),
-  },
-  {
-    path: 'oem/registrations/new',
-    title: 'New deal registration · MNI Assist',
-    loadComponent: () => import('./oem/registration-page').then((m) => m.ArRegistrationPage),
-  },
-  {
-    path: 'oem/registrations/:id',
-    title: 'Deal registration · MNI Assist',
-    loadComponent: () => import('./oem/registration-page').then((m) => m.ArRegistrationPage),
-  },
-  {
-    path: 'oem/spa',
-    title: 'Special prices · MNI Assist',
-    loadComponent: () => import('./oem/spas-page').then((m) => m.ArSpasPage),
-  },
-  {
-    path: 'oem/spa/new',
-    title: 'New special price · MNI Assist',
-    loadComponent: () => import('./oem/spa-page').then((m) => m.ArSpaPage),
-  },
-  {
-    path: 'oem/spa/:id',
-    title: 'Special price · MNI Assist',
-    loadComponent: () => import('./oem/spa-page').then((m) => m.ArSpaPage),
-  },
-  {
-    path: 'oem/claims',
-    title: 'OEM claims · MNI Assist',
-    loadComponent: () => import('./oem/claims-page').then((m) => m.ArClaimsPage),
-  },
-  {
-    path: 'oem/claims/:id',
-    title: 'OEM claim · MNI Assist',
-    loadComponent: () => import('./oem/claim-page').then((m) => m.ArClaimPage),
-  },
-  {
-    path: 'oem/reports',
-    title: 'OEM pricing reports · MNI Assist',
-    loadComponent: () => import('./oem/oem-reports-page').then((m) => m.ArOemReportsPage),
-  },
-  {
-    path: 'oem/settings',
-    title: 'OEM settings · MNI Assist',
-    loadComponent: () => import('./oem/oem-settings-page').then((m) => m.ArOemSettingsPage),
-  },
-  {
     path: 'forecast',
     title: 'Forecast · MNI Assist',
     loadComponent: () => import('./pipeline/forecast').then((m) => m.ArForecast),
@@ -142,28 +87,6 @@ export const crmRoutes: Routes = [
     path: 'spares/rules',
     title: 'Spares automation rules · MNI Assist',
     loadComponent: () => import('./pipeline/spares-rules-page').then((m) => m.ArSparesRulesPage),
-  },
-  {
-    path: 'reorders',
-    title: 'Re-orders · MNI Assist',
-    loadComponent: () => import('./reorder/reorders').then((m) => m.ArReorders),
-  },
-  {
-    path: 'reorders/send',
-    title: 'Send a re-order link · MNI Assist',
-    loadComponent: () => import('./reorder/reorder-send-page').then((m) => m.ArReorderSendPage),
-  },
-  {
-    path: 'reorders/settings',
-    title: 'Re-order portal settings · MNI Assist',
-    loadComponent: () =>
-      import('./reorder/reorder-settings-page').then((m) => m.ArReorderSettingsPage),
-  },
-  {
-    path: 'reorders/dispatch/:quotationId',
-    title: 'Dispatch an order · MNI Assist',
-    loadComponent: () =>
-      import('./reorder/reorder-dispatch-page').then((m) => m.ArReorderDispatchPage),
   },
   {
     path: 'network',

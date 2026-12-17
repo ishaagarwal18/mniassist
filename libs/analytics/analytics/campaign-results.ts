@@ -4,7 +4,7 @@ import { RouterLink } from '@angular/router';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { isPlanRefusal } from '@autoreach/core/http/api-feedback';
 import { ChannelService } from '@autoreach/core/services/channel.service';
-import { ReportPeriodStore, changeOf } from '@autoreach/core/services/report-period.store';
+import { ReportPeriodStore, changeOf } from '@autoreach/core/util/report-period.store';
 import { count, inr } from '@autoreach/core/util/format';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { AnalyticsService, CampaignResultDto, CampaignResultsDto } from '@autoreach/api/analytics';

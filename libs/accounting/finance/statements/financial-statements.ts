@@ -21,7 +21,7 @@ import { readApiError } from '@autoreach/core/util/api-error';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '@autoreach/ui/grid';
 import { ArPeriodPicker } from '@autoreach/ui/period-picker';
-import { ReportPeriodStore } from '@autoreach/core/services/report-period.store';
+import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
 
 const EMPTY_TRIAL_BALANCE: TrialBalanceResultDto = {
   items: [],

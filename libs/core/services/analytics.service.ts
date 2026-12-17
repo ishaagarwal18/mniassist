@@ -23,7 +23,7 @@ import {
   TrendPoint,
 } from '../models/analytics.model';
 import { ChannelService } from './channel.service';
-import { ReportPeriodStore } from './report-period.store';
+import { ReportPeriodStore } from '../util/report-period.store';
 import { ToastService } from '../ui/toast.service';
 import { settled } from '../util/resource';
 import { isPlanRefusal } from '../http/api-feedback';

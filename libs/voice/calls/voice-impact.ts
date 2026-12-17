@@ -11,7 +11,7 @@ import {
   untracked,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { ReportPeriodStore } from '@autoreach/core/services/report-period.store';
+import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ChannelService } from '@autoreach/api/channels/channel.service';
 import { ChannelDto } from '@autoreach/api/channels/models';

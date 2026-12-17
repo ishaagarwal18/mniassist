@@ -150,4 +150,54 @@ export const accountingRoutes: Routes = [
     loadComponent: () =>
       import('./finance/gst-compliance/generate-eway-page').then((m) => m.ArGenerateEWayPage),
   },
+  {
+    path: 'oem/registrations',
+    title: 'Deal registrations · MNI Assist',
+    loadComponent: () => import('./oem/registrations-page').then((m) => m.ArRegistrationsPage),
+  },
+  {
+    path: 'oem/registrations/new',
+    title: 'New deal registration · MNI Assist',
+    loadComponent: () => import('./oem/registration-page').then((m) => m.ArRegistrationPage),
+  },
+  {
+    path: 'oem/registrations/:id',
+    title: 'Deal registration · MNI Assist',
+    loadComponent: () => import('./oem/registration-page').then((m) => m.ArRegistrationPage),
+  },
+  {
+    path: 'oem/spa',
+    title: 'Special prices · MNI Assist',
+    loadComponent: () => import('./oem/spas-page').then((m) => m.ArSpasPage),
+  },
+  {
+    path: 'oem/spa/new',
+    title: 'New special price · MNI Assist',
+    loadComponent: () => import('./oem/spa-page').then((m) => m.ArSpaPage),
+  },
+  {
+    path: 'oem/spa/:id',
+    title: 'Special price · MNI Assist',
+    loadComponent: () => import('./oem/spa-page').then((m) => m.ArSpaPage),
+  },
+  {
+    path: 'oem/claims',
+    title: 'OEM claims · MNI Assist',
+    loadComponent: () => import('./oem/claims-page').then((m) => m.ArClaimsPage),
+  },
+  {
+    path: 'oem/claims/:id',
+    title: 'OEM claim · MNI Assist',
+    loadComponent: () => import('./oem/claim-page').then((m) => m.ArClaimPage),
+  },
+  {
+    path: 'oem/reports',
+    title: 'OEM pricing reports · MNI Assist',
+    loadComponent: () => import('./oem/oem-reports-page').then((m) => m.ArOemReportsPage),
+  },
+  {
+    path: 'oem/settings',
+    title: 'OEM settings · MNI Assist',
+    loadComponent: () => import('./oem/oem-settings-page').then((m) => m.ArOemSettingsPage),
+  },
 ];

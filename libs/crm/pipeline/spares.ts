@@ -17,7 +17,8 @@ import {
 import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
 import { ArSelect } from '@autoreach/ui/select';
 import type { ChipTone } from '@autoreach/ui/chip';
-import { ArSendReorderLink } from '../reorder/send-reorder-link';
+import { ArSlot } from '@autoreach/ui/slot';
+import { CRM_SLOT } from '../crm.slot';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 
 const EMPTY_RULE: SaveConsumableRuleInput = {
@@ -36,7 +37,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
  */
 @Component({
   selector: 'ar-spares',
-  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArSendReorderLink, RouterLink, ArSelect, ArState],
+  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArSlot, RouterLink, ArSelect, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -189,10 +190,11 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
     </div>
 
     @if (reorderFor(); as r) {
-      <ar-send-reorder-link
-        [contactId]="r.id"
-        [contactName]="r.name"
-        (closed)="reorderFor.set(null)"
+      <ar-slot
+        [slot]="slot"
+        panel="reorder-link"
+        [inputs]="{ contactId: r.id, contactName: r.name }"
+        [outputs]="{ closed: closeReorder }"
       />
     }
 
@@ -477,7 +479,9 @@ export class ArSpares {
     'AutoReach.ReorderPortal.SendLinks',
     this.permissions,
   );
+  protected readonly slot = CRM_SLOT;
   protected readonly reorderFor = signal<{ id: string; name: string } | null>(null);
+  protected readonly closeReorder = () => this.reorderFor.set(null);
 
   protected readonly due = signal<SpareReorderDto[]>([]);
   protected readonly rules = signal<ConsumableRuleDto[]>([]);
