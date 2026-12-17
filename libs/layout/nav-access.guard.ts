@@ -98,6 +98,12 @@ const ACTION_PERMISSIONS: Readonly<Record<string, string>> = {
   '/settings/support-access/grant': 'AutoReach.SupportAccess.Grant',
 };
 
+// Screens that have no menu item of their own but belong to one: they follow its permission and plan rules. Without this entry a
+// screen like Payment reminders (opened from the Automations page) is refused to everyone, because a page with no menu match must declare its own access rule.
+const BELONGS_TO: Readonly<Record<string, string>> = {
+  '/payment-reminders': '/automations',
+};
+
 /**
  * The menu item a URL belongs to: the one whose route is the longest prefix of the path
  * (`/settings/members` → the Settings item). Undefined for a screen with no menu item.
@@ -106,7 +112,8 @@ export function navItemForUrl(
   url: string,
   items: readonly NavItem[] = NAV_ITEMS,
 ): NavItem | undefined {
-  const path = url.split(/[?#]/)[0].replace(/\/+$/, '') || '/';
+  const raw = url.split(/[?#]/)[0].replace(/\/+$/, '') || '/';
+  const path = BELONGS_TO[raw] ?? raw;
   let best: NavItem | undefined;
   for (const item of items) {
     const route = item.route.replace(/\/+$/, '');
