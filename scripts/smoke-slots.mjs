@@ -8,7 +8,8 @@
 //   - Customer 360 (communication) shows the at-risk card (crm) and, on the Projects tab, the projects list (operations)
 //   - the Channels voice-agent page (communication) shows the voice agent dialog (voice)
 //   - the enquiry drawer (crm) shows calls (voice) and tickets (service) on its "Calls & tickets" tab
-//   - the contacts list and the inbox (communication) open the re-order link dialog (crm); the inbox opens the call dialog (voice)
+//   - the contacts list and the inbox (communication) open the re-order link dialog (service); the inbox opens the call dialog (voice)
+//   - a vendor bill (operations) shows the OEM special-price warning (accounting), and the spares page (crm) opens the re-order link (service)
 // Exit code 1 if any panel does not appear.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -146,6 +147,61 @@ const data = {
     scoreFactors: [],
     attributes: {},
   },
+  vendorBill: {
+    id,
+    billNumber: 'VB-1',
+    vendorInvoiceNumber: 'INV-1',
+    vendorInvoiceDateUtc: new Date().toISOString(),
+    supplierId: id,
+    supplierName: 'Smoke Supplier',
+    status: 1,
+    threeWayMatchStatus: 0,
+    dueDateUtc: new Date().toISOString(),
+    subtotalInPaise: 100000,
+    discountInPaise: 0,
+    cgstInPaise: 0,
+    sgstInPaise: 0,
+    igstInPaise: 0,
+    totalTaxInPaise: 0,
+    tdsRateBasisPoints: 0,
+    tdsDeductedInPaise: 0,
+    grandTotalInPaise: 100000,
+    netPayableInPaise: 100000,
+    paidAmountInPaise: 0,
+    balanceDueInPaise: 100000,
+    gstr2bMatchStatus: 0,
+    isReverseCharge: false,
+    lines: [],
+    payments: [],
+  },
+  spaFlags: [
+    {
+      vendorBillLineId: id,
+      lineNumber: 1,
+      partNumber: 'PN-100',
+      billedUnitPriceInPaise: 12000,
+      specialBuyInPaise: 10000,
+      overchargedInPaise: 2000,
+      spaId: id,
+      spaReference: 'SPA-1',
+    },
+  ],
+  sparesDue: [
+    {
+      id,
+      assetId: id,
+      machine: 'Smoke press',
+      contactId: id,
+      contactName: 'Smoke Contact',
+      partNumber: 'PN-100',
+      description: 'Filter',
+      quantity: 1,
+      dueOn: new Date().toISOString(),
+      daysToDue: 3,
+      state: 'Due',
+      followUpCount: 0,
+    },
+  ],
   contact: {
     id,
     displayName: 'Smoke Contact',
@@ -177,7 +233,7 @@ const data = {
 const browser = await chromium.launch({ channel: process.env.SMOKE_BROWSER || 'msedge' });
 const results = [];
 
-async function check(label, selector, steps) {
+async function check(label, selector, steps, text) {
   const ctx = await browser.newContext({
     ignoreHTTPSErrors: true,
     viewport: { width: 1366, height: 900 },
@@ -198,7 +254,11 @@ async function check(label, selector, steps) {
     if (path.startsWith('/api/abp/application-configuration')) return json(config);
     if (path.startsWith('/api/abp/application-localization'))
       return json({ resources: {}, currentCulture: culture });
+    if (req.method() === 'POST' && path.startsWith('/api/auto-reach/spa/check-vendor-bill/'))
+      return json(data.spaFlags);
     if (req.method() !== 'GET') return json({ error: { message: 'stub' } }, 404);
+    if (path === '/api/auto-reach/vendor-bill/' + id) return json(data.vendorBill);
+    if (path === '/api/auto-reach/spares/due') return json(data.sparesDue);
     if (path.startsWith('/api/auto-reach/customer360')) return json(data.customer360);
     if (/^\/api\/auto-reach\/enquiry\/[0-9a-f-]{36}\/detail/.test(path)) return json(data.enquiry);
     if (path === '/api/auto-reach/contact') return json({ totalCount: 1, items: [data.contact] });
@@ -214,6 +274,9 @@ async function check(label, selector, steps) {
     await steps(page);
     await page.waitForSelector(selector, { state: 'attached', timeout: 15000 });
     found = await page.locator(selector).count();
+    if (found > 0 && text) {
+      await page.getByText(text).first().waitFor({ state: 'visible', timeout: 10000 });
+    }
   } catch (e) {
     note = String(e.message).split('\n')[0].slice(0, 90);
   }
@@ -254,7 +317,7 @@ await check('Enquiry drawer: tickets (service -> crm)', 'ar-enquiry-tickets', as
   await p.locator('ar-enquiry-drawer').getByText('Calls & tickets').first().click();
 });
 await check(
-  'Contacts list: re-order link dialog (crm -> communication)',
+  'Contacts list: re-order link dialog (service -> communication)',
   'ar-send-reorder-link',
   async (p) => {
     await open(p, '/contacts');
@@ -271,6 +334,24 @@ await check('Inbox: call dialog (voice -> communication)', 'ar-call-dialog', asy
     .first()
     .click();
 });
+
+await check(
+  'Vendor bill: special-price warning (accounting -> operations)',
+  'ar-bill-spa-panel',
+  (p) => open(p, `/purchasing/bills/${id}`),
+  'Billed above the special price',
+);
+await check(
+  'Spares page: re-order link dialog (service -> crm)',
+  'ar-send-reorder-link',
+  async (p) => {
+    await open(p, '/spares');
+    await p
+      .getByRole('button', { name: /Re-order link/ })
+      .first()
+      .click();
+  },
+);
 
 await browser.close();
 for (const r of results)
