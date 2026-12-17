@@ -5,16 +5,22 @@ import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import {
   AutomationService,
+  CollectionScheduleService,
   PaymentPromiseService,
   type OverdueInvoiceDto,
   type PaymentIssueKind,
+  type ScheduleAssignmentDto,
 } from '@autoreach/api/automation';
+import { ContactService } from '@autoreach/api/contacts/contact.service';
 import { AutomationTriggerKind } from '@autoreach/api/messaging';
 import { AutomationState } from '@autoreach/api/messaging/automation-state.enum';
 import { SmsChannelService, SmsTemplateStatus } from '@autoreach/api/sms/sms-channel.service';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { ChannelService } from '@autoreach/core/services/channel.service';
 import { TemplateService } from '@autoreach/core/services/template.service';
+import { ArContactPicker } from '@autoreach/communication';
+import { PickerOption } from '@autoreach/core/services/contact-lookup.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { anchorsOf } from '@autoreach/core/models/automation-graph';
@@ -31,12 +37,18 @@ import {
   DunningCatalog,
   DunningChannel,
   DunningRow,
+  STANDARD_SCHEDULE_LABEL,
+  ScheduleSummary,
   TIER_CHOICES,
   dunningProblems,
   fitParams,
   newRow,
   nodesToRows,
+  otherEveryoneSchedules,
+  readAssignedOnly,
   rowsToNodes,
+  scheduleConfigJson,
+  scheduleNameProblem,
   sortRows,
   starterRows,
   triggerDays,
@@ -65,6 +77,7 @@ interface Loaded {
     ArDialog,
     CollectionCalendarDialog,
     CollectionScheduleDialog,
+    ArContactPicker,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -90,8 +103,9 @@ interface Loaded {
       }
       @if (locked(); as why) {
         <ar-banner tone="warn">
-          The existing "{{ name }}" automation was edited in the automation builder ({{ why }}).
-          This screen won't overwrite it. Change it in the builder, or delete it to start a new
+          The existing "{{ scheduleName() }}" automation was edited in the automation builder ({{
+            why
+          }}). This screen won't overwrite it. Change it in the builder, or delete it to start a new
           schedule here.
         </ar-banner>
       }
@@ -100,6 +114,81 @@ interface Loaded {
           Connect a WhatsApp number first: reminders are sent from it and it owns the automation.
         </ar-banner>
       }
+
+      <ar-card heading="Schedules">
+        <p class="ds-note">
+          Each schedule is its own set of reminders. The standard schedule starts for every overdue
+          invoice. Make more for customers you handle differently (key accounts, slow payers): a
+          schedule that starts only for assigned customers reminds only the customers and invoices
+          you give it, and nobody else.
+        </p>
+        <div class="ds-head">
+          <label>
+            Schedule
+            <select
+              [ngModel]="selectedId()"
+              (ngModelChange)="openSchedule($event)"
+              [disabled]="busy()"
+            >
+              @for (sc of schedules(); track sc.id) {
+                <option [value]="sc.id">
+                  {{ sc.name }}{{ sc.assignedOnly ? ' (assigned only)' : ''
+                  }}{{ sc.active ? '' : ' (off)' }}
+                </option>
+              }
+              @if (selectedId() === NEW) {
+                <option [value]="NEW">New schedule (not saved)</option>
+              }
+            </select>
+          </label>
+          @if (canManage()) {
+            <button ar-button variant="ghost" [disabled]="busy()" (click)="startNew('blank')">
+              New schedule
+            </button>
+            <button ar-button variant="ghost" [disabled]="busy()" (click)="startNew('copy')">
+              Copy this schedule
+            </button>
+            @if (loaded()) {
+              <button ar-button variant="ghost" [disabled]="busy()" (click)="removeSchedule()">
+                Delete this schedule
+              </button>
+            }
+          }
+        </div>
+        <div class="ds-head">
+          <label>
+            Name
+            <input
+              type="text"
+              maxlength="100"
+              [ngModel]="scheduleName()"
+              (ngModelChange)="scheduleName.set($event)"
+            />
+          </label>
+          <label>
+            Starts for
+            <select
+              [ngModel]="assignedOnly() ? 'assigned' : 'all'"
+              (ngModelChange)="assignedOnly.set($event === 'assigned')"
+            >
+              <option value="all">Every overdue invoice (a standard schedule)</option>
+              <option value="assigned">Only customers and invoices assigned to it</option>
+            </select>
+          </label>
+        </div>
+        @if (nameProblem(); as np) {
+          @if (touched()) {
+            <p class="ds-note" role="alert">{{ np }}</p>
+          }
+        }
+        @if (everyoneConflict().length) {
+          <ar-banner tone="warn">
+            Another schedule that starts for everyone is on ({{ everyoneConflict().join(', ') }}).
+            If this one starts for everyone too, customers get both sets of reminders. Switch the
+            other one off, or make this one start only for assigned customers.
+          </ar-banner>
+        }
+      </ar-card>
 
       <ar-card heading="Status">
         <p class="ds-line">
@@ -118,6 +207,44 @@ interface Loaded {
           </button>
         }
       </ar-card>
+
+      @if (loaded()) {
+        <ar-card heading="Who follows this schedule">
+          <p class="ds-note">
+            Pick a customer to put on this schedule: their overdue invoices follow it instead of the
+            standard one. An invoice can also be given a schedule from the overdue list below. A
+            reminder journey that has already started carries on as it is.
+          </p>
+          @if (canManage()) {
+            <ar-contact-picker (picked)="assignCustomer($event)" />
+          }
+          @if (assignments().length) {
+            <table class="ds-table">
+              <tbody>
+                @for (a of assignments(); track a.id) {
+                  <tr>
+                    <td translate="no">{{ a.label }}</td>
+                    <td>
+                      @if (canManage()) {
+                        <button
+                          ar-button
+                          variant="ghost"
+                          [disabled]="busy()"
+                          (click)="unassign(a.id)"
+                        >
+                          Remove
+                        </button>
+                      }
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          } @else {
+            <p class="ds-note">Nobody is assigned to this schedule.</p>
+          }
+        </ar-card>
+      }
 
       <ar-card heading="Reminders">
         <p class="ds-note">
@@ -726,6 +853,9 @@ interface Loaded {
 export class ArDunningSchedule {
   private readonly api = inject(AutomationService);
   private readonly promiseApi = inject(PaymentPromiseService);
+  private readonly scheduleApi = inject(CollectionScheduleService);
+  private readonly contactApi = inject(ContactService);
+  private readonly confirm = inject(ConfirmService);
   private readonly permissions = inject(PermissionService);
   protected readonly canManage = grantedPolicy('AutoReach.Collections.Manage', this.permissions);
   private readonly sms = inject(SmsChannelService);
@@ -735,7 +865,21 @@ export class ArDunningSchedule {
   protected readonly channel = computed(() => this.channelStore.active());
 
   protected readonly AS = AutomationState;
-  protected readonly name = DUNNING_AUTOMATION_NAME;
+  protected readonly NEW = 'new';
+  protected readonly schedules = signal<ScheduleSummary[]>([]);
+  protected readonly selectedId = signal<string>('new');
+  protected readonly scheduleName = signal(DUNNING_AUTOMATION_NAME);
+  protected readonly assignedOnly = signal(false);
+  protected readonly assignments = signal<{ id: string; label: string }[]>([]);
+  protected readonly nameProblem = computed(() =>
+    scheduleNameProblem(this.scheduleName(), this.schedules(), this.loaded()?.id ?? null),
+  );
+  /** The other schedules that are on and start for everyone, when this one would start for everyone too. */
+  protected readonly everyoneConflict = computed(() =>
+    this.assignedOnly()
+      ? []
+      : otherEveryoneSchedules(this.schedules(), this.loaded()?.id ?? null).map((x) => x.name),
+  );
   protected readonly label = CHANNEL_LABEL;
   protected readonly channels: DunningChannel[] = ['whatsapp', 'email', 'sms', 'call', 'task'];
   protected readonly priorities = ['Low', 'Normal', 'High', 'Urgent'] as const;
@@ -1011,20 +1155,161 @@ export class ArDunningSchedule {
           trigger: AutomationTriggerKind.InvoiceOverdue,
         }),
       );
-      const found = (page.items ?? []).find((a) => a.name === DUNNING_AUTOMATION_NAME);
-      if (!found) return;
-      const dto = await firstValueFrom(this.api.get(found.id!));
+      const list: ScheduleSummary[] = (page.items ?? []).map((a) => ({
+        id: a.id!,
+        name: a.name ?? '',
+        active: a.state === AutomationState.Active,
+        assignedOnly: readAssignedOnly(a.triggerConfigJson),
+      }));
+      this.schedules.set(list);
+      const first = list.find((x) => x.name === DUNNING_AUTOMATION_NAME) ?? list[0];
+      if (first) await this.openSchedule(first.id);
+      else this.selectedId.set(this.NEW);
+    } catch (e) {
+      this.notice.set({ tone: 'bad', text: readApiError(e, 'The schedule could not be loaded.') });
+    }
+  }
+
+  /** Shows one saved schedule: its reminders, who it starts for, and who is assigned to it. */
+  protected async openSchedule(id: string): Promise<void> {
+    if (id === this.NEW) return;
+    this.busy.set(true);
+    this.notice.set(null);
+    try {
+      const dto = await firstValueFrom(this.api.get(id));
       const days = (JSON.parse(dto.triggerConfigJson || '{}') as { days?: number }).days ?? 0;
       const parsed = nodesToRows(dto.nodes ?? [], days);
+      this.selectedId.set(id);
+      this.scheduleName.set(dto.name ?? '');
+      this.assignedOnly.set(readAssignedOnly(dto.triggerConfigJson));
       this.loaded.set({
         id: dto.id!,
         state: dto.state ?? AutomationState.Draft,
         anchors: anchorsOf(dto.nodes ?? []),
       });
-      if (parsed.representable) this.rows.set(parsed.rows);
-      else this.locked.set(parsed.reason);
+      this.locked.set(parsed.representable ? null : parsed.reason);
+      this.rows.set(parsed.representable ? parsed.rows : []);
+      this.touched.set(false);
+      await this.loadAssignments(id);
     } catch (e) {
       this.notice.set({ tone: 'bad', text: readApiError(e, 'The schedule could not be loaded.') });
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /** A new schedule, empty or a copy of the one on screen. It starts only for assigned customers, so it cannot remind everyone twice. */
+  protected startNew(mode: 'blank' | 'copy'): void {
+    const copy = mode === 'copy';
+    this.loaded.set(null);
+    this.locked.set(null);
+    this.selectedId.set(this.NEW);
+    this.assignments.set([]);
+    this.assignedOnly.set(true);
+    this.touched.set(false);
+    this.notice.set(null);
+    this.scheduleName.set(copy ? this.copyName(this.scheduleName()) : '');
+    this.rows.set(copy ? this.rows().map((r) => ({ ...r, key: newRow().key })) : []);
+  }
+
+  private copyName(from: string): string {
+    const taken = new Set(this.schedules().map((s) => s.name.trim().toLowerCase()));
+    let n = `${from} (copy)`;
+    for (let i = 2; taken.has(n.toLowerCase()); i++) n = `${from} (copy ${i})`;
+    return n;
+  }
+
+  protected async removeSchedule(): Promise<void> {
+    const l = this.loaded();
+    if (!l) return;
+    const ok = await this.confirm.confirm({
+      title: 'Delete this schedule?',
+      message: `"${this.scheduleName()}" stops reminding anyone and customers assigned to it go back to the standard schedule. Reminders already sent stay sent.`,
+      confirmText: 'Delete schedule',
+      tone: 'danger',
+    });
+    if (!ok) return;
+    this.busy.set(true);
+    try {
+      await firstValueFrom(this.api.delete(l.id));
+      this.schedules.update((list) => list.filter((x) => x.id !== l.id));
+      this.loaded.set(null);
+      this.toasts.success('Schedule deleted.');
+      const next = this.schedules()[0];
+      if (next) await this.openSchedule(next.id);
+      else {
+        this.rows.set([]);
+        this.scheduleName.set(DUNNING_AUTOMATION_NAME);
+        this.assignedOnly.set(false);
+        this.selectedId.set(this.NEW);
+      }
+    } catch (e) {
+      this.notice.set({ tone: 'bad', text: readApiError(e, 'The schedule could not be deleted.') });
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  // ---- who follows this schedule -------------------------------------
+
+  private async loadAssignments(automationId: string): Promise<void> {
+    try {
+      const all = (await firstValueFrom(this.scheduleApi.getAssignments())).items ?? [];
+      const mine = all.filter((a) => a.automationId === automationId);
+      this.assignments.set(await Promise.all(mine.map((a) => this.describeAssignment(a))));
+    } catch {
+      this.assignments.set([]);
+    }
+  }
+
+  private async describeAssignment(
+    a: ScheduleAssignmentDto,
+  ): Promise<{ id: string; label: string }> {
+    if (a.scope === 'customer' && a.customerId) {
+      try {
+        const c = await firstValueFrom(this.contactApi.get(a.customerId));
+        return {
+          id: a.id,
+          label: `${c.displayName ?? c.companyName ?? 'Customer'}${c.companyName && c.displayName ? ' · ' + c.companyName : ''}`,
+        };
+      } catch {
+        return { id: a.id, label: 'A customer' };
+      }
+    }
+    return { id: a.id, label: 'One invoice' };
+  }
+
+  protected async assignCustomer(c: PickerOption | null): Promise<void> {
+    const l = this.loaded();
+    if (!c || !l) return;
+    this.busy.set(true);
+    try {
+      await firstValueFrom(
+        this.scheduleApi.assign({ scope: 'customer', customerId: c.id, automationId: l.id }),
+      );
+      this.toasts.success(`${c.label} follows this schedule now.`);
+      await this.loadAssignments(l.id);
+    } catch (e) {
+      this.notice.set({
+        tone: 'bad',
+        text: readApiError(e, 'The customer could not be assigned.'),
+      });
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async unassign(id: string): Promise<void> {
+    const l = this.loaded();
+    if (!l) return;
+    this.busy.set(true);
+    try {
+      await firstValueFrom(this.scheduleApi.clear(id));
+      await this.loadAssignments(l.id);
+    } catch (e) {
+      this.notice.set({ tone: 'bad', text: readApiError(e, 'It could not be removed.') });
+    } finally {
+      this.busy.set(false);
     }
   }
 
@@ -1083,6 +1368,11 @@ export class ArDunningSchedule {
     this.notice.set(null);
     const channel = this.channel();
     if (!channel) return;
+    const nameProblem = this.nameProblem();
+    if (nameProblem) {
+      this.notice.set({ tone: 'warn', text: nameProblem });
+      return;
+    }
     if (this.problems().length) {
       this.notice.set({ tone: 'warn', text: 'Fix the points below, then save.' });
       return;
@@ -1092,10 +1382,10 @@ export class ArDunningSchedule {
     try {
       const existing = this.loaded();
       const input = {
-        name: DUNNING_AUTOMATION_NAME,
+        name: this.scheduleName().trim(),
         channelId: existing ? undefined : channel.id,
         trigger: AutomationTriggerKind.InvoiceOverdue,
-        triggerConfigJson: JSON.stringify({ days: triggerDays(this.rows()) }),
+        triggerConfigJson: scheduleConfigJson(triggerDays(this.rows()), this.assignedOnly()),
         nodes: rowsToNodes(this.rows(), this.catalog(), existing?.anchors ?? {}),
       };
       if (existing) {
@@ -1116,6 +1406,19 @@ export class ArDunningSchedule {
           anchors: anchorsOf(saved.nodes ?? []),
         });
       }
+      const now = this.loaded()!;
+      this.selectedId.set(now.id);
+      const summary: ScheduleSummary = {
+        id: now.id,
+        name: this.scheduleName().trim(),
+        active: now.state === AutomationState.Active,
+        assignedOnly: this.assignedOnly(),
+      };
+      this.schedules.update((list) =>
+        list.some((x) => x.id === now.id)
+          ? list.map((x) => (x.id === now.id ? summary : x))
+          : [...list, summary],
+      );
       this.touched.set(false);
       this.notice.set({
         tone: 'good',
@@ -1139,10 +1442,15 @@ export class ArDunningSchedule {
           ? await firstValueFrom(this.api.pause(l.id))
           : await firstValueFrom(this.api.activate(l.id));
       this.loaded.set({ ...l, state: done.state ?? l.state });
+      this.schedules.update((list) =>
+        list.map((x) =>
+          x.id === l.id ? { ...x, active: (done.state ?? l.state) === AutomationState.Active } : x,
+        ),
+      );
       this.toasts.success(
         done.state === AutomationState.Active
-          ? 'Payment reminders are on.'
-          : 'Payment reminders are off.',
+          ? `"${this.scheduleName()}" is on.`
+          : `"${this.scheduleName()}" is off.`,
       );
     } catch (e) {
       this.notice.set({ tone: 'bad', text: readApiError(e, 'It could not be changed.') });

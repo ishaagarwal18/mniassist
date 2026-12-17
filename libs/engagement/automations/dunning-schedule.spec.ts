@@ -4,12 +4,19 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { of } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { AutomationService, PaymentPromiseService } from '@autoreach/api/automation';
+import {
+  AutomationService,
+  CollectionScheduleService,
+  PaymentPromiseService,
+} from '@autoreach/api/automation';
+import { ContactService } from '@autoreach/api/contacts/contact.service';
 import { AutomationNodeKind, AutomationTriggerKind } from '@autoreach/api/messaging';
 import { AutomationState } from '@autoreach/api/messaging/automation-state.enum';
 import { SmsChannelService, SmsTemplateStatus } from '@autoreach/api/sms/sms-channel.service';
+import { ArContactPicker } from '@autoreach/communication';
 import { ChannelService } from '@autoreach/core/services/channel.service';
 import { TemplateService } from '@autoreach/core/services/template.service';
+import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArDialog } from '@autoreach/ui';
@@ -33,6 +40,11 @@ class TestDialog {
   readonly dismiss = output<void>();
 }
 
+@Component({ selector: 'ar-contact-picker', template: '' })
+class TestPicker {
+  readonly picked = output<unknown>();
+}
+
 const waTemplates = [{ id: 't1', name: 'payment_due', status: 'approved', variableCount: 3 }];
 const catalog = {
   whatsapp: new Map([['t1', { name: 'payment_due', variables: 3, approved: true }]]),
@@ -54,6 +66,8 @@ describe('ArDunningSchedule (Payment reminders screen)', () => {
   let api: Record<string, ReturnType<typeof vi.fn>>;
   let promises: Record<string, ReturnType<typeof vi.fn>>;
   let toast: { success: ReturnType<typeof vi.fn>; error: ReturnType<typeof vi.fn> };
+  let schedules: Record<string, ReturnType<typeof vi.fn>>;
+  let confirmed: ReturnType<typeof vi.fn>;
   let channelActive: { id: string } | null;
 
   beforeEach(() => {
@@ -76,6 +90,12 @@ describe('ArDunningSchedule (Payment reminders screen)', () => {
       resolveIssue: vi.fn().mockReturnValue(of(undefined)),
     };
     toast = { success: vi.fn(), error: vi.fn() };
+    schedules = {
+      getAssignments: vi.fn().mockReturnValue(of({ items: [] })),
+      assign: vi.fn().mockReturnValue(of({ id: 'as-1' })),
+      clear: vi.fn().mockReturnValue(of(undefined)),
+    };
+    confirmed = vi.fn().mockResolvedValue(true);
 
     TestBed.configureTestingModule({
       imports: [ArDunningSchedule],
@@ -100,14 +120,20 @@ describe('ArDunningSchedule (Payment reminders screen)', () => {
         { provide: ChannelService, useValue: { active: () => channelActive } },
         { provide: TemplateService, useValue: { templates: () => waTemplates } },
         { provide: ToastService, useValue: toast },
+        { provide: CollectionScheduleService, useValue: schedules },
+        {
+          provide: ContactService,
+          useValue: { get: () => of({ displayName: 'Rao', companyName: 'Rao Pumps' }) },
+        },
+        { provide: ConfirmService, useValue: { confirm: confirmed } },
         {
           provide: PermissionService,
           useValue: { getGrantedPolicy: () => true, getGrantedPolicy$: () => of(true) },
         },
       ],
     }).overrideComponent(ArDunningSchedule, {
-      remove: { imports: [ArTopbar, ArDialog] },
-      add: { imports: [TestTopbar, TestDialog] },
+      remove: { imports: [ArTopbar, ArDialog, ArContactPicker] },
+      add: { imports: [TestTopbar, TestDialog, TestPicker] },
     });
   });
 
@@ -216,7 +242,7 @@ describe('ArDunningSchedule (Payment reminders screen)', () => {
     f.detectChanges();
     expect(api['activate']).toHaveBeenCalledWith('a-1');
     expect(text(f)).toContain('On.');
-    expect(toast.success).toHaveBeenCalledWith('Payment reminders are on.');
+    expect(toast.success).toHaveBeenCalledWith(`"${DUNNING_AUTOMATION_NAME}" is on.`);
 
     button(f, 'Switch off')!.click();
     await f.whenStable();
@@ -424,5 +450,124 @@ describe('ArDunningSchedule (Payment reminders screen)', () => {
     promises['getOverdue'].mockReturnValue(of({ items: [] }));
     const f = await create();
     expect(text(f)).toContain('No overdue invoices.');
+  });
+
+  describe('more than one schedule', () => {
+    const saved = (
+      id: string,
+      name: string,
+      state = AutomationState.Active,
+      cfg = '{"days":3}',
+    ) => ({
+      id,
+      name,
+      state,
+      triggerConfigJson: cfg,
+      nodes: rowsToNodes([{ ...newRow('whatsapp', 3), templateId: 't1' }], catalog),
+    });
+
+    it('lists every schedule and opens the standard one first', async () => {
+      api['getList'].mockReturnValue(
+        of({
+          items: [
+            saved('a-2', 'Key accounts', AutomationState.Active, '{"days":3,"assignedOnly":true}'),
+            saved('a-1', DUNNING_AUTOMATION_NAME),
+          ],
+        }),
+      );
+      api['get'].mockImplementation((id: string) =>
+        of(saved(id, id === 'a-1' ? DUNNING_AUTOMATION_NAME : 'Key accounts')),
+      );
+      const f = await create();
+      expect(f.componentInstance['selectedId']()).toBe('a-1');
+      expect(text(f)).toContain('Key accounts (assigned only)');
+    });
+
+    it('starts a new schedule empty, for assigned customers only, and saves it as its own automation', async () => {
+      api['getList'].mockReturnValue(of({ items: [{ id: 'a-1', name: DUNNING_AUTOMATION_NAME }] }));
+      api['get'].mockReturnValue(of(saved('a-1', DUNNING_AUTOMATION_NAME)));
+      const f = await create();
+      const c = f.componentInstance as unknown as Record<string, any>;
+      c['startNew']('blank');
+      expect(c['loaded']()).toBeNull();
+      expect(c['assignedOnly']()).toBe(true);
+      expect(c['rows']()).toEqual([]);
+
+      c['scheduleName'].set('Key accounts');
+      c['rows'].set([
+        {
+          ...newRow('whatsapp', 3),
+          templateId: 't1',
+          params: ['contact.name', 'due.number', 'due.amount'],
+        },
+      ]);
+      await c['save']();
+      expect(api['create']).toHaveBeenCalled();
+      const input = api['create'].mock.calls.at(-1)![0];
+      expect(input.name).toBe('Key accounts');
+      expect(JSON.parse(input.triggerConfigJson)).toEqual({ days: 3, assignedOnly: true });
+    });
+
+    it('copies a schedule under a free name', async () => {
+      api['getList'].mockReturnValue(of({ items: [{ id: 'a-1', name: DUNNING_AUTOMATION_NAME }] }));
+      api['get'].mockReturnValue(of(saved('a-1', DUNNING_AUTOMATION_NAME)));
+      const f = await create();
+      const c = f.componentInstance as unknown as Record<string, any>;
+      c['startNew']('copy');
+      expect(c['scheduleName']()).toBe(`${DUNNING_AUTOMATION_NAME} (copy)`);
+      expect(c['rows']().length).toBe(1);
+    });
+
+    it('refuses a name another schedule already has', async () => {
+      api['getList'].mockReturnValue(of({ items: [{ id: 'a-1', name: DUNNING_AUTOMATION_NAME }] }));
+      api['get'].mockReturnValue(of(saved('a-1', DUNNING_AUTOMATION_NAME)));
+      const f = await create();
+      const c = f.componentInstance as unknown as Record<string, any>;
+      c['startNew']('copy');
+      c['scheduleName'].set(DUNNING_AUTOMATION_NAME.toUpperCase());
+      await c['save']();
+      expect(api['create']).not.toHaveBeenCalled();
+      expect(c['notice']().text).toContain('already a schedule');
+    });
+
+    it('warns when two schedules that start for everyone would both be on', async () => {
+      api['getList'].mockReturnValue(
+        of({
+          items: [{ id: 'a-1', name: DUNNING_AUTOMATION_NAME, state: AutomationState.Active }],
+        }),
+      );
+      api['get'].mockReturnValue(of(saved('a-1', DUNNING_AUTOMATION_NAME)));
+      const f = await create();
+      const c = f.componentInstance as unknown as Record<string, any>;
+      c['startNew']('blank');
+      c['assignedOnly'].set(false);
+      f.detectChanges();
+      expect(text(f)).toContain('Another schedule that starts for everyone is on');
+    });
+
+    it('deletes the open schedule once the owner agrees', async () => {
+      api['getList'].mockReturnValue(of({ items: [{ id: 'a-1', name: DUNNING_AUTOMATION_NAME }] }));
+      api['get'].mockReturnValue(of(saved('a-1', DUNNING_AUTOMATION_NAME)));
+      api['delete'] = vi.fn().mockReturnValue(of(undefined));
+      const f = await create();
+      await (f.componentInstance as unknown as Record<string, any>)['removeSchedule']();
+      expect(confirmed).toHaveBeenCalled();
+      expect(api['delete']).toHaveBeenCalledWith('a-1');
+    });
+
+    it('puts a customer on the open schedule and takes them off again', async () => {
+      api['getList'].mockReturnValue(of({ items: [{ id: 'a-1', name: DUNNING_AUTOMATION_NAME }] }));
+      api['get'].mockReturnValue(of(saved('a-1', DUNNING_AUTOMATION_NAME)));
+      const f = await create();
+      const c = f.componentInstance as unknown as Record<string, any>;
+      await c['assignCustomer']({ id: 'c-9', label: 'Rao Pumps' });
+      expect(schedules['assign']).toHaveBeenCalledWith({
+        scope: 'customer',
+        customerId: 'c-9',
+        automationId: 'a-1',
+      });
+      await c['unassign']('as-1');
+      expect(schedules['clear']).toHaveBeenCalledWith('as-1');
+    });
   });
 });

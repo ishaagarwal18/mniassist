@@ -88,6 +88,62 @@ export const DEFAULT_TASK_NOTES =
 
 export const DUNNING_AUTOMATION_NAME = 'Payment reminders (dunning schedule)';
 
+/** The "standard" schedule is the one that starts for every overdue invoice; other schedules start only for what is assigned to them. */
+export const STANDARD_SCHEDULE_LABEL = 'Standard schedule';
+
+/** The longest name a schedule can have. */
+export const SCHEDULE_NAME_MAX = 100;
+
+/** A payment-reminder schedule as listed: an Invoice overdue automation, with whether it starts for everyone or only what is assigned to it. */
+export interface ScheduleSummary {
+  id: string;
+  name: string;
+  /** Active (on), anything else is off. */
+  active: boolean;
+  assignedOnly: boolean;
+}
+
+/** Whether a schedule's trigger settings say it starts only for the customers and invoices assigned to it. */
+export function readAssignedOnly(triggerConfigJson: string | null | undefined): boolean {
+  try {
+    const o = JSON.parse(triggerConfigJson || '{}') as { assignedOnly?: unknown };
+    return o.assignedOnly === true || o.assignedOnly === 'true';
+  } catch {
+    return false;
+  }
+}
+
+/** The trigger settings a schedule is saved with. `assignedOnly` is left out when it starts for everyone, as the standard one always was. */
+export function scheduleConfigJson(days: number, assignedOnly: boolean): string {
+  return JSON.stringify(assignedOnly ? { days, assignedOnly: true } : { days });
+}
+
+/** Why this name cannot be used, or null. Names are compared ignoring case and spaces at the ends. */
+export function scheduleNameProblem(
+  name: string,
+  schedules: readonly ScheduleSummary[],
+  currentId: string | null,
+): string | null {
+  const n = name.trim();
+  if (!n) return 'Give the schedule a name.';
+  if (n.length > SCHEDULE_NAME_MAX) return `Keep the name to ${SCHEDULE_NAME_MAX} characters.`;
+  const clash = schedules.find(
+    (s) => s.id !== currentId && s.name.trim().toLowerCase() === n.toLowerCase(),
+  );
+  return clash ? `There is already a schedule called "${clash.name}".` : null;
+}
+
+/**
+ * The other schedules that are on and start for everyone. Two of them on at once means a customer gets both sets of reminders, so the screen
+ * warns before a second one is switched on.
+ */
+export function otherEveryoneSchedules(
+  schedules: readonly ScheduleSummary[],
+  currentId: string | null,
+): ScheduleSummary[] {
+  return schedules.filter((s) => s.id !== currentId && s.active && !s.assignedOnly);
+}
+
 export const CHANNEL_LABEL: Record<DunningChannel, string> = {
   whatsapp: 'WhatsApp message',
   email: 'Email',
