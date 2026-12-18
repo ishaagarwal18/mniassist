@@ -67,6 +67,8 @@ export interface Conversation {
   readonly windowless?: boolean;
   /** An SMS conversation: replies are approved DLT templates only, never free text. */
   readonly sms?: boolean;
+  /** A conversation on the workspace's phone line (carrier calls): the AI call panel opens on that line. */
+  readonly onPhoneLine?: boolean;
   readonly snippet: string;
   readonly at: string;
   readonly unread: number;

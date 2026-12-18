@@ -192,6 +192,9 @@ const EMAIL_CHANNEL = 4;
 /** SMS has no service window either, but every reply must be an approved DLT template. */
 const SMS_CHANNEL = 3;
 
+/** A conversation on the phone line (Exotel). */
+const VOICE_CHANNEL = 5;
+
 /** The newer of the last message in or out — what the inbox sorts and labels by. */
 export function lastActivityUtc(dto: ConversationDto): string | undefined {
   const a = dto.lastInboundAtUtc ?? undefined;
@@ -214,6 +217,7 @@ export function toConversation(
     windowless:
       dto.channelKind === EMAIL_CHANNEL || dto.channelKind === SMS_CHANNEL ? true : undefined,
     sms: dto.channelKind === SMS_CHANNEL ? true : undefined,
+    onPhoneLine: dto.channelKind === VOICE_CHANNEL ? true : undefined,
     snippet: dto.lastMessagePreview ?? '',
     at: formatClock(lastActivityUtc(dto)),
     unread: dto.unreadCount ?? 0,

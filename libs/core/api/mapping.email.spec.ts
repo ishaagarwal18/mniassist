@@ -22,6 +22,11 @@ describe('email in the inbox', () => {
     expect(toConversation(conversation(1)).channel).toBe('Instagram');
   });
 
+  it('only a phone-line conversation is marked, so the AI call panel opens on the carrier line', () => {
+    expect(toConversation(conversation(5)).onPhoneLine).toBe(true);
+    expect(toConversation(conversation(0)).onPhoneLine).toBeUndefined();
+  });
+
   it('a sent email that was opened carries how many times and when last', () => {
     const m = toMessage({
       id: 'm1',
