@@ -487,3 +487,120 @@ export function nodesToRows(
   }
   return { representable: true, rows };
 }
+
+export type SchedulePresetKey = 'gentle' | 'standard' | 'firm';
+
+export interface SchedulePreset {
+  key: SchedulePresetKey;
+  label: string;
+  /** One line for the person choosing: who it suits. */
+  description: string;
+  /** The name a new schedule made from it starts with. */
+  name: string;
+  rows: () => DunningRow[];
+}
+
+const CALL_FRIENDLY =
+  'Be friendly and brief. Remind the customer that the invoice is overdue and ask when it will be paid. Record any date they promise. If they say they have already paid, ask for the payment date and the UTR and note it. If they dispute the invoice or ask for bank details, note that. Never threaten or mention legal action. Offer to resend the invoice on WhatsApp.';
+
+const CALL_FIRM =
+  'Be polite but firm. The invoice is well overdue and earlier reminders have not worked. Ask for a payment date today and record it. If they say they have already paid, ask for the payment date and the UTR and note it. If they dispute the invoice or ask for bank details, note that. Never threaten or mention legal action.';
+
+const dated = (
+  channel: DunningChannel,
+  days: number,
+  patch: Partial<DunningRow> = {},
+): DunningRow => ({
+  ...newRow(channel, days),
+  skipClosedDays: true,
+  ...patch,
+});
+
+/**
+ * Starting points for a new schedule. The WhatsApp steps come without a template (each workspace has its own approved ones) and the
+ * screen fills one in when it can; a person still checks the wording and the days before switching it on.
+ */
+export const SCHEDULE_PRESETS: readonly SchedulePreset[] = [
+  {
+    key: 'gentle',
+    label: 'Gentle',
+    description:
+      'For customers you want to keep warm: a heads-up, light reminders, a call only after three weeks.',
+    name: 'Gentle reminders',
+    rows: () => [
+      dated('email', -3, { subject: 'Payment due soon: invoice {due.number}' }),
+      dated('whatsapp', 3),
+      dated('email', 10),
+      dated('call', 21, {
+        purpose: CALL_FRIENDLY,
+        maxCallsPerDay: 1,
+        minGapMinutes: 120,
+        maxAttempts: 2,
+      }),
+      dated('task', 45),
+    ],
+  },
+  {
+    key: 'standard',
+    label: 'Standard',
+    description:
+      'A heads-up, then reminders at 1 and 7 days, a call at 15 and a task for your team at 30.',
+    name: 'Standard reminders',
+    rows: () => [
+      dated('email', -3, { subject: 'Payment due soon: invoice {due.number}' }),
+      dated('whatsapp', 1),
+      dated('email', 1),
+      dated('whatsapp', 7),
+      dated('email', 7, {
+        subject: 'Second reminder: invoice {due.number} is {due.days} days overdue',
+      }),
+      dated('call', 15, {
+        purpose: CALL_FRIENDLY,
+        maxCallsPerDay: 1,
+        minGapMinutes: 120,
+        maxAttempts: 2,
+      }),
+      dated('task', 30),
+    ],
+  },
+  {
+    key: 'firm',
+    label: 'Firm',
+    description:
+      'For slow payers: reminders from day 1, a call at day 3, and an urgent task for your team at 21 days.',
+    name: 'Firm reminders',
+    rows: () => [
+      dated('whatsapp', 1),
+      dated('email', 1),
+      dated('call', 3, {
+        purpose: CALL_FIRM,
+        maxCallsPerDay: 1,
+        minGapMinutes: 120,
+        maxAttempts: 3,
+      }),
+      dated('whatsapp', 7),
+      dated('email', 10, {
+        subject: 'Final reminder: invoice {due.number} is {due.days} days overdue',
+      }),
+      dated('call', 14, {
+        purpose: CALL_FIRM,
+        maxCallsPerDay: 1,
+        minGapMinutes: 120,
+        maxAttempts: 3,
+      }),
+      dated('task', 21, { taskPriority: 'Urgent' }),
+    ],
+  },
+];
+
+/** The WhatsApp template and values to put on a preset's WhatsApp steps: the pay-link reminder if the workspace has it, else the plain one. */
+export function pickReminderTemplate(
+  templates: readonly { id: string; name: string; variables: number }[],
+): { id: string; params: string[] } | null {
+  const t =
+    templates.find((x) => x.name === 'payment_reminder_link') ??
+    templates.find((x) => x.name === 'payment_reminder');
+  if (!t) return null;
+  const values = ['contact.name', 'due.number', 'due.amount', 'due.date'];
+  return { id: t.id, params: values.slice(0, t.variables) };
+}

@@ -37,6 +37,7 @@ import {
   DunningCatalog,
   DunningChannel,
   DunningRow,
+  SCHEDULE_PRESETS,
   STANDARD_SCHEDULE_LABEL,
   ScheduleSummary,
   TIER_CHOICES,
@@ -45,6 +46,7 @@ import {
   newRow,
   nodesToRows,
   otherEveryoneSchedules,
+  pickReminderTemplate,
   readAssignedOnly,
   rowsToNodes,
   scheduleConfigJson,
@@ -92,7 +94,12 @@ interface Loaded {
           Collection calendar
         </button>
       }
-      <button ar-button variant="primary" [disabled]="busy() || !!locked()" (click)="save()">
+      <button
+        ar-button
+        variant="primary"
+        [disabled]="busy() || !!locked() || !canSave()"
+        (click)="save()"
+      >
         Save schedule
       </button>
     </ar-topbar>
@@ -107,6 +114,12 @@ interface Loaded {
             why
           }}). This screen won't overwrite it. Change it in the builder, or delete it to start a new
           schedule here.
+        </ar-banner>
+      }
+      @if (!canSave()) {
+        <ar-banner tone="warn">
+          Your role can look at these schedules but not change them. Ask an administrator for the
+          Automations permissions (create, update, delete, switch on).
         </ar-banner>
       }
       @if (!channel()) {
@@ -141,18 +154,23 @@ interface Loaded {
               }
             </select>
           </label>
-          @if (canManage()) {
-            <button ar-button variant="ghost" [disabled]="busy()" (click)="startNew('blank')">
-              New schedule
+          @if (canCreate()) {
+            <label>
+              Start a new schedule from
+              <select #from [disabled]="busy()" (change)="startNew(from.value); from.value = ''">
+                <option value="">Choose…</option>
+                <option value="blank">A blank schedule</option>
+                @for (p of presets; track p.key) {
+                  <option [value]="p.key">{{ p.label }}: {{ p.description }}</option>
+                }
+                <option value="copy">A copy of this schedule</option>
+              </select>
+            </label>
+          }
+          @if (loaded() && canDelete()) {
+            <button ar-button variant="ghost" [disabled]="busy()" (click)="removeSchedule()">
+              Delete this schedule
             </button>
-            <button ar-button variant="ghost" [disabled]="busy()" (click)="startNew('copy')">
-              Copy this schedule
-            </button>
-            @if (loaded()) {
-              <button ar-button variant="ghost" [disabled]="busy()" (click)="removeSchedule()">
-                Delete this schedule
-              </button>
-            }
           }
         </div>
         <div class="ds-head">
@@ -202,7 +220,7 @@ interface Loaded {
           }
         </p>
         @if (loaded(); as l) {
-          <button ar-button [disabled]="busy() || !!locked()" (click)="toggle(l)">
+          <button ar-button [disabled]="busy() || !!locked() || !canActivate()" (click)="toggle(l)">
             {{ l.state === AS.Active ? 'Switch off' : 'Switch on' }}
           </button>
         }
@@ -858,6 +876,19 @@ export class ArDunningSchedule {
   private readonly confirm = inject(ConfirmService);
   private readonly permissions = inject(PermissionService);
   protected readonly canManage = grantedPolicy('AutoReach.Collections.Manage', this.permissions);
+  // Schedules are automations, so who may make, change, delete and switch them on is decided by the Automations permissions.
+  protected readonly canCreate = grantedPolicy('AutoReach.Automations.Create', this.permissions);
+  protected readonly canUpdate = grantedPolicy('AutoReach.Automations.Update', this.permissions);
+  protected readonly canDelete = grantedPolicy('AutoReach.Automations.Delete', this.permissions);
+  protected readonly canActivate = grantedPolicy(
+    'AutoReach.Automations.Activate',
+    this.permissions,
+  );
+  protected readonly presets = SCHEDULE_PRESETS;
+  /** Whether this person can save what is on screen: a new schedule needs Create, a saved one Update. */
+  protected readonly canSave = computed(() =>
+    this.loaded() ? this.canUpdate() : this.canCreate(),
+  );
   private readonly sms = inject(SmsChannelService);
   private readonly toasts = inject(ToastService);
   private readonly templateStore = inject(TemplateService);
@@ -1198,9 +1229,14 @@ export class ArDunningSchedule {
     }
   }
 
-  /** A new schedule, empty or a copy of the one on screen. It starts only for assigned customers, so it cannot remind everyone twice. */
-  protected startNew(mode: 'blank' | 'copy'): void {
+  /**
+   * A new schedule: empty, a copy of the one on screen, or one of the starting points. It starts only for assigned customers, so it cannot
+   * remind everyone twice.
+   */
+  protected startNew(mode: string): void {
+    if (!mode) return;
     const copy = mode === 'copy';
+    const preset = this.presets.find((p) => p.key === mode);
     this.loaded.set(null);
     this.locked.set(null);
     this.selectedId.set(this.NEW);
@@ -1208,8 +1244,33 @@ export class ArDunningSchedule {
     this.assignedOnly.set(true);
     this.touched.set(false);
     this.notice.set(null);
-    this.scheduleName.set(copy ? this.copyName(this.scheduleName()) : '');
-    this.rows.set(copy ? this.rows().map((r) => ({ ...r, key: newRow().key })) : []);
+    this.scheduleName.set(
+      copy ? this.copyName(this.scheduleName()) : preset ? this.freeName(preset.name) : '',
+    );
+    this.rows.set(
+      copy
+        ? this.rows().map((r) => ({ ...r, key: newRow().key }))
+        : preset
+          ? this.withTemplates(preset.rows())
+          : [],
+    );
+  }
+
+  /** Puts the workspace's approved reminder template on a starting point's WhatsApp steps, when there is one. */
+  private withTemplates(rows: DunningRow[]): DunningRow[] {
+    const t = pickReminderTemplate(this.waTemplates());
+    return t
+      ? rows.map((r) =>
+          r.channel === 'whatsapp' ? { ...r, templateId: t.id, params: t.params } : r,
+        )
+      : rows;
+  }
+
+  private freeName(base: string): string {
+    const taken = new Set(this.schedules().map((s) => s.name.trim().toLowerCase()));
+    let n = base;
+    for (let i = 2; taken.has(n.toLowerCase()); i++) n = `${base} ${i}`;
+    return n;
   }
 
   private copyName(from: string): string {

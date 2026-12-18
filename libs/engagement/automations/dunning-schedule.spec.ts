@@ -45,7 +45,10 @@ class TestPicker {
   readonly picked = output<unknown>();
 }
 
-const waTemplates = [{ id: 't1', name: 'payment_due', status: 'approved', variableCount: 3 }];
+const waTemplates = [
+  { id: 't1', name: 'payment_due', status: 'approved', variableCount: 3 },
+  { id: 't2', name: 'payment_reminder_link', status: 'approved', variableCount: 4 },
+];
 const catalog = {
   whatsapp: new Map([['t1', { name: 'payment_due', variables: 3, approved: true }]]),
   sms: new Map(),
@@ -543,6 +546,51 @@ describe('ArDunningSchedule (Payment reminders screen)', () => {
       c['assignedOnly'].set(false);
       f.detectChanges();
       expect(text(f)).toContain('Another schedule that starts for everyone is on');
+    });
+
+    it("starts a new schedule from a preset, with the workspace's reminder template on its WhatsApp steps", async () => {
+      api['getList'].mockReturnValue(of({ items: [{ id: 'a-1', name: DUNNING_AUTOMATION_NAME }] }));
+      api['get'].mockReturnValue(of(saved('a-1', DUNNING_AUTOMATION_NAME)));
+      const f = await create();
+      const c = f.componentInstance as unknown as Record<string, any>;
+      c['startNew']('gentle');
+      expect(c['scheduleName']()).toBe('Gentle reminders');
+      expect(c['assignedOnly']()).toBe(true);
+      const wa = c['rows']().filter((r: { channel: string }) => r.channel === 'whatsapp');
+      expect(wa.length).toBeGreaterThan(0);
+      expect(wa.every((r: { templateId: string }) => r.templateId === 't2')).toBe(true);
+      expect(wa[0].params).toEqual(['contact.name', 'due.number', 'due.amount', 'due.date']);
+    });
+
+    it("numbers a preset's name when the workspace already has one called that", async () => {
+      api['getList'].mockReturnValue(
+        of({
+          items: [
+            { id: 'a-1', name: DUNNING_AUTOMATION_NAME },
+            { id: 'a-2', name: 'Firm reminders' },
+          ],
+        }),
+      );
+      api['get'].mockReturnValue(of(saved('a-1', DUNNING_AUTOMATION_NAME)));
+      const f = await create();
+      const c = f.componentInstance as unknown as Record<string, any>;
+      c['startNew']('firm');
+      expect(c['scheduleName']()).toBe('Firm reminders 2');
+    });
+
+    it('lets someone without the Automations permissions look but not change', async () => {
+      TestBed.overrideProvider(PermissionService, {
+        useValue: {
+          getGrantedPolicy: (p: string) => p === 'AutoReach.Automations',
+          getGrantedPolicy$: () => of(false),
+        },
+      });
+      api['getList'].mockReturnValue(of({ items: [{ id: 'a-1', name: DUNNING_AUTOMATION_NAME }] }));
+      api['get'].mockReturnValue(of(saved('a-1', DUNNING_AUTOMATION_NAME)));
+      const f = await create();
+      expect(text(f)).toContain('Your role can look at these schedules but not change them');
+      expect(button(f, 'Save schedule')?.disabled).toBe(true);
+      expect(button(f, 'Delete this schedule')).toBeUndefined();
     });
 
     it('deletes the open schedule once the owner agrees', async () => {
