@@ -707,7 +707,7 @@ ${text}`
       } else {
         await firstValueFrom(this.callsApi.startAi(current.conversationId, input));
         note =
-          'The AI agent is calling. Its transcript appears under AI conversations on the WhatsApp calls page.';
+          'Call placed: the customer’s WhatsApp is ringing. When it ends, the transcript is under Calls, WhatsApp calls, AI conversations.';
       }
     } catch (e: unknown) {
       note = this.problem(e, 'The AI call could not be placed.');
