@@ -63,6 +63,7 @@ describe('ArTopbar responsive breadcrumbs with sidebar collapsed state', () => {
             edition: () => 0,
             hasPlan: () => true,
             hasFeature: () => true,
+            isSwitchedOff: () => false,
           },
         },
         {

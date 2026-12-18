@@ -16,6 +16,9 @@ export interface NavItem {
   /** Specific PlanFeature name required (e.g. 'AutomationBuilder', 'PipelineCrm', etc.). */
   readonly feature?: string;
 
+  /** An area the host can switch off for a workspace; the item is hidden when it is off (see PlanService.isSwitchedOff). */
+  readonly area?: string;
+
   /** A platform feature flag (FeatureFlagKeys on the API); the item is hidden until it is on for this workspace. */
   readonly flag?: string;
 
@@ -126,6 +129,7 @@ export const NAV: readonly NavGroup[] = [
         label: 'Account health',
         icon: 'account-health',
         route: '/account-health',
+        area: 'AccountHealth',
         menu: 'reports',
         permission: 'AutoReach.Contacts',
         // tenantOnly: true,
@@ -438,6 +442,7 @@ export const NAV: readonly NavGroup[] = [
         label: 'AI voice agents',
         icon: 'ai-agents',
         route: '/calls/ai-agents',
+        area: 'VoiceAiAgents',
         permission: 'AutoReach.Channels.Manage',
         feature: 'Voice',
         //tenantOnly: true,
@@ -446,6 +451,7 @@ export const NAV: readonly NavGroup[] = [
         label: 'AI call batches',
         icon: 'ai-batches',
         route: '/calls/ai-batches',
+        area: 'VoiceAiAgents',
         permission: 'AutoReach.Campaigns',
         feature: 'Voice',
         //tenantOnly: true,
@@ -472,6 +478,7 @@ export const NAV: readonly NavGroup[] = [
         label: 'AI impact report',
         icon: 'analytics',
         route: '/calls/ai-impact',
+        area: 'VoiceAiAgents',
         menu: 'reports',
         permission: 'AutoReach.Analytics',
         feature: 'Voice',
@@ -546,6 +553,7 @@ export const NAV: readonly NavGroup[] = [
         label: 'Google Ads leads',
         icon: 'campaign',
         route: '/google-ads',
+        area: 'GoogleAds',
         menu: 'settings',
         permission: 'AutoReach.Channels',
       },
@@ -553,6 +561,7 @@ export const NAV: readonly NavGroup[] = [
         label: 'LinkedIn leads',
         icon: 'campaign',
         route: '/linkedin',
+        area: 'LinkedIn',
         menu: 'settings',
         permission: 'AutoReach.Channels',
       },

@@ -68,6 +68,8 @@ export interface NavGate {
   readonly permission?: string;
   readonly plan?: SubscriptionPlan;
   readonly feature?: string;
+  /** An area the host can switch off for a workspace (Instagram, LinkedIn, Voice AI agents and so on). */
+  readonly area?: string;
   readonly flag?: string;
 }
 
@@ -115,6 +117,11 @@ export function canAccessNavItem(
 
   // 4. Plan feature check
   if (item.feature && !planService.hasFeature(item.feature)) {
+    return false;
+  }
+
+  // 5. The host's off switch: an area (or a plan feature) switched off for this workspace is gone from the menu.
+  if (planService.isSwitchedOff(item.area) || planService.isSwitchedOff(item.feature)) {
     return false;
   }
 
