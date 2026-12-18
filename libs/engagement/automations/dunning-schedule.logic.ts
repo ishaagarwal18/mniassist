@@ -88,6 +88,62 @@ export const DEFAULT_TASK_NOTES =
 
 export const DUNNING_AUTOMATION_NAME = 'Payment reminders (dunning schedule)';
 
+/** The "standard" schedule is the one that starts for every overdue invoice; other schedules start only for what is assigned to them. */
+export const STANDARD_SCHEDULE_LABEL = 'Standard schedule';
+
+/** The longest name a schedule can have. */
+export const SCHEDULE_NAME_MAX = 100;
+
+/** A payment-reminder schedule as listed: an Invoice overdue automation, with whether it starts for everyone or only what is assigned to it. */
+export interface ScheduleSummary {
+  id: string;
+  name: string;
+  /** Active (on), anything else is off. */
+  active: boolean;
+  assignedOnly: boolean;
+}
+
+/** Whether a schedule's trigger settings say it starts only for the customers and invoices assigned to it. */
+export function readAssignedOnly(triggerConfigJson: string | null | undefined): boolean {
+  try {
+    const o = JSON.parse(triggerConfigJson || '{}') as { assignedOnly?: unknown };
+    return o.assignedOnly === true || o.assignedOnly === 'true';
+  } catch {
+    return false;
+  }
+}
+
+/** The trigger settings a schedule is saved with. `assignedOnly` is left out when it starts for everyone, as the standard one always was. */
+export function scheduleConfigJson(days: number, assignedOnly: boolean): string {
+  return JSON.stringify(assignedOnly ? { days, assignedOnly: true } : { days });
+}
+
+/** Why this name cannot be used, or null. Names are compared ignoring case and spaces at the ends. */
+export function scheduleNameProblem(
+  name: string,
+  schedules: readonly ScheduleSummary[],
+  currentId: string | null,
+): string | null {
+  const n = name.trim();
+  if (!n) return 'Give the schedule a name.';
+  if (n.length > SCHEDULE_NAME_MAX) return `Keep the name to ${SCHEDULE_NAME_MAX} characters.`;
+  const clash = schedules.find(
+    (s) => s.id !== currentId && s.name.trim().toLowerCase() === n.toLowerCase(),
+  );
+  return clash ? `There is already a schedule called "${clash.name}".` : null;
+}
+
+/**
+ * The other schedules that are on and start for everyone. Two of them on at once means a customer gets both sets of reminders, so the screen
+ * warns before a second one is switched on.
+ */
+export function otherEveryoneSchedules(
+  schedules: readonly ScheduleSummary[],
+  currentId: string | null,
+): ScheduleSummary[] {
+  return schedules.filter((s) => s.id !== currentId && s.active && !s.assignedOnly);
+}
+
 export const CHANNEL_LABEL: Record<DunningChannel, string> = {
   whatsapp: 'WhatsApp message',
   email: 'Email',
@@ -430,4 +486,121 @@ export function nodesToRows(
     }
   }
   return { representable: true, rows };
+}
+
+export type SchedulePresetKey = 'gentle' | 'standard' | 'firm';
+
+export interface SchedulePreset {
+  key: SchedulePresetKey;
+  label: string;
+  /** One line for the person choosing: who it suits. */
+  description: string;
+  /** The name a new schedule made from it starts with. */
+  name: string;
+  rows: () => DunningRow[];
+}
+
+const CALL_FRIENDLY =
+  'Be friendly and brief. Remind the customer that the invoice is overdue and ask when it will be paid. Record any date they promise. If they say they have already paid, ask for the payment date and the UTR and note it. If they dispute the invoice or ask for bank details, note that. Never threaten or mention legal action. Offer to resend the invoice on WhatsApp.';
+
+const CALL_FIRM =
+  'Be polite but firm. The invoice is well overdue and earlier reminders have not worked. Ask for a payment date today and record it. If they say they have already paid, ask for the payment date and the UTR and note it. If they dispute the invoice or ask for bank details, note that. Never threaten or mention legal action.';
+
+const dated = (
+  channel: DunningChannel,
+  days: number,
+  patch: Partial<DunningRow> = {},
+): DunningRow => ({
+  ...newRow(channel, days),
+  skipClosedDays: true,
+  ...patch,
+});
+
+/**
+ * Starting points for a new schedule. The WhatsApp steps come without a template (each workspace has its own approved ones) and the
+ * screen fills one in when it can; a person still checks the wording and the days before switching it on.
+ */
+export const SCHEDULE_PRESETS: readonly SchedulePreset[] = [
+  {
+    key: 'gentle',
+    label: 'Gentle',
+    description:
+      'For customers you want to keep warm: a heads-up, light reminders, a call only after three weeks.',
+    name: 'Gentle reminders',
+    rows: () => [
+      dated('email', -3, { subject: 'Payment due soon: invoice {due.number}' }),
+      dated('whatsapp', 3),
+      dated('email', 10),
+      dated('call', 21, {
+        purpose: CALL_FRIENDLY,
+        maxCallsPerDay: 1,
+        minGapMinutes: 120,
+        maxAttempts: 2,
+      }),
+      dated('task', 45),
+    ],
+  },
+  {
+    key: 'standard',
+    label: 'Standard',
+    description:
+      'A heads-up, then reminders at 1 and 7 days, a call at 15 and a task for your team at 30.',
+    name: 'Standard reminders',
+    rows: () => [
+      dated('email', -3, { subject: 'Payment due soon: invoice {due.number}' }),
+      dated('whatsapp', 1),
+      dated('email', 1),
+      dated('whatsapp', 7),
+      dated('email', 7, {
+        subject: 'Second reminder: invoice {due.number} is {due.days} days overdue',
+      }),
+      dated('call', 15, {
+        purpose: CALL_FRIENDLY,
+        maxCallsPerDay: 1,
+        minGapMinutes: 120,
+        maxAttempts: 2,
+      }),
+      dated('task', 30),
+    ],
+  },
+  {
+    key: 'firm',
+    label: 'Firm',
+    description:
+      'For slow payers: reminders from day 1, a call at day 3, and an urgent task for your team at 21 days.',
+    name: 'Firm reminders',
+    rows: () => [
+      dated('whatsapp', 1),
+      dated('email', 1),
+      dated('call', 3, {
+        purpose: CALL_FIRM,
+        maxCallsPerDay: 1,
+        minGapMinutes: 120,
+        maxAttempts: 3,
+      }),
+      dated('whatsapp', 7),
+      dated('email', 10, {
+        subject: 'Final reminder: invoice {due.number} is {due.days} days overdue',
+      }),
+      dated('call', 14, {
+        purpose: CALL_FIRM,
+        maxCallsPerDay: 1,
+        minGapMinutes: 120,
+        maxAttempts: 3,
+      }),
+      dated('task', 21, { taskPriority: 'Urgent' }),
+    ],
+  },
+];
+
+/** The WhatsApp template and values to put on a preset's WhatsApp steps: the pay-link reminder if the workspace has it, else the plain one. */
+export function pickReminderTemplate(
+  templates: readonly { id: string; name: string; variables: number }[],
+): { id: string; params: string[] } | null {
+  const t =
+    templates.find((x) => x.name === 'payment_reminder_link') ??
+    templates.find((x) => x.name === 'payment_reminder');
+  if (!t) return null;
+  const values = ['contact.name', 'due.number', 'due.amount', 'due.date'];
+  return { id: t.id, params: values.slice(0, t.variables) };
 }
