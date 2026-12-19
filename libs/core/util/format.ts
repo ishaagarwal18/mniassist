@@ -2,13 +2,12 @@
 export function inr(paise: number, opts: { paise?: boolean } = {}): string {
   const rupees = opts.paise === false ? paise : paise / 100;
   const whole = Math.abs(rupees) >= 100 || Number.isInteger(rupees);
-  return (
-    '₹' +
-    rupees.toLocaleString('en-IN', {
-      minimumFractionDigits: whole ? 0 : 2,
-      maximumFractionDigits: whole ? 0 : 2,
-    })
-  );
+  // The sign goes before the symbol, "-₹42.50", not between them.
+  const shown = Math.abs(rupees).toLocaleString('en-IN', {
+    minimumFractionDigits: whole ? 0 : 2,
+    maximumFractionDigits: whole ? 0 : 2,
+  });
+  return (rupees < 0 && Number(shown.replace(/,/g, '')) !== 0 ? '-' : '') + '₹' + shown;
 }
 
 /** ₹42.6L / ₹1.42 Cr — how Indian B2B actually writes deal values. */
