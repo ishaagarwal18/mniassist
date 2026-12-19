@@ -31,3 +31,4 @@ Every business module is a library in `libs/<module>/` (feature folders `libs/<m
 - Screen text: `translate="no"` rule and SCREEN_TEXTS; Ui: keys live in API JSONs (en/hi/mr/gu).
 - Avoid shared inline styles in one file (esbuild build hang).
 - Production: Lightsail (mniassist.com); staging: staging.mniassist.com.
+- Host feature switches: a menu item that belongs to an area the host can switch off takes `area: 'Name'` (see `WorkspaceFeatures.Area` on the API); `PlanService.isSwitchedOff` hides it and `canOpenUrl` refuses its URL. A screen with no menu item goes in `AREA_OF_URL` (`libs/layout/nav-access.guard.ts`). Details in `../autoreach-api/CLAUDE.md`.
