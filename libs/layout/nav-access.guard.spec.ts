@@ -26,10 +26,17 @@ describe('navItemForUrl', () => {
     expect(navItemForUrl('/profile', items)).toBeUndefined();
   });
 
-  it('gives Payment reminders the Automations rules, so it can be opened from that page', () => {
+  it('gives Payment reminders its own menu item, with the Automations rules it is opened under', () => {
     const found = navItemForUrl('/payment-reminders');
-    expect(found?.route).toBe('/automations');
+    expect(found?.route).toBe('/payment-reminders');
+    expect(found?.label).toBe('Payment reminders');
     expect(found?.permission).toBe('AutoReach.Automations');
+    expect(found?.feature).toBe('AutomationBuilder');
+  });
+
+  it('keeps Automations and its builder on the Automations item', () => {
+    expect(navItemForUrl('/automations')?.route).toBe('/automations');
+    expect(navItemForUrl('/automations/abc')?.route).toBe('/automations');
   });
 
   it('finds the real menu items by default', () => {

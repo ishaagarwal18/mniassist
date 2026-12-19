@@ -263,6 +263,13 @@ export const NAV: readonly NavGroup[] = [
         feature: 'Payments',
         //tenantOnly: true,
       },
+      {
+        label: 'Payment reminders',
+        icon: 'automation',
+        route: '/payment-reminders',
+        permission: 'AutoReach.Automations',
+        feature: 'AutomationBuilder',
+      },
     ],
   },
   {

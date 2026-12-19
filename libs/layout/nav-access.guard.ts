@@ -118,9 +118,8 @@ export function areaForUrl(url: string): string | undefined {
   return route ? AREA_OF_URL[route] : undefined;
 }
 
-const BELONGS_TO: Readonly<Record<string, string>> = {
-  '/payment-reminders': '/automations',
-};
+/** Screens that borrow another menu item's rules; none now that Payment reminders has its own entry. */
+const BELONGS_TO: Readonly<Record<string, string>> = {};
 
 /**
  * The menu item a URL belongs to: the one whose route is the longest prefix of the path
