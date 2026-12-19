@@ -79,6 +79,8 @@ export interface PlanChangeQuoteDto {
 
 export interface PlanUsageDto {
   plan?: SubscriptionPlan;
+  /** Features and areas the host switched off for this workspace (names without the prefix), whatever its plan. */
+  disabledFeatures?: string[];
   /** The plan on Platform › Plans the workspace is on, and its name. */
   planId?: string | null;
   planName?: string | null;

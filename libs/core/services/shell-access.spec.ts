@@ -50,7 +50,7 @@ describe('app shell optional feature access', () => {
           useValue: { getMyGrants: () => of([]), getSessionHistory: () => of({ items: [] }) },
         },
         { provide: CallService, useValue: { getSoftphoneCredentials: getCredentials } },
-        { provide: PlanService, useValue: { hasFeature: () => voice } },
+        { provide: PlanService, useValue: { hasFeature: () => voice, isSwitchedOff: () => false } },
       ],
     });
   });

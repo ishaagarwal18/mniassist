@@ -136,6 +136,8 @@ export function canOpenUrl(
   account: CurrentUserService,
 ): boolean {
   const item = navItemForUrl(url);
+  // Plan and feature gates are left to the screens, but the host's off switch is not: a switched-off area cannot be opened by URL.
+  if (item && (plan.isSwitchedOff(item.area) || plan.isSwitchedOff(item.feature))) return false;
   return (
     !item ||
     canAccessNavItem({ ...item, plan: undefined, feature: undefined }, permissions, plan, account)

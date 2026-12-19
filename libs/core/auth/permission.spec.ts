@@ -36,7 +36,9 @@ function createMockPlanService(
   plan: SubscriptionPlan,
   features: string[] = [],
   edition: PlanEdition = PlanEdition.General,
+  switchedOff: string[] = [],
 ): PlanService {
+  const off = new Set(switchedOff.map((f) => f.toLowerCase()));
   const normFeatures = new Set(features.map((f) => f.toLowerCase()));
   return {
     plan: () => plan,
@@ -49,6 +51,7 @@ function createMockPlanService(
       if (!feat) return true;
       return normFeatures.has(feat.toLowerCase());
     },
+    isSwitchedOff: (name: string | undefined | null) => !!name && off.has(name.toLowerCase()),
   } as unknown as PlanService;
 }
 
@@ -250,5 +253,46 @@ describe('canAccessNavItem - editions', () => {
   it('never narrows the menu for the platform administrator', () => {
     const api = createMockPlanService(SubscriptionPlan.Starter, [], PlanEdition.WhatsAppApi);
     expect(canAccessNavItem(contacts, perms, api, createMockAccount(true, true))).toBe(true);
+  });
+});
+
+describe('canAccessNavItem - the host off switch', () => {
+  const linkedIn: NavItem = {
+    label: 'LinkedIn leads',
+    icon: 'inbox',
+    route: '/linkedin',
+    permission: 'AutoReach.Channels',
+    area: 'LinkedIn',
+    tenantOnly: true,
+  };
+  const voice: NavItem = {
+    label: 'AI agents',
+    icon: 'inbox',
+    route: '/calls/ai-agents',
+    permission: 'AutoReach.Channels',
+    feature: 'Voice',
+    tenantOnly: true,
+  };
+
+  it('hides an area the host switched off, and only that area', () => {
+    const permissions = createMockPermissions({ 'AutoReach.Channels': true });
+    const account = createMockAccount();
+    const on = createMockPlanService(SubscriptionPlan.Pro, ['Voice']);
+    const off = createMockPlanService(SubscriptionPlan.Pro, ['Voice'], PlanEdition.General, [
+      'LinkedIn',
+    ]);
+
+    expect(canAccessNavItem(linkedIn, permissions, on, account)).toBe(true);
+    expect(canAccessNavItem(linkedIn, permissions, off, account)).toBe(false);
+    expect(canAccessNavItem(voice, permissions, off, account)).toBe(true);
+  });
+
+  it('hides a plan feature the host switched off even though the plan includes it', () => {
+    const permissions = createMockPermissions({ 'AutoReach.Channels': true });
+    const off = createMockPlanService(SubscriptionPlan.Pro, ['Voice'], PlanEdition.General, [
+      'Voice',
+    ]);
+
+    expect(canAccessNavItem(voice, permissions, off, createMockAccount())).toBe(false);
   });
 });

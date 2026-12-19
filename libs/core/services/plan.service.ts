@@ -90,6 +90,9 @@ export class PlanService {
     new Set(DEFAULT_PLAN_FEATURES[SubscriptionPlan.Starter].map((f) => f.toLowerCase())),
   );
 
+  /** Names the host switched off for this workspace (lowercase); empty for the host itself. */
+  readonly switchedOff = signal<ReadonlySet<string>>(new Set());
+
   readonly loading = signal<boolean>(false);
   private requestVersion = 0;
 
@@ -118,12 +121,14 @@ export class PlanService {
     this.edition.set(PlanEdition.General);
     const all = Object.values(DEFAULT_PLAN_FEATURES).flatMap((arr) => arr);
     this.features.set(new Set(all.map((f) => f.toLowerCase())));
+    this.switchedOff.set(new Set());
   }
 
   private resetPlan(): void {
     this.plan.set(SubscriptionPlan.Starter);
     this.edition.set(PlanEdition.General);
     this.features.set(new Set());
+    this.switchedOff.set(new Set());
     this.loading.set(false);
   }
 
@@ -155,6 +160,7 @@ export class PlanService {
       this.edition.set(usage.edition ?? PlanEdition.General);
       const featureList = usage.features ?? DEFAULT_PLAN_FEATURES[resolvedPlan] ?? [];
       this.features.set(new Set(featureList.map((f) => f.toLowerCase())));
+      this.switchedOff.set(new Set((usage.disabledFeatures ?? []).map((f) => f.toLowerCase())));
     } catch {
       // Keep the existing plan if an explicitly requested refresh fails.
     } finally {
@@ -178,5 +184,11 @@ export class PlanService {
     if (!featureName) return true;
     if (this.account.isHostAdmin()) return true;
     return this.features().has(featureName.trim().toLowerCase());
+  }
+
+  /** Whether the host switched this feature or area off for the workspace. The host itself is never switched off. */
+  isSwitchedOff(name: string | undefined | null): boolean {
+    if (!name || this.account.isHostAdmin()) return false;
+    return this.switchedOff().has(name.trim().toLowerCase());
   }
 }

@@ -65,7 +65,7 @@ describe('application route permissions', () => {
           provide: PermissionService,
           useValue: { getGrantedPolicy: (policy: string) => policies.has(policy) },
         },
-        { provide: PlanService, useValue: { edition: () => 0 } },
+        { provide: PlanService, useValue: { edition: () => 0, isSwitchedOff: () => false } },
         { provide: ToastService, useValue: { warning: () => {} } },
       ],
     });

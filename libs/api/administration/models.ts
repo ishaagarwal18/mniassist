@@ -198,3 +198,41 @@ export interface HostGenerateInvoiceInput {
 export interface WorkspaceInvoiceInput {
   invoiceId: string;
 }
+
+/** One switch the host can turn off for a workspace: a plan feature or an area every plan has. */
+export interface WorkspaceFeatureSwitchDto {
+  /** The feature name without the prefix, e.g. Voice or LinkedIn. */
+  name: string;
+  displayName: string;
+  isPlanFeature: boolean;
+  /** On unless the host switched it off for this workspace. */
+  enabled: boolean;
+  includedByPlan: boolean;
+  dependsOn: string[];
+  dependents: string[];
+  byPermission: boolean;
+}
+
+export interface SetWorkspaceFeatureSwitchInput {
+  name: string;
+  enabled: boolean;
+  /** Switch dependents off together with the feature, or the features it needs on first. */
+  cascade: boolean;
+}
+
+export interface WorkspaceFeatureSwitchResultDto {
+  changed: string[];
+  features: WorkspaceFeatureSwitchDto[];
+}
+
+export interface WorkspaceFeatureUsageItemDto {
+  label: string;
+  count: number;
+}
+
+export interface WorkspaceFeatureUsageDto {
+  name: string;
+  items: WorkspaceFeatureUsageItemDto[];
+  /** Features that would have to go off with this one. */
+  dependents: string[];
+}

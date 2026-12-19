@@ -69,6 +69,7 @@ describe('ArRightSidebar', () => {
             edition: () => 0,
             hasPlan: () => true,
             hasFeature: () => true,
+            isSwitchedOff: () => false,
           },
         },
       ],
