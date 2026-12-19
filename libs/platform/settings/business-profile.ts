@@ -10,10 +10,7 @@ import { WorkspaceProfileService } from '@autoreach/api/business/workspace-profi
 import type { UpdateWorkspaceProfileInput } from '@autoreach/api/business/models';
 import { ArBanner, ArButton } from '@autoreach/ui';
 import { AccountMasterDataService } from '@autoreach/core/services/account-master-data.service';
-
-/** GST state codes, as the first two digits of a GSTIN carry them. */
-const GSTIN = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
-const PAN = /^[A-Z]{5}[0-9]{4}[A-Z]$/;
+import { isValidGstin, isValidPan } from '@autoreach/core/util/gstin';
 
 type Field = keyof UpdateWorkspaceProfileInput;
 
@@ -437,7 +434,7 @@ export class ArBusinessProfile {
     const gstin = raw.trim().toUpperCase();
     this.f.update((f) => {
       const next = { ...f, gstin };
-      if (GSTIN.test(gstin)) {
+      if (isValidGstin(gstin)) {
         const state = this.masterData.stateForCode(gstin.slice(0, 2));
         if (state && !f.state) next.state = state;
         if (!f.pan) next.pan = gstin.slice(2, 12);
@@ -448,7 +445,7 @@ export class ArBusinessProfile {
 
   protected readonly gstState = computed(() => {
     const gstin = (this.f().gstin ?? '').trim();
-    if (!GSTIN.test(gstin)) return null;
+    if (!isValidGstin(gstin)) return null;
     const code = gstin.slice(0, 2);
     const name = this.masterData.stateForCode(code);
     return name ? { code, name } : null;
@@ -460,10 +457,10 @@ export class ArBusinessProfile {
     const gstin = (f.gstin ?? '').trim();
     const pan = (f.pan ?? '').trim();
     if (!f.legalName.trim()) out.legalName = 'Enter the legal name, as registered.';
-    if (gstin && !GSTIN.test(gstin))
+    if (gstin && !isValidGstin(gstin))
       out.gstin = "That GSTIN doesn't look right: 15 characters, like 27AABCK1928F1Z8.";
-    if (pan && !PAN.test(pan)) out.pan = 'A PAN is 10 characters, like AABCK1928F.';
-    else if (pan && GSTIN.test(gstin) && gstin.slice(2, 12) !== pan)
+    if (pan && !isValidPan(pan)) out.pan = 'A PAN is 10 characters, like AABCK1928F.';
+    else if (pan && isValidGstin(gstin) && gstin.slice(2, 12) !== pan)
       out.pan = "The PAN doesn't match the one inside the GSTIN.";
     if (!f.addressLine1.trim()) out.addressLine1 = 'Enter the street address.';
     if (!f.city.trim()) out.city = 'Enter the city.';

@@ -1,4 +1,5 @@
 import type { SaveSupplierInput, SupplierDto } from '@autoreach/api/inventory/purchasing.service';
+import { isValidGstin } from '@autoreach/core/util/gstin';
 
 /** The supplier form as typed: every field text (lead time too), so nothing jumps while editing. */
 export interface SupplierForm {
@@ -55,7 +56,7 @@ export function validateSupplierForm(f: SupplierForm): Record<string, string> {
   const e: Record<string, string> = {};
   if (!f.name.trim()) e['name'] = "Enter the supplier's name.";
   const gstin = f.gstin.trim().toUpperCase();
-  if (gstin && !/^[0-3][0-9][A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(gstin))
+  if (gstin && !isValidGstin(gstin))
     e['gstin'] = 'A GSTIN has 15 characters, like 27AABCU9603R1ZM.';
   const lead = f.leadDays.trim();
   if (lead && (!/^\d{1,3}$/.test(lead) || Number(lead) > 365)) e['leadDays'] = '0 to 365 days.';
