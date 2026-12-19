@@ -10,19 +10,9 @@ import {
   CreateAmcContractDto,
 } from '@autoreach/api/field-service';
 import { ArButton, ArCard } from '@autoreach/ui';
+import { addToDate, localToday } from './amc-dates';
 import { ArSalesCustomer, SalesCustomerChoice } from '@autoreach/crm';
 import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '@autoreach/crm';
-
-/** A local date (yyyy-mm-dd) some days or years later. */
-function addToDate(iso: string, days: number, years = 0): string {
-  const d = new Date(`${iso}T00:00:00`);
-  d.setFullYear(d.getFullYear() + years);
-  d.setDate(d.getDate() + days);
-  const pad = (n: number) => String(n).padStart(2, '0');
-  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-}
-
-const localToday = () => addToDate(new Date().toLocaleDateString('en-CA'), 0);
 
 /**
  * A new AMC (annual maintenance contract), at /field-service/amc/new. The customer is an account and its contact person, or a
