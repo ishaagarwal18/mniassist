@@ -1,3 +1,5 @@
+import { isValidGstin } from '@autoreach/core/util/gstin';
+
 /** One shipping address as typed on the form. */
 export interface ShippingDraft {
   label: string;
@@ -124,19 +126,8 @@ export function handleCityChange(
   return { state: currentState, city: newCity };
 }
 
-const GSTIN = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
-
-/** The shape of an Indian GSTIN — the same rule the server applies. */
-export function isValidGstin(value: string): boolean {
-  return GSTIN.test(value.trim().toUpperCase());
-}
+export { isValidGstin, gstinStateCode } from '@autoreach/core/util/gstin';
 
 export function isValidPincode(value: string): boolean {
   return /^[1-9][0-9]{5}$/.test(value.trim());
-}
-
-/** The GST state code a GSTIN starts with, or null while it is too short to say. */
-export function gstinStateCode(value: string): string | null {
-  const code = value.trim().slice(0, 2);
-  return /^[0-9]{2}$/.test(code) ? code : null;
 }

@@ -1,5 +1,6 @@
 import { Gstr1Section } from '@autoreach/api/finance/finance-enums';
 import type { CreateGstAuditRegisterDto } from '@autoreach/api/finance/gst-compliance.models';
+import { isValidGstin } from '@autoreach/core/util/gstin';
 
 /** A register entry as typed: amounts in rupees, the date as yyyy-MM-dd. */
 export interface RegisterEntryDraft {
@@ -26,7 +27,6 @@ export const SECTIONS = [
 
 export const GST_RATES = ['0', '0.25', '3', '5', '12', '18', '28'];
 
-const GSTIN = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
 const toPaise = (rupees: string) => Math.round(Number(rupees.replace(/,/g, '') || '0') * 100);
 
 /** The tax on the entry: IGST across states, CGST and SGST split evenly within one. */
@@ -55,9 +55,9 @@ export function entryProblem(d: RegisterEntryDraft): string | null {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(d.documentDate)) return 'Pick the document date.';
   const gstin = d.gstin.trim().toUpperCase();
   const needsGstin = d.section === Gstr1Section.B2B_4A || d.section === Gstr1Section.CDNR_9B;
-  if (needsGstin && !GSTIN.test(gstin))
+  if (needsGstin && !isValidGstin(gstin))
     return "A B2B entry or credit/debit note needs the customer's 15-character GSTIN.";
-  if (gstin && !GSTIN.test(gstin))
+  if (gstin && !isValidGstin(gstin))
     return "That GSTIN isn't valid. It has 15 characters, like 27ABCDE1234F1Z5.";
   if (!d.legalName.trim()) return "Enter the customer's legal name.";
   if (!/^\d{2}$/.test(d.placeOfSupply)) return 'Choose the place of supply.';

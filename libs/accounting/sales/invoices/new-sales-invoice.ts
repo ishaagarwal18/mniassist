@@ -42,11 +42,10 @@ import {
   toInvoiceLines,
 } from './new-sales-invoice.logic';
 import { PickListStore } from '@autoreach/core/pick-lists/pick-list.store';
+import { isValidGstin } from '@autoreach/core/util/gstin';
 
 /** Today in the browser's time zone (yyyy-mm-dd); toISOString would give yesterday before 05:30 IST. */
 const localToday = () => plusDays(new Date().toLocaleDateString('en-CA'), 0);
-
-const GSTIN_PATTERN = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/;
 
 /**
  * A new sales invoice raised directly — not from an order or a challan — shown as the page at /sales/invoices/new. It is billed
@@ -139,7 +138,7 @@ export class ArNewSalesInvoice {
   protected readonly startedCount = computed(() => this.lines().filter(isStarted).length);
   protected readonly gstinInvalid = computed(() => {
     const g = this.gstin();
-    return g.length === 15 && !GSTIN_PATTERN.test(g);
+    return g.length === 15 && !isValidGstin(g);
   });
 
   constructor() {
@@ -327,7 +326,7 @@ export class ArNewSalesInvoice {
       return;
     }
     const gstin = this.gstin().trim();
-    if (gstin && !GSTIN_PATTERN.test(gstin)) {
+    if (gstin && !isValidGstin(gstin)) {
       this.error.set("That GSTIN isn't valid. It has 15 characters, like 27ABCDE1234F1Z5.");
       return;
     }
