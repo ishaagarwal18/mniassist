@@ -140,7 +140,7 @@ describe('ArContactForm (New Contact & Edit Contact Page)', () => {
     const fixture = await createFixture();
     const el = fixture.nativeElement as HTMLElement;
 
-    expect(el.textContent).toContain('WhatsApp Phone Number');
+    expect(el.textContent).toContain('WhatsApp phone number');
     expect(el.textContent).toContain('Company Account');
     expect(el.textContent).toContain('Decision Role');
 
