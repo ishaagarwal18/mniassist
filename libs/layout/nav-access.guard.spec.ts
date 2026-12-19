@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import type { NavItem } from './nav.model';
-import { navItemForUrl } from './nav-access.guard';
+import { areaForUrl, navItemForUrl } from './nav-access.guard';
 
 const item = (route: string, label = route): NavItem => ({ label, icon: 'home', route });
 
@@ -34,5 +34,21 @@ describe('navItemForUrl', () => {
 
   it('finds the real menu items by default', () => {
     expect(navItemForUrl('/inbox')?.permission).toBe('AutoReach.Inbox');
+  });
+});
+
+describe('areaForUrl', () => {
+  it('names the switchable area of a screen with no menu item', () => {
+    expect(areaForUrl('/indiamart')).toBe('LeadSources');
+    expect(areaForUrl('/indiamart/leads?x=1')).toBe('LeadSources');
+    expect(areaForUrl('/projects/tender-feed')).toBe('Tenders');
+    expect(areaForUrl('/instagram/oauth-callback')).toBe('Instagram');
+    expect(areaForUrl('/messenger/oauth-callback')).toBe('Messenger');
+  });
+
+  it('is empty for a screen that is not under an area, or only shares a prefix', () => {
+    expect(areaForUrl('/inbox')).toBeUndefined();
+    expect(areaForUrl('/projects/tender-feed-archive')).toBeUndefined();
+    expect(areaForUrl('/indiamartx')).toBeUndefined();
   });
 });

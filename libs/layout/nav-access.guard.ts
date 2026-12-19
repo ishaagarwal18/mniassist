@@ -100,6 +100,24 @@ const ACTION_PERMISSIONS: Readonly<Record<string, string>> = {
 
 // Screens that have no menu item of their own but belong to one: they follow its permission and plan rules. Without this entry a
 // screen like Payment reminders (opened from the Automations page) is refused to everyone, because a page with no menu match must declare its own access rule.
+/**
+ * Screens with no menu item of their own that belong to an area the host can switch off. A URL under one of these routes is
+ * refused when the area is off for the workspace, as for a menu item.
+ */
+const AREA_OF_URL: Readonly<Record<string, string>> = {
+  '/indiamart': 'LeadSources',
+  '/projects/tender-feed': 'Tenders',
+  '/messenger': 'Messenger',
+  '/instagram': 'Instagram',
+};
+
+/** The switchable area a URL belongs to when its screen has no menu item of its own. */
+export function areaForUrl(url: string): string | undefined {
+  const path = url.split(/[?#;]/)[0].toLowerCase();
+  const route = Object.keys(AREA_OF_URL).find((r) => path === r || path.startsWith(r + '/'));
+  return route ? AREA_OF_URL[route] : undefined;
+}
+
 const BELONGS_TO: Readonly<Record<string, string>> = {
   '/payment-reminders': '/automations',
 };
@@ -137,6 +155,7 @@ export function canOpenUrl(
 ): boolean {
   const item = navItemForUrl(url);
   // Plan and feature gates are left to the screens, but the host's off switch is not: a switched-off area cannot be opened by URL.
+  if (plan.isSwitchedOff(areaForUrl(url))) return false;
   if (item && (plan.isSwitchedOff(item.area) || plan.isSwitchedOff(item.feature))) return false;
   return (
     !item ||
