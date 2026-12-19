@@ -12,8 +12,10 @@ export function inr(paise: number, opts: { paise?: boolean } = {}): string {
 
 /** ₹42.6L / ₹1.42 Cr — how Indian B2B actually writes deal values. */
 export function inrCompact(rupees: number): string {
-  if (rupees >= 1e7) return `₹${(rupees / 1e7).toFixed(2)} Cr`;
-  if (rupees >= 1e5) return `₹${(rupees / 1e5).toFixed(1)}L`;
+  const sign = rupees < 0 ? '-' : '';
+  const abs = Math.abs(rupees);
+  if (abs >= 1e7) return `${sign}₹${(abs / 1e7).toFixed(2)} Cr`;
+  if (abs >= 1e5) return `${sign}₹${(abs / 1e5).toFixed(1)}L`;
   return inr(rupees, { paise: false });
 }
 

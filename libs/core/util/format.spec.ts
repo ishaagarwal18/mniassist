@@ -43,6 +43,11 @@ describe('inrCompact', () => {
     expect(inrCompact(10_000_000)).toBe('₹1.00 Cr');
   });
 
+  it('keeps the sign on a negative figure, in the same compact form', () => {
+    expect(inrCompact(-4_260_000)).toBe('-₹42.6L');
+    expect(inrCompact(-25_000_000)).toBe('-₹2.50 Cr');
+  });
+
   it('writes anything under a lakh in full rupees', () => {
     expect(inrCompact(99_999)).toBe('₹99,999');
     expect(inrCompact(0)).toBe('₹0');
