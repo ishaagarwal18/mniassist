@@ -94,8 +94,8 @@ const MAX_BYTES = 8 * 1024 * 1024;
             <p class="im__muted">Reading {{ fileName() }}…</p>
           }
           <p class="im__muted">
-            Each contact needs a WhatsApp-capable phone number. Numbers without a country code get
-            the default one you choose next.
+            Each contact needs a phone number or an email address. Numbers without a country code
+            get the default one you choose next.
           </p>
         }
 
@@ -134,7 +134,9 @@ const MAX_BYTES = 8 * 1024 * 1024;
               }
             </div>
             @if (!phoneMapped()) {
-              <p class="im__warn" role="alert">Choose which column holds the phone number.</p>
+              <p class="im__warn" role="alert">
+                Choose which column holds the phone number or the email address.
+              </p>
             }
 
             <div class="ar-field-row">
@@ -730,7 +732,10 @@ export class ArContactImport {
     if (id) this.schedulePoll(id);
   }
 
-  protected readonly phoneMapped = computed(() => Object.values(this.mapping()).includes('waId'));
+  protected readonly phoneMapped = computed(() => {
+    const mapped = Object.values(this.mapping());
+    return mapped.includes('waId') || mapped.includes('emailAddress');
+  });
   protected readonly importable = computed(
     () => (this.dryRun()?.willCreate ?? 0) + (this.dryRun()?.willUpdate ?? 0),
   );

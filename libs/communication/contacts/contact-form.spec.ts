@@ -167,7 +167,7 @@ describe('ArContactForm (New Contact & Edit Contact Page)', () => {
     expect(routerNavigate).toHaveBeenCalledWith(['/contacts']);
   });
 
-  it('validates WhatsApp number requirement before creating', async () => {
+  it('needs a phone number or an email address before creating', async () => {
     const fixture = await createFixture();
     const saveButton = [...fixture.nativeElement.querySelectorAll('button')].find((b) =>
       b.textContent?.includes('Create Contact'),
@@ -178,7 +178,7 @@ describe('ArContactForm (New Contact & Edit Contact Page)', () => {
 
     expect(storeCreate).not.toHaveBeenCalled();
     expect(toastWarning).toHaveBeenCalledWith(
-      expect.stringContaining('WhatsApp number is required'),
+      expect.stringContaining('phone number or an email address'),
       'Validation error',
     );
   });

@@ -153,10 +153,10 @@
 
         <div class="form-section-card__body">
           <div class="form-grid">
-            <!-- WhatsApp Phone Number (Required, Full Width) -->
+            <!-- Phone number (optional when there is an email address) -->
             <div class="form-group form-group--full">
               <label for="contact-waId" class="form-label">
-                WhatsApp Phone Number <span class="form-label__req">*</span>
+                WhatsApp phone number (or an email address below)
               </label>
               <div class="input-with-icon">
                 <span class="input-icon-prefix"><ar-icon name="phone" [size]="16" /></span>
@@ -164,7 +164,6 @@
                   id="contact-waId"
                   name="waId"
                   type="tel"
-                  required
                   autocomplete="tel"
                   class="form-control form-control--with-prefix"
                   placeholder="e.g. 919821012345"

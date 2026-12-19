@@ -247,7 +247,7 @@ export interface ContactTimelineRequestDto {
 }
 
 export interface CreateUpdateContactDto {
-  waId: string;
+  waId?: string;
   displayName?: string | null;
   companyName?: string | null;
   accountId?: string | null;
