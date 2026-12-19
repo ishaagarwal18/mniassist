@@ -101,12 +101,16 @@ describe('Custom functions', () => {
       input.value = value;
       input.dispatchEvent(new Event('input'));
     }
+    // Let the form model take every typed value before it is submitted: under load the inputs' model updates can lag the events.
+    await fixture.whenStable();
     (root.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit'));
+    await fixture.whenStable();
     fixture.detectChanges();
     expect(api.create).not.toHaveBeenCalled();
     expect(root.querySelector('[role="alert"]')?.textContent).toContain('https://');
 
     set('url', 'https://erp.example.in/cancel');
+    await fixture.whenStable();
     (root.querySelector('form') as HTMLFormElement).dispatchEvent(new Event('submit'));
     await fixture.whenStable();
     expect(api.create).toHaveBeenCalledWith(
