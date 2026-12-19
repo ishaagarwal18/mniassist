@@ -14,6 +14,8 @@ import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AccountSwitcher } from '@autoreach/core/auth/account-switch';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import { WorkspaceFeatureAdminService } from '@autoreach/api/administration/workspace-feature-admin.service';
+import type { WorkspaceFeatureSwitchDto } from '@autoreach/api/administration/models';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { HostWorkspaceService } from '@autoreach/api/administration/host-workspace.service';
@@ -439,6 +441,40 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
                 </e-column>
               </e-columns>
             </ejs-grid>
+
+            <h4 class="wm__h">Parts of the product you can switch off</h4>
+            <p class="wm__p">
+              These parts are on for every plan. Switching one off hides it and stops its work for
+              this workspace; nothing is deleted, and switching it back on restores it at once. A
+              part that others run on takes them along.
+            </p>
+            @if (areaSwitches(); as areas) {
+              @for (s of areas; track s.name) {
+                <div class="wm__switch">
+                  <div class="wm__switch-name">
+                    <span>{{ s.displayName }}</span>
+                    @if (s.dependsOn.length) {
+                      <small class="wm__hint">Runs on {{ s.dependsOn.join(', ') }}</small>
+                    }
+                  </div>
+                  <ar-chip [tone]="s.enabled ? 'good' : 'neutral'">{{
+                    s.enabled ? 'On' : 'Off'
+                  }}</ar-chip>
+                  <button
+                    ar-button
+                    variant="ghost"
+                    type="button"
+                    [disabled]="busy()"
+                    [attr.aria-label]="(s.enabled ? 'Switch off ' : 'Switch on ') + s.displayName"
+                    (click)="toggleSwitch(d, s)"
+                  >
+                    {{ s.enabled ? 'Switch off' : 'Switch on' }}
+                  </button>
+                </div>
+              }
+            } @else {
+              <p class="wm__p">Loading…</p>
+            }
           }
 
           @case ('Users') {
@@ -1071,6 +1107,21 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
+    .wm__switch {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--ar-line-200);
+    }
+    .wm__switch-name {
+      display: grid;
+      flex: 1;
+      min-width: 0;
+    }
+    .wm__hint {
+      color: var(--ar-ink-500);
+    }
     .wm__mode {
       min-width: 150px;
     }
@@ -1237,6 +1288,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
 })
 export class ArWorkspaceManageDialog {
   private readonly api = inject(HostWorkspaceService);
+  private readonly switchApi = inject(WorkspaceFeatureAdminService);
   private readonly dialogs = inject(ConfirmService);
   private readonly toasts = inject(ToastService);
   private readonly switcher = inject(AccountSwitcher);
@@ -1304,7 +1356,19 @@ export class ArWorkspaceManageDialog {
   protected readonly pwAgain = signal('');
   protected readonly pwMustChange = signal(true);
 
+  // ---- Features: the areas the host can switch off ---------------------------------
+  private readonly allSwitches = signal<WorkspaceFeatureSwitchDto[] | null>(null);
+  protected readonly areaSwitches = computed(
+    () => this.allSwitches()?.filter((s) => !s.isPlanFeature) ?? null,
+  );
+
   constructor() {
+    // The switches load the first time the Features tab is opened for this workspace.
+    effect(() => {
+      const id = this.tenantId();
+      if (this.tab() !== 'Features' || this.allSwitches() !== null) return;
+      untracked(() => void this.loadSwitches(id));
+    });
     effect(() => {
       const id = this.tenantId();
       untracked(() => void this.load(id));
@@ -1648,6 +1712,64 @@ export class ArWorkspaceManageDialog {
         ),
       `${d.name} can now go ${rupees(Math.round(rupeesValue * 100))} below zero.`,
     );
+  }
+
+  private async loadSwitches(id: string): Promise<void> {
+    try {
+      this.allSwitches.set(await firstValueFrom(this.switchApi.get(id)));
+    } catch (e) {
+      this.error.set(readApiError(e));
+    }
+  }
+
+  /** Switches an area off or on. Off: shows what the workspace holds and what goes with it, and asks first. */
+  protected async toggleSwitch(d: WorkspaceDetailDto, s: WorkspaceFeatureSwitchDto): Promise<void> {
+    this.error.set(null);
+    const turningOff = s.enabled;
+    const cascade = turningOff ? s.dependents.length > 0 : s.dependsOn.length > 0;
+    if (turningOff && !(await this.confirmSwitchOff(d, s))) return;
+    this.busy.set(true);
+    try {
+      const result = await firstValueFrom(
+        this.switchApi.setSwitch(d.id, { name: s.name, enabled: !turningOff, cascade }),
+      );
+      this.allSwitches.set(result.features);
+      this.changed.set(true);
+      // The plan table above reads the same switches.
+      this.show(await firstValueFrom(this.api.get(d.id)));
+      this.toasts.success(
+        `${s.displayName}: ${turningOff ? 'off' : 'on'}${
+          result.changed.length > 1 ? ` (with ${result.changed.length - 1} more)` : ''
+        }.`,
+      );
+    } catch (e) {
+      this.error.set(readApiError(e));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  private async confirmSwitchOff(
+    d: WorkspaceDetailDto,
+    s: WorkspaceFeatureSwitchDto,
+  ): Promise<boolean> {
+    let holds = '';
+    let goes = '';
+    try {
+      const usage = await firstValueFrom(this.switchApi.getUsage(d.id, s.name));
+      const items = usage.items.filter((i) => i.count > 0);
+      holds = items.length
+        ? ` ${d.name} has ${items.map((i) => `${i.count} ${i.label.toLowerCase()}`).join(', ')}; they are kept but hidden.`
+        : ` ${d.name} has nothing in it yet.`;
+      if (usage.dependents.length) goes = ` ${usage.dependents.join(', ')} will go off with it.`;
+    } catch {
+      holds = ' What the workspace holds could not be read; its data is kept either way.';
+    }
+    return this.dialogs.confirm({
+      title: `Switch off ${s.displayName} for ${d.name}?`,
+      message: `${s.displayName} disappears from their menu and its work stops.${holds}${goes}`,
+      confirmText: 'Switch off',
+    });
   }
 
   protected async setFeature(
