@@ -7,8 +7,8 @@ import { tipFor } from './screen-tip.logic';
 import { ScreenTipStore } from './screen-tip.store';
 
 /**
- * "New to this screen?" — shown once per screen, floating in the corner: what the screen is for,
- * the first three steps, and a way into the full help. Built from the help topics the help
+ * "New to this screen?" — shown once per screen as a one-line bar that opens out on "Show tips": what the
+ * screen is for, the first three steps, and a way into the full help. Built from the help topics the help
  * panel already shows, so there is one source of help text.
  */
 @Component({
@@ -26,7 +26,7 @@ import { ScreenTipStore } from './screen-tip.store';
         <div class="st__head">
           <ar-icon name="help" [size]="16" />
           <strong class="st__title">New to this screen?</strong>
-          <!-- Phones only: the card starts as this one line so it does not cover the screen. -->
+          <!-- The card starts as this one line so it does not cover the screen; "Show tips" opens it. -->
           <button type="button" class="st__expand" (click)="expandedId.set(t.id)">Show tips</button>
           <button type="button" class="st__close" aria-label="Close tip" (click)="dismiss(t.id)">
             <ar-icon name="close" [size]="14" />
@@ -72,7 +72,7 @@ export class ArScreenTip {
         ),
   );
 
-  /** Which tip is opened out on phones; any other tip starts as a one-line bar there (screen-tip.scss). */
+  /** Which tip is opened out; any other tip is the one-line bar (screen-tip.scss). */
   protected readonly expandedId = signal<string | null>(null);
 
   protected dismiss(id: string): void {
