@@ -104,15 +104,17 @@
         <div class="c360-actions-bar" aria-label="Customer direct communication">
           @if (c.phone) {
             @if (conversationId(); as conversation) {
-              <!-- The WhatsApp conversation on the platform (to send, use Message customer) -->
-              <a
-                class="c360-comm-link c360-comm-link--whatsapp"
-                routerLink="/inbox"
-                [queryParams]="{ conversation }"
-                title="Open this customer's WhatsApp conversation in the inbox"
-              >
-                <ar-icon name="send" [size]="14" /> Open in inbox
-              </a>
+              @if (whatsAppOn()) {
+                <!-- The WhatsApp conversation on the platform (to send, use Message customer) -->
+                <a
+                  class="c360-comm-link c360-comm-link--whatsapp"
+                  routerLink="/inbox"
+                  [queryParams]="{ conversation }"
+                  title="Open this customer's WhatsApp conversation in the inbox"
+                >
+                  <ar-icon name="send" [size]="14" /> Open in inbox
+                </a>
+              }
             }
             <a
               class="c360-comm-link"

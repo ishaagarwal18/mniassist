@@ -1,3 +1,4 @@
+import { PlanService } from '@autoreach/core/services/plan.service';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -83,6 +84,17 @@ import {
   buttonProblems,
 } from './automation-buttons';
 import { IconName } from '@autoreach/ui/icon';
+
+/** The host switch each channel-bound step needs; a step not listed works on any channel. */
+const STEP_SWITCH: Partial<Record<AutomationNodeKind, string>> = {
+  [AutomationNodeKind.SendSessionMessage]: 'WhatsApp',
+  [AutomationNodeKind.SendTemplate]: 'WhatsApp',
+  [AutomationNodeKind.WaitForReply]: 'WhatsApp',
+  [AutomationNodeKind.StartFlow]: 'WhatsApp',
+  [AutomationNodeKind.SendEmail]: 'Email',
+  [AutomationNodeKind.SendSms]: 'Sms',
+  [AutomationNodeKind.AiCall]: 'VoiceAiAgents',
+};
 
 const KIND_META: Record<
   AutomationNodeKind,
@@ -267,6 +279,7 @@ export class ArAutomationBuilder {
   private readonly webhooks = inject(OpsService).webhooks;
   private readonly route = inject(ActivatedRoute);
   private readonly sms = inject(SmsChannelService);
+  private readonly plan = inject(PlanService);
   private readonly i18n = inject(LanguageService);
   private readonly flowsApi = inject(FlowService);
   protected readonly pipelines = inject(PipelineDirectory).pipelines;
@@ -274,11 +287,20 @@ export class ArAutomationBuilder {
   protected readonly TK = AutomationTriggerKind;
   protected readonly NK = AutomationNodeKind;
   protected readonly kindMeta = KIND_META;
+
+  /**
+   * Whether a step that sends on a channel can still be added: the host's switch for that channel is on. Steps already in an
+   * automation stay as they are and are skipped (and recorded) when they run, so nothing is lost by a switch.
+   */
+  private stepOn(kind: AutomationNodeKind): boolean {
+    const name = STEP_SWITCH[kind];
+    return !name || !this.plan.isSwitchedOff(name);
+  }
   protected readonly conditionFields = CONDITION_FIELDS;
   protected readonly operators = OPERATORS;
   protected readonly units: WaitUnit[] = ['minutes', 'hours', 'days'];
   protected readonly addableKinds = Object.entries(KIND_META)
-    .filter(([, m]) => m.addable)
+    .filter(([k, m]) => m.addable && this.stepOn(Number(k) as AutomationNodeKind))
     .map(([k, m]) => ({ kind: Number(k) as AutomationNodeKind, ...m }));
 
   protected readonly templateOptions = computed(() =>
@@ -347,7 +369,7 @@ export class ArAutomationBuilder {
   private readonly canvas = viewChild(ArAutomationCanvas);
 
   protected readonly palette: PaletteItem[] = Object.entries(KIND_META)
-    .filter(([, m]) => m.addable)
+    .filter(([k, m]) => m.addable && this.stepOn(Number(k) as AutomationNodeKind))
     .map(([k, m]) => ({ kind: Number(k) as AutomationNodeKind, label: m.label, icon: m.icon }));
 
   protected readonly selectedNode = computed(

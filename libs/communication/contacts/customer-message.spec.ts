@@ -1,3 +1,4 @@
+import { PlanService } from '@autoreach/core/services/plan.service';
 import { PermissionService } from '@abp/ng.core';
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
@@ -25,6 +26,7 @@ describe('ArCustomerMessage template choices', () => {
           provide: PermissionService,
           useValue: { getGrantedPolicy: () => false, getGrantedPolicy$: () => of(false) },
         },
+        { provide: PlanService, useValue: { channelOn: () => true, isSwitchedOff: () => false } },
         { provide: ToastService, useValue: { error: () => {}, success: () => {} } },
         { provide: Router, useValue: { navigateByUrl: () => Promise.resolve(true) } },
         {

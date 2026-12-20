@@ -1,3 +1,5 @@
+import { PlanService } from '@autoreach/core/services/plan.service';
+import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
 import { ArEmailContactDialog } from './email-contact-dialog';
 import { ArContactConsent } from './contact-consent';
 import { ArContactPhoneNumbers } from './contact-phone-numbers';
@@ -94,6 +96,8 @@ export class ArCustomer360 {
 
   private readonly c360Service = inject(Customer360Service);
   private readonly contacts = inject(ContactService);
+  private readonly plan = inject(PlanService);
+  protected readonly whatsAppOn = computed(() => this.plan.channelOn(ChannelKind.WhatsApp));
   private readonly accounts = inject(CustomerAccountService);
   private readonly accountStore = inject(AccountStore);
   private readonly route = inject(ActivatedRoute);
