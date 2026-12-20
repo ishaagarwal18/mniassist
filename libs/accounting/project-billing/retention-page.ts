@@ -45,6 +45,7 @@ const CONDITION_TEXT: Record<RetentionReleaseCondition, string> = {
 };
 
 function rupees(paise: number): string {
+  if (!Number.isFinite(paise)) return '–';
   return '₹' + (paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 });
 }
 

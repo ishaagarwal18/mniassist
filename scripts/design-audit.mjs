@@ -150,7 +150,6 @@ const discovery = {
   id_token_signing_alg_values_supported: ['RS256'],
 };
 
-
 // A design audit: opens every route as a signed-in workspace user (empty stub data), takes a screenshot and measures the things a
 // screenshot cannot show: overflow, unnamed controls, unlabelled fields, small targets, heading order, images without text.
 // Run: BASE=https://localhost:4201 node scripts/design-audit.mjs   (screenshots in playwright-results/design, report in report.json)
@@ -158,25 +157,66 @@ import { writeFileSync as write } from 'node:fs';
 const shots = resolve(root, 'playwright-results', 'design');
 mkdirSync(shots, { recursive: true });
 const browser = await chromium.launch({ channel });
-const ctx = await browser.newContext({ ignoreHTTPSErrors: true, viewport: { width: 1366, height: 850 } });
+const ctx = await browser.newContext({
+  ignoreHTTPSErrors: true,
+  viewport: { width: 1366, height: 850 },
+});
 await ctx.route(origin + '/**', (route) => {
   const req = route.request();
   const url = new URL(req.url());
   if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors });
   const json = (body, status = 200) =>
-    route.fulfill({ status, headers: { ...cors, 'content-type': 'application/json' }, body: JSON.stringify(body) });
+    route.fulfill({
+      status,
+      headers: { ...cors, 'content-type': 'application/json' },
+      body: JSON.stringify(body),
+    });
   if (url.pathname.endsWith('/.well-known/openid-configuration')) return json(discovery);
   if (url.pathname.endsWith('/.well-known/jwks')) return json({ keys: [] });
   if (url.pathname.startsWith('/api/abp/application-configuration')) {
     const c = configFor(true);
     c.currentUser.tenantId = '22222222-2222-2222-2222-222222222222';
-    c.currentTenant = { id: '22222222-2222-2222-2222-222222222222', name: 'Smoke workspace', isAvailable: true };
+    c.currentTenant = {
+      id: '22222222-2222-2222-2222-222222222222',
+      name: 'Smoke workspace',
+      isAvailable: true,
+    };
     return json(c);
   }
-  if (url.pathname.startsWith('/api/abp/application-localization')) return json({ resources: {}, currentCulture: culture });
+  if (url.pathname.startsWith('/api/abp/application-localization'))
+    return json({ resources: {}, currentCulture: culture });
   if (url.pathname === '/api/auto-reach/billing/plan-usage')
-    return json({ plan: 2, planName: 'Pro', edition: 0, features: ['AutomationBuilder','Flows','DocumentLibrary','FullAnalytics','PipelineCrm','PublicApi','Connectors','Payments','Helpdesk','AiAssistant','Voice','Sms','Email','InstalledBase','SalesAndPurchasing','Finance','FieldService'], disabledFeatures: [], channelLimit: 5, seatLimit: 25, contactLimit: 100000 });
-  return req.method() === 'GET' ? json({ totalCount: 0, items: [] }) : json({ error: { message: 'stub' } }, 404);
+    return json({
+      plan: 2,
+      planName: 'Pro',
+      edition: 0,
+      features: [
+        'AutomationBuilder',
+        'Flows',
+        'DocumentLibrary',
+        'FullAnalytics',
+        'PipelineCrm',
+        'PublicApi',
+        'Connectors',
+        'Payments',
+        'Helpdesk',
+        'AiAssistant',
+        'Voice',
+        'Sms',
+        'Email',
+        'InstalledBase',
+        'SalesAndPurchasing',
+        'Finance',
+        'FieldService',
+      ],
+      disabledFeatures: [],
+      channelLimit: 5,
+      seatLimit: 25,
+      contactLimit: 100000,
+    });
+  return req.method() === 'GET'
+    ? json({ totalCount: 0, items: [] })
+    : json({ error: { message: 'stub' } }, 404);
 });
 const page = await ctx.newPage();
 const report = [];
@@ -185,7 +225,9 @@ const targets = Object.entries(modules)
   .flatMap(([m, paths]) => paths.map((p) => [m, '/' + p.replace(/^\//, '')]));
 let first = true;
 for (const [module, path] of targets) {
-  await page.goto(base + path, { waitUntil: 'domcontentloaded', timeout: 45000 }).catch(() => undefined);
+  await page
+    .goto(base + path, { waitUntil: 'domcontentloaded', timeout: 45000 })
+    .catch(() => undefined);
   await page.waitForTimeout(first ? 4000 : 1400);
   first = false;
   const audit = await page
@@ -196,27 +238,82 @@ for (const [module, path] of targets) {
         return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none';
       };
       const name = (el) =>
-        (el.getAttribute('aria-label') || el.getAttribute('title') || el.innerText || el.textContent || '').trim() ||
+        (
+          el.getAttribute('aria-label') ||
+          el.getAttribute('title') ||
+          el.innerText ||
+          el.textContent ||
+          ''
+        ).trim() ||
         el.getAttribute('aria-labelledby') ||
         (el.querySelector('img[alt]')?.getAttribute('alt') ?? '');
-      const buttons = [...document.querySelectorAll('button, [role=button], a[href]')].filter(visible);
+      const buttons = [...document.querySelectorAll('button, [role=button], a[href]')].filter(
+        visible,
+      );
       const unnamed = buttons.filter((b) => !name(b)).length;
-      const smallEls = buttons.filter((b) => { const r = b.getBoundingClientRect(); return r.width < 24 || r.height < 24; });
+      const smallEls = buttons.filter((b) => {
+        const r = b.getBoundingClientRect();
+        return r.width < 24 || r.height < 24;
+      });
       const small = smallEls.length;
-      const smallDesc = smallEls.slice(0, 6).map((b) => `${b.tagName.toLowerCase()}${typeof b.className === 'string' && b.className ? '.' + b.className.trim().split(/\s+/)[0] : ''} ${Math.round(b.getBoundingClientRect().width)}x${Math.round(b.getBoundingClientRect().height)}`);
-      const fields = [...document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea')].filter(visible);
-      const unlabelled = fields.filter((f) => !(f.getAttribute('aria-label') || f.getAttribute('aria-labelledby') || f.id && document.querySelector(`label[for="${f.id}"]`) || f.closest('label') || f.getAttribute('placeholder'))).length;
-      const imgsNoAlt = [...document.querySelectorAll('img')].filter((i) => visible(i) && !i.hasAttribute('alt')).length;
-      const hs = [...document.querySelectorAll('h1,h2,h3,h4')].filter(visible).map((h) => +h.tagName[1]);
+      const smallDesc = smallEls
+        .slice(0, 6)
+        .map(
+          (b) =>
+            `${b.tagName.toLowerCase()}${typeof b.className === 'string' && b.className ? '.' + b.className.trim().split(/\s+/)[0] : ''} ${Math.round(b.getBoundingClientRect().width)}x${Math.round(b.getBoundingClientRect().height)}`,
+        );
+      const fields = [
+        ...document.querySelectorAll(
+          'input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea',
+        ),
+      ].filter(visible);
+      const unlabelled = fields.filter(
+        (f) =>
+          !(
+            f.getAttribute('aria-label') ||
+            f.getAttribute('aria-labelledby') ||
+            (f.id && document.querySelector(`label[for="${f.id}"]`)) ||
+            f.closest('label') ||
+            f.getAttribute('placeholder')
+          ),
+      ).length;
+      const imgsNoAlt = [...document.querySelectorAll('img')].filter(
+        (i) => visible(i) && !i.hasAttribute('alt'),
+      ).length;
+      const hs = [...document.querySelectorAll('h1,h2,h3,h4')]
+        .filter(visible)
+        .map((h) => +h.tagName[1]);
       const jumps = hs.filter((l, i) => i > 0 && l - hs[i - 1] > 1).length;
       const h1s = hs.filter((l) => l === 1).length;
       const overflowX = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-      const tiny = [...document.querySelectorAll('body *')].filter((e) => e.children.length === 0 && (e.textContent || '').trim().length > 2 && visible(e) && parseFloat(getComputedStyle(e).fontSize) < 11).length;
-      return { at: location.pathname, title: document.title, textLength: (document.body.innerText || '').trim().length, h1s, jumps, unnamed, small, smallDesc, unlabelled, imgsNoAlt, overflowX, tiny, lang: document.documentElement.lang };
+      const tiny = [...document.querySelectorAll('body *')].filter(
+        (e) =>
+          e.children.length === 0 &&
+          (e.textContent || '').trim().length > 2 &&
+          visible(e) &&
+          parseFloat(getComputedStyle(e).fontSize) < 11,
+      ).length;
+      return {
+        at: location.pathname,
+        title: document.title,
+        textLength: (document.body.innerText || '').trim().length,
+        h1s,
+        jumps,
+        unnamed,
+        small,
+        smallDesc,
+        unlabelled,
+        imgsNoAlt,
+        overflowX,
+        tiny,
+        lang: document.documentElement.lang,
+      };
     })
     .catch(() => null);
   const file = path.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'root';
-  await page.screenshot({ path: resolve(shots, module + '__' + file + '.png') }).catch(() => undefined);
+  await page
+    .screenshot({ path: resolve(shots, module + '__' + file + '.png') })
+    .catch(() => undefined);
   report.push({ module, path, ...audit });
 }
 await browser.close();

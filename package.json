@@ -13,6 +13,7 @@
     "smoke:routes": "node scripts/smoke-routes.mjs",
     "smoke:slots": "node scripts/smoke-slots.mjs",
     "smoke:switches": "node scripts/smoke-switches.mjs",
+    "audit:design": "node scripts/design-audit.mjs",
     "check:routes": "node scripts/check-proxy-routes.mjs",
     "check:styles": "node scripts/check-style-tokens.mjs",
     "check:devices": "node scripts/device-check.mjs",
