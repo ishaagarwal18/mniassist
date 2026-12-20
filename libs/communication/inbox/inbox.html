@@ -553,9 +553,9 @@
                   <a role="menuitem" [routerLink]="['/contacts', thread.contactId, '360']"
                     >Open Customer 360</a
                   >
-                  <a role="menuitem" [routerLink]="['/contacts', thread.contactId, 'message']"
-                    >Send a template or email</a
-                  >
+                  <a role="menuitem" [routerLink]="['/contacts', thread.contactId, 'message']">{{
+                    whatsAppOn() ? 'Send a template or email' : 'Send an email'
+                  }}</a>
                   @if (canReorder() && !thread.channel) {
                     <button
                       type="button"
@@ -1043,22 +1043,46 @@
               <ar-icon name="alert" [size]="20" />
             </div>
             <div class="composer__locked-content">
-              <strong class="composer__locked-title">24-Hour WhatsApp Service Window Closed</strong>
-              <p class="composer__locked-text">
-                Meta requires an approved message template to reopen this conversation. Free-form
-                text and attachments are paused until the customer replies.
-              </p>
+              @if (whatsAppOn()) {
+                <strong class="composer__locked-title"
+                  >24-Hour WhatsApp Service Window Closed</strong
+                >
+                <p class="composer__locked-text">
+                  Meta requires an approved message template to reopen this conversation. Free-form
+                  text and attachments are paused until the customer replies.
+                </p>
+              } @else {
+                <strong class="composer__locked-title"
+                  >WhatsApp is switched off for this workspace</strong
+                >
+                <p class="composer__locked-text">
+                  This conversation is kept, but nothing can be sent on WhatsApp. Reach the customer
+                  by email instead.
+                </p>
+              }
             </div>
-            <button
-              ar-button
-              variant="primary"
-              icon="template"
-              class="composer__locked-cta"
-              [disabled]="!thread.contactId"
-              (click)="openTemplate(thread.contactId)"
-            >
-              Send a template
-            </button>
+            @if (whatsAppOn()) {
+              <button
+                ar-button
+                variant="primary"
+                icon="template"
+                class="composer__locked-cta"
+                [disabled]="!thread.contactId"
+                (click)="openTemplate(thread.contactId)"
+              >
+                Send a template
+              </button>
+            } @else {
+              <a
+                ar-button
+                variant="primary"
+                icon="mail"
+                class="composer__locked-cta"
+                [routerLink]="['/contacts', thread.contactId, 'message']"
+              >
+                Send an email
+              </a>
+            }
           </div>
         }
       </footer>
@@ -1378,7 +1402,7 @@
               </a>
               <a [routerLink]="['/contacts', t.contactId, 'message']" class="info-action-btn">
                 <ar-icon name="template" [size]="14" />
-                <span>Send Template</span>
+                <span>{{ whatsAppOn() ? 'Send Template' : 'Send Email' }}</span>
               </a>
               @if (canReorder() && !t.channel) {
                 <button

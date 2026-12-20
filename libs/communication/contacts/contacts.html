@@ -1076,9 +1076,13 @@
             (change)="consentFilter.set($any($event.target).value)"
           >
             <option value="">All Consent Sources</option>
-            <option value="whatsapp_optin">WhatsApp opt-in</option>
+            @if (whatsAppOn()) {
+              <option value="whatsapp_optin">WhatsApp opt-in</option>
+            }
             <option value="website">Website form</option>
-            <option value="ctwa">Click-to-WhatsApp</option>
+            @if (whatsAppOn()) {
+              <option value="ctwa">Click-to-WhatsApp</option>
+            }
             <option value="manual">Dealer agreement</option>
             <option value="qr">Exhibition QR</option>
             <option value="import">Imported (signed form)</option>

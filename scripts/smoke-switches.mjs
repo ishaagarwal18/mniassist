@@ -315,6 +315,32 @@ for (const sc of scenarios) {
       (sc.disabled.includes('Messenger') && sc.disabled.includes('Instagram')),
     `[${sc.name}] /channels/social note`,
   );
+  // The contact filters offer WhatsApp consent sources only where WhatsApp is on.
+  await visit('/contacts', 2500);
+  await page
+    .getByRole('button', { name: /filter/i })
+    .first()
+    .click({ timeout: 3000 })
+    .catch(() => undefined);
+  await page.waitForTimeout(800);
+  const consent = await page
+    .locator('#filter-consent option')
+    .allInnerTexts()
+    .catch(() => []);
+  if (consent.length > 0) {
+    expect(
+      consent.some((k) => /Click-to-WhatsApp/.test(k)) === !sc.disabled.includes('WhatsApp'),
+      `[${sc.name}] contact consent filter lists WhatsApp sources: ${JSON.stringify(consent)}`,
+    );
+    expect(
+      consent.some((k) => /Website form/.test(k)),
+      `[${sc.name}] contact consent filter always lists Website form`,
+    );
+  } else {
+    console.log(
+      `  note: [${sc.name}] the contact filters were not in the page; consent filter not checked`,
+    );
+  }
   await visit('/campaigns/new', 2500);
   const kinds = await page
     .locator('.kind-picker__option')
