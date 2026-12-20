@@ -1,6 +1,11 @@
+/** What stands where a number is missing or cannot be worked out. */
+export const NO_VALUE = '–';
+
 /** Indian digit grouping — 8,40,000 not 840,000. */
 export function inr(paise: number, opts: { paise?: boolean } = {}): string {
   const rupees = opts.paise === false ? paise : paise / 100;
+  // A missing or broken number reads as a dash, never "₹NaN".
+  if (!Number.isFinite(rupees)) return NO_VALUE;
   const whole = Math.abs(rupees) >= 100 || Number.isInteger(rupees);
   // The sign goes before the symbol, "-₹42.50", not between them.
   const shown = Math.abs(rupees).toLocaleString('en-IN', {
@@ -12,6 +17,7 @@ export function inr(paise: number, opts: { paise?: boolean } = {}): string {
 
 /** ₹42.6L / ₹1.42 Cr — how Indian B2B actually writes deal values. */
 export function inrCompact(rupees: number): string {
+  if (!Number.isFinite(rupees)) return NO_VALUE;
   const sign = rupees < 0 ? '-' : '';
   const abs = Math.abs(rupees);
   if (abs >= 1e7) return `${sign}₹${(abs / 1e7).toFixed(2)} Cr`;
@@ -20,10 +26,12 @@ export function inrCompact(rupees: number): string {
 }
 
 export function count(n: number): string {
+  if (!Number.isFinite(n)) return NO_VALUE;
   return n.toLocaleString('en-IN');
 }
 
 export function pct(part: number, whole: number, dp = 1): string {
+  if (!Number.isFinite(part) || !Number.isFinite(whole)) return NO_VALUE;
   if (!whole) return '0%';
   return `${((part / whole) * 100).toFixed(dp)}%`;
 }

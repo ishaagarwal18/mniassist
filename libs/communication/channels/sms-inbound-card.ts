@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
@@ -141,10 +142,7 @@ export class ArSmsInboundCard {
           : 'Saved. No number is set, so no SMS will come in.',
       );
     } catch (e: unknown) {
-      this.error.set(
-        (e as { error?: { error?: { message?: string } } })?.error?.error?.message ??
-          'The number could not be saved.',
-      );
+      this.error.set(readApiError(e, 'The number could not be saved.'));
     } finally {
       this.saving.set(false);
     }

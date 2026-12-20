@@ -26,7 +26,7 @@ import { ArSelect } from '@autoreach/ui/select';
 import { ChipTone } from '@autoreach/ui/chip';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
-import { readApiError } from '@autoreach/core/util/api-error';
+import { readApiError, readError } from '@autoreach/core/util/api-error';
 import { PlatformCheckoutRunner } from '@autoreach/core/services/platform-checkout';
 import {
   PlatformCheckoutService,
@@ -354,10 +354,7 @@ export class ArInvoices {
       if (run) this.recResult.set(run);
       else this.recOpen.set(false);
     } catch (e: unknown) {
-      this.recError.set(
-        (e as { error?: { error?: { message?: string } } })?.error?.error?.message ??
-          'The invoice could not be checked.',
-      );
+      this.recError.set(readApiError(e, 'The invoice could not be checked.'));
     } finally {
       this.recBusy.set(false);
     }
@@ -413,7 +410,7 @@ export class ArInvoices {
       });
       this.close();
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The invoice could not be generated.');
+      this.error.set(readError(e, 'The invoice could not be generated.'));
     } finally {
       this.saving.set(false);
     }

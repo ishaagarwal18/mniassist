@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -191,7 +192,7 @@ export class ArFlowDesigner {
       this.savedJson.set(updated.definitionJson ?? '');
       this.definitionJson.set(updated.definitionJson ?? '{}');
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not save the flow.');
+      this.error.set(readError(e, 'Could not save the flow.'));
     } finally {
       this.saving.set(false);
     }

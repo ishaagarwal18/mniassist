@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { NgTemplateOutlet } from '@angular/common';
@@ -183,7 +184,7 @@ export class ArMigrateNumber {
     try {
       this.report.set(await firstValueFrom(this.templatesApi.syncFromMetaWithReport(m.channelId)));
     } catch (e: unknown) {
-      this.reportError.set(e instanceof Error ? e.message : 'The templates could not be checked.');
+      this.reportError.set(readError(e, 'The templates could not be checked.'));
     } finally {
       this.checking.set(false);
     }
@@ -214,7 +215,7 @@ export class ArMigrateNumber {
       );
     } catch (e: unknown) {
       this.importReport.set(null);
-      this.importError.set(e instanceof Error ? e.message : 'The file could not be imported.');
+      this.importError.set(readError(e, 'The file could not be imported.'));
     } finally {
       this.importing.set(false);
     }
@@ -228,7 +229,7 @@ export class ArMigrateNumber {
     try {
       this.submitResult.set(await firstValueFrom(this.templatesApi.submitDrafts(m.channelId)));
     } catch (e: unknown) {
-      this.importError.set(e instanceof Error ? e.message : 'The drafts could not be submitted.');
+      this.importError.set(readError(e, 'The drafts could not be submitted.'));
     } finally {
       this.submitting.set(false);
     }
@@ -270,7 +271,7 @@ export class ArMigrateNumber {
       this.token.set('');
       this.tick.update((n) => n + 1);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not start the migration.');
+      this.error.set(readError(e, 'Could not start the migration.'));
     } finally {
       this.busy.set(null);
     }
@@ -283,7 +284,7 @@ export class ArMigrateNumber {
       await firstValueFrom(this.api.requestCode(m.id!, this.method()));
       this.tick.update((n) => n + 1);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not request the code.');
+      this.error.set(readError(e, 'Could not request the code.'));
     } finally {
       this.busy.set(null);
     }
@@ -317,7 +318,7 @@ export class ArMigrateNumber {
         }
       }
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The code could not be verified.');
+      this.error.set(readError(e, 'The code could not be verified.'));
     } finally {
       this.busy.set(null);
     }

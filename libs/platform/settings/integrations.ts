@@ -17,7 +17,7 @@ import { OpsService } from '@autoreach/core/services/ops.service';
 import { WebhookSubscription } from '@autoreach/core/models/ops.model';
 import { ArApiKeysCard } from './api-keys-card';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
-import { readApiError } from '@autoreach/core/util/api-error';
+import { readApiError, readError } from '@autoreach/core/util/api-error';
 import { WebhookEvent } from '@autoreach/api/integrations/webhook-event.enum';
 import {
   CrmOAuthService,
@@ -320,7 +320,7 @@ export class ArIntegrations {
       );
       window.location.href = result.authorizeUrl;
     } catch (e: unknown) {
-      this.crmError.set(e instanceof Error ? e.message : 'The connect flow could not be started.');
+      this.crmError.set(readError(e, 'The connect flow could not be started.'));
       this.oAuthStarting.set(null);
     }
   }
@@ -341,7 +341,7 @@ export class ArIntegrations {
       await firstValueFrom(this.crmSync.resync(connectionId));
       await this.loadCrm();
     } catch (e: unknown) {
-      this.crmError.set(e instanceof Error ? e.message : 'The resync could not be started.');
+      this.crmError.set(readError(e, 'The resync could not be started.'));
     } finally {
       this.resyncing.set(null);
     }
@@ -385,9 +385,7 @@ export class ArIntegrations {
       this.mappingDeal.set({ ...(mapping['deal'] ?? {}) });
       this.mappingContact.set({ ...(mapping['contact'] ?? {}) });
     } catch (e: unknown) {
-      this.mappingError.set(
-        e instanceof Error ? e.message : 'Could not load the current configuration.',
-      );
+      this.mappingError.set(readError(e, 'Could not load the current configuration.'));
     } finally {
       this.mappingLoading.set(false);
     }
@@ -461,9 +459,7 @@ export class ArIntegrations {
 
       this.closeMapping();
     } catch (e: unknown) {
-      this.mappingError.set(
-        e instanceof Error ? e.message : 'The configuration could not be saved.',
-      );
+      this.mappingError.set(readError(e, 'The configuration could not be saved.'));
     } finally {
       this.mappingSaving.set(false);
     }
@@ -652,7 +648,7 @@ export class ArIntegrations {
       }
       this.close();
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The endpoint could not be added.');
+      this.error.set(readError(e, 'The endpoint could not be added.'));
     } finally {
       this.saving.set(false);
     }

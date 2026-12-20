@@ -19,7 +19,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
-import { readApiError } from '@autoreach/core/util/api-error';
+import { readApiError, readError } from '@autoreach/core/util/api-error';
 import { TemplateService as TemplateApi } from '@autoreach/api/messaging/template.service';
 import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
 import { withoutAuthentication } from '@autoreach/communication';
@@ -314,7 +314,7 @@ export class ArCampaignBuilder {
       await this.store.setOptimiseSendTime(c.id, wanted);
     } catch (e: unknown) {
       box.checked = c.optimiseSendTime;
-      this.error.set(e instanceof Error ? e.message : 'The send-time setting could not be saved.');
+      this.error.set(readError(e, 'The send-time setting could not be saved.'));
     } finally {
       this.savingTiming.set(false);
     }
@@ -327,7 +327,7 @@ export class ArCampaignBuilder {
       await fn();
       this.setOpen(null);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The action failed.');
+      this.error.set(readError(e, 'The action failed.'));
     } finally {
       this.busy.set(false);
     }
@@ -424,7 +424,7 @@ export class ArCampaignBuilder {
         this.setOpen(null);
       }
     } catch (e: unknown) {
-      this.toasts.error(e instanceof Error ? e.message : 'Could not delete campaign');
+      this.toasts.error(readError(e, 'Could not delete campaign'));
     } finally {
       this.busy.set(false);
     }

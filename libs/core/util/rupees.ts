@@ -12,6 +12,7 @@ export function parseRupees(text: string): number | null | undefined {
 /** ₹1,850 or ₹1,850.50, Indian grouping. */
 export function rupees(paise: number): string {
   const r = paise / 100;
+  if (!Number.isFinite(r)) return '–';
   return (
     '₹' +
     r.toLocaleString('en-IN', {

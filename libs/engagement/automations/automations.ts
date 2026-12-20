@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -187,7 +188,7 @@ export class ArAutomations {
       );
       this.dialogOpen.set(false);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The automation could not be created.');
+      this.error.set(readError(e, 'The automation could not be created.'));
     } finally {
       this.saving.set(false);
     }

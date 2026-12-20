@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -172,9 +173,7 @@ export class ArLeadRotationPanel {
       this.apply(dto);
     } catch (e: unknown) {
       const err = e as { error?: { error?: { message?: string } }; message?: string };
-      this.error.set(
-        err?.error?.error?.message ?? err?.message ?? 'The rotation could not be saved.',
-      );
+      this.error.set(readApiError(err, 'The rotation could not be saved.'));
     } finally {
       this.busy.set(false);
     }

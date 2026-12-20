@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
@@ -119,7 +120,7 @@ export class ArTemplateComposer {
       );
       this.aiResult.set(result);
     } catch (e: unknown) {
-      this.aiError.set(e instanceof Error ? e.message : 'The draft could not be generated.');
+      this.aiError.set(readError(e, 'The draft could not be generated.'));
     } finally {
       this.aiBusy.set(false);
     }
@@ -301,7 +302,7 @@ export class ArTemplateComposer {
       if (this.embedded) this.embedded.finished();
       else await this.router.navigate(['/templates']);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not save the template.');
+      this.error.set(readError(e, 'Could not save the template.'));
     } finally {
       this.busy.set(false);
     }

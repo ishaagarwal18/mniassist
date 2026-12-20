@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { ChangeDetectionStrategy, Component, inject, input, output, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import {
@@ -11,7 +12,7 @@ import { parseRupees, rupees } from './reorder-logic';
 import { isPincode, isTrackingUrl, parseKg } from '@autoreach/platform';
 
 function problem(e: unknown, fallback: string): string {
-  return (e as { error?: { error?: { message?: string } } })?.error?.error?.message ?? fallback;
+  return readApiError(e, fallback);
 }
 
 /**

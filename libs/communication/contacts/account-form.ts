@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -342,7 +343,7 @@ export class ArAccountForm {
       );
       void this.router.navigate(['/contacts/accounts']);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not save the account.');
+      this.error.set(readError(e, 'Could not save the account.'));
     } finally {
       this.busy.set(false);
     }

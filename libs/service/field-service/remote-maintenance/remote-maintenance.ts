@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import {
@@ -1423,8 +1424,7 @@ export class ArRemoteMaintenance implements OnInit {
         this.updateSession(res);
         this.toasts.info('Channel switched.');
       },
-      error: (err) =>
-        this.toasts.error(err?.error?.error?.message ?? 'The channel could not be switched.'),
+      error: (err) => this.toasts.error(readApiError(err, 'The channel could not be switched.')),
     });
   }
 
@@ -1445,8 +1445,7 @@ export class ArRemoteMaintenance implements OnInit {
           this.updateSession(res);
           this.waMessageInput = '';
         },
-        error: (err) =>
-          this.toasts.error(err?.error?.error?.message ?? 'The reply could not be sent.'),
+        error: (err) => this.toasts.error(readApiError(err, 'The reply could not be sent.')),
       });
   }
 
@@ -1463,8 +1462,7 @@ export class ArRemoteMaintenance implements OnInit {
       })
       .subscribe({
         next: (res) => this.updateSession(res),
-        error: (err) =>
-          this.toasts.error(err?.error?.error?.message ?? 'The key press could not be sent.'),
+        error: (err) => this.toasts.error(readApiError(err, 'The key press could not be sent.')),
       });
   }
 
@@ -1484,8 +1482,7 @@ export class ArRemoteMaintenance implements OnInit {
         this.toasts.success('Session resolved remotely.');
         this.refreshStats();
       },
-      error: (err) =>
-        this.toasts.error(err?.error?.error?.message ?? 'The session could not be resolved.'),
+      error: (err) => this.toasts.error(readApiError(err, 'The session could not be resolved.')),
     });
   }
 
@@ -1517,8 +1514,7 @@ export class ArRemoteMaintenance implements OnInit {
           this.toasts.info('Escalated to a field visit. A field service ticket was raised.');
           this.refreshStats();
         },
-        error: (err) =>
-          this.toasts.error(err?.error?.error?.message ?? 'The session could not be escalated.'),
+        error: (err) => this.toasts.error(readApiError(err, 'The session could not be escalated.')),
       });
   }
 
@@ -1593,7 +1589,7 @@ export class ArRemoteMaintenance implements OnInit {
       },
       error: (err) => {
         this.initBusy.set(false);
-        this.initError.set(err?.error?.error?.message ?? 'The session could not be started.');
+        this.initError.set(readApiError(err, 'The session could not be started.'));
       },
     });
   }

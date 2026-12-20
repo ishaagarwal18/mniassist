@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DecimalPipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
@@ -529,9 +530,7 @@ export class ArAddSparePartsPage {
         next: () => submit(index + 1),
         error: (err) => {
           this.busy.set(false);
-          this.error.set(
-            err?.error?.error?.message ?? `Failed to record part ${l.product.partNumber}.`,
-          );
+          this.error.set(readApiError(err, `Failed to record part ${l.product.partNumber}.`));
         },
       });
     };

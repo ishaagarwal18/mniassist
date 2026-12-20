@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 
@@ -172,6 +173,6 @@ export class ArPipelineStages {
 
   private message(e: unknown): string {
     const err = e as { error?: { error?: { message?: string } }; message?: string };
-    return err?.error?.error?.message ?? err?.message ?? 'That could not be saved.';
+    return readApiError(err, 'That could not be saved.');
   }
 }

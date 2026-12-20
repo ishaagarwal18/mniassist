@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -1031,10 +1032,7 @@ export class ArField {
         this.signError.set(r.reason ?? 'The code could not be sent.');
       }
     } catch (e: unknown) {
-      this.signError.set(
-        (e as { error?: { error?: { message?: string } } })?.error?.error?.message ??
-          'The code could not be sent.',
-      );
+      this.signError.set(readApiError(e, 'The code could not be sent.'));
     } finally {
       this.busy.set(false);
     }
@@ -1055,10 +1053,7 @@ export class ArField {
       this.codeSent.set(false);
       void this.store.sync();
     } catch (e: unknown) {
-      this.signError.set(
-        (e as { error?: { error?: { message?: string } } })?.error?.error?.message ??
-          'Sign-off failed.',
-      );
+      this.signError.set(readApiError(e, 'Sign-off failed.'));
     } finally {
       this.busy.set(false);
     }

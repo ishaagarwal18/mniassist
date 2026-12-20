@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { LocalizationPipe } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
@@ -397,7 +398,7 @@ export class ArVoiceAgentBuilder implements OnInit {
       this.apply.emit({ agent: readAgentFile(await file.text()), keepTools: false });
       this.say('AutoReach::VoiceAgent.File.imported');
     } catch (e: unknown) {
-      this.say(e instanceof Error ? e.message : 'AutoReach::VoiceAgent.File.notAgent', true);
+      this.say(readError(e, 'AutoReach::VoiceAgent.File.notAgent'), true);
     }
   }
 }

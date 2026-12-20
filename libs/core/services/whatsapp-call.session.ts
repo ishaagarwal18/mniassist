@@ -1,3 +1,4 @@
+import { readApiError, readError } from '../util/api-error';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
@@ -90,7 +91,7 @@ function problem(e: unknown, fallback: string): string {
   if (e instanceof DOMException && e.name === 'NotAllowedError') {
     return 'Allow microphone access in the browser to make or take calls.';
   }
-  return (e as { error?: { error?: { message?: string } } })?.error?.error?.message ?? fallback;
+  return readApiError(e, fallback);
 }
 
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
@@ -425,9 +426,7 @@ export class WhatsAppCallSession {
       this.agentPc?.close();
       this.agentPc = null;
       this.offering.set(null);
-      this.error.set(
-        e instanceof Error ? e.message : problem(e, 'The call could not be transferred.'),
-      );
+      this.error.set(readError(e, 'The call could not be transferred.'));
     }
   }
 
@@ -468,9 +467,7 @@ export class WhatsAppCallSession {
       if (transferId)
         await firstValueFrom(this.api.cancelTransfer(transferId)).catch(() => undefined);
       this.offering.set(null);
-      this.error.set(
-        e instanceof Error ? e.message : problem(e, 'The call could not be transferred.'),
-      );
+      this.error.set(readError(e, 'The call could not be transferred.'));
     }
   }
 

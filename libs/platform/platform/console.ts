@@ -285,10 +285,7 @@ export class ArPlatformConsole {
       this.close();
       this.resource.reload();
     } catch (e: unknown) {
-      this.rateError.set(
-        (e as { error?: { error?: { message?: string } } })?.error?.error?.message ??
-          'The rate could not be saved.',
-      );
+      this.rateError.set(readApiError(e, 'The rate could not be saved.'));
     } finally {
       this.rateSaving.set(false);
     }

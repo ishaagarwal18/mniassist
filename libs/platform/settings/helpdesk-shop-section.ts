@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { firstValueFrom } from 'rxjs';
@@ -393,9 +394,7 @@ export class ArHelpdeskShopSection implements OnInit {
       await this.load();
     } catch (e: unknown) {
       // The API's own words (IntegrationConfigRules) when it refused the settings.
-      this.error.set(
-        e instanceof Error && e.message ? e.message : 'The connection could not be saved.',
-      );
+      this.error.set(readError(e, 'The connection could not be saved.'));
     } finally {
       this.busy.set(false);
     }

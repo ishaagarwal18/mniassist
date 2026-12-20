@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 
@@ -238,7 +239,7 @@ export class ArRegisterMachine {
       this.toasts.success(`“${v.description.trim()}” registered.`);
       this.back();
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The machine could not be saved.');
+      this.error.set(readError(e, 'The machine could not be saved.'));
     } finally {
       this.saving.set(false);
     }

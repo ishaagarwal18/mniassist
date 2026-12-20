@@ -16,7 +16,7 @@ import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArButton, ArChip } from '@autoreach/ui';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { HostAccessConfiguration, isHostContext } from '@autoreach/core/auth/host-access';
-import { readApiError } from '@autoreach/core/util/api-error';
+import { readApiError, readError } from '@autoreach/core/util/api-error';
 
 /** Whether an agency's acting session was ended, is still open, or ran out. */
 export function visitState(
@@ -192,7 +192,7 @@ export class ArAgency {
       await this.acting.enter(client.linkId);
       window.location.assign('/home');
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not open a client session.');
+      this.error.set(readError(e, 'Could not open a client session.'));
     } finally {
       this.busy.set(null);
     }

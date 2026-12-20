@@ -7,7 +7,7 @@ import { firstValueFrom } from 'rxjs';
 
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { inr } from '@autoreach/core/util/format';
-import { readApiError } from '@autoreach/core/util/api-error';
+import { readApiError, readError } from '@autoreach/core/util/api-error';
 import { RATING_KEYS, ratingsOf } from '@autoreach/core/util/product-ratings';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { ArTopbar } from '@autoreach/layout/topbar';
@@ -402,7 +402,7 @@ export class ArProducts {
       this.tick.update((n) => n + 1);
       this.close();
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not save the product.');
+      this.error.set(readError(e, 'Could not save the product.'));
     } finally {
       this.busy.set(false);
     }
@@ -437,7 +437,7 @@ export class ArProducts {
       this.importResult.set(result);
       this.tick.update((n) => n + 1);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The import failed.');
+      this.error.set(readError(e, 'The import failed.'));
     } finally {
       this.busy.set(false);
     }

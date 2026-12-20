@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -243,9 +244,7 @@ export class ArCreditOpeningPanel {
       this.saved.set(true);
       this.changed.emit();
     } catch (e: unknown) {
-      this.error.set(
-        e instanceof Error && e.message ? e.message : 'The opening balance could not be saved.',
-      );
+      this.error.set(readError(e, 'The opening balance could not be saved.'));
     } finally {
       this.busy.set(false);
     }

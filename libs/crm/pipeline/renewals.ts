@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -559,7 +560,7 @@ export class ArRenewals {
       this.rows.set(list.items ?? []);
       this.summary.set(summary);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not load renewals.');
+      this.error.set(readError(e, 'Could not load renewals.'));
     } finally {
       this.loading.set(false);
     }
@@ -607,7 +608,7 @@ export class ArRenewals {
       );
       await this.load();
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not refresh.');
+      this.error.set(readError(e, 'Could not refresh.'));
     } finally {
       this.busy.set(null);
     }
@@ -624,7 +625,7 @@ export class ArRenewals {
         `Draft ${updated.quotationReference} created. Review and issue it from Quotations.`,
       );
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The quote could not be drafted.');
+      this.error.set(readError(e, 'The quote could not be drafted.'));
     } finally {
       this.busy.set(null);
     }
@@ -646,7 +647,7 @@ export class ArRenewals {
 
       this.summary.set(await firstValueFrom(this.api.getSummary()));
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not mark the renewal lost.');
+      this.error.set(readError(e, 'Could not mark the renewal lost.'));
     } finally {
       this.busy.set(null);
     }
@@ -666,7 +667,7 @@ export class ArRenewals {
       this.pipelineId.set(settings.pipelineId ?? '');
       this.pipelines.set(pipelines.items ?? []);
     } catch (e: unknown) {
-      this.settingsError.set(e instanceof Error ? e.message : 'Could not load the settings.');
+      this.settingsError.set(readError(e, 'Could not load the settings.'));
     }
   }
 
@@ -691,7 +692,7 @@ export class ArRenewals {
       this.settingsOpen.set(false);
       this.notice.set('Renewal settings saved. They apply to the next quote drafted.');
     } catch (e: unknown) {
-      this.settingsError.set(e instanceof Error ? e.message : 'The settings could not be saved.');
+      this.settingsError.set(readError(e, 'The settings could not be saved.'));
     } finally {
       this.busy.set(null);
     }
