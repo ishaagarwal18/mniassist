@@ -14,6 +14,7 @@ import { ArBanner, ArCard, ArStatTile } from '@autoreach/ui';
 import { BG_KIND_TEXT, expiryTone } from './guarantees.logic';
 
 function rupees(paise: number): string {
+  if (!Number.isFinite(paise)) return '–';
   return '₹' + (paise / 100).toLocaleString('en-IN', { maximumFractionDigits: 2 });
 }
 

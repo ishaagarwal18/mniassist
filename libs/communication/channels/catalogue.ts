@@ -204,6 +204,7 @@ export class ArCatalogue {
     return STATE_LABEL[s];
   }
   protected rupees(paise: number): string {
+    if (!Number.isFinite(paise)) return '–';
     return `₹${(paise / 100).toLocaleString('en-IN')}`;
   }
 

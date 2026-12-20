@@ -37,7 +37,9 @@
 }
 
 .mt__link {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   margin-top: 8px;
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-teal-600);

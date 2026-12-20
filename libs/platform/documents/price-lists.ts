@@ -258,6 +258,7 @@ interface ItemRow {
       font-size: var(--ar-fs-lg);
     }
     .pl__addrow {
+      min-height: 24px;
       background: none;
       border: 0;
       padding: 0;

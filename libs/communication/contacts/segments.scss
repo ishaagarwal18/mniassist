@@ -91,6 +91,9 @@
 }
 
 .link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   background: none;
   border: 0;
   padding: 0;

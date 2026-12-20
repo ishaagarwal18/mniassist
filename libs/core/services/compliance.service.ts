@@ -150,14 +150,15 @@ export class ComplianceStore {
       }).pipe(
         map((r) => ({
           overview: {
-            openRequests: r.overview.openRequests,
-            breachingSla: r.overview.requestsBreachingSla,
-            dueThisWeek: r.overview.requestsDueThisWeek,
-            openBreaches: r.overview.openBreaches,
-            consentRecords: r.overview.consentRecordsHeld,
-            marketingConsent: r.overview.contactsWithMarketingConsent,
-            utilityOnly: r.overview.contactsUtilityOnly,
-            suppressed: r.overview.suppressedContacts,
+            // The API leaves out a count it has nothing for; a screen shows 0, never "undefined".
+            openRequests: r.overview.openRequests ?? 0,
+            breachingSla: r.overview.requestsBreachingSla ?? 0,
+            dueThisWeek: r.overview.requestsDueThisWeek ?? 0,
+            openBreaches: r.overview.openBreaches ?? 0,
+            consentRecords: r.overview.consentRecordsHeld ?? 0,
+            marketingConsent: r.overview.contactsWithMarketingConsent ?? 0,
+            utilityOnly: r.overview.contactsUtilityOnly ?? 0,
+            suppressed: r.overview.suppressedContacts ?? 0,
             lastRetentionRun: r.overview.lastRetentionRunUtc,
           } as Overview,
           requests: (r.requests.items ?? []).map(

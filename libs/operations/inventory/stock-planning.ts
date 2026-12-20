@@ -155,7 +155,7 @@ const STATUS: Record<Status, { label: string; tone: ChipTone }> = {
               (p.noUsageCount ?? 0) +
               ((p.noUsageCount ?? 0) === 1 ? ' part' : ' parts') +
               ' not used in ' +
-              p.lookbackDays +
+              (p.lookbackDays ?? '–') +
               ' days'
             "
           />
