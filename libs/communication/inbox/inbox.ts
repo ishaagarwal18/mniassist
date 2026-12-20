@@ -232,6 +232,8 @@ export class ArInbox {
   protected readonly callMenuOpen = signal(false);
   private readonly plan = inject(PlanService);
   /** Phone calls (the carrier line) and WhatsApp calls are two host switches; each hides its own menu entries. */
+  /** The host has WhatsApp switched on for this workspace: the template button and the closed-window notice only make sense then. */
+  protected readonly whatsAppOn = computed(() => !this.plan.isSwitchedOff('WhatsApp'));
   protected readonly phoneCallsOn = computed(() => !this.plan.isSwitchedOff('Voice'));
   protected readonly whatsAppCallsOn = computed(
     () => !this.plan.isSwitchedOff('WhatsApp') && !this.plan.isSwitchedOff('WhatsAppCalls'),
