@@ -1,4 +1,6 @@
 import type {
+  ApplyChannelProfileInput,
+  ChannelProfileDto,
   SetWorkspaceFeatureSwitchInput,
   WorkspaceFeatureSwitchDto,
   WorkspaceFeatureSwitchResultDto,
@@ -29,6 +31,25 @@ export class WorkspaceFeatureAdminService {
       {
         method: 'POST',
         url: `/api/auto-reach/workspace-feature-admin/${id}/set-switch`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  getProfiles = (config?: Partial<Rest.Config>) =>
+    this.restService.request<any, ChannelProfileDto[]>(
+      {
+        method: 'GET',
+        url: '/api/auto-reach/workspace-feature-admin/profiles',
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  applyProfile = (id: string, input: ApplyChannelProfileInput, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, WorkspaceFeatureSwitchResultDto>(
+      {
+        method: 'POST',
+        url: `/api/auto-reach/workspace-feature-admin/${id}/apply-profile`,
         body: input,
       },
       { apiName: this.apiName, ...config },

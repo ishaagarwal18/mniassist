@@ -220,9 +220,30 @@ export interface SetWorkspaceFeatureSwitchInput {
   cascade: boolean;
 }
 
+export interface WorkspaceFeatureWarningDto {
+  /** The switch turned off (short name). */
+  feature: string;
+  label: string;
+  count: number;
+}
+
 export interface WorkspaceFeatureSwitchResultDto {
   changed: string[];
   features: WorkspaceFeatureSwitchDto[];
+  /** Information only: what the workspace still holds in each switch just turned off. */
+  warnings: WorkspaceFeatureWarningDto[];
+}
+
+export interface ChannelProfileDto {
+  key: string;
+  name: string;
+  description: string;
+  turnsOn: string[];
+  turnsOff: string[];
+}
+
+export interface ApplyChannelProfileInput {
+  key: string;
 }
 
 export interface WorkspaceFeatureUsageItemDto {
