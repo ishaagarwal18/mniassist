@@ -190,6 +190,7 @@ import { ArSubNav } from './sub-nav';
       color: var(--ar-on-attention);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       padding: 3px 10px;
+      min-height: 24px;
       cursor: pointer;
     }
     .shell__banner {
@@ -217,6 +218,7 @@ import { ArSubNav } from './sub-nav';
       color: #ffffff;
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       padding: 3px 10px;
+      min-height: 24px;
       cursor: pointer;
     }
     .shell__banner--update button:hover {

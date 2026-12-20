@@ -411,6 +411,8 @@ const POLL_MS = 4000;
       color: var(--ar-ink-500);
     }
     .wc__x {
+      min-width: 24px;
+      min-height: 24px;
       border: 0;
       background: none;
       font-size: var(--ar-fs-lg);

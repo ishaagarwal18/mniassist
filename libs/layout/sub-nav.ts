@@ -178,6 +178,9 @@ import { PageContextService } from './page-context.service';
     .sn__link {
       display: inline-flex;
       align-items: center;
+      /* A tap target is at least 24px tall (WCAG 2.2). */
+      min-height: 24px;
+      min-width: 24px;
       gap: 6px;
       color: inherit;
       text-decoration: none;

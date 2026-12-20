@@ -568,6 +568,9 @@ type Tab = (typeof TABS)[number];
       color: var(--ar-ink-400);
     }
     .br__link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-primary);
       text-decoration: none;
