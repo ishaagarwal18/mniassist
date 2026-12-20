@@ -1,3 +1,5 @@
+import { PlanService } from '@autoreach/core/services/plan.service';
+import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
 import { PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
@@ -105,40 +107,46 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
             <div class="msg__group">
               <span class="ar-field__label" id="msg-via">Send via</span>
               <div class="msg__seg" role="radiogroup" aria-labelledby="msg-via">
-                <button
-                  type="button"
-                  role="radio"
-                  class="msg__seg-btn"
-                  [class.msg__seg-btn--on]="channel === 0"
-                  [attr.aria-checked]="channel === 0"
-                  [disabled]="busy()"
-                  (click)="setChannel(0)"
-                >
-                  <ar-icon name="inbox" [size]="16" /><span>WhatsApp</span>
-                </button>
+                @if (whatsAppOn) {
+                  <button
+                    type="button"
+                    role="radio"
+                    class="msg__seg-btn"
+                    [class.msg__seg-btn--on]="channel === 0"
+                    [attr.aria-checked]="channel === 0"
+                    [disabled]="busy()"
+                    (click)="setChannel(0)"
+                  >
+                    <ar-icon name="inbox" [size]="16" /><span>WhatsApp</span>
+                  </button>
+                }
                 @if (canChannels()) {
-                  <button
-                    type="button"
-                    role="radio"
-                    class="msg__seg-btn"
-                    [class.msg__seg-btn--on]="channel === 1"
-                    [attr.aria-checked]="channel === 1"
-                    [disabled]="busy()"
-                    (click)="setChannel(1)"
-                  >
-                    <ar-icon name="mail" [size]="16" /><span>Email</span>
-                  </button>
-                  <button
-                    type="button"
-                    role="radio"
-                    class="msg__seg-btn"
-                    [class.msg__seg-btn--on]="channel === 2"
-                    [attr.aria-checked]="channel === 2"
-                    [disabled]="busy()"
-                    (click)="setChannel(2)"
-                  >
-                    <ar-icon name="channel" [size]="16" /><span>SMS</span>
-                  </button>
+                  @if (emailOn) {
+                    <button
+                      type="button"
+                      role="radio"
+                      class="msg__seg-btn"
+                      [class.msg__seg-btn--on]="channel === 1"
+                      [attr.aria-checked]="channel === 1"
+                      [disabled]="busy()"
+                      (click)="setChannel(1)"
+                    >
+                      <ar-icon name="mail" [size]="16" /><span>Email</span>
+                    </button>
+                  }
+                  @if (smsOn) {
+                    <button
+                      type="button"
+                      role="radio"
+                      class="msg__seg-btn"
+                      [class.msg__seg-btn--on]="channel === 2"
+                      [attr.aria-checked]="channel === 2"
+                      [disabled]="busy()"
+                      (click)="setChannel(2)"
+                    >
+                      <ar-icon name="channel" [size]="16" /><span>SMS</span>
+                    </button>
+                  }
                 }
               </div>
             </div>
@@ -849,6 +857,11 @@ export class ArCustomerMessage {
   private readonly challanApi = inject(DeliveryChallanService);
   private readonly invoiceApi = inject(SalesInvoiceService);
   private readonly smsApi = inject(SmsChannelService);
+  private readonly plan = inject(PlanService);
+  /** Which of the three the host has switched on for this workspace. */
+  protected readonly whatsAppOn = this.plan.channelOn(ChannelKind.WhatsApp);
+  protected readonly emailOn = this.plan.channelOn(ChannelKind.Email);
+  protected readonly smsOn = this.plan.channelOn(ChannelKind.Sms);
   private readonly templateApi = inject(TemplateService);
 
   protected readonly canReply = grantedPolicy('AutoReach.Inbox.Reply', this.permissions);
@@ -890,7 +903,8 @@ export class ArCustomerMessage {
   protected readonly templates = signal<MessageTemplate[]>([]);
   protected readonly selectedTemplate = signal<MessageTemplate | null>(null);
 
-  protected channel = 0;
+  /** 0 WhatsApp, 1 Email, 2 SMS: starts on the first one that is switched on. */
+  protected channel = this.whatsAppOn ? 0 : this.emailOn ? 1 : 2;
   protected channelId = '';
   protected templateId = '';
   protected documentVariable = '';

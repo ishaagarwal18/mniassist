@@ -792,7 +792,7 @@
         variant="ghost"
         class="drawer-action-btn"
         [routerLink]="['/contacts', pc.id, 'message']"
-        title="Send WhatsApp message"
+        title="Send a message"
       >
         <ar-icon name="send" [size]="14" />
         <span>Message</span>
@@ -974,7 +974,9 @@
           </div>
           <div class="drawer-row">
             <span class="drawer-label">Channel</span>
-            <span class="drawer-val ar-mono">{{ pc.phoneE164 }} (WhatsApp)</span>
+            <span class="drawer-val ar-mono"
+              >{{ pc.phoneE164 }}{{ whatsAppOn() ? ' (WhatsApp)' : '' }}</span
+            >
           </div>
         </div>
         @if (canView360()) {

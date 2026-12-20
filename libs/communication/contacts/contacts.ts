@@ -1,3 +1,5 @@
+import { PlanService } from '@autoreach/core/services/plan.service';
+import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
 import { ContactExportService } from '@autoreach/api/contacts/contact-export.service';
 import { PermissionService } from '@abp/ng.core';
 import { DatePipe } from '@angular/common';
@@ -132,6 +134,8 @@ const EMPTY_FORM: ContactForm = {
 })
 export class ArContacts {
   private readonly toasts = inject(ToastService);
+  private readonly plan = inject(PlanService);
+  protected readonly whatsAppOn = computed(() => this.plan.channelOn(ChannelKind.WhatsApp));
   private readonly dialogs = inject(ConfirmService);
   private readonly permissions = inject(PermissionService);
   private readonly store = inject(ContactService);
