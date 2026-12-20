@@ -183,7 +183,7 @@ export function showsInMenu(
  * matrix parameters cannot change the policy lookup. Pages without a menu match
  * must declare their own access rule.
  */
-export const navAccessGuard: CanActivateFn = (route) => {
+export const navAccessGuard: CanActivateFn = async (route) => {
   const path =
     '/' +
     route.pathFromRoot
@@ -193,14 +193,23 @@ export const navAccessGuard: CanActivateFn = (route) => {
   const item = navItemForUrl(path);
   const permission = ACTION_PERMISSIONS[path];
   const permissions = inject(PermissionService);
+  const plan = inject(PlanService);
+  const account = inject(CurrentUserService);
+  const toasts = inject(ToastService);
+  const router = inject(Router);
+
+  // The host's off switches come with the plan answer. On a fresh load (a typed address, a refresh) that answer may not have
+  // arrived yet, and a switched-off screen would open for a moment: wait for it first.
+  await plan.whenLoaded();
+
   if (
     (item || permission || route.data['authenticatedOnly'] === true) &&
     checkPolicy(permission, permissions) &&
-    canOpenUrl(path, permissions, inject(PlanService), inject(CurrentUserService))
+    canOpenUrl(path, permissions, plan, account)
   ) {
     return true;
   }
 
-  inject(ToastService).warning('You do not have permission to open this page.', 'No access');
-  return inject(Router).createUrlTree(['/home']);
+  toasts.warning('You do not have permission to open this page.', 'No access');
+  return router.createUrlTree(['/home']);
 };
