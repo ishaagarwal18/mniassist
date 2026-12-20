@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  OnInit,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
+import { PlanService } from '@autoreach/core/services/plan.service';
 import { DatePipe, Location } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { convertToParamMap } from '@angular/router';
@@ -54,6 +62,15 @@ const STATE: Record<SocialChannelState, { tone: ChipTone; label: string }> = {
         </div>
       }
 
+      @if (messengerInstagramOff().messenger && messengerInstagramOff().instagram) {
+        <div class="wp__card">
+          <p class="wp__muted" role="status">
+            Messenger and Instagram are switched off for this workspace. Your accounts and
+            conversations are kept. Ask the platform team to switch them back on.
+          </p>
+        </div>
+      }
+
       @if (pages(); as p) {
         <section class="wp__card">
           <h2 class="wp__title">Pick the Facebook Page to connect</h2>
@@ -88,85 +105,91 @@ const STATE: Record<SocialChannelState, { tone: ChipTone; label: string }> = {
         </section>
       }
 
-      <section class="wp__card">
-        <div class="wp__row">
-          <h2 class="wp__title wp__grow">Facebook Messenger</h2>
-          <button
-            ar-button
-            type="button"
-            variant="primary"
-            [disabled]="busy() !== null"
-            (click)="start('messenger')"
-          >
-            {{ busy() === 'messenger' ? 'Opening Facebook…' : 'Connect a Page' }}
-          </button>
-        </div>
-        <p class="wp__muted">Sign in with the Facebook account that manages your business Page.</p>
-        <ul class="wp__list">
-          @for (c of messenger(); track c.id) {
-            <li class="wp__item">
-              <span class="wp__grow">
-                <span class="wp__name" translate="no">{{ c.pageName }}</span>
-                <span class="wp__sub">
-                  Page {{ c.pageId }}
-                  @if (c.webhookSubscribedAtUtc) {
-                    · receiving messages since {{ c.webhookSubscribedAtUtc | date: 'd MMM y' }}
-                  } @else {
-                    · not receiving messages yet
+      @if (!messengerInstagramOff().messenger) {
+        <section class="wp__card">
+          <div class="wp__row">
+            <h2 class="wp__title wp__grow">Facebook Messenger</h2>
+            <button
+              ar-button
+              type="button"
+              variant="primary"
+              [disabled]="busy() !== null"
+              (click)="start('messenger')"
+            >
+              {{ busy() === 'messenger' ? 'Opening Facebook…' : 'Connect a Page' }}
+            </button>
+          </div>
+          <p class="wp__muted">
+            Sign in with the Facebook account that manages your business Page.
+          </p>
+          <ul class="wp__list">
+            @for (c of messenger(); track c.id) {
+              <li class="wp__item">
+                <span class="wp__grow">
+                  <span class="wp__name" translate="no">{{ c.pageName }}</span>
+                  <span class="wp__sub">
+                    Page {{ c.pageId }}
+                    @if (c.webhookSubscribedAtUtc) {
+                      · receiving messages since {{ c.webhookSubscribedAtUtc | date: 'd MMM y' }}
+                    } @else {
+                      · not receiving messages yet
+                    }
+                  </span>
+                  @if (c.restrictionReason) {
+                    <span class="wp__error">{{ c.restrictionReason }}</span>
                   }
                 </span>
-                @if (c.restrictionReason) {
-                  <span class="wp__error">{{ c.restrictionReason }}</span>
-                }
-              </span>
-              <ar-chip [tone]="state(c.state).tone" [dot]="true">{{
-                state(c.state).label
-              }}</ar-chip>
-            </li>
-          } @empty {
-            <li class="wp__empty">No Page connected yet.</li>
-          }
-        </ul>
-      </section>
+                <ar-chip [tone]="state(c.state).tone" [dot]="true">{{
+                  state(c.state).label
+                }}</ar-chip>
+              </li>
+            } @empty {
+              <li class="wp__empty">No Page connected yet.</li>
+            }
+          </ul>
+        </section>
+      }
 
-      <section class="wp__card">
-        <div class="wp__row">
-          <h2 class="wp__title wp__grow">Instagram</h2>
-          <button
-            ar-button
-            type="button"
-            variant="primary"
-            [disabled]="busy() !== null"
-            (click)="start('instagram')"
-          >
-            {{ busy() === 'instagram' ? 'Opening Instagram…' : 'Connect an account' }}
-          </button>
-        </div>
-        <p class="wp__muted">
-          Needs an Instagram professional (business or creator) account. Sign-in lasts 60 days and
-          is renewed automatically.
-        </p>
-        <ul class="wp__list">
-          @for (c of instagram(); track c.id) {
-            <li class="wp__item">
-              <span class="wp__grow">
-                <span class="wp__name" translate="no">&#64;{{ c.username }}</span>
-                <span class="wp__sub"
-                  >Sign-in valid until {{ c.tokenExpiresAtUtc | date: 'd MMM y' }}</span
-                >
-                @if (c.restrictionReason) {
-                  <span class="wp__error">{{ c.restrictionReason }}</span>
-                }
-              </span>
-              <ar-chip [tone]="state(c.state).tone" [dot]="true">{{
-                state(c.state).label
-              }}</ar-chip>
-            </li>
-          } @empty {
-            <li class="wp__empty">No Instagram account connected yet.</li>
-          }
-        </ul>
-      </section>
+      @if (!messengerInstagramOff().instagram) {
+        <section class="wp__card">
+          <div class="wp__row">
+            <h2 class="wp__title wp__grow">Instagram</h2>
+            <button
+              ar-button
+              type="button"
+              variant="primary"
+              [disabled]="busy() !== null"
+              (click)="start('instagram')"
+            >
+              {{ busy() === 'instagram' ? 'Opening Instagram…' : 'Connect an account' }}
+            </button>
+          </div>
+          <p class="wp__muted">
+            Needs an Instagram professional (business or creator) account. Sign-in lasts 60 days and
+            is renewed automatically.
+          </p>
+          <ul class="wp__list">
+            @for (c of instagram(); track c.id) {
+              <li class="wp__item">
+                <span class="wp__grow">
+                  <span class="wp__name" translate="no">&#64;{{ c.username }}</span>
+                  <span class="wp__sub"
+                    >Sign-in valid until {{ c.tokenExpiresAtUtc | date: 'd MMM y' }}</span
+                  >
+                  @if (c.restrictionReason) {
+                    <span class="wp__error">{{ c.restrictionReason }}</span>
+                  }
+                </span>
+                <ar-chip [tone]="state(c.state).tone" [dot]="true">{{
+                  state(c.state).label
+                }}</ar-chip>
+              </li>
+            } @empty {
+              <li class="wp__empty">No Instagram account connected yet.</li>
+            }
+          </ul>
+        </section>
+      }
 
       <p class="wp__muted">
         Conversations from these channels open in the <a routerLink="/inbox">inbox</a>.
@@ -178,6 +201,13 @@ export class ArSocialChannels implements OnInit {
   private readonly messengerApi = inject(MessengerChannelService);
   private readonly instagramApi = inject(InstagramChannelService);
   private readonly toasts = inject(ToastService);
+  private readonly plan = inject(PlanService);
+
+  /** Which of the two the host switched off for this workspace. */
+  protected readonly messengerInstagramOff = computed(() => ({
+    messenger: this.plan.isSwitchedOff('Messenger'),
+    instagram: this.plan.isSwitchedOff('Instagram'),
+  }));
   private readonly route = inject(ActivatedRoute);
   private readonly location = inject(Location);
 

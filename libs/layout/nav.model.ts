@@ -442,8 +442,8 @@ export const NAV: readonly NavGroup[] = [
         icon: 'whatsapp-calls',
         route: '/calls/whatsapp',
         permission: 'AutoReach.Inbox',
-        feature: 'Voice',
         //tenantOnly: true,
+        area: 'WhatsAppCalls',
       },
       {
         label: 'AI voice agents',
@@ -587,6 +587,7 @@ export const NAV: readonly NavGroup[] = [
         menu: 'settings',
         permission: 'AutoReach.Channels',
         //tenantOnly: true,
+        area: 'WhatsApp',
       },
     ],
   },
@@ -808,6 +809,7 @@ export const NAV: readonly NavGroup[] = [
         permission: 'AutoReach.Analytics',
         feature: 'ClickToWhatsAppAttribution',
         //tenantOnly: true,
+        area: 'WhatsApp',
       },
       {
         label: 'Business reports',
@@ -867,6 +869,7 @@ export const NAV: readonly NavGroup[] = [
         route: '/channels/sms',
         menu: 'settings',
         permission: 'AutoReach.Channels',
+        feature: 'Sms',
       },
       {
         label: 'Display name & PIN',
@@ -875,6 +878,7 @@ export const NAV: readonly NavGroup[] = [
         menu: 'settings',
         permission: 'AutoReach.Channels',
         //tenantOnly: true,
+        area: 'WhatsApp',
       },
       {
         label: 'Migrate a number',
@@ -883,6 +887,7 @@ export const NAV: readonly NavGroup[] = [
         menu: 'settings',
         permission: 'AutoReach.Channels.Onboard',
         //tenantOnly: true,
+        area: 'WhatsApp',
       },
       {
         label: 'Telecom & numbers',

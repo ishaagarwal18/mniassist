@@ -1,3 +1,4 @@
+import { PlanService } from '@autoreach/core/services/plan.service';
 import { Component, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { PermissionService } from '@abp/ng.core';
@@ -96,6 +97,7 @@ describe('Channels: a number kept on the WhatsApp Business app', () => {
           useValue: { channels, loading: signal(false), error: signal(null), reload },
         },
         { provide: ChannelApi, useValue: { retryCoexistenceSync: retry } },
+        { provide: PlanService, useValue: { isSwitchedOff: () => false, channelOn: () => true } },
         { provide: ToastService, useValue: toasts },
         {
           provide: PermissionService,

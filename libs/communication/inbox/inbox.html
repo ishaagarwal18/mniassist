@@ -436,7 +436,7 @@
           <ar-conversation-label-picker [conversationId]="thread.id" />
           <span class="thread__bar-spacer"></span>
 
-          @if (thread.contactId || !thread.channel) {
+          @if ((thread.contactId || !thread.channel) && (phoneCallsOn() || whatsAppCallsOn())) {
             <span class="thread__snooze">
               <button
                 ar-button
@@ -451,6 +451,7 @@
               @if (callMenuOpen()) {
                 <span class="thread__snooze-menu" role="menu" aria-label="Call">
                   @if (
+                    phoneCallsOn() &&
                     thread.contactId &&
                     (!thread.channel || thread.channel === 'Email' || thread.sms)
                   ) {
@@ -463,7 +464,7 @@
                       <small>From your browser or by ringing your phone first</small>
                     </button>
                   }
-                  @if (!thread.channel) {
+                  @if (!thread.channel && whatsAppCallsOn()) {
                     <button
                       type="button"
                       role="menuitem"

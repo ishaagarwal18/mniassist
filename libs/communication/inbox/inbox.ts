@@ -1,3 +1,4 @@
+import { PlanService } from '@autoreach/core/services/plan.service';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { VoiceChannelService } from '@autoreach/api/voice/voice-channel.service';
 import type { ChipTone } from '@autoreach/ui/chip';
@@ -229,6 +230,12 @@ export class ArInbox {
 
   /** The header's two grouped menus: every way to call, and the less-used actions. */
   protected readonly callMenuOpen = signal(false);
+  private readonly plan = inject(PlanService);
+  /** Phone calls (the carrier line) and WhatsApp calls are two host switches; each hides its own menu entries. */
+  protected readonly phoneCallsOn = computed(() => !this.plan.isSwitchedOff('Voice'));
+  protected readonly whatsAppCallsOn = computed(
+    () => !this.plan.isSwitchedOff('WhatsApp') && !this.plan.isSwitchedOff('WhatsAppCalls'),
+  );
   protected readonly moreOpen = signal(false);
 
   protected closeMenus(): void {

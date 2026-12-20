@@ -13,6 +13,15 @@
   flex-direction: column;
   gap: 12px;
 }
+.ch__off {
+  margin: 0;
+  padding: 12px 14px;
+  border: 1px solid var(--ar-line-200);
+  border-radius: var(--ar-radius-card);
+  background: var(--ar-white);
+  color: var(--ar-ink-600);
+  font: 400 var(--ar-fs-sm) var(--ar-font-sans);
+}
 .ch__empty {
   color: var(--ar-ink-400);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
