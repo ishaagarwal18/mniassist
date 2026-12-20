@@ -64,6 +64,34 @@
   color: var(--ar-ink-500);
 }
 
+.es__checks {
+  list-style: none;
+  margin: 12px 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.es__check {
+  display: grid;
+  gap: 2px;
+}
+.es__badge {
+  display: inline-block;
+  width: fit-content;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
+  background: var(--ar-line-200);
+}
+.es__badge[data-status='0'] {
+  background: var(--ar-green-100, #d8f3dc);
+}
+.es__badge[data-status='1'] {
+  background: var(--ar-amber-100, #fdf0c7);
+}
+.es__badge[data-status='2'] {
+  background: var(--ar-red-100, #fbd5d5);
+}
 .es__test {
   display: flex;
   gap: 10px;
