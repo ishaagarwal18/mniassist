@@ -86,7 +86,9 @@ describe('errorFor', () => {
     expect(errorFor(new HttpErrorResponse({ status: 403 })).content).toContain(
       'Ask your workspace administrator',
     );
-    expect(errorFor(new HttpErrorResponse({ status: 500 })).title).toBe('Server problem');
+    expect(errorFor(new HttpErrorResponse({ status: 500 })).title).toBe(
+      'Something went wrong on our side',
+    );
   });
 });
 

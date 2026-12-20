@@ -1,4 +1,9 @@
-import { isRawHttpText, plainServerMessage, statusExplanation } from '../http/plain-errors';
+import {
+  isRawHttpText,
+  isRuntimeFault,
+  plainServerMessage,
+  statusExplanation,
+} from '../http/plain-errors';
 
 /**
  * Pulls a human message out of whatever an ABP endpoint threw — the
@@ -6,7 +11,10 @@ import { isRawHttpText, plainServerMessage, statusExplanation } from '../http/pl
  * `validationErrors` list — in plain words. Framework stock sentences and raw
  * "Http failure response …" text are replaced by an explanation of what to do.
  */
-export function readApiError(e: unknown, fallback = 'That didn’t work. Try again.'): string {
+export function readApiError(
+  e: unknown,
+  fallback = 'We couldn’t finish that. Try again. If it keeps happening, contact support.',
+): string {
   const err = e as {
     status?: number;
     error?: {
@@ -30,6 +38,8 @@ export function readApiError(e: unknown, fallback = 'That didn’t work. Try aga
   if (typeof err?.status === 'number' && (err.status === 0 || err.status >= 400)) {
     return statusExplanation(err.status).content;
   }
-  if (err?.message && !isRawHttpText(err.message)) return plainServerMessage(err.message);
+  if (err?.message && !isRawHttpText(err.message) && !isRuntimeFault(err.message)) {
+    return plainServerMessage(err.message);
+  }
   return fallback;
 }

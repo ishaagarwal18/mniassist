@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 
+import { SERVER_FAULT_LOAD_HINT, statusExplanation } from '@autoreach/core/http/plain-errors';
 import { ArIcon } from './icon';
 
 /** The parts of an Angular `resource()` this component reads. */
@@ -62,9 +63,7 @@ export function stateOf(
         <div class="st st--error" role="alert">
           <ar-icon name="alert" [size]="20" />
           <p class="st__title">{{ errorTitle() || 'Couldn’t load ' + (what() || 'this') + '.' }}</p>
-          <p class="st__hint">
-            Check your connection, then try again. Nothing you saved has been lost.
-          </p>
+          <p class="st__hint">{{ errorHint() }}</p>
           <button type="button" class="st__retry" (click)="doRetry()">Try again</button>
         </div>
       }
@@ -175,6 +174,16 @@ export class ArState {
   protected readonly kind = computed(() =>
     stateOf(this.for(), this.loading(), this.error(), this.empty()),
   );
+
+  /** Says what is likely wrong when the failure carries a status; otherwise the usual connection advice. */
+  protected readonly errorHint = computed(() => {
+    const status = (this.for()?.error() as { status?: number } | null | undefined)?.status;
+    if (typeof status === 'number' && status >= 500) return SERVER_FAULT_LOAD_HINT;
+    if (status === 401 || status === 403 || status === 404 || status === 429) {
+      return statusExplanation(status).content;
+    }
+    return 'Check your connection, then try again. Nothing you saved has been lost.';
+  });
 
   protected doRetry(): void {
     this.for()?.reload();

@@ -43,6 +43,25 @@ export function isRawHttpText(message: string): boolean {
   return /^Http failure (response|during parsing)/i.test(message.trim());
 }
 
+/** Said for any failure on our side: what happened, what to try, and what to tell us if it keeps happening. */
+export const SERVER_FAULT_TITLE = 'Something went wrong on our side';
+export const SERVER_FAULT_TEXT =
+  'We couldn’t finish that. Try again in a minute. If it keeps happening, tell your administrator or contact support and mention the time it happened.';
+
+/** Shown under a section that failed to load: the reassurance matters more than the cause. */
+export const SERVER_FAULT_LOAD_HINT =
+  'Something went wrong on our side. Try again in a minute. Anything you saved is safe.';
+
+/**
+ * A browser or framework exception ("Cannot read properties of undefined", "x.map is not a function"). It says nothing a person
+ * can act on, so it is never shown: the caller's own wording is used instead.
+ */
+export function isRuntimeFault(message: string): boolean {
+  return /Cannot read propert|is not a function|is not iterable|is not defined|Cannot access .* before initialization|Unexpected token|\bTypeError\b|\bReferenceError\b|\bSyntaxError\b|\bRangeError\b/i.test(
+    message,
+  );
+}
+
 /** What to tell someone when the server gave no message of its own, by HTTP status. */
 export function statusExplanation(status: number): { title: string; content: string } {
   if (status === 0) {
@@ -97,11 +116,7 @@ export function statusExplanation(status: number): { title: string; content: str
       };
   }
   if (status >= 500) {
-    return {
-      title: 'Server problem',
-      content:
-        'Something on our side failed. Your work was not saved. Try again in a minute. If it keeps happening, tell your administrator or our support team.',
-    };
+    return { title: SERVER_FAULT_TITLE, content: SERVER_FAULT_TEXT };
   }
   return {
     title: 'Couldn’t complete that',
