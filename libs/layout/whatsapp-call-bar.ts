@@ -1,3 +1,4 @@
+import { PlanService } from '@autoreach/core/services/plan.service';
 import { PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
@@ -451,7 +452,15 @@ export class ArWhatsAppCallBar {
     this.picking.set(false);
     void this.session.transfer(agent);
   }
-  private readonly canUse = grantedPolicy('AutoReach.Inbox', inject(PermissionService));
+  private readonly plan = inject(PlanService);
+  private readonly allowed = grantedPolicy('AutoReach.Inbox', inject(PermissionService));
+  /** Takes calls here: the person may, and the host has WhatsApp and WhatsApp calls switched on for the workspace. */
+  private readonly canUse = computed(
+    () =>
+      this.allowed() &&
+      !this.plan.isSwitchedOff('WhatsApp') &&
+      !this.plan.isSwitchedOff('WhatsAppCalls'),
+  );
   private readonly realtime = inject(InboxRealtimeService);
   protected readonly alert = inject(CallAlert);
   /** The agent has answered the setup card in this browser (turned alerts on or dismissed it), or alerts were already allowed. */
