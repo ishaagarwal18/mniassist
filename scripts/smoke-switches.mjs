@@ -296,6 +296,13 @@ for (const sc of scenarios) {
   }
 
   // What the screens say.
+  // The call bar offers alerts only where WhatsApp calls are on.
+  const home = await visit('/home', 3500);
+  const callsOn = !sc.disabled.includes('WhatsApp') && !sc.disabled.includes('WhatsAppCalls');
+  expect(
+    /call alerts|ringtone for WhatsApp calls/i.test(home.text) === callsOn,
+    `[${sc.name}] WhatsApp call-alert card shown only when calls are on`,
+  );
   const channels = await visit('/channels');
   expect(
     /WhatsApp is switched off for this workspace/.test(channels.text) ===
