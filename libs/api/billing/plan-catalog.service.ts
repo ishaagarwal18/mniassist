@@ -26,6 +26,8 @@ export interface PlanDefinitionDto {
   highlights: string[];
   isPublic: boolean;
   sortOrder: number;
+  /** Marketing emails a workspace on the plan may send a day; null is the platform default (20,000). */
+  emailDailyCeiling?: number | null;
   isArchived: boolean;
   /** Who the plan is made for; `General` for the original ladder. */
   edition: PlanEdition;
@@ -43,6 +45,7 @@ export interface SavePlanDefinitionInput {
   includedAgentSeats: number;
   channelLimit: number;
   contactLimit: number;
+  emailDailyCeiling?: number | null;
   features: PlanFeature[];
   highlights: string[];
   isPublic: boolean;

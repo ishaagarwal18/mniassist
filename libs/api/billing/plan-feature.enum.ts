@@ -30,6 +30,7 @@ export enum PlanFeature {
   AssetTwinPortal = 27,
   Telemetry = 28,
   InstalledBase = 29,
+  WhatsAppCalls = 30,
 }
 
 export const planFeatureOptions = mapEnumToOptions(PlanFeature);

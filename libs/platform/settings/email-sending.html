@@ -1,7 +1,7 @@
 <ar-topbar
   title="Email sending"
   subtitle="Sender identity and delivery route"
-  help="Marketing email goes out from the sender you set here, either through MNI Assist's shared relay or through your own SMTP server. Every marketing email carries a one-click unsubscribe link automatically."
+  help="Campaigns go out from your own mailbox, through your own SMTP server. MNI Assist's shared sender only sends you updates, for example when a campaign stops. Every marketing email carries a one-click unsubscribe link automatically."
 />
 
 <div class="es ar-scroll">
@@ -12,6 +12,12 @@
       <ar-banner tone="warn">
         No sender address is set up yet, so email campaigns cannot send. Enter the address your
         emails should come from below.
+      </ar-banner>
+    }
+    @if (!c.usesCustomSmtp) {
+      <ar-banner tone="warn">
+        Your campaigns cannot send yet. Connect your own mailbox under Delivery: the shared sender
+        only brings you updates and never sends your campaigns.
       </ar-banner>
     }
     @if (c.unsubscribeProblem; as problem) {
@@ -86,10 +92,10 @@
           (change)="route.set('shared')"
         />
         <span>
-          <strong>MNI Assist shared relay</strong>
+          <strong>MNI Assist shared sender (updates only)</strong>
           <span class="es__hint"
-            >Nothing to set up. Mail shares a sending reputation with other workspaces, and replies
-            come to your reply-to address.</span
+            >Sends you updates, such as a campaign that has stopped. It cannot send your campaigns:
+            connect your own mailbox for that.</span
           >
         </span>
       </label>
@@ -101,7 +107,7 @@
           (change)="route.set('own')"
         />
         <span>
-          <strong>My own SMTP server</strong>
+          <strong>My own mailbox (needed for campaigns)</strong>
           <span class="es__hint"
             >Mail leaves under your own domain and your own SPF/DKIM signature, so deliverability
             and bounces are yours to manage. Use the server your email provider gives you (Google

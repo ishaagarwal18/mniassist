@@ -12,10 +12,14 @@ import {
 import { CurrentUserService } from './current-user.service';
 
 /** Features unlocked by subscription tiers according to Table 13.4 & SubscriptionPlanCatalog */
+/** Switches whose plan must also include them (lower-case names). */
+const PLAN_BOUND: ReadonlySet<string> = new Set(['whatsappcalls']);
+
 export const DEFAULT_PLAN_FEATURES: Record<SubscriptionPlan, readonly string[]> = {
   [SubscriptionPlan.Starter]: [],
   [SubscriptionPlan.Growth]: [
     'AutomationBuilder',
+    'WhatsAppCalls',
     'Flows',
     'DocumentLibrary',
     'FullAnalytics',
@@ -24,6 +28,7 @@ export const DEFAULT_PLAN_FEATURES: Record<SubscriptionPlan, readonly string[]> 
   ],
   [SubscriptionPlan.Pro]: [
     'AutomationBuilder',
+    'WhatsAppCalls',
     'Flows',
     'DocumentLibrary',
     'FullAnalytics',
@@ -49,6 +54,7 @@ export const DEFAULT_PLAN_FEATURES: Record<SubscriptionPlan, readonly string[]> 
   ],
   [SubscriptionPlan.Enterprise]: [
     'AutomationBuilder',
+    'WhatsAppCalls',
     'Flows',
     'DocumentLibrary',
     'FullAnalytics',
@@ -219,6 +225,9 @@ export class PlanService {
   /** Whether the host switched this feature or area off for the workspace. The host itself is never switched off. */
   isSwitchedOff(name: string | undefined | null): boolean {
     if (!name || this.account.isHostAdmin()) return false;
-    return this.switchedOff().has(name.trim().toLowerCase());
+    const key = name.trim().toLowerCase();
+    // WhatsApp calls are a plan feature (Growth and above) as well as a host switch: a plan without it reads as switched off.
+    if (PLAN_BOUND.has(key) && this.loaded() && !this.hasFeature(name)) return true;
+    return this.switchedOff().has(key);
   }
 }

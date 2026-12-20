@@ -8,6 +8,7 @@ export enum PreflightCheck {
   WalletBalance = 5,
   AudienceEngagement = 6,
   MessageBudget = 7,
+  ReplyInbox = 8,
 }
 
 export const preflightCheckOptions = mapEnumToOptions(PreflightCheck);
