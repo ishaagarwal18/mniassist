@@ -406,6 +406,67 @@
     </section>
 
     <section class="panel">
+      <h2 class="panel__title">Is your email ready to send at volume?</h2>
+      <p class="es__hint">
+        Checks the sender domain’s SPF, DMARC and DKIM records, the unsubscribe link, and how many
+        addresses are held back by bounces or complaints. It only reports; nothing is blocked.
+      </p>
+      <button ar-button type="button" [disabled]="checking()" (click)="checkReadiness()">
+        {{ checking() ? 'Checking…' : readiness() ? 'Check again' : 'Check now' }}
+      </button>
+      @if (readiness(); as r) {
+        <ul class="es__checks">
+          @for (k of r.checks; track k.key) {
+            <li class="es__check">
+              <strong>{{ k.title }}</strong>
+              <span class="es__badge" [attr.data-status]="k.status">{{
+                statusLabel(k.status)
+              }}</span>
+              <span class="es__hint">{{ k.detail }}</span>
+            </li>
+          }
+        </ul>
+        <p class="es__hint">
+          {{
+            r.ready
+              ? 'Nothing needs fixing before you send.'
+              : 'Fix the items marked “Fix” before you send a campaign.'
+          }}
+        </p>
+      }
+
+      <h3 class="panel__title">Seed-list test</h3>
+      <p class="es__hint">
+        Send the test email to up to five of your own mailboxes at different providers (Gmail,
+        Outlook, Yahoo, your own domain) and see whether each lands in the inbox, not in spam.
+      </p>
+      <div class="es__test">
+        <input
+          class="ar-field__input"
+          type="text"
+          aria-label="Seed list addresses"
+          placeholder="you@gmail.com, you@outlook.com"
+          [value]="seedTo()"
+          (input)="seedTo.set($any($event.target).value)"
+        />
+        <button
+          ar-button
+          type="button"
+          [disabled]="seeding() || seedAddresses().length === 0 || !senderReady()"
+          (click)="sendSeedTest()"
+        >
+          {{ seeding() ? 'Sending…' : 'Send to ' + seedAddresses().length + ' address(es)' }}
+        </button>
+      </div>
+      @for (s of seedResults(); track s.toAddress) {
+        <p class="es__hint">
+          {{ s.toAddress }}:
+          {{ s.accepted ? 'accepted by the mail server' : (s.error ?? 'not sent') }}
+        </p>
+      }
+    </section>
+
+    <section class="panel">
       <h2 class="panel__title">Send a test email</h2>
       <div class="es__test">
         <input

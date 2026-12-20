@@ -6,6 +6,12 @@ import {
   EmailChannelService,
   EmailSyncResultDto,
 } from '@autoreach/api/email/email-channel.service';
+import {
+  EmailCheckStatus,
+  EmailReadinessDto,
+  EmailReadinessService,
+  EmailSeedResultDto,
+} from '@autoreach/api/email/email-readiness.service';
 import { EmailOAuthProvider, EmailOAuthService } from '@autoreach/api/email/email-oauth.service';
 import { ArBanner, ArButton, ArPasswordField, ArState } from '@autoreach/ui';
 import { ArSelect } from '@autoreach/ui/select';
@@ -29,6 +35,54 @@ export class ArEmailSending {
   private readonly dialogs = inject(ConfirmService);
   private readonly api = inject(EmailChannelService);
   private readonly oauth = inject(EmailOAuthService);
+  private readonly readinessApi = inject(EmailReadinessService);
+
+  // Readiness: the sender domain's records, the unsubscribe link, bounces, and a seed-list test.
+  protected readonly readiness = signal<EmailReadinessDto | null>(null);
+  protected readonly checking = signal(false);
+  protected readonly seedTo = signal('');
+  protected readonly seeding = signal(false);
+  protected readonly seedResults = signal<EmailSeedResultDto[]>([]);
+  protected readonly Status = EmailCheckStatus;
+
+  /** The seed list as typed: addresses split on commas, spaces or new lines, at most five. */
+  protected readonly seedAddresses = computed(() =>
+    this.seedTo()
+      .split(/[\s,;]+/)
+      .map((a) => a.trim())
+      .filter((a) => /^\S+@\S+\.\S+$/.test(a))
+      .slice(0, 5),
+  );
+
+  protected statusLabel(s: EmailCheckStatus): string {
+    return ['OK', 'Check', 'Fix', 'Not known'][s] ?? '';
+  }
+
+  protected async checkReadiness(): Promise<void> {
+    if (this.checking()) return;
+    this.begin(this.checking);
+    try {
+      this.readiness.set(await firstValueFrom(this.readinessApi.get()));
+    } catch (e) {
+      this.error.set(this.message(e, 'The readiness check could not be run.'));
+    } finally {
+      this.checking.set(false);
+    }
+  }
+
+  protected async sendSeedTest(): Promise<void> {
+    if (this.seeding() || this.seedAddresses().length === 0 || !this.senderReady()) return;
+    this.begin(this.seeding);
+    try {
+      this.seedResults.set(
+        await firstValueFrom(this.readinessApi.sendSeedTest(this.seedAddresses())),
+      );
+    } catch (e) {
+      this.error.set(this.message(e, 'The test emails could not be sent.'));
+    } finally {
+      this.seeding.set(false);
+    }
+  }
 
   protected readonly OAuth = EmailOAuthProvider;
   protected readonly connectingOAuth = signal<EmailOAuthProvider | null>(null);
