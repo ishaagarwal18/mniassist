@@ -304,9 +304,13 @@ export class ArContactDialog {
   protected async saveContact(): Promise<void> {
     const f = this.form();
     const waId = f.waId.replace(/[^\d]/g, '');
-    if (waId.length < 10) {
+    if (!waId && !f.email.trim()) {
+      this.toasts.warning('Enter a phone number or an email address.', 'Contact');
+      return;
+    }
+    if (waId && waId.length < 10) {
       this.toasts.warning(
-        'Enter the WhatsApp number in international format, e.g. 919821012345.',
+        'Enter the phone number in international format, e.g. 919821012345.',
         'Contact',
       );
       return;
@@ -320,7 +324,7 @@ export class ArContactDialog {
       const editId = this.contactId();
       const account = this.formAccount();
       const payload: CreateUpdateContactDto = {
-        waId,
+        waId: waId || undefined,
         displayName: f.displayName.trim() || undefined,
         companyName: account ? account.name : f.companyName.trim() || undefined,
         accountId: account?.id ?? (f.accountId || null),

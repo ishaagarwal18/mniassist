@@ -36,10 +36,11 @@ export function cleanWhatsAppNumber(raw: string): string {
 
 export function validateContactDraft(draft: ContactDraft): string | null {
   const wa = cleanWhatsAppNumber(draft.waId);
-  if (!wa) {
-    return 'WhatsApp number is required.';
+  // A contact is known by a phone number or by an email address; one of the two is needed.
+  if (!wa && !draft.email?.trim()) {
+    return 'Enter a phone number or an email address.';
   }
-  if (wa.length < 10) {
+  if (wa && wa.length < 10) {
     return 'Enter the WhatsApp number in international format, e.g. 919821012345 (at least 10 digits).';
   }
   if (wa.length > 15) {
@@ -95,7 +96,7 @@ export function buildContactPayload(
   };
 
   return {
-    waId,
+    waId: waId || undefined,
     displayName: draft.displayName.trim() || undefined,
     companyName: draft.companyName.trim() || undefined,
     accountId: draft.accountId || null,

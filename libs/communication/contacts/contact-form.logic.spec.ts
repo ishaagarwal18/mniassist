@@ -23,9 +23,14 @@ describe('contact-form.logic', () => {
   });
 
   describe('validateContactDraft', () => {
-    it('fails when WhatsApp number is missing or empty', () => {
+    it('fails when there is neither a phone number nor an email address', () => {
       const draft: ContactDraft = { ...BLANK_CONTACT_DRAFT, waId: '' };
-      expect(validateContactDraft(draft)).toContain('WhatsApp number is required');
+      expect(validateContactDraft(draft)).toContain('phone number or an email address');
+    });
+
+    it('accepts an email address alone', () => {
+      const draft: ContactDraft = { ...BLANK_CONTACT_DRAFT, waId: '', email: 'buyer@plant.test' };
+      expect(validateContactDraft(draft)).toBeNull();
     });
 
     it('fails when WhatsApp number is less than 10 digits', () => {
