@@ -1,4 +1,9 @@
 import {
+  isRawHttpText,
+  isRuntimeFault,
+  statusExplanation,
+} from '@autoreach/core/http/plain-errors';
+import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
@@ -884,11 +889,27 @@ export class ArLogin {
   }
 
   private readError(e: unknown): string {
-    const err = e as { error?: { error_description?: string; error?: string }; message?: string };
+    const err = e as {
+      status?: number;
+      error?: { error_description?: string; error?: string };
+      message?: string;
+    };
+    // An OAuth code such as "invalid_grant" and the browser's own "Http failure response…" line mean nothing to a person.
+    const code =
+      typeof err?.error?.error === 'string' && err.error.error.includes(' ') ? err.error.error : '';
+    const own =
+      err?.message && !isRawHttpText(err.message) && !isRuntimeFault(err.message)
+        ? err.message
+        : '';
+    const network =
+      err?.status === 0 || (err?.status ?? 0) >= 500
+        ? statusExplanation(err?.status ?? 0).content
+        : '';
     return (
       err?.error?.error_description ||
-      err?.error?.error ||
-      err?.message ||
+      code ||
+      own ||
+      network ||
       'Wrong sign-in details or password.'
     );
   }

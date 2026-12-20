@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -415,7 +416,7 @@ export class ArNewAmcContractPage {
       },
       error: (err) => {
         this.busy.set(false);
-        this.error.set(err?.error?.error?.message ?? 'The contract could not be created.');
+        this.error.set(readApiError(err, 'The contract could not be created.'));
       },
     });
   }

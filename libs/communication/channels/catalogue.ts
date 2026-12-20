@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -259,7 +260,7 @@ export class ArCatalogue {
       this.picked.set(new Set());
       this.tick.update((n) => n + 1);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The products could not be added.');
+      this.error.set(readError(e, 'The products could not be added.'));
     } finally {
       this.adding.set(false);
     }
@@ -324,7 +325,7 @@ export class ArCatalogue {
       this.tick.update((n) => n + 1);
       this.close();
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The product could not be saved.');
+      this.error.set(readError(e, 'The product could not be saved.'));
     } finally {
       this.saving.set(false);
     }
@@ -344,7 +345,7 @@ export class ArCatalogue {
       await firstValueFrom(this.api.delete(p.id));
       this.tick.update((n) => n + 1);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The product could not be removed.');
+      this.error.set(readError(e, 'The product could not be removed.'));
     }
   }
 
@@ -361,7 +362,7 @@ export class ArCatalogue {
       );
       this.tick.update((n) => n + 1);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The sync could not be completed.');
+      this.error.set(readError(e, 'The sync could not be completed.'));
     } finally {
       this.syncing.set(false);
     }

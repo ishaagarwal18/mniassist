@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -247,7 +248,7 @@ export class ArScheduledReports {
       this.close();
       this.tick.update((n) => n + 1);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not save the report.');
+      this.error.set(readError(e, 'Could not save the report.'));
     } finally {
       this.busy.set(false);
     }

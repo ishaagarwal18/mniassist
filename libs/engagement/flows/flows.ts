@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { ArFlowDataExchangePanel } from './flow-data-exchange-panel';
 import { ArFlowResponses } from './flow-responses';
 import { PermissionService } from '@abp/ng.core';
@@ -117,7 +118,7 @@ export class ArFlows {
       await this.store.createFlow(this.newName(), this.newChannel());
       this.dialogOpen.set(false);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The flow could not be created.');
+      this.error.set(readError(e, 'The flow could not be created.'));
     } finally {
       this.saving.set(false);
     }
@@ -146,7 +147,7 @@ export class ArFlows {
     try {
       await this.store.publishFlow(f.id);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Meta rejected the flow.');
+      this.error.set(readError(e, 'Meta rejected the flow.'));
     } finally {
       this.busy.set(null);
     }

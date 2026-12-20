@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { AmcContractService } from '@autoreach/api/field-service/amc-contract.service';
 import type { AmcContractDto } from '@autoreach/api/field-service/field-service.models';
 import { AmcStatus } from '@autoreach/api/manufacturing/manufacturing-enums';
@@ -396,7 +397,7 @@ export class ArNewFieldTicketPage {
       },
       error: (err) => {
         this.busy.set(false);
-        this.error.set(err?.error?.error?.message ?? 'The ticket could not be raised.');
+        this.error.set(readApiError(err, 'The ticket could not be raised.'));
       },
     });
   }

@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -116,8 +117,7 @@ export class ArSendReorderLink {
       this.result.set(await firstValueFrom(this.api.sendLink(contactId)));
     } catch (e: unknown) {
       this.error.set(
-        (e as { error?: { error?: { message?: string } } })?.error?.error?.message ??
-          "The link couldn't be made. Check the portal is switched on.",
+        readApiError(e, "The link couldn't be made. Check the portal is switched on."),
       );
     } finally {
       this.busy.set(false);

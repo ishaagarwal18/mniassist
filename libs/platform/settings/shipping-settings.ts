@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { ArTopbar } from '@autoreach/layout/topbar';
@@ -9,7 +10,7 @@ import { ArSelect } from '@autoreach/ui/select';
 import { isPincode } from './shipping-logic';
 
 function problem(e: unknown, fallback: string): string {
-  return (e as { error?: { error?: { message?: string } } })?.error?.error?.message ?? fallback;
+  return readApiError(e, fallback);
 }
 
 /** Settings → Shipping: Shiprocket's API user (optional), the pickup PIN code, and how customers are told. */

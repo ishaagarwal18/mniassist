@@ -43,3 +43,15 @@ export function readApiError(
   }
   return fallback;
 }
+
+/**
+ * The words for whatever a `catch` caught. An error our own code threw on purpose (a store saying "That name is taken.") keeps its
+ * sentence; a browser exception ("Cannot read properties of undefined") never reaches the screen, and a failed request is explained
+ * by the server's message or its status. `fallback` is the screen's own wording for when nothing better is known.
+ */
+export function readError(e: unknown, fallback?: string): string {
+  if (e instanceof Error && e.message && !isRuntimeFault(e.message) && !isRawHttpText(e.message)) {
+    return plainServerMessage(e.message);
+  }
+  return readApiError(e, fallback);
+}

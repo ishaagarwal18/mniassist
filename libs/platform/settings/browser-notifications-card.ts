@@ -2,7 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 
 import { BrowserNotifications } from '@autoreach/core/services/browser-notifications.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
-import { readApiError } from '@autoreach/core/util/api-error';
+import { readApiError, readError } from '@autoreach/core/util/api-error';
 import { WebPushScope } from '@autoreach/api/notifications/web-push-scope.enum';
 import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
 import { ArAlertTemplateStatus } from '../notifications/alert-template-status';
@@ -170,7 +170,7 @@ export class ArBrowserNotificationsCard {
     try {
       await work();
     } catch (e) {
-      this.toasts.error(e instanceof Error && !('error' in e) ? e.message : readApiError(e));
+      this.toasts.error(readError(e));
     } finally {
       this.busy.set(false);
     }

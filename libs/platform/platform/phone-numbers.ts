@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { RestService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
@@ -340,9 +341,7 @@ export class ArPhoneNumbers implements OnInit {
     try {
       await work();
     } catch (e: unknown) {
-      this.error.set(
-        (e as { error?: { error?: { message?: string } } })?.error?.error?.message ?? fallback,
-      );
+      this.error.set(readApiError(e, fallback));
     } finally {
       this.busy.set(false);
     }

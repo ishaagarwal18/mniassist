@@ -726,7 +726,7 @@ ${text}`
   }
 
   private problem(e: unknown, fallback: string): string {
-    return (e as { error?: { error?: { message?: string } } })?.error?.error?.message ?? fallback;
+    return readApiError(e, fallback);
   }
 
   protected useSuggestion(text: string): void {
@@ -830,10 +830,7 @@ ${text}`
       this.smsValues.set({});
       this.inbox.reload();
     } catch (e: unknown) {
-      this.smsError.set(
-        (e as { error?: { error?: { message?: string } } })?.error?.error?.message ??
-          'The SMS could not be sent.',
-      );
+      this.smsError.set(readApiError(e, 'The SMS could not be sent.'));
     } finally {
       this.sending.set(false);
     }
@@ -882,10 +879,7 @@ ${text}`
       this.paymentOpen.set(false);
       this.inbox.reload();
     } catch (e: unknown) {
-      this.payError.set(
-        (e as { error?: { error?: { message?: string } } })?.error?.error?.message ??
-          'The payment link could not be sent.',
-      );
+      this.payError.set(readApiError(e, 'The payment link could not be sent.'));
     } finally {
       this.sending.set(false);
     }

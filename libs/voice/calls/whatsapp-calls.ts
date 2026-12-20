@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { ArLiveAiTranscript } from './live-ai-transcript';
 import { LocalizationPipe, PermissionService } from '@abp/ng.core';
 import {
@@ -647,10 +648,7 @@ export class ArWhatsAppCalls {
       this.rows.set(skip ? [...this.rows(), ...(page.items ?? [])] : (page.items ?? []));
       this.total.set(page.totalCount ?? 0);
     } catch (e: unknown) {
-      this.error.set(
-        (e as { error?: { error?: { message?: string } } })?.error?.error?.message ??
-          'Could not load calls.',
-      );
+      this.error.set(readApiError(e, 'Could not load calls.'));
     } finally {
       this.loading.set(false);
     }
@@ -718,10 +716,7 @@ export class ArWhatsAppCalls {
       if (old) URL.revokeObjectURL(old);
       this.noticeUrl.set(URL.createObjectURL(file));
     } catch (e: unknown) {
-      this.noticeError.set(
-        (e as { error?: { error?: { message?: string } } })?.error?.error?.message ??
-          'The clip could not be uploaded.',
-      );
+      this.noticeError.set(readApiError(e, 'The clip could not be uploaded.'));
     } finally {
       this.saving.set(false);
     }

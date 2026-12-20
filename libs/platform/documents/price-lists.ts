@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { PermissionService } from '@abp/ng.core';
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
@@ -438,7 +439,7 @@ export class ArPriceLists {
       this.tick.update((n) => n + 1);
       this.close();
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not save the price list.');
+      this.error.set(readError(e, 'Could not save the price list.'));
     } finally {
       this.busy.set(false);
     }

@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -584,6 +585,6 @@ export class ArForecast {
 
   private message(e: unknown): string {
     const err = e as { error?: { error?: { message?: string } }; message?: string };
-    return err?.error?.error?.message ?? err?.message ?? 'That could not be saved.';
+    return readApiError(err, 'That could not be saved.');
   }
 }

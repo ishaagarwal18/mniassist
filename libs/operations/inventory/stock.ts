@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
@@ -1729,5 +1730,5 @@ export class ArStock {
 }
 
 function problem(e: unknown, fallback: string): string {
-  return (e as { error?: { error?: { message?: string } } })?.error?.error?.message ?? fallback;
+  return readApiError(e, fallback);
 }

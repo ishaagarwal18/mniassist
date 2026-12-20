@@ -1,5 +1,5 @@
 import { HttpErrorResponse } from '@angular/common/http';
-import { readApiError } from '../util/api-error';
+import { readApiError, readError } from '../util/api-error';
 import { errorFor } from './api-feedback';
 import {
   isRawHttpText,
@@ -108,5 +108,33 @@ describe('the server fault wording', () => {
     expect(content).toContain('Try again in a minute');
     expect(content).toContain('mention the time it happened');
     expect(content).not.toContain('not saved');
+  });
+});
+
+describe('readError', () => {
+  it('keeps a sentence our own code threw on purpose', () => {
+    expect(readError(new Error('That name is already taken.'), 'Could not save.')).toBe(
+      'That name is already taken.',
+    );
+  });
+
+  it('never shows a browser exception', () => {
+    expect(
+      readError(
+        new TypeError("Cannot read properties of undefined (reading 'id')"),
+        'Could not save.',
+      ),
+    ).toBe('Could not save.');
+  });
+
+  it('explains a failed request with the server message, or its status', () => {
+    const withMessage = new HttpErrorResponse({
+      status: 400,
+      error: { error: { message: 'Enter a valid GSTIN.' } },
+    });
+    expect(readError(withMessage, 'Could not save.')).toBe('Enter a valid GSTIN.');
+    expect(readError(new HttpErrorResponse({ status: 0 }), 'Could not save.')).toContain(
+      'internet connection',
+    );
   });
 });

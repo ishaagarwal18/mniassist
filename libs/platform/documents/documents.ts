@@ -18,7 +18,7 @@ import { ArSelect } from '@autoreach/ui/select';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '@autoreach/ui/grid';
 import { ToastService } from '@autoreach/core/ui/toast.service';
-import { readApiError } from '@autoreach/core/util/api-error';
+import { readApiError, readError } from '@autoreach/core/util/api-error';
 import type { DocumentDeliveryDto } from '@autoreach/api/library/models';
 import { initialSearch } from '@autoreach/core/util/customer-scope';
 
@@ -241,7 +241,7 @@ export class ArDocuments {
       this.resource.reload();
       this.close();
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The action failed.');
+      this.error.set(readError(e, 'The action failed.'));
     } finally {
       this.uploading.set(false);
     }

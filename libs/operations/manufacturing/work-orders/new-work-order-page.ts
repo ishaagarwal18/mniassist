@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -500,8 +501,7 @@ export class ArNewWorkOrderPage implements OnInit {
       error: (err) => {
         this.isBusy.set(false);
         this.formError.set(
-          err?.error?.error?.message ??
-            'The work order could not be created on the production server.',
+          readApiError(err, 'The work order could not be created on the production server.'),
         );
       },
     });

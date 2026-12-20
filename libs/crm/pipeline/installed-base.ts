@@ -22,7 +22,7 @@ import { ToastService } from '@autoreach/core/ui/toast.service';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '@autoreach/ui/grid';
 import { firstValueFrom } from 'rxjs';
-import { readApiError } from '@autoreach/core/util/api-error';
+import { readApiError, readError } from '@autoreach/core/util/api-error';
 import { MachineQrService } from '@autoreach/api/support/machine-qr.service';
 import { savePdf } from './machine/machine-qr.logic';
 import { InstalledAssetService } from '@autoreach/api/pipeline/installed-asset.service';
@@ -165,10 +165,7 @@ export class ArInstalledBase {
       const result = await this.store.importAmc(this.csv(), dryRun);
       this.importResult.set(result);
     } catch (e: unknown) {
-      this.importError.set(
-        (e as { error?: { error?: { message?: string } } })?.error?.error?.message ??
-          'The file could not be imported.',
-      );
+      this.importError.set(readApiError(e, 'The file could not be imported.'));
     } finally {
       this.importing.set(false);
     }
@@ -291,7 +288,7 @@ export class ArInstalledBase {
       }
       this.dialogOpen.set(false);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The machine could not be saved.');
+      this.error.set(readError(e, 'The machine could not be saved.'));
     } finally {
       this.saving.set(false);
     }

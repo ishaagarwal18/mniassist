@@ -41,7 +41,7 @@ import { ContactService as ContactApi } from '@autoreach/api/contacts/contact.se
 import { CustomerAccountService } from '@autoreach/api/contacts/customer-account.service';
 import { ContactService } from '@autoreach/core/services/contact.service';
 import { ArContactDialog } from './contact-dialog';
-import { readApiError } from '@autoreach/core/util/api-error';
+import { readApiError, readError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArAvatar, ArButton, ArDialog, ArIcon } from '@autoreach/ui';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
@@ -467,7 +467,7 @@ export class ArAccounts implements OnDestroy {
       });
       this.editorOpen.set(false);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not save the account.');
+      this.error.set(readError(e, 'Could not save the account.'));
     } finally {
       this.busy.set(false);
     }

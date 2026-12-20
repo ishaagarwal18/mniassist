@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 
@@ -128,7 +129,7 @@ export class ArChatWidgets {
       }
       this.editorOpen.set(false);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not save this entry point.');
+      this.error.set(readError(e, 'Could not save this entry point.'));
     } finally {
       this.busy.set(false);
     }

@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
@@ -284,7 +285,7 @@ export class ArNewAccountPage {
       },
       error: (err) => {
         this.busy.set(false);
-        this.error.set(err?.error?.error?.message ?? 'Could not create the ledger account.');
+        this.error.set(readApiError(err, 'Could not create the ledger account.'));
       },
     });
   }

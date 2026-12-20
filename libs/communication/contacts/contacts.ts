@@ -41,7 +41,7 @@ import { persistedToggle } from '@autoreach/core/util/persisted-toggle';
 import { firstValueFrom } from 'rxjs';
 import { Router, RouterLink } from '@angular/router';
 import { ToastService } from '@autoreach/core/ui/toast.service';
-import { readApiError } from '@autoreach/core/util/api-error';
+import { readApiError, readError } from '@autoreach/core/util/api-error';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ArState } from '@autoreach/ui/state';
 
@@ -683,7 +683,7 @@ export class ArContacts {
       await this.store.delete(c.id);
       this.toasts.info(`Contact “${c.name}” removed.`, 'Contacts');
     } catch (e: unknown) {
-      this.toasts.error(e instanceof Error ? e.message : 'Could not delete contact.', 'Contacts');
+      this.toasts.error(readError(e, 'Could not delete contact.'), 'Contacts');
     }
   }
 

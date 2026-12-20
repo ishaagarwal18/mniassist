@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { firstValueFrom } from 'rxjs';
 import { PermissionService } from '@abp/ng.core';
 import {
@@ -483,10 +484,7 @@ export class ArVoiceIvr {
     try {
       await work();
     } catch (e: unknown) {
-      this.numberNote.set(
-        (e as { error?: { error?: { message?: string } } })?.error?.error?.message ??
-          'The number could not be saved.',
-      );
+      this.numberNote.set(readApiError(e, 'The number could not be saved.'));
     } finally {
       this.busy.set(false);
     }
@@ -569,10 +567,7 @@ export class ArVoiceIvr {
       this.trunkForm.set(null);
       await this.loadTrunks();
     } catch (e: unknown) {
-      this.trunkNote.set(
-        (e as { error?: { error?: { message?: string } } })?.error?.error?.message ??
-          'The trunk could not be saved.',
-      );
+      this.trunkNote.set(readApiError(e, 'The trunk could not be saved.'));
     } finally {
       this.busy.set(false);
     }

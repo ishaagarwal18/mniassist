@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 
@@ -226,7 +227,7 @@ export class ArDuplicates {
       await this.store.merge(input);
       this.close();
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not merge these contacts.');
+      this.error.set(readError(e, 'Could not merge these contacts.'));
     } finally {
       this.busy.set(false);
     }
@@ -251,7 +252,7 @@ export class ArDuplicates {
     } catch (e: unknown) {
       if (run === this.previewRun) {
         this.preview.set(null);
-        this.error.set(e instanceof Error ? e.message : 'Could not preview this merge.');
+        this.error.set(readError(e, 'Could not preview this merge.'));
       }
     } finally {
       if (run === this.previewRun) this.previewing.set(false);

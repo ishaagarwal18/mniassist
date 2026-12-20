@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { PlanService } from '@autoreach/core/services/plan.service';
 import { NgTemplateOutlet } from '@angular/common';
 import {
@@ -1209,7 +1210,7 @@ export class ArAutomationBuilder {
       });
       this.saved.set(true);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The automation could not be saved.');
+      this.error.set(readError(e, 'The automation could not be saved.'));
     } finally {
       this.saving.set(false);
     }

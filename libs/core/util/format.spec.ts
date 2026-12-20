@@ -96,3 +96,13 @@ describe('initials and withPlus', () => {
     expect(withPlus(null)).toBe('');
   });
 });
+
+describe('a missing or broken number', () => {
+  it('reads as a dash, never NaN or undefined', () => {
+    expect(inr(Number.NaN)).toBe('–');
+    expect(inr(undefined as unknown as number)).toBe('–');
+    expect(inrCompact(Number.NaN)).toBe('–');
+    expect(count(undefined as unknown as number)).toBe('–');
+    expect(pct(Number.NaN, 10)).toBe('–');
+  });
+});

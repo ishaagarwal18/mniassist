@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -390,6 +391,6 @@ export class ArAiAssistant {
 
   private messageOf(e: unknown, fallback: string): string {
     const body = (e as { error?: { error?: { message?: string }; message?: string } })?.error;
-    return body?.error?.message ?? body?.message ?? (e instanceof Error ? e.message : fallback);
+    return body?.error?.message ?? body?.message ?? readError(e, fallback);
   }
 }

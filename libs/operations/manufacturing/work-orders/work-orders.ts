@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { PermissionService } from '@abp/ng.core';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
@@ -1367,8 +1368,7 @@ export class WorkOrdersComponent {
 
   private fail(err: unknown, fallback: string): void {
     this.busy.set(false);
-    const message =
-      (err as { error?: { error?: { message?: string } } })?.error?.error?.message ?? fallback;
+    const message = readApiError(err, fallback);
     this.toasts.error(message);
   }
 

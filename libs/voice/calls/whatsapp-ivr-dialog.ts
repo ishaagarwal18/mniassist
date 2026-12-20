@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { PromptAudioError, toPromptWav } from './prompt-audio';
@@ -761,6 +762,6 @@ export class ArWhatsAppIvrDialog {
 
   private message(e: unknown, fallback: string): string {
     const err = e as { error?: { error?: { message?: string } } };
-    return err?.error?.error?.message ?? fallback;
+    return readApiError(err, fallback);
   }
 }

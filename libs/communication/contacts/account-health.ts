@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -752,10 +753,7 @@ export class ArAccountHealth {
       this.rows.set(rows);
       this.forecast.set(forecast);
     } catch (e: unknown) {
-      this.error.set(
-        (e as { error?: { error?: { message?: string } } })?.error?.error?.message ??
-          'Could not load account health.',
-      );
+      this.error.set(readApiError(e, 'Could not load account health.'));
     } finally {
       this.loading.set(false);
     }
@@ -807,7 +805,7 @@ export class ArAccountHealth {
   }
 
   private problem(e: unknown, fallback: string): string {
-    return (e as { error?: { error?: { message?: string } } })?.error?.error?.message ?? fallback;
+    return readApiError(e, fallback);
   }
 
   protected async recompute(): Promise<void> {

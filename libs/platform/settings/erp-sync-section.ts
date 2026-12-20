@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
@@ -550,7 +551,7 @@ export class ArErpSyncSection {
         },
       });
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'Could not load the connection.');
+      this.error.set(readError(e, 'Could not load the connection.'));
     }
   }
 
@@ -594,7 +595,7 @@ export class ArErpSyncSection {
       }
       await this.load();
     } catch (e: unknown) {
-      this.connError.set(e instanceof Error ? e.message : 'The connection could not be saved.');
+      this.connError.set(readError(e, 'The connection could not be saved.'));
     } finally {
       this.saving.set(false);
     }
@@ -637,7 +638,7 @@ export class ArErpSyncSection {
       );
       await this.load();
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The sync could not be run.');
+      this.error.set(readError(e, 'The sync could not be run.'));
     } finally {
       this.running.set(null);
     }
@@ -650,7 +651,7 @@ export class ArErpSyncSection {
     try {
       this.form.set(readErpForm(await this.configOf(c.connectionId)));
     } catch (e: unknown) {
-      this.formError.set(e instanceof Error ? e.message : 'Could not load the connection.');
+      this.formError.set(readError(e, 'Could not load the connection.'));
     }
   }
 
@@ -686,7 +687,7 @@ export class ArErpSyncSection {
       await this.load();
       this.editing.set(null);
     } catch (e: unknown) {
-      this.formError.set(e instanceof Error ? e.message : 'The settings could not be saved.');
+      this.formError.set(readError(e, 'The settings could not be saved.'));
     } finally {
       this.saving.set(false);
     }

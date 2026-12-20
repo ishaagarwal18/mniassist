@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
@@ -174,7 +175,7 @@ export class ArEnquiries {
       try {
         await this.store.moveEnquiryToStage(card.id, to);
       } catch (e: unknown) {
-        this.moveError.set(e instanceof Error ? e.message : 'The enquiry could not be moved.');
+        this.moveError.set(readError(e, 'The enquiry could not be moved.'));
         this.store.reload(); // put the card back where the server says it is
       }
     }
@@ -237,7 +238,7 @@ export class ArEnquiries {
       });
       this.dialogOpen.set(false);
     } catch (e: unknown) {
-      this.error.set(e instanceof Error ? e.message : 'The enquiry could not be created.');
+      this.error.set(readError(e, 'The enquiry could not be created.'));
     } finally {
       this.saving.set(false);
     }

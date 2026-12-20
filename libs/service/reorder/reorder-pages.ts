@@ -1,6 +1,7 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 /** The message the API gave for a failed call, else `fallback`. */
 export function problem(e: unknown, fallback: string): string {
-  return (e as { error?: { error?: { message?: string } } })?.error?.error?.message ?? fallback;
+  return readApiError(e, fallback);
 }
 
 /**

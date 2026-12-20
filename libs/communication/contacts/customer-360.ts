@@ -1,3 +1,4 @@
+import { readApiError } from '@autoreach/core/util/api-error';
 import { PlanService } from '@autoreach/core/services/plan.service';
 import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
 import { ArEmailContactDialog } from './email-contact-dialog';
@@ -438,7 +439,7 @@ export class ArCustomer360 {
       },
       error: (err: { error?: { error?: { message?: string } } }) => {
         this.loading.set(false);
-        this.error.set(err?.error?.error?.message ?? 'Customer 360 could not be loaded.');
+        this.error.set(readApiError(err, 'Customer 360 could not be loaded.'));
         this.loadPicker();
       },
     });

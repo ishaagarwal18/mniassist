@@ -1,3 +1,4 @@
+import { readError } from '@autoreach/core/util/api-error';
 import { NgTemplateOutlet } from '@angular/common';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { checkPolicy } from '@autoreach/core/auth/permission';
@@ -909,7 +910,7 @@ export class ArSettings {
       });
       this.editing.set(false);
     } catch (e) {
-      this.error.set(e instanceof Error ? e.message : 'Could not save the SSO configuration.');
+      this.error.set(readError(e, 'Could not save the SSO configuration.'));
     } finally {
       this.saving.set(false);
     }
