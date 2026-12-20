@@ -7,6 +7,7 @@ import { ArSlot } from '@autoreach/ui/slot';
 import { COMMUNICATION_SLOT } from '../communication.slot';
 
 import { ChannelService } from '@autoreach/core/services/channel.service';
+import { PlanService } from '@autoreach/core/services/plan.service';
 import { ChannelService as ChannelApi } from '@autoreach/api/channels';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { firstValueFrom } from 'rxjs';
@@ -61,6 +62,10 @@ export class ArChannels {
   private readonly router = inject(Router, { optional: true });
   private readonly api = inject(ChannelApi);
   private readonly toasts = inject(ToastService);
+  private readonly plan = inject(PlanService);
+
+  /** The host switched WhatsApp off for this workspace: numbers are kept, but nothing here can be used. */
+  protected readonly whatsAppOff = computed(() => this.plan.isSwitchedOff('WhatsApp'));
 
   /** The number whose sync is being asked for again. */
   protected readonly retrying = signal<string | null>(null);

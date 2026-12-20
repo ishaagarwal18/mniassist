@@ -1,3 +1,5 @@
+import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
+import { switchOfChannel } from '@autoreach/core/util/channel-switch';
 import { Injectable, effect, inject, signal } from '@angular/core';
 import { catchError, firstValueFrom, of } from 'rxjs';
 import {
@@ -184,6 +186,11 @@ export class PlanService {
     if (!featureName) return true;
     if (this.account.isHostAdmin()) return true;
     return this.features().has(featureName.trim().toLowerCase());
+  }
+
+  /** Whether the host has this channel switched on for the workspace. */
+  channelOn(kind: ChannelKind): boolean {
+    return !this.isSwitchedOff(switchOfChannel(kind));
   }
 
   /** Whether the host switched this feature or area off for the workspace. The host itself is never switched off. */

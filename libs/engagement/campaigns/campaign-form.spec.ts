@@ -1,3 +1,4 @@
+import { PlanService } from '@autoreach/core/services/plan.service';
 import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
 import { EmailChannelService } from '@autoreach/api/email/email-channel.service';
 import { InstagramChannelService } from '@autoreach/api/social/social-channels.service';
@@ -51,6 +52,7 @@ describe('ArCampaignForm (New Campaign Page)', () => {
       imports: [ArCampaignForm],
       providers: [
         { provide: FeatureFlagStore, useValue: { isOn: () => true } },
+        { provide: PlanService, useValue: { isSwitchedOff: () => false, channelOn: () => true } },
         {
           provide: Router,
           useValue: { navigate: routerNavigate },

@@ -13,6 +13,7 @@ import { firstValueFrom } from 'rxjs';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { CampaignStore } from '@autoreach/core/services/campaign.service';
 import { ChannelService } from '@autoreach/core/services/channel.service';
+import { PlanService } from '@autoreach/core/services/plan.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
@@ -68,9 +69,13 @@ export class ArCampaignForm implements OnInit {
   private readonly instagramApi = inject(InstagramChannelService);
 
   protected readonly K = ChannelKind;
-  protected readonly kinds = CAMPAIGN_KINDS;
+  private readonly plan = inject(PlanService);
+  /** Only the channels the host has switched on for this workspace. */
+  protected readonly kinds = CAMPAIGN_KINDS.filter((k) => this.plan.channelOn(k.value));
   protected readonly instagramMax = INSTAGRAM_MAX;
-  protected readonly kind = computed(() => this.draft().kind ?? ChannelKind.WhatsApp);
+  protected readonly kind = computed(
+    () => this.draft().kind ?? this.kinds[0]?.value ?? ChannelKind.WhatsApp,
+  );
 
   /** The workspace's one email sender and one SMS sender; null until loaded or when not set up. */
   protected readonly emailSender = signal<{ id: string; label: string; ready: boolean } | null>(
@@ -100,6 +105,12 @@ export class ArCampaignForm implements OnInit {
   );
 
   async ngOnInit(): Promise<void> {
+    // WhatsApp switched off for this workspace: start on the first channel that is on.
+    if (!this.plan.channelOn(ChannelKind.WhatsApp) && this.kinds.length > 0) {
+      await this.chooseKind(this.kinds[0].value);
+      return;
+    }
+
     const list = this.channels();
     if (list.length > 0) {
       const firstId = list[0].id;

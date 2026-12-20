@@ -26,10 +26,12 @@
       title="Set up the phone menu callers hear (press 1 for sales…) and its recorded prompts"
       >Voice / IVR</a
     >
-    <a ar-button variant="ghost" routerLink="/channels/numbers">Display name &amp; PIN</a>
-    <button ar-button type="button" variant="primary" icon="plus" (click)="goConnect()">
-      Connect a number
-    </button>
+    @if (!whatsAppOff()) {
+      <a ar-button variant="ghost" routerLink="/channels/numbers">Display name &amp; PIN</a>
+      <button ar-button type="button" variant="primary" icon="plus" (click)="goConnect()">
+        Connect a number
+      </button>
+    }
   </ar-topbar>
 
   <div class="ch ar-scroll">
@@ -40,7 +42,15 @@
       (retry)="reload()"
     />
 
-    @for (c of channels(); track c.id) {
+    @if (whatsAppOff()) {
+      <p class="ch__off" role="status">
+        WhatsApp is switched off for this workspace, so its numbers are hidden and nothing is sent
+        or received on them. Your numbers and conversations are kept. Ask the platform team to
+        switch WhatsApp back on.
+      </p>
+    }
+
+    @for (c of whatsAppOff() ? [] : channels(); track c.id) {
       <article class="chan" [class.chan--restricted]="c.restricted">
         <header class="chan__head">
           <div>
