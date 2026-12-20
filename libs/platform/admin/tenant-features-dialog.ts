@@ -74,6 +74,7 @@ import { ArBanner, ArButton, ArCard, ArDialog } from '@autoreach/ui';
                       } @else {
                         <input
                           class="ar-field__input feat-input"
+                          [attr.aria-label]="f.displayName || f.name"
                           [value]="valOf(f)"
                           (input)="setVal(f.name, $any($event.target).value)"
                         />

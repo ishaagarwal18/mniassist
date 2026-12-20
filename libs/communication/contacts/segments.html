@@ -180,6 +180,7 @@
                     <div class="clause">
                       <select
                         class="sel sel--field"
+                        [attr.aria-label]="'Field, condition ' + ($index + 1)"
                         (change)="setField(path, $index, $any($event.target).value)"
                       >
                         @for (fg of fieldGroups(); track fg.heading) {
@@ -198,6 +199,7 @@
 
                       <select
                         class="sel sel--op"
+                        [attr.aria-label]="'Operator, condition ' + ($index + 1)"
                         (change)="setOp(path, $index, $any($event.target).value)"
                       >
                         @for (op of operatorsFor(asClause(node).field); track op.value) {
@@ -211,6 +213,7 @@
                         @case ('enum') {
                           <select
                             class="sel sel--val"
+                            [attr.aria-label]="'Value, condition ' + ($index + 1)"
                             (change)="setValue(path, $index, $any($event.target).value)"
                           >
                             <option value="" [selected]="!asClause(node).value">Choose…</option>

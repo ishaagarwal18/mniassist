@@ -57,6 +57,7 @@
                 <select
                   class="pf__input"
                   [id]="'pf-' + q.key"
+                  [attr.aria-label]="q.label"
                   [attr.aria-invalid]="errors()[q.key] ? 'true' : null"
                   [attr.aria-describedby]="errors()[q.key] ? 'pf-err-' + q.key : null"
                   (change)="set(q, $any($event.target).value)"

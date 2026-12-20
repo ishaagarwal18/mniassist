@@ -77,6 +77,7 @@ import { ArContactPicker } from '@autoreach/communication';
             <div class="form-group">
               <label class="form-label">Preferred Channel</label>
               <select
+                aria-label="Preferred Channel"
                 class="ar-field__input"
                 [(ngModel)]="sessionInput.preferredChannel"
                 name="channel"
@@ -90,6 +91,7 @@ import { ArContactPicker } from '@autoreach/communication';
             <div class="form-group">
               <label class="form-label">Equipment Category</label>
               <select
+                aria-label="Equipment Category"
                 class="ar-field__input"
                 [(ngModel)]="sessionInput.equipmentCategory"
                 name="category"
@@ -128,7 +130,12 @@ import { ArContactPicker } from '@autoreach/communication';
 
             <div class="form-group">
               <label class="form-label">Fault Severity</label>
-              <select class="ar-field__input" [(ngModel)]="sessionInput.severity" name="severity">
+              <select
+                aria-label="Fault Severity"
+                class="ar-field__input"
+                [(ngModel)]="sessionInput.severity"
+                name="severity"
+              >
                 @for (opt of severityOptions; track opt.value) {
                   <option [ngValue]="opt.value">{{ opt.label }}</option>
                 }

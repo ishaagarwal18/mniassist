@@ -140,6 +140,7 @@ const BLANK_LINE: VoucherLineVM = {
                   <tr>
                     <td>
                       <select
+                        [attr.aria-label]="'General Ledger Account, line ' + ($index + 1)"
                         class="ar-field__input select-account"
                         [ngModel]="line.accountId"
                         (ngModelChange)="onAccountChange(i, $event)"
@@ -173,6 +174,7 @@ const BLANK_LINE: VoucherLineVM = {
                     </td>
                     <td>
                       <input
+                        [attr.aria-label]="'Debit (₹), line ' + ($index + 1)"
                         type="number"
                         min="0"
                         step="0.01"
@@ -184,6 +186,7 @@ const BLANK_LINE: VoucherLineVM = {
                     </td>
                     <td>
                       <input
+                        [attr.aria-label]="'Credit (₹), line ' + ($index + 1)"
                         type="number"
                         min="0"
                         step="0.01"

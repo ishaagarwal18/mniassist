@@ -471,10 +471,11 @@ import { pathOf } from './cockpit-origin.logic';
       border-radius: 4px;
       text-transform: uppercase;
     }
+    /* The page title is the largest text on a screen: one step above the section titles (16px) and the body (13px). */
     .tb__title {
       margin: 0;
-      font: 600 var(--ar-fs-lg) var(--ar-font-sans);
-      letter-spacing: -0.015em;
+      font: 600 var(--ar-fs-xl) / 1.25 var(--ar-font-sans);
+      letter-spacing: -0.02em;
       color: var(--ar-ink-900);
       white-space: nowrap;
     }

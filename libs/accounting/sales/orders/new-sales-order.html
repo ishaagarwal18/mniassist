@@ -317,6 +317,7 @@
                   </td>
                   <td class="so-col--qty" data-label="Qty">
                     <input
+                      [attr.aria-label]="'Qty, line ' + ($index + 1)"
                       class="ar-field__input ar-num-input"
                       type="number"
                       min="1"
@@ -328,6 +329,7 @@
                     <div class="so-price-wrap">
                       <span class="so-currency-prefix">₹</span>
                       <input
+                        [attr.aria-label]="'Unit Price (₹), line ' + ($index + 1)"
                         class="ar-field__input ar-price-input"
                         type="number"
                         min="0"

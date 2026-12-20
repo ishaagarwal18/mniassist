@@ -364,9 +364,13 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
                     {{ copied() === w.id ? '✓ Copied to Clipboard' : 'Copy Script' }}
                   </button>
                 </div>
-                <textarea class="ar-field__input ww__code" rows="2" readonly translate="no">{{
-                  embed(w)
-                }}</textarea>
+                <textarea
+                  class="ar-field__input ww__code"
+                  rows="2"
+                  readonly
+                  translate="no"
+                  aria-label="Embed script"
+                  >{{ embed(w) }}</textarea>
               </div>
 
               <footer class="widget-card__footer">
