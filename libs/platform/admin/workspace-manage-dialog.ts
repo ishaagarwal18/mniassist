@@ -14,6 +14,10 @@ import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { AccountSwitcher } from '@autoreach/core/auth/account-switch';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
+import type {
+  ChannelProfileDto,
+  WorkspaceFeatureWarningDto,
+} from '@autoreach/api/administration/models';
 import { WorkspaceFeatureAdminService } from '@autoreach/api/administration/workspace-feature-admin.service';
 import type { WorkspaceFeatureSwitchDto } from '@autoreach/api/administration/models';
 import { ToastService } from '@autoreach/core/ui/toast.service';
@@ -442,11 +446,39 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
               </e-columns>
             </ejs-grid>
 
+            <h4 class="wm__h">Channels in one step</h4>
+            <p class="wm__p">
+              A shortcut that sets the channel switches below; each can still be changed after.
+              Email is in every plan and always on.
+            </p>
+            <div class="wm__profiles">
+              @for (p of profiles(); track p.key) {
+                <button
+                  ar-button
+                  variant="ghost"
+                  type="button"
+                  [disabled]="busy()"
+                  [title]="p.description"
+                  (click)="applyProfile(d, p)"
+                >
+                  {{ p.name }}
+                </button>
+              }
+            </div>
+            @if (switchNotes().length) {
+              <p class="wm__p" role="status">
+                Kept, and no longer working in this workspace:
+                @for (n of switchNotes(); track n.feature + n.label) {
+                  <span class="wm__hint">{{ n.count }} × {{ n.label.toLowerCase() }}; </span>
+                }
+              </p>
+            }
+
             <h4 class="wm__h">Parts of the product you can switch off</h4>
             <p class="wm__p">
               These parts are on for every plan. Switching one off hides it and stops its work for
-              this workspace; nothing is deleted, and switching it back on restores it at once. A
-              part that others run on takes them along.
+              this workspace; nothing is deleted, and switching it back on restores it at once. Each
+              switch stands alone: a step that sends on a switched-off channel is skipped.
             </p>
             @if (areaSwitches(); as areas) {
               @for (s of areas; track s.name) {
@@ -1107,6 +1139,12 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
+    .wm__profiles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
     .wm__switch {
       display: flex;
       align-items: center;
@@ -1358,6 +1396,9 @@ export class ArWorkspaceManageDialog {
 
   // ---- Features: the areas the host can switch off ---------------------------------
   private readonly allSwitches = signal<WorkspaceFeatureSwitchDto[] | null>(null);
+  protected readonly profiles = signal<ChannelProfileDto[]>([]);
+  /** What the workspace still holds in the switches just turned off (information only). */
+  protected readonly switchNotes = signal<WorkspaceFeatureWarningDto[]>([]);
   protected readonly areaSwitches = computed(
     () => this.allSwitches()?.filter((s) => !s.isPlanFeature) ?? null,
   );
@@ -1717,6 +1758,7 @@ export class ArWorkspaceManageDialog {
   private async loadSwitches(id: string): Promise<void> {
     try {
       this.allSwitches.set(await firstValueFrom(this.switchApi.get(id)));
+      this.profiles.set(await firstValueFrom(this.switchApi.getProfiles()));
     } catch (e) {
       this.error.set(readApiError(e));
     }
@@ -1734,6 +1776,7 @@ export class ArWorkspaceManageDialog {
         this.switchApi.setSwitch(d.id, { name: s.name, enabled: !turningOff, cascade }),
       );
       this.allSwitches.set(result.features);
+      this.switchNotes.set(result.warnings ?? []);
       this.changed.set(true);
       // The plan table above reads the same switches.
       this.show(await firstValueFrom(this.api.get(d.id)));
@@ -1741,6 +1784,39 @@ export class ArWorkspaceManageDialog {
         `${s.displayName}: ${turningOff ? 'off' : 'on'}${
           result.changed.length > 1 ? ` (with ${result.changed.length - 1} more)` : ''
         }.`,
+      );
+    } catch (e) {
+      this.error.set(readApiError(e));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  /** Applies a channel profile: says what it turns on and off first, then sets the switches. */
+  protected async applyProfile(d: WorkspaceDetailDto, p: ChannelProfileDto): Promise<void> {
+    this.error.set(null);
+    const names = new Map((this.allSwitches() ?? []).map((s) => [s.name, s.displayName]));
+    const list = (keys: string[]) => keys.map((k) => names.get(k) ?? k).join(', ');
+    const ok = await this.dialogs.confirm({
+      title: `Set ${d.name} to “${p.name}”?`,
+      message:
+        `${p.description} Turns on: ${p.turnsOn.length ? list(p.turnsOn) : 'nothing'}. ` +
+        `Turns off: ${p.turnsOff.length ? list(p.turnsOff) : 'nothing'}. ` +
+        'Nothing is deleted; switched-off channels are hidden and their steps are skipped.',
+      confirmText: 'Apply',
+    });
+    if (!ok) return;
+    this.busy.set(true);
+    try {
+      const result = await firstValueFrom(this.switchApi.applyProfile(d.id, { key: p.key }));
+      this.allSwitches.set(result.features);
+      this.switchNotes.set(result.warnings ?? []);
+      this.changed.set(true);
+      this.show(await firstValueFrom(this.api.get(d.id)));
+      this.toasts.success(
+        result.changed.length
+          ? `${p.name}: ${result.changed.length} switch${result.changed.length === 1 ? '' : 'es'} changed.`
+          : `${p.name}: already set that way.`,
       );
     } catch (e) {
       this.error.set(readApiError(e));
