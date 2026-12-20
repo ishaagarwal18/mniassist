@@ -43,6 +43,21 @@ describe('plan form', () => {
     expect(readPlanForm(f)).toEqual({ problem: expect.stringContaining('Contacts') });
   });
 
+  it('reads the marketing email ceiling: empty is the default, otherwise a sensible number', () => {
+    const f = emptyPlanForm();
+    f.name = 'Solo';
+    f.contactsUnlimited = true;
+    const read = (ceiling: string) => {
+      f.emailCeiling = ceiling;
+      return readPlanForm(f);
+    };
+    expect(read('')).toMatchObject({ input: { emailDailyCeiling: null } });
+    expect(read(' 5000 ')).toMatchObject({ input: { emailDailyCeiling: 5000 } });
+    expect(read('0')).toEqual({ problem: expect.stringContaining('Emails a day') });
+    expect(read('2000000')).toEqual({ problem: expect.stringContaining('Emails a day') });
+    expect(read('many')).toEqual({ problem: expect.stringContaining('Emails a day') });
+  });
+
   it('opens an existing plan with unlimited limits ticked', () => {
     const f = planToForm({
       id: 'p1',

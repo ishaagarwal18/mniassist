@@ -40,6 +40,7 @@ export const FEATURE_LABELS: Record<PlanFeature, string> = {
   [PlanFeature.Partners]: 'Resellers and agency mode',
   [PlanFeature.OemPricing]: 'OEM special prices and claims',
   [PlanFeature.ProjectBilling]: 'Milestone billing and retention',
+  [PlanFeature.WhatsAppCalls]: 'WhatsApp calls',
 };
 
 export const featureLabel = (f: PlanFeature): string => FEATURE_LABELS[f] ?? `Feature ${f}`;

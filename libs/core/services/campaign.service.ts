@@ -110,6 +110,7 @@ const CHECK: Record<PreflightCheck, string> = {
   [PreflightCheck.WalletBalance]: 'Wallet covers the estimate',
   [PreflightCheck.AudienceEngagement]: 'Audience is likely to read it',
   [PreflightCheck.MessageBudget]: 'Within your monthly message budget',
+  [PreflightCheck.ReplyInbox]: 'Inbox connected for bounces and complaints',
 };
 
 function toCampaign(c: CampaignDto): Campaign {

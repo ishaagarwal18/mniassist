@@ -33,6 +33,38 @@ function setup(options: { host: boolean; auth: boolean }) {
   return { service: TestBed.inject(PlanService), requests };
 }
 
+describe('PlanService WhatsApp calls', () => {
+  it('reads as switched off on a plan that does not include them, and on when it does', async () => {
+    // The stubbed plan has Sms only: no WhatsApp calls, as on Starter.
+    const { service } = setup({ host: false, auth: true });
+    await service.whenLoaded();
+    expect(service.isSwitchedOff('WhatsAppCalls')).toBe(true);
+
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [
+        {
+          provide: CurrentUserService,
+          useValue: {
+            isAuthenticated: () => true,
+            isHostAdmin: () => false,
+            tenantId: signal('t1'),
+          },
+        },
+        {
+          provide: BillingService,
+          useValue: {
+            getPlanUsage: () => of({ plan: 1, features: ['WhatsAppCalls'], disabledFeatures: [] }),
+          },
+        },
+      ],
+    });
+    const growth = TestBed.inject(PlanService);
+    await growth.whenLoaded();
+    expect(growth.isSwitchedOff('WhatsAppCalls')).toBe(false);
+  });
+});
+
 describe('PlanService.whenLoaded', () => {
   it('resolves once the plan answer is in, with the switched-off names ready to read', async () => {
     const { service } = setup({ host: false, auth: true });

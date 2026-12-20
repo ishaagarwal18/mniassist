@@ -477,10 +477,10 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
 
             <h4 class="wm__h">Marketing email per day</h4>
             <p class="wm__p">
-              A new sender on the shared relay starts at 200 a day and earns more over two weeks.
-              This is the most a day can ever reach for this workspace. Empty means the default ({{
+              Campaigns send from the workspace's own mailbox. This is the most a day can ever reach
+              for this workspace. Empty means what its plan allows ({{
                 emailLimit()?.defaultCeiling ?? 20000
-              }}).
+              }}), which you set on Platform › Plans.
             </p>
             <div class="wm__profiles">
               <input

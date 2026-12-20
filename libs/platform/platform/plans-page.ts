@@ -41,6 +41,8 @@ export interface PlanForm {
   channelsUnlimited: boolean;
   contacts: string;
   contactsUnlimited: boolean;
+  /** Marketing emails a workspace on the plan may send a day; empty is the platform default. */
+  emailCeiling: string;
   features: Set<string>;
   highlights: string;
   isPublic: boolean;
@@ -59,6 +61,7 @@ export function emptyPlanForm(): PlanForm {
     channelsUnlimited: false,
     contacts: '25000',
     contactsUnlimited: false,
+    emailCeiling: '',
     features: new Set<string>(),
     highlights: '',
     isPublic: false,
@@ -78,6 +81,7 @@ export function planToForm(p: PlanDefinitionDto): PlanForm {
     channelsUnlimited: p.channelLimit >= UNLIMITED,
     contacts: p.contactLimit >= UNLIMITED ? '' : String(p.contactLimit),
     contactsUnlimited: p.contactLimit >= UNLIMITED,
+    emailCeiling: p.emailDailyCeiling == null ? '' : String(p.emailDailyCeiling),
     features: new Set(p.features),
     highlights: p.highlights.join('\n'),
     isPublic: p.isPublic,
@@ -105,6 +109,11 @@ export function readPlanForm(
   if (!(channels >= 1)) return { problem: 'Numbers must be a whole number from 1, or unlimited.' };
   const contacts = f.contactsUnlimited ? UNLIMITED : whole(f.contacts);
   if (!(contacts >= 100)) return { problem: 'Contacts must be at least 100, or unlimited.' };
+  const emailCeiling = f.emailCeiling.trim() === '' ? null : whole(f.emailCeiling);
+  if (emailCeiling !== null && !(emailCeiling >= 1 && emailCeiling <= 1_000_000))
+    return {
+      problem: 'Emails a day must be a whole number from 1 to 1,000,000, or empty for the default.',
+    };
   const highlights = f.highlights
     .split('\n')
     .map((h) => h.trim())
@@ -122,6 +131,7 @@ export function readPlanForm(
       includedAgentSeats: seats,
       channelLimit: channels,
       contactLimit: contacts,
+      emailDailyCeiling: emailCeiling,
       features: PLAN_MODULES.filter((m) => f.features.has(m.name)).map((m) => m.value),
       highlights,
       isPublic: f.isPublic,
@@ -303,6 +313,17 @@ export function readPlanForm(
                 />
                 Unlimited</span
               >
+            </label>
+            <label class="ar-field">
+              <span class="ar-field__label"
+                >Marketing emails a day <span class="ar-field__opt">(empty is 20,000)</span></span
+              >
+              <input
+                class="ar-field__input"
+                inputmode="numeric"
+                [value]="ed.form.emailCeiling"
+                (input)="set('emailCeiling', $any($event.target).value)"
+              />
             </label>
           </div>
 
