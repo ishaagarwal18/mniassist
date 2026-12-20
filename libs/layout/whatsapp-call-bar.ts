@@ -495,9 +495,11 @@ export class ArWhatsAppCallBar {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
     const root = document.documentElement;
     const observer = new ResizeObserver(() => {
-      // From the bar's top edge to the bottom of the screen: on wider screens it floats above the bottom.
-      const r = host.getBoundingClientRect();
-      const h = r.height ? Math.ceil(window.innerHeight - r.top) : 0;
+      // Space is kept only for a call that is happening (a bar that must not cover the page); the floating setup card ("Get call
+      // alerts") can be dismissed and covers a corner, so it takes none. The stack runs from the first call bar down.
+      const live = host.querySelector<HTMLElement>('.wc:not(.wc--setup)');
+      const r = (live ?? host).getBoundingClientRect();
+      const h = live && r.height ? Math.ceil(window.innerHeight - r.top) : 0;
       root.style.setProperty('--ar-callbar-h', h > 0 ? `${h + 8}px` : '0px');
     });
     observer.observe(host);

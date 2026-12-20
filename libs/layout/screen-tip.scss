@@ -114,7 +114,7 @@
   outline-offset: 2px;
 }
 
-/* Phones: the tip starts as a one-line bar ("Show tips" opens it) instead of covering most of the screen. */
+/* On every screen size the tip starts as a one-line bar ("Show tips" opens it): the full card was about 28% of the first view. */
 .st__expand {
   display: none;
   border: 0;
@@ -125,17 +125,17 @@
   min-height: 32px;
   padding: 0 6px;
 }
+.st--compact {
+  padding: 6px 8px 6px 14px;
+}
+.st--compact .st__expand {
+  display: block;
+}
+.st--compact > :not(.st__head) {
+  display: none;
+}
 @include bp.shell-drawer {
   :host {
     padding: 8px 12px 0;
-  }
-  .st--compact {
-    padding: 8px 10px 8px 14px;
-  }
-  .st--compact .st__expand {
-    display: block;
-  }
-  .st--compact > :not(.st__head) {
-    display: none;
   }
 }
