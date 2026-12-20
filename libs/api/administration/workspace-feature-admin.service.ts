@@ -1,5 +1,7 @@
 import type {
   ApplyChannelProfileInput,
+  EmailLimitDto,
+  SetEmailLimitInput,
   ChannelProfileDto,
   SetWorkspaceFeatureSwitchInput,
   WorkspaceFeatureSwitchDto,
@@ -50,6 +52,22 @@ export class WorkspaceFeatureAdminService {
       {
         method: 'POST',
         url: `/api/auto-reach/workspace-feature-admin/${id}/apply-profile`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  getEmailLimit = (id: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, EmailLimitDto>(
+      { method: 'GET', url: `/api/auto-reach/workspace-feature-admin/${id}/email-limit` },
+      { apiName: this.apiName, ...config },
+    );
+
+  setEmailLimit = (id: string, input: SetEmailLimitInput, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, EmailLimitDto>(
+      {
+        method: 'POST',
+        url: `/api/auto-reach/workspace-feature-admin/${id}/set-email-limit`,
         body: input,
       },
       { apiName: this.apiName, ...config },

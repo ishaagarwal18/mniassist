@@ -16,6 +16,7 @@ import { AccountSwitcher } from '@autoreach/core/auth/account-switch';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import type {
   ChannelProfileDto,
+  EmailLimitDto,
   WorkspaceFeatureWarningDto,
 } from '@autoreach/api/administration/models';
 import { WorkspaceFeatureAdminService } from '@autoreach/api/administration/workspace-feature-admin.service';
@@ -473,6 +474,34 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
                 }
               </p>
             }
+
+            <h4 class="wm__h">Marketing email per day</h4>
+            <p class="wm__p">
+              A new sender on the shared relay starts at 200 a day and earns more over two weeks.
+              This is the most a day can ever reach for this workspace. Empty means the default ({{
+                emailLimit()?.defaultCeiling ?? 20000
+              }}).
+            </p>
+            <div class="wm__profiles">
+              <input
+                class="ar-field__input"
+                type="number"
+                min="1"
+                max="1000000"
+                aria-label="Daily marketing email ceiling"
+                [value]="emailCeilingText()"
+                (input)="emailCeilingText.set($any($event.target).value)"
+              />
+              <button
+                ar-button
+                variant="ghost"
+                type="button"
+                [disabled]="busy()"
+                (click)="saveEmailCeiling(d)"
+              >
+                Save
+              </button>
+            </div>
 
             <h4 class="wm__h">Parts of the product you can switch off</h4>
             <p class="wm__p">
@@ -1397,6 +1426,8 @@ export class ArWorkspaceManageDialog {
   // ---- Features: the areas the host can switch off ---------------------------------
   private readonly allSwitches = signal<WorkspaceFeatureSwitchDto[] | null>(null);
   protected readonly profiles = signal<ChannelProfileDto[]>([]);
+  protected readonly emailLimit = signal<EmailLimitDto | null>(null);
+  protected readonly emailCeilingText = signal('');
   /** What the workspace still holds in the switches just turned off (information only). */
   protected readonly switchNotes = signal<WorkspaceFeatureWarningDto[]>([]);
   protected readonly areaSwitches = computed(
@@ -1759,6 +1790,9 @@ export class ArWorkspaceManageDialog {
     try {
       this.allSwitches.set(await firstValueFrom(this.switchApi.get(id)));
       this.profiles.set(await firstValueFrom(this.switchApi.getProfiles()));
+      const limit = await firstValueFrom(this.switchApi.getEmailLimit(id));
+      this.emailLimit.set(limit);
+      this.emailCeilingText.set(limit.dailyCeiling ? String(limit.dailyCeiling) : '');
     } catch (e) {
       this.error.set(readApiError(e));
     }
@@ -1784,6 +1818,35 @@ export class ArWorkspaceManageDialog {
         `${s.displayName}: ${turningOff ? 'off' : 'on'}${
           result.changed.length > 1 ? ` (with ${result.changed.length - 1} more)` : ''
         }.`,
+      );
+    } catch (e) {
+      this.error.set(readApiError(e));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async saveEmailCeiling(d: WorkspaceDetailDto): Promise<void> {
+    this.error.set(null);
+    const raw = this.emailCeilingText().trim();
+    const value = raw === '' ? null : Number(raw);
+    if (value !== null && (!Number.isInteger(value) || value < 1 || value > 1_000_000)) {
+      this.error.set(
+        'Enter a whole number from 1 to 1,000,000, or leave it empty for the default.',
+      );
+      return;
+    }
+
+    this.busy.set(true);
+    try {
+      const saved = await firstValueFrom(
+        this.switchApi.setEmailLimit(d.id, { dailyCeiling: value }),
+      );
+      this.emailLimit.set(saved);
+      this.toasts.success(
+        saved.dailyCeiling
+          ? `Marketing email is capped at ${saved.dailyCeiling} a day for ${d.name}.`
+          : `${d.name} is back on the default daily ceiling.`,
       );
     } catch (e) {
       this.error.set(readApiError(e));

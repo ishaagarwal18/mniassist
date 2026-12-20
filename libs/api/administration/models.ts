@@ -234,6 +234,17 @@ export interface WorkspaceFeatureSwitchResultDto {
   warnings: WorkspaceFeatureWarningDto[];
 }
 
+export interface EmailLimitDto {
+  /** The ceiling set for this workspace, or null for the default. */
+  dailyCeiling?: number | null;
+  defaultCeiling: number;
+}
+
+export interface SetEmailLimitInput {
+  /** Marketing emails a day at most (1 to 1,000,000); null goes back to the default. */
+  dailyCeiling?: number | null;
+}
+
 export interface ChannelProfileDto {
   key: string;
   name: string;
