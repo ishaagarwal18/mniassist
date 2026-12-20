@@ -120,6 +120,7 @@
             <div class="tc__select-wrap">
               <label class="tc__filter-label">Status:</label>
               <select
+                aria-label="Status"
                 class="tc__select"
                 [value]="store.statusFilter()"
                 (change)="store.statusFilter.set($any($event.target).value)"
@@ -134,6 +135,7 @@
             <div class="tc__select-wrap">
               <label class="tc__filter-label">Carrier:</label>
               <select
+                aria-label="Carrier"
                 class="tc__select"
                 [value]="store.carrierFilter()"
                 (change)="store.carrierFilter.set($any($event.target).value)"
@@ -550,6 +552,7 @@
           <div class="form-row">
             <label>Telecom Service Provider (Carrier):</label>
             <select
+              aria-label="Telecom Service Provider (Carrier)"
               class="form-in"
               [value]="draftCarrier()"
               (change)="draftCarrier.set($any($event.target).value)"
@@ -564,6 +567,7 @@
           <div class="form-row">
             <label>Identifier Provisioning Type:</label>
             <select
+              aria-label="Identifier Provisioning Type"
               class="form-in"
               [value]="draftType()"
               (change)="draftType.set(+$any($event.target).value)"
@@ -581,6 +585,7 @@
             <div class="form-row">
               <label>Monthly Rental (₹):</label>
               <input
+                aria-label="Monthly Rental (₹)"
                 type="number"
                 class="form-in"
                 [value]="draftRentalInr()"
@@ -593,6 +598,7 @@
             <div class="form-row">
               <label>Setup Fee (₹):</label>
               <input
+                aria-label="Setup Fee (₹)"
                 type="number"
                 class="form-in"
                 [value]="draftSetupInr()"
@@ -722,6 +728,7 @@
           <div class="form-row">
             <label>Reason for Release:</label>
             <input
+              aria-label="Reason for Release"
               type="text"
               class="form-in"
               [value]="draftReleaseReason()"
@@ -732,6 +739,7 @@
           <div class="form-row">
             <label>Quarantine Cooling-Off Period (Days):</label>
             <input
+              aria-label="Quarantine Cooling-Off Period (Days)"
               type="number"
               class="form-in"
               [value]="draftQuarantineDays()"
@@ -774,6 +782,7 @@
           <div class="form-row">
             <label>Registered Legal Entity Name:</label>
             <input
+              aria-label="Registered Legal Entity Name"
               type="text"
               class="form-in"
               [value]="draftLegalName()"
@@ -785,6 +794,7 @@
             <div class="form-row">
               <label>Regulatory Classification:</label>
               <select
+                aria-label="Regulatory Classification"
                 class="form-in"
                 [value]="draftClassification()"
                 (change)="draftClassification.set(+$any($event.target).value)"
@@ -810,6 +820,7 @@
             <div class="form-row">
               <label>DoT Authorization / License Number:</label>
               <input
+                aria-label="DoT Authorization / License Number"
                 type="text"
                 class="form-in"
                 [value]="draftDotReg()"
@@ -822,6 +833,7 @@
             <div class="form-row">
               <label>DLT Principal Entity ID (19-digit):</label>
               <input
+                aria-label="DLT Principal Entity ID (19-digit)"
                 type="text"
                 class="form-in"
                 [value]="draftDltId()"
@@ -832,6 +844,7 @@
             <div class="form-row">
               <label>TRAI Telemarketer ID (TM ID):</label>
               <input
+                aria-label="TRAI Telemarketer ID (TM ID)"
                 type="text"
                 class="form-in"
                 [value]="draftTmId()"
@@ -844,6 +857,7 @@
             <div class="form-row">
               <label>Primary Interconnect Carrier:</label>
               <input
+                aria-label="Primary Interconnect Carrier"
                 type="text"
                 class="form-in"
                 [value]="draftPrimaryTsp()"
@@ -854,6 +868,7 @@
             <div class="form-row">
               <label>Point of Interconnect (POI):</label>
               <input
+                aria-label="Point of Interconnect (POI)"
                 type="text"
                 class="form-in"
                 [value]="draftInterconnect()"
@@ -868,6 +883,7 @@
             <div class="form-row">
               <label>Officer Name:</label>
               <input
+                aria-label="Officer Name"
                 type="text"
                 class="form-in"
                 [value]="draftCtsoName()"
@@ -878,6 +894,7 @@
             <div class="form-row">
               <label>Official Email:</label>
               <input
+                aria-label="Official Email"
                 type="email"
                 class="form-in"
                 [value]="draftCtsoEmail()"
@@ -890,6 +907,7 @@
             <div class="form-row">
               <label>24x7 Emergency Contact Phone:</label>
               <input
+                aria-label="24x7 Emergency Contact Phone"
                 type="tel"
                 class="form-in"
                 [value]="draftCtsoPhone()"
@@ -900,6 +918,7 @@
             <div class="form-row">
               <label>Corporate Designation:</label>
               <input
+                aria-label="Corporate Designation"
                 type="text"
                 class="form-in"
                 [value]="draftCtsoDesignation()"
@@ -963,6 +982,7 @@
             <div class="form-row">
               <label>Audit notes (optional):</label>
               <textarea
+                aria-label="Audit notes"
                 class="form-in"
                 rows="3"
                 maxlength="2000"

@@ -196,6 +196,7 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
             <input
               class="ar-field__input ar-mono"
               readonly
+              aria-label="Signing link"
               [value]="url"
               (focus)="$any($event.target).select()"
             />

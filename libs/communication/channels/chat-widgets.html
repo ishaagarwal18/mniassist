@@ -174,7 +174,12 @@
 
       <div class="asset">
         <span class="asset__label">Website widget snippet</span>
-        <textarea class="asset__snippet ar-mono" rows="4" readonly>{{ a.widgetSnippet }}</textarea>
+        <textarea
+          class="asset__snippet ar-mono"
+          rows="4"
+          readonly
+          aria-label="Website widget snippet"
+          >{{ a.widgetSnippet }}</textarea>
         <button ar-button variant="ghost" (click)="copy('snippet', a.widgetSnippet)">
           {{ copied() === 'snippet' ? 'Copied' : 'Copy snippet' }}
         </button>

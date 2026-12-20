@@ -110,6 +110,7 @@ export function abTestProblem(variants: readonly VariantRow[], testPercent: numb
                 <tr>
                   <td>
                     <input
+                      [attr.aria-label]="'Label, line ' + ($index + 1)"
                       class="ar-field__input"
                       maxlength="32"
                       [value]="v.label"
@@ -118,6 +119,7 @@ export function abTestProblem(variants: readonly VariantRow[], testPercent: numb
                   </td>
                   <td>
                     <select
+                      [attr.aria-label]="'Template, line ' + ($index + 1)"
                       class="ar-field__input"
                       [value]="v.templateId"
                       (change)="patch(i, { templateId: $any($event.target).value })"
@@ -132,6 +134,7 @@ export function abTestProblem(variants: readonly VariantRow[], testPercent: numb
                   </td>
                   <td style="width: 110px">
                     <input
+                      [attr.aria-label]="'Weight, line ' + ($index + 1)"
                       class="ar-field__input"
                       type="number"
                       min="1"

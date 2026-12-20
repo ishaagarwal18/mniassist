@@ -694,6 +694,7 @@ interface CreditForm {
                 <div class="bc-role-wrap">
                   <label class="bc-label" [for]="'rb-role-' + b.contactId">Buyer Role *</label>
                   <select
+                    aria-label="Buyer Role"
                     required
                     class="bc-select"
                     [id]="'rb-role-' + b.contactId"

@@ -45,6 +45,7 @@ function grantError(e: unknown): string {
           <p class="xl__sub">Enter the 6-digit code from your authenticator app.</p>
           <input
             class="ar-field__input xl__code"
+            aria-label="Verification code"
             name="code"
             inputmode="numeric"
             autocomplete="one-time-code"

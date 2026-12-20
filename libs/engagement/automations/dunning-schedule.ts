@@ -294,6 +294,7 @@ interface Loaded {
               </select>
               <span class="ds-after">by</span>
               <select
+                aria-label="Reminder channel"
                 [ngModel]="r.channel"
                 (ngModelChange)="setChannel(r.key, $event)"
                 [disabled]="!!locked()"

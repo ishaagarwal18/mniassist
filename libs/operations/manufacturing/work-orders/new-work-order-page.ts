@@ -64,7 +64,11 @@ const plusDaysLocal = (days: number) =>
           <div class="form-grid">
             <div class="form-group full-width" *ngIf="boms().length > 0 && !selectedBom()">
               <label class="form-label">Link to Existing BOM (Optional)</label>
-              <select class="ar-field__input" (change)="onBomSelected($any($event.target).value)">
+              <select
+                aria-label="Link to Existing BOM"
+                class="ar-field__input"
+                (change)="onBomSelected($any($event.target).value)"
+              >
                 <option value="">-- Manual Part Entry or Select a Master BOM --</option>
                 <option *ngFor="let b of boms()" [value]="b.id">
                   {{ b.bomNumber }} — {{ b.finishedGoodPartNumber }} ({{
@@ -118,6 +122,7 @@ const plusDaysLocal = (days: number) =>
             <div class="form-group">
               <label class="form-label">Quantity to Produce <span class="required">*</span></label>
               <input
+                aria-label="Quantity to Produce"
                 type="number"
                 min="1"
                 class="ar-field__input"
@@ -170,6 +175,7 @@ const plusDaysLocal = (days: number) =>
             <div class="form-group">
               <label class="form-label">Planned Start Date</label>
               <input
+                aria-label="Planned Start Date"
                 type="date"
                 class="ar-field__input"
                 [(ngModel)]="newWo.plannedStartDateUtc"
@@ -180,6 +186,7 @@ const plusDaysLocal = (days: number) =>
             <div class="form-group">
               <label class="form-label">Planned Target Finish Date</label>
               <input
+                aria-label="Planned Target Finish Date"
                 type="date"
                 class="ar-field__input"
                 [min]="newWo.plannedStartDateUtc"

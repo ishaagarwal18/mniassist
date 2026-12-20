@@ -66,6 +66,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
             <div class="form-group">
               <label class="form-label">New Renewal End Date <span class="required">*</span></label>
               <input
+                aria-label="New Renewal End Date"
                 type="date"
                 class="ar-field__input"
                 required
@@ -90,6 +91,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
             <div class="form-group">
               <label class="form-label">Contract Scope</label>
               <select
+                aria-label="Contract Scope"
                 class="ar-field__input"
                 [(ngModel)]="renewForm.newContractType"
                 name="contractType"

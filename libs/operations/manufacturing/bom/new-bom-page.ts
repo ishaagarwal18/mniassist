@@ -182,6 +182,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
                     <tr>
                       <td>
                         <input
+                          [attr.aria-label]="'Seq, line ' + ($index + 1)"
                           type="number"
                           class="table-input seq"
                           [(ngModel)]="item.itemSequence"
@@ -210,6 +211,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
                       </td>
                       <td>
                         <input
+                          [attr.aria-label]="'Qty/Unit, line ' + ($index + 1)"
                           type="number"
                           min="0.001"
                           step="any"
@@ -220,6 +222,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
                       </td>
                       <td>
                         <input
+                          [attr.aria-label]="'UOM, line ' + ($index + 1)"
                           type="text"
                           class="table-input"
                           [(ngModel)]="item.unitOfMeasure"
@@ -228,6 +231,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
                       </td>
                       <td>
                         <input
+                          [attr.aria-label]="'Scrap %, line ' + ($index + 1)"
                           type="number"
                           min="0"
                           max="100"
@@ -238,6 +242,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
                       </td>
                       <td>
                         <select
+                          [attr.aria-label]="'Routing Stage, line ' + ($index + 1)"
                           class="table-input"
                           [(ngModel)]="item.routingStage"
                           [name]="'stage_' + $index"
@@ -255,6 +260,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
                       </td>
                       <td>
                         <input
+                          [attr.aria-label]="'Unit Rate (₹), line ' + ($index + 1)"
                           type="number"
                           min="0"
                           step="any"

@@ -32,6 +32,7 @@
           <div class="scr__head">
             <input
               class="ar-field__input ar-mono scr__id"
+              aria-label="Screen ID"
               [value]="s.screenId"
               (input)="setScreen(si, 'screenId', $any($event.target).value)"
             />
@@ -77,6 +78,7 @@
               <div class="fld__row">
                 <select
                   class="ar-field__input"
+                  aria-label="Field type"
                   [value]="f.fieldType"
                   (change)="setField(si, fi, 'fieldType', +$any($event.target).value)"
                 >
