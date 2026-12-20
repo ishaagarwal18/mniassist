@@ -320,6 +320,10 @@ import { pathOf } from './cockpit-origin.logic';
     }
     /* Basic breadcrumb text link (expanded sidebar) */
     .tb__crumb-link {
+      display: inline-flex;
+      align-items: center;
+      /* A tap target is at least 24px tall (WCAG 2.2). */
+      min-height: 24px;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
       text-decoration: none;

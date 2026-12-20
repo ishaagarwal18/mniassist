@@ -55,7 +55,7 @@ button {
 }
 
 .ar-label {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.09em;
   text-transform: uppercase;
@@ -203,7 +203,7 @@ ar-password-field > input {
   th {
     padding: 9px 12px;
     text-align: left;
-    font: 600 10.5px var(--ar-font-sans);
+    font: 600 11px var(--ar-font-sans);
     letter-spacing: 0.07em;
     text-transform: uppercase;
     color: var(--ar-ink-400);
@@ -990,7 +990,7 @@ input[type='radio']:not(.e-control) {
     background: #f1f5f9;
     color: #64748b;
     border-radius: 4px;
-    font: 500 9.5px var(--ar-font-sans, system-ui, sans-serif);
+    font: 500 11px var(--ar-font-sans, system-ui, sans-serif);
   }
 }
 
@@ -1056,7 +1056,7 @@ input[type='radio']:not(.e-control) {
     background: #f1f5f9;
     border-radius: 4px;
     color: #64748b;
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 500;
   }
 }
@@ -1166,7 +1166,7 @@ input[type='radio']:not(.e-control) {
   }
 
   .date-relative {
-    font-size: 10.5px;
+    font-size: 11px;
     color: #94a3b8;
   }
 }
