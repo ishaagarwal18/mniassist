@@ -1,7 +1,8 @@
 import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
 import { switchOfChannel } from '@autoreach/core/util/channel-switch';
 import { Injectable, effect, inject, signal } from '@angular/core';
-import { catchError, firstValueFrom, of } from 'rxjs';
+import { toObservable } from '@angular/core/rxjs-interop';
+import { catchError, filter, firstValueFrom, of, timeout } from 'rxjs';
 import {
   BillingService,
   PlanEdition,
@@ -96,6 +97,9 @@ export class PlanService {
   readonly switchedOff = signal<ReadonlySet<string>>(new Set());
 
   readonly loading = signal<boolean>(false);
+  /** True once the plan answer has arrived (or failed) for the signed-in account, so the host's switches can be trusted. */
+  readonly loaded = signal<boolean>(false);
+  private readonly loaded$ = toObservable(this.loaded);
   private requestVersion = 0;
 
   constructor() {
@@ -124,6 +128,7 @@ export class PlanService {
     const all = Object.values(DEFAULT_PLAN_FEATURES).flatMap((arr) => arr);
     this.features.set(new Set(all.map((f) => f.toLowerCase())));
     this.switchedOff.set(new Set());
+    this.loaded.set(true);
   }
 
   private resetPlan(): void {
@@ -132,6 +137,7 @@ export class PlanService {
     this.features.set(new Set());
     this.switchedOff.set(new Set());
     this.loading.set(false);
+    this.loaded.set(false);
   }
 
   /** Reloads plan limits and unlocked features from the server */
@@ -166,8 +172,25 @@ export class PlanService {
     } catch {
       // Keep the existing plan if an explicitly requested refresh fails.
     } finally {
-      if (version === this.requestVersion) this.loading.set(false);
+      if (version === this.requestVersion) {
+        this.loading.set(false);
+        this.loaded.set(true);
+      }
     }
+  }
+
+  /**
+   * Resolves once the plan answer is in. A route guard waits on this so a switched-off screen cannot open on a fresh page load,
+   * before the answer that says it is off has arrived. Starts the request itself when the sign-in has only just completed.
+   */
+  async whenLoaded(): Promise<void> {
+    if (this.loaded() || !this.account.isAuthenticated() || this.account.isHostAdmin()) return;
+    // The sign-in's own request may already be on its way, or may be replaced by a newer one when the tenant settles: ask once if
+    // nothing is running, then wait until some request has landed. Never hold a page for long on a slow answer.
+    if (!this.loading()) void this.refresh();
+    await firstValueFrom(
+      this.loaded$.pipe(filter(Boolean), timeout({ first: 8000, with: () => of(true) })),
+    );
   }
 
   /**

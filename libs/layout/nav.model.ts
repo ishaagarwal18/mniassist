@@ -547,6 +547,7 @@ export const NAV: readonly NavGroup[] = [
         permission: 'AutoReach.Flows',
         feature: 'Flows',
         //tenantOnly: true,
+        area: 'WhatsApp',
       },
       {
         label: 'Lead forms',
