@@ -201,7 +201,9 @@ for (const [module, path] of targets) {
         (el.querySelector('img[alt]')?.getAttribute('alt') ?? '');
       const buttons = [...document.querySelectorAll('button, [role=button], a[href]')].filter(visible);
       const unnamed = buttons.filter((b) => !name(b)).length;
-      const small = buttons.filter((b) => { const r = b.getBoundingClientRect(); return r.width < 24 || r.height < 24; }).length;
+      const smallEls = buttons.filter((b) => { const r = b.getBoundingClientRect(); return r.width < 24 || r.height < 24; });
+      const small = smallEls.length;
+      const smallDesc = smallEls.slice(0, 6).map((b) => `${b.tagName.toLowerCase()}${typeof b.className === 'string' && b.className ? '.' + b.className.trim().split(/\s+/)[0] : ''} ${Math.round(b.getBoundingClientRect().width)}x${Math.round(b.getBoundingClientRect().height)}`);
       const fields = [...document.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]), select, textarea')].filter(visible);
       const unlabelled = fields.filter((f) => !(f.getAttribute('aria-label') || f.getAttribute('aria-labelledby') || f.id && document.querySelector(`label[for="${f.id}"]`) || f.closest('label') || f.getAttribute('placeholder'))).length;
       const imgsNoAlt = [...document.querySelectorAll('img')].filter((i) => visible(i) && !i.hasAttribute('alt')).length;
@@ -210,7 +212,7 @@ for (const [module, path] of targets) {
       const h1s = hs.filter((l) => l === 1).length;
       const overflowX = document.documentElement.scrollWidth - document.documentElement.clientWidth;
       const tiny = [...document.querySelectorAll('body *')].filter((e) => e.children.length === 0 && (e.textContent || '').trim().length > 2 && visible(e) && parseFloat(getComputedStyle(e).fontSize) < 11).length;
-      return { at: location.pathname, title: document.title, textLength: (document.body.innerText || '').trim().length, h1s, jumps, unnamed, small, unlabelled, imgsNoAlt, overflowX, tiny, lang: document.documentElement.lang };
+      return { at: location.pathname, title: document.title, textLength: (document.body.innerText || '').trim().length, h1s, jumps, unnamed, small, smallDesc, unlabelled, imgsNoAlt, overflowX, tiny, lang: document.documentElement.lang };
     })
     .catch(() => null);
   const file = path.replace(/[^a-z0-9]+/gi, '_').replace(/^_|_$/g, '') || 'root';
