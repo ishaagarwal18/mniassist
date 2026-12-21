@@ -1,4 +1,5 @@
-import { Routes } from '@angular/router';
+import { inject } from '@angular/core';
+import { Router, Routes } from '@angular/router';
 import { formPage } from '@autoreach/layout/route-helpers';
 
 /** Routes of the Platform module (platform): the screens it owns inside the app shell. Order is the original order. Map: docs/architecture/modules.md in autoreach-api. */
@@ -218,6 +219,12 @@ export const platformRoutes: Routes = [
     path: 'settings/shipping',
     title: 'Shipping · MNI Assist',
     loadComponent: () => import('./settings/shipping-settings').then((m) => m.ArShippingSettings),
+  },
+  {
+    path: 'settings/email',
+    pathMatch: 'full',
+    redirectTo: ({ queryParams }) =>
+      inject(Router).createUrlTree(['/settings/email-sending'], { queryParams }),
   },
   {
     path: 'settings/email-sending',
