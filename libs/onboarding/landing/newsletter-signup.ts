@@ -243,6 +243,27 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         height: 44px;
       }
     }
+    .nl {
+      border-color: #53336b;
+      background: linear-gradient(135deg, #291044, #1d0b32);
+    }
+    .nl__row:focus-within {
+      border-color: #d98bff;
+      box-shadow: 0 0 0 3px #bd62e733;
+    }
+    .nl__btn {
+      background: var(--lp-gradient, linear-gradient(110deg, #c322d1, #8438f4));
+      color: #fff;
+    }
+    .nl__consent input {
+      accent-color: #b52bd2;
+    }
+    .nl__consent a {
+      color: #e1b5ff;
+    }
+    .nl__btn:focus-visible {
+      outline-color: #d98bff;
+    }
   `,
 })
 export class ArNewsletterSignup {

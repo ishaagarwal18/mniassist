@@ -310,6 +310,48 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from '@autoreac
         transform: none;
       }
     }
+    .toggle {
+      border-color: var(--lp-border, #e7ddef);
+      background: #fff;
+    }
+    .toggle button.on,
+    .plan__tag,
+    .btn--primary,
+    .btn--primary:hover {
+      background: var(--lp-gradient, linear-gradient(110deg, #c322d1, #8438f4));
+      color: #fff;
+    }
+    .toggle em,
+    .toggle button.on em,
+    .plan__features ar-icon {
+      color: #9125b5;
+    }
+    .toggle button.on em {
+      color: #f6dbff;
+    }
+    .plan,
+    .plan:hover {
+      animation: none;
+      will-change: auto;
+      border-color: var(--lp-border, #e7ddef);
+      transform: none;
+    }
+    .plan {
+      border-radius: 18px;
+      box-shadow: 0 12px 35px #632a9710;
+    }
+    .plan:hover,
+    .plan--featured {
+      border-color: #bf86e1;
+      box-shadow: 0 16px 36px #632a9720;
+    }
+    .btn {
+      border-radius: 999px;
+    }
+    .btn:focus-visible,
+    .toggle button:focus-visible {
+      outline-color: #9634d6;
+    }
   `,
 })
 export class ArLandingPlans {

@@ -39,6 +39,7 @@ import { RouterLink } from '@angular/router';
             role="region"
             [id]="'faq-a-' + i"
             [attr.aria-labelledby]="'faq-q-' + i"
+            [attr.aria-hidden]="!open().has(i)"
           >
             <div>
               <p>{{ q.a }}</p>
@@ -339,6 +340,51 @@ import { RouterLink } from '@angular/router';
       .faq__chev::after {
         transition: none;
       }
+    }
+    .faq__eyebrow {
+      background: var(--lp-soft, #f6edfc);
+      color: var(--lp-accent, #9125b5);
+    }
+    .faq__title {
+      color: var(--lp-ink, #201133);
+    }
+    .faq__title span,
+    .faq__card-icon,
+    .faq__card-btn:not(.faq__card-btn--ghost),
+    .faq__item--open .faq__chev {
+      background: var(--lp-gradient, linear-gradient(110deg, #c322d1, #8438f4));
+    }
+    .faq__title span {
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .faq__item,
+    .faq__card {
+      border-color: var(--lp-border, #e7ddef);
+    }
+    .faq__item--open,
+    .faq__item:hover {
+      border-color: #bf86e1;
+    }
+    .faq__item--open .faq__n,
+    .faq__card-btn--ghost {
+      color: var(--lp-accent, #9125b5);
+    }
+    .faq__card {
+      background: linear-gradient(140deg, #fff, #f6edfc);
+      box-shadow: 0 12px 35px #632a9710;
+    }
+    .faq__card-btn--ghost {
+      border-color: #d8b9ea;
+      background: #fff;
+    }
+    .faq__card-btn--ghost:hover {
+      background: #f6edfc;
+    }
+    .faq__q:focus-visible,
+    .faq__card-btn:focus-visible {
+      outline-color: #9634d6;
     }
   `,
 })

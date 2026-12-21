@@ -1,0 +1,93 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.estimate {
+  padding: clamp(20px, 3vw, 32px);
+  border: 1px solid #e6d7f3;
+  border-radius: 20px;
+  background: #fff;
+  color: #17243a;
+  box-shadow: 0 20px 60px #02061735;
+}
+
+.kicker {
+  color: #9520b1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+h2 {
+  margin: 8px 0;
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  line-height: 1.2;
+}
+
+.intro,
+.note {
+  color: #526176;
+  line-height: 1.5;
+}
+
+.fields {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+input {
+  width: 94px;
+  min-width: 0;
+  padding: 9px;
+  border: 1px solid #b8c6d9;
+  border-radius: 8px;
+  background: #fff;
+  color: #17243a;
+  font: inherit;
+}
+
+input:focus-visible {
+  outline: 2px solid #9634d6;
+  outline-offset: 2px;
+}
+
+.result {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: #f3e8ff;
+  color: #562087;
+}
+
+.result div,
+.result span {
+  display: block;
+}
+
+.result strong {
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  overflow-wrap: anywhere;
+}
+
+.result span,
+.note {
+  font-size: 0.78rem;
+}
+
+.note {
+  margin: 12px 0 0;
+}

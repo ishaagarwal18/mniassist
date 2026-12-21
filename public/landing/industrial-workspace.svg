@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="680" viewBox="0 0 1120 680" role="img" aria-labelledby="title desc">
+<title id="title">MNI Assist Home dashboard</title><desc id="desc">Illustrative Home dashboard using sample workspace figures and the application layout.</desc>
+<defs><symbol id="home" viewBox="0 0 24 24"><path d="M3 10l9-7 9 7v10h-6v-6H9v6H3z"/></symbol><symbol id="check" viewBox="0 0 24 24"><path d="M5 12l4 4L19 6"/></symbol><symbol id="clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z M12 7v5l4 2"/></symbol><symbol id="inbox" viewBox="0 0 24 24"><path d="M4 4h16l2 12v4H2v-4z M2 15h6l2 3h4l2-3h6"/></symbol><symbol id="bell" viewBox="0 0 24 24"><path d="M5 17h14l-2-3V9a5 5 0 0 0-10 0v5z M10 20h4"/></symbol><symbol id="users" viewBox="0 0 24 24"><path d="M9 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8z M2 21v-2a7 7 0 0 1 14 0v2 M17 5a4 4 0 0 1 0 8 M18 15a6 6 0 0 1 4 6"/></symbol><symbol id="doc" viewBox="0 0 24 24"><path d="M5 3h10l5 5v13H5z M14 3v6h6 M8 13h9 M8 17h7"/></symbol><symbol id="send" viewBox="0 0 24 24"><path d="M3 4l19 8-19 8 4-8z M7 12h15"/></symbol><symbol id="chat" viewBox="0 0 24 24"><path d="M3 4h18v13H9l-5 4v-4H3z"/></symbol><symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h8v8H3z M14 3h7v8h-7z M3 14h8v7H3z M14 14h7v7h-7z"/></symbol><symbol id="search" viewBox="0 0 24 24"><path d="M10 3a7 7 0 1 0 0 14 7 7 0 0 0 0-14z M15 15l6 6"/></symbol><symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16 M4 12h16"/></symbol><symbol id="wallet" viewBox="0 0 24 24"><path d="M3 6h17v14H3z M3 6l13-3v3 M15 11h7v5h-7z"/></symbol><symbol id="chart" viewBox="0 0 24 24"><path d="M4 20V4 M4 20h17 M8 16l4-5 4 2 5-7"/></symbol><symbol id="box" viewBox="0 0 24 24"><path d="M3 7l9-4 9 4v11l-9 4-9-4z M3 7l9 5 9-5 M12 12v10"/></symbol></defs>
+<g font-family="Inter, Segoe UI, Arial, sans-serif">
+<rect x="0" y="0" width="1120" height="680" rx="0" fill="#f9fafb" stroke="none"/>
+<rect x="0" y="0" width="208" height="680" rx="0" fill="#0b1f33" stroke="none"/>
+<rect x="16" y="16" width="38" height="30" rx="5" fill="#ffffff" stroke="none"/>
+<path d="M20 40V21h7l8 10 8-10h7v19h-5V27L35 38 25 27v13z" fill="#145dc5"/><path d="M28 40l10-13 3 3-8 10z" fill="#159b9b"/>
+<text x="64" y="32" font-size="18" fill="#ffffff" font-weight="700" text-anchor="start">MNI Assist</text>
+<text x="64" y="47" font-size="10" fill="#aab9cb" font-weight="400" text-anchor="start">Industrial workspace</text>
+<rect x="14" y="66" width="180" height="32" rx="6" fill="#132c47" stroke="#29435d"/>
+<text x="24" y="86" font-size="12" fill="#d4deeb" font-weight="500" text-anchor="start">Workspace</text>
+<rect x="14" y="108" width="180" height="32" rx="6" fill="#132c47" stroke="#29435d"/>
+<use href="#search" x="24" y="116" width="15" height="15" fill="none" stroke="#aab9cb" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="46" y="128" font-size="12" fill="#aab9cb" font-weight="400" text-anchor="start">Search menu</text>
+<use href="#grid" x="22" y="160" width="17" height="17" fill="none" stroke="#b8c7d9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="49" y="174" font-size="13" fill="#cbd5e1" font-weight="500" text-anchor="start">Get started</text>
+<rect x="10" y="188" width="188" height="33" rx="6" fill="#163c66" stroke="none"/>
+<rect x="10" y="188" width="3" height="33" rx="1" fill="#3b82f6" stroke="none"/>
+<use href="#home" x="22" y="195" width="17" height="17" fill="none" stroke="#8eb7ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="49" y="209" font-size="13" fill="#ffffff" font-weight="650" text-anchor="start">Home</text>
+<use href="#check" x="22" y="230" width="17" height="17" fill="none" stroke="#b8c7d9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="49" y="244" font-size="13" fill="#cbd5e1" font-weight="500" text-anchor="start">Tasks</text>
+<use href="#clock" x="22" y="265" width="17" height="17" fill="none" stroke="#b8c7d9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="49" y="279" font-size="13" fill="#cbd5e1" font-weight="500" text-anchor="start">Meetings</text>
+<use href="#bell" x="22" y="300" width="17" height="17" fill="none" stroke="#b8c7d9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="49" y="314" font-size="13" fill="#cbd5e1" font-weight="500" text-anchor="start">Notifications</text>
+<use href="#inbox" x="22" y="335" width="17" height="17" fill="none" stroke="#b8c7d9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="49" y="349" font-size="13" fill="#cbd5e1" font-weight="500" text-anchor="start">Inbox</text>
+<path d="M16 371H192" stroke="#29435d" stroke-width="1"/>
+<text x="21" y="393" font-size="10" fill="#92a6bd" font-weight="650" text-anchor="start">CUSTOMERS</text>
+<use href="#users" x="22" y="408" width="16" height="16" fill="none" stroke="#b8c7d9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="421" font-size="12" fill="#cbd5e1" font-weight="500" text-anchor="start">Customer overview</text>
+<use href="#doc" x="22" y="442" width="16" height="16" fill="none" stroke="#b8c7d9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="455" font-size="12" fill="#cbd5e1" font-weight="500" text-anchor="start">Enquiries</text>
+<use href="#doc" x="22" y="476" width="16" height="16" fill="none" stroke="#b8c7d9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="489" font-size="12" fill="#cbd5e1" font-weight="500" text-anchor="start">Quotations</text>
+<use href="#chat" x="22" y="510" width="16" height="16" fill="none" stroke="#b8c7d9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="523" font-size="12" fill="#cbd5e1" font-weight="500" text-anchor="start">Conversations</text>
+<path d="M16 555H192" stroke="#29435d" stroke-width="1"/>
+<text x="21" y="578" font-size="10" fill="#92a6bd" font-weight="650" text-anchor="start">SALES</text>
+<use href="#chart" x="22" y="591" width="16" height="16" fill="none" stroke="#b8c7d9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="604" font-size="12" fill="#cbd5e1" font-weight="500" text-anchor="start">Sales pipeline</text>
+<use href="#doc" x="22" y="626" width="16" height="16" fill="none" stroke="#b8c7d9" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="48" y="639" font-size="12" fill="#cbd5e1" font-weight="500" text-anchor="start">Orders &amp; invoices</text>
+<rect x="208" y="0" width="912" height="70" rx="0" fill="#ffffff" stroke="none"/>
+<path d="M208 69H1120" stroke="#e2e8f0" stroke-width="1"/>
+<text x="230" y="29" font-size="21" fill="#0f172a" font-weight="700" text-anchor="start">Home</text>
+<text x="230" y="49" font-size="12" fill="#64748b" font-weight="400" text-anchor="start">WhatsApp Business Overview</text>
+<rect x="853" y="18" width="109" height="34" rx="7" fill="#ffffff" stroke="#d3dae5"/>
+<use href="#wallet" x="864" y="26" width="16" height="16" fill="none" stroke="#64748b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="885" y="40" font-size="12" fill="#334155" font-weight="600" text-anchor="start">Wallet</text>
+<rect x="973" y="18" width="129" height="34" rx="7" fill="#1769ff" stroke="none"/>
+<use href="#plus" x="984" y="27" width="15" height="15" fill="none" stroke="#ffffff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1005" y="40" font-size="12" fill="#ffffff" font-weight="600" text-anchor="start">New campaign</text>
+<rect x="230" y="91" width="205" height="113" rx="10" fill="#ffffff" stroke="#d3dae5"/>
+<text x="243" y="113" font-size="10" fill="#64748b" font-weight="650" text-anchor="start">OPEN ENQUIRIES</text>
+<rect x="390" y="125" width="31" height="31" rx="7" fill="#e2ecff" stroke="none"/>
+<use href="#doc" x="397" y="132" width="17" height="17" fill="none" stroke="#1258e0" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="243" y="153" font-size="27" fill="#0f172a" font-weight="700" text-anchor="start">18</text>
+<rect x="243" y="165" width="111.6" height="22" rx="5" fill="#e2ecff" stroke="none"/>
+<text x="250" y="180" font-size="11" fill="#1258e0" font-weight="600" text-anchor="start">+4 new this week</text>
+<rect x="448" y="91" width="205" height="113" rx="10" fill="#ffffff" stroke="#d3dae5"/>
+<text x="461" y="113" font-size="10" fill="#64748b" font-weight="650" text-anchor="start">QUOTATIONS AWAITING REPLY</text>
+<rect x="608" y="125" width="31" height="31" rx="7" fill="#fffbeb" stroke="none"/>
+<use href="#doc" x="615" y="132" width="17" height="17" fill="none" stroke="#b45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="461" y="153" font-size="27" fill="#0f172a" font-weight="700" text-anchor="start">7</text>
+<rect x="461" y="165" width="56.699999999999996" height="22" rx="5" fill="#fffbeb" stroke="none"/>
+<text x="468" y="180" font-size="11" fill="#b45309" font-weight="600" text-anchor="start">In play</text>
+<rect x="666" y="91" width="205" height="113" rx="10" fill="#ffffff" stroke="#d3dae5"/>
+<text x="679" y="113" font-size="10" fill="#64748b" font-weight="650" text-anchor="start">SENT IN LAST 24H</text>
+<rect x="826" y="125" width="31" height="31" rx="7" fill="#f0fdfa" stroke="none"/>
+<use href="#send" x="833" y="132" width="17" height="17" fill="none" stroke="#0f766e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="679" y="153" font-size="27" fill="#0f172a" font-weight="700" text-anchor="start">1,248</text>
+<rect x="679" y="165" width="111.6" height="22" rx="5" fill="#f0fdfa" stroke="none"/>
+<text x="686" y="180" font-size="11" fill="#0f766e" font-weight="600" text-anchor="start">Success rate 98%</text>
+<rect x="884" y="91" width="205" height="113" rx="10" fill="#ffffff" stroke="#d3dae5"/>
+<text x="897" y="113" font-size="10" fill="#64748b" font-weight="650" text-anchor="start">OPEN CONVERSATIONS</text>
+<rect x="1044" y="125" width="31" height="31" rx="7" fill="#e2ecff" stroke="none"/>
+<use href="#inbox" x="1051" y="132" width="17" height="17" fill="none" stroke="#4338ca" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="897" y="153" font-size="27" fill="#0f172a" font-weight="700" text-anchor="start">24</text>
+<rect x="897" y="165" width="87.19999999999999" height="22" rx="5" fill="#e2ecff" stroke="none"/>
+<text x="904" y="180" font-size="11" fill="#4338ca" font-weight="600" text-anchor="start">3 unassigned</text>
+<rect x="230" y="223" width="520" height="210" rx="10" fill="#ffffff" stroke="#d3dae5"/>
+<text x="247" y="250" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start">Needs You Today</text>
+<rect x="633" y="234" width="99" height="23" rx="5" fill="#fff7ed" stroke="#fed7aa"/>
+<text x="682" y="250" font-size="11" fill="#b45309" font-weight="600" text-anchor="middle">3 action items</text>
+<path d="M247 262H733" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="247" y="274" width="32" height="32" rx="7" fill="#fef2f2" stroke="none"/>
+<use href="#doc" x="254" y="281" width="18" height="18" fill="none" stroke="#b91c1c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="291" y="287" font-size="13" fill="#17202a" font-weight="600" text-anchor="start">2 invoices are past the due date</text>
+<text x="291" y="304" font-size="11" fill="#64748b" font-weight="400" text-anchor="start">₹42,000 still to collect</text>
+<path d="M291 315H732" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="247" y="324" width="32" height="32" rx="7" fill="#fffbeb" stroke="none"/>
+<use href="#check" x="254" y="331" width="18" height="18" fill="none" stroke="#b45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="291" y="337" font-size="13" fill="#17202a" font-weight="600" text-anchor="start">3 tasks are due today</text>
+<text x="291" y="354" font-size="11" fill="#64748b" font-weight="400" text-anchor="start">Your list for today</text>
+<path d="M291 365H732" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="247" y="374" width="32" height="32" rx="7" fill="#fffbeb" stroke="none"/>
+<use href="#box" x="254" y="381" width="18" height="18" fill="none" stroke="#b45309" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="291" y="387" font-size="13" fill="#17202a" font-weight="600" text-anchor="start">2 items are below minimum stock</text>
+<text x="291" y="404" font-size="11" fill="#64748b" font-weight="400" text-anchor="start">Order more before they run out</text>
+<rect x="230" y="449" width="520" height="209" rx="10" fill="#ffffff" stroke="#d3dae5"/>
+<text x="247" y="476" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start">Recent Campaigns</text>
+<text x="731" y="476" font-size="12" fill="#1258e0" font-weight="600" text-anchor="end">View all ›</text>
+<rect x="247" y="490" width="486" height="29" rx="4" fill="#f1f5f9" stroke="none"/>
+<text x="256" y="509" font-size="11" fill="#475569" font-weight="600" text-anchor="start">Campaign</text>
+<text x="468" y="509" font-size="11" fill="#475569" font-weight="600" text-anchor="start">State</text>
+<text x="568" y="509" font-size="11" fill="#475569" font-weight="600" text-anchor="start">Sent</text>
+<text x="669" y="509" font-size="11" fill="#475569" font-weight="600" text-anchor="start">Cost</text>
+<text x="256" y="546" font-size="12" fill="#1258e0" font-weight="600" text-anchor="start">Service reminders</text>
+<rect x="461" y="531" width="80" height="21" rx="5" fill="#ecfdf5" stroke="#a7f3d0"/>
+<text x="501" y="546" font-size="10" fill="#047857" font-weight="600" text-anchor="middle">Completed</text>
+<text x="568" y="546" font-size="12" fill="#334155" font-weight="500" text-anchor="start">840</text>
+<text x="669" y="546" font-size="12" fill="#334155" font-weight="500" text-anchor="start">₹420</text>
+<path d="M247 560H733" stroke="#e2e8f0" stroke-width="1"/>
+<text x="256" y="585" font-size="12" fill="#1258e0" font-weight="600" text-anchor="start">Dealer follow-up</text>
+<rect x="461" y="570" width="80" height="21" rx="5" fill="#ecfdf5" stroke="#a7f3d0"/>
+<text x="501" y="585" font-size="10" fill="#047857" font-weight="600" text-anchor="middle">Completed</text>
+<text x="568" y="585" font-size="12" fill="#334155" font-weight="500" text-anchor="start">408</text>
+<text x="669" y="585" font-size="12" fill="#334155" font-weight="500" text-anchor="start">₹204</text>
+<path d="M247 599H733" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="766" y="223" width="336" height="210" rx="10" fill="#ffffff" stroke="#d3dae5"/>
+<text x="783" y="250" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start">Channel Health</text>
+<path d="M783 262H1085" stroke="#e2e8f0" stroke-width="1"/>
+<rect x="783" y="274" width="302" height="53" rx="8" fill="#ecfdf5" stroke="#a7f3d0"/>
+<circle cx="798" cy="291" r="5" fill="#10b981"/>
+<text x="811" y="296" font-size="13" fill="#065f46" font-weight="700" text-anchor="start">Good quality</text>
+<text x="798" y="315" font-size="11" fill="#047857" font-weight="400" text-anchor="start">Your WhatsApp channel is healthy</text>
+<text x="783" y="352" font-size="12" fill="#64748b" font-weight="600" text-anchor="start">Rolling 24-Hour Tier</text>
+<text x="1085" y="352" font-size="12" fill="#334155" font-weight="600" text-anchor="end">28% used</text>
+<rect x="783" y="363" width="302" height="8" rx="4" fill="#e2e8f0" stroke="none"/>
+<rect x="783" y="363" width="85" height="8" rx="4" fill="#14b8a6" stroke="none"/>
+<text x="783" y="395" font-size="11" fill="#64748b" font-weight="400" text-anchor="start">24h Active Recipients</text>
+<text x="1085" y="395" font-size="13" fill="#0f172a" font-weight="600" text-anchor="end">280</text>
+<text x="783" y="415" font-size="11" fill="#64748b" font-weight="400" text-anchor="start">Daily Limit</text>
+<text x="1085" y="415" font-size="13" fill="#0f172a" font-weight="600" text-anchor="end">1,000</text>
+<rect x="766" y="449" width="336" height="209" rx="10" fill="#ffffff" stroke="#d3dae5"/>
+<text x="783" y="476" font-size="18" fill="#0f172a" font-weight="700" text-anchor="start">Message Mix</text>
+<text x="1085" y="476" font-size="11" fill="#64748b" font-weight="500" text-anchor="end">Rolling 24h</text>
+<rect x="783" y="494" width="302" height="12" rx="5" fill="#e2e8f0" stroke="none"/>
+<rect x="783" y="494" width="163" height="12" rx="5" fill="#2563eb" stroke="none"/>
+<rect x="946" y="494" width="91" height="12" rx="0" fill="#14b8a6" stroke="none"/>
+<rect x="1037" y="494" width="48" height="12" rx="4" fill="#818cf8" stroke="none"/>
+<rect x="784" y="517" width="9" height="9" rx="2" fill="#2563eb" stroke="none"/>
+<text x="800" y="526" font-size="12" fill="#475569" font-weight="400" text-anchor="start">Marketing</text>
+<text x="1085" y="526" font-size="12" fill="#334155" font-weight="600" text-anchor="end">54%</text>
+<rect x="784" y="546" width="9" height="9" rx="2" fill="#14b8a6" stroke="none"/>
+<text x="800" y="555" font-size="12" fill="#475569" font-weight="400" text-anchor="start">Utility</text>
+<text x="1085" y="555" font-size="12" fill="#334155" font-weight="600" text-anchor="end">30%</text>
+<rect x="784" y="575" width="9" height="9" rx="2" fill="#818cf8" stroke="none"/>
+<text x="800" y="584" font-size="12" fill="#475569" font-weight="400" text-anchor="start">Service</text>
+<text x="1085" y="584" font-size="12" fill="#334155" font-weight="600" text-anchor="end">16%</text>
+<rect x="783" y="609" width="302" height="33" rx="6" fill="#f0fdfa" stroke="#ccfbf1"/>
+<text x="795" y="630" font-size="11" fill="#0f766e" font-weight="600" text-anchor="start">Free customer messages</text>
+</g></svg>
