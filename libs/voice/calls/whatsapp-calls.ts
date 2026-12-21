@@ -198,9 +198,7 @@ import { ArGrid } from '@autoreach/ui/grid';
               <ng-template #template let-c>
                 <input
                   type="checkbox"
-                  [attr.aria-label]="
-                    'Select the call with ' + (c.contactName || '+' + c.contactWaId)
-                  "
+                  [attr.aria-label]="'Select the call with ' + callerName(c)"
                   [checked]="selected().has(c.id)"
                   [disabled]="inProgress(c)"
                   (change)="toggle(c.id, $any($event.target).checked)"
@@ -210,7 +208,7 @@ import { ArGrid } from '@autoreach/ui/grid';
             <e-column field="contactName" headerText="Customer" width="200">
               <ng-template #template let-c>
                 <div>
-                  <strong>{{ c.contactName || '+' + c.contactWaId }}</strong>
+                  <strong>{{ callerName(c) }}</strong>
                   @if (c.contactName && c.contactWaId) {
                     <span class="wa__muted ar-mono block">+{{ c.contactWaId }}</span>
                   }
@@ -271,9 +269,7 @@ import { ArGrid } from '@autoreach/ui/grid';
                     type="button"
                     variant="ghost"
                     [disabled]="deleting()"
-                    [attr.aria-label]="
-                      'Delete the call with ' + (c.contactName || '+' + c.contactWaId)
-                    "
+                    [attr.aria-label]="'Delete the call with ' + callerName(c)"
                     (click)="deleteOne(c)"
                   >
                     Delete
@@ -530,6 +526,11 @@ export class ArWhatsAppCalls {
   });
 
   /** A call still ringing or being talked on can't be deleted; the server refuses it too. */
+  /** Who the call was with: their name, else their number, else a plain label rather than "+null". */
+  protected callerName(c: WhatsAppCallDto): string {
+    return c.contactName || (c.contactWaId ? '+' + c.contactWaId : 'Unknown number');
+  }
+
   protected inProgress(c: WhatsAppCallDto): boolean {
     if (c.endedAtUtc) return false;
     if (c.status === 'Answered') return true;
