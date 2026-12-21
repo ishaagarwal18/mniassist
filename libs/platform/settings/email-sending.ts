@@ -221,7 +221,7 @@ export class ArEmailSending {
   private apply(c: EmailChannelDto): void {
     this.channel.set(c);
     // The placeholder address is not a real value — leave the box empty so it is obvious it still needs one.
-    this.fromName.set(c.fromName);
+    this.fromName.set(c.fromName ?? '');
     this.fromAddress.set(c.isSenderConfigured ? c.fromAddress : '');
     this.replyTo.set(c.replyToAddress ?? '');
     this.route.set(c.usesCustomSmtp ? 'own' : 'shared');

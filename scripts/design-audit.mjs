@@ -222,13 +222,20 @@ const page = await ctx.newPage();
 const report = [];
 const targets = Object.entries(modules)
   .filter(([m]) => !only || m === only)
-  .flatMap(([m, paths]) => paths.map((p) => [m, '/' + p.replace(/^\//, '')]));
+  .flatMap(([m, paths]) => paths.map((p) => [m, '/' + p.replace(/^\//, '')]))
+  .filter(([, p]) => !process.env.AUDIT_PATH || p === process.env.AUDIT_PATH);
 let first = true;
 for (const [module, path] of targets) {
+  // A screen that throws on the stub's empty data leaves its buttons unrendered; count the errors so that shows in the report.
+  let consoleErrors = 0;
+  const onConsole = (m) => {
+    if (m.type() === 'error') consoleErrors++;
+  };
+  page.on('console', onConsole);
   await page
     .goto(base + path, { waitUntil: 'domcontentloaded', timeout: 45000 })
     .catch(() => undefined);
-  await page.waitForTimeout(first ? 4000 : 1400);
+  await page.waitForTimeout(first ? 4000 : Number(process.env.AUDIT_WAIT) || 1400);
   first = false;
   const audit = await page
     .evaluate(() => {
@@ -250,7 +257,22 @@ for (const [module, path] of targets) {
       const buttons = [...document.querySelectorAll('button, [role=button], a[href]')].filter(
         visible,
       );
-      const unnamed = buttons.filter((b) => !name(b)).length;
+      const unnamedEls = buttons.filter((b) => !name(b));
+      const unnamed = unnamedEls.length;
+      const unnamedDesc = unnamedEls
+        .slice(0, 6)
+        .map(
+          (b) =>
+            b.innerHTML.slice(0, 160) +
+            ' || ' +
+            (b.getAttribute('class') ?? '') +
+            ' || ' +
+            getComputedStyle(b).fontSize +
+            ' ' +
+            getComputedStyle(b).color +
+            ' ' +
+            getComputedStyle(b).width,
+        );
       const smallEls = buttons.filter((b) => {
         const r = b.getBoundingClientRect();
         return r.width < 24 || r.height < 24;
@@ -260,7 +282,7 @@ for (const [module, path] of targets) {
         .slice(0, 6)
         .map(
           (b) =>
-            `${b.tagName.toLowerCase()}${typeof b.className === 'string' && b.className ? '.' + b.className.trim().split(/\s+/)[0] : ''} ${Math.round(b.getBoundingClientRect().width)}x${Math.round(b.getBoundingClientRect().height)}`,
+            `${b.tagName.toLowerCase()}${typeof b.className === 'string' && b.className ? '.' + b.className.trim().split(/\s+/)[0] : ''} ${Math.round(b.getBoundingClientRect().width)}x${Math.round(b.getBoundingClientRect().height)} "${(b.innerText || '').trim().slice(0, 30)}" in ${(b.parentElement?.tagName ?? '').toLowerCase()}.${(b.parentElement?.className?.toString() ?? '').split(/\s+/)[0]}`,
         );
       const fields = [
         ...document.querySelectorAll(
@@ -300,6 +322,7 @@ for (const [module, path] of targets) {
         h1s,
         jumps,
         unnamed,
+        unnamedDesc,
         small,
         smallDesc,
         unlabelled,
@@ -314,7 +337,8 @@ for (const [module, path] of targets) {
   await page
     .screenshot({ path: resolve(shots, module + '__' + file + '.png') })
     .catch(() => undefined);
-  report.push({ module, path, ...audit });
+  page.off('console', onConsole);
+  report.push({ module, path, consoleErrors, ...audit });
 }
 await browser.close();
 write(resolve(shots, 'report.json'), JSON.stringify(report, null, 1));
