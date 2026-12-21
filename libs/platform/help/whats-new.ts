@@ -710,6 +710,9 @@ export const RELEASES: Release[] = [
       align-content: start;
       gap: 20px;
     }
+    .wn__release li a {
+      padding-block: 4px;
+    }
     .wn__release {
       min-width: 0;
       overflow-wrap: anywhere;

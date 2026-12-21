@@ -336,6 +336,8 @@
   margin: 0;
 }
 .list__empty a {
+  display: inline-block;
+  padding-block: 3px;
   color: var(--ar-blue-600);
 }
 

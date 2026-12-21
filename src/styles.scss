@@ -41,6 +41,13 @@ a:hover {
   color: var(--ar-blue-700);
 }
 
+/* A link inside a sentence is only as tall as its text (16px). Vertical padding gives it a 24px
+   target without moving the lines around it, because padding on an inline box does not push lines apart. */
+p a:not([ar-button]),
+.e-msg-content a:not([ar-button]) {
+  padding-block: 5px;
+}
+
 button {
   font-family: inherit;
 }
