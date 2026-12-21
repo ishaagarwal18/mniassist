@@ -1,0 +1,43 @@
+<section class="estimate" aria-labelledby="estimate-title">
+  <p class="kicker">Your savings estimate</p>
+  <h2 id="estimate-title">What could faster follow-ups save?</h2>
+  <p class="intro">Adjust the example inputs to match your team.</p>
+  <div class="fields">
+    <label>
+      <span>Follow-ups per month</span>
+      <input
+        type="number"
+        min="0"
+        max="1000000"
+        value="200"
+        (input)="update('followups', $event)"
+      />
+    </label>
+    <label>
+      <span>Minutes saved per follow-up</span>
+      <input type="number" min="0" max="120" value="10" (input)="update('minutes', $event)" />
+    </label>
+    <label>
+      <span>Staff cost per hour (₹)</span>
+      <input
+        type="number"
+        min="0"
+        max="1000000"
+        value="300"
+        (input)="update('hourlyCost', $event)"
+      />
+    </label>
+  </div>
+  <div class="result" aria-live="polite" aria-atomic="true">
+    <div>
+      <strong>{{ hoursLabel() }} h</strong><span>Potential time saved / month</span>
+    </div>
+    <div>
+      <strong>₹{{ valueLabel() }}</strong
+      ><span>Value of time / month</span>
+    </div>
+  </div>
+  <p class="note">
+    Illustrative estimate using your inputs. Excludes subscription, messaging and other costs.
+  </p>
+</section>

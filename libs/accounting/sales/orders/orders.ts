@@ -41,6 +41,7 @@ import {
   orderStatusLabel,
   orderStatusTone,
 } from '../sales-records.logic';
+import { salesOrdersEmptyText } from './orders-empty';
 
 @Component({
   selector: 'ar-sales-orders',
@@ -108,6 +109,8 @@ export class ArSalesOrders {
   readonly cancelledCount = computed(
     () => this.orders().filter((o) => o.status === SalesOrderStatus.Cancelled).length,
   );
+
+  protected readonly emptyText = computed(() => salesOrdersEmptyText(this.orders().length));
 
   filteredOrders = computed(() => {
     let list = this.orders();

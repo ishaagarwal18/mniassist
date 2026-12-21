@@ -52,12 +52,12 @@ import { ArIcon } from '@autoreach/ui';
         <p class="demo__msg">Can you confirm the price and delivery date for the 3 drives?</p>
         <div class="demo__suggest">
           <span class="demo__tag"><ar-icon name="sparkle" [size]="12" /> Suggested replies</span>
-          <button type="button" tabindex="-1">
+          <span class="demo__reply">
             I'll send the quotation for 3 drives today, with delivery before 18 Nov.
-          </button>
-          <button type="button" tabindex="-1">
+          </span>
+          <span class="demo__reply">
             Let me check stock for the 3 drives and confirm the date within the hour.
-          </button>
+          </span>
         </div>
         <figcaption>Example</figcaption>
       </figure>
@@ -216,7 +216,7 @@ import { ArIcon } from '@autoreach/ui';
       display: grid;
       gap: 6px;
     }
-    .demo__suggest button {
+    .demo__reply {
       text-align: left;
       padding: 8px 10px;
       border: 1px solid #a6ebe4;
@@ -249,6 +249,32 @@ import { ArIcon } from '@autoreach/ui';
         animation: none;
         transform: none;
       }
+    }
+    .ai__eyebrow,
+    .demo__tag {
+      color: var(--lp-accent, #9125b5);
+    }
+    .ai__dot,
+    .demo__summary,
+    .demo__reply {
+      border-color: var(--lp-border, #e7ddef);
+      background: var(--lp-soft, #f6edfc);
+    }
+    .ai__dot {
+      color: var(--lp-accent, #9125b5);
+    }
+    .demo__avatar {
+      background: #f2e4ff;
+      color: #9125b5;
+    }
+    .demo {
+      animation: none;
+      will-change: auto;
+      border-color: var(--lp-border, #e7ddef);
+      box-shadow: 0 12px 35px #24232b12;
+    }
+    .demo:hover {
+      transform: none;
     }
   `,
 })

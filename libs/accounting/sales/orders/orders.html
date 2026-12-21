@@ -213,7 +213,7 @@
       arGrid="sales-orders"
       [arGridError]="loadError()"
       (arGridRetry)="loadOrders()"
-      arGridEmpty="No sales orders match your criteria. Press “New sales order” when a customer confirms their purchase."
+      [arGridEmpty]="emptyText()"
       [dataSource]="filteredOrders()"
       (recordClick)="onOrderClick($event)"
       aria-label="Sales orders"
