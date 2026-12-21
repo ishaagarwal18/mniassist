@@ -147,7 +147,7 @@
       Share with everyone in the workspace
     </label>
 
-    <p class="cd__wh">Tiles <span class="cd__wh-note">drag ⋮⋮ to reorder · up to 12</span></p>
+    <p class="cd__wh">Tiles <span class="cd__wh-note">Drag ⋮⋮ to reorder. Up to 12 tiles.</span></p>
     @for (row of rows(); track $index; let i = $index; let last = $last) {
       <div
         class="cd__row"
@@ -265,7 +265,7 @@
         Cancel
       </button>
       <button ar-button type="button" variant="primary" [disabled]="saving()" (click)="save()">
-        {{ saving() ? 'Saving…' : 'Save' }}
+        {{ saving() ? 'Saving…' : editingId() ? 'Save dashboard' : 'Create dashboard' }}
       </button>
     </div>
   </ar-dialog>

@@ -518,7 +518,7 @@ const EMPTY_FORM: ConnectionForm = {
           /></label>
           @if (!d.id) {
             <label
-              >Kind
+              >Type
               <select [(ngModel)]="d.source">
                 <option [ngValue]="leadForm">Google lead form</option>
                 <option [ngValue]="websiteForm">Website form</option>
@@ -526,10 +526,11 @@ const EMPTY_FORM: ConnectionForm = {
             >
           }
           <label
-            >Only this Google form id (optional) <input [(ngModel)]="d.formId" maxlength="100"
+            >Limit to one Google lead form ID (optional)
+            <input [(ngModel)]="d.formId" maxlength="100"
           /></label>
           <label
-            >Only this campaign id (optional) <input [(ngModel)]="d.campaignId" maxlength="100"
+            >Limit to one campaign ID (optional) <input [(ngModel)]="d.campaignId" maxlength="100"
           /></label>
           @if (d.source === websiteForm) {
             <label class="ga__wide"
@@ -546,7 +547,7 @@ const EMPTY_FORM: ConnectionForm = {
             [disabled]="busy() || !d.name.trim()"
             (click)="saveConnection(d)"
           >
-            Save
+            {{ d.id ? 'Save connection' : 'Add connection' }}
           </button>
         </div>
       </ar-dialog>
