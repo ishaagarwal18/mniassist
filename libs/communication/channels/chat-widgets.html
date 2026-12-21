@@ -125,7 +125,9 @@
         [checked]="draft().isActive"
         (change)="patch('isActive', $any($event.target).checked)"
       />
-      <span>Active — a paused link still works but new clicks are not counted</span>
+      <span
+        >Active. If you turn this off, the link still works but its clicks are not counted.</span
+      >
     </label>
 
     @if (error(); as msg) {
@@ -135,7 +137,7 @@
     <div dialogActions>
       <button ar-button variant="ghost" (click)="editorOpen.set(false)">Cancel</button>
       <button ar-button variant="primary" [disabled]="busy()" (click)="save()">
-        {{ busy() ? 'Saving…' : editingId() ? 'Save' : 'Create' }}
+        {{ busy() ? 'Saving…' : editingId() ? 'Save link' : 'Create link' }}
       </button>
     </div>
   </ar-dialog>

@@ -326,7 +326,7 @@ export interface RoleTreeRow {
             [disabled]="roleBusy()"
             (click)="saveRole()"
           >
-            {{ roleBusy() ? 'Saving…' : 'Save' }}
+            {{ roleBusy() ? 'Saving…' : 'Create role' }}
           </button>
         </div>
       </ar-dialog>
