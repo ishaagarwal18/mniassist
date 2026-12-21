@@ -392,6 +392,14 @@ export const NAV: readonly NavGroup[] = [
         //tenantOnly: true,
       },
       {
+        label: 'Plant sites & machine health',
+        icon: 'account-health',
+        route: '/installed-base/sites',
+        permission: 'AutoReach.InstalledBase.Twin',
+        feature: 'InstalledBase',
+        //tenantOnly: true,
+      },
+      {
         label: 'Discontinued parts',
         icon: 'obsolescence-radar',
         route: '/obsolescence',
@@ -405,6 +413,7 @@ export const NAV: readonly NavGroup[] = [
         route: '/spares',
         permission: 'AutoReach.InstalledBase',
         feature: 'InstalledBase',
+        menu: 'reports',
         //tenantOnly: true,
       },
       {
