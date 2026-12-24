@@ -106,6 +106,7 @@ export class EnquiryService {
           stage: input.stage,
           pipelineId: input.pipelineId,
           ownerUserId: input.ownerUserId,
+          contactId: input.contactId,
           filter: input.filter,
           sorting: input.sorting,
           skipCount: input.skipCount,

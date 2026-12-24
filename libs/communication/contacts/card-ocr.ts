@@ -98,11 +98,24 @@ export async function recognizeCard(
     phase = 1;
     await worker.setParameters({ tessedit_pageseg_mode: PSM.SPARSE_TEXT });
     const second = await worker.recognize(image);
+    let sparse = second.data.text ?? '';
+
+    // Nothing came out of the cleaned-up picture (the clean-up can wash out a soft webcam frame): read the photo as it is.
+    let main = text;
+    if (!main.trim() && !sparse.trim()) {
+      await worker.setParameters({ tessedit_pageseg_mode: PSM.AUTO });
+      const raw = await worker.recognize(file);
+      main = raw.data.text ?? '';
+      await worker.setParameters({ tessedit_pageseg_mode: PSM.SPARSE_TEXT });
+      sparse = (await worker.recognize(file)).data.text ?? '';
+    }
+    // The line read found nothing but the sparse read did: use it as the text.
+    if (!main.trim() && sparse.trim()) main = sparse;
 
     return {
-      text,
-      reliable: lines.length ? reliable : text,
-      sparse: second.data.text ?? '',
+      text: main,
+      reliable: lines.length && text.trim() ? reliable : main,
+      sparse,
       confidence,
     };
   } finally {

@@ -330,63 +330,6 @@
   margin-top: 2px;
 }
 
-/* Sticky Action Bar Footer */
-.form-sticky-footer {
-  position: sticky;
-  bottom: 0;
-  z-index: 20;
-  background: color-mix(in srgb, var(--ar-white, #ffffff) 92%, transparent);
-  backdrop-filter: blur(8px);
-  border: 1px solid var(--ar-line-200);
-  border-radius: 12px;
-  padding: 12px 20px;
-  box-shadow: 0 -4px 16px rgba(16, 27, 48, 0.05);
-  margin-top: 8px;
-}
-
-.form-sticky-footer__inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.form-status-indicator {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  font-size: var(--ar-fs-xs);
-  font-weight: 500;
-  color: var(--ar-ink-500, #64748b);
-}
-
-.status-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #10b981;
-}
-
-.form-footer-buttons {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.btn-cancel {
-  font-size: var(--ar-fs-sm);
-  font-weight: 600;
-  color: var(--ar-ink-700, #475569);
-}
-
-.btn-submit {
-  font-size: var(--ar-fs-sm);
-  font-weight: 600;
-  padding: 0 18px;
-  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
-}
-
 .tb-btn {
   font-size: var(--ar-fs-sm);
   font-weight: 600;
@@ -409,20 +352,5 @@
 
   :host ::ng-deep .ar-card__body {
     padding: 12px 16px 20px !important;
-  }
-
-  .form-sticky-footer {
-    padding: 10px 14px;
-    border-radius: 0;
-    margin: 8px -12px -36px;
-  }
-
-  .form-status-indicator {
-    display: none;
-  }
-
-  .form-footer-buttons {
-    width: 100%;
-    justify-content: flex-end;
   }
 }
