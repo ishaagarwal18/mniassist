@@ -153,27 +153,6 @@
 .qe__pick:focus-within {
   z-index: 20;
 }
-// The lines grid: keep the header one compact row (the house style lets it grow with wrapped text and the
-// grid fills its parent's height, which made the header tall).
-:host ::ng-deep ejs-grid[arGrid='quotation-lines'] {
-  height: auto !important;
-
-  .e-gridheader,
-  .e-headercontent {
-    height: auto !important;
-  }
-  th.e-headercell {
-    height: 34px !important;
-    padding: 4px 8px !important;
-    line-height: 1.2;
-  }
-  th.e-headercell .e-headercelldiv,
-  th.e-headercell .e-headertext {
-    white-space: nowrap !important;
-    line-height: 1.2 !important;
-    height: auto !important;
-  }
-}
 .qe__menu {
   position: absolute;
   top: 100%;
