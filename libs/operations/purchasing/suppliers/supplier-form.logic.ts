@@ -1,3 +1,5 @@
+import { phoneProblem } from '@autoreach/core/util/phone-countries';
+import { toInternationalDigits } from '@autoreach/core/util/phone-digits';
 import type { SaveSupplierInput, SupplierDto } from '@autoreach/api/inventory/purchasing.service';
 import { isValidGstin } from '@autoreach/core/util/gstin';
 
@@ -60,6 +62,9 @@ export function validateSupplierForm(f: SupplierForm): Record<string, string> {
     e['gstin'] = 'A GSTIN has 15 characters, like 27AABCU9603R1ZM.';
   const lead = f.leadDays.trim();
   if (lead && (!/^\d{1,3}$/.test(lead) || Number(lead) > 365)) e['leadDays'] = '0 to 365 days.';
+  // The number has the length its country allows (the country is the one the code names).
+  const phone = phoneProblem(toInternationalDigits(f.phone));
+  if (phone) e['phone'] = phone;
   const email = f.email.trim();
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) e['email'] = 'Enter a valid email.';
   const account = f.bankAccountNumber.replace(/\s/g, '');

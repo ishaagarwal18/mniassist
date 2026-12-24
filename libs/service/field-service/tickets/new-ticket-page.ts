@@ -1,3 +1,6 @@
+import { ArPhoneField } from '@autoreach/ui/phone-field';
+import { phoneProblem } from '@autoreach/core/util/phone-countries';
+import { toInternationalDigits } from '@autoreach/core/util/phone-digits';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { AmcContractService } from '@autoreach/api/field-service/amc-contract.service';
 import type { AmcContractDto } from '@autoreach/api/field-service/field-service.models';
@@ -28,7 +31,7 @@ import { EMPTY_PARTY, defaultShipIndex, shipToText } from '@autoreach/crm';
  */
 @Component({
   selector: 'ar-new-field-ticket-page',
-  imports: [FormsModule, ArTopbar, ArButton, ArCard, ArSalesCustomer],
+  imports: [FormsModule, ArTopbar, ArButton, ArCard, ArSalesCustomer, ArPhoneField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -73,12 +76,11 @@ import { EMPTY_PARTY, defaultShipIndex, shipToText } from '@autoreach/crm';
             </label>
             <label class="ar-field">
               <span class="ar-field__label">Contact phone</span>
-              <input
-                type="tel"
-                class="ar-field__input ar-mono"
+              <ar-phone-field
+                format="plus"
                 name="phone"
-                placeholder="+91 …"
-                [(ngModel)]="phone"
+                ariaLabel="Contact phone"
+                [(value)]="phone"
               />
               <span class="ar-field__hint">Filled from the contact's WhatsApp number.</span>
             </label>
@@ -369,6 +371,13 @@ export class ArNewFieldTicketPage {
     ].filter(Boolean);
     if (missing.length) {
       this.error.set(`Fill in ${missing.join(', ')}.`);
+      return;
+    }
+
+    // The contact's phone, when given, has the length its country allows.
+    const phoneIssue = phoneProblem(toInternationalDigits(this.phone));
+    if (phoneIssue) {
+      this.error.set(`Contact phone: ${phoneIssue}`);
       return;
     }
 

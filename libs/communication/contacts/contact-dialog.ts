@@ -19,6 +19,9 @@ import type { ContactDto, CreateUpdateContactDto } from '@autoreach/api/contacts
 import { ArButton } from '@autoreach/ui/button';
 import { ArDialog } from '@autoreach/ui/dialog';
 import { ArIcon } from '@autoreach/ui/icon';
+import { ArPhoneField } from '@autoreach/ui/phone-field';
+import { phoneProblem } from '@autoreach/core/util/phone-countries';
+import { withCountryCode } from './contact-form.logic';
 import { parseVCards } from './vcard';
 import { shrinkImage } from '@autoreach/core/util/image';
 import { ToastService } from '@autoreach/core/ui/toast.service';
@@ -52,7 +55,7 @@ export const BLANK_CONTACT_FORM: ContactFormData = {
 
 @Component({
   selector: 'ar-contact-dialog',
-  imports: [ArDialog, ArButton, ArIcon],
+  imports: [ArDialog, ArButton, ArIcon, ArPhoneField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact-dialog.html',
   styleUrl: './contact-dialog.scss',
@@ -220,7 +223,7 @@ export class ArContactDialog {
       const phones = card.phones ?? [];
       this.fill(
         {
-          waId: phones[0] ?? '',
+          waId: withCountryCode(phones[0] ?? ''),
           displayName: card.name ?? '',
           designation: card.designation ?? '',
           companyName: card.company ?? '',
@@ -261,7 +264,7 @@ export class ArContactDialog {
       const c = cards[0];
       this.fill(
         {
-          waId: c.phone,
+          waId: withCountryCode(c.phone),
           displayName: c.name,
           designation: c.designation,
           companyName: c.company,
@@ -308,11 +311,10 @@ export class ArContactDialog {
       this.toasts.warning('Enter a phone number or an email address.', 'Contact');
       return;
     }
-    if (waId && waId.length < 10) {
-      this.toasts.warning(
-        'Enter the phone number in international format, e.g. 919821012345.',
-        'Contact',
-      );
+    // The number has the length its country allows (the country is the one the code names).
+    const problem = waId ? phoneProblem(waId) : null;
+    if (problem) {
+      this.toasts.warning(problem, 'Contact');
       return;
     }
 

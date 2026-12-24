@@ -1,3 +1,6 @@
+import { ArPhoneField } from '@autoreach/ui/phone-field';
+import { phoneProblem } from '@autoreach/core/util/phone-countries';
+import { toInternationalDigits } from '@autoreach/core/util/phone-digits';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import {
@@ -7,6 +10,7 @@ import {
   inject,
   input,
   signal,
+  computed,
   untracked,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
@@ -29,7 +33,7 @@ import { numberState, ROLE_LABEL, ROLES, type NumberState } from './contact-phon
  */
 @Component({
   selector: 'ar-contact-phone-numbers',
-  imports: [ArButton, ArChip],
+  imports: [ArButton, ArChip, ArPhoneField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
@@ -122,17 +126,10 @@ import { numberState, ROLE_LABEL, ROLES, type NumberState } from './contact-phon
 
       @if (canUpdate()) {
         <div class="wp__grid" style="margin-top: 14px">
-          <label class="wp__field">
+          <div class="wp__field">
             <span>Phone number</span>
-            <input
-              class="ar-field__input"
-              type="tel"
-              maxlength="32"
-              placeholder="+91 98123 45678"
-              [value]="number()"
-              (input)="number.set($any($event.target).value)"
-            />
-          </label>
+            <ar-phone-field format="plus" ariaLabel="Phone number" [(value)]="number" />
+          </div>
           <label class="wp__field">
             <span>Whose number</span>
             <select
@@ -183,7 +180,7 @@ import { numberState, ROLE_LABEL, ROLES, type NumberState } from './contact-phon
             ar-button
             type="button"
             variant="primary"
-            [disabled]="busy() !== null || !number().trim()"
+            [disabled]="busy() !== null || !number().trim() || !!numberProblem()"
             (click)="add()"
           >
             {{ busy() === 'add' ? 'Adding…' : 'Add number' }}
@@ -209,6 +206,10 @@ export class ArContactPhoneNumbers {
   protected readonly roles = ROLES;
   protected readonly numbers = signal<ContactPhoneNumberDto[]>([]);
   protected readonly number = signal('');
+  /** What is wrong with the number for its country (its length), or null. */
+  protected readonly numberProblem = computed(() =>
+    phoneProblem(toInternationalDigits(this.number())),
+  );
   protected readonly role = signal<ContactPhoneRole>(ContactPhoneRole.Accounts);
   protected readonly label = signal('');
   protected readonly authorised = signal(false);
@@ -254,6 +255,11 @@ export class ArContactPhoneNumbers {
   }
 
   protected async add(): Promise<void> {
+    const problem = this.numberProblem();
+    if (problem) {
+      this.toasts.warning(problem, 'Phone numbers');
+      return;
+    }
     await this.run('add', async () => {
       await firstValueFrom(
         this.api.add(

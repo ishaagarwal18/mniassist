@@ -99,4 +99,13 @@ describe('supplier form', () => {
       supplierForm({ id: 's1', name: 'X', isActive: true, address: 'Pune' }).shipSameAsBilling,
     ).toBe(true);
   });
+
+  it('checks the phone number for the length its country allows', () => {
+    expect(validateSupplierForm(form({ phone: '' }))['phone']).toBeUndefined();
+    expect(validateSupplierForm(form({ phone: '+919822012345' }))['phone']).toBeUndefined();
+    expect(validateSupplierForm(form({ phone: '+91982201234' }))['phone']).toBe(
+      'A number in India has 10 digits. This one has 9.',
+    );
+    expect(validateSupplierForm(form({ phone: '+97150123456' }))['phone']).toBeUndefined();
+  });
 });

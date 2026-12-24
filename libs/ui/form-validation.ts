@@ -110,7 +110,8 @@ export function clearProblem(el: Field): void {
   holderOf(el).querySelector(`:scope > .${ERROR_CLASS}`)?.remove();
 }
 
-function showProblem(el: Field, message: string): void {
+/** Writes a problem under a field, the way the dialogs do on a failed save: for a control that finds its own problems (the phone field). */
+export function showProblem(el: Field, message: string): void {
   el.setAttribute('aria-invalid', 'true');
   const shown = visibleOf(el);
   shown.classList.add('ar-invalid');

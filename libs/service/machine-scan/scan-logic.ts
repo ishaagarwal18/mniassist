@@ -1,3 +1,5 @@
+import { phoneProblem } from '@autoreach/core/util/phone-countries';
+import { toInternationalDigits } from '@autoreach/core/util/phone-digits';
 import { TicketStatus } from '@autoreach/api/support/ticket-status.enum';
 
 /** What went wrong with a call from the scan page, read from the HTTP status and the error code. */
@@ -58,9 +60,15 @@ export function telLink(phone: string | null | undefined): string | null {
 }
 
 /** A 10-digit Indian number, or one with a country code: enough to send to the server, which checks it properly. */
+/** What is wrong with the mobile number for its country (a bare 10-digit number is an Indian one), or null. */
+export function mobileProblem(value: string): string | null {
+  return value.replace(/\D/g, '')
+    ? phoneProblem(toInternationalDigits(value))
+    : 'Enter your mobile number.';
+}
+
 export function looksLikePhone(value: string): boolean {
-  const digits = value.replace(/\D/g, '');
-  return digits.length >= 10 && digits.length <= 15;
+  return mobileProblem(value) === null;
 }
 
 export function looksLikeCode(value: string): boolean {

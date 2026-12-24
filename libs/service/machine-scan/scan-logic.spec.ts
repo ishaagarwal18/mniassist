@@ -4,6 +4,7 @@ import { TicketStatus } from '@autoreach/api/support/ticket-status.enum';
 import {
   looksLikeCode,
   looksLikePhone,
+  mobileProblem,
   messageOf,
   problemOf,
   scanSessionKey,
@@ -55,6 +56,13 @@ describe('machine scan page logic', () => {
     expect(looksLikePhone('98220 11000')).toBe(true);
     expect(looksLikePhone('+91 98220 11000')).toBe(true);
     expect(looksLikePhone('12345')).toBe(false);
+    // The length its country allows: India has 10 digits, the UAE 8 or 9.
+    expect(looksLikePhone('+91 98220 1100')).toBe(false);
+    expect(looksLikePhone('+971 50 123 4567')).toBe(true);
+    expect(mobileProblem('+91 98220 1100')).toBe(
+      'A number in India has 10 digits. This one has 9.',
+    );
+    expect(mobileProblem('')).toBe('Enter your mobile number.');
     expect(looksLikeCode('123 456')).toBe(true);
     expect(looksLikeCode('12345')).toBe(false);
   });

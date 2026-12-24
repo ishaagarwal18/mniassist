@@ -1,3 +1,4 @@
+import { ArPhoneField } from '@autoreach/ui/phone-field';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -13,7 +14,7 @@ import { ArCaptcha } from '@autoreach/ui/captcha';
 import { readSession, sessionKeyFor, writeSession } from '../reorder/reorder-logic';
 import {
   looksLikeCode,
-  looksLikePhone,
+  mobileProblem,
   messageOf,
   problemOf,
   scanSessionKey,
@@ -34,7 +35,7 @@ type Task = 'breakdown' | 'service' | 'verify' | 'lookup' | null;
  */
 @Component({
   selector: 'ar-machine-scan-page',
-  imports: [DatePipe, ArCaptcha],
+  imports: [DatePipe, ArCaptcha, ArPhoneField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './scan-page.html',
   styleUrl: './scan-page.scss',
@@ -117,10 +118,9 @@ export class ArMachineScanPage {
   protected async submit(): Promise<void> {
     const task = this.task();
     if (!task || this.busy()) return;
-    if (!looksLikePhone(this.phone())) {
-      this.error.set(
-        'Enter your mobile number, with the country code if it is not an Indian number.',
-      );
+    const mobileIssue = mobileProblem(this.phone());
+    if (mobileIssue) {
+      this.error.set(mobileIssue);
       return;
     }
     if (this.awaitingCode() && !looksLikeCode(this.code())) {

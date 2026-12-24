@@ -259,18 +259,17 @@
                     />
                   </label>
                 }
-                <label class="ms__field">
+                <div class="ms__field">
                   <span>Mobile number</span>
-                  <input
-                    type="tel"
-                    inputmode="tel"
-                    autocomplete="tel"
-                    maxlength="20"
+                  <ar-phone-field
+                    format="plus"
+                    ariaLabel="Mobile number"
+                    [showMessage]="false"
                     [disabled]="awaitingCode()"
                     [value]="phone()"
-                    (input)="phone.set($any($event.target).value)"
+                    (valueChange)="phone.set($event)"
                   />
-                </label>
+                </div>
                 @if (task() !== 'verify') {
                   <label class="ms__field">
                     <span>
