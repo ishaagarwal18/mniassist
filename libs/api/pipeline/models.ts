@@ -182,6 +182,7 @@ export interface GetEnquiryListInput extends PagedAndSortedResultRequestDto {
   stage?: EnquiryStage | null;
   pipelineId?: string | null;
   ownerUserId?: string | null;
+  contactId?: string | null;
   filter?: string | null;
 }
 

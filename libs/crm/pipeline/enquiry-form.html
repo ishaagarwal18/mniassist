@@ -422,32 +422,6 @@
           </div>
         </div>
       </ar-card>
-
-      <!-- Sticky Action Bar -->
-      <div class="form-sticky-footer">
-        <div class="form-sticky-footer__inner">
-          <span class="form-status-indicator">
-            <span class="status-dot"></span>
-            Entering an enquiry assigns it directly to qualification
-          </span>
-          <div class="form-footer-buttons">
-            <button ar-button type="button" variant="ghost" class="btn-cancel" (click)="cancel()">
-              Cancel
-            </button>
-            <button
-              ar-button
-              type="button"
-              variant="primary"
-              icon="check"
-              class="btn-submit"
-              [disabled]="busy()"
-              (click)="save()"
-            >
-              {{ busy() ? 'Creating…' : 'Create Enquiry' }}
-            </button>
-          </div>
-        </div>
-      </div>
     </form>
   </div>
 </div>

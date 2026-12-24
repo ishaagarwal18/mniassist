@@ -26,6 +26,7 @@ import { ArEnquiryActivities } from '../activities/enquiry-activities';
 import { ArSlot } from '@autoreach/ui/slot';
 import { CRM_SLOT } from '../crm.slot';
 import { ArEnquiryNetwork } from '../network/enquiry-network';
+import { ArCustomerHistory } from './customer-history';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { PROFILE_FIELDS, ProfileField, profileFilled, profileInput } from './enquiry-profile';
@@ -58,6 +59,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
     ArDialog,
     ArEnquiryActivities,
     ArSlot,
+    ArCustomerHistory,
     ArEnquiryNetwork,
     ArEnquiryMovePipeline,
     ArCustomFieldInputs,
@@ -1142,6 +1144,15 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
               <!-- Activity Log Subcomponent -->
               <section class="sec-card">
                 <ar-enquiry-activities [enquiryId]="d.id" />
+              </section>
+
+              <!-- The same customer's other enquiries: their notes, history and calls -->
+              <section class="sec-card">
+                <ar-customer-history
+                  [enquiryId]="d.id"
+                  [contactId]="d.contactId"
+                  [contactName]="d.contact"
+                />
               </section>
 
               <!-- Historical Event Timeline -->

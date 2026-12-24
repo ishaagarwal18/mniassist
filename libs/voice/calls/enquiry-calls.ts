@@ -29,7 +29,9 @@ import { ArLogCallDialog } from './log-call-dialog';
   imports: [ArButton, ArCallDialog, ArCallOutcomeDialog, ArLogCallDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <h3 class="ec__t">Calls</h3>
+    @if (!readonly()) {
+      <h3 class="ec__t">Calls</h3>
+    }
 
     @if (error(); as msg) {
       <p class="ec__err">{{ msg }}</p>
@@ -45,7 +47,7 @@ import { ArLogCallDialog } from './log-call-dialog';
             >
           }
         </div>
-        @if (needs(c)) {
+        @if (needs(c) && !readonly()) {
           <button type="button" class="ec__link" (click)="editing.set(c)">Say how it went</button>
         } @else {
           <span class="ec__when">{{ when(c) }}</span>
@@ -58,7 +60,7 @@ import { ArLogCallDialog } from './log-call-dialog';
     }
 
     <div class="ec__add">
-      @if (canCall()) {
+      @if (canCall() && !readonly()) {
         <button
           ar-button
           type="button"
@@ -178,6 +180,8 @@ export class ArEnquiryCalls {
   /** The deal's contact; without it there is nobody to call. */
   readonly contactId = input<string | undefined>(undefined);
   readonly contactName = input('the customer');
+  /** Only list the calls: no call, log or outcome buttons (an earlier enquiry's calls shown in the customer's history). */
+  readonly readonly = input(false);
 
   protected readonly None = CallOutcome.None;
   protected readonly outcomeLabel = OUTCOME_LABEL;
