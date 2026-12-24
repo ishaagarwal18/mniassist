@@ -71,7 +71,7 @@ const STATE_LABEL: Record<QState, string> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './quotations.html',
   // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
-  styleUrls: ['./quotations.scss', './quotations-2.scss'],
+  styleUrls: ['./quotations.scss', './quotations-2.scss', './quotations-3.scss'],
 })
 export class ArQuotations {
   @ViewChild(GridComponent) protected grid?: GridComponent;
@@ -280,6 +280,29 @@ export class ArQuotations {
     this.filteredQuotes().reduce((sum, q) => sum + q.totalInPaise, 0),
   );
 
+  // ---- Responsive Card Grid Pagination ---------------------------------
+  protected readonly cardsPage = signal(1);
+  protected readonly cardsPageSize = signal(20);
+  protected readonly totalCardPages = computed(() =>
+    Math.max(1, Math.ceil(this.filteredQuotes().length / this.cardsPageSize())),
+  );
+  protected readonly safeCardPage = computed(() =>
+    Math.min(Math.max(1, this.cardsPage()), this.totalCardPages()),
+  );
+  protected readonly pagedCardQuotes = computed(() => {
+    const size = this.cardsPageSize();
+    const start = (this.safeCardPage() - 1) * size;
+    return this.filteredQuotes().slice(start, start + size);
+  });
+  protected readonly cardRangeLabel = computed(() => {
+    const total = this.filteredQuotes().length;
+    if (total === 0) return '0 items';
+    const size = this.cardsPageSize();
+    const start = (this.safeCardPage() - 1) * size + 1;
+    const end = Math.min(total, start + size - 1);
+    return `${start}–${end} of ${total}`;
+  });
+
   constructor() {
     effect(() => {
       const ids = this.quotes().map((q) => q.id);
@@ -480,10 +503,12 @@ export class ArQuotations {
   // ---- Filter and Preset Handlers --------------------------------------
   protected setStatusFilter(status: string): void {
     this.statusFilter.set(this.statusFilter() === status ? 'all' : status);
+    this.cardsPage.set(1);
   }
 
   protected setFollowUpFilter(filter: string): void {
     this.followUpFilter.set(this.followUpFilter() === filter ? 'all' : filter);
+    this.cardsPage.set(1);
   }
 
   protected clearAllFilters(): void {
@@ -492,6 +517,18 @@ export class ArQuotations {
     this.followUpFilter.set('all');
     this.validityFilter.set('all');
     this.dateRangePreset.set('all');
+    this.cardsPage.set(1);
+  }
+
+  protected setCardPage(page: number): void {
+    const max = this.totalCardPages();
+    this.cardsPage.set(Math.max(1, Math.min(page, max)));
+  }
+
+  protected setCardPageSize(rawSize: string | number): void {
+    const size = Number(rawSize) || 20;
+    this.cardsPageSize.set(size);
+    this.cardsPage.set(1);
   }
 
   protected refreshData(): void {

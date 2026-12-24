@@ -623,5 +623,295 @@
         </e-columns>
       </ejs-grid>
     </div>
+
+    <!-- Responsive Card Grid View (activated when viewport/container width shrinks) -->
+    <div class="q-cards-view" aria-label="Quotations Card Grid">
+      @if (quotesError()) {
+        <div class="q-cards-state q-cards-state--error" role="alert">
+          <ar-icon name="alert" [size]="22" />
+          <p class="q-cards-state__title">Couldn’t load your quotations.</p>
+          <p class="q-cards-state__sub">
+            Check your connection, then try again. Nothing you saved has been lost.
+          </p>
+          <button type="button" class="q-cards-state__btn" (click)="reloadQuotes()">
+            Try again
+          </button>
+        </div>
+      } @else if (pagedCardQuotes().length === 0) {
+        <div class="q-cards-state">
+          <ar-icon name="document" [size]="24" />
+          <p class="q-cards-state__title">No quotations match your criteria.</p>
+          <p class="q-cards-state__sub">
+            Adjust your search or filters, or create a new quotation.
+          </p>
+          @if (activeFiltersCount() > 0) {
+            <button type="button" class="q-cards-state__btn" (click)="clearAllFilters()">
+              Clear filters
+            </button>
+          }
+        </div>
+      } @else {
+        <div class="q-cards-grid">
+          @for (q of pagedCardQuotes(); track q.id) {
+            @let val = validityInfo(q);
+            @let fu = followUpInfo(q);
+            <article class="q-card">
+              <dl class="q-card__rows">
+                <div class="q-card__row">
+                  <dt class="q-card__label">Quotation</dt>
+                  <dd class="q-card__value q-card__ref-wrap">
+                    <a
+                      class="ref-link ar-mono"
+                      [routerLink]="['/quotations', q.id, 'edit']"
+                      title="Open quotation details"
+                    >
+                      {{ q.reference }}
+                    </a>
+                    @if (q.revision > 0) {
+                      <span class="rev-pill" title="Revision {{ q.revision }}"
+                        >rev {{ q.revision }}</span
+                      >
+                    }
+                  </dd>
+                </div>
+
+                <div class="q-card__row">
+                  <dt class="q-card__label">Customer</dt>
+                  <dd class="q-card__value q-card__customer">
+                    <span class="customer-name" [title]="customerName(q)">
+                      {{ customerName(q) }}
+                    </span>
+                    <span class="company-name" [title]="companyName(q) || 'Direct Customer'">
+                      {{ companyName(q) || 'Direct Customer' }}
+                    </span>
+                  </dd>
+                </div>
+
+                <div class="q-card__row">
+                  <dt class="q-card__label">Enquiry</dt>
+                  <dd class="q-card__value">
+                    @if (q.enquiryId) {
+                      <a
+                        class="q-card__enq-link ar-mono"
+                        [routerLink]="['/enquiries']"
+                        [title]="enquiryTitle(q) || 'Linked Enquiry'"
+                      >
+                        {{ enquiryRef(q) }}
+                      </a>
+                    } @else {
+                      <span class="manual-badge">Manual Quote</span>
+                    }
+                  </dd>
+                </div>
+
+                <div class="q-card__row">
+                  <dt class="q-card__label">Status</dt>
+                  <dd class="q-card__value q-card__status-wrap">
+                    <span [class]="statusBadgeClass(q.state)">
+                      <span class="status-dot"></span>
+                      <span>{{ statusLabel(q.state) }}</span>
+                    </span>
+                    @if (sigChip(q); as sc) {
+                      <ar-chip [tone]="sc.tone" class="sig-chip">{{ sc.label }}</ar-chip>
+                    }
+                  </dd>
+                </div>
+
+                <div class="q-card__row">
+                  <dt class="q-card__label">GST</dt>
+                  <dd class="q-card__value num q-card__gst" [attr.title]="gstTitle(q) || null">
+                    @if (q.taxInPaise !== undefined) {
+                      {{ money(q.taxInPaise) }}
+                    } @else {
+                      <span class="muted">—</span>
+                    }
+                  </dd>
+                </div>
+
+                <div class="q-card__row">
+                  <dt class="q-card__label">Total</dt>
+                  <dd class="q-card__value num q-card__total">{{ money(q.totalInPaise) }}</dd>
+                </div>
+
+                <div class="q-card__row">
+                  <dt class="q-card__label">Issued</dt>
+                  <dd class="q-card__value" [class.q-card__muted]="!q.issuedAt">
+                    {{ q.issuedAt ? when(q.issuedAt) : 'Not issued' }}
+                  </dd>
+                </div>
+
+                <div class="q-card__row">
+                  <dt class="q-card__label">Valid until</dt>
+                  <dd class="q-card__value" [class.q-card__muted]="val.status === 'none'">
+                    @if (val.status === 'expired') {
+                      <span class="val-badge val-badge--expired" title="Validity expired">
+                        <ar-icon name="alert" [size]="12" />
+                        <span>{{ val.label }}</span>
+                      </span>
+                    } @else if (val.status === 'expiring') {
+                      <span class="val-badge val-badge--expiring" title="Expiring soon">
+                        <ar-icon name="clock" [size]="12" />
+                        <span>{{ val.label }}</span>
+                      </span>
+                    } @else {
+                      <span>{{ val.status === 'none' ? 'Not set' : val.label }}</span>
+                    }
+                  </dd>
+                </div>
+              </dl>
+
+              <div class="q-card__footer">
+                <span class="fu-badge" [class]="fu.badgeClass" [title]="fu.sub">
+                  <ar-icon [name]="fu.icon" [size]="11" />
+                  <span>{{ fu.label }}</span>
+                </span>
+
+                <div class="q-card__actions">
+                  <a
+                    ar-button
+                    variant="ghost"
+                    class="action-btn"
+                    [routerLink]="['/quotations', q.id, 'edit']"
+                    [title]="isRecord(q) || !canUpdate() ? 'View quotation' : 'Edit quotation'"
+                  >
+                    <ar-icon
+                      [name]="isRecord(q) || !canUpdate() ? 'document' : 'edit'"
+                      [size]="13"
+                    />
+                    <span>{{ isRecord(q) || !canUpdate() ? 'View' : 'Edit' }}</span>
+                  </a>
+
+                  <button
+                    ar-button
+                    type="button"
+                    variant="ghost"
+                    class="action-btn"
+                    title="Download quotation PDF"
+                    [disabled]="busy() === q.id"
+                    (click)="download(q)"
+                  >
+                    <ar-icon name="download" [size]="13" />
+                    <span>PDF</span>
+                  </button>
+
+                  @if (signingAvailable && (canSign(q) || sigChip(q))) {
+                    <button
+                      ar-button
+                      type="button"
+                      variant="ghost"
+                      class="action-btn action-btn--sign"
+                      title="Digital signature status &amp; request"
+                      [disabled]="busy() === q.id"
+                      (click)="signingFor.set(q)"
+                    >
+                      <ar-icon name="shield" [size]="13" />
+                      <span>Sign</span>
+                    </button>
+                  }
+
+                  @if (canUpdate() && (q.state === 'issued' || q.state === 'revised')) {
+                    <button
+                      ar-button
+                      type="button"
+                      variant="ghost"
+                      class="action-btn action-btn--won"
+                      title="Mark quotation as accepted / won"
+                      [disabled]="busy() === q.id"
+                      (click)="won(q)"
+                    >
+                      <ar-icon name="check" [size]="13" />
+                      <span>Accept</span>
+                    </button>
+
+                    <button
+                      ar-button
+                      type="button"
+                      variant="ghost"
+                      class="action-btn action-btn--lost"
+                      title="Mark quotation as rejected / lost"
+                      [disabled]="busy() === q.id"
+                      (click)="lost(q)"
+                    >
+                      <ar-icon name="close" [size]="13" />
+                      <span>Reject</span>
+                    </button>
+                  }
+
+                  <button
+                    ar-button
+                    type="button"
+                    variant="ghost"
+                    class="action-btn"
+                    title="Duplicate as new quotation"
+                    (click)="duplicateQuote(q)"
+                  >
+                    <ar-icon name="copy" [size]="13" />
+                  </button>
+
+                  @if (canDelete()) {
+                    <button
+                      ar-button
+                      type="button"
+                      variant="ghost"
+                      class="action-btn action-btn--danger"
+                      title="Delete quotation"
+                      [disabled]="busy() === q.id"
+                      (click)="remove(q)"
+                    >
+                      <ar-icon name="trash" [size]="13" />
+                    </button>
+                  }
+                </div>
+              </div>
+            </article>
+          }
+        </div>
+
+        @if (totalCardPages() > 1 || filteredQuotes().length > 10) {
+          <div class="q-cards-pager" aria-label="Quotations card pagination">
+            <div class="q-cards-pager__info">
+              <span>{{ cardRangeLabel() }}</span>
+              <label class="q-cards-pager__size">
+                <span class="visually-hidden">Items per page</span>
+                <select
+                  class="q-cards-pager__select"
+                  [value]="cardsPageSize()"
+                  (change)="setCardPageSize($any($event.target).value)"
+                >
+                  <option value="10">10 / page</option>
+                  <option value="20">20 / page</option>
+                  <option value="50">50 / page</option>
+                  <option value="100">100 / page</option>
+                </select>
+              </label>
+            </div>
+
+            @if (totalCardPages() > 1) {
+              <div class="q-cards-pager__nav">
+                <button
+                  type="button"
+                  class="q-cards-pager__btn"
+                  [disabled]="safeCardPage() <= 1"
+                  (click)="setCardPage(safeCardPage() - 1)"
+                >
+                  Prev
+                </button>
+                <span class="q-cards-pager__page">
+                  Page {{ safeCardPage() }} of {{ totalCardPages() }}
+                </span>
+                <button
+                  type="button"
+                  class="q-cards-pager__btn"
+                  [disabled]="safeCardPage() >= totalCardPages()"
+                  (click)="setCardPage(safeCardPage() + 1)"
+                >
+                  Next
+                </button>
+              </div>
+            }
+          </div>
+        }
+      }
+    </div>
   </section>
 </div>
