@@ -229,6 +229,50 @@
   &--fixed {
     background: var(--ar-white);
   }
+
+  &--draggable {
+    cursor: grab;
+
+    &:active {
+      cursor: grabbing;
+    }
+  }
+
+  &--dragging {
+    opacity: 0.45;
+    border-style: dashed;
+    background: var(--ar-bg-50);
+    box-shadow: none;
+  }
+
+  &--drop-before {
+    box-shadow: 0 -3px 0 0 var(--ar-primary);
+    border-top-color: var(--ar-primary);
+  }
+
+  &--drop-after {
+    box-shadow: 0 3px 0 0 var(--ar-primary);
+    border-bottom-color: var(--ar-primary);
+  }
+}
+
+.st__grip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 28px;
+  color: var(--ar-ink-400);
+  flex-shrink: 0;
+  border-radius: 5px;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
+
+  .st__row:hover & {
+    color: var(--ar-ink-700);
+    background: var(--ar-bg-100);
+  }
 }
 
 .st__main {
@@ -270,7 +314,7 @@
   flex-wrap: wrap;
   flex-shrink: 0;
 
-  button {
+  > button {
     border: 1px solid var(--ar-line-200);
     background: var(--ar-white);
     border-radius: var(--ar-radius-inset);
@@ -278,9 +322,50 @@
     font-weight: 500;
   }
 
-  .st__arrow {
-    min-width: 34px;
-    padding: 0 8px;
+  .st__stepper {
+    display: inline-flex;
+    flex-direction: column;
+    width: 30px;
+    height: 34px;
+    border: 1px solid var(--ar-line-200);
+    border-radius: var(--ar-radius-inset);
+    background: var(--ar-bg-50);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+
+  .st__step-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--ar-ink-700);
+    cursor: pointer;
+    transition:
+      background 0.12s ease,
+      color 0.12s ease;
+
+    & + .st__step-btn {
+      border-top: 1px solid var(--ar-line-200);
+    }
+
+    &:hover:not(:disabled) {
+      background: var(--ar-blue-100);
+      color: var(--ar-primary);
+    }
+
+    &:disabled {
+      color: var(--ar-ink-300);
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--ar-primary);
+      outline-offset: -2px;
+    }
   }
 
   .st__del-btn {
@@ -309,13 +394,9 @@
   .st__actions {
     justify-content: space-between;
 
-    button {
+    > button {
       flex: 1;
       justify-content: center;
-    }
-
-    .st__arrow {
-      flex: 0 0 36px;
     }
   }
 }
@@ -399,13 +480,9 @@
   .st__actions {
     justify-content: space-between;
 
-    button {
+    > button {
       flex: 1;
       justify-content: center;
-    }
-
-    .st__arrow {
-      flex: 0 0 38px;
     }
   }
 }
@@ -413,7 +490,22 @@
 @include bp.touch {
   .pl__tab,
   .pl__add-btn,
-  .st__actions button {
+  .st__actions > button {
     min-height: var(--ar-control-h-touch);
+  }
+
+  .st__actions .st__stepper {
+    flex-direction: row;
+    width: auto;
+    height: var(--ar-control-h-touch);
+
+    .st__step-btn {
+      width: 38px;
+
+      & + .st__step-btn {
+        border-top: 0;
+        border-left: 1px solid var(--ar-line-200);
+      }
+    }
   }
 }

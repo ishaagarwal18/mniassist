@@ -59,6 +59,8 @@ export class ArPipelineStages {
   protected readonly dialog = signal<Dialog | null>(null);
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
+  protected readonly dragStageId = signal<string | null>(null);
+  protected readonly dropTarget = signal<{ id: string; position: 'before' | 'after' } | null>(null);
 
   // dialog fields
   protected readonly name = signal('');
@@ -157,10 +159,10 @@ export class ArPipelineStages {
         return this.run(() =>
           d.stage
             ? this.store.saveStage(
-                d.stage.id!,
-                name,
-                d.stage.isFixed ? d.stage.bucket! : this.bucket(),
-              )
+              d.stage.id!,
+              name,
+              d.stage.isFixed ? d.stage.bucket! : this.bucket(),
+            )
             : this.store.addStage(pipeline!.id!, name, this.bucket()),
         );
       }
@@ -190,6 +192,71 @@ export class ArPipelineStages {
     const at = ids.indexOf(stage.id!);
     [ids[at], ids[at + by]] = [ids[at + by], ids[at]];
     await this.run(() => this.store.reorderStages(this.selected()!.id!, ids));
+  }
+
+  protected onStageDragStart(event: DragEvent, stage: PipelineStageDto): void {
+    if (stage.isFixed || !this.canManage() || this.busy() || !stage.id) {
+      event.preventDefault();
+      return;
+    }
+    this.dragStageId.set(stage.id);
+    if (event.dataTransfer) {
+      event.dataTransfer.effectAllowed = 'move';
+      event.dataTransfer.setData('text/plain', stage.id);
+    }
+  }
+
+  protected onStageDragOver(event: DragEvent, stage: PipelineStageDto): void {
+    const draggingId = this.dragStageId();
+    if (stage.isFixed || !draggingId || draggingId === stage.id || !stage.id) return;
+    event.preventDefault();
+    if (event.dataTransfer) {
+      event.dataTransfer.dropEffect = 'move';
+    }
+    const row = event.currentTarget as HTMLElement;
+    const rect = row.getBoundingClientRect();
+    const position: 'before' | 'after' =
+      event.clientY < rect.top + rect.height / 2 ? 'before' : 'after';
+    const current = this.dropTarget();
+    if (current?.id !== stage.id || current?.position !== position) {
+      this.dropTarget.set({ id: stage.id, position });
+    }
+  }
+
+  protected onStageDragLeave(event: DragEvent, stage: PipelineStageDto): void {
+    const row = event.currentTarget as HTMLElement;
+    if (row && event.relatedTarget && row.contains(event.relatedTarget as Node)) return;
+    if (this.dropTarget()?.id === stage.id) {
+      this.dropTarget.set(null);
+    }
+  }
+
+  protected async onStageDrop(event: DragEvent, targetStage: PipelineStageDto): Promise<void> {
+    event.preventDefault();
+    const sourceId = this.dragStageId() ?? event.dataTransfer?.getData('text/plain') ?? null;
+    const position = this.dropTarget()?.position ?? 'before';
+    this.dragStageId.set(null);
+    this.dropTarget.set(null);
+
+    if (!sourceId || targetStage.isFixed || !targetStage.id || sourceId === targetStage.id) return;
+
+    const currentIds = this.openStages().map((s) => s.id!);
+    if (!currentIds.includes(sourceId) || !currentIds.includes(targetStage.id)) return;
+
+    const reordered = currentIds.filter((id) => id !== sourceId);
+    const targetIdx = reordered.indexOf(targetStage.id);
+    const insertIdx = position === 'after' ? targetIdx + 1 : targetIdx;
+    reordered.splice(insertIdx, 0, sourceId);
+
+    const unchanged = currentIds.every((id, i) => id === reordered[i]);
+    if (unchanged) return;
+
+    await this.run(() => this.store.reorderStages(this.selected()!.id!, reordered));
+  }
+
+  protected onStageDragEnd(): void {
+    this.dragStageId.set(null);
+    this.dropTarget.set(null);
   }
 
   private message(e: unknown): string {

@@ -483,9 +483,14 @@ export class PipelineStore {
   }
 
   async reorderStages(pipelineId: string, stageIds: string[]): Promise<void> {
-    await firstValueFrom(this.pipelineApi.reorderStages(pipelineId, { stageIds }));
-    this.reloadPipelines();
-    this.reload();
+    const previous = this.directory.reorderStagesOptimistic(pipelineId, stageIds);
+    try {
+      await firstValueFrom(this.pipelineApi.reorderStages(pipelineId, { stageIds }));
+      this.reload();
+    } catch (e) {
+      this.directory.restore(previous);
+      throw e;
+    }
   }
 
   async deleteStage(stageId: string, moveTo?: string): Promise<void> {
