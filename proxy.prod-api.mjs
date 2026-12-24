@@ -24,9 +24,9 @@ export default {
           const enc = proxyRes.headers['content-encoding'];
           const plain =
             enc === 'br' ? zlib.brotliDecompressSync(raw)
-            : enc === 'gzip' ? zlib.gunzipSync(raw)
-            : enc === 'deflate' ? zlib.inflateSync(raw)
-            : raw;
+              : enc === 'gzip' ? zlib.gunzipSync(raw)
+                : enc === 'deflate' ? zlib.inflateSync(raw)
+                  : raw;
           const body = plain.toString('utf8').split(target).join(local);
           res.writeHead(proxyRes.statusCode ?? 200, { 'content-type': 'application/json' });
           res.end(body);

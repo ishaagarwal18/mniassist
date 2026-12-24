@@ -229,6 +229,37 @@
   >
   </ejs-kanban>
 
+  <!-- Stacked Stage Layout for Tablets & Mobile (<= 1024px) to eliminate horizontal scrolling -->
+  @if (!loading() && !boardError() && cards().length > 0) {
+    <div class="board-stack" aria-label="Pipeline stages">
+      @for (col of board(); track col.stageId ?? col.stage) {
+        <section class="stack-stage">
+          <div class="col__head" [class]="'col__head--' + stageTheme(col.stageId ?? col.stage)">
+            <div class="col__title-wrap">
+              <span class="col__indicator"></span>
+              <span class="col__t">{{ col.label }}</span>
+              <span class="col__count">{{ col.count }}</span>
+            </div>
+            <span class="col__meta font-mono">{{ value(col.valueInPaise) }}</span>
+          </div>
+
+          @if (col.cards.length === 0) {
+            <div class="stack-stage__empty">No active opportunities</div>
+          } @else {
+            <div class="stack-stage__grid">
+              @for (c of col.cards; track c.id) {
+                <ng-container
+                  [ngTemplateOutlet]="stageCardBody"
+                  [ngTemplateOutletContext]="{ $implicit: c, colKey: col.stageId ?? col.stage, rawCard: c }"
+                />
+              }
+            </div>
+          }
+        </section>
+      }
+    </div>
+  }
+
   <ng-template #headerTemplate let-col>
     <div class="col__head" [class]="'col__head--' + stageTheme(col.keyField)">
       <div class="col__title-wrap">
@@ -241,89 +272,53 @@
   </ng-template>
 
   <ng-template #cardTemplate let-c>
+    <ng-container
+      [ngTemplateOutlet]="stageCardBody"
+      [ngTemplateOutletContext]="{ $implicit: c, colKey: c.column, rawCard: c.card }"
+    />
+  </ng-template>
+
+  <ng-template #stageCardBody let-c let-colKey="colKey" let-rawCard="rawCard">
     <article
       class="card"
       tabindex="0"
       (keydown.enter)="selectedId.set(c.id)"
       (click)="selectedId.set(c.id)"
-      [class]="'card--' + stageTheme(c.column)"
+      [class]="'card--' + stageTheme(colKey)"
     >
-      <div class="card__top">
-        <span class="card__ref">{{ c.reference }}</span>
-        <div class="card__top-right">
-          @if (c.score != null) {
-            <span
-              class="card__temp-badge"
-              [class.card__temp-badge--hot]="c.band === 'hot'"
-              [class.card__temp-badge--warm]="c.band === 'warm'"
-              [class.card__temp-badge--cold]="c.band === 'cold'"
-            >
-              <span class="temp-dot"></span>
-              <span class="temp-text">{{
-                c.band === 'hot' ? 'Hot' : c.band === 'warm' ? 'Warm' : 'Cold'
-              }}</span>
-              <span class="temp-score">{{ c.score }}</span>
-            </span>
-          }
-          <button
-            type="button"
-            class="card__menu-btn"
-            (click)="$event.stopPropagation(); selectedId.set(c.id)"
-            title="View enquiry details"
-            aria-label="Enquiry options"
-          >
-            <ar-icon name="dots" [size]="14" />
-          </button>
-        </div>
-      </div>
+      <span class="card__ref">{{ c.reference }}</span>
+
+      @if (c.score != null) {
+        <span
+          class="card__temp-badge"
+          [class.card__temp-badge--hot]="c.band === 'hot'"
+          [class.card__temp-badge--warm]="c.band === 'warm'"
+          [class.card__temp-badge--cold]="c.band === 'cold'"
+        >
+          {{ c.band === 'hot' ? 'Hot' : c.band === 'warm' ? 'Warm' : 'Cold' }}, score {{ c.score }}
+        </span>
+      }
 
       <h3 class="card__title" [title]="c.title">{{ c.title }}</h3>
 
-      <div class="card__contact-row">
-        <div class="card__avatar" aria-hidden="true">
-          {{ getInitials(c.contact) }}
-        </div>
-        <div class="card__contact-details">
-          <span class="card__contact-name" translate="no">{{
-            c.contact || 'No contact specified'
-          }}</span>
-          @if (c.company) {
-            <span class="card__company-name" translate="no">{{ c.company }}</span>
-          }
-        </div>
+      <div class="card__meta-list">
+        <span class="card__meta-line">Owner: {{ c.owner || 'Unassigned' }}</span>
+        <span class="card__meta-line card__age" [class.card__age--warn]="c.daysInStage > 10">
+          {{ c.daysInStage }} {{ c.daysInStage === 1 ? 'day' : 'days' }} in stage
+        </span>
       </div>
 
-      <div class="card__foot">
-        <div class="card__val-block">
-          <span class="card__val-label">Value</span>
-          <span class="card__val">{{ value(c.valueInPaise) }}</span>
-        </div>
-        <div class="card__meta">
-          @if (c.owner) {
-            <span class="card__owner-chip" title="Owner: {{ c.owner }}">{{ c.owner }}</span>
-          }
-          <span
-            class="card__age-chip"
-            [class.card__age-chip--warn]="c.daysInStage > 10"
-            title="Days in this stage"
-          >
-            <ar-icon name="clock" [size]="12" />
-            <span>{{ c.daysInStage }}d</span>
-          </span>
-        </div>
-      </div>
+      <div class="card__val">{{ value(c.valueInPaise) }}</div>
 
-      @if (next(c.card); as n) {
+      @if (next(rawCard); as n) {
         <button
           type="button"
           class="card__advance"
           [attr.aria-label]="i18n.t('Move to {0}', i18n.t(n.label))"
           [title]="i18n.t('Move to {0}', i18n.t(n.label))"
-          (click)="advance(c.card, $event)"
+          (click)="advance(rawCard, $event)"
         >
-          <span class="card__advance-k">Advance to</span>
-          <span class="card__advance-stage">{{ n.label }}</span>
-          <ar-icon name="chevron" [size]="13" />
+          Move to {{ n.label }}
         </button>
       }
     </article>

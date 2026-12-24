@@ -32,109 +32,123 @@
   </nav>
 
   @if (selected(); as p) {
-    <section class="pl__head">
-      <div>
-        <h2 class="pl__name">{{ p.name }}</h2>
-        <p class="pl__meta">
-          {{ p.enquiryCount }} enquir{{ p.enquiryCount === 1 ? 'y' : 'ies' }} ·
-          {{ p.stages?.length }} stages
-        </p>
-      </div>
-      @if (canManage()) {
-        <div class="pl__actions">
-          <button
-            ar-button
-            variant="ghost"
-            (click)="open({ kind: 'rename-pipeline', pipeline: p })"
-          >
-            Rename
-          </button>
-          @if (!p.isDefault) {
-            <button ar-button variant="ghost" [disabled]="busy()" (click)="makeDefault(p)">
-              Make default
-            </button>
-            <button
-              ar-button
-              variant="ghost"
-              (click)="open({ kind: 'delete-pipeline', pipeline: p })"
-            >
-              Delete
-            </button>
-          }
-        </div>
-      }
-    </section>
-
-    <ol class="st">
-      @for (s of p.stages; track s.id) {
-        <li class="st__row" [class.st__row--fixed]="s.isFixed">
-          <div class="st__main">
-            <span class="st__name">{{ s.name }}</span>
-            <span class="st__counts">counts as {{ bucketLabel(s.bucket) }}</span>
+    <div class="pl__layout">
+      <!-- Left Column: Stages Card -->
+      <section class="pl__card" aria-label="Pipeline stages">
+        <header class="pl__head">
+          <div class="pl__head-info">
+            <h2 class="pl__name">{{ p.name }}</h2>
+            <p class="pl__meta">
+              {{ p.enquiryCount }} enquir{{ p.enquiryCount === 1 ? 'y' : 'ies' }},
+              {{ p.stages?.length }} stages
+            </p>
           </div>
-          @if (!s.isFixed) {
-            <ar-chip tone="neutral">{{ s.enquiryCount }} open</ar-chip>
-          } @else {
-            <ar-chip tone="neutral">Built in</ar-chip>
-          }
           @if (canManage()) {
-            <div class="st__actions">
-              @if (!s.isFixed) {
-                <button
-                  ar-button
-                  variant="ghost"
-                  aria-label="Move earlier"
-                  [disabled]="busy() || !canMove(s, -1)"
-                  (click)="move(s, -1)"
-                >
-                  ↑
-                </button>
-                <button
-                  ar-button
-                  variant="ghost"
-                  aria-label="Move later"
-                  [disabled]="busy() || !canMove(s, 1)"
-                  (click)="move(s, 1)"
-                >
-                  ↓
-                </button>
-              }
-              <button ar-button variant="ghost" (click)="open({ kind: 'stage', stage: s })">
-                {{ s.isFixed ? 'Rename' : 'Edit' }}
+            <div class="pl__actions">
+              <button
+                ar-button
+                variant="ghost"
+                (click)="open({ kind: 'rename-pipeline', pipeline: p })"
+              >
+                Rename
               </button>
-              @if (!s.isFixed && openStages().length > 1) {
+              @if (!p.isDefault) {
+                <button ar-button variant="ghost" [disabled]="busy()" (click)="makeDefault(p)">
+                  Make default
+                </button>
                 <button
                   ar-button
                   variant="ghost"
-                  (click)="open({ kind: 'delete-stage', stage: s })"
+                  class="pl__del-btn"
+                  (click)="open({ kind: 'delete-pipeline', pipeline: p })"
                 >
                   Delete
                 </button>
               }
             </div>
           }
-        </li>
-      }
-    </ol>
+        </header>
 
-    @if (canManage()) {
-      <div class="pl__add">
-        <button
-          ar-button
-          variant="primary"
-          icon="plus"
-          (click)="open({ kind: 'stage', stage: null })"
-        >
-          Add stage
-        </button>
-        <p class="pl__note">
-          New stages go after the last open stage; reorder with the arrows. Won and Lost always stay
-          last.
-        </p>
-      </div>
-    }
+        <ol class="st">
+          @for (s of p.stages; track s.id) {
+            <li
+              class="st__row"
+              [class]="'st__row--' + stageAccent(s.bucket)"
+              [class.st__row--fixed]="s.isFixed"
+            >
+              <div class="st__main">
+                <span class="st__name">{{ s.name }}</span>
+                <span class="st__counts">
+                  {{ s.isFixed ? 'Built in' : 'counts as ' + bucketLabel(s.bucket) }}
+                </span>
+              </div>
+              @if (!s.isFixed) {
+                <span class="st__pill">{{ s.enquiryCount }} open</span>
+              }
+              @if (canManage()) {
+                <div class="st__actions">
+                  @if (!s.isFixed) {
+                    <button
+                      ar-button
+                      variant="ghost"
+                      class="st__arrow"
+                      aria-label="Move earlier"
+                      [disabled]="busy() || !canMove(s, -1)"
+                      (click)="move(s, -1)"
+                    >
+                      ↑
+                    </button>
+                    <button
+                      ar-button
+                      variant="ghost"
+                      class="st__arrow"
+                      aria-label="Move later"
+                      [disabled]="busy() || !canMove(s, 1)"
+                      (click)="move(s, 1)"
+                    >
+                      ↓
+                    </button>
+                  }
+                  <button ar-button variant="ghost" (click)="open({ kind: 'stage', stage: s })">
+                    {{ s.isFixed ? 'Rename' : 'Edit' }}
+                  </button>
+                  @if (!s.isFixed && openStages().length > 1) {
+                    <button
+                      ar-button
+                      variant="ghost"
+                      class="st__del-btn"
+                      (click)="open({ kind: 'delete-stage', stage: s })"
+                    >
+                      Delete
+                    </button>
+                  }
+                </div>
+              }
+            </li>
+          }
+        </ol>
 
-    <ar-lead-rotation-panel [pipelineId]="p.id!" />
+        @if (canManage()) {
+          <div class="pl__add">
+            <button
+              ar-button
+              variant="primary"
+              icon="plus"
+              class="pl__add-btn"
+              (click)="open({ kind: 'stage', stage: null })"
+            >
+              Add stage
+            </button>
+            <p class="pl__note">
+              New stages go after the last open stage. Won and Lost always stay last.
+            </p>
+          </div>
+        }
+      </section>
+
+      <!-- Right Column: Lead Rotation Panel -->
+      <ar-lead-rotation-panel class="pl__rotation" [pipelineId]="p.id!" />
+    </div>
   }
 </div>
 

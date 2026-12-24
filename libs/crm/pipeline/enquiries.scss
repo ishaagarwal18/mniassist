@@ -303,7 +303,8 @@
   display: flex;
   flex-direction: column;
   gap: 12px;
-  overflow-x: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .board-loading {
@@ -388,6 +389,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 8px;
   width: 100%;
   padding: 8px 12px;
   border-radius: 10px;
@@ -402,6 +405,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
+  min-width: 0;
 }
 
 .col__indicator {
@@ -515,34 +519,21 @@
 ::ng-deep ejs-kanban#enquiry-board {
   height: 100% !important;
   display: block;
-  min-width: 1200px;
-}
-
-@include bp.small {
-  ::ng-deep ejs-kanban#enquiry-board {
-    min-width: 0 !important;
-    overflow-x: auto;
-  }
+  width: 100% !important;
+  min-width: 0 !important;
 }
 
 ::ng-deep .e-kanban {
   background: transparent !important;
   border: none !important;
-  min-width: 1200px;
+  width: 100% !important;
+  min-width: 0 !important;
 
   .e-kanban-table {
-    border-spacing: 14px 0 !important;
+    border-spacing: 10px 0 !important;
     table-layout: fixed !important;
     width: 100% !important;
-    min-width: 1200px !important;
-  }
-
-  @include bp.small {
     min-width: 0 !important;
-
-    .e-kanban-table {
-      min-width: 0 !important;
-    }
   }
 
   .e-kanban-header {
@@ -553,7 +544,7 @@
     .e-header-cells {
       background: transparent !important;
       border: none !important;
-      padding: 0 0 12px !important;
+      padding: 0 0 10px !important;
       height: auto !important;
       box-sizing: border-box !important;
       vertical-align: bottom !important;
@@ -567,7 +558,7 @@
       background: color-mix(in srgb, var(--ar-white, #ffffff) 65%, transparent) !important;
       border: 1px solid var(--border) !important;
       border-radius: 14px !important;
-      padding: 12px 10px !important;
+      padding: 10px 8px !important;
       box-sizing: border-box !important;
       vertical-align: top !important;
       box-shadow: 0 1px 3px rgba(16, 27, 48, 0.02);
@@ -605,7 +596,7 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
-    padding: 32px 16px !important;
+    padding: 24px 10px !important;
     text-align: center;
     color: var(--ar-ink-500, #64748b) !important;
     font-size: var(--ar-fs-sm) !important;
@@ -671,17 +662,18 @@
 }
 
 /* ========================================================================= */
-/* 6. Modern CRM Enquiry Card                                                */
+/* 6. Clean Stage Enquiry Card                                               */
 /* ========================================================================= */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(16, 27, 48, 0.04);
-  padding: 14px;
+  border-left: 3px solid var(--ar-line-300);
+  border-radius: var(--ar-radius-card);
+  box-shadow: var(--ar-shadow-card);
+  padding: 14px 14px 14px 15px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
   transition:
     transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
@@ -700,272 +692,245 @@
     transform: translateY(0);
     box-shadow: 0 3px 10px rgba(16, 27, 48, 0.05);
   }
-}
 
-.card__top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
+  &--new {
+    border-left-color: var(--violet);
+  }
+
+  &--qualified {
+    border-left-color: var(--primary);
+  }
+
+  &--quoted {
+    border-left-color: var(--teal);
+  }
+
+  &--negotiation {
+    border-left-color: var(--ar-amber-600);
+  }
+
+  &--site-visit {
+    border-left-color: var(--navy);
+  }
+
+  &--won {
+    border-left-color: var(--ar-green-600);
+  }
+
+  &--lost {
+    border-left-color: var(--ar-red-600);
+  }
+
+  &--default {
+    border-left-color: var(--navy);
+  }
 }
 
 .card__ref {
-  font: 600 var(--ar-fs-xs)/1.2 var(--ar-font-mono, monospace);
-  color: var(--primary);
-  background: var(--ar-blue-100);
-  border: 1px solid var(--ar-blue-200);
-  padding: 2px 6px;
-  border-radius: 5px;
-  letter-spacing: -0.02em;
-}
-
-.card__top-right {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  font: 500 var(--ar-fs-xs)/1.3 var(--ar-font-sans, system-ui, sans-serif);
+  color: var(--ar-ink-400);
+  letter-spacing: 0.01em;
 }
 
 .card__temp-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 2px 7px;
-  border-radius: 12px;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
   font-size: var(--ar-fs-xs);
   font-weight: 600;
-  border: 1px solid transparent;
-
-  .temp-dot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-  }
-
-  .temp-score {
-    font-weight: 700;
-    opacity: 0.85;
-  }
+  line-height: 1.35;
+  max-width: 100%;
+  white-space: normal;
 
   &--hot {
-    background: #fef2f2;
-    border-color: #fecaca;
-    color: #dc2626;
-
-    .temp-dot {
-      background: #dc2626;
-      box-shadow: 0 0 0 2px rgba(220, 38, 38, 0.2);
-    }
+    background: var(--ar-red-100);
+    color: var(--ar-red-600);
   }
 
   &--warm {
-    background: #fffbeb;
-    border-color: #fde68a;
-    color: #d97706;
-
-    .temp-dot {
-      background: #d97706;
-    }
+    background: var(--ar-amber-100);
+    color: var(--ar-amber-600);
   }
 
   &--cold {
-    background: var(--ar-bg-50);
-    border-color: var(--ar-line-200);
-    color: #64748b;
-
-    .temp-dot {
-      background: #94a3b8;
-    }
-  }
-}
-
-.card__menu-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  border: none;
-  background: transparent;
-  color: #94a3b8;
-  cursor: pointer;
-  transition: all 0.15s ease;
-
-  &:hover {
     background: var(--ar-bg-100);
-    color: var(--navy);
+    color: var(--ar-ink-500);
   }
 }
 
 .card__title {
-  margin: 0;
+  margin: 2px 0 0;
   font-size: var(--ar-fs-md);
-  font-weight: 600;
-  color: var(--navy);
-  line-height: 1.4;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.card__contact-row {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.card__avatar {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  background: var(--ar-blue-100);
-  color: var(--primary);
-  font-size: var(--ar-fs-xs);
   font-weight: 700;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  border: 1px solid var(--ar-blue-200);
+  color: var(--ar-ink-900);
+  line-height: 1.38;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
-.card__contact-details {
+.card__meta-list {
   display: flex;
   flex-direction: column;
-  min-width: 0;
+  gap: 3px;
 }
 
-.card__contact-name {
+.card__meta-line {
   font-size: var(--ar-fs-sm);
+  color: var(--ar-ink-500);
+  line-height: 1.38;
+  overflow-wrap: break-word;
+}
+
+.card__age--warn {
+  color: var(--ar-amber-600);
   font-weight: 600;
-  color: #334155;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.card__company-name {
-  font-size: var(--ar-fs-xs);
-  color: #64748b;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.card__foot {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--ar-line-200);
-}
-
-.card__val-block {
-  display: flex;
-  flex-direction: column;
-}
-
-.card__val-label {
-  font-size: var(--ar-fs-xs);
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: #94a3b8;
 }
 
 .card__val {
+  margin-top: 2px;
   font-size: var(--ar-fs-lg);
   font-weight: 700;
-  font-family: var(--ar-font-mono, monospace);
-  color: var(--navy);
-}
-
-.card__meta {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.card__owner-chip {
-  font-size: var(--ar-fs-xs);
-  font-weight: 600;
-  color: #475569;
-  background: var(--ar-bg-100);
-  border: 1px solid var(--ar-line-200);
-  padding: 2px 7px;
-  border-radius: 6px;
-}
-
-.card__age-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  font-size: var(--ar-fs-xs);
-  font-weight: 600;
-  color: #64748b;
-  background: var(--ar-bg-50);
-  border: 1px solid var(--ar-line-200);
-  padding: 2px 6px;
-  border-radius: 6px;
-
-  &--warn {
-    background: #fffbeb;
-    border-color: #fde68a;
-    color: #d97706;
-  }
+  font-variant-numeric: tabular-nums;
+  color: var(--ar-ink-900);
+  line-height: 1.25;
 }
 
 .card__advance {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 6px;
+  justify-content: center;
   width: 100%;
-  margin-top: 2px;
-  padding: 7px 10px;
-  border: 1px solid var(--ar-blue-200);
-  border-radius: 8px;
+  min-height: 36px;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-blue-100);
-  color: #1d4ed8;
-  font-size: var(--ar-fs-xs);
+  color: var(--ar-blue-700);
+  font-size: var(--ar-fs-sm);
   font-weight: 600;
-  text-align: left;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
   cursor: pointer;
-  transition: all 0.15s ease;
-
-  ar-icon {
-    margin-left: auto;
-    transition: transform 0.15s ease;
-  }
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
 
   &:hover {
     background: var(--primary);
-    border-color: var(--primary);
     color: #ffffff;
-    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
-
-    ar-icon {
-      transform: translateX(3px);
-    }
+    box-shadow: 0 2px 6px rgba(23, 105, 255, 0.22);
   }
 
   &:focus-visible {
     outline: 2px solid var(--primary);
     outline-offset: 2px;
   }
+
+  @include bp.touch {
+    min-height: var(--ar-control-h-touch);
+  }
 }
 
-.card__advance-k {
-  font-weight: 500;
-  opacity: 0.8;
+/* ========================================================================= */
+/* 6b. Stacked Stage View & Responsive Board Adjustments                     */
+/* ========================================================================= */
+.board-stack {
+  display: none;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.card__advance-stage {
-  font-weight: 700;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.stack-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stack-stage__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.stack-stage__empty {
+  padding: 16px;
+  border: 1px dashed var(--ar-line-300);
+  border-radius: var(--ar-radius-card);
+  background: color-mix(in srgb, var(--ar-white, #ffffff) 50%, transparent);
+  font-size: var(--ar-fs-sm);
+  color: var(--ar-ink-400);
+  text-align: center;
+}
+
+@include bp.desktop {
+  .board {
+    padding: 14px 14px 20px;
+  }
+
+  ::ng-deep .e-kanban {
+    .e-kanban-table {
+      border-spacing: 8px 0 !important;
+    }
+
+    .e-kanban-content .e-content-cells {
+      padding: 8px 6px !important;
+    }
+  }
+
+  .card {
+    padding: 12px 11px 12px 12px;
+  }
+}
+
+@include bp.tablet {
+  ::ng-deep ejs-kanban#enquiry-board {
+    display: none !important;
+  }
+
+  .board-stack {
+    display: flex;
+  }
+}
+
+@include bp.small {
+  .board__top-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .board__pipe-wrap {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .board__pipe-select {
+    min-width: 0;
+    width: 100%;
+    flex: 1;
+  }
+
+  .board-kpi-strip {
+    padding: 12px 12px 4px;
+    gap: 10px;
+  }
+
+  .board {
+    padding: 12px 12px 20px;
+  }
+
+  .stack-stage__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .enq-scope {
+    margin: 8px 12px 0;
+  }
 }
 
 /* ========================================================================= */

@@ -74,6 +74,27 @@ export class ArPipelineStages {
     return BUCKETS.find((x) => x.value === b)?.label ?? (b === EnquiryStage.Won ? 'Won' : 'Lost');
   }
 
+  protected stageAccent(b: EnquiryStage | undefined): string {
+    switch (b) {
+      case EnquiryStage.New:
+        return 'new';
+      case EnquiryStage.Qualified:
+        return 'qualified';
+      case EnquiryStage.SiteVisit:
+        return 'site-visit';
+      case EnquiryStage.Quoted:
+        return 'quoted';
+      case EnquiryStage.Negotiation:
+        return 'negotiation';
+      case EnquiryStage.Won:
+        return 'won';
+      case EnquiryStage.Lost:
+        return 'lost';
+      default:
+        return 'qualified';
+    }
+  }
+
   protected others(p: SalesPipelineDto): SalesPipelineDto[] {
     return this.pipelines().filter((x) => x.id !== p.id);
   }

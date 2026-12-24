@@ -56,18 +56,20 @@
 
     <fieldset class="lr__sources">
       <legend class="ar-field__label">
-        Sources <span class="ar-field__opt">none ticked covers all</span>
+        Sources <span class="ar-field__opt">(none ticked covers all)</span>
       </legend>
-      @for (s of sources; track s.value) {
-        <label class="lr__check">
-          <input
-            type="checkbox"
-            [checked]="chosenSources().has(s.value)"
-            (change)="setSource(s.value, $any($event.target).checked)"
-          />
-          {{ s.label }}
-        </label>
-      }
+      <div class="lr__source-pills">
+        @for (s of sources; track s.value) {
+          <label class="lr__source-pill" [class.lr__source-pill--on]="chosenSources().has(s.value)">
+            <input
+              type="checkbox"
+              [checked]="chosenSources().has(s.value)"
+              (change)="setSource(s.value, $any($event.target).checked)"
+            />
+            <span>{{ s.label }}</span>
+          </label>
+        }
+      </div>
     </fieldset>
 
     <h4 class="lr__h">Team, in turn order</h4>
@@ -159,7 +161,13 @@
     }
 
     <div class="lr__foot">
-      <button ar-button variant="primary" [disabled]="busy() || !dirty()" (click)="save()">
+      <button
+        ar-button
+        variant="primary"
+        class="lr__save-btn"
+        [disabled]="busy() || !dirty()"
+        (click)="save()"
+      >
         {{ busy() ? 'Saving…' : 'Save rotation' }}
       </button>
     </div>

@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { readError } from '@autoreach/core/util/api-error';
 import { PermissionService } from '@abp/ng.core';
 import {
@@ -70,6 +71,7 @@ const columnKey = (stageId: string | undefined, stage: string) => stageId ?? sta
     ArContactPicker,
     ArSelect,
     KanbanModule,
+    NgTemplateOutlet,
     RouterLink,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -156,6 +158,8 @@ export class ArEnquiries {
     if (s.includes('quote')) return 'quoted';
     if (s.includes('negot')) return 'negotiation';
     if (s.includes('site') || s.includes('visit')) return 'site-visit';
+    if (s.includes('won')) return 'won';
+    if (s.includes('lost')) return 'lost';
     if (s.includes('new') || s.includes('lead')) return 'new';
     return 'default';
   }
