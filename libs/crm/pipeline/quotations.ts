@@ -2,6 +2,7 @@ import { PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   computed,
   effect,
   inject,
@@ -13,7 +14,13 @@ import { Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
 import { grantedPolicy } from '@autoreach/core/auth/permission';
-import { PipelineStore, QState, Quotation } from '@autoreach/core/services/pipeline.service';
+import {
+  EnquiryDetail,
+  PipelineStore,
+  QState,
+  Quotation,
+  ScoreBand,
+} from '@autoreach/core/services/pipeline.service';
 import { ContactService } from '@autoreach/core/services/contact.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { inr } from '@autoreach/core/util/format';
@@ -83,6 +90,7 @@ export class ArQuotations {
   private readonly signatures = inject(QuotationSignatureService);
   private readonly contactService = inject(ContactService);
   private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
 
   protected readonly canCreate = grantedPolicy('AutoReach.Quotations.Create', this.permissions);
   protected readonly canUpdate = grantedPolicy('AutoReach.Quotations.Update', this.permissions);
@@ -119,19 +127,87 @@ export class ArQuotations {
   private readonly enquiryMap = computed(() => {
     const map = new Map<
       string,
-      { reference: string; title: string; contact: string; company?: string }
+      {
+        id: string;
+        reference: string;
+        title: string;
+        contact: string;
+        company?: string;
+        owner?: string;
+        valueInPaise?: number;
+        daysInStage: number;
+        score?: number;
+        band?: ScoreBand;
+        stageLabel: string;
+      }
     >();
     for (const col of this.store.board()) {
       for (const card of col.cards) {
         map.set(card.id, {
+          id: card.id,
           reference: card.reference,
           title: card.title,
           contact: card.contact,
           company: card.company,
+          owner: card.owner,
+          valueInPaise: card.valueInPaise,
+          daysInStage: card.daysInStage,
+          score: card.score,
+          band: card.band,
+          stageLabel: col.label,
         });
       }
     }
     return map;
+  });
+
+  // ---- Enquiry Hover Preview State & Lazy Cache ------------------------
+  protected readonly hoveredEnquiry = signal<{
+    id: string;
+    top: number;
+    left: number;
+    placeAbove: boolean;
+  } | null>(null);
+  protected readonly enquiryDetailCache = signal<
+    Record<string, EnquiryDetail | 'loading' | 'error'>
+  >({});
+  private hideEnquiryTimer: ReturnType<typeof setTimeout> | null = null;
+
+  protected readonly hoveredEnquiryView = computed(() => {
+    const hover = this.hoveredEnquiry();
+    if (!hover) return null;
+    const cached = this.enquiryDetailCache()[hover.id];
+    const detail = cached && cached !== 'loading' && cached !== 'error' ? cached : null;
+    const board = this.enquiryMap().get(hover.id);
+    const loading = cached === 'loading' && !board;
+    const failed = cached === 'error' && !board;
+
+    const band = detail?.band ?? board?.band;
+    const score = detail?.score ?? board?.score;
+
+    return {
+      ...hover,
+      loading,
+      failed,
+      fetchingExtra: cached === 'loading' && !!board,
+      reference: detail?.reference || board?.reference || 'ENQ-' + hover.id.slice(0, 6),
+      title: detail?.title || board?.title || '',
+      stageLabel: detail?.stageName || board?.stageLabel || detail?.stage || '',
+      pipelineName: detail?.pipelineName || '',
+      contact: detail?.contact || board?.contact || '',
+      company: detail?.company || board?.company || '',
+      owner: detail?.owner || board?.owner || 'Unassigned',
+      valueInPaise: detail?.valueInPaise ?? board?.valueInPaise,
+      daysInStage: detail?.daysInStage ?? board?.daysInStage ?? 0,
+      expectedCloseDate: detail?.expectedCloseDate,
+      requirement: detail?.requirement?.trim() || '',
+      score,
+      band,
+      scoreLabel:
+        score !== undefined
+          ? `${band === 'hot' ? 'Hot' : band === 'warm' ? 'Warm' : 'Cold'} · ${score}`
+          : null,
+    };
   });
 
   private readonly contactMap = computed(() => {
@@ -309,6 +385,56 @@ export class ArQuotations {
       if (!this.signingAvailable || ids.length === 0) return;
       untracked(() => void this.loadSignatureStatuses(ids));
     });
+    this.destroyRef.onDestroy(() => {
+      if (this.hideEnquiryTimer) clearTimeout(this.hideEnquiryTimer);
+    });
+  }
+
+  protected showEnquiryPreview(enquiryId: string | undefined, event: Event): void {
+    if (!enquiryId) return;
+    if (this.hideEnquiryTimer) {
+      clearTimeout(this.hideEnquiryTimer);
+      this.hideEnquiryTimer = null;
+    }
+
+    const target = event.currentTarget as HTMLElement | null;
+    if (!target || typeof window === 'undefined') return;
+    const rect = target.getBoundingClientRect();
+    const cardWidth = Math.min(330, window.innerWidth - 24);
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const placeAbove = spaceBelow < 250 && rect.top > 250;
+    const left = Math.max(12, Math.min(rect.left, window.innerWidth - cardWidth - 12));
+    const top = placeAbove ? Math.max(12, rect.top - 8) : rect.bottom + 8;
+
+    this.hoveredEnquiry.set({ id: enquiryId, top, left, placeAbove });
+
+    const cached = this.enquiryDetailCache()[enquiryId];
+    if (!cached) {
+      this.enquiryDetailCache.update((prev) => ({ ...prev, [enquiryId]: 'loading' }));
+      void this.store
+        .loadEnquiry(enquiryId)
+        .then((detail) => {
+          this.enquiryDetailCache.update((prev) => ({ ...prev, [enquiryId]: detail }));
+        })
+        .catch(() => {
+          this.enquiryDetailCache.update((prev) => ({ ...prev, [enquiryId]: 'error' }));
+        });
+    }
+  }
+
+  protected keepEnquiryPreview(): void {
+    if (this.hideEnquiryTimer) {
+      clearTimeout(this.hideEnquiryTimer);
+      this.hideEnquiryTimer = null;
+    }
+  }
+
+  protected scheduleHideEnquiryPreview(): void {
+    if (this.hideEnquiryTimer) clearTimeout(this.hideEnquiryTimer);
+    this.hideEnquiryTimer = setTimeout(() => {
+      this.hoveredEnquiry.set(null);
+      this.hideEnquiryTimer = null;
+    }, 150);
   }
 
   private async loadSignatureStatuses(ids: string[]): Promise<void> {
@@ -339,8 +465,22 @@ export class ArQuotations {
     return '';
   }
 
+  protected customerInitials(q: Quotation): string {
+    const name = this.customerName(q).trim();
+    if (!name || name === 'Direct Customer' || name === '—') return 'DC';
+    const parts = name.replace(/[^\p{L}\p{N}\s]/gu, '').trim().split(/\s+/);
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[1][0]).toUpperCase();
+    }
+    return name.slice(0, 2).toUpperCase();
+  }
+
   protected enquiryRef(q: Quotation): string {
     if (!q.enquiryId) return 'Manual Quote';
+    const cached = this.enquiryDetailCache()[q.enquiryId];
+    if (cached && cached !== 'loading' && cached !== 'error' && cached.reference) {
+      return cached.reference;
+    }
     const enq = this.enquiryMap().get(q.enquiryId);
     return enq?.reference || 'ENQ-' + q.enquiryId.slice(0, 6);
   }

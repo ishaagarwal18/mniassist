@@ -413,7 +413,10 @@
                   <a
                     class="enquiry-badge"
                     [routerLink]="['/enquiries']"
-                    [title]="enquiryTitle(q) || 'Linked Enquiry'"
+                    (mouseenter)="showEnquiryPreview(q.enquiryId, $event)"
+                    (mouseleave)="scheduleHideEnquiryPreview()"
+                    (focus)="showEnquiryPreview(q.enquiryId, $event)"
+                    (blur)="scheduleHideEnquiryPreview()"
                   >
                     <ar-icon name="enquiry" [size]="12" />
                     <span>{{ enquiryRef(q) }}</span>
@@ -655,11 +658,10 @@
           @for (q of pagedCardQuotes(); track q.id) {
             @let val = validityInfo(q);
             @let fu = followUpInfo(q);
-            <article class="q-card">
-              <dl class="q-card__rows">
-                <div class="q-card__row">
-                  <dt class="q-card__label">Quotation</dt>
-                  <dd class="q-card__value q-card__ref-wrap">
+            <article class="q-card" [class]="'q-card q-card--' + q.state">
+              <div class="q-card__head">
+                <div class="q-card__id-group">
+                  <div class="q-card__ref-line">
                     <a
                       class="ref-link ar-mono"
                       [routerLink]="['/quotations', q.id, 'edit']"
@@ -672,93 +674,90 @@
                         >rev {{ q.revision }}</span
                       >
                     }
-                  </dd>
+                  </div>
+                  @if (q.enquiryId) {
+                    <a
+                      class="q-card__enq-chip"
+                      [routerLink]="['/enquiries']"
+                      (mouseenter)="showEnquiryPreview(q.enquiryId, $event)"
+                      (mouseleave)="scheduleHideEnquiryPreview()"
+                      (focus)="showEnquiryPreview(q.enquiryId, $event)"
+                      (blur)="scheduleHideEnquiryPreview()"
+                    >
+                      <ar-icon name="enquiry" [size]="11" />
+                      <span class="ar-mono">{{ enquiryRef(q) }}</span>
+                    </a>
+                  } @else {
+                    <span class="manual-badge">Manual Quote</span>
+                  }
                 </div>
 
-                <div class="q-card__row">
-                  <dt class="q-card__label">Customer</dt>
-                  <dd class="q-card__value q-card__customer">
-                    <span class="customer-name" [title]="customerName(q)">
-                      {{ customerName(q) }}
-                    </span>
-                    <span class="company-name" [title]="companyName(q) || 'Direct Customer'">
-                      {{ companyName(q) || 'Direct Customer' }}
-                    </span>
-                  </dd>
+                <div class="q-card__status-stack">
+                  <span [class]="statusBadgeClass(q.state)">
+                    <span class="status-dot"></span>
+                    <span>{{ statusLabel(q.state) }}</span>
+                  </span>
+                  @if (sigChip(q); as sc) {
+                    <ar-chip [tone]="sc.tone" class="sig-chip">{{ sc.label }}</ar-chip>
+                  }
                 </div>
+              </div>
 
-                <div class="q-card__row">
-                  <dt class="q-card__label">Enquiry</dt>
-                  <dd class="q-card__value">
-                    @if (q.enquiryId) {
-                      <a
-                        class="q-card__enq-link ar-mono"
-                        [routerLink]="['/enquiries']"
-                        [title]="enquiryTitle(q) || 'Linked Enquiry'"
-                      >
-                        {{ enquiryRef(q) }}
-                      </a>
-                    } @else {
-                      <span class="manual-badge">Manual Quote</span>
-                    }
-                  </dd>
+              <div class="q-card__customer-band">
+                <div class="q-card__avatar" aria-hidden="true">{{ customerInitials(q) }}</div>
+                <div class="q-card__customer-meta">
+                  <div class="customer-name" [title]="customerName(q)">
+                    {{ customerName(q) }}
+                  </div>
+                  <div class="company-name" [title]="companyName(q) || 'Direct Customer'">
+                    {{ companyName(q) || 'Direct Customer' }}
+                  </div>
                 </div>
+              </div>
 
-                <div class="q-card__row">
-                  <dt class="q-card__label">Status</dt>
-                  <dd class="q-card__value q-card__status-wrap">
-                    <span [class]="statusBadgeClass(q.state)">
-                      <span class="status-dot"></span>
-                      <span>{{ statusLabel(q.state) }}</span>
-                    </span>
-                    @if (sigChip(q); as sc) {
-                      <ar-chip [tone]="sc.tone" class="sig-chip">{{ sc.label }}</ar-chip>
-                    }
-                  </dd>
+              <div class="q-card__finance">
+                <div class="q-card__fin-item">
+                  <span class="q-card__fin-label">Total Amount</span>
+                  <strong class="q-card__fin-total num">{{ money(q.totalInPaise) }}</strong>
                 </div>
-
-                <div class="q-card__row">
-                  <dt class="q-card__label">GST</dt>
-                  <dd class="q-card__value num q-card__gst" [attr.title]="gstTitle(q) || null">
+                <div class="q-card__fin-item q-card__fin-item--gst" [attr.title]="gstTitle(q) || null">
+                  <span class="q-card__fin-label">GST</span>
+                  <span class="q-card__fin-gst num">
                     @if (q.taxInPaise !== undefined) {
                       {{ money(q.taxInPaise) }}
                     } @else {
                       <span class="muted">—</span>
                     }
-                  </dd>
+                  </span>
                 </div>
+              </div>
 
-                <div class="q-card__row">
-                  <dt class="q-card__label">Total</dt>
-                  <dd class="q-card__value num q-card__total">{{ money(q.totalInPaise) }}</dd>
-                </div>
-
-                <div class="q-card__row">
-                  <dt class="q-card__label">Issued</dt>
-                  <dd class="q-card__value" [class.q-card__muted]="!q.issuedAt">
+              <div class="q-card__dates">
+                <div class="q-card__date-cell">
+                  <span class="q-card__date-label">Issued</span>
+                  <span class="q-card__date-val" [class.q-card__muted]="!q.issuedAt">
                     {{ q.issuedAt ? when(q.issuedAt) : 'Not issued' }}
-                  </dd>
+                  </span>
                 </div>
-
-                <div class="q-card__row">
-                  <dt class="q-card__label">Valid until</dt>
-                  <dd class="q-card__value" [class.q-card__muted]="val.status === 'none'">
+                <div class="q-card__date-cell">
+                  <span class="q-card__date-label">Valid until</span>
+                  <span class="q-card__date-val" [class.q-card__muted]="val.status === 'none'">
                     @if (val.status === 'expired') {
                       <span class="val-badge val-badge--expired" title="Validity expired">
-                        <ar-icon name="alert" [size]="12" />
+                        <ar-icon name="alert" [size]="11" />
                         <span>{{ val.label }}</span>
                       </span>
                     } @else if (val.status === 'expiring') {
                       <span class="val-badge val-badge--expiring" title="Expiring soon">
-                        <ar-icon name="clock" [size]="12" />
+                        <ar-icon name="clock" [size]="11" />
                         <span>{{ val.label }}</span>
                       </span>
                     } @else {
                       <span>{{ val.status === 'none' ? 'Not set' : val.label }}</span>
                     }
-                  </dd>
+                  </span>
                 </div>
-              </dl>
+              </div>
 
               <div class="q-card__footer">
                 <span class="fu-badge" [class]="fu.badgeClass" [title]="fu.sub">
@@ -914,4 +913,86 @@
       }
     </div>
   </section>
+
+  <!-- Enquiry Detail Hover Popover (desktop table & responsive cards) -->
+  @if (hoveredEnquiryView(); as enq) {
+    <div
+      class="enq-hover-card"
+      [class.enq-hover-card--above]="enq.placeAbove"
+      [style.top.px]="enq.top"
+      [style.left.px]="enq.left"
+      role="dialog"
+      aria-label="Enquiry details preview"
+      (mouseenter)="keepEnquiryPreview()"
+      (mouseleave)="scheduleHideEnquiryPreview()"
+    >
+      <div class="enq-hover-card__top">
+        <span class="enq-hover-card__ref ar-mono">{{ enq.reference }}</span>
+        <div class="enq-hover-card__badges">
+          @if (enq.scoreLabel) {
+            <span class="enq-hover-card__score" [attr.data-band]="enq.band">
+              {{ enq.scoreLabel }}
+            </span>
+          }
+          @if (enq.stageLabel) {
+            <span class="enq-hover-card__stage">{{ enq.stageLabel }}</span>
+          }
+        </div>
+      </div>
+
+      @if (enq.loading) {
+        <div class="enq-hover-card__loading">Loading enquiry details…</div>
+      } @else if (enq.failed) {
+        <div class="enq-hover-card__loading">Could not load full details for this enquiry.</div>
+      } @else {
+        <div class="enq-hover-card__title">
+          {{ enq.title || 'Linked Enquiry' }}
+        </div>
+
+        @if (enq.requirement) {
+          <p class="enq-hover-card__req">{{ enq.requirement }}</p>
+        }
+
+        <div class="enq-hover-card__grid">
+          <div class="enq-hover-card__cell">
+            <span class="enq-hover-card__k">Customer</span>
+            <span class="enq-hover-card__v">{{ enq.contact || '—' }}</span>
+            @if (enq.company) {
+              <span class="enq-hover-card__sub">{{ enq.company }}</span>
+            }
+          </div>
+
+          <div class="enq-hover-card__cell">
+            <span class="enq-hover-card__k">Deal Value</span>
+            <span class="enq-hover-card__v num">
+              {{ enq.valueInPaise !== undefined ? money(enq.valueInPaise) : '—' }}
+            </span>
+          </div>
+
+          <div class="enq-hover-card__cell">
+            <span class="enq-hover-card__k">Owner</span>
+            <span class="enq-hover-card__v">{{ enq.owner }}</span>
+          </div>
+
+          <div class="enq-hover-card__cell">
+            <span class="enq-hover-card__k">Stage Age</span>
+            <span class="enq-hover-card__v">
+              {{ enq.daysInStage }}d in stage
+            </span>
+          </div>
+        </div>
+
+        @if (enq.pipelineName || enq.expectedCloseDate) {
+          <div class="enq-hover-card__foot">
+            @if (enq.pipelineName) {
+              <span>{{ enq.pipelineName }} pipeline</span>
+            }
+            @if (enq.expectedCloseDate) {
+              <span>Close: {{ when(enq.expectedCloseDate) }}</span>
+            }
+          </div>
+        }
+      }
+    </div>
+  }
 </div>
