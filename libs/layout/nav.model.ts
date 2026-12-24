@@ -999,6 +999,13 @@ export const NAV: readonly NavGroup[] = [
         permission: 'AutoReach.Branding',
       },
       {
+        label: 'Bank details and terms',
+        icon: 'document',
+        route: '/settings/billing-documents',
+        menu: 'settings',
+        permission: 'AutoReach.Branding',
+      },
+      {
         label: 'Branding',
         icon: 'settings',
         route: '/settings/branding',

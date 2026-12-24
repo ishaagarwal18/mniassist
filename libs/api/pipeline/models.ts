@@ -64,6 +64,9 @@ export interface CreateUpdateInstalledAssetDto {
 export interface CreateUpdateQuotationDto {
   /** ISO code the quotation is made in. Null is the workspace's base currency. */
   currency?: string | null;
+  /** Null takes the workspace's on a new quotation and leaves them as they are on an update; blank prints none. */
+  bankDetails?: string | null;
+  termsAndConditions?: string | null;
   /** Null on a new quotation means a manual one for `contactId`: the API opens an enquiry behind it. */
   enquiryId?: string | null;
   contactId?: string | null;
@@ -264,6 +267,13 @@ export interface QuotationDto extends FullAuditedEntityDto<string> {
   currency: string;
   /** Units of the base currency one unit of `currency` was worth when the quotation was made. */
   exchangeRate: number;
+  /** GST is not charged on a quotation in a foreign currency. */
+  isTaxFree: boolean;
+  /** Where to pay, and the terms: copies of the workspace's made with the quotation, as edited on it. */
+  bankDetails?: string | null;
+  termsAndConditions?: string | null;
+  /** The total written out. */
+  amountInWords: string;
   /** Only on the response to issuing: whether it went to the customer on WhatsApp, and what happened. */
   sentOnWhatsApp?: boolean | null;
   whatsAppNote?: string | null;

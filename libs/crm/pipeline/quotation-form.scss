@@ -470,3 +470,20 @@
 .qf {
   container-type: inline-size;
 }
+
+.qe__words {
+  margin: 10px 0 0;
+}
+
+.qe__billing {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 16px;
+  margin-top: 14px;
+}
+
+@media (max-width: 700px) {
+  .qe__billing {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

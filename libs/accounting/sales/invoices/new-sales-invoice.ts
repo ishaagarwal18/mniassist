@@ -8,6 +8,7 @@ import {
   input,
   output,
   signal,
+  untracked,
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { AccountMasterDataService } from '@autoreach/core/services/account-master-data.service';
@@ -25,7 +26,9 @@ import { CreateSalesInvoiceDto, SalesInvoiceDto } from '@autoreach/api/sales/sal
 import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
 import { SalesOrderService } from '@autoreach/api/sales/sales-order.service';
 import { CurrencyStore } from '@autoreach/core/services/currency.store';
-import { minorUnits } from '@autoreach/core/util/money';
+import { amountInWords, minorUnits } from '@autoreach/core/util/money';
+import { BillingDocumentSettingsService } from '@autoreach/api/business/billing-document-settings.service';
+import type { BillingDocumentSettingsDto } from '@autoreach/api/business/models';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArButton } from '@autoreach/ui';
@@ -161,9 +164,33 @@ export class ArNewSalesInvoice {
       .sort((a, b) => a.code.localeCompare(b.code)),
   );
 
-  protected readonly totals = computed(() =>
-    invoiceTotals(this.lines(), this.kind() === SalesInvoiceKind.BillOfSupply),
+  /** GST is not charged on a Bill of Supply, nor on billing in a foreign currency. */
+  protected readonly taxFree = computed(() => this.invoiceCurrency() !== 'INR');
+  protected readonly noGst = computed(
+    () => this.kind() === SalesInvoiceKind.BillOfSupply || this.taxFree(),
   );
+  protected readonly totals = computed(() => invoiceTotals(this.lines(), this.noGst()));
+  protected readonly wordsOfTotal = computed(() =>
+    amountInWords(this.totals().taxable + this.totals().tax, this.invoiceCurrency()),
+  );
+
+  // ---- Where to pay, and the terms ---------------------------------------------------
+  private readonly billingApi = inject(BillingDocumentSettingsService);
+  private readonly billing = signal<BillingDocumentSettingsDto | null>(null);
+  /** Printed on the invoice: the workspace's defaults to begin with (for the kind of document), then whatever is written here. */
+  protected readonly bankDetails = signal('');
+  private readonly bankEdited = signal(false);
+  private readonly conditionsEdited = signal(false);
+
+  protected setBankDetails(value: string): void {
+    this.bankDetails.set(value);
+    this.bankEdited.set(true);
+  }
+
+  protected setConditions(value: string): void {
+    this.conditions.set(value);
+    this.conditionsEdited.set(true);
+  }
   protected readonly startedCount = computed(() => this.lines().filter(isStarted).length);
   protected readonly gstinInvalid = computed(() => {
     const g = this.gstin();
@@ -180,6 +207,28 @@ export class ArNewSalesInvoice {
       this.challans.set([]);
       if (customerId) void this.loadReferences(customerId);
     });
+    // The bank details and terms start from the workspace's, for the kind of document, until they are edited here.
+    effect(() => {
+      const b = this.billing();
+      const kind = this.kind();
+      const note = this.isNote();
+      if (!b) return;
+      untracked(() => {
+        if (!this.conditionsEdited()) {
+          this.conditions.set(
+            note
+              ? ''
+              : kind === SalesInvoiceKind.ProformaInvoice
+                ? (b.proformaTerms ?? '')
+                : (b.invoiceTerms ?? ''),
+          );
+        }
+        if (!this.bankEdited()) this.bankDetails.set(note ? '' : (b.bankDetailsText ?? ''));
+      });
+    });
+    firstValueFrom(this.billingApi.get({ skipHandleError: true }))
+      .then((b) => this.billing.set(b))
+      .catch(() => undefined);
     // An invoice for a challan is in the currency of the order behind it.
     effect(() => {
       const challan = this.challans().find((c) => c.id === this.challanId());
@@ -423,7 +472,10 @@ export class ArNewSalesInvoice {
       return;
     }
 
-    const billOfSupply = this.kind() === SalesInvoiceKind.BillOfSupply;
+    const noGst = this.noGst();
+    // Null leaves it to the server's defaults; a string (even blank) is what the invoice prints.
+    const sendBilling =
+      !this.isNote() && (!!this.billing() || this.bankEdited() || this.conditionsEdited());
     const input: CreateSalesInvoiceDto = {
       kind: this.kind(),
       customerId: customer.id,
@@ -437,11 +489,12 @@ export class ArNewSalesInvoice {
       dueDateUtc: new Date(`${this.dueDate()}T00:00:00`).toISOString(),
       discountInPaise: 0,
       notes: this.notes().trim() || undefined,
-      termsAndConditions: this.conditions().trim() || undefined,
+      termsAndConditions: sendBilling ? this.conditions().trim() : undefined,
+      bankDetails: sendBilling ? this.bankDetails().trim() : undefined,
       currency: this.followedCurrency() ? undefined : this.pickedCurrency() || undefined,
       originalInvoiceId: this.isNote() ? this.originalInvoiceId() || undefined : undefined,
       deliveryChallanId: !this.isNote() ? this.challanId() || undefined : undefined,
-      lines: toInvoiceLines(this.lines(), billOfSupply),
+      lines: toInvoiceLines(this.lines(), noGst),
       irn: irn || undefined,
       qrCodeData: this.qrCode().trim() || undefined,
       eWayBillNumber: eway || undefined,

@@ -334,6 +334,28 @@ export class ArSettings {
       ],
     },
     {
+      id: 'billing-documents',
+      title: 'Bank details and terms',
+      description:
+        'The bank account and the terms and conditions printed on quotations, proforma invoices and invoices.',
+      category: 'Workspace & Identity',
+      icon: 'document',
+      route: '/settings/billing-documents',
+      keywords: [
+        'bank',
+        'account',
+        'ifsc',
+        'swift',
+        'iban',
+        'terms',
+        'conditions',
+        'payment',
+        'quotation',
+        'invoice',
+        'proforma',
+      ],
+    },
+    {
       id: 'branding',
       title: 'Branding & Visuals',
       description:

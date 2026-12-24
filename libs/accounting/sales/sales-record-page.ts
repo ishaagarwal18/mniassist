@@ -153,6 +153,27 @@ export const SALES_RECORD_STYLES = [
       color: var(--ar-ink-500);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
+    .si-words {
+      margin: 12px 0 0;
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
+      color: var(--ar-ink-700);
+    }
+    .si-text {
+      margin-top: 14px;
+    }
+    .si-text h3 {
+      margin: 0 0 4px;
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--ar-ink-500);
+    }
+    .si-text p {
+      margin: 0;
+      white-space: pre-line;
+      font: 400 var(--ar-fs-sm) / 1.5 var(--ar-font-sans);
+      color: var(--ar-ink-700);
+    }
     .sr-label {
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;

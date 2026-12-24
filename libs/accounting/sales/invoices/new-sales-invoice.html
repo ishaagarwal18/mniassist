@@ -127,6 +127,12 @@
                   <option [value]="Kind.BillOfSupply" [selected]="kind() === Kind.BillOfSupply">
                     Bill of supply (no GST)
                   </option>
+                  <option
+                    [value]="Kind.ProformaInvoice"
+                    [selected]="kind() === Kind.ProformaInvoice"
+                  >
+                    Proforma invoice
+                  </option>
                   <option [value]="Kind.CreditNote" [selected]="kind() === Kind.CreditNote">
                     Credit note
                   </option>
@@ -206,26 +212,28 @@
                 </label>
               }
 
-              <!-- Customer GSTIN -->
-              <label class="ar-field" [class.nsi-col-span-2]="!isNote() && !challans().length">
-                <div class="ar-field__label-row">
-                  <span class="ar-field__label">Customer GSTIN</span>
-                  <span class="ar-field__opt">optional</span>
-                </div>
-                <input
-                  class="ar-field__input ar-mono"
-                  maxlength="15"
-                  placeholder="e.g. 27ABCDE1234F1Z5"
-                  [class.nsi-input-invalid]="gstinInvalid()"
-                  [value]="gstin()"
-                  (input)="setGstin($any($event.target).value)"
-                />
-                @if (gstinInvalid()) {
-                  <span class="ar-field__hint nsi-text-bad">
-                    A GSTIN must have 15 characters, like 27ABCDE1234F1Z5.
-                  </span>
-                }
-              </label>
+              @if (!taxFree()) {
+                <!-- Customer GSTIN -->
+                <label class="ar-field" [class.nsi-col-span-2]="!isNote() && !challans().length">
+                  <div class="ar-field__label-row">
+                    <span class="ar-field__label">Customer GSTIN</span>
+                    <span class="ar-field__opt">optional</span>
+                  </div>
+                  <input
+                    class="ar-field__input ar-mono"
+                    maxlength="15"
+                    placeholder="e.g. 27ABCDE1234F1Z5"
+                    [class.nsi-input-invalid]="gstinInvalid()"
+                    [value]="gstin()"
+                    (input)="setGstin($any($event.target).value)"
+                  />
+                  @if (gstinInvalid()) {
+                    <span class="ar-field__hint nsi-text-bad">
+                      A GSTIN must have 15 characters, like 27ABCDE1234F1Z5.
+                    </span>
+                  }
+                </label>
+              }
             </div>
           </div>
         </section>
@@ -284,50 +292,54 @@
                 />
               </label>
 
-              <label class="ar-field">
-                <span class="ar-field__label"
-                  >Place of Supply <span class="ar-field__req">*</span></span
-                >
-                <select
-                  class="ar-field__input ar-field__select"
-                  (change)="setPlaceOfSupply($any($event.target).value)"
-                >
-                  <option value="" [selected]="!placeCode()">Choose state…</option>
-                  @for (s of states(); track s.name) {
-                    <option [value]="s.code" [selected]="s.code === placeCode()">
-                      {{ s.code }} · {{ s.name }}
-                    </option>
-                  }
-                </select>
-              </label>
+              @if (!taxFree()) {
+                <label class="ar-field">
+                  <span class="ar-field__label"
+                    >Place of Supply <span class="ar-field__req">*</span></span
+                  >
+                  <select
+                    class="ar-field__input ar-field__select"
+                    (change)="setPlaceOfSupply($any($event.target).value)"
+                  >
+                    <option value="" [selected]="!placeCode()">Choose state…</option>
+                    @for (s of states(); track s.name) {
+                      <option [value]="s.code" [selected]="s.code === placeCode()">
+                        {{ s.code }} · {{ s.name }}
+                      </option>
+                    }
+                  </select>
+                </label>
+              }
             </div>
 
-            <!-- Inter-State Supply Switch -->
-            <div class="nsi-switch-card">
-              <label class="nsi-switch-label">
-                <input
-                  type="checkbox"
-                  class="nsi-switch-checkbox"
-                  [checked]="interState()"
-                  (change)="interState.set($any($event.target).checked)"
-                />
-                <div class="nsi-switch-text">
-                  <div class="nsi-switch-title-row">
-                    <strong>Inter-state supply (IGST)</strong>
-                    <span class="nsi-tax-pill" [class.nsi-tax-pill--igst]="interState()">
-                      {{ interState() ? 'IGST Applicable' : 'CGST + SGST Applicable' }}
-                    </span>
+            @if (!taxFree()) {
+              <!-- Inter-State Supply Switch -->
+              <div class="nsi-switch-card">
+                <label class="nsi-switch-label">
+                  <input
+                    type="checkbox"
+                    class="nsi-switch-checkbox"
+                    [checked]="interState()"
+                    (change)="interState.set($any($event.target).checked)"
+                  />
+                  <div class="nsi-switch-text">
+                    <div class="nsi-switch-title-row">
+                      <strong>Inter-state supply (IGST)</strong>
+                      <span class="nsi-tax-pill" [class.nsi-tax-pill--igst]="interState()">
+                        {{ interState() ? 'IGST Applicable' : 'CGST + SGST Applicable' }}
+                      </span>
+                    </div>
+                    <small class="nsi-switch-hint">
+                      {{
+                        interState()
+                          ? 'Integrated GST (IGST) is charged because the place of supply is outside your state.'
+                          : 'Central & State GST (CGST + SGST) are charged equally for intra-state supply. Check this if supply is interstate.'
+                      }}
+                    </small>
                   </div>
-                  <small class="nsi-switch-hint">
-                    {{
-                      interState()
-                        ? 'Integrated GST (IGST) is charged because the place of supply is outside your state.'
-                        : 'Central & State GST (CGST + SGST) are charged equally for intra-state supply. Check this if supply is interstate.'
-                    }}
-                  </small>
-                </div>
-              </label>
-            </div>
+                </label>
+              </div>
+            }
           </div>
         </section>
 
@@ -560,20 +572,22 @@
                       />
                     </label>
 
-                    <label class="ar-field nsi-field-gst">
-                      <span class="ar-field__label">GST %</span>
-                      <select
-                        class="ar-field__input ar-field__select"
-                        [disabled]="kind() === Kind.BillOfSupply"
-                        (change)="patchLine(i, { gstPercent: +$any($event.target).value })"
-                      >
-                        @for (r of gstRates(); track r.value) {
-                          <option [value]="r.value" [selected]="r.value === l.gstPercent">
-                            {{ r.label }}
-                          </option>
-                        }
-                      </select>
-                    </label>
+                    @if (!taxFree()) {
+                      <label class="ar-field nsi-field-gst">
+                        <span class="ar-field__label">GST %</span>
+                        <select
+                          class="ar-field__input ar-field__select"
+                          [disabled]="kind() === Kind.BillOfSupply"
+                          (change)="patchLine(i, { gstPercent: +$any($event.target).value })"
+                        >
+                          @for (r of gstRates(); track r.value) {
+                            <option [value]="r.value" [selected]="r.value === l.gstPercent">
+                              {{ r.label }}
+                            </option>
+                          }
+                        </select>
+                      </label>
+                    }
                   </div>
                 </div>
               }
@@ -690,6 +704,24 @@
                 ></textarea>
               </label>
 
+              @if (!isNote()) {
+                <label class="ar-field" for="ni-bank">
+                  <div class="ar-field__label-row">
+                    <span class="ar-field__label">Bank details</span>
+                    <span class="ar-field__opt">printed on invoice</span>
+                  </div>
+                  <textarea
+                    id="ni-bank"
+                    class="ar-field__input nsi-textarea"
+                    rows="4"
+                    maxlength="2000"
+                    placeholder="Where the customer pays: account name, bank, account number, IFSC, SWIFT…"
+                    [value]="bankDetails()"
+                    (input)="setBankDetails($any($event.target).value)"
+                  ></textarea>
+                </label>
+              }
+
               <label class="ar-field" for="ni-conditions">
                 <div class="ar-field__label-row">
                   <span class="ar-field__label">Terms &amp; Conditions</span>
@@ -702,7 +734,7 @@
                   maxlength="4000"
                   placeholder="Payment, warranty, return and dispute terms…"
                   [value]="conditions()"
-                  (input)="conditions.set($any($event.target).value)"
+                  (input)="setConditions($any($event.target).value)"
                 ></textarea>
               </label>
             </div>
@@ -807,6 +839,11 @@
             <dt class="nsi-summary-label">Statutory GST</dt>
             <dd class="nsi-summary-val nsi-text-muted">Not charged (Bill of Supply)</dd>
           </div>
+        } @else if (taxFree()) {
+          <div class="nsi-summary-row">
+            <dt class="nsi-summary-label">Statutory GST</dt>
+            <dd class="nsi-summary-val nsi-text-muted">Not charged (foreign currency)</dd>
+          </div>
         } @else if (interState()) {
           <div class="nsi-summary-row nsi-summary-row--tax">
             <dt class="nsi-summary-label">
@@ -831,7 +868,7 @@
         }
 
         <!-- Total Tax Row -->
-        @if (kind() !== Kind.BillOfSupply) {
+        @if (kind() !== Kind.BillOfSupply && !taxFree()) {
           <div class="nsi-summary-row nsi-summary-row--subtotal">
             <dt class="nsi-summary-label">Total Tax Amount</dt>
             <dd class="nsi-summary-val ar-mono">{{ currencySign() }} {{ money(totals().tax) }}</dd>
@@ -846,6 +883,8 @@
           </dd>
         </div>
       </dl>
+
+      <p class="nsi-summary-words"><strong>Amount in words:</strong> {{ wordsOfTotal() }}</p>
 
       <!-- Context Badges -->
       <div class="nsi-summary-pills">

@@ -72,13 +72,18 @@ export function taxBasisPointsOf(row: QuoteRow): number | null {
   return Math.min(3000, Math.max(0, Math.round(toNumber(row.tax) * 100)));
 }
 
-export function totalsOf(rows: QuoteRow[], quoteRateBasisPoints: number): QuoteTotals {
+/** `taxFree`: billing in a foreign currency, which carries no GST whatever rate a line has. */
+export function totalsOf(
+  rows: QuoteRow[],
+  quoteRateBasisPoints: number,
+  taxFree = false,
+): QuoteTotals {
   const byRate = new Map<number, number>();
   let subtotalPaise = 0;
   for (const r of rows) {
     const net = lineTotalPaise(r);
     subtotalPaise += net;
-    const rate = taxBasisPointsOf(r) ?? quoteRateBasisPoints;
+    const rate = taxFree ? 0 : (taxBasisPointsOf(r) ?? quoteRateBasisPoints);
     byRate.set(rate, (byRate.get(rate) ?? 0) + net);
   }
   const breakdown = [...byRate.entries()]

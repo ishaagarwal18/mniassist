@@ -355,12 +355,14 @@
                 }}</span>
               </div>
 
-              <div class="sod-summary-row">
-                <span class="sod-summary-label">GST / Statutory Taxes</span>
-                <span class="sod-summary-value font-mono">{{
-                  money(o.taxInPaise, o.currency)
-                }}</span>
-              </div>
+              @if (o.currency === 'INR') {
+                <div class="sod-summary-row">
+                  <span class="sod-summary-label">GST / Statutory Taxes</span>
+                  <span class="sod-summary-value font-mono">{{
+                    money(o.taxInPaise, o.currency)
+                  }}</span>
+                </div>
+              }
 
               @if (o.discountInPaise > 0) {
                 <div class="sod-summary-row sod-summary-row--discount">
@@ -376,7 +378,9 @@
               <div class="sod-summary-row sod-summary-row--grand">
                 <div class="sod-grand-title">
                   <span class="sod-grand-label">Grand Total</span>
-                  <span class="sod-grand-sub">Inclusive of applicable taxes</span>
+                  @if (o.currency === 'INR') {
+                    <span class="sod-grand-sub">Inclusive of applicable taxes</span>
+                  }
                 </div>
                 <strong class="sod-grand-amount font-mono">{{
                   money(o.grandTotalInPaise, o.currency)

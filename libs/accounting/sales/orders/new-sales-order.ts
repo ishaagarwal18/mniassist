@@ -127,15 +127,18 @@ export class ArNewSalesOrder {
     ),
   );
 
+  /** GST is not charged on billing in a foreign currency, whatever rate a line carries. */
   protected readonly totalGst = computed(() =>
-    this.lines().reduce(
-      (sum, l) =>
-        sum +
-        (Number(l.quantity) || 0) *
-          (Number(l.unitPrice) || 0) *
-          ((l.taxRateBasisPoints ?? DEFAULT_TAX_BPS) / 10000),
-      0,
-    ),
+    this.orderCurrency() !== 'INR'
+      ? 0
+      : this.lines().reduce(
+          (sum, l) =>
+            sum +
+            (Number(l.quantity) || 0) *
+              (Number(l.unitPrice) || 0) *
+              ((l.taxRateBasisPoints ?? DEFAULT_TAX_BPS) / 10000),
+          0,
+        ),
   );
 
   protected readonly grandTotal = computed(() => this.subtotal() + this.totalGst());

@@ -29,6 +29,8 @@ export enum SalesInvoiceKind {
   CreditNote = 1,
   DebitNote = 2,
   BillOfSupply = 3,
+  /** Asks for payment before the goods go (an export, say). Not a sale: not revenue, not owed, not in the GST returns. */
+  ProformaInvoice = 4,
 }
 
 export enum SalesInvoiceStatus {

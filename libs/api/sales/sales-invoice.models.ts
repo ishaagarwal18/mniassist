@@ -78,6 +78,12 @@ export interface SalesInvoiceDto extends FullAuditedEntityDto<string> {
   eWayBillNumber?: string;
   notes?: string;
   termsAndConditions?: string;
+  /** Where to pay: a copy of the workspace's bank details made with the invoice, as edited on it. */
+  bankDetails?: string | null;
+  /** GST is not charged on billing in a foreign currency. */
+  isTaxFree: boolean;
+  /** The grand total written out. */
+  amountInWords: string;
   lines: SalesInvoiceLineDto[];
   payments: SalesInvoicePaymentDto[];
 }
@@ -121,6 +127,8 @@ export interface CreateSalesInvoiceDto {
   eWayBillNumber?: string;
   notes?: string;
   termsAndConditions?: string;
+  /** Null takes the workspace's; blank prints none. Not used on credit and debit notes. */
+  bankDetails?: string | null;
   lines: CreateSalesInvoiceLineDto[];
 }
 

@@ -31,6 +31,8 @@ import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { formatMoney, minorUnits } from '@autoreach/core/util/money';
 import { CurrencyStore } from '@autoreach/core/services/currency.store';
+import { amountInWords } from '@autoreach/core/util/money';
+import { BillingDocumentSettingsService } from '@autoreach/api/business/billing-document-settings.service';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
 import { ContactService as ContactApi } from '@autoreach/api/contacts/contact.service';
@@ -289,7 +291,45 @@ export class ArQuotationForm implements OnInit {
   protected readonly taxRate = computed(() =>
     Math.min(3000, Math.max(0, Math.round((Number(this.quoteRatePct()) || 0) * 100))),
   );
-  protected readonly totals = computed(() => totalsOf(this.rows(), this.taxRate()));
+  /** GST is not charged on billing in a foreign currency: no GST column, rate or rows, and the tax is nil. */
+  protected readonly taxFree = computed(() => this.quoteCurrency() !== 'INR');
+  protected readonly totals = computed(() => totalsOf(this.rows(), this.taxRate(), this.taxFree()));
+  protected readonly wordsOfTotal = computed(() =>
+    amountInWords(this.totals().totalPaise, this.quoteCurrency()),
+  );
+
+  // ---- Where to pay, and the terms -------------------------------------------------
+  private readonly billingApi = inject(BillingDocumentSettingsService);
+  /** Printed on the quotation: the workspace's defaults to begin with, then whatever is written here. */
+  protected readonly bankDetails = signal('');
+  protected readonly terms = signal('');
+  private readonly billingDefaultsLoaded = signal(false);
+  private readonly billingEdited = signal(false);
+
+  protected setBankDetails(value: string): void {
+    this.bankDetails.set(value);
+    this.billingEdited.set(true);
+    this.dirty.set(true);
+  }
+
+  protected setTerms(value: string): void {
+    this.terms.set(value);
+    this.billingEdited.set(true);
+    this.dirty.set(true);
+  }
+
+  /** A new quotation begins with the workspace's bank details and quotation terms. */
+  private async loadBillingDefaults(): Promise<void> {
+    try {
+      const s = await firstValueFrom(this.billingApi.get({ skipHandleError: true }));
+      if (!this.isNew() || this.billingEdited()) return;
+      this.bankDetails.set(s.bankDetailsText ?? '');
+      this.terms.set(s.quotationTerms ?? '');
+      this.billingDefaultsLoaded.set(true);
+    } catch {
+      // Without them the server applies the same defaults when the quotation is saved.
+    }
+  }
 
   // ---- Catalogue picker ----------------------------------------------------
   protected readonly term = signal('');
@@ -354,6 +394,7 @@ export class ArQuotationForm implements OnInit {
   });
 
   constructor() {
+    void this.loadBillingDefaults();
     // Whoever the quotation is for, the people it can be sent to follow: them, and the rest of their account.
     effect(() => {
       const id = this.primaryContactId();
@@ -410,6 +451,9 @@ export class ArQuotationForm implements OnInit {
   }
 
   private load(quote: QuotationDto): void {
+    this.bankDetails.set(quote.bankDetails ?? '');
+    this.terms.set(quote.termsAndConditions ?? '');
+    this.billingEdited.set(false);
     this.currency.set(quote.currency ?? '');
     this.quote.set(quote);
     this.listId.set(quote.priceListId ?? '');
@@ -1069,6 +1113,21 @@ export class ArQuotationForm implements OnInit {
         this.taxRate(),
         this.rows(),
         saved?.id ? null : this.currency() || null,
+        // New: the defaults (or what was written over them). Saved: only if edited, else left as they are.
+        saved?.id
+          ? this.billingEdited()
+            ? this.bankDetails()
+            : null
+          : this.billingEdited() || this.billingDefaultsLoaded()
+            ? this.bankDetails()
+            : null,
+        saved?.id
+          ? this.billingEdited()
+            ? this.terms()
+            : null
+          : this.billingEdited() || this.billingDefaultsLoaded()
+            ? this.terms()
+            : null,
       );
       if (!saved?.id) {
         saved = await this.api.create(body);

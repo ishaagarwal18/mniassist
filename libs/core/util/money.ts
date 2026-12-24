@@ -102,3 +102,117 @@ export function toBaseMinor(minor: number, currency: string, rate: number, base:
   const scaled = major * 10 ** minorUnits(base);
   return Math.sign(scaled) * Math.round(Math.abs(scaled));
 }
+
+// ---- Amount in words ------------------------------------------------------------------
+// The same wording the API prints under the total of a quotation or an invoice (AmountInWords.cs): keep the two in step.
+
+const ONES = [
+  '',
+  'One',
+  'Two',
+  'Three',
+  'Four',
+  'Five',
+  'Six',
+  'Seven',
+  'Eight',
+  'Nine',
+  'Ten',
+  'Eleven',
+  'Twelve',
+  'Thirteen',
+  'Fourteen',
+  'Fifteen',
+  'Sixteen',
+  'Seventeen',
+  'Eighteen',
+  'Nineteen',
+];
+const TENS = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+/** The major and minor unit of each currency, as written in words. */
+const UNIT_NAMES: Record<string, [string, string]> = {
+  INR: ['Rupees', 'Paise'],
+  USD: ['US Dollars', 'Cents'],
+  EUR: ['Euro', 'Cents'],
+  GBP: ['Pounds Sterling', 'Pence'],
+  AED: ['UAE Dirhams', 'Fils'],
+  SAR: ['Saudi Riyals', 'Halalas'],
+  QAR: ['Qatari Riyals', 'Dirhams'],
+  OMR: ['Omani Rials', 'Baisa'],
+  KWD: ['Kuwaiti Dinars', 'Fils'],
+  BHD: ['Bahraini Dinars', 'Fils'],
+  SGD: ['Singapore Dollars', 'Cents'],
+  MYR: ['Malaysian Ringgit', 'Sen'],
+  AUD: ['Australian Dollars', 'Cents'],
+  NZD: ['New Zealand Dollars', 'Cents'],
+  CAD: ['Canadian Dollars', 'Cents'],
+  CHF: ['Swiss Francs', 'Rappen'],
+  JPY: ['Japanese Yen', ''],
+  CNY: ['Chinese Yuan', 'Fen'],
+  HKD: ['Hong Kong Dollars', 'Cents'],
+  THB: ['Thai Baht', 'Satang'],
+  IDR: ['Indonesian Rupiah', 'Sen'],
+  LKR: ['Sri Lankan Rupees', 'Cents'],
+  NPR: ['Nepalese Rupees', 'Paisa'],
+  BDT: ['Bangladeshi Taka', 'Poisha'],
+  ZAR: ['South African Rand', 'Cents'],
+  KES: ['Kenyan Shillings', 'Cents'],
+};
+
+function below1000(n: number): string {
+  const words: string[] = [];
+  if (n >= 100) {
+    words.push(ONES[Math.floor(n / 100)] + ' Hundred');
+    n %= 100;
+    if (n > 0) words.push('and');
+  }
+  if (n >= 20) words.push(TENS[Math.floor(n / 10)] + (n % 10 > 0 ? '-' + ONES[n % 10] : ''));
+  else if (n > 0) words.push(ONES[n]);
+  return words.join(' ');
+}
+
+/** A whole number in words: Indian grouping (lakh, crore) when asked, else thousand, million, billion. */
+function numberInWords(n: number, indian: boolean): string {
+  if (n === 0) return 'Zero';
+  const parts: string[] = [];
+  const add = (group: number, unit: string) => {
+    if (group === 0) return;
+    const spoken = group >= 1000 ? numberInWords(group, indian) : below1000(group);
+    parts.push(unit ? spoken + ' ' + unit : spoken);
+  };
+  if (indian) {
+    add(Math.floor(n / 10_000_000), 'Crore');
+    add(Math.floor(n / 100_000) % 100, 'Lakh');
+    add(Math.floor(n / 1000) % 100, 'Thousand');
+    add(n % 1000, '');
+  } else {
+    add(Math.floor(n / 1e12) % 1000, 'Trillion');
+    add(Math.floor(n / 1e9) % 1000, 'Billion');
+    add(Math.floor(n / 1e6) % 1000, 'Million');
+    add(Math.floor(n / 1000) % 1000, 'Thousand');
+    add(n % 1000, '');
+  }
+  return parts.join(' ');
+}
+
+/** "Rupees One Lakh Twenty-Five Thousand and Fifty Paise Only": an amount in minor units written out. */
+export function amountInWords(minor: number, currency = 'INR'): string {
+  if (!Number.isFinite(minor)) return '';
+  const code = currency.trim().toUpperCase();
+  const digits = minorUnits(code);
+  const [major, minorName] = UNIT_NAMES[code] ?? [code, ''];
+  const abs = Math.abs(Math.round(minor));
+  const scale = 10 ** digits;
+  const whole = Math.floor(abs / scale);
+  const fraction = abs - whole * scale;
+  const indian = code === 'INR';
+  let text =
+    (minor < 0 ? 'Minus ' : '') +
+    major +
+    ' ' +
+    (whole === 0 ? 'Zero' : numberInWords(whole, indian));
+  if (fraction > 0 && minorName)
+    text += ' and ' + numberInWords(fraction, indian) + ' ' + minorName;
+  return text + ' Only';
+}

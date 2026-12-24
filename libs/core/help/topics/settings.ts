@@ -291,6 +291,26 @@ export const SETTINGS_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'Create team / Save team', text: 'Saves the team.' },
     ],
   },
+  'settings/billing-documents': {
+    benefits: [
+      'Your bank account prints under the totals, so customers know where to pay.',
+      'Your terms and conditions print on every quotation, proforma invoice and invoice.',
+      'Add SWIFT and IBAN so customers abroad can pay you.',
+    ],
+    steps: [
+      'Fill in your bank details.',
+      'Write the terms for quotations, proforma invoices and invoices.',
+      'Click Save. New documents start with these; you can change them on each document.',
+    ],
+    tips: [
+      'Changing these does not change documents you already made.',
+      'A credit or debit note prints neither the bank details nor the terms.',
+    ],
+    fields: [
+      { name: 'Account number, IFSC', text: 'For payments within India.' },
+      { name: 'SWIFT / BIC, IBAN', text: 'For payments from abroad.' },
+    ],
+  },
   'settings/currencies': {
     benefits: [
       'Quote and invoice in more than one currency.',
