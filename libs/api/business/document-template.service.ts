@@ -35,11 +35,11 @@ export class DocumentTemplateService {
       { apiName: this.apiName, ...config },
     );
 
-  /** A sample document of this kind in this look, as a PDF. */
+  /** A sample document of this kind in this look, as a PDF. A POST, like the downloads: the server names this action Preview, which is not one of the verbs it reads as a GET. */
   preview = (kind: PrintDocumentKind, template: PrintTemplate, config?: Partial<Rest.Config>) =>
     this.restService.request<any, Blob>(
       {
-        method: 'GET',
+        method: 'POST',
         responseType: 'blob',
         headers: { Accept: 'application/octet-stream' },
         url: '/api/auto-reach/document-template/preview',
