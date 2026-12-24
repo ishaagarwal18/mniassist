@@ -807,7 +807,7 @@ export const CRM_TOPICS: Readonly<Record<string, HelpTopic>> = {
       },
       {
         name: 'AMC Renewals Forecast',
-        text: 'Maintenance contracts ending in the coming months: Likely Renewal value, Open Exposure and Projected Realization %, with a bar per month.',
+        text: 'Maintenance contracts ending in the coming months: Likely Renewal value, Open Exposure and Projected Realisation %, with a bar per month.',
       },
       { name: 'Health band filter', text: 'All, At risk, Watch or Healthy, with counts.' },
       { name: 'Search box', text: 'Finds a customer by name.' },

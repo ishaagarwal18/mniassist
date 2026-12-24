@@ -206,7 +206,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
                 <span class="fc__kpi-val">{{ money(f.openValueInPaise) }}</span>
               </div>
               <div class="fc__kpi">
-                <span class="fc__kpi-lbl">Projected Realization</span>
+                <span class="fc__kpi-lbl">Projected Realisation</span>
                 <span class="fc__kpi-val text-accent">{{ forecastPct() }}%</span>
               </div>
             </div>

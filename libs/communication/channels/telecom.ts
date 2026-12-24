@@ -547,7 +547,7 @@ export class ArTelecom {
   protected classificationLabel(c: TelecomEntityClassification): string {
     switch (c) {
       case TelecomEntityClassification.VirtualNetworkOperator:
-        return 'Virtual Network Operator (VNO - Access Authorization)';
+        return 'Virtual Network Operator (VNO - Access Authorisation)';
       case TelecomEntityClassification.TelecomIdentifierUserEntity:
         return 'Telecom Identifier User Entity (TIUE)';
       case TelecomEntityClassification.DltPrincipalEntity:
@@ -555,7 +555,7 @@ export class ArTelecom {
       case TelecomEntityClassification.RegisteredTelemarketer:
         return 'Registered Telemarketer (TRAI RTM Aggregator)';
       case TelecomEntityClassification.TechProviderBsp:
-        return 'Meta Authorized Tech Provider / BSP';
+        return 'Meta Authorised Tech Provider / BSP';
     }
   }
 

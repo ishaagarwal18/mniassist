@@ -139,14 +139,14 @@ const NETWORK: HelpTopic = {
 
 const ACCOUNT_FORM: HelpTopic = {
   benefits: [
-    'Create or update customer accounts with standardized company details.',
-    'Select industry and location from verified master data catalogs.',
+    'Create or update customer accounts with standardised company details.',
+    'Select industry and location from verified master data catalogues.',
     'Place accounts into a parent-subsidiary hierarchy for accurate corporate rollups.',
   ],
   steps: [
-    'Enter the account or subsidiary name and choose its industry from the master catalog.',
+    'Enter the account or subsidiary name and choose its industry from the master catalogue.',
     'Specify the street address, state, and city (cities filter automatically by selected state).',
-    'Select a parent account if organizing under an existing corporate group or company.',
+    'Select a parent account if organising under an existing corporate group or company.',
     'Click Save account to store the changes.',
   ],
 };
@@ -161,7 +161,7 @@ const CONTACT_FORM: HelpTopic = {
     'Enter the primary WhatsApp phone number in international format (e.g. 919821012345).',
     'Add full name, designation, and company account link.',
     'Set commercial decision authority role (Purchase, Maintenance, Plant Head...).',
-    'Choose operating state and industrial cluster from verified catalogs.',
+    'Choose operating state and industrial cluster from verified catalogues.',
   ],
   tips: [
     'Scan a visiting card photo to automatically extract names, designations, and numbers.',
@@ -2218,7 +2218,7 @@ const BASE_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'The field engineer app for tracking today’s jobs, recording site visit checklists, photos, customer sign-off codes and offline sync.',
     benefits: [
       'Works completely offline when you have no signal at a customer plant.',
-      'Checklists and photo uploads keep service visit evidence organized.',
+      'Checklists and photo uploads keep service visit evidence organised.',
       'One-tap WhatsApp sign-off code sent directly to the customer.',
       'Automatic sync uploads visits as soon as your device reconnects.',
     ],
