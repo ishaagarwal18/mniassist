@@ -55,7 +55,7 @@
       <ar-state [loading]="true" />
     } @else {
       <!-- 1. Who it is for -->
-      <ar-card heading="Customer">
+      <ar-card heading="Customer" [class.qf__card--above]="enquiryDropdownOpen()">
         @if (isNew()) {
           <div class="qf__modes" role="radiogroup" aria-label="What the quotation is for">
             <label class="qf__mode" [class.qf__mode--on]="header().mode === 'enquiry'">
@@ -85,29 +85,348 @@
           </div>
 
           @if (header().mode === 'enquiry') {
-            <label class="ar-field" for="quote-enquiry">
-              <span class="ar-field__label">Enquiry <span class="qf__req">*</span></span>
-              @if (enquiryOptions().length) {
-                <select
-                  id="quote-enquiry"
-                  required
-                  class="ar-field__input"
-                  (change)="setEnquiry($any($event.target).value)"
-                >
-                  <option value="" [selected]="!header().enquiryId">Pick an open enquiry…</option>
-                  @for (o of enquiryOptions(); track o.id) {
-                    <option [value]="o.id" [selected]="o.id === header().enquiryId">
-                      {{ o.label }}
-                    </option>
+            <div class="ar-field">
+              <label class="ar-field__label" for="quote-enquiry">
+                Enquiry <span class="qf__req">*</span>
+              </label>
+              @if (openEnquiryCards().length) {
+                <div class="qf-enq-picker">
+                  <button
+                    id="quote-enquiry"
+                    type="button"
+                    class="ar-field__input qf-enq-trigger"
+                    [attr.aria-expanded]="enquiryDropdownOpen()"
+                    aria-haspopup="listbox"
+                    (click)="toggleEnquiryDropdown()"
+                  >
+                    @if (selectedEnquiryCard(); as sel) {
+                      <span class="qf-enq-trigger__text">
+                        <span class="ar-mono qf-enq-trigger__ref">{{ sel.reference }}</span>
+                        <span>· {{ sel.title }}</span>
+                        @if (sel.company) {
+                          <span class="qf-enq-trigger__sub">— {{ sel.company }}</span>
+                        }
+                      </span>
+                    } @else {
+                      <span class="qf-enq-trigger__placeholder">Pick an open enquiry…</span>
+                    }
+                    <span
+                      class="qf-enq-trigger__chev"
+                      [class.qf-enq-trigger__chev--open]="enquiryDropdownOpen()"
+                    >
+                      <ar-icon name="chevron" [size]="14" />
+                    </span>
+                  </button>
+
+                  @if (enquiryDropdownOpen()) {
+                    <div class="qf-enq-dropdown" role="dialog" aria-label="Choose enquiry">
+                      <div class="qf-enq-dropdown__left">
+                        <div class="qf-enq-dropdown__search">
+                          <input
+                            type="search"
+                            class="ar-field__input qf-enq-dropdown__input"
+                            placeholder="Search enquiry ref, title, customer…"
+                            [value]="enquirySearch()"
+                            (input)="enquirySearch.set($any($event.target).value)"
+                          />
+                        </div>
+
+                        <div class="qf-enq-dropdown__list" role="listbox">
+                          @for (card of filteredEnquiryCards(); track card.id) {
+                            <button
+                              type="button"
+                              role="option"
+                              class="qf-enq-opt"
+                              [attr.aria-selected]="card.id === header().enquiryId"
+                              [class.qf-enq-opt--selected]="card.id === header().enquiryId"
+                              [class.qf-enq-opt--preview]="card.id === hoveredEnquiryId()"
+                              (mouseenter)="previewEnquiryOption(card.id)"
+                              (focus)="previewEnquiryOption(card.id)"
+                              (click)="pickEnquiry(card.id)"
+                            >
+                              <div class="qf-enq-opt__top">
+                                <span class="ar-mono qf-enq-opt__ref">{{ card.reference }}</span>
+                                <span class="qf-enq-opt__stage">{{ card.stageLabel }}</span>
+                              </div>
+                              <div class="qf-enq-opt__title">{{ card.title }}</div>
+                              <div class="qf-enq-opt__sub">
+                                {{ card.contact }}
+                                @if (card.company) {
+                                  · {{ card.company }}
+                                }
+                              </div>
+                            </button>
+                          } @empty {
+                            <p class="qe__note qf-enq-dropdown__empty">
+                              No open enquiries match “{{ enquirySearch() }}”.
+                            </p>
+                          }
+                        </div>
+                      </div>
+
+                      <aside class="qf-enq-preview" aria-label="Hovered enquiry details">
+                        @if (hoveredEnquiryPreview(); as p) {
+                          <div class="qf-enq-preview__head">
+                            <span class="ar-mono qf-enq__ref">{{ p.reference }}</span>
+                            <div class="qf-enq__badges">
+                              @if (p.score != null) {
+                                <ar-chip [tone]="enqBandTone(p.band)">
+                                  {{ p.band === 'hot' ? 'Hot' : p.band === 'warm' ? 'Warm' : 'Cold' }}
+                                  · {{ p.score }}
+                                </ar-chip>
+                              }
+                              @if (p.stageLabel) {
+                                <ar-chip tone="neutral">{{ p.stageLabel }}</ar-chip>
+                              }
+                            </div>
+                          </div>
+
+                          <div class="qf-enq-preview__title">{{ p.title }}</div>
+
+                          <div class="qf-enq-preview__grid">
+                            <div class="qf-enq__fact">
+                              <span class="qf-enq__k">Customer</span>
+                              <span class="qf-enq__v">{{ p.contact || '—' }}</span>
+                              @if (p.company) {
+                                <span class="qf-enq__sub">{{ p.company }}</span>
+                              }
+                            </div>
+                            <div class="qf-enq__fact">
+                              <span class="qf-enq__k">Deal Value</span>
+                              <span class="qf-enq__v num">
+                                {{ p.valueInPaise != null ? money(p.valueInPaise) : '—' }}
+                              </span>
+                            </div>
+                            <div class="qf-enq__fact">
+                              <span class="qf-enq__k">Owner</span>
+                              <span class="qf-enq__v">{{ p.owner }}</span>
+                            </div>
+                            <div class="qf-enq__fact">
+                              <span class="qf-enq__k">Stage Age</span>
+                              <span class="qf-enq__v">{{ p.daysInStage }}d in stage</span>
+                            </div>
+                          </div>
+
+                          @if (p.loading) {
+                            <p class="qe__note">Loading history &amp; details…</p>
+                          } @else {
+                            @if (p.requirement) {
+                              <div class="qf-enq-preview__block">
+                                <span class="qf-enq__k">Requirement</span>
+                                <p class="qf-enq-preview__req">{{ p.requirement }}</p>
+                              </div>
+                            }
+
+                            <div class="qf-enq-preview__block">
+                              <div class="qf-enq-preview__sec">
+                                <span>History</span>
+                                <span class="qf-enq__count">{{ p.timeline.length }}</span>
+                              </div>
+                              @if (p.timeline.length) {
+                                <ul class="qf-enq-preview__hist">
+                                  @for (ev of p.timeline.slice(0, 4); track $index) {
+                                    <li>
+                                      <span class="qf-enq-preview__ev-k">{{ ev.kind }}</span>
+                                      <span class="qf-enq-preview__ev-t">{{ enqWhen(ev.at) }}</span>
+                                      @if (ev.summary) {
+                                        <div class="qf-enq-preview__ev-s">{{ ev.summary }}</div>
+                                      }
+                                    </li>
+                                  }
+                                </ul>
+                              } @else {
+                                <span class="qe__note">No activity recorded yet.</span>
+                              }
+                            </div>
+
+                            @if (p.quotations.length) {
+                              <div class="qf-enq-preview__block">
+                                <div class="qf-enq-preview__sec">
+                                  <span>Prior Quotations</span>
+                                  <span class="qf-enq__count">{{ p.quotations.length }}</span>
+                                </div>
+                                <div class="qf-enq-preview__pq-row">
+                                  @for (pq of p.quotations.slice(0, 3); track pq.id) {
+                                    <span class="qf-enq-preview__pq-pill ar-mono">
+                                      {{ pq.reference }} ({{ pq.state }}) ·
+                                      {{ money(pq.totalInPaise) }}
+                                    </span>
+                                  }
+                                </div>
+                              </div>
+                            }
+                          }
+                        } @else {
+                          <p class="qe__note">
+                            Hover any enquiry on the left to preview its details and history.
+                          </p>
+                        }
+                      </aside>
+                    </div>
                   }
-                </select>
+                </div>
               } @else {
                 <p class="qe__note">
                   No open enquiries on this pipeline. Use a manual quotation, or create an enquiry
                   first.
                 </p>
               }
-            </label>
+            </div>
+
+            @if (header().enquiryId) {
+              @if (enquiryLoading()) {
+                <div class="qf-enq qf-enq--loading">
+                  <span class="qe__note">Loading enquiry details and history…</span>
+                </div>
+              } @else if (enquiryDetail(); as d) {
+                <section class="qf-enq" aria-label="Selected enquiry details and history">
+                  <div class="qf-enq__head">
+                    <div class="qf-enq__title-wrap">
+                      <span class="qf-enq__ref ar-mono">{{ d.reference }}</span>
+                      <strong class="qf-enq__title">{{ d.title }}</strong>
+                    </div>
+                    <div class="qf-enq__badges">
+                      @if (d.score != null) {
+                        <ar-chip [tone]="enqBandTone(d.band)">
+                          {{ d.band === 'hot' ? 'Hot' : d.band === 'warm' ? 'Warm' : 'Cold' }} ·
+                          {{ d.score }}
+                        </ar-chip>
+                      }
+                      <ar-chip tone="neutral">{{ d.stageName || d.stage }}</ar-chip>
+                      @if (d.pipelineName) {
+                        <span class="qf-enq__pipe">{{ d.pipelineName }}</span>
+                      }
+                      <button
+                        type="button"
+                        class="qf-enq__toggle"
+                        [class.qf-enq__toggle--open]="enquiryPanelOpen()"
+                        (click)="enquiryPanelOpen.set(!enquiryPanelOpen())"
+                      >
+                        <ar-icon name="chevron" [size]="13" />
+                        <span>{{ enquiryPanelOpen() ? 'Hide' : 'Show' }} details</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  @if (enquiryPanelOpen()) {
+                    <div class="qf-enq__facts">
+                      <div class="qf-enq__fact">
+                        <span class="qf-enq__k">Customer</span>
+                        <span class="qf-enq__v">{{ d.contact || '—' }}</span>
+                        @if (d.company) {
+                          <span class="qf-enq__sub">{{ d.company }}</span>
+                        }
+                      </div>
+                      <div class="qf-enq__fact">
+                        <span class="qf-enq__k">Estimated Value</span>
+                        <span class="qf-enq__v num">
+                          {{ d.valueInPaise != null ? money(d.valueInPaise) : '—' }}
+                        </span>
+                      </div>
+                      <div class="qf-enq__fact">
+                        <span class="qf-enq__k">Owner</span>
+                        <span class="qf-enq__v">{{ d.owner || 'Unassigned' }}</span>
+                      </div>
+                      <div class="qf-enq__fact">
+                        <span class="qf-enq__k">Stage &amp; Close Target</span>
+                        <span class="qf-enq__v">{{ d.daysInStage }}d in stage</span>
+                        @if (d.expectedCloseDate) {
+                          <span class="qf-enq__sub">
+                            Close: {{ enqWhen(d.expectedCloseDate) }}
+                          </span>
+                        }
+                      </div>
+                    </div>
+
+                    @if (d.requirement) {
+                      <div class="qf-enq__req">
+                        <span class="qf-enq__k">Requirement / Notes</span>
+                        <p class="qf-enq__req-text">{{ d.requirement }}</p>
+                      </div>
+                    }
+
+                    @if (d.renewalOf; as r) {
+                      <div class="qf-enq__req">
+                        <span class="qf-enq__k">AMC Renewal Asset</span>
+                        <p class="qf-enq__req-text">
+                          {{ r.description }}
+                          @if (r.serial) {
+                            · S/N {{ r.serial }}
+                          }
+                          @if (r.site) {
+                            · {{ r.site }}
+                          }
+                          @if (r.amcEndsOn) {
+                            · Ends {{ enqWhen(r.amcEndsOn) }}
+                          }
+                        </p>
+                      </div>
+                    }
+
+                    <div class="qf-enq__split">
+                      <div class="qf-enq__col">
+                        <div class="qf-enq__sec-title">
+                          <span>Enquiry History</span>
+                          <span class="qf-enq__count">{{ d.timeline.length }}</span>
+                        </div>
+                        @if (d.timeline.length) {
+                          <ol class="qf-enq__timeline">
+                            @for (e of d.timeline; track $index) {
+                              <li class="qf-enq__event">
+                                <span class="qf-enq__dot" aria-hidden="true"></span>
+                                <div class="qf-enq__ev-body">
+                                  <div class="qf-enq__ev-meta">
+                                    <strong>{{ e.kind }}</strong>
+                                    @if (e.by) {
+                                      <span class="qf-enq__ev-by">by {{ e.by }}</span>
+                                    }
+                                    <span class="qf-enq__ev-at">{{ enqWhen(e.at, true) }}</span>
+                                  </div>
+                                  @if (e.summary) {
+                                    <p class="qf-enq__ev-sum">{{ e.summary }}</p>
+                                  }
+                                </div>
+                              </li>
+                            }
+                          </ol>
+                        } @else {
+                          <p class="qe__note">No history events recorded on this enquiry yet.</p>
+                        }
+                      </div>
+
+                      <div class="qf-enq__col">
+                        <div class="qf-enq__sec-title">
+                          <span>Prior Quotations</span>
+                          <span class="qf-enq__count">{{ d.quotations.length }}</span>
+                        </div>
+                        @if (d.quotations.length) {
+                          <ul class="qf-enq__quotes">
+                            @for (pq of d.quotations; track pq.id) {
+                              <li class="qf-enq__pq">
+                                <div class="qf-enq__pq-left">
+                                  <span class="ar-mono qf-enq__pq-ref">{{ pq.reference }}</span>
+                                  @if (pq.issuedAt) {
+                                    <span class="qf-enq__sub">{{ enqWhen(pq.issuedAt) }}</span>
+                                  }
+                                </div>
+                                <div class="qf-enq__pq-right">
+                                  <ar-chip [tone]="enqQuoteTone(pq.state)">{{ pq.state }}</ar-chip>
+                                  <span class="num qf-enq__pq-amt">
+                                    {{ money(pq.totalInPaise) }}
+                                  </span>
+                                </div>
+                              </li>
+                            }
+                          </ul>
+                        } @else {
+                          <p class="qe__note">No prior quotations on this enquiry yet.</p>
+                        }
+                      </div>
+                    </div>
+                  }
+                </section>
+              }
+            }
           } @else {
             <div class="qf__seg" role="radiogroup" aria-label="Quote a contact or an account">
               <button
@@ -247,6 +566,139 @@
               This quotation has been decided or has expired, so it is a record and cannot be
               changed.
             </p>
+          }
+          @if (q.enquiryId) {
+            @if (enquiryLoading()) {
+              <div class="qf-enq qf-enq--loading">
+                <span class="qe__note">Loading linked enquiry details and history…</span>
+              </div>
+            } @else if (enquiryDetail(); as d) {
+              <section class="qf-enq" aria-label="Linked enquiry details and history">
+                <div class="qf-enq__head">
+                  <div class="qf-enq__title-wrap">
+                    <span class="qf-enq__ref ar-mono">{{ d.reference }}</span>
+                    <strong class="qf-enq__title">{{ d.title }}</strong>
+                  </div>
+                  <div class="qf-enq__badges">
+                    @if (d.score != null) {
+                      <ar-chip [tone]="enqBandTone(d.band)">
+                        {{ d.band === 'hot' ? 'Hot' : d.band === 'warm' ? 'Warm' : 'Cold' }} ·
+                        {{ d.score }}
+                      </ar-chip>
+                    }
+                    <ar-chip tone="neutral">{{ d.stageName || d.stage }}</ar-chip>
+                    <button
+                      type="button"
+                      class="qf-enq__toggle"
+                      [class.qf-enq__toggle--open]="enquiryPanelOpen()"
+                      (click)="enquiryPanelOpen.set(!enquiryPanelOpen())"
+                    >
+                      <ar-icon name="chevron" [size]="13" />
+                      <span>{{ enquiryPanelOpen() ? 'Hide' : 'Show' }} enquiry history</span>
+                    </button>
+                  </div>
+                </div>
+
+                @if (enquiryPanelOpen()) {
+                  <div class="qf-enq__facts">
+                    <div class="qf-enq__fact">
+                      <span class="qf-enq__k">Customer</span>
+                      <span class="qf-enq__v">{{ d.contact || '—' }}</span>
+                      @if (d.company) {
+                        <span class="qf-enq__sub">{{ d.company }}</span>
+                      }
+                    </div>
+                    <div class="qf-enq__fact">
+                      <span class="qf-enq__k">Estimated Value</span>
+                      <span class="qf-enq__v num">
+                        {{ d.valueInPaise != null ? money(d.valueInPaise) : '—' }}
+                      </span>
+                    </div>
+                    <div class="qf-enq__fact">
+                      <span class="qf-enq__k">Owner</span>
+                      <span class="qf-enq__v">{{ d.owner || 'Unassigned' }}</span>
+                    </div>
+                    <div class="qf-enq__fact">
+                      <span class="qf-enq__k">Stage &amp; Close Target</span>
+                      <span class="qf-enq__v">{{ d.daysInStage }}d in stage</span>
+                      @if (d.expectedCloseDate) {
+                        <span class="qf-enq__sub">
+                          Close: {{ enqWhen(d.expectedCloseDate) }}
+                        </span>
+                      }
+                    </div>
+                  </div>
+
+                  @if (d.requirement) {
+                    <div class="qf-enq__req">
+                      <span class="qf-enq__k">Requirement / Notes</span>
+                      <p class="qf-enq__req-text">{{ d.requirement }}</p>
+                    </div>
+                  }
+
+                  <div class="qf-enq__split">
+                    <div class="qf-enq__col">
+                      <div class="qf-enq__sec-title">
+                        <span>Enquiry History</span>
+                        <span class="qf-enq__count">{{ d.timeline.length }}</span>
+                      </div>
+                      @if (d.timeline.length) {
+                        <ol class="qf-enq__timeline">
+                          @for (e of d.timeline; track $index) {
+                            <li class="qf-enq__event">
+                              <span class="qf-enq__dot" aria-hidden="true"></span>
+                              <div class="qf-enq__ev-body">
+                                <div class="qf-enq__ev-meta">
+                                  <strong>{{ e.kind }}</strong>
+                                  @if (e.by) {
+                                    <span class="qf-enq__ev-by">by {{ e.by }}</span>
+                                  }
+                                  <span class="qf-enq__ev-at">{{ enqWhen(e.at, true) }}</span>
+                                </div>
+                                @if (e.summary) {
+                                  <p class="qf-enq__ev-sum">{{ e.summary }}</p>
+                                }
+                              </div>
+                            </li>
+                          }
+                        </ol>
+                      } @else {
+                        <p class="qe__note">No history events recorded on this enquiry yet.</p>
+                      }
+                    </div>
+
+                    <div class="qf-enq__col">
+                      <div class="qf-enq__sec-title">
+                        <span>Enquiry Quotations</span>
+                        <span class="qf-enq__count">{{ d.quotations.length }}</span>
+                      </div>
+                      @if (d.quotations.length) {
+                        <ul class="qf-enq__quotes">
+                          @for (pq of d.quotations; track pq.id) {
+                            <li class="qf-enq__pq">
+                              <div class="qf-enq__pq-left">
+                                <span class="ar-mono qf-enq__pq-ref">{{ pq.reference }}</span>
+                                @if (pq.issuedAt) {
+                                  <span class="qf-enq__sub">{{ enqWhen(pq.issuedAt) }}</span>
+                                }
+                              </div>
+                              <div class="qf-enq__pq-right">
+                                <ar-chip [tone]="enqQuoteTone(pq.state)">{{ pq.state }}</ar-chip>
+                                <span class="num qf-enq__pq-amt">
+                                  {{ money(pq.totalInPaise) }}
+                                </span>
+                              </div>
+                            </li>
+                          }
+                        </ul>
+                      } @else {
+                        <p class="qe__note">No quotations recorded on this enquiry yet.</p>
+                      }
+                    </div>
+                  </div>
+                }
+              </section>
+            }
           }
         }
       </ar-card>

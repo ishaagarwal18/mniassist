@@ -25,6 +25,10 @@ import { ensureSyncfusionTheme } from '@autoreach/core/ui/syncfusion-theme';
     <div class="e-card-content ar-card__body"><ng-content /></div>
   `,
   styles: `
+    :host.e-card.ar-card,
+    :host.e-card.ar-card > .e-card-content {
+      overflow: visible;
+    }
     :host {
       display: block;
       overflow: visible;

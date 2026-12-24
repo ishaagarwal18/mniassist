@@ -5,6 +5,7 @@ import { PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   computed,
   effect,
   inject,
@@ -18,7 +19,8 @@ import { SpaLineFindings, spaFindings, spaMargins } from './spa-line.logic';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
-import { PickerOption, PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { EnquiryDetail, PickerOption, PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { ArIcon } from '@autoreach/ui/icon';
 import { TemplateService } from '@autoreach/core/services/template.service';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
@@ -103,12 +105,18 @@ const STATE_LABEL: Record<QuotationState, { label: string; tone: ChipTone }> = {
     ArQuoteRevisions,
     ArCatalogueItem,
     ArState,
+    ArIcon,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './quotation-form.html',
-  styleUrl: './quotation-form.scss',
+  styleUrls: ['./quotation-form.scss', './quotation-form-2.scss'],
+  host: {
+    '(document:click)': 'onDocumentClick($event)',
+    '(document:keydown.escape)': 'closeEnquiryDropdown()',
+  },
 })
 export class ArQuotationForm implements OnInit {
+  private readonly hostEl = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly origin = inject(CockpitOriginService);
@@ -144,9 +152,78 @@ export class ArQuotationForm implements OnInit {
   });
   /** Open enquiries on the board; it may still be loading when the page opens, so this follows it. */
   protected readonly enquiryOptions = computed(() => this.store.openEnquiryOptions());
+  protected readonly openEnquiryCards = computed(() =>
+    this.store.board().flatMap((col) =>
+      col.cards.map((card) => ({
+        ...card,
+        stageLabel: col.label,
+      })),
+    ),
+  );
+  protected readonly enquiryDropdownOpen = signal(false);
+  protected readonly enquirySearch = signal('');
+  protected readonly hoveredEnquiryId = signal<string | null>(null);
+  protected readonly enquiryPreviewCache = signal<
+    Record<string, EnquiryDetail | 'loading' | 'error'>
+  >({});
+
+  protected readonly filteredEnquiryCards = computed(() => {
+    const q = this.enquirySearch().trim().toLowerCase();
+    const cards = this.openEnquiryCards();
+    if (!q) return cards;
+    return cards.filter(
+      (c) =>
+        c.reference.toLowerCase().includes(q) ||
+        c.title.toLowerCase().includes(q) ||
+        c.contact.toLowerCase().includes(q) ||
+        (c.company && c.company.toLowerCase().includes(q)) ||
+        c.stageLabel.toLowerCase().includes(q),
+    );
+  });
+
+  protected readonly selectedEnquiryCard = computed(() => {
+    const id = this.header().enquiryId;
+    if (!id) return null;
+    return this.openEnquiryCards().find((c) => c.id === id) ?? null;
+  });
+
+  protected readonly hoveredEnquiryPreview = computed(() => {
+    const id = this.hoveredEnquiryId() || this.header().enquiryId;
+    if (!id) return null;
+    const card = this.openEnquiryCards().find((c) => c.id === id) ?? null;
+    const cached = this.enquiryPreviewCache()[id];
+    const detail = cached && cached !== 'loading' && cached !== 'error' ? cached : null;
+    if (!card && !detail) return null;
+    const band = detail?.band ?? card?.band;
+    const score = detail?.score ?? card?.score;
+    return {
+      id,
+      loading: cached === 'loading',
+      reference: detail?.reference || card?.reference || '',
+      title: detail?.title || card?.title || '',
+      stageLabel: detail?.stageName || card?.stageLabel || detail?.stage || '',
+      pipelineName: detail?.pipelineName || '',
+      contact: detail?.contact || card?.contact || '',
+      company: detail?.company || card?.company || '',
+      owner: detail?.owner || card?.owner || 'Unassigned',
+      valueInPaise: detail?.valueInPaise ?? card?.valueInPaise,
+      daysInStage: detail?.daysInStage ?? card?.daysInStage ?? 0,
+      expectedCloseDate: detail?.expectedCloseDate,
+      requirement: detail?.requirement?.trim() || '',
+      score,
+      band,
+      timeline: detail?.timeline ?? [],
+      quotations: detail?.quotations ?? [],
+    };
+  });
   protected readonly initialContact = signal<PickerOption | null>(null);
   /** The customer of the chosen enquiry, so parts are priced for them before the quotation is saved. */
   private readonly enquiryContactId = signal<string | null>(null);
+  /** Full details + timeline history of the selected/linked enquiry. */
+  protected readonly enquiryDetail = signal<EnquiryDetail | null>(null);
+  protected readonly enquiryLoading = signal(false);
+  protected readonly enquiryPanelOpen = signal(true);
+  private enquiryLoadSeq = 0;
   /** Edit page: who the quotation is for, as a name. */
   protected readonly customerLabel = signal<string>('');
 
@@ -267,8 +344,10 @@ export class ArQuotationForm implements OnInit {
       this.lists.set(lists);
       if (id) {
         this.isNew.set(false);
-        this.load(await this.api.get(id));
+        const loaded = await this.api.get(id);
+        this.load(loaded);
         void this.loadCustomerLabel();
+        if (loaded.enquiryId) void this.loadEnquiryDetails(loaded.enquiryId);
       } else {
         this.startNew();
       }
@@ -303,7 +382,7 @@ export class ArQuotationForm implements OnInit {
     }
     const enquiryId = q.get('enquiry') ?? '';
     this.header.set({ mode: 'enquiry', enquiryId, contactId: '', title: '' });
-    if (enquiryId) void this.loadEnquiryContact(enquiryId);
+    if (enquiryId) void this.loadEnquiryDetails(enquiryId);
   }
 
   private load(quote: QuotationDto): void {
@@ -438,15 +517,103 @@ export class ArQuotationForm implements OnInit {
     }
   }
 
-  private async loadEnquiryContact(enquiryId: string): Promise<void> {
-    this.enquiryContactId.set(null);
+  private async loadEnquiryDetails(enquiryId: string): Promise<void> {
+    const seq = ++this.enquiryLoadSeq;
+    const existing = this.enquiryPreviewCache()[enquiryId];
+    if (existing && existing !== 'loading' && existing !== 'error') {
+      this.enquiryDetail.set(existing);
+      if (this.isNew()) this.enquiryContactId.set(existing.contactId ?? null);
+      this.enquiryLoading.set(false);
+      return;
+    }
+    this.enquiryLoading.set(true);
+    this.enquiryDetail.set(null);
+    if (this.isNew()) this.enquiryContactId.set(null);
     try {
       const detail = await this.store.loadEnquiry(enquiryId);
-      if (this.header().enquiryId === enquiryId)
-        this.enquiryContactId.set(detail.contactId ?? null);
+      this.enquiryPreviewCache.update((prev) => ({ ...prev, [enquiryId]: detail }));
+      if (seq !== this.enquiryLoadSeq) return;
+      if (this.isNew() && this.header().enquiryId !== enquiryId) return;
+      this.enquiryDetail.set(detail);
+      if (this.isNew()) this.enquiryContactId.set(detail.contactId ?? null);
     } catch {
       // Parts are then priced without the customer's own list.
+    } finally {
+      if (seq === this.enquiryLoadSeq) this.enquiryLoading.set(false);
     }
+  }
+
+  protected toggleEnquiryDropdown(): void {
+    const next = !this.enquiryDropdownOpen();
+    this.enquiryDropdownOpen.set(next);
+    if (next) {
+      this.enquirySearch.set('');
+      const initial = this.header().enquiryId || this.openEnquiryCards()[0]?.id || null;
+      this.previewEnquiryOption(initial);
+    }
+  }
+
+  protected closeEnquiryDropdown(): void {
+    this.enquiryDropdownOpen.set(false);
+  }
+
+  protected onDocumentClick(event: MouseEvent): void {
+    if (!this.enquiryDropdownOpen()) return;
+    const picker = this.hostEl.nativeElement.querySelector('.qf-enq-picker');
+    if (picker && !picker.contains(event.target as Node)) {
+      this.enquiryDropdownOpen.set(false);
+    }
+  }
+
+  protected previewEnquiryOption(enquiryId: string | null): void {
+    this.hoveredEnquiryId.set(enquiryId);
+    if (!enquiryId) return;
+    const cached = this.enquiryPreviewCache()[enquiryId];
+    if (!cached) {
+      this.enquiryPreviewCache.update((prev) => ({ ...prev, [enquiryId]: 'loading' }));
+      void this.store
+        .loadEnquiry(enquiryId)
+        .then((detail) => {
+          this.enquiryPreviewCache.update((prev) => ({ ...prev, [enquiryId]: detail }));
+        })
+        .catch(() => {
+          this.enquiryPreviewCache.update((prev) => ({ ...prev, [enquiryId]: 'error' }));
+        });
+    }
+  }
+
+  protected pickEnquiry(id: string): void {
+    this.enquiryDropdownOpen.set(false);
+    this.hoveredEnquiryId.set(id);
+    this.setEnquiry(id);
+  }
+
+  protected enqWhen(iso?: string, withTime = false): string {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return '—';
+    return d.toLocaleDateString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      ...(withTime ? { hour: '2-digit', minute: '2-digit' } : {}),
+    });
+  }
+
+  protected enqBandTone(band?: string): ChipTone {
+    return band === 'hot' ? 'bad' : band === 'warm' ? 'amber' : 'neutral';
+  }
+
+  protected enqQuoteTone(state: string): ChipTone {
+    return state === 'won'
+      ? 'good'
+      : state === 'lost'
+        ? 'bad'
+        : state === 'expired'
+          ? 'warn'
+          : state === 'issued' || state === 'revised'
+            ? 'amber'
+            : 'neutral';
   }
 
   /** Whose prices parts are looked up at. */
@@ -465,6 +632,13 @@ export class ArQuotationForm implements OnInit {
     this.matches.set([]);
     this.error.set(null);
     this.dirty.set(true);
+    if (mode !== 'enquiry') {
+      this.enquiryLoadSeq++;
+      this.enquiryDetail.set(null);
+      this.enquiryLoading.set(false);
+    } else if (this.header().enquiryId) {
+      void this.loadEnquiryDetails(this.header().enquiryId);
+    }
   }
 
   protected setEnquiry(id: string): void {
@@ -472,7 +646,14 @@ export class ArQuotationForm implements OnInit {
     this.matches.set([]);
     this.error.set(null);
     this.dirty.set(true);
-    if (id) void this.loadEnquiryContact(id);
+    if (id) {
+      this.enquiryPanelOpen.set(true);
+      void this.loadEnquiryDetails(id);
+    } else {
+      this.enquiryLoadSeq++;
+      this.enquiryDetail.set(null);
+      this.enquiryLoading.set(false);
+    }
   }
 
   protected onContactPicked(option: PickerOption | null): void {
