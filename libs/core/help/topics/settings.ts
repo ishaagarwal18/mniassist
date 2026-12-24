@@ -291,6 +291,33 @@ export const SETTINGS_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'Create team / Save team', text: 'Saves the team.' },
     ],
   },
+  'settings/document-templates': {
+    benefits: [
+      'Quotations, sales orders and invoices can each have the look you like.',
+      'Modern uses your brand colour and logo; Compact fits more rows to a page.',
+      'Any single document can still be downloaded in another look.',
+    ],
+    steps: [
+      'Open "See a sample" on a look to view a real PDF with your details.',
+      'Choose a look for each kind of document.',
+      'Click Save. New PDFs use your choice.',
+    ],
+    tips: [
+      'A quotation already sent to a customer keeps the look it was sent in.',
+      'The brand colour and logo come from Settings → Branding.',
+    ],
+    fields: [
+      {
+        name: 'Classic',
+        text: 'The plain look: black rules, light table lines. Prints well in black and white.',
+      },
+      {
+        name: 'Modern',
+        text: 'A header band in your brand colour with your logo, a filled table header and a highlighted total.',
+      },
+      { name: 'Compact', text: 'Smaller type and tighter spacing for long documents.' },
+    ],
+  },
   'settings/billing-documents': {
     benefits: [
       'Your bank account prints under the totals, so customers know where to pay.',

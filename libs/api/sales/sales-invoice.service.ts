@@ -1,4 +1,5 @@
 import { Rest, RestService, PagedResultDto } from '@abp/ng.core';
+import type { PrintTemplate } from '@autoreach/api/business/models';
 import { Injectable, inject } from '@angular/core';
 import { SalesExportFormat } from './sales-enums';
 import type {
@@ -113,14 +114,19 @@ export class SalesInvoiceService {
     );
 
   /** The sales invoice as its printed PDF, or an Excel workbook of it and its lines. */
-  download = (id: string, format: SalesExportFormat, config?: Partial<Rest.Config>) =>
+  download = (
+    id: string,
+    format: SalesExportFormat,
+    template?: PrintTemplate | null,
+    config?: Partial<Rest.Config>,
+  ) =>
     this.restService.request<any, Blob>(
       {
         method: 'POST',
         responseType: 'blob',
         headers: { Accept: 'application/octet-stream' },
         url: `/api/auto-reach/sales-invoice/${id}/download`,
-        params: { format },
+        params: template == null ? { format } : { format, template },
       },
       { apiName: this.apiName, ...config },
     );

@@ -1,4 +1,5 @@
 import type { AmcImportResultDto } from '@autoreach/api/pipeline/models';
+import type { PrintTemplate } from '@autoreach/api/business/models';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom, map } from 'rxjs';
@@ -573,8 +574,12 @@ export class PipelineStore {
    * Saves the quotation document to the user's computer: a draft as it stands, an issued one as it was sent. It is a PDF, or a
    * printable HTML page when the server could not make a PDF.
    */
-  async downloadQuote(id: string, reference: string): Promise<void> {
-    const blob = await firstValueFrom(this.quotationApi.downloadPdf(id));
+  async downloadQuote(
+    id: string,
+    reference: string,
+    template?: PrintTemplate | null,
+  ): Promise<void> {
+    const blob = await firstValueFrom(this.quotationApi.downloadPdf(id, template));
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;

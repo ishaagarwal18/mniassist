@@ -91,3 +91,32 @@ export type UpdateBillingDocumentSettingsInput = Omit<
   BillingDocumentSettingsDto,
   'bankDetailsText'
 >;
+
+/** How a quotation, sales order or invoice looks as a PDF. The content is the same; the layout, colour and density change. */
+export enum PrintTemplate {
+  Classic = 0,
+  Modern = 1,
+  Compact = 2,
+}
+
+/** The documents that have a PDF look of their own. An invoice look also draws proforma invoices, credit and debit notes. */
+export enum PrintDocumentKind {
+  Quotation = 0,
+  SalesOrder = 1,
+  Invoice = 2,
+}
+
+export interface DocumentTemplateOptionDto {
+  template: PrintTemplate;
+  name: string;
+  description: string;
+}
+
+export interface DocumentTemplatesDto {
+  quotation: PrintTemplate;
+  salesOrder: PrintTemplate;
+  invoice: PrintTemplate;
+  options: DocumentTemplateOptionDto[];
+}
+
+export type UpdateDocumentTemplatesInput = Omit<DocumentTemplatesDto, 'options'>;

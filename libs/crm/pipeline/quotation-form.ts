@@ -31,6 +31,7 @@ import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { formatMoney, minorUnits } from '@autoreach/core/util/money';
 import { CurrencyStore } from '@autoreach/core/services/currency.store';
+import { PrintTemplate } from '@autoreach/api/business/models';
 import { amountInWords } from '@autoreach/core/util/money';
 import { BillingDocumentSettingsService } from '@autoreach/api/business/billing-document-settings.service';
 import { ArTopbar } from '@autoreach/layout/topbar';
@@ -1224,6 +1225,17 @@ export class ArQuotationForm implements OnInit {
   }
 
   protected readonly downloading = signal(false);
+  /** The look picked for this download; null is the workspace's own choice (Settings → Document templates). */
+  protected readonly pdfLook = signal<PrintTemplate | null>(null);
+  protected readonly pdfLooks = [
+    { value: PrintTemplate.Classic, label: 'Classic' },
+    { value: PrintTemplate.Modern, label: 'Modern' },
+    { value: PrintTemplate.Compact, label: 'Compact' },
+  ];
+
+  protected setPdfLook(value: string): void {
+    this.pdfLook.set(value === '' ? null : (Number(value) as PrintTemplate));
+  }
 
   /** The saved quotation's document: a draft as last saved, an issued one as it was sent. */
   protected async downloadPdf(): Promise<void> {
@@ -1231,7 +1243,7 @@ export class ArQuotationForm implements OnInit {
     if (!q?.id) return;
     this.downloading.set(true);
     try {
-      await this.store.downloadQuote(q.id, q.reference ?? '');
+      await this.store.downloadQuote(q.id, q.reference ?? '', this.pdfLook());
     } catch (e: unknown) {
       this.toasts.error(readApiError(e, 'The PDF could not be made.'), 'Quotation');
     } finally {

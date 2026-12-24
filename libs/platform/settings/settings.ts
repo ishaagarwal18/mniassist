@@ -356,6 +356,29 @@ export class ArSettings {
       ],
     },
     {
+      id: 'document-templates',
+      title: 'Document templates',
+      description:
+        'Choose how your quotations, sales orders and invoices look as a PDF: Classic, Modern or Compact.',
+      category: 'Workspace & Identity',
+      icon: 'document',
+      route: '/settings/document-templates',
+      keywords: [
+        'template',
+        'pdf',
+        'layout',
+        'design',
+        'look',
+        'quotation',
+        'invoice',
+        'sales order',
+        'print',
+        'logo',
+        'modern',
+        'compact',
+      ],
+    },
+    {
       id: 'branding',
       title: 'Branding & Visuals',
       description:

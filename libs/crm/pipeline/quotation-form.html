@@ -7,6 +7,17 @@
     {{ readOnly() ? 'Back' : 'Cancel' }}
   </button>
   @if (quote()?.id) {
+    <select
+      class="ar-field__input qf__look"
+      aria-label="PDF look"
+      title="The look of the PDF: your default, or another for this download"
+      (change)="setPdfLook($any($event.target).value)"
+    >
+      <option value="" [selected]="pdfLook() === null">Default look</option>
+      @for (o of pdfLooks; track o.value) {
+        <option [value]="o.value" [selected]="pdfLook() === o.value">{{ o.label }}</option>
+      }
+    </select>
     <button
       ar-button
       type="button"
