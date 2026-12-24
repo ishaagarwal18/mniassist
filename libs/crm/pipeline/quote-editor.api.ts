@@ -17,6 +17,8 @@ import {
 export interface QuoteContext {
   quotationId?: string | null;
   contactId?: string | null;
+  /** The currency to price in before there is a saved quotation. Null is the workspace's base. */
+  currency?: string | null;
 }
 
 /** What the quote line editor talks to: the quotation and price list APIs. */

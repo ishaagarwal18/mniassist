@@ -448,7 +448,7 @@
             <ng-template #template let-q>
               <div class="cell-gst" [attr.title]="gstTitle(q) || null">
                 @if (q.taxInPaise !== undefined) {
-                  <div class="tax-val num">{{ money(q.taxInPaise) }}</div>
+                  <div class="tax-val num">{{ money(q.taxInPaise, q.currency) }}</div>
                   @if ((q.taxBreakdown?.length ?? 0) > 1) {
                     <div class="tax-rate-sub">{{ q.taxBreakdown?.length }} rates</div>
                   }
@@ -463,7 +463,7 @@
           <e-column field="totalInPaise" headerText="Total Amount" textAlign="Right" width="150">
             <ng-template #template let-q>
               <div class="cell-total num">
-                <span class="total-amount">{{ money(q.totalInPaise) }}</span>
+                <span class="total-amount">{{ money(q.totalInPaise, q.currency) }}</span>
               </div>
             </ng-template>
           </e-column>
@@ -718,13 +718,18 @@
               <div class="q-card__finance">
                 <div class="q-card__fin-item">
                   <span class="q-card__fin-label">Total Amount</span>
-                  <strong class="q-card__fin-total num">{{ money(q.totalInPaise) }}</strong>
+                  <strong class="q-card__fin-total num">{{
+                    money(q.totalInPaise, q.currency)
+                  }}</strong>
                 </div>
-                <div class="q-card__fin-item q-card__fin-item--gst" [attr.title]="gstTitle(q) || null">
+                <div
+                  class="q-card__fin-item q-card__fin-item--gst"
+                  [attr.title]="gstTitle(q) || null"
+                >
                   <span class="q-card__fin-label">GST</span>
                   <span class="q-card__fin-gst num">
                     @if (q.taxInPaise !== undefined) {
-                      {{ money(q.taxInPaise) }}
+                      {{ money(q.taxInPaise, q.currency) }}
                     } @else {
                       <span class="muted">—</span>
                     }
@@ -976,9 +981,7 @@
 
           <div class="enq-hover-card__cell">
             <span class="enq-hover-card__k">Stage Age</span>
-            <span class="enq-hover-card__v">
-              {{ enq.daysInStage }}d in stage
-            </span>
+            <span class="enq-hover-card__v"> {{ enq.daysInStage }}d in stage </span>
           </div>
         </div>
 

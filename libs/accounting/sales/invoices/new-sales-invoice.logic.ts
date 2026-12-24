@@ -53,6 +53,8 @@ export function invoiceLineFromProduct(
   p: ProductDto,
   current: InvoiceLine,
   rates?: readonly number[],
+  /** Puts the product's list price (in the base currency) into the invoice's currency. Null: no rate saved. */
+  convert?: (listPriceInPaise: number) => number | null,
 ): InvoiceLine {
   const name = p.name?.trim() ?? '';
   return {
@@ -61,7 +63,8 @@ export function invoiceLineFromProduct(
     partNumber: p.partNumber?.trim() ?? '',
     description: p.description?.trim() || name,
     hsnCode: p.hsnCode?.trim() ?? '',
-    unitPrice: (p.listPriceInPaise ?? 0) / 100,
+    unitPrice:
+      (convert ? (convert(p.listPriceInPaise ?? 0) ?? 0) : (p.listPriceInPaise ?? 0)) / 100,
     gstPercent: gstPercentFrom(p.taxRateBasisPoints, rates),
     productId: p.id ?? null,
   };

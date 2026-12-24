@@ -1,6 +1,7 @@
 import type { QuotePriceSource } from './quote-price-source.enum';
 
 export interface ResolvedPriceDto {
+  currency?: string | null;
   found?: boolean;
   partNumber?: string;
   description?: string | null;
@@ -17,6 +18,7 @@ export interface ResolvedPriceDto {
 }
 
 export interface ResolveQuotePriceInput {
+  currency?: string | null;
   quotationId?: string | null;
   contactId?: string | null;
   priceListId?: string | null;
@@ -25,6 +27,7 @@ export interface ResolveQuotePriceInput {
 }
 
 export interface SearchQuoteCatalogueInput {
+  currency?: string | null;
   query?: string | null;
   quotationId?: string | null;
   contactId?: string | null;
@@ -33,6 +36,7 @@ export interface SearchQuoteCatalogueInput {
 }
 
 export interface CatalogueMatchDto {
+  currency?: string | null;
   partNumber?: string;
   name?: string;
   unit?: string;

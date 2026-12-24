@@ -129,7 +129,9 @@
             </div>
             <div class="sod-metric__data">
               <span class="sod-metric__label">Order Total</span>
-              <strong class="sod-metric__val font-mono">{{ inr(o.grandTotalInPaise) }}</strong>
+              <strong class="sod-metric__val font-mono">{{
+                money(o.grandTotalInPaise, o.currency)
+              }}</strong>
             </div>
           </div>
 
@@ -301,7 +303,9 @@
                 textAlign="Right"
               >
                 <ng-template #template let-l>
-                  <span class="sod-price-val font-mono">{{ inr(l.unitPriceInPaise) }}</span>
+                  <span class="sod-price-val font-mono">{{
+                    money(l.unitPriceInPaise, o.currency)
+                  }}</span>
                 </ng-template>
               </e-column>
 
@@ -329,7 +333,9 @@
 
               <e-column field="lineTotalInPaise" headerText="Total" width="150" textAlign="Right">
                 <ng-template #template let-l>
-                  <strong class="sod-line-total font-mono">{{ inr(l.lineTotalInPaise) }}</strong>
+                  <strong class="sod-line-total font-mono">{{
+                    money(l.lineTotalInPaise, o.currency)
+                  }}</strong>
                 </ng-template>
               </e-column>
             </e-columns>
@@ -344,18 +350,24 @@
             <div class="sod-summary-rows">
               <div class="sod-summary-row">
                 <span class="sod-summary-label">Subtotal</span>
-                <span class="sod-summary-value font-mono">{{ inr(o.subtotalInPaise) }}</span>
+                <span class="sod-summary-value font-mono">{{
+                  money(o.subtotalInPaise, o.currency)
+                }}</span>
               </div>
 
               <div class="sod-summary-row">
                 <span class="sod-summary-label">GST / Statutory Taxes</span>
-                <span class="sod-summary-value font-mono">{{ inr(o.taxInPaise) }}</span>
+                <span class="sod-summary-value font-mono">{{
+                  money(o.taxInPaise, o.currency)
+                }}</span>
               </div>
 
               @if (o.discountInPaise > 0) {
                 <div class="sod-summary-row sod-summary-row--discount">
                   <span class="sod-summary-label">Applied Discount</span>
-                  <span class="sod-summary-value font-mono">−{{ inr(o.discountInPaise) }}</span>
+                  <span class="sod-summary-value font-mono"
+                    >−{{ money(o.discountInPaise, o.currency) }}</span
+                  >
                 </div>
               }
 
@@ -366,7 +378,9 @@
                   <span class="sod-grand-label">Grand Total</span>
                   <span class="sod-grand-sub">Inclusive of applicable taxes</span>
                 </div>
-                <strong class="sod-grand-amount font-mono">{{ inr(o.grandTotalInPaise) }}</strong>
+                <strong class="sod-grand-amount font-mono">{{
+                  money(o.grandTotalInPaise, o.currency)
+                }}</strong>
               </div>
             </div>
           </div>

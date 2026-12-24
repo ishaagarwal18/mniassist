@@ -313,6 +313,27 @@ export class ArSettings {
       ],
     },
     {
+      id: 'currencies',
+      title: 'Currencies',
+      description:
+        'The currency you report in, the other currencies you quote and invoice in, and the exchange rates between them.',
+      category: 'Workspace & Identity',
+      icon: 'document',
+      route: '/settings/currencies',
+      keywords: [
+        'currency',
+        'currencies',
+        'dollar',
+        'euro',
+        'rupee',
+        'exchange',
+        'rate',
+        'foreign',
+        'export',
+        'multi',
+      ],
+    },
+    {
       id: 'branding',
       title: 'Branding & Visuals',
       description:

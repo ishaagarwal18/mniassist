@@ -38,7 +38,12 @@ export const blankLine = (): OrderLine => ({
  * A line filled from a catalogue product: its name, part number, description (the name when it has none), HSN, list price and GST.
  * The quantity already typed is kept.
  */
-export function lineFromProduct(p: ProductDto, current: OrderLine): OrderLine {
+export function lineFromProduct(
+  p: ProductDto,
+  current: OrderLine,
+  /** Puts the product's list price (in the base currency) into the order's currency. Null: no rate saved. */
+  convert?: (listPriceInPaise: number) => number | null,
+): OrderLine {
   const name = p.name?.trim() ?? '';
   return {
     ...current,
@@ -46,7 +51,8 @@ export function lineFromProduct(p: ProductDto, current: OrderLine): OrderLine {
     partNumber: p.partNumber?.trim() ?? '',
     description: p.description?.trim() || name,
     hsnCode: p.hsnCode?.trim() ?? '',
-    unitPrice: (p.listPriceInPaise ?? 0) / 100,
+    unitPrice:
+      (convert ? (convert(p.listPriceInPaise ?? 0) ?? 0) : (p.listPriceInPaise ?? 0)) / 100,
     taxRateBasisPoints: p.taxRateBasisPoints ?? DEFAULT_TAX_BPS,
     productId: p.id ?? null,
   };

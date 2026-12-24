@@ -100,6 +100,22 @@
               <span class="ar-field__hint">Customer's official purchase order reference</span>
             </label>
 
+            @if (showCurrency()) {
+              <label class="ar-field">
+                <span class="ar-field__label">Currency</span>
+                <select
+                  class="ar-field__input"
+                  [disabled]="!!editing()"
+                  (change)="setCurrency($any($event.target).value)"
+                >
+                  @for (c of currencyChoices(); track c) {
+                    <option [value]="c" [selected]="c === orderCurrency()">{{ c }}</option>
+                  }
+                </select>
+                <span class="ar-field__hint">The rate is fixed when the order is saved</span>
+              </label>
+            }
+
             <!-- Payment Terms -->
             <label class="ar-field">
               <span class="ar-field__label">Payment Terms (Days)</span>
@@ -281,8 +297,13 @@
                 <th class="so-col--sku">Item No. / SKU</th>
                 <th class="so-col--desc">Description</th>
                 <th class="so-col--qty">Qty</th>
-                <th class="so-col--price">Unit Price (₹)</th>
-                <th class="so-col--total">Line Total (₹)</th>
+                @if (orderCurrency() === 'INR') {
+                  <th class="so-col--price">Unit Price (₹)</th>
+                  <th class="so-col--total">Line Total (₹)</th>
+                } @else {
+                  <th class="so-col--price">Unit Price ({{ currencySign() }})</th>
+                  <th class="so-col--total">Line Total ({{ currencySign() }})</th>
+                }
                 <th class="so-col--act"></th>
               </tr>
             </thead>
@@ -325,11 +346,16 @@
                       (input)="patchLine(idx, { quantity: +$any($event.target).value || 0 })"
                     />
                   </td>
-                  <td class="so-col--price" data-label="Unit Price (₹)">
+                  <td
+                    class="so-col--price"
+                    [attr.data-label]="'Unit Price (' + currencySign() + ')'"
+                  >
                     <div class="so-price-wrap">
-                      <span class="so-currency-prefix">₹</span>
+                      <span class="so-currency-prefix">{{ currencySign() }}</span>
                       <input
-                        [attr.aria-label]="'Unit Price (₹), line ' + ($index + 1)"
+                        [attr.aria-label]="
+                          'Unit Price (' + currencySign() + '), line ' + ($index + 1)
+                        "
                         class="ar-field__input ar-price-input"
                         type="number"
                         min="0"
@@ -339,7 +365,10 @@
                       />
                     </div>
                   </td>
-                  <td class="so-col--total" data-label="Line Total (₹)">
+                  <td
+                    class="so-col--total"
+                    [attr.data-label]="'Line Total (' + currencySign() + ')'"
+                  >
                     <div class="so-line-total">{{ formatInr(lineTotal(l)) }}</div>
                   </td>
                   <td class="so-col--act">

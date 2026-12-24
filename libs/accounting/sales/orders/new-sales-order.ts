@@ -12,6 +12,9 @@ import {
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { PickerOption } from '@autoreach/core/services/pipeline.service';
+import { CurrencyStore } from '@autoreach/core/services/currency.store';
+import { formatMoney, minorUnits } from '@autoreach/core/util/money';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import type { ProductDto } from '@autoreach/api/library/product.service';
 import { CreateSalesOrderDto, SalesOrderDto } from '@autoreach/api/sales/sales-order.models';
@@ -57,6 +60,22 @@ import {
 export class ArNewSalesOrder {
   private readonly orderService = inject(SalesOrderService);
   protected readonly catalogue = inject(CatalogueSearch);
+  protected readonly currencies = inject(CurrencyStore);
+  private readonly toasts = inject(ToastService);
+
+  /** The currency picked for a new order; empty is the workspace's base. A saved order keeps its own. */
+  protected readonly currency = signal('');
+  protected readonly orderCurrency = computed(
+    () => this.editing()?.currency || this.currency() || this.currencies.baseCurrency(),
+  );
+  /** Orders are written in two-decimal currencies for now: the line prices are kept to paise and cents. */
+  protected readonly currencyChoices = computed(() =>
+    this.currencies.choices().filter((c) => minorUnits(c) === 2),
+  );
+  protected readonly showCurrency = computed(
+    () => this.currencies.isMulti() || this.orderCurrency() !== this.currencies.baseCurrency(),
+  );
+  protected readonly currencySign = computed(() => this.currencies.symbol(this.orderCurrency()));
 
   /** The customer to start with: a contact passed from Customer 360 or a list showing one customer. */
   readonly initialCustomer = input<PickerOption | null>(null);
@@ -125,12 +144,21 @@ export class ArNewSalesOrder {
     return (Number(l.quantity) || 0) * (Number(l.unitPrice) || 0);
   }
 
+  /** An amount in the order's currency (the name is from when every order was in rupees). */
   protected formatInr(val: number): string {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      maximumFractionDigits: 0,
-    }).format(val || 0);
+    return formatMoney(Math.round((val || 0) * 100), this.orderCurrency());
+  }
+
+  /** New orders only: a saved order keeps the currency, and the rate, it was made with. */
+  protected setCurrency(code: string): void {
+    if (code === this.currency()) return;
+    this.currency.set(code);
+    if (this.lines().some((l) => Number(l.unitPrice) > 0)) {
+      this.toasts.warning(
+        'Prices already entered were not converted. Check each line.',
+        'Sales order',
+      );
+    }
   }
 
   // ---- Customer & Address Actions -----------------------------------------------
@@ -171,7 +199,17 @@ export class ArNewSalesOrder {
   }
 
   protected pickItem(index: number, p: ProductDto): void {
-    this.lines.update((ls) => ls.map((l, i) => (i === index ? lineFromProduct(p, l) : l)));
+    const base = this.currencies.baseCurrency();
+    const target = this.orderCurrency();
+    const convert = (minor: number) =>
+      base === target ? minor : this.currencies.convert(minor, base, target);
+    if (base !== target && p.listPriceInPaise && convert(p.listPriceInPaise) === null) {
+      this.toasts.warning(
+        `No exchange rate is saved for ${target}. Enter the price by hand.`,
+        'Sales order',
+      );
+    }
+    this.lines.update((ls) => ls.map((l, i) => (i === index ? lineFromProduct(p, l, convert) : l)));
   }
 
   protected cancel(): void {
@@ -275,6 +313,7 @@ export class ArNewSalesOrder {
       notes: this.notes().trim() || undefined,
       internalNotes: this.internalNotes().trim() || undefined,
       discountInPaise: 0,
+      currency: this.editing() ? undefined : this.currency() || undefined,
       lines,
     };
 

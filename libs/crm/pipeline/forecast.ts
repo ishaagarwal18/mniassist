@@ -14,6 +14,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ForecastStore } from '@autoreach/core/services/forecast.store';
 import { chartColours } from '@autoreach/core/ui/chart-colours';
 import { PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { CurrencyStore } from '@autoreach/core/services/currency.store';
 import { WorkspaceStore } from '@autoreach/core/services/workspace.store';
 import { inrCompact } from '@autoreach/core/util/format';
 import {
@@ -91,6 +92,7 @@ interface QuotaRow {
 })
 export class ArForecast {
   private readonly store = inject(ForecastStore);
+  protected readonly currency = inject(CurrencyStore);
   private readonly members = inject(WorkspaceStore).members;
 
   protected readonly pipelines = inject(PipelineStore).pipelines;

@@ -14,7 +14,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { filter } from 'rxjs';
 
 import { grantedPolicy } from '@autoreach/core/auth/permission';
-import { inr } from '@autoreach/core/util/format';
+import { formatMoney } from '@autoreach/core/util/money';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { DeliveryChallanService } from '@autoreach/api/sales/delivery-challan.service';
 import { SalesExportFormat, SalesOrderStatus } from '@autoreach/api/sales/sales-enums';
@@ -112,7 +112,9 @@ export class ArSalesOrderPage extends SalesRecordPage<SalesOrderDto> {
   protected readonly download = (format: SalesExportFormat) =>
     this.api.download(this.record()!.id!, format, { skipHandleError: true });
 
-  protected readonly inr = inr;
+  /** An order's amount in its own currency. */
+  protected readonly money = (minor: number, currency?: string | null) =>
+    formatMoney(minor, currency || 'INR');
   protected readonly label = orderStatusLabel;
   protected readonly tone = orderStatusTone;
   protected readonly canConfirm = canConfirmOrder;

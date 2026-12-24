@@ -5,7 +5,7 @@ import { RouterLink } from '@angular/router';
 import { ArInvoiceSpaPanel } from '../../oem/invoice-spa-panel';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 
-import { inr } from '@autoreach/core/util/format';
+import { formatMoney } from '@autoreach/core/util/money';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { SalesExportFormat, SalesInvoiceStatus } from '@autoreach/api/sales/sales-enums';
 import { SalesInvoiceDto } from '@autoreach/api/sales/sales-invoice.models';
@@ -91,13 +91,15 @@ import { ArSalesExport } from '../sales-export';
 
             <div class="sr-money">
               <div>
-                <span>Invoice total</span><strong>{{ inr(inv.grandTotalInPaise) }}</strong>
+                <span>Invoice total</span
+                ><strong>{{ money(inv.grandTotalInPaise, inv.currency) }}</strong>
               </div>
               <div class="sr-paid">
-                <span>Paid</span><strong>{{ inr(inv.paidAmountInPaise) }}</strong>
+                <span>Paid</span><strong>{{ money(inv.paidAmountInPaise, inv.currency) }}</strong>
               </div>
               <div [class.sr-due]="inv.balanceDueInPaise > 0">
-                <span>Balance due</span><strong>{{ inr(inv.balanceDueInPaise) }}</strong>
+                <span>Balance due</span
+                ><strong>{{ money(inv.balanceDueInPaise, inv.currency) }}</strong>
               </div>
             </div>
 
@@ -191,7 +193,7 @@ import { ArSalesExport } from '../sales-export';
                   [textAlign]="'Right'"
                 >
                   <ng-template #template let-l>
-                    {{ inr(l.unitPriceInPaise) }}
+                    {{ money(l.unitPriceInPaise, inv.currency) }}
                   </ng-template>
                 </e-column>
                 <e-column
@@ -201,17 +203,18 @@ import { ArSalesExport } from '../sales-export';
                   [textAlign]="'Right'"
                 >
                   <ng-template #template let-l>
-                    {{ inr(l.taxableAmountInPaise) }}
+                    {{ money(l.taxableAmountInPaise, inv.currency) }}
                   </ng-template>
                 </e-column>
                 <e-column headerText="GST" width="180" [textAlign]="'Right'">
                   <ng-template #template let-l>
                     @if (inv.isInterState) {
-                      IGST {{ l.igstRateBasisPoints / 100 }}%: {{ inr(l.igstAmountInPaise) }}
+                      IGST {{ l.igstRateBasisPoints / 100 }}%:
+                      {{ money(l.igstAmountInPaise, inv.currency) }}
                     } @else {
                       CGST {{ l.cgstRateBasisPoints / 100 }}% + SGST
                       {{ l.sgstRateBasisPoints / 100 }}%:
-                      {{ inr(l.cgstAmountInPaise + l.sgstAmountInPaise) }}
+                      {{ money(l.cgstAmountInPaise + l.sgstAmountInPaise, inv.currency) }}
                     }
                   </ng-template>
                 </e-column>
@@ -222,36 +225,38 @@ import { ArSalesExport } from '../sales-export';
                   [textAlign]="'Right'"
                 >
                   <ng-template #template let-l>
-                    <strong>{{ inr(l.lineTotalInPaise) }}</strong>
+                    <strong>{{ money(l.lineTotalInPaise, inv.currency) }}</strong>
                   </ng-template>
                 </e-column>
               </e-columns>
             </ejs-grid>
             <dl class="pf__totals">
               <dt>Taxable subtotal</dt>
-              <dd>{{ inr(inv.subtotalInPaise) }}</dd>
+              <dd>{{ money(inv.subtotalInPaise, inv.currency) }}</dd>
               @if (inv.isInterState) {
                 <dt>IGST</dt>
-                <dd>{{ inr(inv.igstInPaise) }}</dd>
+                <dd>{{ money(inv.igstInPaise, inv.currency) }}</dd>
               } @else {
                 <dt>CGST</dt>
-                <dd>{{ inr(inv.cgstInPaise) }}</dd>
+                <dd>{{ money(inv.cgstInPaise, inv.currency) }}</dd>
                 <dt>SGST</dt>
-                <dd>{{ inr(inv.sgstInPaise) }}</dd>
+                <dd>{{ money(inv.sgstInPaise, inv.currency) }}</dd>
               }
               <dt class="pf__grand">Invoice total</dt>
-              <dd class="pf__grand">{{ inr(inv.grandTotalInPaise) }}</dd>
+              <dd class="pf__grand">{{ money(inv.grandTotalInPaise, inv.currency) }}</dd>
               @if (inv.advanceAdjustedInPaise) {
                 <dt>Less: advance received</dt>
-                <dd>−{{ inr(inv.advanceAdjustedInPaise) }}</dd>
+                <dd>−{{ money(inv.advanceAdjustedInPaise, inv.currency) }}</dd>
               }
               @if (inv.retentionHeldInPaise) {
                 <dt>Less: retention</dt>
-                <dd>−{{ inr(inv.retentionHeldInPaise) }}</dd>
+                <dd>−{{ money(inv.retentionHeldInPaise, inv.currency) }}</dd>
               }
               @if (inv.advanceAdjustedInPaise || inv.retentionHeldInPaise) {
                 <dt class="pf__grand">Payable now</dt>
-                <dd class="pf__grand">{{ inr(inv.netPayableInPaise ?? inv.grandTotalInPaise) }}</dd>
+                <dd class="pf__grand">
+                  {{ money(inv.netPayableInPaise ?? inv.grandTotalInPaise, inv.currency) }}
+                </dd>
               }
             </dl>
             @if (inv.billingMilestoneId) {
@@ -306,7 +311,7 @@ import { ArSalesExport } from '../sales-export';
                     [textAlign]="'Right'"
                   >
                     <ng-template #template let-p>
-                      <strong class="sr-good">{{ inr(p.amountInPaise) }}</strong>
+                      <strong class="sr-good">{{ money(p.amountInPaise, inv.currency) }}</strong>
                     </ng-template>
                   </e-column>
                   <e-column field="remarks" headerText="Remarks" width="200">
@@ -325,13 +330,18 @@ import { ArSalesExport } from '../sales-export';
                 <span class="pf__step"><ar-icon name="billing" [size]="13" /></span>
                 <div>
                   <h2 id="si-new-pay">Record a payment</h2>
-                  <p>Balance due {{ inr(inv.balanceDueInPaise) }}.</p>
+                  <p>Balance due {{ money(inv.balanceDueInPaise, inv.currency) }}.</p>
                 </div>
               </header>
               <div class="pf__grid">
                 <div class="ar-field">
-                  <label class="ar-field__label" for="si-amt"
-                    >Amount ₹ <span class="pf__req">*</span></label
+                  <label class="ar-field__label" for="si-amt">
+                    @if (inv.currency === 'INR') {
+                      Amount ₹
+                    } @else {
+                      Amount ({{ inv.currency }})
+                    }
+                    <span class="pf__req">*</span></label
                   >
                   <input
                     id="si-amt"
@@ -487,7 +497,9 @@ export class ArSalesInvoicePage extends SalesRecordPage<SalesInvoiceDto> {
   }
   protected readonly noun = 'This invoice';
 
-  protected readonly inr = inr;
+  /** An amount of this invoice, in the invoice's own currency. */
+  protected readonly money = (minor: number, currency?: string | null) =>
+    formatMoney(minor, currency || 'INR');
   protected readonly modes = SALES_PAYMENT_MODES;
   protected readonly label = invoiceStatusLabel;
   protected readonly tone = invoiceStatusTone;
@@ -553,7 +565,8 @@ export class ArSalesInvoicePage extends SalesRecordPage<SalesInvoiceDto> {
     // A failed payment is never shown as recorded: the money would look received when it is not.
     const saved = await this.run(
       () => this.api.recordPayment(inv.id!, input, { skipHandleError: true }),
-      () => `${inr(input.amountInPaise)} recorded against ${inv.invoiceNumber}.`,
+      () =>
+        `${this.money(input.amountInPaise, inv.currency)} recorded against ${inv.invoiceNumber}.`,
       'The payment could not be recorded.',
     );
     if (saved) this.paying.set(false);

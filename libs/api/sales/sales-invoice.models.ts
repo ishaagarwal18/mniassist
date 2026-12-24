@@ -34,6 +34,9 @@ export interface SalesInvoicePaymentDto extends EntityDto<string> {
 }
 
 export interface SalesInvoiceDto extends FullAuditedEntityDto<string> {
+  /** ISO code the amounts are in, and the rate to the base currency fixed when it was made. */
+  currency: string;
+  exchangeRate: number;
   /** Milestone billing: its milestone, the advance and retention taken off, and what is payable now. */
   billingMilestoneId?: string | null;
   billingMilestoneName?: string | null;
@@ -93,6 +96,8 @@ export interface CreateSalesInvoiceLineDto {
 }
 
 export interface CreateSalesInvoiceDto {
+  /** Null is the workspace's base currency. An invoice that follows an order or an invoice takes that one's. */
+  currency?: string | null;
   billingMilestoneId?: string | null;
   advanceAdjustedInPaise?: number;
   retentionHeldInPaise?: number;

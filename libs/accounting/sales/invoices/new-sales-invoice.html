@@ -56,7 +56,7 @@
         <ar-icon name="analytics-overview" [size]="16" />
         <span class="nsi-summary-mobile-bar__label">Grand Total:</span>
         <strong class="nsi-summary-mobile-bar__amount"
-          >₹ {{ money(totals().taxable + totals().tax) }}</strong
+          >{{ currencySign() }} {{ money(totals().taxable + totals().tax) }}</strong
         >
         <span class="nsi-summary-mobile-bar__count">({{ startedCount() }} items)</span>
       </div>
@@ -135,6 +135,26 @@
                   </option>
                 </select>
               </label>
+
+              @if (showCurrency()) {
+                <label class="ar-field">
+                  <span class="ar-field__label">Currency</span>
+                  <select
+                    class="ar-field__input ar-field__select"
+                    [disabled]="!!followedCurrency()"
+                    (change)="setCurrency($any($event.target).value)"
+                  >
+                    @for (c of currencyChoices(); track c) {
+                      <option [value]="c" [selected]="c === invoiceCurrency()">{{ c }}</option>
+                    }
+                  </select>
+                  @if (followedCurrency()) {
+                    <span class="ar-field__hint"
+                      >Taken from the {{ isNote() ? 'invoice' : 'order' }} this follows</span
+                    >
+                  }
+                </label>
+              }
 
               <!-- Against Invoice (if Credit/Debit note) or Against Challan -->
               @if (isNote()) {
@@ -419,7 +439,7 @@
                       <div class="nsi-item-amount-wrap">
                         <span class="nsi-item-amount-label">Taxable:</span>
                         <strong class="nsi-item-amount-val ar-mono"
-                          >₹ {{ money(taxable(l)) }}</strong
+                          >{{ currencySign() }} {{ money(taxable(l)) }}</strong
                         >
                       </div>
                       <button
@@ -478,8 +498,13 @@
                     </label>
 
                     <label class="ar-field nsi-field-rate">
-                      <span class="ar-field__label"
-                        >Rate (₹) <span class="ar-field__req">*</span></span
+                      <span class="ar-field__label">
+                        @if (invoiceCurrency() === 'INR') {
+                          Rate (₹)
+                        } @else {
+                          Rate ({{ currencySign() }})
+                        }
+                        <span class="ar-field__req">*</span></span
                       >
                       <input
                         class="ar-field__input ar-mono nsi-text-right"
@@ -723,7 +748,7 @@
   <div class="nsi-mobile-action-bar__info">
     <span class="nsi-mobile-action-bar__label">Total:</span>
     <strong class="nsi-mobile-action-bar__total ar-mono"
-      >₹ {{ money(totals().taxable + totals().tax) }}</strong
+      >{{ currencySign() }} {{ money(totals().taxable + totals().tax) }}</strong
     >
   </div>
   <div class="nsi-mobile-action-bar__buttons">
@@ -772,7 +797,9 @@
 
         <div class="nsi-summary-row">
           <dt class="nsi-summary-label">Taxable Value</dt>
-          <dd class="nsi-summary-val ar-mono">₹ {{ money(totals().taxable) }}</dd>
+          <dd class="nsi-summary-val ar-mono">
+            {{ currencySign() }} {{ money(totals().taxable) }}
+          </dd>
         </div>
 
         @if (kind() === Kind.BillOfSupply) {
@@ -786,16 +813,20 @@
               <span>Integrated GST (IGST)</span>
               <span class="nsi-badge-igst">Inter-state</span>
             </dt>
-            <dd class="nsi-summary-val ar-mono">₹ {{ money(totals().tax) }}</dd>
+            <dd class="nsi-summary-val ar-mono">{{ currencySign() }} {{ money(totals().tax) }}</dd>
           </div>
         } @else {
           <div class="nsi-summary-row nsi-summary-row--tax">
             <dt class="nsi-summary-label">Central GST (CGST)</dt>
-            <dd class="nsi-summary-val ar-mono">₹ {{ money(totals().tax / 2) }}</dd>
+            <dd class="nsi-summary-val ar-mono">
+              {{ currencySign() }} {{ money(totals().tax / 2) }}
+            </dd>
           </div>
           <div class="nsi-summary-row nsi-summary-row--tax">
             <dt class="nsi-summary-label">State GST (SGST)</dt>
-            <dd class="nsi-summary-val ar-mono">₹ {{ money(totals().tax / 2) }}</dd>
+            <dd class="nsi-summary-val ar-mono">
+              {{ currencySign() }} {{ money(totals().tax / 2) }}
+            </dd>
           </div>
         }
 
@@ -803,14 +834,16 @@
         @if (kind() !== Kind.BillOfSupply) {
           <div class="nsi-summary-row nsi-summary-row--subtotal">
             <dt class="nsi-summary-label">Total Tax Amount</dt>
-            <dd class="nsi-summary-val ar-mono">₹ {{ money(totals().tax) }}</dd>
+            <dd class="nsi-summary-val ar-mono">{{ currencySign() }} {{ money(totals().tax) }}</dd>
           </div>
         }
 
         <!-- Grand Total Row -->
         <div class="nsi-summary-row nsi-summary-row--grand">
           <dt class="nsi-summary-label">Grand Total</dt>
-          <dd class="nsi-summary-val ar-mono">₹ {{ money(totals().taxable + totals().tax) }}</dd>
+          <dd class="nsi-summary-val ar-mono">
+            {{ currencySign() }} {{ money(totals().taxable + totals().tax) }}
+          </dd>
         </div>
       </dl>
 

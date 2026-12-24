@@ -289,7 +289,7 @@
           <ng-template #template let-order>
             <div class="amount-cell">
               <span class="amount-val font-mono">
-                {{ inr(order.grandTotalInPaise) }}
+                {{ money(order.grandTotalInPaise, order.currency) }}
               </span>
             </div>
           </ng-template>

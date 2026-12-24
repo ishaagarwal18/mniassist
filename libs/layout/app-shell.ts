@@ -20,6 +20,7 @@ import { ArConfirmHost } from './confirm-host';
 import { ArIcon } from '@autoreach/ui/icon';
 import { AgencyActingStore } from '@autoreach/core/services/agency-acting.store';
 import { PwaService } from '@autoreach/core/services/pwa.service';
+import { CurrencyStore } from '@autoreach/core/services/currency.store';
 import { AccountSwitcher } from '@autoreach/core/auth/account-switch';
 import { CurrentUserService } from '@autoreach/core/services/current-user.service';
 import { readApiError } from '@autoreach/core/util/api-error';
@@ -256,6 +257,8 @@ export class ArAppShell {
     // Reserve the host before its lazy component loads, so the first request
     // queues here rather than falling back to a native browser dialog.
     this.dialogs.hostAttached = true;
+    // The workspace's base currency, so every screen that shows money knows it (rupees until it arrives).
+    void inject(CurrencyStore).load();
     // The shell is exactly one screen tall and each page scrolls inside it, so the window itself
     // never scrolls: no second scrollbar at the far right (e.g. from pop-ups attached to <body>).
     const root = document.documentElement;
