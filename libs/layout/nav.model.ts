@@ -1006,6 +1006,13 @@ export const NAV: readonly NavGroup[] = [
         permission: 'AutoReach.Branding',
       },
       {
+        label: 'Document templates',
+        icon: 'document',
+        route: '/settings/document-templates',
+        menu: 'settings',
+        permission: 'AutoReach.Branding',
+      },
+      {
         label: 'Branding',
         icon: 'settings',
         route: '/settings/branding',

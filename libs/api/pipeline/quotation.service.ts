@@ -1,3 +1,4 @@
+import type { PrintTemplate } from '@autoreach/api/business/models';
 import type {
   CreateUpdateQuotationDto,
   GetQuotationListInput,
@@ -80,13 +81,15 @@ export class QuotationService {
       { apiName: this.apiName, ...config },
     );
 
-  downloadPdf = (id: string, config?: Partial<Rest.Config>) =>
+  /** The quotation's document. A look drawn fresh when `template` is given; null is the workspace's choice. */
+  downloadPdf = (id: string, template?: PrintTemplate | null, config?: Partial<Rest.Config>) =>
     this.restService.request<any, Blob>(
       {
         method: 'POST',
         responseType: 'blob',
         headers: { Accept: 'application/octet-stream' },
         url: `/api/auto-reach/quotation/${id}/download-pdf`,
+        params: template == null ? undefined : { template },
       },
       { apiName: this.apiName, ...config },
     );

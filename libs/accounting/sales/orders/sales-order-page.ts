@@ -1,4 +1,5 @@
 import { PermissionService } from '@abp/ng.core';
+import type { PrintTemplate } from '@autoreach/api/business/models';
 import { CommonModule, DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -109,8 +110,8 @@ export class ArSalesOrderPage extends SalesRecordPage<SalesOrderDto> {
   });
 
   /** The record as its printed PDF or an Excel workbook. */
-  protected readonly download = (format: SalesExportFormat) =>
-    this.api.download(this.record()!.id!, format, { skipHandleError: true });
+  protected readonly download = (format: SalesExportFormat, template?: PrintTemplate | null) =>
+    this.api.download(this.record()!.id!, format, template, { skipHandleError: true });
 
   /** An order's amount in its own currency. */
   protected readonly money = (minor: number, currency?: string | null) =>

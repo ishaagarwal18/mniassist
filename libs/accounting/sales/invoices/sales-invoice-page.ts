@@ -1,4 +1,5 @@
 import { ArSalesChain } from '../sales-chain';
+import type { PrintTemplate } from '@autoreach/api/business/models';
 import { invoiceChain } from '../sales-chain.logic';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
@@ -450,6 +451,7 @@ import { ArSalesExport } from '../sales-export';
               [fetch]="download"
               [fileName]="inv.invoiceNumber"
               hint="This invoice"
+              [templates]="true"
             />
             @if (mayCancel() && canCancel(inv)) {
               <button
@@ -504,8 +506,8 @@ export class ArSalesInvoicePage extends SalesRecordPage<SalesInvoiceDto> {
   private readonly api = inject(SalesInvoiceService);
 
   /** The record as its printed PDF or an Excel workbook. */
-  protected readonly download = (format: SalesExportFormat) =>
-    this.api.download(this.record()!.id!, format, { skipHandleError: true });
+  protected readonly download = (format: SalesExportFormat, template?: PrintTemplate | null) =>
+    this.api.download(this.record()!.id!, format, template, { skipHandleError: true });
 
   protected readonly list = '/sales/invoices';
   protected readonly canCancel = canCancelInvoice;
