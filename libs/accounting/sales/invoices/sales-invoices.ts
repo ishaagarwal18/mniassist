@@ -27,6 +27,8 @@ import {
   newRecordQuery,
 } from '../sales-records.logic';
 import { ArSalesExport } from '../sales-export';
+import { CurrencyStore } from '@autoreach/core/services/currency.store';
+import { toBaseMinor } from '@autoreach/core/util/money';
 
 @Component({
   selector: 'ar-sales-invoices',
@@ -67,11 +69,28 @@ export class ArSalesInvoices {
   searchQuery = signal<string>('');
   selectedStatus = signal<SalesInvoiceStatus | null>(null);
 
-  totalBilled = computed(() => this.invoices().reduce((acc, i) => acc + i.grandTotalInPaise, 0));
-  totalCollected = computed(() => this.invoices().reduce((acc, i) => acc + i.paidAmountInPaise, 0));
-  totalOutstanding = computed(() =>
-    this.invoices().reduce((acc, i) => acc + i.balanceDueInPaise, 0),
+  // The figures at the top are in the base currency: each invoice at the rate fixed on it, never different currencies added together.
+  private readonly currencies = inject(CurrencyStore);
+  private inBase(i: SalesInvoiceDto, minor: number): number {
+    return toBaseMinor(minor, i.currency, i.exchangeRate, this.currencies.baseCurrency());
+  }
+  totalBilled = computed(() =>
+    this.invoices().reduce((acc, i) => acc + this.inBase(i, i.grandTotalInPaise), 0),
   );
+  totalCollected = computed(() =>
+    this.invoices().reduce((acc, i) => acc + this.inBase(i, i.paidAmountInPaise), 0),
+  );
+  totalOutstanding = computed(() =>
+    this.invoices().reduce((acc, i) => acc + this.inBase(i, i.balanceDueInPaise), 0),
+  );
+  /** The base currency's sign, and an invoice's own amount in its own currency. */
+  protected readonly baseSign = computed(() => this.currencies.baseSymbol());
+  protected readonly money = (minor: number, currency?: string | null) =>
+    new Intl.NumberFormat('en-US', {
+      style: 'currency',
+      currency: currency || this.currencies.baseCurrency(),
+      currencyDisplay: 'narrowSymbol',
+    }).format(minor / 100);
 
   readonly draftCount = computed(
     () => this.invoices().filter((i) => i.status === SalesInvoiceStatus.Draft).length,

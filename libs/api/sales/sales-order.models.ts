@@ -22,6 +22,9 @@ export interface SalesOrderLineDto extends EntityDto<string> {
 }
 
 export interface SalesOrderDto extends FullAuditedEntityDto<string> {
+  /** ISO code the amounts are in. */
+  currency: string;
+  exchangeRate: number;
   orderNumber: string;
   customerId: string;
   customerName: string;
@@ -63,6 +66,8 @@ export interface CreateSalesOrderLineDto {
 }
 
 export interface CreateSalesOrderDto {
+  /** Null is the workspace's base currency; an order from a quotation takes the quotation's. */
+  currency?: string | null;
   orderNumber?: string;
   customerId: string;
   customerAccountId?: string;

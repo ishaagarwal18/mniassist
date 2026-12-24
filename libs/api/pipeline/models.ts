@@ -62,6 +62,8 @@ export interface CreateUpdateInstalledAssetDto {
 }
 
 export interface CreateUpdateQuotationDto {
+  /** ISO code the quotation is made in. Null is the workspace's base currency. */
+  currency?: string | null;
   /** Null on a new quotation means a manual one for `contactId`: the API opens an enquiry behind it. */
   enquiryId?: string | null;
   contactId?: string | null;
@@ -258,6 +260,10 @@ export interface PlanRemindersInput {
 }
 
 export interface QuotationDto extends FullAuditedEntityDto<string> {
+  /** ISO code the amounts are in. */
+  currency: string;
+  /** Units of the base currency one unit of `currency` was worth when the quotation was made. */
+  exchangeRate: number;
   /** Only on the response to issuing: whether it went to the customer on WhatsApp, and what happened. */
   sentOnWhatsApp?: boolean | null;
   whatsAppNote?: string | null;

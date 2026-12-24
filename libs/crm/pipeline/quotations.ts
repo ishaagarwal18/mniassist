@@ -23,7 +23,8 @@ import {
 } from '@autoreach/core/services/pipeline.service';
 import { ContactService } from '@autoreach/core/services/contact.service';
 import { readApiError } from '@autoreach/core/util/api-error';
-import { inr } from '@autoreach/core/util/format';
+import { formatMoney, toBaseMinor } from '@autoreach/core/util/money';
+import { CurrencyStore } from '@autoreach/core/services/currency.store';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArButton, ArChip } from '@autoreach/ui';
 import { ArIcon } from '@autoreach/ui/icon';
@@ -87,6 +88,7 @@ export class ArQuotations {
   private readonly toasts = inject(ToastService);
   private readonly dialogs = inject(ConfirmService);
   private readonly store = inject(PipelineStore);
+  private readonly currencies = inject(CurrencyStore);
   private readonly signatures = inject(QuotationSignatureService);
   private readonly contactService = inject(ContactService);
   private readonly router = inject(Router);
@@ -239,7 +241,7 @@ export class ArQuotations {
   protected readonly awaitingDecisionValue = computed(() =>
     this.quotes()
       .filter((q) => q.state === 'issued' || q.state === 'revised')
-      .reduce((sum, q) => sum + q.totalInPaise, 0),
+      .reduce((sum, q) => sum + this.inBase(q), 0),
   );
 
   protected readonly followUpsDueCount = computed(() => {
@@ -252,7 +254,7 @@ export class ArQuotations {
   });
 
   protected readonly totalQuotationValue = computed(() =>
-    this.quotes().reduce((sum, q) => sum + q.totalInPaise, 0),
+    this.quotes().reduce((sum, q) => sum + this.inBase(q), 0),
   );
 
   // ---- Active Filter Computation ---------------------------------------
@@ -353,7 +355,7 @@ export class ArQuotations {
   });
 
   protected readonly visibleTotal = computed(() =>
-    this.filteredQuotes().reduce((sum, q) => sum + q.totalInPaise, 0),
+    this.filteredQuotes().reduce((sum, q) => sum + this.inBase(q), 0),
   );
 
   // ---- Responsive Card Grid Pagination ---------------------------------
@@ -468,7 +470,10 @@ export class ArQuotations {
   protected customerInitials(q: Quotation): string {
     const name = this.customerName(q).trim();
     if (!name || name === 'Direct Customer' || name === '—') return 'DC';
-    const parts = name.replace(/[^\p{L}\p{N}\s]/gu, '').trim().split(/\s+/);
+    const parts = name
+      .replace(/[^\p{L}\p{N}\s]/gu, '')
+      .trim()
+      .split(/\s+/);
     if (parts.length >= 2) {
       return (parts[0][0] + parts[1][0]).toUpperCase();
     }
@@ -531,12 +536,22 @@ export class ArQuotations {
   protected gstTitle(q: Quotation): string {
     const parts = q.taxBreakdown ?? [];
     return parts.length > 1
-      ? 'GST ' + parts.map((t) => `${t.ratePercent}% ${inr(t.taxInPaise)}`).join(' · ')
+      ? 'GST ' +
+          parts.map((t) => `${t.ratePercent}% ${formatMoney(t.taxInPaise, q.currency)}`).join(' · ')
       : '';
   }
 
-  protected money(paise: number): string {
-    return inr(paise);
+  /**
+   * A quotation's total in the base currency, at the rate fixed when it was made. Totals across quotations add these, never
+   * amounts in different currencies.
+   */
+  private inBase(q: Quotation): number {
+    return toBaseMinor(q.totalInPaise, q.currency, q.exchangeRate, this.currencies.baseCurrency());
+  }
+
+  /** An amount in the base currency (the totals), or in the given one (a quotation's own). */
+  protected money(paise: number, currency?: string | null): string {
+    return formatMoney(paise, currency || this.currencies.baseCurrency());
   }
 
   protected when(iso?: string): string {

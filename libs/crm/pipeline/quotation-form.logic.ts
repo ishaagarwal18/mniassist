@@ -72,9 +72,12 @@ export function quotationPayload(
   priceListId: string,
   taxRateBasisPoints: number,
   rows: QuoteRow[],
+  /** Only a new quotation names one; a saved quotation keeps its own. Null is the workspace's base currency. */
+  currency: string | null = null,
 ): CreateUpdateQuotationDto {
   const manual = header?.mode === 'manual';
   return {
+    currency: currency || null,
     enquiryId: header ? (manual ? null : header.enquiryId) : existingEnquiryId,
     contactId: manual ? header!.contactId : null,
     title: manual ? header!.title.trim() || null : null,

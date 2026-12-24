@@ -291,6 +291,29 @@ export const SETTINGS_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'Create team / Save team', text: 'Saves the team.' },
     ],
   },
+  'settings/currencies': {
+    benefits: [
+      'Quote and invoice in more than one currency.',
+      'Totals and reports are shown in your base currency.',
+      'Each document keeps the currency it was made in.',
+    ],
+    steps: [
+      'Choose the base currency you report in.',
+      'Tick the other currencies you work in.',
+      'Enter what one unit of each is worth in the base currency, then click Save.',
+    ],
+    tips: [
+      'Changing the base currency clears the saved rates, because they are all measured against it.',
+      'A currency without a rate cannot be added into totals.',
+    ],
+    fields: [
+      { name: 'Base currency', text: 'The currency totals and reports are shown in.' },
+      {
+        name: 'Rates',
+        text: 'How many units of the base currency one unit of the other currency is worth, like 83.25.',
+      },
+    ],
+  },
   'settings/business-profile': {
     benefits: [
       'Quotations and invoices show who they are from: legal name, address and GSTIN.',

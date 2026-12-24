@@ -992,6 +992,13 @@ export const NAV: readonly NavGroup[] = [
         permission: 'AutoReach.Branding || AutoReach.Administration.ManageTenants',
       },
       {
+        label: 'Currencies',
+        icon: 'document',
+        route: '/settings/currencies',
+        menu: 'settings',
+        permission: 'AutoReach.Branding',
+      },
+      {
         label: 'Branding',
         icon: 'settings',
         route: '/settings/branding',

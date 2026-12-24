@@ -90,6 +90,9 @@ export interface Quotation {
   revision: number;
   state: QState;
   totalInPaise: number;
+  /** ISO code the amounts are in, and the rate to the base currency fixed when it was made. */
+  currency: string;
+  exchangeRate: number;
   /** GST across the quotation, each line at its own rate. */
   taxInPaise?: number;
   /** GST by rate, for the tooltip on the list. */
@@ -224,6 +227,8 @@ function quotation(q: QuotationDto): Quotation {
     revision: q.revisionNumber ?? 0,
     state: q.state != null ? QSTATE[q.state] : 'draft',
     totalInPaise: q.totalInPaise ?? 0,
+    currency: q.currency || 'INR',
+    exchangeRate: q.exchangeRate || 1,
     taxInPaise: q.taxInPaise ?? 0,
     enquiryId: q.enquiryId ?? undefined,
     contactId: q.contactId ?? undefined,

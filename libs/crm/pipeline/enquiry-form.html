@@ -294,9 +294,15 @@
                 </span>
                 <span class="ar-field__opt">optional</span>
               </label>
-              <span class="ar-field__hint">Expected contract or order value in Rupees</span>
+              @if (currency.baseCurrency() === 'INR') {
+                <span class="ar-field__hint">Expected contract or order value in Rupees</span>
+              } @else {
+                <span class="ar-field__hint"
+                  >Expected contract or order value in {{ currency.baseCurrency() }}</span
+                >
+              }
               <div class="input-with-prefix">
-                <span class="currency-prefix">₹</span>
+                <span class="currency-prefix">{{ currency.baseSymbol() }}</span>
                 <input
                   id="enquiry-value"
                   name="valueRupees"

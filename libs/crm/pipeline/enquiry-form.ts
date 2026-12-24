@@ -11,6 +11,7 @@ import { ActivatedRoute, Router } from '@angular/router';
 
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PickerOption, PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { CurrencyStore } from '@autoreach/core/services/currency.store';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
@@ -46,6 +47,8 @@ export class ArEnquiryForm implements OnInit {
   private readonly permissions = inject(PermissionService);
   private readonly toasts = inject(ToastService);
   private readonly pipelineStore = inject(PipelineStore);
+  /** The workspace's base currency: what a deal's value is kept in. */
+  protected readonly currency = inject(CurrencyStore);
 
   protected readonly canCreate = grantedPolicy('AutoReach.Enquiries.Create', this.permissions);
 
@@ -90,14 +93,18 @@ export class ArEnquiryForm implements OnInit {
     const num = Number(String(val).replace(/[^\d.]/g, ''));
     if (!num || isNaN(num) || num <= 0) return null;
 
-    const inrStr = new Intl.NumberFormat('en-IN', {
+    const base = this.currency.baseCurrency();
+    const inrStr = new Intl.NumberFormat(base === 'INR' ? 'en-IN' : 'en', {
       style: 'currency',
-      currency: 'INR',
+      currency: base,
       maximumFractionDigits: 0,
     }).format(num);
 
     let suffix = '';
-    if (num >= 10000000) {
+    if (base !== 'INR') {
+      if (num >= 1_000_000) suffix = ` (${(num / 1_000_000).toFixed(2)}M)`;
+      else if (num >= 1000) suffix = ` (${(num / 1000).toFixed(1)}k)`;
+    } else if (num >= 10000000) {
       suffix = ` (${(num / 10000000).toFixed(2)} Cr)`;
     } else if (num >= 100000) {
       suffix = ` (${(num / 100000).toFixed(2)} Lakhs)`;

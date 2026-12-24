@@ -23,6 +23,10 @@ import type { DeliveryChallanDto } from '@autoreach/api/sales/delivery-challan.m
 import { DeliveryChallanService } from '@autoreach/api/sales/delivery-challan.service';
 import { CreateSalesInvoiceDto, SalesInvoiceDto } from '@autoreach/api/sales/sales-invoice.models';
 import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
+import { SalesOrderService } from '@autoreach/api/sales/sales-order.service';
+import { CurrencyStore } from '@autoreach/core/services/currency.store';
+import { minorUnits } from '@autoreach/core/util/money';
+import { ToastService } from '@autoreach/core/ui/toast.service';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArButton } from '@autoreach/ui';
 import { ArIcon } from '@autoreach/ui/icon';
@@ -62,6 +66,9 @@ const localToday = () => plusDays(new Date().toLocaleDateString('en-CA'), 0);
 })
 export class ArNewSalesInvoice {
   private readonly api = inject(SalesInvoiceService);
+  private readonly orderApi = inject(SalesOrderService);
+  protected readonly currencies = inject(CurrencyStore);
+  private readonly toasts = inject(ToastService);
   private readonly masterData = inject(AccountMasterDataService);
   private readonly workspace = inject(WorkspaceProfileService);
   protected readonly catalogue = inject(CatalogueSearch);
@@ -108,6 +115,28 @@ export class ArNewSalesInvoice {
   );
   protected readonly originalInvoiceId = signal('');
   protected readonly challanId = signal('');
+
+  // ---- Currency ------------------------------------------------------------------
+  /** The currency picked for an invoice that follows nothing; empty is the workspace's base. */
+  protected readonly pickedCurrency = signal('');
+  private readonly challanOrderCurrency = signal<string | null>(null);
+  /** What the invoice follows decides its currency: a note's original invoice, or the order behind a challan. */
+  protected readonly followedCurrency = computed(() =>
+    this.isNote()
+      ? (this.priorInvoices().find((i) => i.id === this.originalInvoiceId())?.currency ?? null)
+      : this.challanOrderCurrency(),
+  );
+  protected readonly invoiceCurrency = computed(
+    () => this.followedCurrency() || this.pickedCurrency() || this.currencies.baseCurrency(),
+  );
+  /** Invoices are written in two-decimal currencies for now: the line prices are kept to paise and cents. */
+  protected readonly currencyChoices = computed(() =>
+    this.currencies.choices().filter((c) => minorUnits(c) === 2),
+  );
+  protected readonly showCurrency = computed(
+    () => this.currencies.isMulti() || this.invoiceCurrency() !== this.currencies.baseCurrency(),
+  );
+  protected readonly currencySign = computed(() => this.currencies.symbol(this.invoiceCurrency()));
   /** The customer's issued invoices a note can be raised against. */
   protected readonly priorInvoices = signal<SalesInvoiceDto[]>([]);
   /** The customer's challans not yet invoiced, which an invoice can bill. */
@@ -150,6 +179,16 @@ export class ArNewSalesInvoice {
       this.priorInvoices.set([]);
       this.challans.set([]);
       if (customerId) void this.loadReferences(customerId);
+    });
+    // An invoice for a challan is in the currency of the order behind it.
+    effect(() => {
+      const challan = this.challans().find((c) => c.id === this.challanId());
+      this.challanOrderCurrency.set(null);
+      if (challan?.salesOrderId) {
+        void firstValueFrom(this.orderApi.get(challan.salesOrderId))
+          .then((o) => this.challanOrderCurrency.set(o.currency || null))
+          .catch(() => undefined);
+      }
     });
     firstValueFrom(this.workspace.get({ skipHandleError: true }))
       .then((p) => {
@@ -285,6 +324,14 @@ export class ArNewSalesInvoice {
               p,
               l,
               this.gstRates().map((r) => r.value),
+              (minor) =>
+                this.currencies.baseCurrency() === this.invoiceCurrency()
+                  ? minor
+                  : this.currencies.convert(
+                      minor,
+                      this.currencies.baseCurrency(),
+                      this.invoiceCurrency(),
+                    ),
             )
           : l,
       ),
@@ -295,8 +342,20 @@ export class ArNewSalesInvoice {
     return lineTaxablePaise(l);
   }
 
+  /** New invoices that follow nothing only: otherwise the order's or the original invoice's currency applies. */
+  protected setCurrency(code: string): void {
+    if (code === this.pickedCurrency()) return;
+    this.pickedCurrency.set(code);
+    if (this.lines().some((l) => Number(l.unitPrice) > 0)) {
+      this.toasts.warning(
+        'Prices already entered were not converted. Check each line.',
+        'Sales invoice',
+      );
+    }
+  }
+
   protected money(paise: number): string {
-    return (paise / 100).toLocaleString('en-IN', {
+    return (paise / 100).toLocaleString(this.invoiceCurrency() === 'INR' ? 'en-IN' : 'en', {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     });
@@ -379,6 +438,7 @@ export class ArNewSalesInvoice {
       discountInPaise: 0,
       notes: this.notes().trim() || undefined,
       termsAndConditions: this.conditions().trim() || undefined,
+      currency: this.followedCurrency() ? undefined : this.pickedCurrency() || undefined,
       originalInvoiceId: this.isNote() ? this.originalInvoiceId() || undefined : undefined,
       deliveryChallanId: !this.isNote() ? this.challanId() || undefined : undefined,
       lines: toInvoiceLines(this.lines(), billOfSupply),

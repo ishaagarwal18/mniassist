@@ -20,7 +20,7 @@ import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { CustomerScope, readCustomerScope } from '@autoreach/core/util/customer-scope';
-import { inr } from '@autoreach/core/util/format';
+import { formatMoney } from '@autoreach/core/util/money';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { DeliveryChallanService } from '@autoreach/api/sales/delivery-challan.service';
 import { SalesExportFormat, SalesOrderStatus } from '@autoreach/api/sales/sales-enums';
@@ -410,7 +410,9 @@ export class ArSalesOrders {
     }
   }
 
-  readonly inr = inr;
+  /** An order's amount in its own currency. */
+  readonly money = (minor: number, currency?: string | null) =>
+    formatMoney(minor, currency || 'INR');
   readonly getStatusLabel = orderStatusLabel;
   readonly getStatusTone = orderStatusTone;
   readonly canConfirm = canConfirmOrder;

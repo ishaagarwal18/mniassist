@@ -19,13 +19,18 @@ import { SpaLineFindings, spaFindings, spaMargins } from './spa-line.logic';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
-import { EnquiryDetail, PickerOption, PipelineStore } from '@autoreach/core/services/pipeline.service';
+import {
+  EnquiryDetail,
+  PickerOption,
+  PipelineStore,
+} from '@autoreach/core/services/pipeline.service';
 import { ArIcon } from '@autoreach/ui/icon';
 import { TemplateService } from '@autoreach/core/services/template.service';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
-import { inr } from '@autoreach/core/util/format';
+import { formatMoney, minorUnits } from '@autoreach/core/util/money';
+import { CurrencyStore } from '@autoreach/core/services/currency.store';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
 import { ContactService as ContactApi } from '@autoreach/api/contacts/contact.service';
@@ -126,6 +131,25 @@ export class ArQuotationForm implements OnInit {
   private readonly spaApi = inject(SpaService);
   private readonly store = inject(PipelineStore);
   private readonly api = inject(QuoteEditorApi);
+  protected readonly currencies = inject(CurrencyStore);
+
+  /** The currency picked for a new quotation; empty is the workspace's base. A saved quotation shows its own. */
+  protected readonly currency = signal('');
+  protected readonly quoteCurrency = computed(
+    () => this.currency() || this.currencies.baseCurrency(),
+  );
+  /** Quotes are written in two-decimal currencies for now: the line editor keeps prices to paise and cents. */
+  protected readonly currencyChoices = computed(() =>
+    this.currencies.choices().filter((c) => minorUnits(c) === 2),
+  );
+  protected readonly showCurrency = computed(
+    () => this.currencies.isMulti() || this.quoteCurrency() !== this.currencies.baseCurrency(),
+  );
+  protected readonly priceHeader = computed(() =>
+    this.quoteCurrency() === 'INR'
+      ? 'Price ₹'
+      : 'Price ' + this.currencies.symbol(this.quoteCurrency()),
+  );
   private readonly contactsApi = inject(ContactApi);
   private readonly accountsApi = inject(CustomerAccountService);
   private readonly templateStore = inject(TemplateService);
@@ -386,6 +410,7 @@ export class ArQuotationForm implements OnInit {
   }
 
   private load(quote: QuotationDto): void {
+    this.currency.set(quote.currency ?? '');
     this.quote.set(quote);
     this.listId.set(quote.priceListId ?? '');
     this.quoteRatePct.set(String((quote.taxRateBasisPoints ?? 1800) / 100));
@@ -622,7 +647,7 @@ export class ArQuotationForm implements OnInit {
     if (q?.id) return { quotationId: q.id };
     const h = this.header();
     const contactId = h.mode === 'manual' ? h.contactId : this.enquiryContactId();
-    return { contactId: contactId || null };
+    return { contactId: contactId || null, currency: this.currency() || null };
   }
 
   // ---- Header edits ----------------------------------------------------------
@@ -798,7 +823,20 @@ export class ArQuotationForm implements OnInit {
   // ---- Display helpers -------------------------------------------------------
 
   protected money(paise: number): string {
-    return inr(paise);
+    return formatMoney(paise, this.quoteCurrency());
+  }
+
+  /** New quotations only: a saved one keeps the currency, and the rate, it was made with. */
+  protected setCurrency(code: string): void {
+    if (code === this.currency()) return;
+    this.currency.set(code);
+    this.dirty.set(true);
+    if (this.rows().length > 0) {
+      this.toasts.warning(
+        'Prices already added were not converted. Check each line, or add the parts again.',
+        'Quotation',
+      );
+    }
   }
   protected lineTotal(r: QuoteRow): number {
     return lineTotalPaise(r);
@@ -1030,6 +1068,7 @@ export class ArQuotationForm implements OnInit {
         this.listId(),
         this.taxRate(),
         this.rows(),
+        saved?.id ? null : this.currency() || null,
       );
       if (!saved?.id) {
         saved = await this.api.create(body);

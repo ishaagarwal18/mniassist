@@ -118,6 +118,11 @@ export const platformRoutes: Routes = [
     loadComponent: () => import('./settings/business-profile').then((m) => m.ArBusinessProfile),
   },
   {
+    path: 'settings/currencies',
+    title: 'Currencies · MNI Assist',
+    loadComponent: () => import('./settings/currencies').then((m) => m.ArCurrencies),
+  },
+  {
     path: 'settings/branding',
     title: 'Branding · MNI Assist',
     loadComponent: () => import('./settings/branding').then((m) => m.ArBranding),

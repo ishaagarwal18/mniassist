@@ -9,6 +9,7 @@ import { PipelineStore } from '@autoreach/core/services/pipeline.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ContactService as ContactApi } from '@autoreach/api/contacts/contact.service';
+import { CurrencyService } from '@autoreach/api/business/currency.service';
 import { LeadSource } from '@autoreach/api/pipeline';
 import { ProjectService } from '@autoreach/api/projects/project.service';
 import { ArEnquiryForm } from './enquiry-form';
@@ -40,6 +41,14 @@ describe('ArEnquiryForm (New Enquiry Page)', () => {
     TestBed.configureTestingModule({
       imports: [ArEnquiryForm],
       providers: [
+        {
+          // The workspace's currencies, as a workspace that never changed them has them: rupees only.
+          provide: CurrencyService,
+          useValue: {
+            get: () =>
+              of({ baseCurrency: 'INR', enabled: [], rates: [], catalog: [], missingRates: [] }),
+          },
+        },
         {
           provide: Router,
           useValue: { navigate: routerNavigate },

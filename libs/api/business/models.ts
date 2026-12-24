@@ -29,3 +29,43 @@ export interface UpdateWorkspaceProfileInput {
   phone?: string | null;
   email?: string | null;
 }
+
+export interface CurrencyOptionDto {
+  code: string;
+  name: string;
+  symbol: string;
+  minorUnits: number;
+}
+
+export interface CurrencyRateDto {
+  code: string;
+  rate: number;
+}
+
+export interface WorkspaceCurrenciesDto {
+  baseCurrency: string;
+  enabled: string[];
+  rates: CurrencyRateDto[];
+  ratesUpdatedAtUtc?: string | null;
+  catalog: CurrencyOptionDto[];
+  missingRates: string[];
+}
+
+export interface UpdateWorkspaceCurrenciesInput {
+  baseCurrency: string;
+  enabled: string[];
+  rates: CurrencyRateDto[];
+}
+
+export interface ConvertAmountInput {
+  minorAmount: number;
+  from: string;
+  to: string;
+}
+
+export interface ConvertedAmountDto {
+  from: string;
+  to: string;
+  minorAmount: number;
+  convertedMinorAmount?: number | null;
+}

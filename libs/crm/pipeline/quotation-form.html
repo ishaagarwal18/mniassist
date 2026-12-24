@@ -171,7 +171,9 @@
                             <div class="qf-enq__badges">
                               @if (p.score != null) {
                                 <ar-chip [tone]="enqBandTone(p.band)">
-                                  {{ p.band === 'hot' ? 'Hot' : p.band === 'warm' ? 'Warm' : 'Cold' }}
+                                  {{
+                                    p.band === 'hot' ? 'Hot' : p.band === 'warm' ? 'Warm' : 'Cold'
+                                  }}
                                   · {{ p.score }}
                                 </ar-chip>
                               }
@@ -622,9 +624,7 @@
                       <span class="qf-enq__k">Stage &amp; Close Target</span>
                       <span class="qf-enq__v">{{ d.daysInStage }}d in stage</span>
                       @if (d.expectedCloseDate) {
-                        <span class="qf-enq__sub">
-                          Close: {{ enqWhen(d.expectedCloseDate) }}
-                        </span>
+                        <span class="qf-enq__sub"> Close: {{ enqWhen(d.expectedCloseDate) }} </span>
                       }
                     </div>
                   </div>
@@ -707,6 +707,21 @@
       <ar-card heading="Line items">
         <div class="qf__body">
           <div class="qe__bar">
+            @if (showCurrency()) {
+              <label class="qe__list" for="quote-currency">
+                <span class="ar-field__label">Currency</span>
+                <select
+                  id="quote-currency"
+                  class="ar-field__input"
+                  [disabled]="readOnly() || !isNew()"
+                  (change)="setCurrency($any($event.target).value)"
+                >
+                  @for (c of currencyChoices(); track c) {
+                    <option [value]="c" [selected]="c === quoteCurrency()">{{ c }}</option>
+                  }
+                </select>
+              </label>
+            }
             <label class="qe__list" for="quote-price-list">
               <span class="ar-field__label">Price list</span>
               <select
@@ -915,7 +930,12 @@
                   />
                 </ng-template>
               </e-column>
-              <e-column field="price" headerText="Price ₹" width="110" [textAlign]="'Right'">
+              <e-column
+                field="price"
+                [headerText]="priceHeader()"
+                width="110"
+                [textAlign]="'Right'"
+              >
                 <ng-template #template let-r>
                   <input
                     class="ar-field__input num"
