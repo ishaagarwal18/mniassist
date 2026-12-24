@@ -76,7 +76,8 @@ const columnKey = (stageId: string | undefined, stage: string) => stageId ?? sta
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './enquiries.html',
-  styleUrl: './enquiries.scss',
+  // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./enquiries.scss', './enquiries-2.scss'],
 })
 export class ArEnquiries {
   protected readonly i18n = inject(LanguageService);
@@ -127,9 +128,34 @@ export class ArEnquiries {
     ),
   );
   protected readonly moveError = signal<string | null>(null);
+  private draggedStackCard: EnquiryCard | null = null;
 
   constructor() {
     ensureSyncfusionTheme('kanban');
+  }
+
+  protected stackDragStart(event: DragEvent, card: EnquiryCard): void {
+    this.draggedStackCard = card;
+    event.dataTransfer?.setData('text/plain', card.id);
+    if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
+  }
+
+  protected stackAllowDrop(event: DragEvent): void {
+    if (this.draggedStackCard) event.preventDefault();
+  }
+
+  protected async stackDrop(event: DragEvent, targetColKey: string): Promise<void> {
+    event.preventDefault();
+    const card = this.draggedStackCard;
+    this.draggedStackCard = null;
+    if (!card || targetColKey === columnKey(card.stageId, card.stage)) return;
+    this.moveError.set(null);
+    try {
+      await this.store.moveEnquiryToStage(card.id, targetColKey);
+    } catch (e: unknown) {
+      this.moveError.set(readError(e, 'The enquiry could not be moved.'));
+      this.store.reload();
+    }
   }
 
   protected getInitials(name?: string): string {

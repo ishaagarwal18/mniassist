@@ -122,10 +122,11 @@
   </ar-dialog>
 }
 
-<!-- Executive Pipeline Health Ribbon (4 KPI Cards) -->
-<!-- Hidden when the board could not be loaded: zeros there would read as real figures. -->
-@if (!boardError()) {
-  <section class="board-kpi-strip" aria-label="Pipeline Key Performance Indicators">
+<!-- Executive Pipeline Health Ribbon + Board Container (single scroll region on compact widths) -->
+<div class="enq-body">
+  <!-- Hidden when the board could not be loaded: zeros there would read as real figures. -->
+  @if (!boardError()) {
+    <section class="board-kpi-strip" aria-label="Pipeline Key Performance Indicators">
     <div class="kpi-card kpi-card--blue">
       <div class="kpi-card__icon">
         <ar-icon name="analytics-overview" [size]="20" />
@@ -229,12 +230,17 @@
   >
   </ejs-kanban>
 
-  <!-- Stacked Stage Layout for Tablets & Mobile (<= 1024px) to eliminate horizontal scrolling -->
+  <!-- Responsive Multi-Column Stage Grid (mirrors desktop Kanban cleanly when width narrows) -->
   @if (!loading() && !boardError() && cards().length > 0) {
     <div class="board-stack" aria-label="Pipeline stages">
       @for (col of board(); track col.stageId ?? col.stage) {
-        <section class="stack-stage">
-          <div class="col__head" [class]="'col__head--' + stageTheme(col.stageId ?? col.stage)">
+        @let key = col.stageId ?? col.stage;
+        <section
+          class="stack-stage"
+          (dragover)="stackAllowDrop($event)"
+          (drop)="stackDrop($event, key)"
+        >
+          <div class="col__head" [class]="'col__head--' + stageTheme(key)">
             <div class="col__title-wrap">
               <span class="col__indicator"></span>
               <span class="col__t">{{ col.label }}</span>
@@ -244,14 +250,19 @@
           </div>
 
           @if (col.cards.length === 0) {
-            <div class="stack-stage__empty">No active opportunities</div>
+            <div class="stack-stage__empty">
+              <span>No active opportunities</span>
+              <small>Drag deals here to advance</small>
+            </div>
           } @else {
             <div class="stack-stage__grid">
               @for (c of col.cards; track c.id) {
-                <ng-container
-                  [ngTemplateOutlet]="stageCardBody"
-                  [ngTemplateOutletContext]="{ $implicit: c, colKey: col.stageId ?? col.stage, rawCard: c }"
-                />
+                <div draggable="true" (dragstart)="stackDragStart($event, c)">
+                  <ng-container
+                    [ngTemplateOutlet]="stageCardBody"
+                    [ngTemplateOutletContext]="{ $implicit: c, colKey: key, rawCard: c }"
+                  />
+                </div>
               }
             </div>
           }
@@ -323,6 +334,7 @@
       }
     </article>
   </ng-template>
+</div>
 </div>
 
 @if (selectedId(); as id) {

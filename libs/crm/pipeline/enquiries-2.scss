@@ -1,0 +1,381 @@
+@use 'breakpoints' as bp;
+
+/* ========================================================================= */
+/* 6. Clean Stage Enquiry Card                                               */
+/* ========================================================================= */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--ar-line-300);
+  border-radius: var(--ar-radius-card);
+  box-shadow: var(--ar-shadow-card);
+  padding: 13px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.2s ease;
+  cursor: pointer;
+  outline: none;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--ar-blue-200);
+    box-shadow: 0 8px 22px rgba(16, 27, 48, 0.08);
+    transform: translateY(-2px);
+  }
+
+  &:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 10px rgba(16, 27, 48, 0.05);
+  }
+
+  &--new {
+    border-left-color: var(--violet);
+  }
+
+  &--qualified {
+    border-left-color: var(--primary);
+  }
+
+  &--quoted {
+    border-left-color: var(--teal);
+  }
+
+  &--negotiation {
+    border-left-color: var(--ar-amber-600);
+  }
+
+  &--site-visit {
+    border-left-color: var(--navy);
+  }
+
+  &--won {
+    border-left-color: var(--ar-green-600);
+  }
+
+  &--lost {
+    border-left-color: var(--ar-red-600);
+  }
+
+  &--default {
+    border-left-color: var(--navy);
+  }
+}
+
+.card__ref {
+  font: 500 var(--ar-fs-xs)/1.3 var(--ar-font-sans, system-ui, sans-serif);
+  color: var(--ar-ink-400);
+  letter-spacing: 0.01em;
+}
+
+.card__temp-badge {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: var(--ar-fs-xs);
+  font-weight: 600;
+  line-height: 1.35;
+  max-width: 100%;
+  white-space: normal;
+
+  &--hot {
+    background: var(--ar-red-100);
+    color: var(--ar-red-600);
+  }
+
+  &--warm {
+    background: var(--ar-amber-100);
+    color: var(--ar-amber-600);
+  }
+
+  &--cold {
+    background: var(--ar-bg-100);
+    color: var(--ar-ink-500);
+  }
+}
+
+.card__title {
+  margin: 2px 0 0;
+  font-size: var(--ar-fs-md);
+  font-weight: 700;
+  color: var(--ar-ink-900);
+  line-height: 1.38;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.card__meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.card__meta-line {
+  font-size: var(--ar-fs-sm);
+  color: var(--ar-ink-500);
+  line-height: 1.38;
+  overflow-wrap: break-word;
+}
+
+.card__age--warn {
+  color: var(--ar-amber-600);
+  font-weight: 600;
+}
+
+.card__val {
+  margin-top: 2px;
+  font-size: var(--ar-fs-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ar-ink-900);
+  line-height: 1.25;
+}
+
+.card__advance {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 36px;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--ar-radius-inset);
+  background: var(--ar-blue-100);
+  color: var(--ar-blue-700);
+  font-size: var(--ar-fs-sm);
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    box-shadow 0.15s ease;
+
+  &:hover {
+    background: var(--primary);
+    color: #ffffff;
+    box-shadow: 0 2px 6px rgba(23, 105, 255, 0.22);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  @include bp.touch {
+    min-height: var(--ar-control-h-touch);
+  }
+}
+
+/* ========================================================================= */
+/* 6b. Responsive Multi-Column Stage Grid (mirrors Projects Board)           */
+/* ========================================================================= */
+.board-stack {
+  display: none;
+}
+
+.stack-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  background: color-mix(in srgb, var(--ar-white, #ffffff) 72%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px;
+  box-shadow: 0 1px 3px rgba(16, 27, 48, 0.03);
+}
+
+.stack-stage__grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stack-stage__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 20px 12px;
+  border: 1.5px dashed var(--ar-line-300);
+  border-radius: var(--ar-radius-card);
+  background: var(--ar-bg-50);
+  font-size: var(--ar-fs-sm);
+  font-weight: 500;
+  color: var(--ar-ink-500);
+  text-align: center;
+
+  small {
+    font-size: var(--ar-fs-xs);
+    font-weight: 400;
+    color: #94a3b8;
+  }
+}
+
+@include bp.tablet {
+  .enq-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  ::ng-deep ejs-kanban#enquiry-board {
+    display: none !important;
+  }
+
+  .board-stack {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+}
+
+/* Switch smoothly to 3 -> 2 -> 1 adaptive stage grid as container width shrinks */
+@container enqpage (max-width: 1200px) {
+  .enq-body {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .board-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px 14px 4px;
+  }
+
+  .kpi-card {
+    padding: 10px 14px;
+    gap: 12px;
+    border-radius: 10px;
+  }
+
+  .board {
+    flex: 0 0 auto;
+    overflow: visible;
+    padding: 10px 14px 20px;
+  }
+
+  ::ng-deep ejs-kanban#enquiry-board {
+    display: none !important;
+  }
+
+  .board-stack {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    align-items: start;
+  }
+}
+
+@container enqpage (max-width: 860px) {
+  .board-stack {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container enqpage (max-width: 580px) {
+  .board-kpi-strip {
+    grid-template-columns: 1fr;
+    padding: 10px 12px 4px;
+  }
+
+  .board {
+    padding: 10px 12px 20px;
+  }
+
+  .board-stack {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .enq-scope {
+    margin: 8px 12px 0;
+  }
+}
+
+@include bp.small {
+  .board__top-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .board__pipe-wrap {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .board__pipe-select {
+    min-width: 0;
+    width: 100%;
+    flex: 1;
+  }
+
+  .board-stack {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ========================================================================= */
+/* 7. Dialog Styling                                                         */
+/* ========================================================================= */
+.board__dialog-err {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #dc2626;
+  font-size: var(--ar-fs-sm);
+}
+
+/* ========================================================================= */
+/* 8. Keyframes & Reduced Motion                                             */
+/* ========================================================================= */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kpi-card {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .card {
+    transition: none !important;
+  }
+
+  .board-loading__spinner {
+    animation: none !important;
+  }
+
+  .card__advance ar-icon {
+    transition: none !important;
+  }
+}
