@@ -148,12 +148,38 @@
   min-width: 240px;
   max-width: 420px;
 }
+// Lift the whole picker above the lines grid (its sticky header is z-index 3) while the list is open, but
+// stay under the sticky bars of this page (25 and 30).
+.qe__pick:focus-within {
+  z-index: 20;
+}
+// The lines grid: keep the header one compact row (the house style lets it grow with wrapped text and the
+// grid fills its parent's height, which made the header tall).
+:host ::ng-deep ejs-grid[arGrid='quotation-lines'] {
+  height: auto !important;
+
+  .e-gridheader,
+  .e-headercontent {
+    height: auto !important;
+  }
+  th.e-headercell {
+    height: 34px !important;
+    padding: 4px 8px !important;
+    line-height: 1.2;
+  }
+  th.e-headercell .e-headercelldiv,
+  th.e-headercell .e-headertext {
+    white-space: nowrap !important;
+    line-height: 1.2 !important;
+    height: auto !important;
+  }
+}
 .qe__menu {
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
-  z-index: 2;
+  z-index: 21;
   margin-top: 4px;
   padding: 4px;
   max-height: 280px;
