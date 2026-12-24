@@ -26,6 +26,18 @@
       <ar-banner tone="bad">{{ err }}</ar-banner>
     }
 
+    <!-- Add the account from a visiting card -->
+    <ar-account-card-import
+      [existingNotes]="draft().notes"
+      [disabled]="busy()"
+      (fill)="applyCardFill($event)"
+    />
+    @if (filledFrom(); as source) {
+      <ar-banner tone="teal"
+        >Populated from the {{ source }}. Please check the details before saving.</ar-banner
+      >
+    }
+
     <!-- Visual Hierarchy Placement Card -->
     <div class="acc-hierarchy-card" [class.acc-hierarchy-card--sub]="!hierarchyInfo().isTopLevel">
       <div class="acc-hierarchy-card__icon">

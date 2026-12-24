@@ -1,0 +1,102 @@
+.aci {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--ar-blue-100);
+  border: 1px solid var(--ar-blue-200);
+  border-radius: 12px;
+}
+
+.aci__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.aci__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--ar-blue-100);
+  border: 1px solid var(--ar-blue-200);
+}
+
+.aci__title {
+  margin: 0;
+  font-size: var(--ar-fs-md);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.aci__desc {
+  margin: 2px 0 0;
+  font-size: var(--ar-fs-sm);
+  color: var(--ar-ink-500);
+  line-height: 1.4;
+}
+
+.aci__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.aci__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: var(--ar-white);
+  border: 1px solid var(--ar-line-200);
+  border-radius: 8px;
+  font-size: var(--ar-fs-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.aci__btn:hover {
+  border-color: var(--ar-blue-200);
+}
+
+.aci__btn--busy {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.aci__btn input[type='file'] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.aci__percent {
+  font-variant-numeric: tabular-nums;
+  color: var(--ar-ink-500);
+}
+
+.aci__lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ar-fs-sm);
+  color: var(--ar-ink-500);
+}
+
+.aci__lang select {
+  padding: 8px 10px;
+  border: 1px solid var(--ar-line-200);
+  border-radius: 8px;
+  background: var(--ar-white);
+  color: inherit;
+  font: inherit;
+}

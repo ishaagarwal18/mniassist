@@ -1,3 +1,4 @@
+import { ArAccountCardImport, type AccountCardFill } from './account-card-import';
 import { readError } from '@autoreach/core/util/api-error';
 import {
   ChangeDetectionStrategy,
@@ -31,7 +32,7 @@ import { grantedPolicy } from '@autoreach/core/auth/permission';
 
 @Component({
   selector: 'ar-account-form',
-  imports: [ArTopbar, ArButton, ArCard, ArBanner, ArIcon, ArSelect],
+  imports: [ArTopbar, ArButton, ArCard, ArBanner, ArIcon, ArSelect, ArAccountCardImport],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './account-form.html',
   styleUrl: './account-form.scss',
@@ -51,6 +52,8 @@ export class ArAccountForm {
   protected readonly isEdit = computed(() => !!this.editingId());
   protected readonly draft = signal<AccountDraft>({ ...BLANK_ACCOUNT_DRAFT });
   protected readonly busy = signal(false);
+  /** Where the form was filled from, when a visiting card was read into it. */
+  protected readonly filledFrom = signal<string | null>(null);
   protected readonly error = signal<string | null>(null);
 
   // Master Data collections for dropdowns bound from backend
@@ -296,6 +299,47 @@ export class ArAccountForm {
       state: res.state,
       city: res.city,
     }));
+  }
+
+  /**
+   * A visiting card was read: put the company's details in the form. State and city must be ones the form's lists have (the dropdowns
+   * show nothing else), so one the card has that they lack is left for the person to choose or add, and said so.
+   */
+  protected applyCardFill(fill: AccountCardFill): void {
+    const values = { ...fill.values };
+    const left: string[] = [];
+    const known = (list: readonly string[], value: string) =>
+      list.find((x) => x.trim().toLowerCase() === value.trim().toLowerCase());
+
+    if (values.state) {
+      const state = known(this.states(), values.state);
+      if (state) values.state = state;
+      else {
+        left.push(`the state "${values.state}"`);
+        delete values.state;
+      }
+    }
+
+    if (values.city) {
+      const state = values.state ?? this.draft().state;
+      const city = known(state ? this.masterData.getCitiesForState(state) : [], values.city);
+      if (city) values.city = city;
+      else {
+        left.push(`the city "${values.city}"`);
+        delete values.city;
+      }
+    }
+
+    this.draft.update((d) => ({ ...d, ...values }));
+    this.filledFrom.set(fill.source);
+    this.error.set(null);
+    this.toast.success(`Populated from the ${fill.source}. Check each value before saving.`);
+    if (left.length) {
+      this.toast.info(
+        `Choose ${left.join(' and ')} yourself: ${left.length > 1 ? 'they are' : 'it is'} not in the lists.`,
+        'Visiting card',
+      );
+    }
   }
 
   protected cancel(): void {
