@@ -69,3 +69,25 @@ export interface ConvertedAmountDto {
   minorAmount: number;
   convertedMinorAmount?: number | null;
 }
+
+export interface BillingDocumentSettingsDto {
+  bankAccountName?: string | null;
+  bankName?: string | null;
+  bankBranch?: string | null;
+  bankAddress?: string | null;
+  bankAccountNumber?: string | null;
+  bankIfsc?: string | null;
+  bankSwift?: string | null;
+  bankIban?: string | null;
+  bankUpiId?: string | null;
+  /** The bank details as printed, one "Label: value" line each: what a new document starts with. */
+  bankDetailsText: string;
+  quotationTerms?: string | null;
+  proformaTerms?: string | null;
+  invoiceTerms?: string | null;
+}
+
+export type UpdateBillingDocumentSettingsInput = Omit<
+  BillingDocumentSettingsDto,
+  'bankDetailsText'
+>;

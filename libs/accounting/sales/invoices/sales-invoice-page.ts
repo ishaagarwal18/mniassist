@@ -7,7 +7,11 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 
 import { formatMoney } from '@autoreach/core/util/money';
 import { ArTopbar } from '@autoreach/layout/topbar';
-import { SalesExportFormat, SalesInvoiceStatus } from '@autoreach/api/sales/sales-enums';
+import {
+  SalesExportFormat,
+  SalesInvoiceKind,
+  SalesInvoiceStatus,
+} from '@autoreach/api/sales/sales-enums';
 import { SalesInvoiceDto } from '@autoreach/api/sales/sales-invoice.models';
 import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
 import { ArButton, ArChip, ArIcon } from '@autoreach/ui';
@@ -56,7 +60,7 @@ import { ArSalesExport } from '../sales-export';
   template: `
     <ar-topbar
       help="One tax invoice: GSTIN, lines with CGST and SGST or IGST, totals, e-invoice details and payments."
-      [title]="record() ? 'Tax invoice ' + record()!.invoiceNumber : 'Tax invoice'"
+      [title]="record() ? kindName(record()!) + ' ' + record()!.invoiceNumber : 'Tax invoice'"
       [subtitle]="record()?.customerName ?? ''"
     />
 
@@ -81,10 +85,12 @@ import { ArSalesExport } from '../sales-export';
               <div>
                 <span class="sr-label">Billed to</span>
                 <h2 translate="no">{{ inv.customerName }}</h2>
-                <span class="sr-muted"
-                  >GSTIN
-                  <span class="ar-mono">{{ inv.customerGstin || 'Unregistered' }}</span></span
-                >
+                @if (!inv.isTaxFree) {
+                  <span class="sr-muted"
+                    >GSTIN
+                    <span class="ar-mono">{{ inv.customerGstin || 'Unregistered' }}</span></span
+                  >
+                }
               </div>
               <ar-chip [tone]="tone(inv.status)">{{ label(inv.status) }}</ar-chip>
             </div>
@@ -206,7 +212,12 @@ import { ArSalesExport } from '../sales-export';
                     {{ money(l.taxableAmountInPaise, inv.currency) }}
                   </ng-template>
                 </e-column>
-                <e-column headerText="GST" width="180" [textAlign]="'Right'">
+                <e-column
+                  headerText="GST"
+                  width="180"
+                  [textAlign]="'Right'"
+                  [visible]="!inv.isTaxFree"
+                >
                   <ng-template #template let-l>
                     @if (inv.isInterState) {
                       IGST {{ l.igstRateBasisPoints / 100 }}%:
@@ -233,14 +244,16 @@ import { ArSalesExport } from '../sales-export';
             <dl class="pf__totals">
               <dt>Taxable subtotal</dt>
               <dd>{{ money(inv.subtotalInPaise, inv.currency) }}</dd>
-              @if (inv.isInterState) {
-                <dt>IGST</dt>
-                <dd>{{ money(inv.igstInPaise, inv.currency) }}</dd>
-              } @else {
-                <dt>CGST</dt>
-                <dd>{{ money(inv.cgstInPaise, inv.currency) }}</dd>
-                <dt>SGST</dt>
-                <dd>{{ money(inv.sgstInPaise, inv.currency) }}</dd>
+              @if (!inv.isTaxFree) {
+                @if (inv.isInterState) {
+                  <dt>IGST</dt>
+                  <dd>{{ money(inv.igstInPaise, inv.currency) }}</dd>
+                } @else {
+                  <dt>CGST</dt>
+                  <dd>{{ money(inv.cgstInPaise, inv.currency) }}</dd>
+                  <dt>SGST</dt>
+                  <dd>{{ money(inv.sgstInPaise, inv.currency) }}</dd>
+                }
               }
               <dt class="pf__grand">Invoice total</dt>
               <dd class="pf__grand">{{ money(inv.grandTotalInPaise, inv.currency) }}</dd>
@@ -259,6 +272,21 @@ import { ArSalesExport } from '../sales-export';
                 </dd>
               }
             </dl>
+            @if (inv.kind !== creditNote && inv.kind !== debitNote) {
+              <p class="si-words"><strong>Amount in words:</strong> {{ inv.amountInWords }}</p>
+            }
+            @if (inv.bankDetails) {
+              <div class="si-text">
+                <h3>Bank details</h3>
+                <p>{{ inv.bankDetails }}</p>
+              </div>
+            }
+            @if (inv.termsAndConditions) {
+              <div class="si-text">
+                <h3>Terms and conditions</h3>
+                <p>{{ inv.termsAndConditions }}</p>
+              </div>
+            }
             @if (inv.billingMilestoneId) {
               <p class="si-milestone">
                 Milestone invoice: <b>{{ inv.billingMilestoneName }}</b>
@@ -506,6 +534,24 @@ export class ArSalesInvoicePage extends SalesRecordPage<SalesInvoiceDto> {
   protected readonly modeLabel = paymentModeLabel;
   protected readonly canIssue = canIssueInvoice;
   protected readonly canPay = canPayInvoice;
+  protected readonly creditNote = SalesInvoiceKind.CreditNote;
+  protected readonly debitNote = SalesInvoiceKind.DebitNote;
+
+  /** What the document is called in the heading. */
+  protected kindName(i: SalesInvoiceDto): string {
+    switch (i.kind) {
+      case SalesInvoiceKind.ProformaInvoice:
+        return 'Proforma invoice';
+      case SalesInvoiceKind.CreditNote:
+        return 'Credit note';
+      case SalesInvoiceKind.DebitNote:
+        return 'Debit note';
+      case SalesInvoiceKind.BillOfSupply:
+        return 'Bill of supply';
+      default:
+        return 'Tax invoice';
+    }
+  }
   protected readonly overdue = (inv: SalesInvoiceDto) => isInvoiceOverdue(inv);
 
   protected readonly paying = signal(false);

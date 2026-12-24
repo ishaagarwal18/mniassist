@@ -402,10 +402,16 @@
               <span class="so-summary-label">Subtotal</span>
               <span class="so-summary-val">{{ formatInr(subtotal()) }}</span>
             </div>
-            <div class="so-summary-row">
-              <span class="so-summary-label">Estimated GST (18%)</span>
-              <span class="so-summary-val">{{ formatInr(totalGst()) }}</span>
-            </div>
+            @if (orderCurrency() === 'INR') {
+              <div class="so-summary-row">
+                <span class="so-summary-label">Estimated GST (18%)</span>
+                <span class="so-summary-val">{{ formatInr(totalGst()) }}</span>
+              </div>
+            } @else {
+              <div class="so-summary-row">
+                <span class="so-summary-label">No GST on billing in a foreign currency</span>
+              </div>
+            }
             <div class="so-summary-row so-summary-row--grand">
               <span class="so-summary-label">Grand Total</span>
               <span class="so-summary-val">{{ formatInr(grandTotal()) }}</span>

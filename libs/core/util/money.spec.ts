@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  amountInWords,
   convertMinor,
   currencySymbol,
   formatMoney,
@@ -80,6 +81,47 @@ describe('money', () => {
     });
     it('goes into a base with other decimals', () => {
       expect(toBaseMinor(832_500, 'INR', 0.012, 'USD')).toBe(9_990);
+    });
+  });
+
+  describe('amountInWords', () => {
+    it('writes rupees in the Indian system', () => {
+      expect(amountInWords(0, 'INR')).toBe('Rupees Zero Only');
+      expect(amountInWords(100, 'INR')).toBe('Rupees One Only');
+      expect(amountInWords(125_000, 'INR')).toBe('Rupees One Thousand Two Hundred and Fifty Only');
+      expect(amountInWords(12_500_050, 'INR')).toBe(
+        'Rupees One Lakh Twenty-Five Thousand and Fifty Paise Only',
+      );
+      expect(amountInWords(1_000_000_000, 'INR')).toBe('Rupees One Crore Only');
+      expect(amountInWords(123_456_789_000, 'INR')).toBe(
+        'Rupees One Hundred and Twenty-Three Crore Forty-Five Lakh Sixty-Seven Thousand Eight Hundred and Ninety Only',
+      );
+      expect(amountInWords(100_000_000_000_000, 'INR')).toBe('Rupees One Lakh Crore Only');
+    });
+    it('writes other currencies in thousand, million, billion with their own names', () => {
+      expect(amountInWords(10_000, 'USD')).toBe('US Dollars One Hundred Only');
+      expect(amountInWords(1_234_567, 'USD')).toBe(
+        'US Dollars Twelve Thousand Three Hundred and Forty-Five and Sixty-Seven Cents Only',
+      );
+      expect(amountInWords(100_000_000, 'USD')).toBe('US Dollars One Million Only');
+      expect(amountInWords(250_000_000_000, 'USD')).toBe(
+        'US Dollars Two Billion Five Hundred Million Only',
+      );
+      expect(amountInWords(125_050, 'EUR')).toBe(
+        'Euro One Thousand Two Hundred and Fifty and Fifty Cents Only',
+      );
+      expect(amountInWords(99, 'GBP')).toBe('Pounds Sterling Zero and Ninety-Nine Pence Only');
+    });
+    it('copes with no decimals, three decimals, negatives and unknown codes', () => {
+      expect(amountInWords(125_000, 'JPY')).toBe(
+        'Japanese Yen One Hundred and Twenty-Five Thousand Only',
+      );
+      expect(amountInWords(1_250_500, 'KWD')).toBe(
+        'Kuwaiti Dinars One Thousand Two Hundred and Fifty and Five Hundred Fils Only',
+      );
+      expect(amountInWords(-5_000, 'INR')).toBe('Minus Rupees Fifty Only');
+      expect(amountInWords(10_000, 'xyz')).toBe('XYZ One Hundred Only');
+      expect(amountInWords(Number.NaN, 'USD')).toBe('');
     });
   });
 });

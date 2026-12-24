@@ -8,6 +8,7 @@ import {
 import {
   DeliveryChallanStatus,
   DeliveryChallanType,
+  SalesInvoiceKind,
   SalesInvoiceStatus,
   SalesOrderStatus,
   SalesPaymentMode,
@@ -208,6 +209,8 @@ export const canIssueInvoice = (i: SalesInvoiceDto) => i.status === SalesInvoice
 /** An issued invoice with money still owed can take a payment. */
 export const canPayInvoice = (i: SalesInvoiceDto) =>
   i.balanceDueInPaise > 0 &&
+  // A proforma invoice asks for payment but is not paid against: the payment goes on the tax invoice that follows.
+  i.kind !== SalesInvoiceKind.ProformaInvoice &&
   i.status !== SalesInvoiceStatus.Draft &&
   i.status !== SalesInvoiceStatus.Cancelled;
 

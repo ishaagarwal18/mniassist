@@ -959,7 +959,13 @@
                   />
                 </ng-template>
               </e-column>
-              <e-column field="tax" headerText="GST %" width="90" [textAlign]="'Right'">
+              <e-column
+                field="tax"
+                headerText="GST %"
+                width="90"
+                [textAlign]="'Right'"
+                [visible]="!taxFree()"
+              >
                 <ng-template #template let-r>
                   <input
                     class="ar-field__input num"
@@ -995,33 +1001,39 @@
           </ejs-grid>
 
           <div class="qf__foot">
-            <label class="qe__rate" for="quote-gst">
-              <span class="ar-field__label">GST % for lines without their own rate</span>
-              <input
-                id="quote-gst"
-                class="ar-field__input num"
-                inputmode="decimal"
-                [disabled]="readOnly()"
-                [value]="quoteRatePct()"
-                (input)="setQuoteRate($any($event.target).value)"
-              />
-            </label>
+            @if (taxFree()) {
+              <p class="qe__note">GST is not charged on billing in a foreign currency.</p>
+            } @else {
+              <label class="qe__rate" for="quote-gst">
+                <span class="ar-field__label">GST % for lines without their own rate</span>
+                <input
+                  id="quote-gst"
+                  class="ar-field__input num"
+                  inputmode="decimal"
+                  [disabled]="readOnly()"
+                  [value]="quoteRatePct()"
+                  (input)="setQuoteRate($any($event.target).value)"
+                />
+              </label>
+            }
 
             <dl class="qe__sum">
               <div>
                 <dt>Subtotal</dt>
                 <dd>{{ money(totals().subtotalPaise) }}</dd>
               </div>
-              @for (t of totals().breakdown; track t.rateBasisPoints) {
-                <div>
-                  <dt>GST {{ ratePct(t.rateBasisPoints) }}%</dt>
-                  <dd>{{ money(t.taxPaise) }}</dd>
-                </div>
-              } @empty {
-                <div>
-                  <dt>GST</dt>
-                  <dd>{{ money(0) }}</dd>
-                </div>
+              @if (!taxFree()) {
+                @for (t of totals().breakdown; track t.rateBasisPoints) {
+                  <div>
+                    <dt>GST {{ ratePct(t.rateBasisPoints) }}%</dt>
+                    <dd>{{ money(t.taxPaise) }}</dd>
+                  </div>
+                } @empty {
+                  <div>
+                    <dt>GST</dt>
+                    <dd>{{ money(0) }}</dd>
+                  </div>
+                }
               }
               <div class="qe__sum-total">
                 <dt>Total</dt>
@@ -1029,6 +1041,39 @@
               </div>
             </dl>
           </div>
+
+          <p class="qe__note qe__words"><strong>Amount in words:</strong> {{ wordsOfTotal() }}</p>
+
+          <section class="qe__billing">
+            <label class="ar-field" for="quote-bank">
+              <span class="ar-field__label">Bank details</span>
+              <textarea
+                id="quote-bank"
+                class="ar-field__input"
+                rows="4"
+                maxlength="2000"
+                [disabled]="readOnly()"
+                [value]="bankDetails()"
+                (input)="setBankDetails($any($event.target).value)"
+              ></textarea>
+              <span class="ar-field__hint"
+                >Where the customer pays. Starts from Settings → Bank details and terms; change it
+                for this quotation if you need to.</span
+              >
+            </label>
+            <label class="ar-field" for="quote-terms">
+              <span class="ar-field__label">Terms and conditions</span>
+              <textarea
+                id="quote-terms"
+                class="ar-field__input"
+                rows="5"
+                maxlength="4000"
+                [disabled]="readOnly()"
+                [value]="terms()"
+                (input)="setTerms($any($event.target).value)"
+              ></textarea>
+            </label>
+          </section>
 
           @if (quote() && !readOnly()) {
             <section class="qe__reprice">
@@ -1110,11 +1155,19 @@
       @if (canIssue()) {
         <ar-card heading="Issue to the customer">
           <div class="qf__body">
-            <p class="qe__note">
-              Used by “Save and issue”. Issuing makes the PDF final and starts the follow-up
-              cadence{{ issuedBefore() ? '; issuing again sends a new revision' : '' }}. Total
-              {{ money(totals().totalPaise) }} including GST.
-            </p>
+            @if (taxFree()) {
+              <p class="qe__note">
+                Used by “Save and issue”. Issuing makes the PDF final and starts the follow-up
+                cadence{{ issuedBefore() ? '; issuing again sends a new revision' : '' }}. Total
+                {{ money(totals().totalPaise) }}.
+              </p>
+            } @else {
+              <p class="qe__note">
+                Used by “Save and issue”. Issuing makes the PDF final and starts the follow-up
+                cadence{{ issuedBefore() ? '; issuing again sends a new revision' : '' }}. Total
+                {{ money(totals().totalPaise) }} including GST.
+              </p>
+            }
             <div class="qf__grid">
               <label class="ar-field" for="issue-days">
                 <span class="ar-field__label">Valid for (days)</span>
