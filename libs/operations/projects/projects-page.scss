@@ -2,10 +2,13 @@
 :host {
   display: flex;
   flex-direction: column;
+  width: 100%;
   height: 100%;
   min-height: 0;
   background-color: var(--ar-bg-50);
   overflow: hidden;
+  container-type: inline-size;
+  container-name: pjpage;
 }
 
 // ---------------------------------------------------------------------------
@@ -14,7 +17,9 @@
 .projects-topbar-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 6px;
 }
 
 .view-toggle {
@@ -559,7 +564,7 @@
 
 .kanban-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(210px, 1fr));
+  grid-template-columns: repeat(6, minmax(185px, 1fr));
   gap: 8px;
   flex: 1 1 auto;
   min-height: 0;
@@ -571,5 +576,106 @@
   &.has-filter {
     grid-template-columns: 1fr;
     max-width: 480px;
+  }
+}
+
+/* Adapt cleanly as dashboard width decreases (split-screen, laptop sidebar, tablet, phone). */
+@container pjpage (max-width: 1240px) {
+  .pj-container {
+    padding: 10px 14px 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .search-box {
+    flex: 1 1 100%;
+    min-width: 0;
+  }
+
+  .filters-group {
+    flex: 1 1 auto;
+  }
+
+  .board-container {
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+
+  .kanban-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    height: auto;
+    overflow: visible;
+    padding-bottom: 4px;
+  }
+}
+
+@container pjpage (max-width: 860px) {
+  .kanban-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container pjpage (max-width: 680px) {
+  .pj-container {
+    padding: 10px;
+    gap: 10px;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .filter-select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .toolbar-actions {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+
+  .kanban-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .kanban-grid.has-filter {
+    max-width: none;
+  }
+}
+
+@container pjpage (max-width: 400px) {
+  .filters-group {
+    grid-template-columns: 1fr;
+  }
+}
+
+@include bp.desktop {
+  .pj-container {
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+}
+
+@include bp.small {
+  .topbar-action-btn {
+    height: 30px;
+    padding: 0 9px;
+  }
+
+  .tender-card {
+    flex: 0 0 min(280px, 85vw);
   }
 }

@@ -51,7 +51,7 @@ type View = 'list' | 'board';
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './projects-page.html',
   // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
-  styleUrls: ['./projects-page.scss', './projects-page-2.scss'],
+  styleUrls: ['./projects-page.scss', './projects-page-2.scss', './projects-page-3.scss'],
 })
 export class ArProjectsPage {
   @ViewChild(GridComponent) protected grid?: GridComponent;
@@ -116,7 +116,7 @@ export class ArProjectsPage {
   });
 
   protected readonly activeCount = computed(() => {
-    const activeStages = [ProjectStage.Design, ProjectStage.Specified, ProjectStage.Tender];
+    const activeStages = [ProjectStage.Design, ProjectStage.Specified];
     if (this.view() === 'board') {
       return this.board()
         .filter((c) => activeStages.includes(c.stage))

@@ -709,6 +709,122 @@
           </e-column>
         </e-columns>
       </ejs-grid>
+
+      <!-- Responsive List Cards (shown when viewport/container narrows) -->
+      <div class="pj-cards-view" aria-label="Projects Card List">
+        @if (error()) {
+          <div class="pj-cards-state pj-cards-state--error" role="alert">
+            <ar-icon name="alert" [size]="20" />
+            <p class="pj-cards-state__title">{{ error() }}</p>
+            <button type="button" class="pj-cards-state__btn" (click)="load()">Try again</button>
+          </div>
+        } @else if (items().length === 0) {
+          <div class="pj-cards-state">
+            <ar-icon name="workspaces" [size]="22" />
+            <p class="pj-cards-state__title">No projects match your filter criteria.</p>
+            @if (activeFiltersCount() > 0) {
+              <button type="button" class="pj-cards-state__btn" (click)="clearFilters()">
+                Clear filters
+              </button>
+            }
+          </div>
+        } @else {
+          <div class="pj-cards-grid">
+            @for (p of items(); track p.id) {
+              <article class="pj-list-card pj-list-card--{{ p.stage }}">
+                <div class="pj-list-card__head">
+                  <div class="pj-list-card__id">
+                    <a class="grid-link ar-mono" [routerLink]="['/projects', p.id]">
+                      {{ p.reference }}
+                    </a>
+                    <span class="stage-pill stage-pill--{{ p.stage }}">{{
+                      stageText(p.stage)
+                    }}</span>
+                    @if (p.outcome) {
+                      <span class="outcome-sub">{{ outcomeText(p.outcome) }}</span>
+                    }
+                  </div>
+                  <span class="sector-tag">{{ p.sector || 'General' }}</span>
+                </div>
+
+                <a class="pj-list-card__name" [routerLink]="['/projects', p.id]">
+                  {{ p.name }}
+                </a>
+
+                <div class="pj-list-card__meta">
+                  <div class="pj-list-card__cell">
+                    <span class="pj-list-card__k">Customer</span>
+                    <span class="pj-list-card__v">{{ p.endUserName || 'Direct End-User' }}</span>
+                    @if (p.siteCity) {
+                      <span class="pj-list-card__sub">{{ p.siteCity }}</span>
+                    }
+                  </div>
+                  <div class="pj-list-card__cell">
+                    <span class="pj-list-card__k">Estimated Scope</span>
+                    <span class="pj-list-card__v scope-val-num">{{
+                      rupees(p.ourScopeValueInPaise)
+                    }}</span>
+                  </div>
+                  <div class="pj-list-card__cell">
+                    <span class="pj-list-card__k">Owner</span>
+                    <span class="pj-list-card__v">{{ p.ownerName || 'Unassigned' }}</span>
+                  </div>
+                  <div class="pj-list-card__cell">
+                    <span class="pj-list-card__k">Key Date</span>
+                    <span class="pj-list-card__v">
+                      {{ p.nextKeyDate ? (p.nextKeyDate | date: 'd MMM y') : '—' }}
+                    </span>
+                    @if (p.nextKeyDateWhat) {
+                      <span class="pj-list-card__sub">{{ p.nextKeyDateWhat }}</span>
+                    }
+                  </div>
+                </div>
+
+                @if (p.needsSpecWriter || p.hasBlocker || p.goingCold) {
+                  <div class="pj-list-card__flags">
+                    @if (p.needsSpecWriter) {
+                      <ar-chip tone="warn" class="grid-chip">No spec writer</ar-chip>
+                    }
+                    @if (p.hasBlocker) {
+                      <ar-chip tone="bad" class="grid-chip">Blocker</ar-chip>
+                    }
+                    @if (p.goingCold) {
+                      <ar-chip tone="amber" class="grid-chip">Going cold</ar-chip>
+                    }
+                  </div>
+                }
+
+                <div class="pj-list-card__foot">
+                  <a class="tbl-act-btn" [routerLink]="['/projects', p.id]" title="View workspace">
+                    <ar-icon name="document" [size]="12" />
+                    <span>View</span>
+                  </a>
+                  @if (canUpdate()) {
+                    <a
+                      class="tbl-act-btn"
+                      [routerLink]="['/projects', p.id, 'edit']"
+                      title="Edit project"
+                    >
+                      <ar-icon name="edit" [size]="12" />
+                      <span>Edit</span>
+                    </a>
+                    @if (p.stage !== ProjectStage.Closed) {
+                      <button
+                        type="button"
+                        class="card-act-btn card-act-btn--advance pj-list-card__adv"
+                        (click)="advanceStage(p, $event)"
+                      >
+                        <span>{{ nextStageLabel(p.stage) }}</span>
+                        <ar-icon name="chevron" [size]="11" />
+                      </button>
+                    }
+                  }
+                </div>
+              </article>
+            }
+          </div>
+        }
+      </div>
     </div>
   }
 </div>
