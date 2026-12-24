@@ -61,7 +61,7 @@ export const SETTINGS_TOPICS: Readonly<Record<string, HelpTopic>> = {
         text: 'The application ID your identity provider gave MNI Assist. Register MNI Assist there as a single-page app with the redirect URI shown.',
       },
       {
-        name: 'Authorization endpoint / Metadata URL',
+        name: 'Authorisation endpoint / Metadata URL',
         text: 'Optional. Only needed if your provider does not publish them at the usual address.',
       },
       {

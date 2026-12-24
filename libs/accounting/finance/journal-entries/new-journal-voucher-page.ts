@@ -129,7 +129,7 @@ const BLANK_LINE: VoucherLineVM = {
                 <tr>
                   <th style="width: 32%;">General Ledger Account</th>
                   <th style="width: 26%;">Line Narration</th>
-                  <th style="width: 14%;">Cost Center</th>
+                  <th style="width: 14%;">Cost Centre</th>
                   <th style="width: 13%; text-align: right;">Debit (₹)</th>
                   <th style="width: 13%; text-align: right;">Credit (₹)</th>
                   <th style="width: 2%;"></th>

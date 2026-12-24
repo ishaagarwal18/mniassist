@@ -1168,7 +1168,7 @@ export const FINANCE_PROJECTS_TOPICS: Readonly<Record<string, HelpTopic>> = {
         text: 'The account the line posts to, from the chart of accounts.',
       },
       { name: 'Line Narration', text: 'Optional description of this line.' },
-      { name: 'Cost Center', text: 'Optional cost centre code, e.g. CC-SALES.' },
+      { name: 'Cost Centre', text: 'Optional cost centre code, e.g. CC-SALES.' },
       { name: 'Debit (₹) · Credit (₹)', text: 'Enter the amount on one side of each line.' },
       { name: '+ Add Ledger Line · Remove line', text: 'Adds a line, or removes one.' },
       {
@@ -1198,7 +1198,7 @@ export const FINANCE_PROJECTS_TOPICS: Readonly<Record<string, HelpTopic>> = {
       },
       { name: 'Narration & Audit Note', text: 'The business reason for the entry.' },
       {
-        name: 'General Ledger Account · Line Narration · Cost Center',
+        name: 'General Ledger Account · Line Narration · Cost Centre',
         text: 'For each line: the account, an optional description and an optional cost centre.',
       },
       { name: 'Debit (₹) · Credit (₹)', text: 'Enter the amount on one side of each line.' },

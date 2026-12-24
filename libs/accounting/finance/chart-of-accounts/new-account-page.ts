@@ -119,7 +119,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
                 </option>
                 <option [ngValue]="AccountSubCategory.OperatingExpense">Operating Expense</option>
                 <option [ngValue]="AccountSubCategory.DepreciationAndAmortization">
-                  Depreciation & Amortization
+                  Depreciation & Amortisation
                 </option>
                 <option [ngValue]="AccountSubCategory.TaxExpense">Tax Expense</option>
               </select>
