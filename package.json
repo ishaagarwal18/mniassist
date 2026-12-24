@@ -67,6 +67,7 @@
     "@angular/compiler-cli": "^21.2.0",
     "@axe-core/playwright": "^4.13.0",
     "jsdom": "^30.0.1",
+    "libphonenumber-js": "^1.13.19",
     "playwright": "^1.63.0",
     "prettier": "^3.8.1",
     "typescript": "~5.9.2",

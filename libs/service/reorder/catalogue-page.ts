@@ -1,3 +1,6 @@
+import { ArPhoneField } from '@autoreach/ui/phone-field';
+import { phoneProblem } from '@autoreach/core/util/phone-countries';
+import { toInternationalDigits } from '@autoreach/core/util/phone-digits';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -21,7 +24,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
  */
 @Component({
   selector: 'ar-catalogue-page',
-  imports: [ArState],
+  imports: [ArState, ArPhoneField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="cp">
@@ -168,12 +171,13 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
                   (input)="company.set($any($event.target).value)"
                 />
                 <label for="cp-phone">WhatsApp number</label>
-                <input
-                  id="cp-phone"
-                  inputmode="tel"
-                  autocomplete="tel"
+                <ar-phone-field
+                  inputId="cp-phone"
+                  format="plus"
+                  ariaLabel="WhatsApp number"
+                  [showMessage]="false"
                   [value]="phone()"
-                  (input)="phone.set($any($event.target).value)"
+                  (valueChange)="phone.set($event)"
                 />
                 <label for="cp-email">Email <span class="cp__soft">(optional)</span></label>
                 <input
@@ -588,6 +592,11 @@ export class ArCataloguePage {
   protected async submit(): Promise<void> {
     if (!this.name().trim() || !this.phone().trim()) {
       this.problem.set('Enter your name and WhatsApp number.');
+      return;
+    }
+    const phoneIssue = phoneProblem(toInternationalDigits(this.phone()));
+    if (phoneIssue) {
+      this.problem.set(`WhatsApp number: ${phoneIssue}`);
       return;
     }
     if (this.pincode().trim() && !isPincode(this.pincode())) {

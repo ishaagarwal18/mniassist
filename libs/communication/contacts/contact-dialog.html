@@ -118,25 +118,21 @@
 
         <div class="form-section__fields">
           <!-- WhatsApp Number (Full Width) -->
-          <label class="ar-field ar-field--full">
+          <div class="ar-field ar-field--full">
             <div class="ar-field__label-row">
-              <span class="ar-field__label"
-                >WhatsApp Phone Number <span class="ar-field__req">*</span></span
+              <label class="ar-field__label" for="cd-waId"
+                >WhatsApp Phone Number <span class="ar-field__req">*</span></label
               >
-              <span class="ar-field__hint">Include country code (e.g. 91 for India)</span>
+              <span class="ar-field__hint">Choose the country; the length is checked for it</span>
             </div>
-            <div class="input-with-addon">
-              <span class="input-addon ar-mono">+</span>
-              <input
-                class="ar-field__input input-with-addon__field ar-mono"
-                type="tel"
-                required
-                placeholder="919821012345"
-                [value]="form().waId"
-                (input)="patchText('waId', $any($event.target).value)"
-              />
-            </div>
-          </label>
+            <ar-phone-field
+              inputId="cd-waId"
+              ariaLabel="WhatsApp phone number"
+              [required]="true"
+              [value]="form().waId"
+              (valueChange)="patchText('waId', $event)"
+            />
+          </div>
 
           <!-- Name & Designation (2 Columns) -->
           <div class="field-grid-2">

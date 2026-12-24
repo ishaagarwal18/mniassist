@@ -1,3 +1,4 @@
+import { ArPhoneField } from '@autoreach/ui/phone-field';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -14,7 +15,7 @@ import { ArState } from '@autoreach/ui/state';
  */
 @Component({
   selector: 'ar-ticket-portal',
-  imports: [ArState],
+  imports: [ArState, ArPhoneField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './ticket-portal.html',
   styleUrl: './ticket-portal.scss',

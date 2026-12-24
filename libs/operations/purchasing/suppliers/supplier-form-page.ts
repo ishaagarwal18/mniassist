@@ -1,3 +1,4 @@
+import { ArPhoneField } from '@autoreach/ui/phone-field';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -25,7 +26,7 @@ import {
  */
 @Component({
   selector: 'ar-supplier-form-page',
-  imports: [ArTopbar, ArButton, ArIcon],
+  imports: [ArTopbar, ArButton, ArIcon, ArPhoneField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -160,14 +161,12 @@ import {
               </div>
               <div class="ar-field">
                 <label class="ar-field__label" for="sf-phone">Phone</label>
-                <input
-                  id="sf-phone"
-                  class="ar-field__input"
-                  type="tel"
-                  maxlength="32"
-                  placeholder="+91 98220 12345"
+                <ar-phone-field
+                  inputId="sf-phone"
+                  format="plus"
+                  ariaLabel="Phone"
                   [value]="form().phone"
-                  (input)="patch({ phone: $any($event.target).value })"
+                  (valueChange)="patch({ phone: $event })"
                 />
               </div>
               <div class="ar-field">

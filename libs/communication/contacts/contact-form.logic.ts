@@ -1,6 +1,8 @@
 import { DecisionRole } from '@autoreach/api/contacts';
 import type { CreateUpdateContactDto } from '@autoreach/api/contacts/models';
 import { DECISION_ROLES } from '@autoreach/core/util/decision-roles';
+import { phoneProblem } from '@autoreach/core/util/phone-countries';
+import { toE164Digits } from '@autoreach/core/util/phone-digits';
 
 export interface ContactDraft {
   waId: string;
@@ -34,18 +36,20 @@ export function cleanWhatsAppNumber(raw: string): string {
   return (raw || '').replace(/[^\d]/g, '');
 }
 
+/** A number as imported or scanned, with its country code: a bare 10-digit number is an Indian one. */
+export function withCountryCode(raw: string): string {
+  return toE164Digits(cleanWhatsAppNumber(raw));
+}
+
 export function validateContactDraft(draft: ContactDraft): string | null {
   const wa = cleanWhatsAppNumber(draft.waId);
   // A contact is known by a phone number or by an email address; one of the two is needed.
   if (!wa && !draft.email?.trim()) {
     return 'Enter a phone number or an email address.';
   }
-  if (wa && wa.length < 10) {
-    return 'Enter the WhatsApp number in international format, e.g. 919821012345 (at least 10 digits).';
-  }
-  if (wa.length > 15) {
-    return 'WhatsApp number cannot exceed 15 digits.';
-  }
+  // The number has the length its country allows: the country is the one the code names.
+  const problem = wa ? phoneProblem(wa) : null;
+  if (problem) return problem;
   if (draft.displayName && draft.displayName.trim().length > 128) {
     return 'Name cannot exceed 128 characters.';
   }

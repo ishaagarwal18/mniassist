@@ -39,14 +39,13 @@
         <label class="tp__label" for="tp-phone"
           >Phone <em class="tp__req" aria-label="required">*</em></label
         >
-        <input
-          id="tp-phone"
-          class="tp__input"
-          type="tel"
-          autocomplete="tel"
-          [attr.aria-invalid]="errors()['phone'] ? 'true' : null"
+        <ar-phone-field
+          inputId="tp-phone"
+          format="plus"
+          ariaLabel="Phone"
+          [showMessage]="false"
           [value]="phone()"
-          (input)="phone.set($any($event.target).value); clear('phone')"
+          (valueChange)="phone.set($event); clear('phone')"
         />
         @if (errors()['phone']; as msg) {
           <p class="tp__err">{{ msg }}</p>

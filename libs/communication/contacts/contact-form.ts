@@ -39,13 +39,14 @@ import {
 import { ArBanner } from '@autoreach/ui/banner';
 import { ArButton } from '@autoreach/ui/button';
 import { ArChip } from '@autoreach/ui/chip';
+import { ArPhoneField } from '@autoreach/ui/phone-field';
 import { ArIcon } from '@autoreach/ui/icon';
 import {
   BLANK_CONTACT_DRAFT,
   ContactDraft,
   DECISION_ROLES,
   buildContactPayload,
-  cleanWhatsAppNumber,
+  withCountryCode,
   syncAccountToDraft,
   validateContactDraft,
 } from './contact-form.logic';
@@ -56,7 +57,16 @@ import { parseVCards } from './vcard';
 
 @Component({
   selector: 'ar-contact-form',
-  imports: [ArTopbar, ArButton, ArBanner, ArIcon, ArChip, ArCustomFieldInputs, ArCardReview],
+  imports: [
+    ArTopbar,
+    ArButton,
+    ArBanner,
+    ArIcon,
+    ArChip,
+    ArCustomFieldInputs,
+    ArCardReview,
+    ArPhoneField,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './contact-form.html',
   styleUrl: './contact-form.scss',
@@ -278,7 +288,7 @@ export class ArContactForm implements OnInit {
 
       this.applySmartFill(
         {
-          waId: phones[0] ?? '',
+          waId: withCountryCode(phones[0] ?? ''),
           displayName: card.name ?? '',
           designation: card.designation ?? '',
           companyName: card.company ?? '',
@@ -354,7 +364,7 @@ export class ArContactForm implements OnInit {
   /** The person confirmed the mapping of the scanned card: put it in the form, with any other numbers noted. */
   protected applyCardReview(mapping: CardMapping): void {
     const review = this.cardReview();
-    const chosen = cleanWhatsAppNumber(mapping.waId);
+    const chosen = withCountryCode(mapping.waId);
     const others = (review?.fields.phones ?? []).filter((p) => p !== chosen);
     this.applySmartFill({ ...mapping }, 'visiting card photo (free scan)', others);
     this.cardReview.set(null);
@@ -380,7 +390,7 @@ export class ArContactForm implements OnInit {
     const c = cards[0];
     this.applySmartFill(
       {
-        waId: c.phone,
+        waId: withCountryCode(c.phone),
         displayName: c.name,
         designation: c.designation,
         companyName: c.company,
@@ -405,8 +415,7 @@ export class ArContactForm implements OnInit {
         if (v && k !== 'role') {
           const strVal = String(v).trim();
           if (strVal) {
-            (next as Record<string, unknown>)[k] =
-              k === 'waId' ? cleanWhatsAppNumber(strVal) : strVal;
+            (next as Record<string, unknown>)[k] = k === 'waId' ? withCountryCode(strVal) : strVal;
           }
         }
       }

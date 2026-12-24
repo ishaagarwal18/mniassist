@@ -5,6 +5,7 @@ import {
   ContactDraft,
   buildContactPayload,
   cleanWhatsAppNumber,
+  withCountryCode,
   syncAccountToDraft,
   validateContactDraft,
 } from './contact-form.logic';
@@ -33,14 +34,42 @@ describe('contact-form.logic', () => {
       expect(validateContactDraft(draft)).toBeNull();
     });
 
-    it('fails when WhatsApp number is less than 10 digits', () => {
-      const draft: ContactDraft = { ...BLANK_CONTACT_DRAFT, waId: '98210' };
-      expect(validateContactDraft(draft)).toContain('at least 10 digits');
+    it('fails when the number is shorter than its country allows', () => {
+      // 91 is India, which has 10 digits after the code.
+      const draft: ContactDraft = { ...BLANK_CONTACT_DRAFT, waId: '91982101234' };
+      expect(validateContactDraft(draft)).toBe('A number in India has 10 digits. This one has 9.');
     });
 
-    it('fails when WhatsApp number exceeds 15 digits', () => {
-      const draft: ContactDraft = { ...BLANK_CONTACT_DRAFT, waId: '1234567890123456' };
-      expect(validateContactDraft(draft)).toContain('cannot exceed 15 digits');
+    it('fails when the number is longer than its country allows', () => {
+      const draft: ContactDraft = { ...BLANK_CONTACT_DRAFT, waId: '9198210123456' };
+      expect(validateContactDraft(draft)).toBe('A number in India has 10 digits. This one has 11.');
+    });
+
+    it('checks the length for the country the code names, not just for India', () => {
+      const uae = (waId: string) => validateContactDraft({ ...BLANK_CONTACT_DRAFT, waId });
+      expect(uae('971501234567')).toBeNull(); // 9 digits
+      expect(uae('97150123456')).toBeNull(); // 8 digits
+      expect(uae('97150123456789')).toContain('8 or 9 digits');
+    });
+
+    it('does not take a short number under another country for an Indian one', () => {
+      // 971 + 7 digits is a UAE number a digit short; 1 + 9 digits is a US one: neither is a bare Indian number.
+      expect(validateContactDraft({ ...BLANK_CONTACT_DRAFT, waId: '9715012345' })).toContain(
+        'United Arab Emirates',
+      );
+      expect(validateContactDraft({ ...BLANK_CONTACT_DRAFT, waId: '1415555012' })).toContain(
+        'United States',
+      );
+    });
+
+    it('gives an imported bare 10-digit number the Indian code', () => {
+      expect(withCountryCode('98210 12345')).toBe('919821012345');
+      expect(withCountryCode('+971 50 123 4567')).toBe('971501234567');
+    });
+
+    it('fails when the number is not under any country code', () => {
+      const draft: ContactDraft = { ...BLANK_CONTACT_DRAFT, waId: '0123456789012' };
+      expect(validateContactDraft(draft)).toBe('Choose the country, then enter the number.');
     });
 
     it('fails when email format is invalid', () => {

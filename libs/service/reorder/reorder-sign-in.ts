@@ -1,3 +1,6 @@
+import { ArPhoneField } from '@autoreach/ui/phone-field';
+import { phoneProblem } from '@autoreach/core/util/phone-countries';
+import { toInternationalDigits } from '@autoreach/core/util/phone-digits';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
@@ -19,7 +22,7 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
  */
 @Component({
   selector: 'ar-reorder-sign-in',
-  imports: [ArState, ArPasswordField],
+  imports: [ArState, ArPasswordField, ArPhoneField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="si">
@@ -47,13 +50,13 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
             }
             <form class="si__form" (submit)="$event.preventDefault(); signIn()">
               <label for="si-phone">WhatsApp number</label>
-              <input
-                id="si-phone"
-                inputmode="tel"
-                autocomplete="tel"
-                placeholder="98220 11000"
+              <ar-phone-field
+                inputId="si-phone"
+                format="plus"
+                ariaLabel="WhatsApp number"
+                [showMessage]="false"
                 [value]="phone()"
-                (input)="phone.set($any($event.target).value)"
+                (valueChange)="phone.set($event)"
               />
               <label for="si-password">Password</label>
               <ar-password-field>
@@ -90,12 +93,13 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
               </p>
               <form class="si__form" (submit)="$event.preventDefault(); sendCode()">
                 <label for="si-phone2">WhatsApp number</label>
-                <input
-                  id="si-phone2"
-                  inputmode="tel"
-                  autocomplete="tel"
+                <ar-phone-field
+                  inputId="si-phone2"
+                  format="plus"
+                  ariaLabel="WhatsApp number"
+                  [showMessage]="false"
                   [value]="phone()"
-                  (input)="phone.set($any($event.target).value)"
+                  (valueChange)="phone.set($event)"
                 />
                 @if (problem(); as p) {
                   <p class="si__bad" role="alert">{{ p }}</p>
@@ -315,7 +319,15 @@ export class ArReorderSignIn {
     this.step.set('sign-in');
   }
 
+  /** The number has the length its country allows; says so in the page's own message line. */
+  private phoneIsWrong(): boolean {
+    const issue = phoneProblem(toInternationalDigits(this.phone()));
+    this.problem.set(issue);
+    return issue !== null;
+  }
+
   protected async signIn(): Promise<void> {
+    if (this.phoneIsWrong()) return;
     await this.run(
       () => this.api.signIn(this.code_, this.phone().trim(), this.password()),
       "That number and password don't match. Try again, or get a code to set a new password.",
@@ -323,6 +335,7 @@ export class ArReorderSignIn {
   }
 
   protected async sendCode(): Promise<void> {
+    if (this.phoneIsWrong()) return;
     this.busy.set(true);
     this.problem.set(null);
     try {

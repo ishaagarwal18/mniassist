@@ -1,3 +1,6 @@
+import { ArPhoneField } from '@autoreach/ui/phone-field';
+import { phoneProblem } from '@autoreach/core/util/phone-countries';
+import { toInternationalDigits } from '@autoreach/core/util/phone-digits';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { CommonModule } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
@@ -22,7 +25,7 @@ import { ArContactPicker } from '@autoreach/communication';
 
 @Component({
   selector: 'ar-new-diagnostic-session-page',
-  imports: [CommonModule, FormsModule, ArTopbar, ArButton, ArCard, ArContactPicker],
+  imports: [CommonModule, FormsModule, ArTopbar, ArButton, ArCard, ArContactPicker, ArPhoneField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -61,16 +64,16 @@ import { ArContactPicker } from '@autoreach/communication';
             </div>
 
             <div class="form-group">
-              <label class="form-label"
+              <label class="form-label" for="rm-phone"
                 >Phone (WhatsApp / Call) <span class="required">*</span></label
               >
-              <input
-                type="text"
-                class="ar-field__input"
-                required
-                [(ngModel)]="sessionInput.customerContactPhone"
-                placeholder="+91 98220 54321"
+              <ar-phone-field
+                inputId="rm-phone"
                 name="customerContactPhone"
+                format="plus"
+                ariaLabel="Phone (WhatsApp / Call)"
+                [required]="true"
+                [(value)]="sessionInput.customerContactPhone"
               />
             </div>
 
@@ -301,6 +304,13 @@ export class ArNewDiagnosticSessionPage {
       !this.sessionInput.reportedSymptoms.trim() ||
       this.busy()
     ) {
+      return;
+    }
+
+    // The phone has the length its country allows.
+    const phoneIssue = phoneProblem(toInternationalDigits(this.sessionInput.customerContactPhone));
+    if (phoneIssue) {
+      this.error.set(`Phone: ${phoneIssue}`);
       return;
     }
 

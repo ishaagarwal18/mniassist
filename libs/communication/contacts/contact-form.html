@@ -158,22 +158,16 @@
               <label for="contact-waId" class="form-label">
                 WhatsApp phone number (or an email address below)
               </label>
-              <div class="input-with-icon">
-                <span class="input-icon-prefix"><ar-icon name="phone" [size]="16" /></span>
-                <input
-                  id="contact-waId"
-                  name="waId"
-                  type="tel"
-                  autocomplete="tel"
-                  class="form-control form-control--with-prefix"
-                  placeholder="e.g. 919821012345"
-                  [value]="draft().waId"
-                  (input)="patch('waId', $any($event.target).value)"
-                />
-              </div>
+              <ar-phone-field
+                inputId="contact-waId"
+                name="waId"
+                ariaLabel="WhatsApp phone number"
+                [value]="draft().waId"
+                (valueChange)="patch('waId', $event)"
+              />
               <span class="form-hint">
-                Country code + phone number without spaces or plus sign (e.g.
-                <code>919821012345</code> for India).
+                Choose the country, then type the number. Its length is checked for that country (10
+                digits in India).
               </span>
             </div>
 
