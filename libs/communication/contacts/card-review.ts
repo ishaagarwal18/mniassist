@@ -16,7 +16,13 @@ export type CardTarget =
 /** What the person confirmed, keyed by the contact field it goes into. */
 export type CardMapping = Record<CardTarget, string>;
 
-const TARGETS: readonly { key: CardTarget; label: string }[] = [
+/** One field a card's value can go into, as shown in the review. */
+export interface CardTargetDef {
+  key: string;
+  label: string;
+}
+
+const TARGETS: readonly CardTargetDef[] = [
   { key: 'waId', label: 'WhatsApp number' },
   { key: 'displayName', label: 'Name' },
   { key: 'designation', label: 'Designation' },
@@ -59,8 +65,13 @@ export function cardChoices(fields: CardFields, lines: readonly string[]): strin
     <section class="cr" aria-labelledby="cr-title">
       <h2 id="cr-title" class="cr__title">Review what was read from the card</h2>
       <p class="cr__hint">
-        Check each value, correct it, or pick the right line from the card text. Nothing is added to
-        the contact until you choose Add to contact.
+        @if (subject() === 'account') {
+          Check each value, correct it, or pick the right line from the card text. Nothing is put in
+          the account form until you choose Use these details.
+        } @else {
+          Check each value, correct it, or pick the right line from the card text. Nothing is added
+          to the contact until you choose Add to contact.
+        }
       </p>
 
       @if (hardToRead()) {
@@ -85,7 +96,7 @@ export function cardChoices(fields: CardFields, lines: readonly string[]): strin
         </div>
 
         <div class="cr__map">
-          @for (t of targets; track t.key) {
+          @for (t of targets(); track t.key) {
             <div class="cr__row">
               <label class="cr__label" [for]="'cr-' + t.key">{{ t.label }}</label>
               <input
@@ -126,9 +137,13 @@ export function cardChoices(fields: CardFields, lines: readonly string[]): strin
           variant="primary"
           icon="check"
           class="cr__apply"
-          (click)="apply.emit(mapping())"
+          (click)="confirm()"
         >
-          Add to contact
+          @if (subject() === 'account') {
+            Use these details
+          } @else {
+            Add to contact
+          }
         </button>
       </div>
     </section>
@@ -140,19 +155,31 @@ export class ArCardReview {
   readonly lines = input.required<readonly string[]>();
   /** The engine was unsure of most of the photo: say so, and what makes a better one. */
   readonly hardToRead = input(false);
+  /** What the card is being read into. The contact form is the default; an account takes its own fields (see account-card.ts). */
+  readonly subject = input<'contact' | 'account'>('contact');
+  /** The fields to review, when not the contact's. */
+  readonly targets = input<readonly CardTargetDef[]>(TARGETS);
+  /** What each field starts with, when not the contact's guess from the card. */
+  readonly initial = input<Record<string, string> | null>(null);
 
   readonly apply = output<CardMapping>();
   readonly discard = output<void>();
 
-  protected readonly targets = TARGETS;
   protected readonly choices = computed(() => cardChoices(this.fields(), this.lines()));
-  protected readonly mapping = linkedSignal<CardMapping>(() => initialMapping(this.fields()));
+  protected readonly mapping = linkedSignal<Record<string, string>>(
+    () => this.initial() ?? initialMapping(this.fields()),
+  );
 
-  protected set(key: CardTarget, value: string): void {
+  /** The values as confirmed: for the contact form, keyed by contact field; for an account, by account field. */
+  protected confirm(): void {
+    this.apply.emit(this.mapping() as CardMapping);
+  }
+
+  protected set(key: string, value: string): void {
     this.mapping.update((m) => ({ ...m, [key]: value }));
   }
 
-  protected pick(key: CardTarget, event: Event): void {
+  protected pick(key: string, event: Event): void {
     const select = event.target as HTMLSelectElement;
     if (select.value) this.set(key, select.value);
     select.value = '';
