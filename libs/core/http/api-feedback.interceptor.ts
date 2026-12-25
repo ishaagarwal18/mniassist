@@ -21,6 +21,9 @@ export const ROLE_CHANGED_CODE = 'AutoReach:RoleChanged';
 /** Set on a request to keep it out of the toasts entirely (success and failure). */
 export const QUIET_REQUEST = new HttpContextToken<boolean>(() => false);
 
+/** Set on a request when the caller displays its own tailored success toast, while still keeping error handling. */
+export const QUIET_SUCCESS = new HttpContextToken<boolean>(() => false);
+
 /**
  * App-wide feedback for API calls: a toast when something is created, changed
  * or deleted, and a toast with the server's own message when a call fails. Rules
@@ -49,7 +52,7 @@ export class ApiFeedbackInterceptor implements HttpInterceptor {
     return next.handle(req).pipe(
       tap({
         next: (event) => {
-          if (event instanceof HttpResponse) {
+          if (event instanceof HttpResponse && !req.context.get(QUIET_SUCCESS)) {
             const ok = successFor(req.method, req.urlWithParams);
             if (ok) this.toasts.success(ok.content, ok.title);
           }

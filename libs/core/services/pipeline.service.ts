@@ -1,5 +1,7 @@
 import type { AmcImportResultDto } from '@autoreach/api/pipeline/models';
 import type { PrintTemplate } from '@autoreach/api/business/models';
+import { Rest, RestService } from '@abp/ng.core';
+import { HttpContext } from '@angular/common/http';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { rxResource } from '@angular/core/rxjs-interop';
 import { firstValueFrom, map } from 'rxjs';
@@ -28,6 +30,8 @@ import {
 import { ContactLookup } from './contact-lookup.service';
 import { PipelineDirectory } from './pipeline-directory.store';
 import { settled } from '../util/resource';
+import { ToastService } from '../ui/toast.service';
+import { QUIET_SUCCESS } from '../http/api-feedback.interceptor';
 
 export type { PickerOption } from './contact-lookup.service';
 import type { PickerOption } from './contact-lookup.service';
@@ -337,6 +341,8 @@ export class PipelineStore {
   private readonly assetApi = inject(InstalledAssetService);
   private readonly contactLookup = inject(ContactLookup);
   private readonly pipelineApi = inject(SalesPipelineService);
+  private readonly rest = inject(RestService);
+  private readonly toasts = inject(ToastService);
 
   private readonly tick = signal(0);
   readonly includeRetired = signal(false);
@@ -431,8 +437,44 @@ export class PipelineStore {
   }
 
   async moveEnquiryToStage(id: string, stageId: string, note?: string): Promise<void> {
-    await firstValueFrom(this.enquiryApi.move(id, { stageId, note: note?.trim() || undefined }));
-    this.reload();
+    let ref = '';
+    let fromLabel = '';
+    for (const col of this.board()) {
+      const card = col.cards.find((c) => c.id === id);
+      if (card) {
+        ref = card.reference;
+        fromLabel = col.label;
+        break;
+      }
+    }
+    const toLabel =
+      this.currentPipeline()?.stages?.find((s) => s.id === stageId)?.name ??
+      this.board().find((c) => c.stageId === stageId)?.label ??
+      '';
+
+    await firstValueFrom(
+      this.rest.request<{ stageId: string; note?: string }, unknown>(
+        {
+          method: 'POST',
+          headers: { Accept: 'application/json' },
+          url: `/api/auto-reach/enquiry/${id}/move`,
+          body: { stageId, note: note?.trim() || undefined },
+          context: new HttpContext().set(QUIET_SUCCESS, true),
+        } as Rest.Request<{ stageId: string; note?: string }>,
+        { apiName: 'AutoReach' },
+      ),
+    );
+
+    const subject = ref || 'Enquiry';
+    const message =
+      fromLabel && toLabel
+        ? `${subject} moved from ${fromLabel} to ${toLabel}.`
+        : toLabel
+          ? `${subject} moved to ${toLabel}.`
+          : `${subject} moved.`;
+    this.toasts.success(message, 'Enquiry');
+
+    this.boardResource.reload();
     this.reloadPipelines();
   }
 

@@ -1,5 +1,6 @@
-import { PermissionService } from '@abp/ng.core';
+import { PermissionService, Rest, RestService } from '@abp/ng.core';
 import { DatePipe } from '@angular/common';
+import { HttpContext } from '@angular/common/http';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,6 +14,7 @@ import { GridComponent, GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
 
 import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { QUIET_SUCCESS } from '@autoreach/core/http/api-feedback.interceptor';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
@@ -57,6 +59,7 @@ export class ArProjectsPage {
   @ViewChild(GridComponent) protected grid?: GridComponent;
 
   private readonly api = inject(ProjectService);
+  private readonly rest = inject(RestService);
   private readonly toasts = inject(ToastService);
   private readonly router = inject(Router);
   private readonly permissions = inject(PermissionService);
@@ -249,6 +252,7 @@ export class ArProjectsPage {
       void this.router.navigate(['/projects', item.id], { queryParams: { move: stage } });
       return;
     }
+    const fromStage = item.stage;
     const before = this.board();
     this.board.set(
       before.map((c) => ({
@@ -260,9 +264,7 @@ export class ArProjectsPage {
       })),
     );
     try {
-      await firstValueFrom(this.api.moveStage(item.id, { stage }));
-      this.toasts.success(`${item.name} moved to ${STAGE_TEXT[stage]}.`);
-      await this.load();
+      await this.persistStageMove(item, fromStage, stage);
     } catch (e) {
       this.board.set(before);
       this.toasts.error(readApiError(e, 'The project could not be moved.'));
@@ -287,13 +289,46 @@ export class ArProjectsPage {
       void this.router.navigate(['/projects', item.id], { queryParams: { move: next } });
       return;
     }
+    const fromStage = item.stage;
+    const before = this.board();
+    this.board.set(
+      before.map((c) => ({
+        ...c,
+        items:
+          c.stage === next
+            ? [{ ...item, stage: next, daysInStage: 0 }, ...c.items]
+            : c.items.filter((i) => i.id !== item.id),
+      })),
+    );
     try {
-      await firstValueFrom(this.api.moveStage(item.id, { stage: next }));
-      this.toasts.success(`${item.name} moved to ${STAGE_TEXT[next]}.`);
-      await this.load();
+      await this.persistStageMove(item, fromStage, next);
     } catch (e) {
+      this.board.set(before);
       this.toasts.error(readApiError(e, 'Could not advance project stage.'));
     }
+  }
+
+  private async persistStageMove(
+    item: ProjectListItemDto,
+    fromStage: ProjectStage,
+    toStage: ProjectStage,
+  ): Promise<void> {
+    await firstValueFrom(
+      this.rest.request<{ stage: ProjectStage }, unknown>(
+        {
+          method: 'POST',
+          url: `/api/auto-reach/project/${item.id}/move-stage`,
+          body: { stage: toStage },
+          context: new HttpContext().set(QUIET_SUCCESS, true),
+        } as Rest.Request<{ stage: ProjectStage }>,
+        { apiName: 'AutoReach' },
+      ),
+    );
+    this.toasts.success(
+      `${item.reference} moved from ${STAGE_TEXT[fromStage]} to ${STAGE_TEXT[toStage]}.`,
+      'Project',
+    );
+    await this.load();
   }
 
   private async loadSuggestions(): Promise<void> {
