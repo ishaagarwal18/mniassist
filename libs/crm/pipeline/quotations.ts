@@ -20,6 +20,7 @@ import {
   QState,
   Quotation,
   ScoreBand,
+  bandOf,
 } from '@autoreach/core/services/pipeline.service';
 import { ContactService } from '@autoreach/core/services/contact.service';
 import { readApiError } from '@autoreach/core/util/api-error';
@@ -31,6 +32,8 @@ import { ArIcon } from '@autoreach/ui/icon';
 import { ArGrid } from '@autoreach/ui/grid';
 import { GridComponent, GridModule } from '@syncfusion/ej2-angular-grids';
 import {
+  DealScoreBand,
+  EnquiryService,
   QuotationSignatureService,
   QuotationSignatureSummaryDto,
   SignatureRequestStatus,
@@ -89,6 +92,7 @@ export class ArQuotations {
   private readonly dialogs = inject(ConfirmService);
   private readonly store = inject(PipelineStore);
   private readonly currencies = inject(CurrencyStore);
+  private readonly enquiryApi = inject(EnquiryService);
   private readonly signatures = inject(QuotationSignatureService);
   private readonly contactService = inject(ContactService);
   private readonly router = inject(Router);
@@ -126,8 +130,8 @@ export class ArQuotations {
   protected readonly dateRangePreset = signal<string>('all');
 
   // ---- Enquiry & Contact Mapping ---------------------------------------
-  private readonly enquiryMap = computed(() => {
-    const map = new Map<
+  private readonly resolvedEnquiriesMap = signal(
+    new Map<
       string,
       {
         id: string;
@@ -142,7 +146,12 @@ export class ArQuotations {
         band?: ScoreBand;
         stageLabel: string;
       }
-    >();
+    >(),
+  );
+  private allEnquiriesLoaded = false;
+
+  private readonly enquiryMap = computed(() => {
+    const map = new Map(this.resolvedEnquiriesMap());
     for (const col of this.store.board()) {
       for (const card of col.cards) {
         map.set(card.id, {
@@ -387,9 +396,76 @@ export class ArQuotations {
       if (!this.signingAvailable || ids.length === 0) return;
       untracked(() => void this.loadSignatureStatuses(ids));
     });
+    effect(() => {
+      const quotes = this.quotes();
+      const openIds = new Set(
+        this.store.board().flatMap((c) => c.cards.map((card) => card.id)),
+      );
+      const missingIds = quotes
+        .map((q) => q.enquiryId)
+        .filter((id): id is string => !!id && !openIds.has(id));
+      if (missingIds.length === 0) return;
+      untracked(() => void this.resolveMissingEnquiries(missingIds));
+    });
     this.destroyRef.onDestroy(() => {
       if (this.hideEnquiryTimer) clearTimeout(this.hideEnquiryTimer);
     });
+  }
+
+  private async resolveMissingEnquiries(missingIds: string[]): Promise<void> {
+    if (!this.allEnquiriesLoaded) {
+      this.allEnquiriesLoaded = true;
+      try {
+        const res = await firstValueFrom(this.enquiryApi.getList({ maxResultCount: 500 }));
+        const next = new Map(this.resolvedEnquiriesMap());
+        for (const e of res.items ?? []) {
+          if (!e.id) continue;
+          const score = e.score ?? undefined;
+          const band: ScoreBand | undefined =
+            score == null
+              ? undefined
+              : e.scoreBand === DealScoreBand.Hot
+                ? 'hot'
+                : e.scoreBand === DealScoreBand.Warm
+                  ? 'warm'
+                  : e.scoreBand === DealScoreBand.Cold
+                    ? 'cold'
+                    : bandOf(score);
+          next.set(e.id, {
+            id: e.id,
+            reference: e.reference ?? '',
+            title: e.title ?? '(untitled)',
+            contact: e.contactDisplayName ?? '',
+            company: e.contactCompanyName ?? undefined,
+            owner: e.ownerUserName ?? undefined,
+            valueInPaise: e.estimatedValueInPaise ?? undefined,
+            daysInStage: e.daysInStage ?? 0,
+            score,
+            band,
+            stageLabel: e.stageName ?? '',
+          });
+        }
+        this.resolvedEnquiriesMap.set(next);
+      } catch {
+        // Individual fallback below will still resolve missing rows if possible.
+      }
+    }
+
+    const currentMap = this.resolvedEnquiriesMap();
+    const stillMissing = [...new Set(missingIds)].filter(
+      (id) => !currentMap.has(id) && !this.enquiryDetailCache()[id],
+    );
+    for (const id of stillMissing) {
+      this.enquiryDetailCache.update((prev) => ({ ...prev, [id]: 'loading' }));
+      void this.store
+        .loadEnquiry(id)
+        .then((detail) => {
+          this.enquiryDetailCache.update((prev) => ({ ...prev, [id]: detail }));
+        })
+        .catch(() => {
+          this.enquiryDetailCache.update((prev) => ({ ...prev, [id]: 'error' }));
+        });
+    }
   }
 
   protected showEnquiryPreview(enquiryId: string | undefined, event: Event): void {
