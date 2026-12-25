@@ -7,6 +7,8 @@ import type {
   CreateSalesOrderDto,
   GetSalesOrdersInput,
   SalesOrderDto,
+  SendSalesOrderInput,
+  SendSalesOrderResultDto,
   UpdateSalesOrderDto,
 } from './sales-order.models';
 
@@ -122,6 +124,17 @@ export class SalesOrderService {
         headers: { Accept: 'application/octet-stream' },
         url: `/api/auto-reach/sales-order/${id}/download`,
         params: template == null ? { format } : { format, template },
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  /** Sends the order's PDF to its customer on WhatsApp and/or by email; the result says what each channel did. */
+  send = (id: string, input: SendSalesOrderInput, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, SendSalesOrderResultDto>(
+      {
+        method: 'POST',
+        url: `/api/auto-reach/sales-order/${id}/send`,
+        body: input,
       },
       { apiName: this.apiName, ...config },
     );

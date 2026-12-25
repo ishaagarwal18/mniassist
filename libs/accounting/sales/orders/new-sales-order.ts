@@ -15,6 +15,7 @@ import { PickerOption } from '@autoreach/core/services/pipeline.service';
 import { CurrencyStore } from '@autoreach/core/services/currency.store';
 import { formatMoney, minorUnits } from '@autoreach/core/util/money';
 import { ToastService } from '@autoreach/core/ui/toast.service';
+import { describeOrderSend, rememberedLook } from '@autoreach/core/util/pdf-look';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import type { ProductDto } from '@autoreach/api/library/product.service';
 import { CreateSalesOrderDto, SalesOrderDto } from '@autoreach/api/sales/sales-order.models';
@@ -89,6 +90,8 @@ export class ArNewSalesOrder {
   protected readonly shippingAddress = signal('');
   protected readonly notes = signal('');
   protected readonly internalNotes = signal('');
+  /** A new order is sent to its customer (WhatsApp and email) as soon as it is created, unless this is unticked. */
+  protected readonly sendToCustomer = signal(true);
   protected readonly shipIndex = signal(-1);
   protected readonly lines = signal<OrderLine[]>([blankLine()]);
 
@@ -325,6 +328,7 @@ export class ArNewSalesOrder {
     this.orderService.create(input).subscribe({
       next: (created) => {
         this.creating.set(false);
+        if (this.sendToCustomer() && created.id) this.sendCreated(created.id);
         this.closed.emit(created);
       },
       error: (e: unknown) => {
@@ -332,5 +336,32 @@ export class ArNewSalesOrder {
         this.error.set(errorMessage(e, 'The sales order could not be created.'));
       },
     });
+  }
+
+  /** Sends the new order's PDF to its customer; the result is told in a toast and never holds up the new order. */
+  private sendCreated(id: string): void {
+    this.orderService
+      .send(
+        id,
+        { sendOnWhatsApp: true, sendByEmail: true, template: rememberedLook() },
+        { skipHandleError: true },
+      )
+      .subscribe({
+        next: (r) => {
+          const d = describeOrderSend(r);
+          if (d.ok) this.toasts.success(d.text, 'Sales order sent');
+          else
+            this.toasts.warning(
+              (d.text || 'Nothing was sent.') + ' Use Send to customer on the order to try again.',
+              'Sales order',
+            );
+        },
+        error: (e: unknown) =>
+          this.toasts.warning(
+            errorMessage(e, 'The order was created but could not be sent.') +
+              ' Use Send to customer on the order to try again.',
+            'Sales order',
+          ),
+      });
   }
 }

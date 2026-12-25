@@ -1261,6 +1261,7 @@
     "POST /api/auto-reach/sales-order/{}/cancel",
     "POST /api/auto-reach/sales-order/{}/confirm",
     "POST /api/auto-reach/sales-order/{}/download",
+    "POST /api/auto-reach/sales-order/{}/send",
     "POST /api/auto-reach/sales-pipeline",
     "POST /api/auto-reach/sales-pipeline/reorder-stages/{}",
     "POST /api/auto-reach/sales-pipeline/stage/{}",

@@ -5,6 +5,7 @@ import { ToastService } from '@autoreach/core/ui/toast.service';
 import { SalesExportFormat } from '@autoreach/api/sales/sales-enums';
 import { PrintTemplate } from '@autoreach/api/business/models';
 import { ArButton } from '@autoreach/ui';
+import { rememberLook, rememberedLook } from '@autoreach/core/util/pdf-look';
 import { blobErrorMessage, exportExtension, safeFileName } from './sales-export.logic';
 
 /**
@@ -20,7 +21,7 @@ import { blobErrorMessage, exportExtension, safeFileName } from './sales-export.
       <select
         class="ar-field__input se__look"
         aria-label="PDF look"
-        title="The look of the PDF: your default, or another for this download"
+        title="The look of the PDF. What you pick stays the default for orders, quotations and invoices until you change it"
         (change)="setLook($any($event.target).value)"
       >
         <option value="" [selected]="look() === null">Default look</option>
@@ -85,10 +86,13 @@ export class ArSalesExport {
     { value: PrintTemplate.Compact, label: 'Compact' },
   ];
   /** The look picked for this download; null is the workspace's own choice. */
-  protected readonly look = signal<PrintTemplate | null>(null);
+  protected readonly look = signal<PrintTemplate | null>(rememberedLook());
 
+  /** A look picked stays the default for orders, quotations and invoices until it is changed. */
   protected setLook(value: string): void {
-    this.look.set(value === '' ? null : (Number(value) as PrintTemplate));
+    const look = value === '' ? null : (Number(value) as PrintTemplate);
+    this.look.set(look);
+    rememberLook(look);
   }
   protected readonly busy = signal<SalesExportFormat | null>(null);
 

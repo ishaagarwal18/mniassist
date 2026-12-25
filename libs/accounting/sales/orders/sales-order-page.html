@@ -432,6 +432,16 @@
             hint="This sales order"
             [templates]="true"
           />
+          <button
+            ar-button
+            variant="ghost"
+            type="button"
+            icon="send"
+            title="Send this order's PDF to the customer on WhatsApp and by email"
+            (click)="sending.set(true)"
+          >
+            Send to customer
+          </button>
         </div>
       </div>
 
@@ -521,5 +531,13 @@
         }
       </div>
     </footer>
+  }
+  @if (sending() && record(); as o) {
+    <ar-send-order-dialog
+      [orderId]="o.id!"
+      [orderNumber]="o.orderNumber"
+      [customerName]="o.customerName"
+      (closed)="sending.set(false)"
+    />
   }
 </div>

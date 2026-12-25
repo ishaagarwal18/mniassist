@@ -266,6 +266,18 @@
                 >Confidential notes visible only to your internal team</span
               >
             </label>
+            @if (!editing()) {
+              <label class="so-send">
+                <input
+                  type="checkbox"
+                  [checked]="sendToCustomer()"
+                  (change)="sendToCustomer.set($any($event.target).checked)"
+                />
+                <span
+                  >Send the order PDF to the customer on WhatsApp and by email once created</span
+                >
+              </label>
+            }
           </div>
         </div>
       </div>
