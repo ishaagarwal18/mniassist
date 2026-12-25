@@ -572,3 +572,11 @@
     }
   }
 }
+
+.so-send {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin-top: 12px;
+  font-size: var(--ar-fs-sm);
+}

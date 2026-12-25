@@ -1,4 +1,5 @@
 import { PagedAndSortedResultRequestDto, FullAuditedEntityDto, EntityDto } from '@abp/ng.core';
+import type { PrintTemplate } from '@autoreach/api/business/models';
 import { SalesOrderStatus } from './sales-enums';
 
 export interface SalesOrderLineDto extends EntityDto<string> {
@@ -113,4 +114,19 @@ export interface GetSalesOrdersInput extends PagedAndSortedResultRequestDto {
   status?: SalesOrderStatus;
   customerId?: string;
   customerAccountId?: string;
+}
+
+export interface SendSalesOrderInput {
+  sendOnWhatsApp: boolean;
+  sendByEmail: boolean;
+  extraEmails?: string[];
+  /** The PDF look; omitted is the workspace's choice. */
+  template?: PrintTemplate | null;
+}
+
+export interface SendSalesOrderResultDto {
+  sentOnWhatsApp: boolean;
+  whatsAppNote?: string | null;
+  sentByEmail: boolean;
+  emailNote?: string | null;
 }

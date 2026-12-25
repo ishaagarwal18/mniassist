@@ -4,6 +4,7 @@ import { firstValueFrom } from 'rxjs';
 
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
+import { describeOrderSend, rememberedLook } from '@autoreach/core/util/pdf-look';
 import { SpaLineCheckDto, SpaService } from '@autoreach/api/oem/oem-pricing.service';
 import { SalesOrderService } from '@autoreach/api/sales/sales-order.service';
 import { ArButton, ArChip } from '@autoreach/ui';
@@ -116,6 +117,32 @@ export class ArQuotationActions {
   protected readonly busy = signal<string | null>(null);
   protected readonly spa = signal<SpaLineCheckDto[] | null>(null);
 
+  /** The new order goes to the customer straight away (WhatsApp and email); what happened is told, and a failure never undoes the order. */
+  private async sendCreated(id: string): Promise<void> {
+    try {
+      const r = await firstValueFrom(
+        this.orders.send(
+          id,
+          { sendOnWhatsApp: true, sendByEmail: true, template: rememberedLook() },
+          { skipHandleError: true },
+        ),
+      );
+      const d = describeOrderSend(r);
+      if (d.ok) this.toasts.success(d.text, 'Sales order sent');
+      else
+        this.toasts.warning(
+          (d.text || 'Nothing was sent.') + ' Use Send to customer on the order to try again.',
+          'Sales order',
+        );
+    } catch (e: unknown) {
+      this.toasts.warning(
+        readApiError(e, 'The order was created but could not be sent.') +
+          ' Use Send to customer on the order to try again.',
+        'Sales order',
+      );
+    }
+  }
+
   protected async createOrder(): Promise<void> {
     this.busy.set('order');
     try {
@@ -132,6 +159,7 @@ export class ArQuotationActions {
         ),
       );
       this.toasts.success('Sales order created.', 'Quotation');
+      if (order.id) void this.sendCreated(order.id);
       if (order.id) void this.router.navigate(['/sales/orders', order.id]);
     } catch (e: unknown) {
       this.toasts.error(readApiError(e, 'The sales order could not be created.'), 'Quotation');

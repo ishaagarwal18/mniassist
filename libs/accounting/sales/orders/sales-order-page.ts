@@ -8,6 +8,7 @@ import {
   HostListener,
   computed,
   inject,
+  signal,
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { NavigationStart, RouterLink } from '@angular/router';
@@ -29,6 +30,7 @@ import { ArBillingPlanPanel } from '../../project-billing/billing-plan-panel';
 import { ArGuaranteesPanel } from '../../project-billing/guarantees-panel';
 import { ChainState, orderChain } from '../sales-chain.logic';
 import { ArSalesExport } from '../sales-export';
+import { ArSendOrderDialog } from './send-order-dialog';
 import { SalesRecordPage } from '../sales-record-page';
 import {
   canCancelOrder,
@@ -65,6 +67,7 @@ const STATE_TEXT: Record<ChainState, string> = {
     ArButton,
     ArIcon,
     ArSalesExport,
+    ArSendOrderDialog,
     ArGrid,
     GridModule,
     ArBillingPlanPanel,
@@ -91,6 +94,7 @@ export class ArSalesOrderPage extends SalesRecordPage<SalesOrderDto> {
   private readonly permissions = inject(PermissionService);
   private readonly destroyRef = inject(DestroyRef);
 
+  protected readonly sending = signal(false);
   protected readonly list = '/sales/orders';
   protected readonly noun = 'This sales order';
 
