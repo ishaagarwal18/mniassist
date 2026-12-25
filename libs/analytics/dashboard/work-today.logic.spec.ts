@@ -1,4 +1,4 @@
-import { WorkFacts, overdueInvoices, workItems } from './work-today.logic';
+import { WorkFacts, importantConversations, overdueInvoices, workItems } from './work-today.logic';
 
 const none: WorkFacts = {
   tasksOverdue: null,
@@ -40,5 +40,37 @@ describe('Home work items', () => {
       now,
     );
     expect(r).toEqual({ count: 1, paise: 5000 });
+  });
+});
+
+describe('Important conversations on Home', () => {
+  const c = (priority: number, extra: object = {}) => ({
+    priority,
+    state: 0,
+    status: 0,
+    unreadCount: 1,
+    contactDisplayName: 'P' + priority,
+    ...extra,
+  });
+
+  it('counts only open High and Urgent ones, most urgent first', () => {
+    const r = importantConversations([c(1), c(2), c(3), c(3, { state: 2 }), c(2, { status: 2 })]);
+    expect(r.count).toBe(2);
+    expect(r.urgent).toBe(1);
+    expect(r.unread).toBe(2);
+    expect(r.names).toEqual(['P3', 'P2']);
+  });
+
+  it('becomes a red row for urgent and an amber one for high, opening the inbox', () => {
+    const urgent = workItems({ ...none, importantChats: importantConversations([c(3)]) }, inr)[0];
+    expect(urgent.tone).toBe('bad');
+    expect(urgent.route).toBe('/inbox');
+    expect(urgent.title).toBe('1 important conversation needs you');
+    const high = workItems({ ...none, importantChats: importantConversations([c(2)]) }, inr)[0];
+    expect(high.tone).toBe('amber');
+  });
+
+  it('shows nothing when none are marked', () => {
+    expect(workItems({ ...none, importantChats: importantConversations([c(1)]) }, inr)).toEqual([]);
   });
 });

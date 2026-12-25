@@ -9,7 +9,8 @@ import { CrmTaskService } from '@autoreach/api/activities/activity.service';
 import { InventoryService } from '@autoreach/api/inventory/inventory.service';
 import { SalesInvoiceStatus } from '@autoreach/api/sales/sales-enums';
 import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
-import { overdueInvoices, workItems } from './work-today.logic';
+import { importantConversations, overdueInvoices, workItems } from './work-today.logic';
+import { InboxService } from '@autoreach/api/messaging/inbox.service';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { RouterLink } from '@angular/router';
 import { CustomDashboardService, DashboardRenderDto } from '@autoreach/api/analytics';
@@ -62,6 +63,7 @@ export class ArDashboard {
   private readonly tasksApi = inject(CrmTaskService);
   private readonly invoicesApi = inject(SalesInvoiceService);
   private readonly stockApi = inject(InventoryService);
+  private readonly inboxApi = inject(InboxService);
 
   /** Whether this person may open a page: the sidebar's own check (role, plan, feature). */
   private may(route: string): boolean {
@@ -116,6 +118,19 @@ export class ArDashboard {
     defaultValue: null,
   });
 
+  /** Open conversations marked High or Urgent in the Inbox: the newest 100 are looked at. */
+  private readonly importantChats = rxResource({
+    params: () => ({ ok: this.may('/inbox') }),
+    stream: ({ params }) =>
+      !params.ok
+        ? of(null)
+        : this.inboxApi.getConversations({ state: 0, maxResultCount: 100, skipCount: 0 }).pipe(
+            map((page) => importantConversations(page.items ?? [])),
+            catchError(() => of(null)),
+          ),
+    defaultValue: null,
+  });
+
   /** Business work first (overdue before due), then the messaging items, most urgent first. */
   protected readonly todo = computed(() => {
     const tasks = this.taskFacts.value();
@@ -128,6 +143,7 @@ export class ArDashboard {
         overdueInPaise: inv?.paise ?? 0,
         draftInvoices: inv?.drafts ?? null,
         lowStock: this.stockFacts.value(),
+        importantChats: this.importantChats.value(),
       },
       inr,
     );

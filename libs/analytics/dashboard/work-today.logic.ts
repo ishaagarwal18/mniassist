@@ -8,6 +8,16 @@ export interface WorkFacts {
   readonly overdueInPaise: number;
   readonly draftInvoices: number | null;
   readonly lowStock: number | null;
+  /** Open conversations someone marked High or Urgent in the Inbox. Null/absent = not loaded or not allowed. */
+  readonly importantChats?: ImportantChats | null;
+}
+
+export interface ImportantChats {
+  readonly count: number;
+  readonly urgent: number;
+  readonly unread: number;
+  /** Who they are, most urgent and most recent first (at most three). */
+  readonly names: readonly string[];
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -18,6 +28,17 @@ const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one :
  */
 export function workItems(f: WorkFacts, inr: (paise: number) => string): ActionItem[] {
   const items: ActionItem[] = [];
+  const chats = f.importantChats;
+  if (chats?.count) {
+    const who = chats.names.join(', ') + (chats.count > chats.names.length ? ' and more' : '');
+    items.push({
+      icon: 'inbox',
+      tone: chats.urgent ? 'bad' : 'amber',
+      title: `${plural(chats.count, 'important conversation needs', 'important conversations need')} you`,
+      meta: `${who}${chats.unread ? ` · ${chats.unread} unread` : ''}`,
+      route: '/inbox',
+    });
+  }
   if (f.tasksOverdue) {
     items.push({
       icon: 'check',
@@ -80,4 +101,38 @@ export function overdueInvoices(
     }
   }
   return { count, paise };
+}
+
+/** The conversations marked High or Urgent that are still open (not closed, not resolved), for Home. */
+export function importantConversations(
+  conversations: readonly {
+    state?: number | null;
+    status?: number | null;
+    priority?: number | null;
+    unreadCount?: number | null;
+    contactDisplayName?: string | null;
+    contactCompanyName?: string | null;
+    contactWaId?: string | null;
+    lastInboundAtUtc?: string | null;
+  }[],
+): ImportantChats {
+  const CLOSED = 2;
+  const RESOLVED = 2;
+  const HIGH = 2;
+  const URGENT = 3;
+  const hot = conversations
+    .filter((c) => (c.priority ?? 0) >= HIGH && c.state !== CLOSED && c.status !== RESOLVED)
+    .sort(
+      (a, b) =>
+        (b.priority ?? 0) - (a.priority ?? 0) ||
+        (Date.parse(b.lastInboundAtUtc ?? '') || 0) - (Date.parse(a.lastInboundAtUtc ?? '') || 0),
+    );
+  return {
+    count: hot.length,
+    urgent: hot.filter((c) => c.priority === URGENT).length,
+    unread: hot.reduce((n, c) => n + (c.unreadCount ?? 0), 0),
+    names: hot
+      .slice(0, 3)
+      .map((c) => c.contactDisplayName || c.contactCompanyName || c.contactWaId || 'Someone'),
+  };
 }
