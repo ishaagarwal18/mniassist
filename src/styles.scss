@@ -1305,3 +1305,109 @@ label:has(> :is(input, select, textarea):required):not(:has([class*='req']))
     outline-offset: 2px;
   }
 }
+
+/* Syncfusion toast stack: keep pinned inside viewport on every route (even before grid CSS loads)
+   and override Syncfusion's inline `left` calculation so toasts never clip off the right edge. */
+#ar-toasts,
+.e-toast-container,
+.e-toast-container.e-toast-top-right {
+  position: fixed !important;
+  top: calc(var(--ar-topbar-height, 56px) + 12px) !important;
+  right: calc(var(--ar-rail-width, 60px) + 16px) !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: min(360px, calc(100vw - var(--ar-rail-width, 60px) - 28px)) !important;
+  max-width: calc(100vw - 24px) !important;
+  z-index: 2147483000 !important;
+  pointer-events: none;
+}
+
+#ar-toasts .e-toast,
+.e-toast-container .e-toast {
+  pointer-events: auto;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  overflow-wrap: anywhere;
+  border: 1px solid var(--ar-line-200);
+  border-left-width: 4px;
+  border-radius: var(--ar-radius-card);
+  background: var(--ar-white);
+  box-shadow: var(--ar-shadow-pop);
+  font-family: var(--ar-font-sans);
+
+  .e-toast-title {
+    font: 600 var(--ar-fs-sm) var(--ar-font-sans);
+    color: var(--ar-ink-900);
+  }
+
+  .e-toast-content {
+    font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
+    color: var(--ar-ink-600, var(--ar-ink-500));
+  }
+
+  .e-toast-close-icon {
+    color: var(--ar-ink-400);
+  }
+
+  &.ar-toast--success {
+    border-left-color: var(--ar-green-500);
+
+    .e-toast-icon {
+      color: var(--ar-green-500);
+      background-color: transparent;
+    }
+
+    .e-toast-progress {
+      background-color: var(--ar-green-500);
+    }
+  }
+
+  &.ar-toast--error {
+    border-left-color: var(--ar-red-500);
+
+    .e-toast-icon {
+      color: var(--ar-red-500);
+    }
+
+    .e-toast-progress {
+      background-color: var(--ar-red-500);
+    }
+  }
+
+  &.ar-toast--warning {
+    border-left-color: var(--ar-amber-500);
+
+    .e-toast-icon {
+      color: var(--ar-amber-500);
+    }
+
+    .e-toast-progress {
+      background-color: var(--ar-amber-500);
+    }
+  }
+
+  &.ar-toast--info {
+    border-left-color: var(--ar-blue-500);
+
+    .e-toast-icon {
+      color: var(--ar-blue-500);
+    }
+
+    .e-toast-progress {
+      background-color: var(--ar-blue-500);
+    }
+  }
+}
+
+@include bp.small {
+  #ar-toasts,
+  .e-toast-container,
+  .e-toast-container.e-toast-top-right {
+    right: 12px !important;
+    left: 12px !important;
+    width: auto !important;
+    max-width: calc(100vw - 24px) !important;
+  }
+}

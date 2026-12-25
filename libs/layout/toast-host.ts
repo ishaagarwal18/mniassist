@@ -43,8 +43,7 @@ const escape = (s: string) =>
   styles: `
     :host {
       position: fixed;
-      top: calc(var(--ar-topbar-height, 56px) + 12px);
-      right: calc(var(--ar-rail-width, 60px) + 16px);
+      inset: 0;
       width: 0;
       height: 0;
       z-index: 2147483000;
@@ -56,7 +55,7 @@ const escape = (s: string) =>
       #toast
       id="ar-toasts"
       cssClass="ar-toast"
-      width="min(360px, calc(100vw - 92px))"
+      width="100%"
       [position]="{ X: 'Right', Y: 'Top' }"
       [newestOnTop]="true"
       [showCloseButton]="true"
