@@ -18,6 +18,8 @@ import {
 
 import { RouterLink } from '@angular/router';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { ActivityDirectory } from '@autoreach/core/services/activity-directory';
+import { readApiError } from '@autoreach/core/util/api-error';
 import { EnquiryStage, LeadSource, LostReasonCategory } from '@autoreach/api/pipeline';
 import { EnquiryDetail, PipelineStore } from '@autoreach/core/services/pipeline.service';
 import { inrCompact } from '@autoreach/core/util/format';
@@ -371,7 +373,23 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
               </div>
               <div class="summary-card__body">
                 <span class="summary-card__k">OWNER</span>
-                <span class="summary-card__v">{{ d.owner ?? 'Unassigned' }}</span>
+                @if (canUpdate()) {
+                  <select
+                    class="summary-card__select"
+                    aria-label="Assign this enquiry to"
+                    [disabled]="busy()"
+                    (change)="assignOwner(d, $any($event.target).value)"
+                  >
+                    <option value="" [selected]="!d.ownerUserId" disabled>Unassigned</option>
+                    @for (u of directory.users(); track u.userId) {
+                      <option [value]="u.userId" [selected]="u.userId === d.ownerUserId">
+                        {{ u.name }}{{ u.userId === directory.meId ? ' (me)' : '' }}
+                      </option>
+                    }
+                  </select>
+                } @else {
+                  <span class="summary-card__v">{{ d.owner ?? 'Unassigned' }}</span>
+                }
               </div>
             </div>
           </div>
@@ -1626,6 +1644,17 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         text-overflow: ellipsis;
       }
 
+      .summary-card__select {
+        max-width: 100%;
+        padding: 2px 4px;
+        border: 1px solid var(--ar-line-300);
+        border-radius: 6px;
+        background: #ffffff;
+        font-size: var(--ar-fs-sm);
+        font-weight: 700;
+        color: var(--navy);
+      }
+
       .summary-card__v {
         font-size: var(--ar-fs-sm);
         font-weight: 700;
@@ -2526,6 +2555,7 @@ export class ArEnquiryDrawer {
   private readonly toasts = inject(ToastService);
   private readonly dialogs = inject(ConfirmService);
   private readonly store = inject(PipelineStore);
+  protected readonly directory = inject(ActivityDirectory);
 
   readonly enquiryId = input.required<string>();
   readonly close = output<void>();
@@ -2635,6 +2665,7 @@ export class ArEnquiryDrawer {
   }
 
   constructor() {
+    void this.directory.load();
     effect(() => {
       const id = this.enquiryId();
       this.detail.set(null);
@@ -2760,6 +2791,22 @@ export class ArEnquiryDrawer {
     } finally {
       this.busy.set(false);
       this.losing.set(false);
+    }
+  }
+
+  /** Gives the enquiry to another person; the card and the board update. */
+  protected async assignOwner(d: EnquiryDetail, userId: string): Promise<void> {
+    if (!userId || userId === d.ownerUserId) return;
+    this.busy.set(true);
+    try {
+      await this.store.assignEnquiry(d.id, userId);
+      this.detail.set(await this.store.loadEnquiry(d.id));
+      this.changed.emit();
+      this.toasts.success('The enquiry was assigned.', 'Enquiry');
+    } catch (e: unknown) {
+      this.toasts.error(readApiError(e, 'The enquiry could not be assigned.'), 'Enquiry');
+    } finally {
+      this.busy.set(false);
     }
   }
 

@@ -44,9 +44,6 @@
                       <span class="sod-step__num">{{ idx + 1 }}</span>
                     }
                   </span>
-                  @if (!last) {
-                    <div class="sod-step__line" aria-hidden="true"></div>
-                  }
                 </div>
 
                 <div class="sod-step__content">
@@ -64,6 +61,10 @@
                     <span class="sod-step__state-text">{{ stateText(s.state) }}</span>
                   </span>
                 </div>
+
+                @if (!last) {
+                  <div class="sod-step__line" aria-hidden="true"></div>
+                }
               </li>
             }
           </ol>
