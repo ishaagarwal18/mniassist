@@ -151,11 +151,12 @@
 .sod-step {
   display: flex;
   align-items: flex-start;
-  flex: 1;
-  min-width: 150px;
+  flex: 1 1 auto;
+  min-width: 0;
   position: relative;
 
   &__node {
+    flex: 0 0 auto;
     display: flex;
     align-items: center;
     position: relative;
@@ -184,17 +185,17 @@
     background: #2165f5;
   }
 
+  // The connector to the next step runs in the space after this step's text, never through it.
   &__line {
-    position: absolute;
-    left: 26px;
-    top: 50%;
-    width: calc(100% - 26px + 12px + 120px);
+    flex: 1 1 24px;
+    min-width: 24px;
     height: 2px;
+    margin: 12px 14px 0;
     background: var(--ar-line-200);
-    z-index: 1;
   }
 
   &__content {
+    flex: 0 0 auto;
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -282,7 +283,6 @@
 
   &--last {
     flex: 0 0 auto;
-    min-width: 120px;
   }
 }
 
