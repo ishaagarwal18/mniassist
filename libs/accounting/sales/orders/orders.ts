@@ -58,7 +58,8 @@ import { salesOrdersEmptyText } from './orders-empty';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './orders.html',
-  styleUrl: './orders.scss',
+  // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./orders.scss', './orders-2.scss'],
 })
 export class ArSalesOrders {
   @ViewChild('grid') protected grid?: GridComponent;
