@@ -532,149 +532,95 @@
 }
 
 /* ========================================================================= */
-/* 5. Syncfusion Kanban Overrides & Drop Zone                                */
+/* 5. Pure CSS Grid Stage Columns & Soft Empty Boxes                         */
 /* ========================================================================= */
-::ng-deep ejs-kanban#enquiry-board {
-  height: 100% !important;
-  display: block;
-  width: 100% !important;
-  min-width: 0 !important;
+.enq-kanban-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--enq-cols, 5), minmax(185px, 1fr));
+  gap: 12px;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
 }
 
-::ng-deep .e-kanban {
-  background: transparent !important;
-  border: none !important;
-  width: 100% !important;
-  min-width: 0 !important;
+.stage-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
 
-  .e-kanban-table {
-    border-spacing: 10px 0 !important;
-    table-layout: fixed !important;
-    width: 100% !important;
-    min-width: 0 !important;
+  &__body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    background: color-mix(in srgb, var(--ar-white, #ffffff) 65%, transparent);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px 8px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    box-shadow: 0 1px 3px rgba(16, 27, 48, 0.02);
+    transition:
+      background-color 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
   }
 
-  .e-kanban-header {
-    border-bottom: none !important;
-    background: transparent !important;
-    overflow: visible !important;
-
-    .e-header-cells {
-      background: transparent !important;
-      border: none !important;
-      padding: 0 0 10px !important;
-      height: auto !important;
-      box-sizing: border-box !important;
-      vertical-align: top !important;
-    }
+  &--dropping .stage-col__body {
+    background: var(--ar-blue-100);
+    border: 2px dashed var(--primary);
+    padding: 9px 7px;
   }
 
-  .e-kanban-content {
-    background: transparent !important;
-
-    .e-content-cells {
-      background: color-mix(in srgb, var(--ar-white, #ffffff) 65%, transparent) !important;
-      border: 1px solid var(--border) !important;
-      border-radius: 14px !important;
-      padding: 10px 8px !important;
-      box-sizing: border-box !important;
-      vertical-align: top !important;
-      box-shadow: 0 1px 3px rgba(16, 27, 48, 0.02);
-      transition:
-        background 0.2s ease,
-        border-color 0.2s ease;
-
-      &.e-dropping {
-        background: var(--ar-blue-100) !important;
-        border: 2px dashed var(--primary) !important;
-      }
-    }
-  }
-
-  /* Dragging clone & indicator */
-  .e-target-dragged,
-  .e-card.e-cloned-card {
-    opacity: 0.95;
-    transform: rotate(2deg) scale(1.02);
-    box-shadow: 0 16px 36px rgba(16, 27, 48, 0.18) !important;
-  }
-
-  .e-drop-zone {
-    border: 2px dashed var(--primary) !important;
-    background: rgba(37, 99, 235, 0.06) !important;
-    border-radius: 12px !important;
-    margin: 8px 0 !important;
-    min-height: 80px;
-  }
-
-  /* Empty column card placeholder */
-  .e-empty-card {
+  &__empty {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 8px;
-    padding: 24px 10px !important;
+    gap: 6px;
+    padding: 24px 10px;
     text-align: center;
-    color: var(--ar-ink-500, #64748b) !important;
-    font-size: var(--ar-fs-sm) !important;
+    color: var(--ar-ink-500, #64748b);
+    font-size: var(--ar-fs-sm);
     font-weight: 500;
     letter-spacing: 0.01em;
-    border: 1.5px dashed var(--ar-line-300) !important;
-    border-radius: 12px !important;
-    background: color-mix(in srgb, var(--ar-white, #ffffff) 45%, transparent) !important;
-    margin: 6px 2px !important;
-    transition: all 0.2s ease;
+    border: 1.5px dashed var(--ar-line-300);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--ar-white, #ffffff) 45%, transparent);
+    margin: 4px 2px;
+    pointer-events: none;
+    transition:
+      border-color 0.2s ease,
+      background-color 0.2s ease,
+      color 0.2s ease;
 
-    &::before {
-      content: '';
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      background: var(--ar-bg-100);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-4l-3 4H9l-3-4H2'/%3E%3Cpath d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: 16px;
-      opacity: 0.85;
-      transition:
-        transform 0.2s ease,
-        opacity 0.2s ease,
-        background-color 0.2s ease;
-    }
-
-    &::after {
-      content: 'Drag deals here to advance';
-      display: block;
+    small {
       font-size: var(--ar-fs-xs);
       color: #94a3b8;
       font-weight: 400;
-      margin-top: -2px;
     }
 
-    &:hover {
-      border-color: var(--ar-blue-200) !important;
-      background: rgba(239, 246, 255, 0.5) !important;
-      color: #1e40af !important;
-
-      &::before {
-        opacity: 1;
-        background-color: var(--ar-blue-100);
-        transform: scale(1.08);
-      }
-
-      &::after {
-        color: #60a5fa;
-      }
+    .empty-inbox {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--ar-bg-100)
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 12h-4l-3 4H9l-3-4H2'/%3E%3Cpath d='M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z'/%3E%3C/svg%3E")
+        no-repeat center / 16px;
+      opacity: 0.85;
     }
   }
 
-  /* Override inner e-card wrappers */
-  .e-card {
-    background: transparent !important;
-    border: none !important;
-    box-shadow: none !important;
-    margin: 0 0 12px !important;
-    padding: 0 !important;
+  &--dropping .stage-col__empty {
+    border-color: var(--ar-blue-200);
+    background: rgba(255, 255, 255, 0.72);
+    color: #1e40af;
   }
 }

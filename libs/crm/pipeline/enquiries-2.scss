@@ -17,9 +17,16 @@
   transition:
     transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.2s ease;
-  cursor: pointer;
+    border-color 0.2s ease,
+    opacity 0.15s ease;
+  cursor: grab;
   outline: none;
+
+  &--dragging {
+    opacity: 0.45;
+    transform: scale(0.98);
+    cursor: grabbing;
+  }
 
   &:hover,
   &:focus-visible {
@@ -180,65 +187,31 @@
 /* ========================================================================= */
 /* 6b. Responsive Multi-Column Stage Grid (mirrors Projects Board)           */
 /* ========================================================================= */
-.board-stack {
-  display: none;
-}
-
-.stack-stage {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-  background: color-mix(in srgb, var(--ar-white, #ffffff) 72%, transparent);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 10px;
-  box-shadow: 0 1px 3px rgba(16, 27, 48, 0.03);
-}
-
-.stack-stage__grid {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.stack-stage__empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 3px;
-  padding: 20px 12px;
-  border: 1.5px dashed var(--ar-line-300);
-  border-radius: var(--ar-radius-card);
-  background: var(--ar-bg-50);
-  font-size: var(--ar-fs-sm);
-  font-weight: 500;
-  color: var(--ar-ink-500);
-  text-align: center;
-
-  small {
-    font-size: var(--ar-fs-xs);
-    font-weight: 400;
-    color: #94a3b8;
-  }
-}
-
 @include bp.tablet {
   .enq-body {
     overflow-y: auto;
     overflow-x: hidden;
   }
 
-  ::ng-deep ejs-kanban#enquiry-board {
-    display: none !important;
+  .board {
+    flex: 0 0 auto;
+    overflow: visible;
   }
 
-  .board-stack {
-    display: grid;
+  .enq-kanban-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-    align-items: start;
+    height: auto;
+    overflow: visible;
+  }
+
+  .stage-col {
+    height: auto;
+  }
+
+  .stage-col__body {
+    flex: 0 1 auto;
+    max-height: 460px;
   }
 }
 
@@ -267,20 +240,29 @@
     padding: 10px 14px 20px;
   }
 
-  ::ng-deep ejs-kanban#enquiry-board {
-    display: none !important;
-  }
-
-  .board-stack {
-    display: grid;
+  .enq-kanban-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 12px;
-    align-items: start;
+    height: auto;
+    overflow: visible;
+  }
+
+  .stage-col {
+    height: auto;
+  }
+
+  .stage-col__body {
+    flex: 0 1 auto;
+    max-height: 460px;
+  }
+
+  .stage-col__empty {
+    padding: 16px 10px;
   }
 }
 
 @container enqpage (max-width: 860px) {
-  .board-stack {
+  .enq-kanban-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -295,7 +277,7 @@
     padding: 10px 12px 20px;
   }
 
-  .board-stack {
+  .enq-kanban-grid {
     grid-template-columns: 1fr;
     gap: 10px;
   }
@@ -322,7 +304,7 @@
     flex: 1;
   }
 
-  .board-stack {
+  .enq-kanban-grid {
     grid-template-columns: 1fr;
   }
 }

@@ -178,7 +178,7 @@
 }
 
 <div class="board">
-  @if (loading()) {
+  @if (loading() && displayBoard().length === 0) {
     <div class="board-loading" role="status">
       <span class="board-loading__spinner" aria-hidden="true"></span>
       <span>Loading sales pipeline…</span>
@@ -214,126 +214,97 @@
         </a>
       }
     </div>
-  }
-
-  <ejs-kanban
-    id="enquiry-board"
-    keyField="column"
-    height="100%"
-    [dataSource]="cards()"
-    [columns]="columns()"
-    [cardSettings]="{ headerField: 'id', template: cardTemplate, selectionType: 'None' }"
-    [allowDragAndDrop]="true"
-    (dragStop)="onDrop($event)"
-    (cardClick)="selectedId.set($event.data['id'])"
-    (dialogOpen)="$event.cancel = true"
-  >
-  </ejs-kanban>
-
-  <!-- Responsive Multi-Column Stage Grid (mirrors desktop Kanban cleanly when width narrows) -->
-  @if (!loading() && !boardError() && cards().length > 0) {
-    <div class="board-stack" aria-label="Pipeline stages">
-      @for (col of board(); track col.stageId ?? col.stage) {
-        @let key = col.stageId ?? col.stage;
+  } @else if (!boardError() && displayBoard().length > 0) {
+    <!-- Pure CSS Grid Stage Board (Projects-style smooth drag-and-drop & adaptive grid) -->
+    <div
+      class="enq-kanban-grid"
+      [style.--enq-cols]="displayBoard().length"
+      aria-label="Pipeline stages"
+    >
+      @for (col of displayBoard(); track colKey(col)) {
+        @let key = colKey(col);
         <section
-          class="stack-stage"
-          (dragover)="stackAllowDrop($event)"
-          (drop)="stackDrop($event, key)"
+          class="stage-col"
+          [class.stage-col--dropping]="dragOverCol() === key"
+          [attr.aria-label]="col.label"
+          (dragover)="allowDrop($event, key)"
+          (dragleave)="dragLeaveCol($event, key)"
+          (drop)="dropOnCol($event, key)"
         >
-          <div class="col__head" [class]="'col__head--' + stageTheme(key)">
+          <header class="col__head" [class]="'col__head--' + stageTheme(key)">
             <div class="col__title-wrap">
               <span class="col__indicator"></span>
               <span class="col__t">{{ col.label }}</span>
               <span class="col__count">{{ col.count }}</span>
             </div>
             <span class="col__meta font-mono">{{ value(col.valueInPaise) }}</span>
-          </div>
+          </header>
 
-          @if (col.cards.length === 0) {
-            <div class="stack-stage__empty">
-              <span>No active opportunities</span>
-              <small>Drag deals here to advance</small>
-            </div>
-          } @else {
-            <div class="stack-stage__grid">
-              @for (c of col.cards; track c.id) {
-                <div draggable="true" (dragstart)="stackDragStart($event, c)">
-                  <ng-container
-                    [ngTemplateOutlet]="stageCardBody"
-                    [ngTemplateOutletContext]="{ $implicit: c, colKey: key, rawCard: c }"
-                  />
+          <div class="stage-col__body">
+            @for (c of col.cards; track c.id) {
+              <article
+                class="card"
+                tabindex="0"
+                draggable="true"
+                [class]="'card--' + stageTheme(key)"
+                [class.card--dragging]="draggedCardId() === c.id"
+                (dragstart)="dragStart($event, c)"
+                (dragend)="dragEnd()"
+                (keydown.enter)="selectedId.set(c.id)"
+                (click)="selectedId.set(c.id)"
+              >
+                <span class="card__ref">{{ c.reference }}</span>
+
+                @if (c.score != null) {
+                  <span
+                    class="card__temp-badge"
+                    [class.card__temp-badge--hot]="c.band === 'hot'"
+                    [class.card__temp-badge--warm]="c.band === 'warm'"
+                    [class.card__temp-badge--cold]="c.band === 'cold'"
+                  >
+                    {{ c.band === 'hot' ? 'Hot' : c.band === 'warm' ? 'Warm' : 'Cold' }}, score
+                    {{ c.score }}
+                  </span>
+                }
+
+                <h3 class="card__title" [title]="c.title">{{ c.title }}</h3>
+
+                <div class="card__meta-list">
+                  <span class="card__meta-line">Owner: {{ c.owner || 'Unassigned' }}</span>
+                  <span
+                    class="card__meta-line card__age"
+                    [class.card__age--warn]="c.daysInStage > 10"
+                  >
+                    {{ c.daysInStage }} {{ c.daysInStage === 1 ? 'day' : 'days' }} in stage
+                  </span>
                 </div>
-              }
-            </div>
-          }
+
+                <div class="card__val">{{ value(c.valueInPaise) }}</div>
+
+                @if (next(c); as n) {
+                  <button
+                    type="button"
+                    class="card__advance"
+                    [attr.aria-label]="i18n.t('Move to {0}', i18n.t(n.label))"
+                    [title]="i18n.t('Move to {0}', i18n.t(n.label))"
+                    (click)="advance(c, $event)"
+                  >
+                    Move to {{ n.label }}
+                  </button>
+                }
+              </article>
+            } @empty {
+              <div class="stage-col__empty">
+                <div class="empty-inbox" aria-hidden="true"></div>
+                <span>No active opportunities</span>
+                <small>Drag deals here to advance</small>
+              </div>
+            }
+          </div>
         </section>
       }
     </div>
   }
-
-  <ng-template #headerTemplate let-col>
-    <div class="col__head" [class]="'col__head--' + stageTheme(col.keyField)">
-      <div class="col__title-wrap">
-        <span class="col__indicator"></span>
-        <span class="col__t">{{ col.headerText }}</span>
-        <span class="col__count">{{ colCount(col.keyField) }}</span>
-      </div>
-      <span class="col__meta font-mono">{{ colValue(col.keyField) }}</span>
-    </div>
-  </ng-template>
-
-  <ng-template #cardTemplate let-c>
-    <ng-container
-      [ngTemplateOutlet]="stageCardBody"
-      [ngTemplateOutletContext]="{ $implicit: c, colKey: c.column, rawCard: c.card }"
-    />
-  </ng-template>
-
-  <ng-template #stageCardBody let-c let-colKey="colKey" let-rawCard="rawCard">
-    <article
-      class="card"
-      tabindex="0"
-      (keydown.enter)="selectedId.set(c.id)"
-      (click)="selectedId.set(c.id)"
-      [class]="'card--' + stageTheme(colKey)"
-    >
-      <span class="card__ref">{{ c.reference }}</span>
-
-      @if (c.score != null) {
-        <span
-          class="card__temp-badge"
-          [class.card__temp-badge--hot]="c.band === 'hot'"
-          [class.card__temp-badge--warm]="c.band === 'warm'"
-          [class.card__temp-badge--cold]="c.band === 'cold'"
-        >
-          {{ c.band === 'hot' ? 'Hot' : c.band === 'warm' ? 'Warm' : 'Cold' }}, score {{ c.score }}
-        </span>
-      }
-
-      <h3 class="card__title" [title]="c.title">{{ c.title }}</h3>
-
-      <div class="card__meta-list">
-        <span class="card__meta-line">Owner: {{ c.owner || 'Unassigned' }}</span>
-        <span class="card__meta-line card__age" [class.card__age--warn]="c.daysInStage > 10">
-          {{ c.daysInStage }} {{ c.daysInStage === 1 ? 'day' : 'days' }} in stage
-        </span>
-      </div>
-
-      <div class="card__val">{{ value(c.valueInPaise) }}</div>
-
-      @if (next(rawCard); as n) {
-        <button
-          type="button"
-          class="card__advance"
-          [attr.aria-label]="i18n.t('Move to {0}', i18n.t(n.label))"
-          [title]="i18n.t('Move to {0}', i18n.t(n.label))"
-          (click)="advance(rawCard, $event)"
-        >
-          Move to {{ n.label }}
-        </button>
-      }
-    </article>
-  </ng-template>
 </div>
 </div>
 

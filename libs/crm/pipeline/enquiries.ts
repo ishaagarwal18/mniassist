@@ -1,17 +1,15 @@
-import { NgTemplateOutlet } from '@angular/common';
 import { readError } from '@autoreach/core/util/api-error';
 import { PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
   Component,
-  TemplateRef,
   computed,
+  effect,
   inject,
   signal,
-  viewChild,
+  untracked,
 } from '@angular/core';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
-import { DragEventArgs, KanbanModule } from '@syncfusion/ej2-angular-kanban';
 
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import {
@@ -20,8 +18,6 @@ import {
   PipelineStore,
 } from '@autoreach/core/services/pipeline.service';
 import { LeadSource } from '@autoreach/api/pipeline';
-import { registerSyncfusionLicense } from '@autoreach/core/ui/syncfusion-license';
-import { ensureSyncfusionTheme } from '@autoreach/core/ui/syncfusion-theme';
 import { inrCompact } from '@autoreach/core/util/format';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { LanguageService } from '@autoreach/core/i18n/language.service';
@@ -31,24 +27,6 @@ import { ArEnquiryDrawer } from './enquiry-drawer';
 import { ArContactPicker } from '@autoreach/communication';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { withOptionNames } from '@autoreach/core/pick-lists/option-names';
-import { L10n } from '@syncfusion/ej2-base';
-
-// Configure professional CRM terminology for empty pipeline stages
-L10n.load({
-  'en-US': {
-    kanban: {
-      noCard: 'No active opportunities',
-    },
-  },
-  en: {
-    kanban: {
-      noCard: 'No active opportunities',
-    },
-  },
-});
-
-// Syncfusion checks the licence in each component's constructor, before ours runs.
-registerSyncfusionLicense();
 
 /** A board column's key: the stage's id, or the built-in bucket where there is none. */
 const columnKey = (stageId: string | undefined, stage: string) => stageId ?? stage;
@@ -70,8 +48,6 @@ const columnKey = (stageId: string | undefined, stage: string) => stageId ?? sta
     ArEnquiryDrawer,
     ArContactPicker,
     ArSelect,
-    KanbanModule,
-    NgTemplateOutlet,
     RouterLink,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -110,51 +86,146 @@ export class ArEnquiries {
     return count > 0 ? Math.round(this.pipelineValue() / count) : 0;
   });
 
-  private readonly headerTemplate = viewChild<TemplateRef<unknown>>('headerTemplate');
+  private readonly pendingMoves = signal<Record<string, string>>({});
+  protected readonly dragOverCol = signal<string | null>(null);
+  protected readonly draggedCardId = signal<string | null>(null);
+  private draggedCard: EnquiryCard | null = null;
+  protected readonly moveError = signal<string | null>(null);
 
-  /** Kanban columns and cards, flattened from the store's board. */
-  protected readonly columns = computed(() => {
-    const template = this.headerTemplate();
-    return this.board().map((col) => ({
-      keyField: columnKey(col.stageId, col.stage),
-      headerText: col.label,
-      showItemCount: false,
-      ...(template ? { template } : {}),
-    }));
+  /** Optimistically reflects drag-and-drop / advance moves without reloading or flashing the board. */
+  protected readonly displayBoard = computed(() => {
+    const base = this.board();
+    const moves = this.pendingMoves();
+    const movingIds = Object.keys(moves);
+    if (movingIds.length === 0) return base;
+
+    const movedCards = new Map<string, EnquiryCard>();
+    for (const col of base) {
+      const colKey = columnKey(col.stageId, col.stage);
+      for (const c of col.cards) {
+        const target = moves[c.id];
+        if (target && target !== colKey) {
+          movedCards.set(c.id, c);
+        }
+      }
+    }
+    if (movedCards.size === 0) return base;
+
+    return base.map((col) => {
+      const colKey = columnKey(col.stageId, col.stage);
+      const targetCol = col;
+      const retained = col.cards.filter((c) => !movedCards.has(c.id));
+      const incoming: EnquiryCard[] = [];
+      for (const card of movedCards.values()) {
+        if (moves[card.id] === colKey) {
+          incoming.push({
+            ...card,
+            stageId: targetCol.stageId,
+            stage: targetCol.stage,
+            daysInStage: 0,
+          });
+        }
+      }
+      const nextCards = [...incoming, ...retained];
+      return {
+        ...col,
+        cards: nextCards,
+        count: nextCards.length,
+        valueInPaise: nextCards.reduce((sum, item) => sum + (item.valueInPaise ?? 0), 0),
+      };
+    });
   });
+
+  protected readonly columns = computed(() => this.displayBoard());
   protected readonly cards = computed(() =>
-    this.board().flatMap((col) =>
+    this.displayBoard().flatMap((col) =>
       col.cards.map((card) => ({ ...card, column: columnKey(col.stageId, col.stage), card })),
     ),
   );
-  protected readonly moveError = signal<string | null>(null);
-  private draggedStackCard: EnquiryCard | null = null;
 
   constructor() {
-    ensureSyncfusionTheme('kanban');
+    // Drop optimistic entries once the server board reflects each moved card cleanly.
+    effect(() => {
+      const cols = this.board();
+      const pending = untracked(() => this.pendingMoves());
+      const ids = Object.keys(pending);
+      if (ids.length === 0) return;
+
+      const settled: string[] = [];
+      for (const id of ids) {
+        const target = pending[id];
+        const col = cols.find((c) => columnKey(c.stageId, c.stage) === target);
+        if (col?.cards.some((c) => c.id === id)) {
+          settled.push(id);
+        }
+      }
+      if (settled.length > 0) {
+        untracked(() =>
+          this.pendingMoves.update((prev) => {
+            const next = { ...prev };
+            for (const id of settled) delete next[id];
+            return next;
+          }),
+        );
+      }
+    });
   }
 
-  protected stackDragStart(event: DragEvent, card: EnquiryCard): void {
-    this.draggedStackCard = card;
+  protected colKey(col: { stageId?: string; stage: string }): string {
+    return columnKey(col.stageId, col.stage);
+  }
+
+  protected dragStart(event: DragEvent, card: EnquiryCard): void {
+    this.draggedCard = card;
+    this.draggedCardId.set(card.id);
     event.dataTransfer?.setData('text/plain', card.id);
     if (event.dataTransfer) event.dataTransfer.effectAllowed = 'move';
   }
 
-  protected stackAllowDrop(event: DragEvent): void {
-    if (this.draggedStackCard) event.preventDefault();
+  protected dragEnd(): void {
+    this.draggedCard = null;
+    this.draggedCardId.set(null);
+    this.dragOverCol.set(null);
   }
 
-  protected async stackDrop(event: DragEvent, targetColKey: string): Promise<void> {
+  protected allowDrop(event: DragEvent, targetColKey: string): void {
+    if (!this.draggedCard) return;
     event.preventDefault();
-    const card = this.draggedStackCard;
-    this.draggedStackCard = null;
+    if (event.dataTransfer) event.dataTransfer.dropEffect = 'move';
+    if (this.dragOverCol() !== targetColKey) {
+      this.dragOverCol.set(targetColKey);
+    }
+  }
+
+  protected dragLeaveCol(event: DragEvent, targetColKey: string): void {
+    const currentTarget = event.currentTarget as HTMLElement | null;
+    const related = event.relatedTarget as Node | null;
+    if (currentTarget && related && currentTarget.contains(related)) return;
+    if (this.dragOverCol() === targetColKey) {
+      this.dragOverCol.set(null);
+    }
+  }
+
+  protected dropOnCol(event: DragEvent, targetColKey: string): void {
+    event.preventDefault();
+    const card = this.draggedCard;
+    this.dragEnd();
     if (!card || targetColKey === columnKey(card.stageId, card.stage)) return;
+    void this.moveCardOptimistic(card, targetColKey);
+  }
+
+  private async moveCardOptimistic(card: EnquiryCard, targetColKey: string): Promise<void> {
     this.moveError.set(null);
+    this.pendingMoves.update((prev) => ({ ...prev, [card.id]: targetColKey }));
     try {
       await this.store.moveEnquiryToStage(card.id, targetColKey);
     } catch (e: unknown) {
+      this.pendingMoves.update((prev) => {
+        const next = { ...prev };
+        delete next[card.id];
+        return next;
+      });
       this.moveError.set(readError(e, 'The enquiry could not be moved.'));
-      this.store.reload();
     }
   }
 
@@ -167,18 +238,8 @@ export class ArEnquiries {
     return parts[0].slice(0, 2).toUpperCase();
   }
 
-  protected colCount(key: string): number {
-    const col = this.board().find((c) => columnKey(c.stageId, c.stage) === key);
-    return col?.count ?? 0;
-  }
-
-  protected colValue(key: string): string {
-    const col = this.board().find((c) => columnKey(c.stageId, c.stage) === key);
-    return col ? this.value(col.valueInPaise) : '—';
-  }
-
   protected stageTheme(key: string): string {
-    const col = this.board().find((c) => columnKey(c.stageId, c.stage) === key);
+    const col = this.displayBoard().find((c) => columnKey(c.stageId, c.stage) === key);
     const s = ((col?.label || col?.stage) ?? '').toLowerCase();
     if (s.includes('qualif')) return 'qualified';
     if (s.includes('quote')) return 'quoted';
@@ -188,27 +249,6 @@ export class ArEnquiries {
     if (s.includes('lost')) return 'lost';
     if (s.includes('new') || s.includes('lead')) return 'new';
     return 'default';
-  }
-
-  protected columnMeta(key: string): string {
-    const col = this.board().find((c) => columnKey(c.stageId, c.stage) === key);
-    return col ? `${col.count} · ${this.value(col.valueInPaise)}` : '';
-  }
-
-  /** A card dropped on another stage moves the real enquiry there. */
-  protected async onDrop(args: DragEventArgs): Promise<void> {
-    for (const moved of args.data) {
-      const card = moved['card'] as EnquiryCard;
-      const to = moved['column'] as string;
-      if (!card || to === columnKey(card.stageId, card.stage)) continue;
-      this.moveError.set(null);
-      try {
-        await this.store.moveEnquiryToStage(card.id, to);
-      } catch (e: unknown) {
-        this.moveError.set(readError(e, 'The enquiry could not be moved.'));
-        this.store.reload(); // put the card back where the server says it is
-      }
-    }
   }
 
   /** A link can open one enquiry straight away: /enquiries?open={id} (the dealer network's accepted leads use it). */
@@ -286,7 +326,7 @@ export class ArEnquiries {
     event.stopPropagation();
     const target = this.next(card);
     if (target) {
-      await this.store.moveEnquiryToStage(card.id, target.stageId);
+      await this.moveCardOptimistic(card, target.stageId);
     }
   }
 
