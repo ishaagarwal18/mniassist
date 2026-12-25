@@ -66,6 +66,8 @@ export interface SigningLineDto {
 }
 
 export interface SigningViewDto {
+  /** The prices include GST, which the page does not show. */
+  pricesIncludeGst?: boolean;
   status?: SignatureRequestStatus;
   canSign?: boolean;
   reason?: string | null;

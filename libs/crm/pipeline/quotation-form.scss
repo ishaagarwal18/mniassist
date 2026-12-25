@@ -497,3 +497,10 @@
   width: auto;
   min-width: 130px;
 }
+
+.qe__switch {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: var(--ar-fs-sm);
+}
