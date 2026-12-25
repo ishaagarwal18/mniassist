@@ -152,20 +152,59 @@ export class ArGrid implements OnInit, DoCheck {
 
   private readonly destroyRef = inject(DestroyRef);
 
-  /** Switches the grid to Syncfusion's stacked (vertical) rows while the screen is phone-sized. */
+  /** Switches the grid to a responsive 2-col / 1-col card layout when its container shrinks. */
   private watchPhoneWidth(): void {
-    if (!this.arGridPhone() || typeof window === 'undefined' || !window.matchMedia) return;
-    const query = window.matchMedia(PHONE_QUERY);
-    const apply = (phone: boolean, refresh: boolean) => {
+    if (!this.arGridPhone() || typeof window === 'undefined') return;
+
+    const hasManyColumns = () => {
+      const cols = this.grid.columns as { visible?: boolean }[] | undefined;
+      if (!cols?.length) return true;
+      return cols.filter((c) => c.visible !== false).length >= 4;
+    };
+
+    const applyWidth = (width: number, refresh: boolean) => {
       const grid = this.grid;
-      if (grid.enableAdaptiveUI === phone) return;
-      grid.enableAdaptiveUI = phone;
-      grid.rowRenderingMode = phone ? 'Vertical' : 'Horizontal';
+      const phone = width <= PHONE_WIDTH;
+      const compact = !phone && width <= COMPACT_WIDTH && hasManyColumns();
+      const cardMode = phone || compact;
+
       this.host.classList.toggle('ar-grid--phone', phone);
+      this.host.classList.toggle('ar-grid--compact', compact);
+
+      if (grid.enableAdaptiveUI === cardMode) return;
+      grid.enableAdaptiveUI = cardMode;
+      grid.rowRenderingMode = cardMode ? 'Vertical' : 'Horizontal';
       if (refresh) grid.refresh();
     };
-    apply(query.matches, false);
-    const onChange = (e: MediaQueryListEvent) => apply(e.matches, true);
+
+    if (typeof ResizeObserver !== 'undefined') {
+      const initialW = this.host.getBoundingClientRect().width;
+      if (initialW > 0) {
+        applyWidth(initialW, false);
+      } else if (window.matchMedia) {
+        applyWidth(window.matchMedia(PHONE_QUERY).matches ? PHONE_WIDTH : COMPACT_WIDTH + 1, false);
+      }
+
+      let raf = 0;
+      const observer = new ResizeObserver((entries) => {
+        const w = entries[0]?.contentRect.width ?? 0;
+        if (w <= 0) return;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(() => applyWidth(w, true));
+      });
+      observer.observe(this.host);
+      this.destroyRef.onDestroy(() => {
+        cancelAnimationFrame(raf);
+        observer.disconnect();
+      });
+      return;
+    }
+
+    if (!window.matchMedia) return;
+    const query = window.matchMedia(PHONE_QUERY);
+    applyWidth(query.matches ? PHONE_WIDTH : COMPACT_WIDTH + 1, false);
+    const onChange = (e: MediaQueryListEvent) =>
+      applyWidth(e.matches ? PHONE_WIDTH : COMPACT_WIDTH + 1, true);
     query.addEventListener('change', onChange);
     this.destroyRef.onDestroy(() => query.removeEventListener('change', onChange));
   }
@@ -250,6 +289,10 @@ export class ArGrid implements OnInit, DoCheck {
   }
 }
 
+/** The width below which grids show 2-column cards based on actual container space. */
+export const COMPACT_WIDTH = 1040;
+/** The width below which grids show stacked 1-column cards. */
+export const PHONE_WIDTH = 640;
 /** The width below which grids show stacked rows; matches the phone breakpoint used across the app. */
 export const PHONE_QUERY = '(max-width: 640px)';
 
