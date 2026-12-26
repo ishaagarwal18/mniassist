@@ -2,6 +2,8 @@ import { Rest, RestService } from '@abp/ng.core';
 import { Injectable, inject } from '@angular/core';
 
 export type StockKeptIn = 'NotTracked' | 'AutoReach' | 'Erp';
+/** How stock that leaves is costed. */
+export type CostingMethod = 'WeightedAverage' | 'Fifo';
 export type StockMovementKind =
   'Opening' | 'Receipt' | 'Issue' | 'Adjustment' | 'Count' | 'TransferOut' | 'TransferIn';
 
@@ -19,6 +21,8 @@ export interface InventorySettingsDto {
   keptIn: StockKeptIn;
   defaultLocationId?: string | null;
   issueOnWin: boolean;
+  /** How stock that leaves is costed unless the part has its own method. */
+  defaultCostingMethod?: CostingMethod;
   /** Read-only: an ERP connection is syncing, so keeping stock here too means two records. */
   erpSyncOn?: boolean;
   /** Read-only: the workspace has the re-order portal add-on. */
@@ -56,9 +60,27 @@ export interface StockItemDto {
   onOrder?: number;
   /** Moving average cost per unit, in paise. */
   averageCostInPaise?: number | null;
-  /** On hand at the average cost. */
+  /** What the stock is worth: its cost layers when costed first in, first out, else on hand at the average. */
   valueInPaise?: number | null;
+  /** The method this part is costed by. */
+  costingMethod?: CostingMethod;
+  /** True when the part has its own method rather than following the workspace. */
+  costingMethodIsOwn?: boolean;
   locations: StockLevelDto[];
+}
+
+/** What is left of one receipt, at the cost it came in at (parts costed first in, first out). */
+export interface StockCostLayerDto {
+  id: string;
+  locationId: string;
+  locationName: string;
+  receivedAtUtc: string;
+  initialQuantity: number;
+  remainingQuantity: number;
+  unitCostInPaise: number;
+  valueInPaise: number;
+  /** Receipt, Opening, Transfer, Return or Adjustment. */
+  source: string;
 }
 
 export type StockTracking = 'None' | 'Batch' | 'Serial';
@@ -169,7 +191,12 @@ export class InventoryService {
     );
 
   updateSettings = (
-    input: { keptIn: StockKeptIn; defaultLocationId?: string | null; issueOnWin: boolean },
+    input: {
+      keptIn: StockKeptIn;
+      defaultLocationId?: string | null;
+      issueOnWin: boolean;
+      defaultCostingMethod?: CostingMethod;
+    },
     config?: Partial<Rest.Config>,
   ) =>
     this.restService.request<any, InventorySettingsDto>(
@@ -330,6 +357,32 @@ export class InventoryService {
         headers: { Accept: 'application/json' },
         url: `${this.base}/apply-import`,
         body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  /** A part's own costing method; null follows the workspace's. */
+  setCostingMethod = (
+    input: { productId: string; method: CostingMethod | null },
+    config?: Partial<Rest.Config>,
+  ) =>
+    this.restService.request<any, StockItemDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/set-costing-method`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  getCostLayers = (productId: string, locationId?: string | null, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, StockCostLayerDto[]>(
+      {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/cost-layers`,
+        params: { productId, locationId: locationId || undefined },
       },
       { apiName: this.apiName, ...config },
     );
