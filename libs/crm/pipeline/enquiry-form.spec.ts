@@ -179,8 +179,35 @@ describe('ArEnquiryForm (New Enquiry Page)', () => {
       title: '500 kW Furnace Automation Panel',
       requirement: undefined,
       estimatedValueInPaise: 150000000,
+      items: [],
     });
     expect(toastSuccess).toHaveBeenCalledWith(expect.stringContaining('created successfully'));
     expect(routerNavigate).toHaveBeenCalledWith(['/enquiries']);
+  });
+
+  it('sends the products requested with the enquiry', async () => {
+    const fixture = await createFixture();
+    const component = fixture.componentInstance;
+    component['onContactPicked']({ id: 'c-100', label: 'Anil Deshmukh · Tata Steel' });
+    component['draft'].update((d) => ({ ...d, title: 'Panel', pipelineId: 'pipe-1' }));
+    component['addItem']();
+    const key = component['items']()[0].key;
+    component['setItem'](key, 'name', 'Drive 5.5kW');
+    component['setItem'](key, 'quantity', '2');
+    await component['save']();
+    expect(storeCreateEnquiry).toHaveBeenCalledWith(
+      expect.objectContaining({
+        items: [
+          {
+            order: 1,
+            partNumber: null,
+            description: 'Drive 5.5kW',
+            quantity: 2,
+            unit: 'no',
+            productId: null,
+          },
+        ],
+      }),
+    );
   });
 });

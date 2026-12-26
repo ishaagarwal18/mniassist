@@ -12,6 +12,7 @@ import {
   DealScoreBand,
   EnquiryBoardColumnDto,
   EnquiryDetailDto,
+  EnquiryItemDto,
   EnquiryEventDto,
   EnquiryEventKind,
   EnquiryService,
@@ -133,6 +134,8 @@ export interface EnquiryDetail {
   ownerUserId?: string;
   sourceRef?: string;
   attributes?: Record<string, string>;
+  /** The products the customer asked for. */
+  items?: EnquiryItemDto[];
   requirement?: string;
   valueInPaise?: number;
   expectedCloseDate?: string;
@@ -300,6 +303,7 @@ function enquiryDetail(d: EnquiryDetailDto & { id?: string }): EnquiryDetail {
     ownerUserId: d.ownerUserId ?? undefined,
     sourceRef: d.sourceRef ?? undefined,
     attributes: d.attributes ?? {},
+    items: d.items ?? [],
     requirement: d.requirement ?? undefined,
     valueInPaise: d.estimatedValueInPaise ?? undefined,
     expectedCloseDate: d.expectedCloseDate ?? undefined,

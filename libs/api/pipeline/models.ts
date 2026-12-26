@@ -37,6 +37,8 @@ export interface CreateUpdateEnquiryDto {
   estimatedValueInPaise?: number | null;
   expectedCloseDate?: string | null;
   attributes?: Record<string, string>;
+  /** The products asked for. Omitted leaves them as they are; a list (even empty) replaces them. */
+  items?: EnquiryItemDto[];
   /** Links the enquiry to a project. Empty never unlinks one. */
   projectId?: string | null;
 }
@@ -108,7 +110,18 @@ export interface EnquiryBoardColumnDto {
   cards?: EnquiryDto[];
 }
 
+export interface EnquiryItemDto {
+  order?: number;
+  partNumber?: string | null;
+  description?: string;
+  quantity?: number;
+  unit?: string | null;
+  productId?: string | null;
+}
+
 export interface EnquiryDetailDto extends EnquiryDto {
+  /** The products the customer asked for, in order. */
+  items?: EnquiryItemDto[];
   timeline?: EnquiryEventDto[];
   quotations?: QuotationDto[];
   scoreFactors?: EnquiryScoreFactorDto[];
