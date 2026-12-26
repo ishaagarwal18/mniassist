@@ -1,0 +1,198 @@
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { readApiError } from '@autoreach/core/util/api-error';
+import {
+  InventoryService,
+  StockBinDto,
+  StockLocationDto,
+} from '@autoreach/api/inventory/inventory.service';
+import { ArButton } from '@autoreach/ui';
+
+/**
+ * Bins inside the stock locations: a shelf, a rack, a zone. A part has a usual bin at each location, and every movement names the
+ * bin it used. Quantities are still kept per location; a bin's capacity is a guide, never a limit.
+ */
+@Component({
+  selector: 'ar-stock-bins',
+  imports: [ArButton],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="bins">
+      <span class="ar-field__label">Bins</span>
+      @for (b of bins(); track b.id) {
+        <div class="bin-row" [class.bin-row--off]="!b.isActive">
+          <span class="ar-mono">{{ b.code }}</span>
+          <span class="bin-where"
+            >{{ b.locationName }}{{ b.zone ? ' · zone ' + b.zone : ''
+            }}{{ b.maxCapacity ? ' · holds ' + b.maxCapacity : '' }}</span
+          >
+          <button ar-button type="button" variant="ghost" [disabled]="busy()" (click)="toggle(b)">
+            {{ b.isActive ? 'Stop using' : 'Use again' }}
+          </button>
+        </div>
+      } @empty {
+        <p class="bin-hint">No bins yet. Add one for each shelf or rack you want a part kept on.</p>
+      }
+      <div class="bin-add">
+        <select
+          class="ar-field__input"
+          aria-label="Location of the new bin"
+          [value]="location()"
+          (change)="location.set($any($event.target).value)"
+        >
+          <option value="">Location…</option>
+          @for (l of locations(); track l.id) {
+            <option [value]="l.id" [selected]="l.id === location()">{{ l.name }}</option>
+          }
+        </select>
+        <input
+          class="ar-field__input"
+          aria-label="Bin code"
+          placeholder="Code, e.g. A-03-02"
+          [value]="code()"
+          (input)="code.set($any($event.target).value)"
+          (keydown.enter)="add()"
+        />
+        <input
+          class="ar-field__input"
+          aria-label="Zone"
+          placeholder="Zone (optional)"
+          [value]="zone()"
+          (input)="zone.set($any($event.target).value)"
+        />
+        <input
+          class="ar-field__input"
+          aria-label="Capacity"
+          inputmode="decimal"
+          placeholder="Holds (optional)"
+          [value]="capacity()"
+          (input)="capacity.set($any($event.target).value)"
+        />
+        <button
+          ar-button
+          type="button"
+          variant="ghost"
+          [disabled]="busy() || !location() || !code().trim()"
+          (click)="add()"
+        >
+          Add bin
+        </button>
+      </div>
+      @if (error(); as e) {
+        <p class="bin-err" role="alert">{{ e }}</p>
+      }
+    </div>
+  `,
+  styles: `
+    .bins {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bin-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .bin-row--off {
+      opacity: 0.6;
+    }
+    .bin-where,
+    .bin-hint {
+      margin: 0;
+      flex: 1;
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
+      color: var(--ar-ink-500);
+    }
+    .bin-add {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 8px;
+      align-items: end;
+    }
+    .bin-err {
+      margin: 0;
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
+      color: var(--ar-bad-600, #b42318);
+    }
+  `,
+})
+export class ArStockBins {
+  private readonly api = inject(InventoryService);
+
+  readonly locations = input<StockLocationDto[]>([]);
+
+  protected readonly bins = signal<StockBinDto[]>([]);
+  protected readonly location = signal('');
+  protected readonly code = signal('');
+  protected readonly zone = signal('');
+  protected readonly capacity = signal('');
+  protected readonly busy = signal(false);
+  protected readonly error = signal<string | null>(null);
+
+  constructor() {
+    void this.load();
+  }
+
+  private async load(): Promise<void> {
+    try {
+      this.bins.set(await firstValueFrom(this.api.getBins()));
+    } catch {
+      this.bins.set([]);
+    }
+  }
+
+  protected async add(): Promise<void> {
+    if (!this.location() || !this.code().trim()) return;
+    const cap = this.capacity().trim() === '' ? null : Number(this.capacity().replace(/,/g, ''));
+    if (cap !== null && !(cap > 0)) {
+      this.error.set('Capacity is a number above zero, or leave it blank.');
+      return;
+    }
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      await firstValueFrom(
+        this.api.createBin({
+          locationId: this.location(),
+          code: this.code().trim(),
+          zone: this.zone().trim() || null,
+          maxCapacity: cap,
+        }),
+      );
+      this.code.set('');
+      this.zone.set('');
+      this.capacity.set('');
+      await this.load();
+    } catch (e: unknown) {
+      this.error.set(readApiError(e, 'The bin could not be added.'));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async toggle(b: StockBinDto): Promise<void> {
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      await firstValueFrom(
+        this.api.updateBin(b.id, {
+          locationId: b.locationId,
+          code: b.code,
+          zone: b.zone,
+          aisle: b.aisle,
+          rack: b.rack,
+          shelf: b.shelf,
+          maxCapacity: b.maxCapacity,
+          isActive: !b.isActive,
+        }),
+      );
+      await this.load();
+    } catch (e: unknown) {
+      this.error.set(readApiError(e, 'The bin could not be changed.'));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+}
