@@ -5,11 +5,6 @@ import { formPage } from '@autoreach/layout/route-helpers';
 /** Routes of the CRM & sales pipeline module (crm): the screens it owns inside the app shell. Order is the original order. Map: docs/architecture/modules.md in autoreach-api. */
 export const crmRoutes: Routes = [
   {
-    path: 'indiamart',
-    title: 'IndiaMART leads · MNI Assist',
-    loadComponent: () => import('./indiamart/indiamart').then((m) => m.ArIndiaMart),
-  },
-  {
     path: 'enquiries',
     title: 'Enquiries · MNI Assist',
     loadComponent: () => import('./pipeline/enquiries').then((m) => m.ArEnquiries),

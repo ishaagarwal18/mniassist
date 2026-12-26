@@ -50,6 +50,8 @@
       "@autoreach/googleads/routes": ["./libs/googleads/routes.ts"],
       "@autoreach/linkedin": ["./libs/linkedin/index.ts"],
       "@autoreach/linkedin/routes": ["./libs/linkedin/routes.ts"],
+      "@autoreach/indiamart": ["./libs/indiamart/index.ts"],
+      "@autoreach/indiamart/routes": ["./libs/indiamart/routes.ts"],
       "@app/*": ["./src/app/*"],
       "@env/*": ["./src/environments/*"]
     }
