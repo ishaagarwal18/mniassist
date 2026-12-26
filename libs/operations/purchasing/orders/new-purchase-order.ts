@@ -24,7 +24,7 @@ import {
 } from '@autoreach/api/inventory/purchasing.service';
 import { ProductService } from '@autoreach/api/library/product.service';
 import { ArButton, ArIcon, ArDateInput, ArSelect } from '@autoreach/ui';
-import { DraftLine, draftTotal, readLines } from '../../inventory/purchasing-logic';
+import { DraftLine, draftTotal, readLines } from '../purchasing-logic';
 import {
   ArPfSupplier,
   PURCHASE_FORM_STYLES,

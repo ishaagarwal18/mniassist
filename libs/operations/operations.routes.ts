@@ -45,19 +45,9 @@ export const operationsRoutes: Routes = [
       import('./projections/projection-plan/projection-plan').then((m) => m.ArProjectionPlan),
   },
   {
-    path: 'stock',
-    title: 'Stock · MNI Assist',
-    loadComponent: () => import('./inventory/stock').then((m) => m.ArStock),
-  },
-  {
-    path: 'stock/planning',
-    title: 'Stock planning · MNI Assist',
-    loadComponent: () => import('./inventory/stock-planning').then((m) => m.ArStockPlanning),
-  },
-  {
     path: 'purchasing',
     title: 'Purchasing · MNI Assist',
-    loadComponent: () => import('./inventory/purchasing').then((m) => m.ArPurchasing),
+    loadComponent: () => import('./purchasing/purchasing').then((m) => m.ArPurchasing),
   },
   {
     path: 'purchasing/suppliers/new',

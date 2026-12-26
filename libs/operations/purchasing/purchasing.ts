@@ -11,8 +11,8 @@ import {
   supplierScopeParams,
 } from '@autoreach/core/util/supplier-scope';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
-import { ArSupplierScopeBar } from '../purchasing/supplier-scope-bar';
-import { ArSupplierDirectory } from '../purchasing/suppliers/supplier-directory';
+import { ArSupplierScopeBar } from './supplier-scope-bar';
+import { ArSupplierDirectory } from './suppliers/supplier-directory';
 import { InventoryService, StockLocationDto } from '@autoreach/api/inventory/inventory.service';
 import {
   PurchaseOrderDto,
@@ -28,7 +28,7 @@ import { ArDateInput } from '@autoreach/ui/date-input';
 import { ArSelect } from '@autoreach/ui/select';
 import { rupees } from '@autoreach/core/util/rupees';
 import { DraftLine, ORDER_STATE, draftTotal, readLines } from './purchasing-logic';
-import { parseLots, qty } from './stock-logic';
+import { parseLots, qty } from '@autoreach/inventory';
 
 type Tab = 'orders' | 'suggestions' | 'suppliers';
 
