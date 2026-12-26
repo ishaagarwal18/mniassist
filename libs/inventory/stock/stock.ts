@@ -22,6 +22,8 @@ import {
   StockLevelDto,
 } from '@autoreach/api/inventory/inventory.service';
 import { ProductService } from '@autoreach/api/library/product.service';
+import { ChartOfAccountService } from '@autoreach/api/finance/chart-of-account.service';
+import { ChartOfAccountDto } from '@autoreach/api/finance/chart-of-account.models';
 import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
 import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
@@ -1236,6 +1238,37 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
               }
             </select>
           </label>
+          <label class="bar__check" for="st-ledger">
+            <input
+              id="st-ledger"
+              type="checkbox"
+              [checked]="ledgerOn()"
+              (change)="setLedger($any($event.target).checked)"
+            />
+            Post stock movements to the ledger: receipts, issues, adjustments, counts and
+            standard-cost variance each post a voucher between the accounts below. Transfers,
+            set-asides and bin moves post nothing.
+          </label>
+          @if (ledgerOn()) {
+            @for (f of ledgerFields; track f.key) {
+              <label class="ar-field" [for]="'st-led-' + f.key">
+                <span class="ar-field__label">{{ f.label }} account ({{ f.hint }})</span>
+                <select
+                  [id]="'st-led-' + f.key"
+                  class="ar-field__input"
+                  [value]="ledgerPicks()[f.key]"
+                  (change)="pickLedger(f.key, $any($event.target).value)"
+                >
+                  <option value="" [selected]="!ledgerPicks()[f.key]">Choose…</option>
+                  @for (a of ledgerAccounts(); track a.id) {
+                    <option [value]="a.id" [selected]="a.id === ledgerPicks()[f.key]">
+                      {{ a.accountCode }} {{ a.accountName }}
+                    </option>
+                  }
+                </select>
+              </label>
+            }
+          }
           <label class="bar__check" for="st-appr">
             <input
               id="st-appr"
@@ -1636,6 +1669,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
 export class ArStock {
   private readonly api = inject(InventoryService);
   private readonly productsApi = inject(ProductService);
+  private readonly chartApi = inject(ChartOfAccountService);
   private readonly permissions = inject(PermissionService);
   protected readonly canManage = grantedPolicy('AutoReach.Inventory.Manage', this.permissions);
   protected readonly canSettings = grantedPolicy('AutoReach.Inventory.Settings', this.permissions);
@@ -1714,6 +1748,28 @@ export class ArStock {
   protected readonly costingOptions: CostingMethod[] = ['WeightedAverage', 'Fifo', 'Standard'];
   protected readonly costingStandard = signal('');
   protected readonly postGoodsReceipts = signal(false);
+  protected readonly ledgerOn = signal(false);
+  protected readonly ledgerAccounts = signal<ChartOfAccountDto[]>([]);
+  protected readonly ledgerPicks = signal<Record<string, string>>({});
+  protected readonly ledgerFields: { key: string; label: string; hint: string }[] = [
+    { key: 'stock', label: 'Stock', hint: 'where stock is held (an asset)' },
+    {
+      key: 'goodsReceived',
+      label: 'Goods received not billed',
+      hint: 'the other side of a receipt until the bill is booked',
+    },
+    { key: 'costOfSales', label: 'Cost of sales', hint: 'goods issued, or taken back, for a sale' },
+    {
+      key: 'adjustments',
+      label: 'Stock adjustments',
+      hint: 'write-offs, finds and count differences',
+    },
+    {
+      key: 'priceVariance',
+      label: 'Price variance',
+      hint: 'standard cost: paid above or below the standard',
+    },
+  ];
   protected readonly approvalOn = signal(false);
   protected readonly approvalLimit = signal('');
   protected readonly costingDefault = signal<CostingMethod>('WeightedAverage');
@@ -2377,6 +2433,15 @@ export class ArStock {
     this.issueOnWin.set(s?.issueOnWin ?? true);
     this.costingDefault.set(s?.defaultCostingMethod ?? 'WeightedAverage');
     this.postGoodsReceipts.set(s?.postGoodsReceipts ?? false);
+    this.ledgerOn.set(s?.postLedger ?? false);
+    if (this.ledgerOn()) this.setLedger(true);
+    this.ledgerPicks.set({
+      stock: s?.stockAccountId ?? '',
+      goodsReceived: s?.goodsReceivedAccountId ?? '',
+      costOfSales: s?.costOfSalesAccountId ?? '',
+      adjustments: s?.stockAdjustmentAccountId ?? '',
+      priceVariance: s?.priceVarianceAccountId ?? '',
+    });
     this.approvalOn.set(s?.adjustmentApprovalLimitInPaise != null);
     this.approvalLimit.set(
       s?.adjustmentApprovalLimitInPaise ? String(s.adjustmentApprovalLimitInPaise / 100) : '',
@@ -2446,7 +2511,27 @@ export class ArStock {
     }
   }
 
+  protected setLedger(on: boolean): void {
+    this.ledgerOn.set(on);
+    if (on && !this.ledgerAccounts().length) {
+      void firstValueFrom(
+        this.chartApi.getList({ isActive: true, maxResultCount: 1000, skipCount: 0 }),
+      )
+        .then((page) => this.ledgerAccounts.set(page.items ?? []))
+        .catch(() => this.ledgerAccounts.set([]));
+    }
+  }
+
+  protected pickLedger(key: string, accountId: string): void {
+    this.ledgerPicks.update((p) => ({ ...p, [key]: accountId }));
+  }
+
   protected async saveSettings(): Promise<void> {
+    const picks = this.ledgerPicks();
+    if (this.ledgerOn() && this.ledgerFields.some((f) => !picks[f.key])) {
+      this.dialogError.set('Choose all five ledger accounts, or turn ledger posting off.');
+      return;
+    }
     const parsed = parseRupees(this.approvalLimit());
     if (this.approvalOn() && parsed === undefined) {
       this.dialogError.set(
@@ -2467,6 +2552,14 @@ export class ArStock {
             defaultCostingMethod: this.costingDefault(),
             postGoodsReceipts: this.postGoodsReceipts(),
             adjustmentApprovalLimitInPaise: limit,
+            ledger: {
+              on: this.ledgerOn(),
+              stockAccountId: picks['stock'] || null,
+              goodsReceivedAccountId: picks['goodsReceived'] || null,
+              costOfSalesAccountId: picks['costOfSales'] || null,
+              stockAdjustmentAccountId: picks['adjustments'] || null,
+              priceVarianceAccountId: picks['priceVariance'] || null,
+            },
           }),
         ),
       );

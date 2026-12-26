@@ -493,6 +493,12 @@ export class ArIntegrations {
     { value: WebhookEvent.ContactOptedOut, label: 'Contact opted out' },
     { value: WebhookEvent.AutomationStep, label: 'Automation step' },
     { value: WebhookEvent.ReminderSent, label: 'Reminder sent' },
+    { value: WebhookEvent.StockMoved, label: 'Stock moved' },
+    { value: WebhookEvent.StockLow, label: 'Stock low' },
+    { value: WebhookEvent.TransferDispatched, label: 'Stock transfer dispatched' },
+    { value: WebhookEvent.TransferReceived, label: 'Stock transfer received' },
+    { value: WebhookEvent.AdjustmentWaiting, label: 'Stock adjustment waiting for approval' },
+    { value: WebhookEvent.AdjustmentDecided, label: 'Stock adjustment approved or rejected' },
   ];
   protected readonly dialogOpen = signal(false);
   protected readonly saving = signal(false);

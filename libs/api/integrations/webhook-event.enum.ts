@@ -10,6 +10,13 @@ export enum WebhookEvent {
   AutomationStep = 6,
   MessageStatusChanged = 7,
   ReminderSent = 8,
+  EnquiryStageChanged = 9,
+  StockMoved = 10,
+  StockLow = 11,
+  TransferDispatched = 12,
+  TransferReceived = 13,
+  AdjustmentWaiting = 14,
+  AdjustmentDecided = 15,
 }
 
 export const webhookEventOptions = mapEnumToOptions(WebhookEvent);

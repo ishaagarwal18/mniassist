@@ -36,6 +36,13 @@ export interface InventorySettingsDto {
   postGoodsReceipts?: boolean;
   /** Adjustments and counts worth more than this, in paise, wait for approval. Null: none do. Zero: all do. */
   adjustmentApprovalLimitInPaise?: number | null;
+  /** Stock movements post vouchers to the ledger. */
+  postLedger?: boolean;
+  stockAccountId?: string | null;
+  goodsReceivedAccountId?: string | null;
+  costOfSalesAccountId?: string | null;
+  stockAdjustmentAccountId?: string | null;
+  priceVarianceAccountId?: string | null;
   /** Read-only: an ERP connection is syncing, so keeping stock here too means two records. */
   erpSyncOn?: boolean;
   /** Read-only: the workspace has the re-order portal add-on. */
@@ -375,6 +382,15 @@ export class InventoryService {
       postGoodsReceipts?: boolean;
       /** Always applied: null turns approval off. */
       adjustmentApprovalLimitInPaise?: number | null;
+      /** Omit to keep the ledger settings as they are. */
+      ledger?: {
+        on: boolean;
+        stockAccountId?: string | null;
+        goodsReceivedAccountId?: string | null;
+        costOfSalesAccountId?: string | null;
+        stockAdjustmentAccountId?: string | null;
+        priceVarianceAccountId?: string | null;
+      };
     },
     config?: Partial<Rest.Config>,
   ) =>
