@@ -6,7 +6,7 @@
 
 @include bp.tablet {
   .sod-shell {
-    padding: 16px 16px 120px;
+    padding: 16px;
   }
 
   .sod-details-grid {
@@ -27,9 +27,13 @@
   }
 
   .sod-sticky-bar {
-    flex-direction: column;
-    align-items: stretch;
-    padding: 12px 16px;
+    padding: 10px 22px 10px 16px;
+
+    &__inner {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 8px;
+    }
 
     &__left,
     &__right {
@@ -39,6 +43,10 @@
 }
 
 @include bp.small {
+  .sod-sticky-bar {
+    padding: 10px 16px;
+  }
+
   .sod-metrics-bar {
     grid-template-columns: 1fr;
   }

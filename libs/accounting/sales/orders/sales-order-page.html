@@ -406,9 +406,13 @@
         </section>
       }
     </div>
+  }
+</div>
 
-    <!-- 6. STICKY BOTTOM ACTION BAR -->
-    <footer class="sod-sticky-bar" role="toolbar" aria-label="Order actions">
+<!-- 6. PINNED BOTTOM ACTION BAR -->
+@if (!loading() && !problem() && record(); as o) {
+  <footer class="sod-sticky-bar" role="toolbar" aria-label="Order actions">
+    <div class="sod-sticky-bar__inner">
       <div class="sod-sticky-bar__left">
         <button ar-button variant="ghost" type="button" (click)="back()" class="sod-btn-back">
           <ar-icon name="chevron" [size]="14" class="sod-icon-rotate" />
@@ -531,14 +535,14 @@
           </button>
         }
       </div>
-    </footer>
-  }
-  @if (sending() && record(); as o) {
-    <ar-send-order-dialog
-      [orderId]="o.id!"
-      [orderNumber]="o.orderNumber"
-      [customerName]="o.customerName"
-      (closed)="sending.set(false)"
-    />
-  }
-</div>
+    </div>
+  </footer>
+}
+@if (sending() && record(); as o) {
+  <ar-send-order-dialog
+    [orderId]="o.id!"
+    [orderNumber]="o.orderNumber"
+    [customerName]="o.customerName"
+    (closed)="sending.set(false)"
+  />
+}

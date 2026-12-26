@@ -167,6 +167,9 @@ export const PURCHASE_FORM_STYLES = `
     gap: 1rem;
   }
   .pf__card {
+    position: relative;
+    z-index: 0;
+    isolation: isolate;
     background: var(--ar-white);
     border: 1px solid var(--ar-line-200);
     border-radius: var(--ar-radius-card);
@@ -355,11 +358,15 @@ export const PURCHASE_FORM_STYLES = `
   }
   .pf__bar {
     position: sticky;
-    bottom: 0;
-    z-index: 2;
+    bottom: 12px;
+    z-index: 30;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    justify-content: flex-end;
+    gap: 8px 10px;
+    max-width: 100%;
+    box-sizing: border-box;
     margin-bottom: 1.25rem;
     padding: 0.75rem 1.25rem;
     background: var(--ar-white);
@@ -368,9 +375,13 @@ export const PURCHASE_FORM_STYLES = `
     box-shadow: var(--ar-shadow-pop);
   }
   .pf__summary {
-    flex: 1;
+    flex: 1 1 auto;
+    min-width: 0;
     font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     color: var(--ar-ink-600);
+  }
+  .pf__summary:empty {
+    flex: 1 1 0;
   }
   .pf__denied {
     max-width: 720px;
