@@ -1293,6 +1293,30 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
               />
             </label>
           }
+          <label class="bar__check" for="st-pappr">
+            <input
+              id="st-pappr"
+              type="checkbox"
+              [checked]="purchaseApprovalOn()"
+              (change)="purchaseApprovalOn.set($any($event.target).checked)"
+            />
+            Purchase orders worth more than the amount below wait for someone with the
+            purchase-approval permission before they are sent. Blank means every order.
+          </label>
+          @if (purchaseApprovalOn()) {
+            <label class="ar-field" for="st-pappr-limit">
+              <span class="ar-field__label"
+                >Order approval needed above, ₹ (blank: every order)</span
+              >
+              <input
+                id="st-pappr-limit"
+                class="ar-field__input"
+                inputmode="decimal"
+                [value]="purchaseApprovalLimit()"
+                (input)="purchaseApprovalLimit.set($any($event.target).value)"
+              />
+            </label>
+          }
           <label class="bar__check" for="st-grn">
             <input
               id="st-grn"
@@ -1770,6 +1794,8 @@ export class ArStock {
       hint: 'standard cost: paid above or below the standard',
     },
   ];
+  protected readonly purchaseApprovalOn = signal(false);
+  protected readonly purchaseApprovalLimit = signal('');
   protected readonly approvalOn = signal(false);
   protected readonly approvalLimit = signal('');
   protected readonly costingDefault = signal<CostingMethod>('WeightedAverage');
@@ -2442,6 +2468,10 @@ export class ArStock {
       adjustments: s?.stockAdjustmentAccountId ?? '',
       priceVariance: s?.priceVarianceAccountId ?? '',
     });
+    this.purchaseApprovalOn.set(s?.purchaseApprovalLimitInPaise != null);
+    this.purchaseApprovalLimit.set(
+      s?.purchaseApprovalLimitInPaise ? String(s.purchaseApprovalLimitInPaise / 100) : '',
+    );
     this.approvalOn.set(s?.adjustmentApprovalLimitInPaise != null);
     this.approvalLimit.set(
       s?.adjustmentApprovalLimitInPaise ? String(s.adjustmentApprovalLimitInPaise / 100) : '',
@@ -2539,6 +2569,14 @@ export class ArStock {
       );
       return;
     }
+    const parsedPurchase = parseRupees(this.purchaseApprovalLimit());
+    if (this.purchaseApprovalOn() && parsedPurchase === undefined) {
+      this.dialogError.set(
+        'Enter the order approval amount in rupees, or leave it blank for every order.',
+      );
+      return;
+    }
+    const purchaseLimit = this.purchaseApprovalOn() ? (parsedPurchase ?? 0) : null;
     const limit = this.approvalOn() ? (parsed ?? 0) : null;
     this.busy.set(true);
     this.dialogError.set(null);
@@ -2552,6 +2590,7 @@ export class ArStock {
             defaultCostingMethod: this.costingDefault(),
             postGoodsReceipts: this.postGoodsReceipts(),
             adjustmentApprovalLimitInPaise: limit,
+            purchaseApprovalLimitInPaise: purchaseLimit,
             ledger: {
               on: this.ledgerOn(),
               stockAccountId: picks['stock'] || null,

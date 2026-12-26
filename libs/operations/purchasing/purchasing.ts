@@ -69,6 +69,8 @@ interface ReceiveRow {
       [subtitle]="subtitle()"
       help="Orders to suppliers, received into stock at their cost. Stock is valued at moving average cost, the method Tally's Average Cost and SAP Business One's Moving Average use. Sent orders count as on order on the Stock page."
     >
+      <a ar-button variant="ghost" routerLink="/purchasing/requisitions">Requisitions</a>
+      <a ar-button variant="ghost" routerLink="/purchasing/returns">Returns to suppliers</a>
       @if (canManage()) {
         <button ar-button type="button" variant="ghost" (click)="supplierPage(null)">
           New supplier
@@ -161,10 +163,28 @@ interface ReceiveRow {
                 <e-column headerText="Actions" width="200">
                   <ng-template #template let-o>
                     <div class="acts">
+                      @if (o.state === 'Draft' && o.approval === 'Waiting') {
+                        <span class="sub">Waiting for approval</span>
+                        @if (canApprove()) {
+                          <button type="button" class="act" (click)="decide(o, true)">
+                            Approve
+                          </button>
+                          <button type="button" class="act" (click)="decide(o, false)">
+                            Reject
+                          </button>
+                        }
+                      }
+                      @if (o.state === 'Draft' && o.approval === 'Rejected') {
+                        <span class="sub"
+                          >Rejected{{ o.approvalNote ? ': ' + o.approvalNote : '' }}</span
+                        >
+                      }
                       @if (canManage()) {
                         @if (o.state === 'Draft') {
                           <button type="button" class="act" (click)="editOrderPage(o)">Edit</button>
-                          <button type="button" class="act" (click)="markSent(o)">Mark sent</button>
+                          <button type="button" class="act" (click)="markSent(o)">
+                            {{ o.approval === 'Waiting' ? 'Ask again' : 'Mark sent' }}
+                          </button>
                         }
                         @if (o.state === 'Sent' || o.state === 'PartlyReceived') {
                           <button type="button" class="act" (click)="openReceive(o)">
@@ -670,6 +690,10 @@ export class ArPurchasing {
   protected readonly scope = signal<SupplierScope | null>(readSupplierScope());
 
   protected readonly canManage = grantedPolicy('AutoReach.Inventory.Manage', this.permissions);
+  protected readonly canApprove = grantedPolicy(
+    'AutoReach.Inventory.ApprovePurchases',
+    this.permissions,
+  );
   protected readonly tabs: { id: Tab; label: string }[] = [
     { id: 'orders', label: 'Orders' },
     { id: 'suggestions', label: 'Reorder suggestions' },
@@ -935,10 +959,25 @@ export class ArPurchasing {
   }
 
   protected async markSent(o: PurchaseOrderDto): Promise<void> {
+    this.error.set(null);
+    try {
+      const result = await firstValueFrom(this.api.markSent(o.id));
+      await this.load();
+      this.notice.set(
+        result.state === 'Draft' && result.approval === 'Waiting'
+          ? `${o.reference} is above the approval limit: it is waiting for approval and has not been sent.`
+          : `${o.reference} is sent: its parts now count as on order.`,
+      );
+    } catch (e: unknown) {
+      this.error.set(problem(e, `${o.reference} could not be changed.`));
+    }
+  }
+
+  protected async decide(o: PurchaseOrderDto, approve: boolean): Promise<void> {
     await this.act(
       o,
-      () => this.api.markSent(o.id),
-      `${o.reference} is sent: its parts now count as on order.`,
+      () => (approve ? this.api.approve(o.id) : this.api.reject(o.id)),
+      approve ? `${o.reference} approved and sent.` : `${o.reference} rejected: it stays a draft.`,
     );
   }
 

@@ -27,4 +27,19 @@ export const inventoryRoutes: Routes = [
     title: 'Stock planning · MNI Assist',
     loadComponent: () => import('./stock/stock-planning').then((m) => m.ArStockPlanning),
   },
+  {
+    path: 'stock/quality',
+    title: 'Quality � MNI Assist',
+    loadComponent: () => import('./stock/quality').then((m) => m.ArQuality),
+  },
+  {
+    path: 'stock/fulfilment',
+    title: 'Picking and assembly � MNI Assist',
+    loadComponent: () => import('./stock/fulfilment').then((m) => m.ArFulfilment),
+  },
+  {
+    path: 'stock/parts',
+    title: 'Part details � MNI Assist',
+    loadComponent: () => import('./stock/parts').then((m) => m.ArParts),
+  },
 ];

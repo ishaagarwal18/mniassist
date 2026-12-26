@@ -50,6 +50,16 @@ export const operationsRoutes: Routes = [
     loadComponent: () => import('./purchasing/purchasing').then((m) => m.ArPurchasing),
   },
   {
+    path: 'purchasing/requisitions',
+    title: 'Purchase requisitions · MNI Assist',
+    loadComponent: () => import('./purchasing/requisitions').then((m) => m.ArRequisitions),
+  },
+  {
+    path: 'purchasing/returns',
+    title: 'Returns to suppliers · MNI Assist',
+    loadComponent: () => import('./purchasing/vendor-returns').then((m) => m.ArVendorReturns),
+  },
+  {
     path: 'purchasing/suppliers/new',
     title: 'New supplier · MNI Assist',
     loadComponent: () =>
