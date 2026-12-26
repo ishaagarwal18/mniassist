@@ -25,6 +25,7 @@ import type {
   EmailTemplateSummaryDto,
   EmailTemplateVariableDto,
 } from '@autoreach/api/text-templates/models';
+import { ArTemplateTabs } from '@autoreach/layout/template-tabs';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArState } from '@autoreach/ui';
 import { insertAt, variableSnippet } from './email-templates.logic';
@@ -38,7 +39,17 @@ const PREVIEW_DELAY_MS = 600;
  */
 @Component({
   selector: 'ar-email-templates',
-  imports: [ArTopbar, ArCard, ArButton, ArChip, ArBanner, ArDialog, NgTemplateOutlet, ArState],
+  imports: [
+    ArTopbar,
+    ArTemplateTabs,
+    ArCard,
+    ArButton,
+    ArChip,
+    ArBanner,
+    ArDialog,
+    NgTemplateOutlet,
+    ArState,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (isPage) {
@@ -55,8 +66,8 @@ const PREVIEW_DELAY_MS = 600;
       </div>
     } @else {
       <ar-topbar
-        title="Email templates"
-        subtitle="The wording of invitations, password resets and quotation emails"
+        title="Templates"
+        subtitle="Email: the wording of invitations, password resets and quotation emails"
         help="Change what the platform's own emails say. The variables listed under each email, such as the workspace name, are filled in when it is sent. Keep the html.escape filter on anything a person typed, such as names. Restore default puts the original wording back."
       >
         @if (canEdit()) {
@@ -65,6 +76,7 @@ const PREVIEW_DELAY_MS = 600;
           </button>
         }
       </ar-topbar>
+      <ar-template-tabs />
 
       <div class="et ar-scroll">
         <nav class="et__list" aria-label="Email templates">
@@ -507,14 +519,14 @@ export class ArEmailTemplates {
   }
 
   protected goCreate(): void {
-    if (this.router) void this.router.navigate(['/settings/email-templates/new']);
+    if (this.router) void this.router.navigate(['/templates/email/new']);
     else this.openCreate();
   }
 
   protected close(): void {
     this.createDialog.set(false);
     if (this.isPage && this.router) {
-      void this.router.navigate(['/settings/email-templates']);
+      void this.router.navigate(['/templates/email']);
     }
   }
 
@@ -563,7 +575,7 @@ export class ArEmailTemplates {
       this.selectedKey.set(created.key);
       this.toast.success(`Template "${displayName}" created.`);
       if (this.isPage && this.router) {
-        void this.router.navigate(['/settings/email-templates']);
+        void this.router.navigate(['/templates/email']);
       }
     } catch (e) {
       this.createError.set(readApiError(e));

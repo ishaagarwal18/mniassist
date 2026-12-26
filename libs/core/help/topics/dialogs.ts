@@ -1138,7 +1138,7 @@ export const DIALOG_HELP: Readonly<Record<string, readonly HelpDialog[]>> = {
       text: 'Which records sync, and the ledger, group and code prefix used.',
     },
   ],
-  'settings/email-templates': [
+  'templates/email': [
     {
       name: 'New email template',
       opens: '+ New template.',
