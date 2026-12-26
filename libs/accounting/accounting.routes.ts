@@ -94,6 +94,11 @@ export const accountingRoutes: Routes = [
       import('./sales/invoices/sales-invoice-page').then((m) => m.ArSalesInvoicePage),
   },
   {
+    path: 'finance/document-posting',
+    title: 'Document posting · MNI Assist',
+    loadComponent: () => import('./finance/document-posting').then((m) => m.ArDocumentPosting),
+  },
+  {
     path: 'finance/chart-of-accounts',
     title: 'Chart of accounts · MNI Assist',
     loadComponent: () =>

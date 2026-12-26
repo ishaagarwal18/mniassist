@@ -41,6 +41,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       title="Chart of Accounts (General Ledger)"
     >
       <div actions class="topbar-actions">
+        <a ar-button="ghost" routerLink="/finance/document-posting">Document posting</a>
         @if (canCreate()) {
           <button ar-button="ghost" (click)="seedStandardAccounts()">
             &#9881; Bootstrap Standard COA
