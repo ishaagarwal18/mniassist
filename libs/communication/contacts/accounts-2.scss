@@ -614,3 +614,26 @@ ul.pp-candidates-list {
     transition: none !important;
   }
 }
+
+.pp-candidate-check {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+}
+.pp-candidate-row .pp-candidate-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pp-assign-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 12px;
+}
+.pp-assign-all {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ar-fs-sm);
+}

@@ -197,6 +197,14 @@ export class ArAccounts implements OnDestroy {
   protected readonly assignSearchTerm = signal('');
   protected readonly assignSearching = signal(false);
   protected readonly allAssignableCandidates = signal<ContactDto[]>([]);
+  /** The contacts ticked to assign in one go. Stays ticked while the search changes. */
+  protected readonly picked = signal<ReadonlySet<string>>(new Set());
+  protected readonly assigning = signal(false);
+  protected readonly pickedCount = computed(() => this.picked().size);
+  protected readonly allPicked = computed(() => {
+    const shown = this.allAssignableCandidates();
+    return shown.length > 0 && shown.every((c) => !!c.id && this.picked().has(c.id));
+  });
   protected readonly contactDialogOpen = signal(false);
 
   // ---- TreeGrid settings, presets & state ---------------------------------------------
@@ -318,6 +326,7 @@ export class ArAccounts implements OnDestroy {
 
   protected openAssignContact(): void {
     this.contactModalMode.set('assign');
+    this.picked.set(new Set());
     this.assignSearchTerm.set('');
     void this.refreshAssignableCandidates('');
   }
@@ -352,17 +361,47 @@ export class ArAccounts implements OnDestroy {
     }
   }
 
-  protected async assignContact(contact: ContactDto): Promise<void> {
+  protected isPicked(id?: string | null): boolean {
+    return !!id && this.picked().has(id);
+  }
+
+  protected togglePicked(id: string | undefined | null, on: boolean): void {
+    if (!id) return;
+    const next = new Set(this.picked());
+    if (on) next.add(id);
+    else next.delete(id);
+    this.picked.set(next);
+  }
+
+  protected pickAll(on: boolean): void {
+    const next = new Set(this.picked());
+    for (const c of this.allAssignableCandidates()) {
+      if (!c.id) continue;
+      if (on) next.add(c.id);
+      else next.delete(c.id);
+    }
+    this.picked.set(next);
+  }
+
+  /** Assigns every ticked contact to the account in one request. */
+  protected async assignPicked(): Promise<void> {
     const account = this.peopleFor();
-    if (!account || !contact.id) return;
+    const ids = [...this.picked()];
+    if (!account || ids.length === 0) return;
+    this.assigning.set(true);
     try {
-      await firstValueFrom(this.customerAccountApi.setContactAccount([contact.id], account.id));
+      await firstValueFrom(this.customerAccountApi.setContactAccount(ids, account.id));
       this.store.reload();
-      this.toast.success(`Assigned ${contact.displayName || contact.waId} to ${account.name}.`);
+      this.toast.success(
+        `Assigned ${ids.length} contact${ids.length === 1 ? '' : 's'} to ${account.name}.`,
+      );
+      this.picked.set(new Set());
       await this.loadPeople();
       this.contactModalMode.set('list');
     } catch (e) {
-      this.toast.error(readApiError(e, 'Could not assign contact to account.'));
+      this.toast.error(readApiError(e, 'Could not assign the contacts to the account.'));
+    } finally {
+      this.assigning.set(false);
     }
   }
 
