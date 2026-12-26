@@ -28,6 +28,11 @@ export const inventoryRoutes: Routes = [
     loadComponent: () => import('./stock/stock-planning').then((m) => m.ArStockPlanning),
   },
   {
+    path: 'stock/expiring',
+    title: 'Expiring stock · MNI Assist',
+    loadComponent: () => import('./stock/expiring').then((m) => m.ArExpiringLots),
+  },
+  {
     path: 'stock/quality',
     title: 'Quality � MNI Assist',
     loadComponent: () => import('./stock/quality').then((m) => m.ArQuality),

@@ -11,6 +11,8 @@ export interface PickListLineDto {
   availableAtListing: number;
   pickedQuantity?: number | null;
   short: boolean;
+  /** What a finished pick is holding aside until the goods ship. */
+  setAsideQuantity?: number;
 }
 
 export interface PickListDto {
@@ -38,6 +40,8 @@ export interface AssemblyOrderDto {
   createdAtUtc: string;
   completedAtUtc?: string | null;
   unitCostInPaise?: number | null;
+  /** The batch or serial numbers the finished part came in under. */
+  finishedLots?: string | null;
   components: {
     id: string;
     productId: string;
@@ -45,6 +49,8 @@ export interface AssemblyOrderDto {
     description: string;
     quantityPerUnit: number;
     needed: number;
+    /** The batches or serials taken, once completed. */
+    usedLots?: string | null;
   }[];
 }
 

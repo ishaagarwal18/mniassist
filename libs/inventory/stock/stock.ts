@@ -77,6 +77,10 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
         <a ar-button variant="ghost" routerLink="/stock/transfers">Transfers</a>
         <a ar-button variant="ghost" routerLink="/stock/counts">Cycle counts</a>
         <a ar-button variant="ghost" routerLink="/stock/adjustments">Adjustments</a>
+        <a ar-button variant="ghost" routerLink="/stock/parts">Part details</a>
+        <a ar-button variant="ghost" routerLink="/stock/fulfilment">Picking</a>
+        <a ar-button variant="ghost" routerLink="/stock/quality">Quality</a>
+        <a ar-button variant="ghost" routerLink="/stock/expiring">Expiring</a>
         <button ar-button type="button" variant="ghost" icon="search" (click)="openTrace()">
           Trace a number
         </button>

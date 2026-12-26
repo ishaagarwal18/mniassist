@@ -63,19 +63,30 @@ interface DraftLine extends PickedPart {
               @if (l.short) {
                 <ar-chip tone="bad">Short</ar-chip>
               }
+              @if (l.setAsideQuantity) {
+                <ar-chip tone="neutral">{{ l.setAsideQuantity }} set aside</ar-chip>
+              }
             </p>
           }
-          @if (p.state === 'Open' && canManage()) {
+          @if (p.state === 'Picked') {
+            <p class="when">
+              Picked stock is set aside until the delivery or invoice with reference
+              {{ p.reference }} is dispatched, or you cancel this list.
+            </p>
+          }
+          @if ((p.state === 'Open' || p.state === 'Picked') && canManage()) {
             <div class="acts">
-              <button
-                ar-button
-                type="button"
-                variant="primary"
-                [disabled]="busy()"
-                (click)="act(() => api.completePickList(p.id, null), 'Pick list done.')"
-              >
-                Mark all picked
-              </button>
+              @if (p.state === 'Open') {
+                <button
+                  ar-button
+                  type="button"
+                  variant="primary"
+                  [disabled]="busy()"
+                  (click)="act(() => api.completePickList(p.id, null), 'Pick list done.')"
+                >
+                  Mark all picked
+                </button>
+              }
               <button
                 ar-button
                 type="button"
@@ -109,6 +120,9 @@ interface DraftLine extends PickedPart {
           @for (c of a.components; track c.id) {
             <p class="line">
               <b class="ar-mono">{{ c.partNumber }}</b> {{ c.description }} · needs {{ c.needed }}
+              @if (c.usedLots) {
+                · took {{ c.usedLots }}
+              }
             </p>
           }
           @if (a.state === 'Open' && canManage()) {
