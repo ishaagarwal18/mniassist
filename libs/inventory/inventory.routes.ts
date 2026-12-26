@@ -1,0 +1,15 @@
+import { Routes } from '@angular/router';
+
+/** Routes of the Inventory module (inventory): the stock screens it owns inside the app shell. Purchase orders stay with operations. Map: docs/architecture/modules.md in autoreach-api. */
+export const inventoryRoutes: Routes = [
+  {
+    path: 'stock',
+    title: 'Stock · MNI Assist',
+    loadComponent: () => import('./stock/stock').then((m) => m.ArStock),
+  },
+  {
+    path: 'stock/planning',
+    title: 'Stock planning · MNI Assist',
+    loadComponent: () => import('./stock/stock-planning').then((m) => m.ArStockPlanning),
+  },
+];

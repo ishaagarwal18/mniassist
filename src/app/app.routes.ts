@@ -17,6 +17,7 @@ import { voiceRoutes } from '@autoreach/voice/routes';
 import { onboardingPages, onboardingRoutes } from '@autoreach/onboarding/routes';
 import { googleadsRoutes } from '@autoreach/googleads/routes';
 import { linkedinRoutes } from '@autoreach/linkedin/routes';
+import { inventoryRoutes } from '@autoreach/inventory/routes';
 import { indiamartRoutes } from '@autoreach/indiamart/routes';
 
 const loginPage: Route = {
@@ -231,6 +232,7 @@ export const routes: Routes = [
       ...googleadsRoutes,
       ...linkedinRoutes,
       ...indiamartRoutes,
+      ...inventoryRoutes,
     ],
   },
   {
