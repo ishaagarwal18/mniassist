@@ -295,7 +295,12 @@ export class ArQuotationForm implements OnInit {
   );
   /** GST is not charged on billing in a foreign currency: no GST column, rate or rows, and the tax is nil. */
   protected readonly taxFree = computed(() => this.quoteCurrency() !== 'INR');
-  protected readonly totals = computed(() => totalsOf(this.rows(), this.taxRate(), this.taxFree()));
+  /** The typed prices include GST, so GST is not shown (rupees only). Saved with the quotation. */
+  protected readonly pricesIncludeGst = signal(false);
+  protected readonly showGst = computed(() => !this.taxFree() && !this.pricesIncludeGst());
+  protected readonly totals = computed(() =>
+    totalsOf(this.rows(), this.taxRate(), this.taxFree(), this.pricesIncludeGst()),
+  );
   protected readonly wordsOfTotal = computed(() =>
     amountInWords(this.totals().totalPaise, this.quoteCurrency()),
   );
@@ -455,6 +460,7 @@ export class ArQuotationForm implements OnInit {
   private load(quote: QuotationDto): void {
     this.bankDetails.set(quote.bankDetails ?? '');
     this.terms.set(quote.termsAndConditions ?? '');
+    this.pricesIncludeGst.set(!!quote.pricesIncludeGst);
     this.billingEdited.set(false);
     this.currency.set(quote.currency ?? '');
     this.quote.set(quote);
@@ -1130,6 +1136,7 @@ export class ArQuotationForm implements OnInit {
           : this.billingEdited() || this.billingDefaultsLoaded()
             ? this.terms()
             : null,
+        this.taxFree() ? false : this.pricesIncludeGst(),
       );
       if (!saved?.id) {
         saved = await this.api.create(body);

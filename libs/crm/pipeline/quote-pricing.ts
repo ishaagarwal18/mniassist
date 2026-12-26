@@ -72,11 +72,15 @@ export function taxBasisPointsOf(row: QuoteRow): number | null {
   return Math.min(3000, Math.max(0, Math.round(toNumber(row.tax) * 100)));
 }
 
-/** `taxFree`: billing in a foreign currency, which carries no GST whatever rate a line has. */
+/**
+ * `taxFree`: billing in a foreign currency, which carries no GST whatever rate a line has.
+ * `includesGst`: the typed prices already include GST, so the total is what was typed and the GST is taken out of it per rate.
+ */
 export function totalsOf(
   rows: QuoteRow[],
   quoteRateBasisPoints: number,
   taxFree = false,
+  includesGst = false,
 ): QuoteTotals {
   const byRate = new Map<number, number>();
   let subtotalPaise = 0;
@@ -88,13 +92,20 @@ export function totalsOf(
   }
   const breakdown = [...byRate.entries()]
     .sort((a, b) => a[0] - b[0])
-    .map(([rateBasisPoints, netPaise]) => ({
-      rateBasisPoints,
-      netPaise,
-      taxPaise: Math.floor((netPaise * rateBasisPoints) / 10_000),
-    }));
+    .map(([rateBasisPoints, typedPaise]) => {
+      if (includesGst && !taxFree && rateBasisPoints > 0) {
+        const netPaise = Math.round((typedPaise * 10_000) / (10_000 + rateBasisPoints));
+        return { rateBasisPoints, netPaise, taxPaise: typedPaise - netPaise };
+      }
+      return {
+        rateBasisPoints,
+        netPaise: typedPaise,
+        taxPaise: Math.floor((typedPaise * rateBasisPoints) / 10_000),
+      };
+    });
   const taxPaise = breakdown.reduce((sum, t) => sum + t.taxPaise, 0);
-  return { subtotalPaise, taxPaise, totalPaise: subtotalPaise + taxPaise, breakdown };
+  const netPaise = breakdown.reduce((sum, t) => sum + t.netPaise, 0);
+  return { subtotalPaise: netPaise, taxPaise, totalPaise: netPaise + taxPaise, breakdown };
 }
 
 /** The quantity is under the price list's minimum order for this part. */

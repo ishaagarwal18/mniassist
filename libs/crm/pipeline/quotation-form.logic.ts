@@ -77,10 +77,13 @@ export function quotationPayload(
   /** Null leaves them to the workspace's defaults (a new quotation) or as they are (a saved one); blank prints none. */
   bankDetails: string | null = null,
   termsAndConditions: string | null = null,
+  /** Null leaves it as it is (off on a new quotation). */
+  pricesIncludeGst: boolean | null = null,
 ): CreateUpdateQuotationDto {
   const manual = header?.mode === 'manual';
   return {
     currency: currency || null,
+    pricesIncludeGst,
     bankDetails,
     termsAndConditions,
     enquiryId: header ? (manual ? null : header.enquiryId) : existingEnquiryId,

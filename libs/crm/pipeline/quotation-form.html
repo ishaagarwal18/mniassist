@@ -975,7 +975,7 @@
                 headerText="GST %"
                 width="90"
                 [textAlign]="'Right'"
-                [visible]="!taxFree()"
+                [visible]="showGst()"
               >
                 <ng-template #template let-r>
                   <input
@@ -1015,8 +1015,25 @@
             @if (taxFree()) {
               <p class="qe__note">GST is not charged on billing in a foreign currency.</p>
             } @else {
+              <label class="qe__switch" for="quote-incl-gst">
+                <input
+                  id="quote-incl-gst"
+                  type="checkbox"
+                  [disabled]="readOnly()"
+                  [checked]="pricesIncludeGst()"
+                  (change)="pricesIncludeGst.set($any($event.target).checked)"
+                />
+                <span
+                  >Prices include GST (GST is not shown on the quotation, only the final
+                  price)</span
+                >
+              </label>
               <label class="qe__rate" for="quote-gst">
-                <span class="ar-field__label">GST % for lines without their own rate</span>
+                <span class="ar-field__label">{{
+                  pricesIncludeGst()
+                    ? 'GST % inside the prices of lines without their own rate'
+                    : 'GST % for lines without their own rate'
+                }}</span>
                 <input
                   id="quote-gst"
                   class="ar-field__input num"
@@ -1029,11 +1046,13 @@
             }
 
             <dl class="qe__sum">
-              <div>
-                <dt>Subtotal</dt>
-                <dd>{{ money(totals().subtotalPaise) }}</dd>
-              </div>
-              @if (!taxFree()) {
+              @if (!pricesIncludeGst()) {
+                <div>
+                  <dt>Subtotal</dt>
+                  <dd>{{ money(totals().subtotalPaise) }}</dd>
+                </div>
+              }
+              @if (showGst()) {
                 @for (t of totals().breakdown; track t.rateBasisPoints) {
                   <div>
                     <dt>GST {{ ratePct(t.rateBasisPoints) }}%</dt>
@@ -1176,7 +1195,7 @@
               <p class="qe__note">
                 Used by “Save and issue”. Issuing makes the PDF final and starts the follow-up
                 cadence{{ issuedBefore() ? '; issuing again sends a new revision' : '' }}. Total
-                {{ money(totals().totalPaise) }} including GST.
+                {{ money(totals().totalPaise) }}{{ pricesIncludeGst() ? '' : ' including GST' }}.
               </p>
             }
             <div class="qf__grid">

@@ -64,6 +64,8 @@ export interface CreateUpdateInstalledAssetDto {
 export interface CreateUpdateQuotationDto {
   /** ISO code the quotation is made in. Null is the workspace's base currency. */
   currency?: string | null;
+  /** The typed prices include GST, which is then not shown. Null keeps what the quotation has (off when new). */
+  pricesIncludeGst?: boolean | null;
   /** Null takes the workspace's on a new quotation and leaves them as they are on an update; blank prints none. */
   bankDetails?: string | null;
   termsAndConditions?: string | null;
@@ -270,6 +272,8 @@ export interface QuotationDto extends FullAuditedEntityDto<string> {
   exchangeRate: number;
   /** GST is not charged on a quotation in a foreign currency. */
   isTaxFree: boolean;
+  /** The prices on the lines already include GST, which is then not shown (rupees only). */
+  pricesIncludeGst?: boolean;
   /** Where to pay, and the terms: copies of the workspace's made with the quotation, as edited on it. */
   bankDetails?: string | null;
   termsAndConditions?: string | null;

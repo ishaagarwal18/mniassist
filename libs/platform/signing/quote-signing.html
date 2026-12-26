@@ -73,7 +73,9 @@
                 <th class="num">Qty</th>
                 <th class="num">Unit price</th>
                 <th class="num">Disc.</th>
-                <th class="num">GST</th>
+                @if (!v.pricesIncludeGst) {
+                  <th class="num">GST</th>
+                }
                 <th class="num">Amount</th>
               </tr>
             </thead>
@@ -92,7 +94,9 @@
                   <td class="num">
                     {{ l.discountBasisPoints ? pct(l.discountBasisPoints) : '—' }}
                   </td>
-                  <td class="num">{{ pct(l.taxRateBasisPoints) }}</td>
+                  @if (!v.pricesIncludeGst) {
+                    <td class="num">{{ pct(l.taxRateBasisPoints) }}</td>
+                  }
                   <td class="num">{{ money(l.lineTotalInPaise) }}</td>
                 </tr>
               }
@@ -101,15 +105,17 @@
         </div>
 
         <dl class="sg__sum">
-          <div>
-            <dt>Subtotal</dt>
-            <dd>{{ money(v.subtotalInPaise) }}</dd>
-          </div>
-          @for (t of v.taxBreakdown; track t.rateBasisPoints) {
+          @if (!v.pricesIncludeGst) {
             <div>
-              <dt>GST {{ pct(t.rateBasisPoints) }}</dt>
-              <dd>{{ money(t.taxInPaise) }}</dd>
+              <dt>Subtotal</dt>
+              <dd>{{ money(v.subtotalInPaise) }}</dd>
             </div>
+            @for (t of v.taxBreakdown; track t.rateBasisPoints) {
+              <div>
+                <dt>GST {{ pct(t.rateBasisPoints) }}</dt>
+                <dd>{{ money(t.taxInPaise) }}</dd>
+              </div>
+            }
           }
           <div class="sg__sum-total">
             <dt>Total</dt>

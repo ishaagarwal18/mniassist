@@ -122,3 +122,32 @@ describe('quote rows', () => {
     expect(manual.keep).toBe(false);
   });
 });
+
+describe('prices that include GST', () => {
+  it('keeps the total at what was typed and takes the GST out of it', () => {
+    const t = totalsOf([row({ quantity: '1', price: '1180' })], 1800, false, true);
+    expect(t.totalPaise).toBe(118_000);
+    expect(t.subtotalPaise).toBe(100_000);
+    expect(t.taxPaise).toBe(18_000);
+  });
+
+  it('takes out each rate separately', () => {
+    const t = totalsOf(
+      [
+        row({ quantity: '1', price: '1180' }),
+        row({ key: 2, quantity: '1', price: '1050', tax: '5' }),
+      ],
+      1800,
+      false,
+      true,
+    );
+    expect(t.totalPaise).toBe(223_000);
+    expect(t.taxPaise).toBe(23_000);
+  });
+
+  it('is ignored in a foreign currency, which has no GST', () => {
+    const t = totalsOf([row({ quantity: '1', price: '100' })], 1800, true, true);
+    expect(t.taxPaise).toBe(0);
+    expect(t.totalPaise).toBe(10_000);
+  });
+});
