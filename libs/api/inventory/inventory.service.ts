@@ -34,6 +34,8 @@ export interface InventorySettingsDto {
   defaultCostingMethod?: CostingMethod;
   /** Goods receipt notes put what they receive into stock, set aside until inspected. */
   postGoodsReceipts?: boolean;
+  /** Adjustments and counts worth more than this, in paise, wait for approval. Null: none do. Zero: all do. */
+  adjustmentApprovalLimitInPaise?: number | null;
   /** Read-only: an ERP connection is syncing, so keeping stock here too means two records. */
   erpSyncOn?: boolean;
   /** Read-only: the workspace has the re-order portal add-on. */
@@ -96,6 +98,60 @@ export interface StockItemDto {
   /** True when the part has its own method rather than following the workspace. */
   costingMethodIsOwn?: boolean;
   locations: StockLevelDto[];
+}
+
+export type AdjustmentState = 'Pending' | 'Approved' | 'Rejected' | 'Cancelled';
+
+/** An adjustment or count that waited for approval. */
+export interface StockAdjustmentDto {
+  id: string;
+  number: string;
+  productId: string;
+  partNumber: string;
+  productName: string;
+  locationId: string;
+  locationName: string;
+  /** The change in on hand (a count: the difference it found). */
+  quantity: number;
+  isCount: boolean;
+  reason: string;
+  lotNumber?: string | null;
+  binCode?: string | null;
+  /** What the change is worth at cost, in paise. */
+  valueImpactInPaise: number;
+  state: AdjustmentState;
+  createdAtUtc: string;
+  requestedByUserId?: string | null;
+  decidedByUserId?: string | null;
+  decidedAtUtc?: string | null;
+  decisionNote?: string | null;
+}
+
+export type CycleCountScope = 'Everything' | 'ClassA' | 'ClassB' | 'ClassC' | 'Chosen';
+export type CycleCountState = 'Counting' | 'Posted' | 'Cancelled';
+
+export interface CycleCountLineDto {
+  id: string;
+  productId: string;
+  partNumber: string;
+  description: string;
+  systemQuantity: number;
+  countedQuantity?: number | null;
+  /** Posted, Waiting for approval, No difference or Not counted. */
+  outcome?: string | null;
+}
+
+export interface CycleCountDto {
+  id: string;
+  number: string;
+  name?: string | null;
+  locationId: string;
+  locationName: string;
+  scope: CycleCountScope;
+  state: CycleCountState;
+  createdAtUtc: string;
+  postedAtUtc?: string | null;
+  lines: CycleCountLineDto[];
 }
 
 export interface StockBinDto {
@@ -259,6 +315,9 @@ export interface StockMovementDto {
   binCode?: string | null;
   /** Standard costing: paid above (positive) or below the standard, for the whole receipt, in paise. */
   varianceInPaise?: number | null;
+  /** Set when the change is waiting for approval: nothing was posted. */
+  pendingAdjustmentId?: string | null;
+  pendingNumber?: string | null;
 }
 
 export interface StockQuantityInput {
@@ -314,6 +373,8 @@ export class InventoryService {
       issueOnWin: boolean;
       defaultCostingMethod?: CostingMethod;
       postGoodsReceipts?: boolean;
+      /** Always applied: null turns approval off. */
+      adjustmentApprovalLimitInPaise?: number | null;
     },
     config?: Partial<Rest.Config>,
   ) =>
@@ -542,6 +603,109 @@ export class InventoryService {
         headers: { Accept: 'application/json' },
         url: `${this.base}/set-limits`,
         body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  getAdjustments = (state?: AdjustmentState | null, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, StockAdjustmentDto[]>(
+      {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/adjustments`,
+        params: { state: state || undefined },
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  approveAdjustment = (id: string, note?: string | null, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, StockAdjustmentDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/${id}/approve-adjustment`,
+        body: { note: note || null },
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  rejectAdjustment = (id: string, note?: string | null, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, StockAdjustmentDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/${id}/reject-adjustment`,
+        body: { note: note || null },
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  cancelAdjustment = (id: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, StockAdjustmentDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/${id}/cancel-adjustment`,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  getCycleCounts = (config?: Partial<Rest.Config>) =>
+    this.restService.request<any, CycleCountDto[]>(
+      { method: 'GET', headers: { Accept: 'application/json' }, url: `${this.base}/cycle-counts` },
+      { apiName: this.apiName, ...config },
+    );
+
+  createCycleCount = (
+    input: {
+      locationId: string;
+      scope: CycleCountScope;
+      name?: string | null;
+      productIds?: string[] | null;
+    },
+    config?: Partial<Rest.Config>,
+  ) =>
+    this.restService.request<any, CycleCountDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/cycle-count`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  saveCycleCount = (
+    id: string,
+    input: { lines: { lineId: string; countedQuantity?: number | null }[] },
+    config?: Partial<Rest.Config>,
+  ) =>
+    this.restService.request<any, CycleCountDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/${id}/save-cycle-count`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  postCycleCount = (id: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, CycleCountDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/${id}/post-cycle-count`,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  cancelCycleCount = (id: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, CycleCountDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/${id}/cancel-cycle-count`,
       },
       { apiName: this.apiName, ...config },
     );

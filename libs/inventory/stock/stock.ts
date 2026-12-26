@@ -72,6 +72,8 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
     >
       @if (tracking()) {
         <a ar-button variant="ghost" routerLink="/stock/transfers">Transfers</a>
+        <a ar-button variant="ghost" routerLink="/stock/counts">Cycle counts</a>
+        <a ar-button variant="ghost" routerLink="/stock/adjustments">Adjustments</a>
         <button ar-button type="button" variant="ghost" icon="search" (click)="openTrace()">
           Trace a number
         </button>
@@ -1234,6 +1236,30 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
               }
             </select>
           </label>
+          <label class="bar__check" for="st-appr">
+            <input
+              id="st-appr"
+              type="checkbox"
+              [checked]="approvalOn()"
+              (change)="approvalOn.set($any($event.target).checked)"
+            />
+            Adjustments and counts worth more than the amount below wait for someone with the
+            approve permission before stock changes. Blank means every one.
+          </label>
+          @if (approvalOn()) {
+            <label class="ar-field" for="st-appr-limit">
+              <span class="ar-field__label"
+                >Approval needed above, ₹ (blank: every adjustment)</span
+              >
+              <input
+                id="st-appr-limit"
+                class="ar-field__input"
+                inputmode="decimal"
+                [value]="approvalLimit()"
+                (input)="approvalLimit.set($any($event.target).value)"
+              />
+            </label>
+          }
           <label class="bar__check" for="st-grn">
             <input
               id="st-grn"
@@ -1688,6 +1714,8 @@ export class ArStock {
   protected readonly costingOptions: CostingMethod[] = ['WeightedAverage', 'Fifo', 'Standard'];
   protected readonly costingStandard = signal('');
   protected readonly postGoodsReceipts = signal(false);
+  protected readonly approvalOn = signal(false);
+  protected readonly approvalLimit = signal('');
   protected readonly costingDefault = signal<CostingMethod>('WeightedAverage');
   protected readonly costingFor = signal<StockItemDto | null>(null);
   protected readonly costingChoice = signal<CostingMethod | ''>('');
@@ -2233,6 +2261,7 @@ export class ArStock {
         unitCostInPaise: m.kind === 'receive' ? cost : null,
         binId: m.kind === 'transfer' || m.kind === 'min' ? null : this.moveBin() || null,
       };
+      let waiting: string | null = null;
       switch (m.kind) {
         case 'receive':
           await firstValueFrom(this.api.receive(input));
@@ -2253,10 +2282,10 @@ export class ArStock {
           );
           break;
         case 'adjust':
-          await firstValueFrom(this.api.adjust(input));
+          waiting = (await firstValueFrom(this.api.adjust(input)))?.pendingNumber ?? null;
           break;
         case 'count':
-          await firstValueFrom(this.api.count(input));
+          waiting = (await firstValueFrom(this.api.count(input)))?.pendingNumber ?? null;
           break;
         case 'min':
           await firstValueFrom(
@@ -2269,7 +2298,11 @@ export class ArStock {
           break;
       }
       this.items.set(await firstValueFrom(this.api.getLevels()));
-      this.notice.set(MOVE_LABEL[m.kind].done.replace('{0}', m.target.partNumber));
+      this.notice.set(
+        waiting
+          ? `${m.target.partNumber}: sent for approval as ${waiting}. Stock changes when it is approved.`
+          : MOVE_LABEL[m.kind].done.replace('{0}', m.target.partNumber),
+      );
       this.move.set(null);
     } catch (e: unknown) {
       this.dialogError.set(problem(e, 'That could not be saved.'));
@@ -2344,6 +2377,10 @@ export class ArStock {
     this.issueOnWin.set(s?.issueOnWin ?? true);
     this.costingDefault.set(s?.defaultCostingMethod ?? 'WeightedAverage');
     this.postGoodsReceipts.set(s?.postGoodsReceipts ?? false);
+    this.approvalOn.set(s?.adjustmentApprovalLimitInPaise != null);
+    this.approvalLimit.set(
+      s?.adjustmentApprovalLimitInPaise ? String(s.adjustmentApprovalLimitInPaise / 100) : '',
+    );
     this.newLocation.set('');
     this.dialogError.set(null);
     this.settingsOpen.set(true);
@@ -2410,6 +2447,14 @@ export class ArStock {
   }
 
   protected async saveSettings(): Promise<void> {
+    const parsed = parseRupees(this.approvalLimit());
+    if (this.approvalOn() && parsed === undefined) {
+      this.dialogError.set(
+        'Enter the approval amount in rupees, or leave it blank for every adjustment.',
+      );
+      return;
+    }
+    const limit = this.approvalOn() ? (parsed ?? 0) : null;
     this.busy.set(true);
     this.dialogError.set(null);
     try {
@@ -2421,6 +2466,7 @@ export class ArStock {
             issueOnWin: this.issueOnWin(),
             defaultCostingMethod: this.costingDefault(),
             postGoodsReceipts: this.postGoodsReceipts(),
+            adjustmentApprovalLimitInPaise: limit,
           }),
         ),
       );

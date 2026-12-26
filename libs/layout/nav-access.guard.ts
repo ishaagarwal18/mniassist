@@ -32,6 +32,9 @@ const ACTION_PERMISSIONS: Readonly<Record<string, string>> = {
   '/sales/challans/new': 'AutoReach.DeliveryChallans.Create',
   '/sales/challans/:id/edit': 'AutoReach.DeliveryChallans.Update',
   '/sales/invoices/new': 'AutoReach.SalesInvoices.Create',
+  // Reached from the Stock page, not the menu: any stock user can open them; approving needs its own permission on the buttons.
+  '/stock/counts': 'AutoReach.Inventory',
+  '/stock/adjustments': 'AutoReach.Inventory',
   // Purchase orders and suppliers are changed under the stock permission on the server (PurchasingAppService).
   '/purchasing/orders/new': 'AutoReach.Inventory.Manage',
   '/purchasing/orders/:id/edit': 'AutoReach.Inventory.Manage',
