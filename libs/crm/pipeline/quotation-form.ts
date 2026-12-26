@@ -14,6 +14,7 @@ import {
   untracked,
 } from '@angular/core';
 import { ArQuoteRevisions } from './quote-revisions';
+import { ArCustomerQuotes } from './customer-quotes';
 import { SpaOptionDto, SpaService } from '@autoreach/api/oem/oem-pricing.service';
 import { SpaLineFindings, spaFindings, spaMargins } from './spa-line.logic';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -112,6 +113,7 @@ const STATE_LABEL: Record<QuotationState, { label: string; tone: ChipTone }> = {
     ArGrid,
     GridModule,
     ArQuoteRevisions,
+    ArCustomerQuotes,
     ArCatalogueItem,
     ArState,
     ArIcon,
@@ -376,6 +378,12 @@ export class ArQuotationForm implements OnInit {
     extraEmails: this.extraEmails(),
     templateId: this.issueTemplateId(),
   }));
+  /** The customer and the people of their account: whose earlier quotations the history beside the form shows. */
+  protected readonly historyContactIds = computed(() => {
+    const ids = this.recipients().map((r) => r.id);
+    const own = this.primaryContactId();
+    return own && !ids.includes(own) ? [own, ...ids] : ids;
+  });
   /** Ticked people the chosen channels cannot reach, to say so before issuing. */
   protected readonly unreachable = computed(() =>
     unreachable(this.issueChoice(), this.recipients()),
