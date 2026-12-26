@@ -159,15 +159,40 @@ ejs-grid[arGrid] {
     &.e-active .e-rowcell {
       background-color: var(--ar-blue-100, #e0edff) !important;
     }
+  }
 
-    td.e-rowcell {
-      padding: 6px 12px !important;
-      border-color: var(--ar-line-200, #f1f5f9) !important;
-      color: var(--ar-ink-900, #1e293b) !important;
-      font-size: 12px !important;
-      line-height: 1.35 !important;
-      vertical-align: middle !important;
+  &.ar-grid--compact,
+  &.ar-grid--phone {
+    flex: none !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+
+    .e-gridcontent,
+    .e-gridcontent > .e-content {
+      flex: none !important;
+      height: auto !important;
+      max-height: none !important;
+      min-height: 0 !important;
+      overflow: visible !important;
     }
+
+    .e-row td.e-rowcell,
+    .e-row:hover td.e-rowcell,
+    .e-row.e-hover td.e-rowcell,
+    .e-row.e-selectionbackground td.e-rowcell,
+    .e-row.e-active td.e-rowcell {
+      background-color: transparent !important;
+    }
+  }
+
+  td.e-rowcell {
+    padding: 6px 12px !important;
+    border-color: var(--ar-line-200, #f1f5f9) !important;
+    color: var(--ar-ink-900, #1e293b) !important;
+    font-size: 12px !important;
+    line-height: 1.35 !important;
+    vertical-align: middle !important;
   }
 
   .e-emptyrow td {

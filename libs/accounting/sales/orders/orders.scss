@@ -429,18 +429,23 @@
   &--draft .so-filter-chip__dot {
     background: #94a3b8;
   }
+
   &--confirmed .so-filter-chip__dot {
     background: #3b82f6;
   }
+
   &--partial .so-filter-chip__dot {
     background: #f59e0b;
   }
+
   &--dispatched .so-filter-chip__dot {
     background: #8b5cf6;
   }
+
   &--completed .so-filter-chip__dot {
     background: #10b981;
   }
+
   &--cancelled .so-filter-chip__dot {
     background: #ef4444;
   }

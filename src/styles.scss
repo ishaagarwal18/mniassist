@@ -383,7 +383,43 @@ ar-password-field > input {
 
 /* Common responsive card grid (ui/grid.ts switches to Vertical rows when container <= 1040px):
    2-column Quotation-style card grid on tablets / narrow windows (.ar-grid--compact) and
-   1-column stacked cards on phones (.ar-grid--phone), with zero horizontal scroll. */
+   1-column stacked cards on phones (.ar-grid--phone), with zero horizontal scroll.
+   Also let the whole routed page scroll instead of trapping cards inside a clipped inner grid box. */
+.shell__content > :not(router-outlet):has(ejs-grid.ar-grid--compact, ejs-grid.ar-grid--phone):not(#_):not(#_) {
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+
+  > * {
+    flex-shrink: 0 !important;
+  }
+
+  *:has(ejs-grid.ar-grid--compact, ejs-grid.ar-grid--phone):not(#_):not(#_) {
+    flex: 0 0 auto !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+}
+
+ejs-grid.ar-grid--compact:not(#_):not(#_):not(#_),
+ejs-grid.ar-grid--phone:not(#_):not(#_):not(#_) {
+  flex: none !important;
+  height: auto !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+
+  .e-gridcontent:not(#_):not(#_):not(#_),
+  .e-gridcontent:not(#_):not(#_):not(#_) > .e-content:not(#_):not(#_):not(#_) {
+    flex: none !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+}
+
 ejs-grid.ar-grid--compact,
 ejs-grid.ar-grid--phone {
   .e-gridheader:not(#_):not(#_) {
@@ -455,6 +491,14 @@ ejs-grid.ar-grid--phone {
     }
   }
 
+  .e-row td.e-rowcell:not(#_):not(#_):not(#_),
+  .e-row:hover td.e-rowcell:not(#_):not(#_):not(#_),
+  .e-row.e-hover td.e-rowcell:not(#_):not(#_):not(#_),
+  .e-row.e-selectionbackground td.e-rowcell:not(#_):not(#_):not(#_),
+  .e-row.e-active td.e-rowcell:not(#_):not(#_):not(#_) {
+    background-color: transparent !important;
+  }
+
   .e-row td.e-rowcell:not(#_):not(#_) {
     display: flex !important;
     justify-content: space-between;
@@ -491,8 +535,9 @@ ejs-grid.ar-grid--phone {
     content: none;
   }
 
-  .e-row td.e-rowcell[data-cell='Actions']:not(#_):not(#_),
-  .e-row td.e-rowcell[data-cell='Action']:not(#_):not(#_) {
+  .e-row td.e-rowcell[data-cell='']:not(#_):not(#_):not(#_),
+  .e-row td.e-rowcell[data-cell='Actions']:not(#_):not(#_):not(#_),
+  .e-row td.e-rowcell[data-cell='Action']:not(#_):not(#_):not(#_) {
     margin-top: auto;
     padding-top: 8px !important;
     border-top: 1px solid var(--ar-line-200) !important;
