@@ -12,10 +12,12 @@ import {
 import { ClickEventArgs } from '@syncfusion/ej2-navigations';
 import {
   ColumnChooserService,
+  ColumnMenuService,
   ExcelExportService,
   FilterService,
   GridComponent,
   PageService,
+  ReorderService,
   ResizeService,
   SearchService,
   SortService,
@@ -24,6 +26,16 @@ import {
 
 import { registerSyncfusionLicense } from '@autoreach/core/ui/syncfusion-license';
 import { ensureSyncfusionTheme } from '@autoreach/core/ui/syncfusion-theme';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import {
+  GridLayout,
+  arrange,
+  columnKey,
+  keysToHide,
+  parseLayout,
+  sameLayout,
+  serializeLayout,
+} from './grid-state';
 
 // Syncfusion checks the licence in each component's constructor, and Angular
 // builds the grid before this directive, so the key has to be in place as soon
@@ -76,6 +88,8 @@ let nextId = 0;
     ColumnChooserService,
     ExcelExportService,
     ResizeService,
+    ReorderService,
+    ColumnMenuService,
   ],
   host: { class: 'ar-grid' },
 })
@@ -105,6 +119,10 @@ export class ArGrid implements OnInit, DoCheck {
 
   private readonly grid = inject(GridComponent);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+  private readonly account = inject(CurrentUserService);
+  /** How the columns were laid out before this person changed them: what Reset columns goes back to. */
+  private defaults: GridLayout | null = null;
+  private restoring = false;
 
   constructor() {
     ensureSyncfusionTheme('grid');
@@ -122,6 +140,14 @@ export class ArGrid implements OnInit, DoCheck {
     grid.gridLines = 'Horizontal';
     grid.enableHover = true;
     grid.toolbarClick.subscribe((args: ClickEventArgs) => this.onToolbar(args));
+    // The order of the columns and which are shown are kept for this person, per grid, in this browser.
+    grid.created.subscribe(() => this.restoreLayout());
+    grid.columnMenuClick.subscribe((args: { item?: { id?: string } }) => {
+      if (args.item?.id?.endsWith('_resetcols')) this.resetLayout();
+    });
+    grid.actionComplete.subscribe((args: { requestType?: string }) => {
+      if (args.requestType === 'reorder' || args.requestType === 'columnstate') this.saveLayout();
+    });
     // Syncfusion's emptyRecordTemplate only takes an Angular template, so the empty row's text is
     // replaced after each render: what the page is for and what to press, not "No records to display".
     grid.dataBound.subscribe(() => {
@@ -141,9 +167,23 @@ export class ArGrid implements OnInit, DoCheck {
     if (!this.arGridTools()) {
       grid.allowPaging = false;
     } else {
+      // Columns can be dragged into a new order; the chooser shows and hides them. Both are remembered.
+      grid.allowReordering = true;
+      // The same two actions from each column's menu, for pages that hide the grid's own toolbar.
+      grid.showColumnMenu = true;
+      // Built-in and custom items can be mixed (the typings allow only one kind at a time).
+      grid.columnMenuItems = [
+        'ColumnChooser',
+        { text: 'Reset columns', id: `${this.host.id}_resetcols` },
+      ] as unknown as typeof grid.columnMenuItems;
       grid.toolbar = [
         ...(this.arGridSearch() ? ['Search'] : []),
         'ColumnChooser',
+        {
+          text: 'Reset columns',
+          tooltipText: 'Put the columns back in their original order and show the usual ones',
+          id: `${this.host.id}_resetcols`,
+        },
         'ExcelExport',
         'CsvExport',
       ];
@@ -276,8 +316,127 @@ export class ArGrid implements OnInit, DoCheck {
     }
   }
 
+  /** Where this grid's layout is kept, or null for a grid with no name of its own or without the tools. */
+  private layoutKey(): string | null {
+    const name = (this.arGrid() ?? '').trim();
+    if (!name || name === 'export' || !this.arGridTools()) return null;
+    return `ar.grid.layout.${this.account.id() ?? 'anon'}.${name}`;
+  }
+
+  private readLayout(): GridLayout | null {
+    const key = this.layoutKey();
+    if (!key) return null;
+    try {
+      return parseLayout(localStorage.getItem(key));
+    } catch {
+      return null;
+    }
+  }
+
+  /** The layout the grid has now: the order of its columns, and what was hidden or shown compared with the start. */
+  private currentLayout(): GridLayout {
+    const cols = this.grid.getColumns() as {
+      field?: string;
+      headerText?: string;
+      visible?: boolean;
+    }[];
+    const start = this.defaults;
+    const startHidden = new Set(start?.hidden ?? []);
+    const hiddenNow = cols.filter((c) => c.visible === false).map((c) => columnKey(c));
+    const keys = cols.map((c) => columnKey(c)).filter((k): k is string => !!k);
+    const hidden = keys.filter((k) => hiddenNow.includes(k) && !startHidden.has(k));
+    const shown = [...startHidden].filter((k) => keys.includes(k) && !hiddenNow.includes(k));
+    return { order: keys, hidden, shown };
+  }
+
+  private restoreLayout(): void {
+    try {
+      const cols = this.grid.getColumns() as {
+        field?: string;
+        headerText?: string;
+        visible?: boolean;
+      }[];
+      // What "the usual" is: the order as declared, and the columns hidden to begin with.
+      this.defaults = {
+        order: cols.map((c) => columnKey(c)).filter((k): k is string => !!k),
+        hidden: cols
+          .filter((c) => c.visible === false)
+          .map((c) => columnKey(c))
+          .filter((k): k is string => !!k),
+        shown: [],
+      };
+      const saved = this.readLayout();
+      if (!saved) return;
+      this.restoring = true;
+      const arranged = arrange(cols, columnKey, saved.order);
+      const keys = arranged.map((c) => columnKey(c)).filter((k): k is string => !!k);
+      const hide = new Set(keysToHide(keys, saved.hidden));
+      const show = new Set(saved.shown);
+      for (const c of arranged) {
+        const k = columnKey(c);
+        if (!k) continue;
+        if (hide.has(k)) c.visible = false;
+        else if (show.has(k)) c.visible = true;
+      }
+      this.grid.columns = arranged as unknown as typeof this.grid.columns;
+      this.grid.refreshColumns();
+    } catch {
+      // A layout that cannot be applied is left alone: the grid shows its usual columns.
+    } finally {
+      this.restoring = false;
+    }
+  }
+
+  private saveLayout(): void {
+    if (this.restoring) return;
+    const key = this.layoutKey();
+    if (!key || !this.defaults) return;
+    try {
+      const layout = this.currentLayout();
+      if (sameLayout(layout, { ...this.defaults, hidden: [], shown: [] }))
+        localStorage.removeItem(key);
+      else localStorage.setItem(key, serializeLayout(layout));
+    } catch {
+      // Storage blocked: the layout still applies until the page is left.
+    }
+  }
+
+  /** Back to the order and columns the grid started with, and forgets the kept layout. */
+  private resetLayout(): void {
+    const key = this.layoutKey();
+    try {
+      if (key) localStorage.removeItem(key);
+    } catch {
+      // ignore
+    }
+    const d = this.defaults;
+    if (!d) return;
+    this.restoring = true;
+    try {
+      const now = this.grid.getColumns() as {
+        field?: string;
+        headerText?: string;
+        visible?: boolean;
+      }[];
+      const startHidden = new Set(d.hidden);
+      const arranged = arrange(now, columnKey, d.order);
+      for (const c of arranged) {
+        const k = columnKey(c);
+        if (k) c.visible = !startHidden.has(k);
+      }
+      this.grid.columns = arranged as unknown as typeof this.grid.columns;
+      this.grid.refreshColumns();
+    } finally {
+      this.restoring = false;
+    }
+  }
+
   private onToolbar(args: ClickEventArgs): void {
     const id = args.item?.id ?? '';
+    if (id.endsWith('_resetcols')) {
+      this.resetLayout();
+      return;
+    }
     const name = this.arGrid() || 'export';
     // Only the shown columns that hold data: action columns (no field) are buttons, not values.
     const columns = this.grid.getVisibleColumns().filter((c) => !!c.field);
