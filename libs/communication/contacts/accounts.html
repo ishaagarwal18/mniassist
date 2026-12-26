@@ -491,6 +491,13 @@
           <ul class="pp-candidates-list">
             @for (c of allAssignableCandidates(); track c.id) {
               <li class="pp-candidate-row">
+                <input
+                  type="checkbox"
+                  class="pp-candidate-check"
+                  [attr.aria-label]="'Select ' + (c.displayName || c.waId)"
+                  [checked]="isPicked(c.id)"
+                  (change)="togglePicked(c.id, $any($event.target).checked)"
+                />
                 <ar-avatar
                   [name]="c.displayName || c.waId || 'Contact'"
                   [size]="34"
@@ -512,18 +519,34 @@
                     }
                   </div>
                 </div>
-                <button
-                  ar-button
-                  variant="primary"
-                  size="sm"
-                  title="Assign to {{ acc.name }}"
-                  (click)="assignContact(c)"
-                >
-                  Assign
-                </button>
               </li>
             }
           </ul>
+          <div class="pp-assign-bar">
+            <label class="pp-assign-all">
+              <input
+                type="checkbox"
+                [checked]="allPicked()"
+                (change)="pickAll($any($event.target).checked)"
+              />
+              <span>Select all shown</span>
+            </label>
+            <button
+              ar-button
+              variant="primary"
+              size="sm"
+              [disabled]="pickedCount() === 0 || assigning()"
+              (click)="assignPicked()"
+            >
+              {{
+                assigning()
+                  ? 'Assigning…'
+                  : pickedCount() === 0
+                    ? 'Assign selected'
+                    : 'Assign ' + pickedCount() + ' to ' + acc.name
+              }}
+            </button>
+          </div>
         }
       </div>
     } @else {
