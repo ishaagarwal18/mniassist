@@ -1368,6 +1368,7 @@
       @if (quote()?.id && quote()!.state !== 0 && quote()!.state !== 4) {
         <ar-quotation-actions
           [quotationId]="quote()!.id!"
+          [lines]="quote()!.lines ?? []"
           [validUntilUtc]="quote()!.validUntilUtc"
         />
       }

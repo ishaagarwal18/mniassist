@@ -107,6 +107,8 @@ export interface CreateOrderFromQuotationDto {
   customerPoDate?: string;
   paymentTermsDays?: number;
   deliveryTerms?: string;
+  /** The lines the customer accepted and how many of each; the order is made from these only. Omitted takes every line as quoted. */
+  acceptedLines?: { lineId: string; quantity: number }[];
 }
 
 export interface GetSalesOrdersInput extends PagedAndSortedResultRequestDto {
