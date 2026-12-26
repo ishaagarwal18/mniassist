@@ -13,7 +13,7 @@ import {
 } from '@autoreach/api/finance/document-posting.service';
 import { ArBanner, ArButton, ArCard } from '@autoreach/ui';
 
-type AccountKey = Exclude<keyof DocumentPostingForm, 'postInvoices' | 'postBills'>;
+type AccountKey = Exclude<keyof DocumentPostingForm, 'postInvoices' | 'postBills' | 'postPayments'>;
 
 /** Whether issued sales invoices and approved vendor bills post to the ledger, and to which accounts. Off by default. */
 @Component({
@@ -102,6 +102,41 @@ type AccountKey = Exclude<keyof DocumentPostingForm, 'postInvoices' | 'postBills
             }
           </div>
         </ar-card>
+        <ar-card heading="Payments">
+          <p class="dp__muted">
+            A customer receipt debits the bank and credits receivables. A supplier payment debits
+            payables, credits the bank for what was paid and credits TDS payable for the TDS held
+            back, split across part payments. Needs invoice and bill posting on.
+          </p>
+          <label class="dp__check">
+            <input
+              type="checkbox"
+              [checked]="!!form().postPayments"
+              [disabled]="!canEdit()"
+              (change)="patch({ postPayments: $any($event.target).checked })"
+            />
+            Post receipts and supplier payments
+          </label>
+          <div class="dp__grid">
+            @for (f of paymentFields; track f.key) {
+              <label class="ar-field">
+                <span class="ar-field__label">{{ f.label }}</span>
+                <select
+                  class="ar-field__input"
+                  [disabled]="!canEdit()"
+                  (change)="setAccount(f.key, $any($event.target).value)"
+                >
+                  <option value="" [selected]="!form()[f.key]">Choose an account</option>
+                  @for (a of ps.accounts; track a.id) {
+                    <option [value]="a.id" [selected]="a.id === form()[f.key]">
+                      {{ a.code }} · {{ a.name }}
+                    </option>
+                  }
+                </select>
+              </label>
+            }
+          </div>
+        </ar-card>
         @if (canEdit()) {
           <div>
             <button ar-button type="button" variant="primary" (click)="save()">Save</button>
@@ -147,6 +182,10 @@ export class ArDocumentPosting {
     { key: 'receivablesAccountId', label: 'Receivables (what customers owe)' },
     { key: 'salesAccountId', label: 'Sales' },
     { key: 'outputTaxAccountId', label: 'Output tax (GST payable)' },
+  ];
+  protected readonly paymentFields: { key: AccountKey; label: string }[] = [
+    { key: 'bankAccountId', label: 'Bank (money in and out)' },
+    { key: 'tdsAccountId', label: 'TDS payable' },
   ];
   protected readonly billFields: { key: AccountKey; label: string }[] = [
     { key: 'payablesAccountId', label: 'Payables (what you owe suppliers)' },
