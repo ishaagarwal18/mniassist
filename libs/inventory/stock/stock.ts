@@ -15,6 +15,8 @@ import {
   StockLotDto,
   StockMovementDto,
   StockTracking,
+  CostingMethod,
+  StockCostLayerDto,
 } from '@autoreach/api/inventory/inventory.service';
 import { ProductService } from '@autoreach/api/library/product.service';
 import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
@@ -243,7 +245,11 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
                 <ng-template #template let-i>
                   @if (i.valueInPaise != null) {
                     {{ money(i.valueInPaise) }}
-                    <span class="sub">{{ money(i.averageCostInPaise ?? 0) }} avg</span>
+                    <span class="sub">{{
+                      i.costingMethod === 'Fifo'
+                        ? 'first in, first out'
+                        : money(i.averageCostInPaise ?? 0) + ' avg'
+                    }}</span>
                   } @else {
                     —
                   }
@@ -284,6 +290,9 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
                         Minimum
                       </button>
                       <button type="button" class="act" (click)="openNumbering(i)">Tracking</button>
+                    }
+                    @if (tracking() && canSettings()) {
+                      <button type="button" class="act" (click)="openCosting(i)">Costing</button>
                     }
                     @if (i.tracking && i.tracking !== 'None') {
                       <button type="button" class="act" (click)="openLots(i)">
@@ -517,6 +526,79 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
             variant="primary"
             [disabled]="busy()"
             (click)="saveNumbering()"
+          >
+            {{ busy() ? 'Saving…' : 'Save' }}
+          </button>
+        </div>
+      </ar-dialog>
+    }
+
+    @if (costingFor(); as cf) {
+      <ar-dialog [title]="'Costing · ' + cf.partNumber" (dismiss)="costingFor.set(null)">
+        <p class="st__hint">
+          Weighted average values everything that leaves at one blended cost. First in, first out
+          values it at what the oldest receipt still on the shelf cost, so a price rise shows up in
+          the cost of sales only once the cheaper stock is used.
+        </p>
+        <label class="st__radio" for="st-cost-follow">
+          <input
+            type="radio"
+            name="st-costing"
+            id="st-cost-follow"
+            [checked]="costingChoice() === ''"
+            (change)="costingChoice.set('')"
+          />
+          Follow the workspace ({{ costingLabel(costingDefault()) }})
+        </label>
+        @for (m of costingOptions; track m) {
+          <label class="st__radio" [for]="'st-cost-' + m">
+            <input
+              type="radio"
+              name="st-costing"
+              [id]="'st-cost-' + m"
+              [checked]="costingChoice() === m"
+              (change)="costingChoice.set(m)"
+            />
+            {{ costingLabel(m) }}
+          </label>
+        }
+        @if (costingLayers().length) {
+          <table class="st__table" aria-label="Cost layers">
+            <thead>
+              <tr>
+                <th>Received</th>
+                <th>Where</th>
+                <th class="num">Left</th>
+                <th class="num">Cost each</th>
+                <th class="num">Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (l of costingLayers(); track l.id) {
+                <tr>
+                  <td>{{ day(l.receivedAtUtc) }} · {{ l.source }}</td>
+                  <td>{{ l.locationName }}</td>
+                  <td class="num">{{ n(l.remainingQuantity) }} of {{ n(l.initialQuantity) }}</td>
+                  <td class="num">{{ money(l.unitCostInPaise) }}</td>
+                  <td class="num">{{ money(l.valueInPaise) }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        }
+        @if (dialogError(); as e) {
+          <p class="st__err" role="alert">{{ e }}</p>
+        }
+        <div dialogActions>
+          <button ar-button type="button" variant="ghost" (click)="costingFor.set(null)">
+            Cancel
+          </button>
+          <button
+            ar-button
+            type="button"
+            variant="primary"
+            [disabled]="busy()"
+            (click)="saveCosting()"
           >
             {{ busy() ? 'Saving…' : 'Save' }}
           </button>
@@ -860,6 +942,25 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
             leaves stock when its delivery challan is dispatched, or when a direct invoice is
             issued.)
           </label>
+          <label class="ar-field" for="st-costing">
+            <span class="ar-field__label">Cost stock that leaves by</span>
+            <select
+              id="st-costing"
+              class="ar-field__input"
+              [value]="costingDefault()"
+              (change)="costingDefault.set($any($event.target).value)"
+            >
+              @for (m of costingOptions; track m) {
+                <option [value]="m" [selected]="m === costingDefault()">
+                  {{ costingLabel(m) }}
+                </option>
+              }
+            </select>
+            <span class="st__hint"
+              >Changing it revalues nothing: stock already here is carried at its average cost until
+              it is used. A single part can have its own method (Costing, on its row).</span
+            >
+          </label>
           <div class="locs">
             <span class="ar-field__label">Locations</span>
             @for (l of locations(); track l.id) {
@@ -993,6 +1094,20 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
       gap: 8px;
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
+    }
+    .st__table {
+      width: 100%;
+      border-collapse: collapse;
+      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
+    }
+    .st__table th,
+    .st__table td {
+      padding: 6px 8px;
+      text-align: left;
+      border-bottom: 1px solid var(--ar-line-200);
+    }
+    .st__table .num {
+      text-align: right;
     }
     .st__ok {
       margin: 0;
@@ -1230,6 +1345,11 @@ export class ArStock {
   protected readonly erpName = signal('Tally or SAP');
 
   // Batch and serial tracking.
+  protected readonly costingOptions: CostingMethod[] = ['WeightedAverage', 'Fifo'];
+  protected readonly costingDefault = signal<CostingMethod>('WeightedAverage');
+  protected readonly costingFor = signal<StockItemDto | null>(null);
+  protected readonly costingChoice = signal<CostingMethod | ''>('');
+  protected readonly costingLayers = signal<StockCostLayerDto[]>([]);
   protected readonly numberingOptions: StockTracking[] = ['None', 'Batch', 'Serial'];
   protected readonly numberingFor = signal<StockItemDto | null>(null);
   protected readonly numberingChoice = signal<StockTracking>('None');
@@ -1292,6 +1412,7 @@ export class ArStock {
         firstValueFrom(this.api.getLevels()),
       ]);
       this.settings.set(settings);
+      this.costingDefault.set(settings.defaultCostingMethod ?? 'WeightedAverage');
       this.locations.set(locations);
       this.items.set(items);
       if (settings.keptIn === 'Erp') {
@@ -1355,6 +1476,44 @@ export class ArStock {
 
   protected money(paise: number): string {
     return rupees(Math.round(paise));
+  }
+
+  protected costingLabel(m: CostingMethod): string {
+    return m === 'Fifo' ? 'First in, first out (FIFO)' : 'Weighted average';
+  }
+
+  protected async openCosting(item: StockItemDto): Promise<void> {
+    this.dialogError.set(null);
+    this.costingChoice.set(item.costingMethodIsOwn ? (item.costingMethod ?? '') : '');
+    this.costingLayers.set([]);
+    this.costingFor.set(item);
+    try {
+      this.costingLayers.set(await firstValueFrom(this.api.getCostLayers(item.productId)));
+    } catch {
+      this.costingLayers.set([]);
+    }
+  }
+
+  protected async saveCosting(): Promise<void> {
+    const item = this.costingFor();
+    if (!item) return;
+    this.busy.set(true);
+    this.dialogError.set(null);
+    try {
+      const method = this.costingChoice();
+      await firstValueFrom(
+        this.api.setCostingMethod({ productId: item.productId, method: method || null }),
+      );
+      this.items.set(await firstValueFrom(this.api.getLevels()));
+      this.notice.set(
+        `${item.partNumber}: ${method ? this.costingLabel(method) : 'follows the workspace'}.`,
+      );
+      this.costingFor.set(null);
+    } catch (e: unknown) {
+      this.dialogError.set(problem(e, 'The costing method could not be changed.'));
+    } finally {
+      this.busy.set(false);
+    }
   }
 
   protected numberingLabel(t: StockTracking): string {
@@ -1642,6 +1801,7 @@ export class ArStock {
     this.kept.set(s?.keptIn ?? 'NotTracked');
     this.defaultLocation.set(s?.defaultLocationId ?? '');
     this.issueOnWin.set(s?.issueOnWin ?? true);
+    this.costingDefault.set(s?.defaultCostingMethod ?? 'WeightedAverage');
     this.newLocation.set('');
     this.dialogError.set(null);
     this.settingsOpen.set(true);
@@ -1717,6 +1877,7 @@ export class ArStock {
             keptIn: this.kept(),
             defaultLocationId: this.defaultLocation() || null,
             issueOnWin: this.issueOnWin(),
+            defaultCostingMethod: this.costingDefault(),
           }),
         ),
       );
