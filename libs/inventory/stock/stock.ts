@@ -19,6 +19,7 @@ import {
   CostingMethod,
   StockCostLayerDto,
   StockBinDto,
+  StockLevelDto,
 } from '@autoreach/api/inventory/inventory.service';
 import { ProductService } from '@autoreach/api/library/product.service';
 import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
@@ -266,7 +267,9 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
                     <span class="sub">{{
                       i.costingMethod === 'Fifo'
                         ? 'first in, first out'
-                        : money(i.averageCostInPaise ?? 0) + ' avg'
+                        : i.costingMethod === 'Standard'
+                          ? 'standard cost'
+                          : money(i.averageCostInPaise ?? 0) + ' avg'
                     }}</span>
                   } @else {
                     —
@@ -281,7 +284,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
                       }}{{ l.minLevel != null ? ' (min ' + n(l.minLevel) + ')' : ''
                       }}{{ l.maxLevel != null ? ' (max ' + n(l.maxLevel) + ')' : ''
                       }}{{ l.quarantine ? ' · ' + n(l.quarantine) + ' set aside' : ''
-                      }}{{ l.binCode ? ' · bin ' + l.binCode : ''
+                      }}{{ l.binCode ? ' · usual bin ' + l.binCode : '' }}{{ binText(l)
                       }}{{ l.isOver ? ' · over' : '' }}</span
                     >
                   }
@@ -314,6 +317,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
                       <button type="button" class="act" (click)="openNumbering(i)">Tracking</button>
                     }
                     @if (tracking() && canManage()) {
+                      <button type="button" class="act" (click)="openPut(i)">Put away</button>
                       <button type="button" class="act" (click)="openAside(i)">Set aside</button>
                       <button type="button" class="act" (click)="openLimits(i)">
                         Bin and limits
@@ -374,7 +378,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
             id="st-location"
             class="ar-field__input"
             [value]="moveLocation()"
-            (change)="moveLocation.set($any($event.target).value)"
+            (change)="pickMoveLocation($any($event.target).value)"
           >
             @for (l of activeLocations(); track l.id) {
               <option [value]="l.id">{{ l.name }}</option>
@@ -395,6 +399,29 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
                 @if (l.id !== moveLocation()) {
                   <option [value]="l.id" [selected]="l.id === moveTo()">{{ l.name }}</option>
                 }
+              }
+            </select>
+          </label>
+        }
+        @if (m.kind !== 'min' && m.kind !== 'transfer' && moveBins().length) {
+          <label class="ar-field" for="st-bin">
+            <span class="ar-field__label"
+              >Bin
+              <span class="ar-field__opt">{{
+                m.kind === 'receive'
+                  ? "(optional: the part's usual bin if blank)"
+                  : '(optional: taken from what has no bin, then the usual bin, if blank)'
+              }}</span></span
+            >
+            <select
+              id="st-bin"
+              class="ar-field__input"
+              [value]="moveBin()"
+              (change)="moveBin.set($any($event.target).value)"
+            >
+              <option value="" [selected]="!moveBin()">No bin named</option>
+              @for (b of moveBins(); track b.id) {
+                <option [value]="b.id" [selected]="b.id === moveBin()">{{ b.code }}</option>
               }
             </select>
           </label>
@@ -556,6 +583,79 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
             (click)="saveNumbering()"
           >
             {{ busy() ? 'Saving…' : 'Save' }}
+          </button>
+        </div>
+      </ar-dialog>
+    }
+
+    @if (putFor(); as pf) {
+      <ar-dialog [title]="'Put away · ' + pf.partNumber" (dismiss)="putFor.set(null)">
+        <p class="st__hint">
+          Move stock between bins at a location, or put away stock that has no bin yet. On hand does
+          not change.
+        </p>
+        <label class="ar-field" for="st-put-loc">
+          <span class="ar-field__label">Location</span>
+          <select
+            id="st-put-loc"
+            class="ar-field__input"
+            [value]="putLocation()"
+            (change)="pickPutLocation($any($event.target).value)"
+          >
+            @for (l of pf.locations; track l.locationId) {
+              <option [value]="l.locationId" [selected]="l.locationId === putLocation()">
+                {{ l.locationName }}
+              </option>
+            }
+          </select>
+        </label>
+        <label class="ar-field" for="st-put-from">
+          <span class="ar-field__label">From</span>
+          <select
+            id="st-put-from"
+            class="ar-field__input"
+            [value]="putFrom()"
+            (change)="putFrom.set($any($event.target).value)"
+          >
+            <option value="" [selected]="!putFrom()">Stock with no bin yet</option>
+            @for (b of putHeld(); track b.binId) {
+              <option [value]="b.binId" [selected]="b.binId === putFrom()">
+                {{ b.code }} ({{ n(b.onHand) }})
+              </option>
+            }
+          </select>
+        </label>
+        <label class="ar-field" for="st-put-to">
+          <span class="ar-field__label">To</span>
+          <select
+            id="st-put-to"
+            class="ar-field__input"
+            [value]="putTo()"
+            (change)="putTo.set($any($event.target).value)"
+          >
+            <option value="" [selected]="!putTo()">Choose a bin…</option>
+            @for (b of putBins(); track b.id) {
+              <option [value]="b.id" [selected]="b.id === putTo()">{{ b.code }}</option>
+            }
+          </select>
+        </label>
+        <label class="ar-field" for="st-put-qty">
+          <span class="ar-field__label">Quantity</span>
+          <input
+            id="st-put-qty"
+            class="ar-field__input"
+            inputmode="decimal"
+            [value]="putQty()"
+            (input)="putQty.set($any($event.target).value)"
+          />
+        </label>
+        @if (dialogError(); as e) {
+          <p class="st__err" role="alert">{{ e }}</p>
+        }
+        <div dialogActions>
+          <button ar-button type="button" variant="ghost" (click)="putFor.set(null)">Cancel</button>
+          <button ar-button type="button" variant="primary" [disabled]="busy()" (click)="savePut()">
+            {{ busy() ? 'Saving…' : 'Move' }}
           </button>
         </div>
       </ar-dialog>
@@ -747,6 +847,22 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
               (change)="costingChoice.set(m)"
             />
             {{ costingLabel(m) }}
+          </label>
+        }
+        @if (costingChoice() === 'Standard') {
+          <label class="ar-field" for="st-cost-std">
+            <span class="ar-field__label">Standard cost per unit, ₹ before GST</span>
+            <input
+              id="st-cost-std"
+              class="ar-field__input"
+              inputmode="decimal"
+              [value]="costingStandard()"
+              (input)="costingStandard.set($any($event.target).value)"
+            />
+            <span class="st__hint"
+              >Stock is valued and issued at this. What a receipt costs above or below it is
+              recorded as a price variance on the receipt and shown in the stock report.</span
+            >
           </label>
         }
         @if (costingLayers().length) {
@@ -1117,6 +1233,17 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
                 <option [value]="l.id" [selected]="l.id === defaultLocation()">{{ l.name }}</option>
               }
             </select>
+          </label>
+          <label class="bar__check" for="st-grn">
+            <input
+              id="st-grn"
+              type="checkbox"
+              [checked]="postGoodsReceipts()"
+              (change)="postGoodsReceipts.set($any($event.target).checked)"
+            />
+            Goods receipt notes put what they receive into stock, set aside until inspected;
+            accepted quantities are released and rejected ones written off. Leave off if you receive
+            against purchase orders, which already posts stock.
           </label>
           <label class="bar__check" for="st-issue">
             <input
@@ -1526,6 +1653,8 @@ export class ArStock {
   protected readonly moveLots = signal('');
   protected readonly moveExpiry = signal('');
   protected readonly moveCost = signal('');
+  protected readonly moveBin = signal('');
+  protected readonly moveBins = signal<StockBinDto[]>([]);
 
   // Stock kept in Tally or SAP.
   protected readonly erpRows = signal<ErpStockDto[]>([]);
@@ -1533,6 +1662,18 @@ export class ArStock {
   protected readonly erpName = signal('Tally or SAP');
 
   // Batch and serial tracking.
+  protected readonly putFor = signal<StockItemDto | null>(null);
+  protected readonly putLocation = signal('');
+  protected readonly putFrom = signal('');
+  protected readonly putTo = signal('');
+  protected readonly putQty = signal('');
+  protected readonly putBins = signal<StockBinDto[]>([]);
+  protected readonly putHeld = computed(
+    () =>
+      this.putFor()
+        ?.locations.find((l) => l.locationId === this.putLocation())
+        ?.bins?.filter((b) => b.onHand > 0) ?? [],
+  );
   protected readonly asideFor = signal<StockItemDto | null>(null);
   protected readonly asideLocation = signal('');
   protected readonly asideRelease = signal(false);
@@ -1544,7 +1685,9 @@ export class ArStock {
   protected readonly limitsMax = signal('');
   protected readonly limitsSafety = signal('');
   protected readonly limitsBins = signal<StockBinDto[]>([]);
-  protected readonly costingOptions: CostingMethod[] = ['WeightedAverage', 'Fifo'];
+  protected readonly costingOptions: CostingMethod[] = ['WeightedAverage', 'Fifo', 'Standard'];
+  protected readonly costingStandard = signal('');
+  protected readonly postGoodsReceipts = signal(false);
   protected readonly costingDefault = signal<CostingMethod>('WeightedAverage');
   protected readonly costingFor = signal<StockItemDto | null>(null);
   protected readonly costingChoice = signal<CostingMethod | ''>('');
@@ -1638,6 +1781,7 @@ export class ArStock {
         TransferIn: 'Moved in',
         QuarantineIn: 'Set aside',
         QuarantineOut: 'Released from set aside',
+        BinMove: 'Moved between bins',
       }[kind] ?? kind
     );
   }
@@ -1677,6 +1821,61 @@ export class ArStock {
 
   protected money(paise: number): string {
     return rupees(Math.round(paise));
+  }
+
+  protected openPut(item: StockItemDto): void {
+    this.dialogError.set(null);
+    this.putFor.set(item);
+    this.putQty.set('');
+    this.putFrom.set('');
+    this.putTo.set('');
+    this.pickPutLocation(item.locations[0]?.locationId ?? '');
+  }
+
+  protected pickPutLocation(locationId: string): void {
+    this.putLocation.set(locationId);
+    this.putFrom.set('');
+    this.putTo.set('');
+    this.putBins.set([]);
+    if (locationId) {
+      void firstValueFrom(this.api.getBins(locationId))
+        .then((bins) => this.putBins.set(bins.filter((b) => b.isActive)))
+        .catch(() => this.putBins.set([]));
+    }
+  }
+
+  protected async savePut(): Promise<void> {
+    const item = this.putFor();
+    if (!item) return;
+    const quantity = Number(this.putQty().trim().replace(/,/g, ''));
+    if (!this.putTo()) {
+      this.dialogError.set('Choose the bin to move it to.');
+      return;
+    }
+    if (!(quantity > 0)) {
+      this.dialogError.set('Enter a quantity above zero.');
+      return;
+    }
+    this.busy.set(true);
+    this.dialogError.set(null);
+    try {
+      await firstValueFrom(
+        this.api.moveBin({
+          productId: item.productId,
+          locationId: this.putLocation(),
+          fromBinId: this.putFrom() || null,
+          toBinId: this.putTo(),
+          quantity,
+        }),
+      );
+      this.items.set(await firstValueFrom(this.api.getLevels()));
+      this.notice.set(`${item.partNumber}: ${this.n(quantity)} moved.`);
+      this.putFor.set(null);
+    } catch (e: unknown) {
+      this.dialogError.set(problem(e, 'That could not be moved.'));
+    } finally {
+      this.busy.set(false);
+    }
   }
 
   protected openAside(item: StockItemDto): void {
@@ -1780,12 +1979,19 @@ export class ArStock {
   }
 
   protected costingLabel(m: CostingMethod): string {
-    return m === 'Fifo' ? 'First in, first out (FIFO)' : 'Weighted average';
+    return m === 'Fifo'
+      ? 'First in, first out (FIFO)'
+      : m === 'Standard'
+        ? 'Standard cost'
+        : 'Weighted average';
   }
 
   protected async openCosting(item: StockItemDto): Promise<void> {
     this.dialogError.set(null);
     this.costingChoice.set(item.costingMethodIsOwn ? (item.costingMethod ?? '') : '');
+    this.costingStandard.set(
+      item.standardCostInPaise != null ? (item.standardCostInPaise / 100).toFixed(2) : '',
+    );
     this.costingLayers.set([]);
     this.costingFor.set(item);
     try {
@@ -1802,8 +2008,17 @@ export class ArStock {
     this.dialogError.set(null);
     try {
       const method = this.costingChoice();
+      const standard = method === 'Standard' ? parseRupees(this.costingStandard()) : null;
+      if (method === 'Standard' && !standard) {
+        this.dialogError.set('Enter the standard cost per unit in rupees.');
+        return;
+      }
       await firstValueFrom(
-        this.api.setCostingMethod({ productId: item.productId, method: method || null }),
+        this.api.setCostingMethod({
+          productId: item.productId,
+          method: method || null,
+          standardCostInPaise: standard,
+        }),
       );
       this.items.set(await firstValueFrom(this.api.getLevels()));
       this.notice.set(
@@ -1885,6 +2100,28 @@ export class ArStock {
     }
   }
 
+  protected pickMoveLocation(locationId: string): void {
+    this.moveLocation.set(locationId);
+    this.moveBin.set('');
+    this.loadMoveBins(locationId);
+  }
+
+  private loadMoveBins(locationId: string): void {
+    this.moveBins.set([]);
+    if (!locationId) return;
+    void firstValueFrom(this.api.getBins(locationId))
+      .then((bins) => this.moveBins.set(bins.filter((b) => b.isActive)))
+      .catch(() => this.moveBins.set([]));
+  }
+
+  protected binText(l: StockLevelDto): string {
+    const bins = l.bins ?? [];
+    if (!bins.length) return '';
+    const parts = bins.map((b) => `${b.code}: ${this.n(b.onHand)}`);
+    if ((l.unbinned ?? 0) > 0) parts.push(`no bin: ${this.n(l.unbinned ?? 0)}`);
+    return ' · ' + parts.join(', ');
+  }
+
   protected openMove(item: StockItemDto | null, kind: MoveKind): void {
     this.dialogError.set(null);
     this.moveQty.set('');
@@ -1901,6 +2138,8 @@ export class ArStock {
       this.activeLocations()[0]?.id ??
       '';
     this.moveLocation.set(at);
+    this.moveBin.set('');
+    this.loadMoveBins(at);
     if (item && kind === 'min') {
       const min = item.locations.find((l) => l.locationId === at)?.minLevel;
       this.moveQty.set(min != null ? String(min) : '');
@@ -1992,6 +2231,7 @@ export class ArStock {
         reason: this.moveReason().trim() || null,
         lots: lots.lots,
         unitCostInPaise: m.kind === 'receive' ? cost : null,
+        binId: m.kind === 'transfer' || m.kind === 'min' ? null : this.moveBin() || null,
       };
       switch (m.kind) {
         case 'receive':
@@ -2103,6 +2343,7 @@ export class ArStock {
     this.defaultLocation.set(s?.defaultLocationId ?? '');
     this.issueOnWin.set(s?.issueOnWin ?? true);
     this.costingDefault.set(s?.defaultCostingMethod ?? 'WeightedAverage');
+    this.postGoodsReceipts.set(s?.postGoodsReceipts ?? false);
     this.newLocation.set('');
     this.dialogError.set(null);
     this.settingsOpen.set(true);
@@ -2179,6 +2420,7 @@ export class ArStock {
             defaultLocationId: this.defaultLocation() || null,
             issueOnWin: this.issueOnWin(),
             defaultCostingMethod: this.costingDefault(),
+            postGoodsReceipts: this.postGoodsReceipts(),
           }),
         ),
       );

@@ -3,7 +3,7 @@ import { Injectable, inject } from '@angular/core';
 
 export type StockKeptIn = 'NotTracked' | 'AutoReach' | 'Erp';
 /** How stock that leaves is costed. */
-export type CostingMethod = 'WeightedAverage' | 'Fifo';
+export type CostingMethod = 'WeightedAverage' | 'Fifo' | 'Standard';
 export type StockMovementKind =
   | 'Opening'
   | 'Receipt'
@@ -13,7 +13,8 @@ export type StockMovementKind =
   | 'TransferOut'
   | 'TransferIn'
   | 'QuarantineIn'
-  | 'QuarantineOut';
+  | 'QuarantineOut'
+  | 'BinMove';
 
 /** Stock moved between two locations. */
 export interface StockTransferInput {
@@ -31,6 +32,8 @@ export interface InventorySettingsDto {
   issueOnWin: boolean;
   /** How stock that leaves is costed unless the part has its own method. */
   defaultCostingMethod?: CostingMethod;
+  /** Goods receipt notes put what they receive into stock, set aside until inspected. */
+  postGoodsReceipts?: boolean;
   /** Read-only: an ERP connection is syncing, so keeping stock here too means two records. */
   erpSyncOn?: boolean;
   /** Read-only: the workspace has the re-order portal add-on. */
@@ -61,6 +64,10 @@ export interface StockLevelDto {
   /** The bin the part is normally kept in here. */
   binId?: string | null;
   binCode?: string | null;
+  /** How much of this part each bin holds here. */
+  bins?: { binId: string; code: string; onHand: number }[];
+  /** On hand that has no bin yet. */
+  unbinned?: number;
 }
 
 export interface StockItemDto {
@@ -82,6 +89,8 @@ export interface StockItemDto {
   valueInPaise?: number | null;
   /** Dispatched on transfer orders and not yet received. */
   inTransit?: number;
+  /** The fixed cost per unit, in paise, for standard costing. */
+  standardCostInPaise?: number | null;
   /** The method this part is costed by. */
   costingMethod?: CostingMethod;
   /** True when the part has its own method rather than following the workspace. */
@@ -100,6 +109,22 @@ export interface StockBinDto {
   shelf?: string | null;
   maxCapacity?: number | null;
   isActive: boolean;
+  /** Units of all parts in the bin. */
+  onHand?: number;
+  /** Holds more than its capacity. */
+  isOver?: boolean;
+}
+
+/** One part in one bin. */
+export interface StockBinContentDto {
+  binId: string;
+  binCode: string;
+  locationId: string;
+  locationName: string;
+  productId: string;
+  partNumber: string;
+  name: string;
+  onHand: number;
 }
 
 export interface SaveStockBinInput {
@@ -137,6 +162,8 @@ export interface TransferOrderDto {
   toLocationName: string;
   state: TransferOrderState;
   note?: string | null;
+  /** When it is expected to arrive. */
+  expectedOn?: string | null;
   createdAtUtc: string;
   dispatchedAtUtc?: string | null;
   receivedAtUtc?: string | null;
@@ -147,6 +174,7 @@ export interface CreateTransferOrderInput {
   fromLocationId: string;
   toLocationId: string;
   note?: string | null;
+  expectedOn?: string | null;
   lines: { productId: string; quantity: number }[];
 }
 
@@ -162,6 +190,8 @@ export interface StockCostLayerDto {
   valueInPaise: number;
   /** Receipt, Opening, Transfer, Return or Adjustment. */
   source: string;
+  /** The batch or serial number this layer came in as. */
+  lotNumber?: string | null;
 }
 
 export type StockTracking = 'None' | 'Batch' | 'Serial';
@@ -225,6 +255,10 @@ export interface StockMovementDto {
   /** What each unit was worth when it moved, in paise. */
   unitCostInPaise?: number | null;
   purchaseOrderId?: string | null;
+  /** The bin the stock went into or came out of. */
+  binCode?: string | null;
+  /** Standard costing: paid above (positive) or below the standard, for the whole receipt, in paise. */
+  varianceInPaise?: number | null;
 }
 
 export interface StockQuantityInput {
@@ -237,6 +271,8 @@ export interface StockQuantityInput {
   lots?: StockLotLine[] | null;
   /** Receiving: each unit's cost in paise before GST; moves the average cost. */
   unitCostInPaise?: number | null;
+  /** The bin the stock goes into (receiving) or comes out of; for a count, the bin counted. */
+  binId?: string | null;
 }
 
 export interface StockImportLineDto {
@@ -277,6 +313,7 @@ export class InventoryService {
       defaultLocationId?: string | null;
       issueOnWin: boolean;
       defaultCostingMethod?: CostingMethod;
+      postGoodsReceipts?: boolean;
     },
     config?: Partial<Rest.Config>,
   ) =>
@@ -509,6 +546,43 @@ export class InventoryService {
       { apiName: this.apiName, ...config },
     );
 
+  /** Moves stock between bins at a location; no from-bin puts away stock that has no bin yet. */
+  moveBin = (
+    input: {
+      productId: string;
+      locationId: string;
+      fromBinId?: string | null;
+      toBinId: string;
+      quantity: number;
+      reason?: string | null;
+    },
+    config?: Partial<Rest.Config>,
+  ) =>
+    this.restService.request<any, StockMovementDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/move-bin`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  getBinStock = (
+    locationId?: string | null,
+    binId?: string | null,
+    config?: Partial<Rest.Config>,
+  ) =>
+    this.restService.request<any, StockBinContentDto[]>(
+      {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/bin-stock`,
+        params: { locationId: locationId || undefined, binId: binId || undefined },
+      },
+      { apiName: this.apiName, ...config },
+    );
+
   /** Sets stock aside so it cannot be sold, or releases it. */
   quarantine = (
     input: {
@@ -589,7 +663,7 @@ export class InventoryService {
 
   /** A part's own costing method; null follows the workspace's. */
   setCostingMethod = (
-    input: { productId: string; method: CostingMethod | null },
+    input: { productId: string; method: CostingMethod | null; standardCostInPaise?: number | null },
     config?: Partial<Rest.Config>,
   ) =>
     this.restService.request<any, StockItemDto>(
