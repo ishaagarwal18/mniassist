@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 :host {
   display: flex;
   flex-direction: column;
@@ -10,8 +12,37 @@
   min-height: 0;
   padding: 20px 24px 28px;
 }
-.qf__wrap {
+.qf__layout {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   max-width: 1120px;
+  margin: 0 auto;
+}
+// Wide screens: the customer's quotation history sits beside the form.
+@include bp.wide {
+  .qf__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    align-items: start;
+    max-width: 1520px;
+  }
+  .qf__side {
+    position: sticky;
+    top: 0;
+    max-height: calc(100vh - 140px);
+    overflow-y: auto;
+  }
+}
+.qf__side {
+  padding: 14px;
+  border: 1px solid var(--ar-line-200);
+  border-radius: var(--ar-radius-card);
+  background: var(--ar-white);
+}
+.qf__wrap {
+  min-width: 0;
+  width: 100%;
   margin: 0 auto;
   display: flex;
   flex-direction: column;

@@ -57,242 +57,543 @@
 </ar-topbar>
 
 <div class="qf ar-scroll">
-  <div class="qf__wrap">
-    @if (error(); as msg) {
-      <ar-banner tone="bad">{{ msg }}</ar-banner>
-    }
+  <div class="qf__layout">
+    <div class="qf__wrap">
+      @if (error(); as msg) {
+        <ar-banner tone="bad">{{ msg }}</ar-banner>
+      }
 
-    @if (loading()) {
-      <ar-state [loading]="true" />
-    } @else {
-      <!-- 1. Who it is for -->
-      <ar-card heading="Customer" [class.qf__card--above]="enquiryDropdownOpen()">
-        @if (isNew()) {
-          <div class="qf__modes" role="radiogroup" aria-label="What the quotation is for">
-            <label class="qf__mode" [class.qf__mode--on]="header().mode === 'enquiry'">
-              <input
-                type="radio"
-                name="quote-for"
-                [checked]="header().mode === 'enquiry'"
-                (change)="setMode('enquiry')"
-              />
-              <span>
-                <strong>Against an enquiry</strong>
-                <small>Answers an open enquiry on the pipeline</small>
-              </span>
-            </label>
-            <label class="qf__mode" [class.qf__mode--on]="header().mode === 'manual'">
-              <input
-                type="radio"
-                name="quote-for"
-                [checked]="header().mode === 'manual'"
-                (change)="setMode('manual')"
-              />
-              <span>
-                <strong>Manual quotation</strong>
-                <small>For a customer directly, with no enquiry yet</small>
-              </span>
-            </label>
-          </div>
-
-          @if (header().mode === 'enquiry') {
-            <div class="ar-field">
-              <label class="ar-field__label" for="quote-enquiry">
-                Enquiry <span class="qf__req">*</span>
+      @if (loading()) {
+        <ar-state [loading]="true" />
+      } @else {
+        <!-- 1. Who it is for -->
+        <ar-card heading="Customer" [class.qf__card--above]="enquiryDropdownOpen()">
+          @if (isNew()) {
+            <div class="qf__modes" role="radiogroup" aria-label="What the quotation is for">
+              <label class="qf__mode" [class.qf__mode--on]="header().mode === 'enquiry'">
+                <input
+                  type="radio"
+                  name="quote-for"
+                  [checked]="header().mode === 'enquiry'"
+                  (change)="setMode('enquiry')"
+                />
+                <span>
+                  <strong>Against an enquiry</strong>
+                  <small>Answers an open enquiry on the pipeline</small>
+                </span>
               </label>
-              @if (openEnquiryCards().length) {
-                <div class="qf-enq-picker">
-                  <button
-                    id="quote-enquiry"
-                    type="button"
-                    class="ar-field__input qf-enq-trigger"
-                    [attr.aria-expanded]="enquiryDropdownOpen()"
-                    aria-haspopup="listbox"
-                    (click)="toggleEnquiryDropdown()"
-                  >
-                    @if (selectedEnquiryCard(); as sel) {
-                      <span class="qf-enq-trigger__text">
-                        <span class="ar-mono qf-enq-trigger__ref">{{ sel.reference }}</span>
-                        <span>· {{ sel.title }}</span>
-                        @if (sel.company) {
-                          <span class="qf-enq-trigger__sub">— {{ sel.company }}</span>
-                        }
-                      </span>
-                    } @else {
-                      <span class="qf-enq-trigger__placeholder">Pick an open enquiry…</span>
-                    }
-                    <span
-                      class="qf-enq-trigger__chev"
-                      [class.qf-enq-trigger__chev--open]="enquiryDropdownOpen()"
-                    >
-                      <ar-icon name="chevron" [size]="14" />
-                    </span>
-                  </button>
+              <label class="qf__mode" [class.qf__mode--on]="header().mode === 'manual'">
+                <input
+                  type="radio"
+                  name="quote-for"
+                  [checked]="header().mode === 'manual'"
+                  (change)="setMode('manual')"
+                />
+                <span>
+                  <strong>Manual quotation</strong>
+                  <small>For a customer directly, with no enquiry yet</small>
+                </span>
+              </label>
+            </div>
 
-                  @if (enquiryDropdownOpen()) {
-                    <div class="qf-enq-dropdown" role="dialog" aria-label="Choose enquiry">
-                      <div class="qf-enq-dropdown__left">
-                        <div class="qf-enq-dropdown__search">
-                          <input
-                            type="search"
-                            class="ar-field__input qf-enq-dropdown__input"
-                            placeholder="Search enquiry ref, title, customer…"
-                            [value]="enquirySearch()"
-                            (input)="enquirySearch.set($any($event.target).value)"
-                          />
+            @if (header().mode === 'enquiry') {
+              <div class="ar-field">
+                <label class="ar-field__label" for="quote-enquiry">
+                  Enquiry <span class="qf__req">*</span>
+                </label>
+                @if (openEnquiryCards().length) {
+                  <div class="qf-enq-picker">
+                    <button
+                      id="quote-enquiry"
+                      type="button"
+                      class="ar-field__input qf-enq-trigger"
+                      [attr.aria-expanded]="enquiryDropdownOpen()"
+                      aria-haspopup="listbox"
+                      (click)="toggleEnquiryDropdown()"
+                    >
+                      @if (selectedEnquiryCard(); as sel) {
+                        <span class="qf-enq-trigger__text">
+                          <span class="ar-mono qf-enq-trigger__ref">{{ sel.reference }}</span>
+                          <span>· {{ sel.title }}</span>
+                          @if (sel.company) {
+                            <span class="qf-enq-trigger__sub">— {{ sel.company }}</span>
+                          }
+                        </span>
+                      } @else {
+                        <span class="qf-enq-trigger__placeholder">Pick an open enquiry…</span>
+                      }
+                      <span
+                        class="qf-enq-trigger__chev"
+                        [class.qf-enq-trigger__chev--open]="enquiryDropdownOpen()"
+                      >
+                        <ar-icon name="chevron" [size]="14" />
+                      </span>
+                    </button>
+
+                    @if (enquiryDropdownOpen()) {
+                      <div class="qf-enq-dropdown" role="dialog" aria-label="Choose enquiry">
+                        <div class="qf-enq-dropdown__left">
+                          <div class="qf-enq-dropdown__search">
+                            <input
+                              type="search"
+                              class="ar-field__input qf-enq-dropdown__input"
+                              placeholder="Search enquiry ref, title, customer…"
+                              [value]="enquirySearch()"
+                              (input)="enquirySearch.set($any($event.target).value)"
+                            />
+                          </div>
+
+                          <div class="qf-enq-dropdown__list" role="listbox">
+                            @for (card of filteredEnquiryCards(); track card.id) {
+                              <button
+                                type="button"
+                                role="option"
+                                class="qf-enq-opt"
+                                [attr.aria-selected]="card.id === header().enquiryId"
+                                [class.qf-enq-opt--selected]="card.id === header().enquiryId"
+                                [class.qf-enq-opt--preview]="card.id === hoveredEnquiryId()"
+                                (mouseenter)="previewEnquiryOption(card.id)"
+                                (focus)="previewEnquiryOption(card.id)"
+                                (click)="pickEnquiry(card.id)"
+                              >
+                                <div class="qf-enq-opt__top">
+                                  <span class="ar-mono qf-enq-opt__ref">{{ card.reference }}</span>
+                                  <span class="qf-enq-opt__stage">{{ card.stageLabel }}</span>
+                                </div>
+                                <div class="qf-enq-opt__title">{{ card.title }}</div>
+                                <div class="qf-enq-opt__sub">
+                                  {{ card.contact }}
+                                  @if (card.company) {
+                                    · {{ card.company }}
+                                  }
+                                </div>
+                              </button>
+                            } @empty {
+                              <p class="qe__note qf-enq-dropdown__empty">
+                                No open enquiries match “{{ enquirySearch() }}”.
+                              </p>
+                            }
+                          </div>
                         </div>
 
-                        <div class="qf-enq-dropdown__list" role="listbox">
-                          @for (card of filteredEnquiryCards(); track card.id) {
-                            <button
-                              type="button"
-                              role="option"
-                              class="qf-enq-opt"
-                              [attr.aria-selected]="card.id === header().enquiryId"
-                              [class.qf-enq-opt--selected]="card.id === header().enquiryId"
-                              [class.qf-enq-opt--preview]="card.id === hoveredEnquiryId()"
-                              (mouseenter)="previewEnquiryOption(card.id)"
-                              (focus)="previewEnquiryOption(card.id)"
-                              (click)="pickEnquiry(card.id)"
-                            >
-                              <div class="qf-enq-opt__top">
-                                <span class="ar-mono qf-enq-opt__ref">{{ card.reference }}</span>
-                                <span class="qf-enq-opt__stage">{{ card.stageLabel }}</span>
-                              </div>
-                              <div class="qf-enq-opt__title">{{ card.title }}</div>
-                              <div class="qf-enq-opt__sub">
-                                {{ card.contact }}
-                                @if (card.company) {
-                                  · {{ card.company }}
+                        <aside class="qf-enq-preview" aria-label="Hovered enquiry details">
+                          @if (hoveredEnquiryPreview(); as p) {
+                            <div class="qf-enq-preview__head">
+                              <span class="ar-mono qf-enq__ref">{{ p.reference }}</span>
+                              <div class="qf-enq__badges">
+                                @if (p.score != null) {
+                                  <ar-chip [tone]="enqBandTone(p.band)">
+                                    {{
+                                      p.band === 'hot' ? 'Hot' : p.band === 'warm' ? 'Warm' : 'Cold'
+                                    }}
+                                    · {{ p.score }}
+                                  </ar-chip>
+                                }
+                                @if (p.stageLabel) {
+                                  <ar-chip tone="neutral">{{ p.stageLabel }}</ar-chip>
                                 }
                               </div>
-                            </button>
-                          } @empty {
-                            <p class="qe__note qf-enq-dropdown__empty">
-                              No open enquiries match “{{ enquirySearch() }}”.
+                            </div>
+
+                            <div class="qf-enq-preview__title">{{ p.title }}</div>
+
+                            <div class="qf-enq-preview__grid">
+                              <div class="qf-enq__fact">
+                                <span class="qf-enq__k">Customer</span>
+                                <span class="qf-enq__v">{{ p.contact || '—' }}</span>
+                                @if (p.company) {
+                                  <span class="qf-enq__sub">{{ p.company }}</span>
+                                }
+                              </div>
+                              <div class="qf-enq__fact">
+                                <span class="qf-enq__k">Deal Value</span>
+                                <span class="qf-enq__v num">
+                                  {{ p.valueInPaise != null ? money(p.valueInPaise) : '—' }}
+                                </span>
+                              </div>
+                              <div class="qf-enq__fact">
+                                <span class="qf-enq__k">Owner</span>
+                                <span class="qf-enq__v">{{ p.owner }}</span>
+                              </div>
+                              <div class="qf-enq__fact">
+                                <span class="qf-enq__k">Stage Age</span>
+                                <span class="qf-enq__v">{{ p.daysInStage }}d in stage</span>
+                              </div>
+                            </div>
+
+                            @if (p.loading) {
+                              <p class="qe__note">Loading history &amp; details…</p>
+                            } @else {
+                              @if (p.requirement) {
+                                <div class="qf-enq-preview__block">
+                                  <span class="qf-enq__k">Requirement</span>
+                                  <p class="qf-enq-preview__req">{{ p.requirement }}</p>
+                                </div>
+                              }
+
+                              <div class="qf-enq-preview__block">
+                                <div class="qf-enq-preview__sec">
+                                  <span>History</span>
+                                  <span class="qf-enq__count">{{ p.timeline.length }}</span>
+                                </div>
+                                @if (p.timeline.length) {
+                                  <ul class="qf-enq-preview__hist">
+                                    @for (ev of p.timeline.slice(0, 4); track $index) {
+                                      <li>
+                                        <span class="qf-enq-preview__ev-k">{{ ev.kind }}</span>
+                                        <span class="qf-enq-preview__ev-t">{{
+                                          enqWhen(ev.at)
+                                        }}</span>
+                                        @if (ev.summary) {
+                                          <div class="qf-enq-preview__ev-s">{{ ev.summary }}</div>
+                                        }
+                                      </li>
+                                    }
+                                  </ul>
+                                } @else {
+                                  <span class="qe__note">No activity recorded yet.</span>
+                                }
+                              </div>
+
+                              @if (p.quotations.length) {
+                                <div class="qf-enq-preview__block">
+                                  <div class="qf-enq-preview__sec">
+                                    <span>Prior Quotations</span>
+                                    <span class="qf-enq__count">{{ p.quotations.length }}</span>
+                                  </div>
+                                  <div class="qf-enq-preview__pq-row">
+                                    @for (pq of p.quotations.slice(0, 3); track pq.id) {
+                                      <span class="qf-enq-preview__pq-pill ar-mono">
+                                        {{ pq.reference }} ({{ pq.state }}) ·
+                                        {{ money(pq.totalInPaise) }}
+                                      </span>
+                                    }
+                                  </div>
+                                </div>
+                              }
+                            }
+                          } @else {
+                            <p class="qe__note">
+                              Hover any enquiry on the left to preview its details and history.
                             </p>
+                          }
+                        </aside>
+                      </div>
+                    }
+                  </div>
+                } @else {
+                  <p class="qe__note">
+                    No open enquiries on this pipeline. Use a manual quotation, or create an enquiry
+                    first.
+                  </p>
+                }
+              </div>
+
+              @if (header().enquiryId) {
+                @if (enquiryLoading()) {
+                  <div class="qf-enq qf-enq--loading">
+                    <span class="qe__note">Loading enquiry details and history…</span>
+                  </div>
+                } @else if (enquiryDetail(); as d) {
+                  <section class="qf-enq" aria-label="Selected enquiry details and history">
+                    <div class="qf-enq__head">
+                      <div class="qf-enq__title-wrap">
+                        <span class="qf-enq__ref ar-mono">{{ d.reference }}</span>
+                        <strong class="qf-enq__title">{{ d.title }}</strong>
+                      </div>
+                      <div class="qf-enq__badges">
+                        @if (d.score != null) {
+                          <ar-chip [tone]="enqBandTone(d.band)">
+                            {{ d.band === 'hot' ? 'Hot' : d.band === 'warm' ? 'Warm' : 'Cold' }} ·
+                            {{ d.score }}
+                          </ar-chip>
+                        }
+                        <ar-chip tone="neutral">{{ d.stageName || d.stage }}</ar-chip>
+                        @if (d.pipelineName) {
+                          <span class="qf-enq__pipe">{{ d.pipelineName }}</span>
+                        }
+                        <button
+                          type="button"
+                          class="qf-enq__toggle"
+                          [class.qf-enq__toggle--open]="enquiryPanelOpen()"
+                          (click)="enquiryPanelOpen.set(!enquiryPanelOpen())"
+                        >
+                          <ar-icon name="chevron" [size]="13" />
+                          <span>{{ enquiryPanelOpen() ? 'Hide' : 'Show' }} details</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    @if (enquiryPanelOpen()) {
+                      <div class="qf-enq__facts">
+                        <div class="qf-enq__fact">
+                          <span class="qf-enq__k">Customer</span>
+                          <span class="qf-enq__v">{{ d.contact || '—' }}</span>
+                          @if (d.company) {
+                            <span class="qf-enq__sub">{{ d.company }}</span>
+                          }
+                        </div>
+                        <div class="qf-enq__fact">
+                          <span class="qf-enq__k">Estimated Value</span>
+                          <span class="qf-enq__v num">
+                            {{ d.valueInPaise != null ? money(d.valueInPaise) : '—' }}
+                          </span>
+                        </div>
+                        <div class="qf-enq__fact">
+                          <span class="qf-enq__k">Owner</span>
+                          <span class="qf-enq__v">{{ d.owner || 'Unassigned' }}</span>
+                        </div>
+                        <div class="qf-enq__fact">
+                          <span class="qf-enq__k">Stage &amp; Close Target</span>
+                          <span class="qf-enq__v">{{ d.daysInStage }}d in stage</span>
+                          @if (d.expectedCloseDate) {
+                            <span class="qf-enq__sub">
+                              Close: {{ enqWhen(d.expectedCloseDate) }}
+                            </span>
                           }
                         </div>
                       </div>
 
-                      <aside class="qf-enq-preview" aria-label="Hovered enquiry details">
-                        @if (hoveredEnquiryPreview(); as p) {
-                          <div class="qf-enq-preview__head">
-                            <span class="ar-mono qf-enq__ref">{{ p.reference }}</span>
-                            <div class="qf-enq__badges">
-                              @if (p.score != null) {
-                                <ar-chip [tone]="enqBandTone(p.band)">
-                                  {{
-                                    p.band === 'hot' ? 'Hot' : p.band === 'warm' ? 'Warm' : 'Cold'
-                                  }}
-                                  · {{ p.score }}
-                                </ar-chip>
-                              }
-                              @if (p.stageLabel) {
-                                <ar-chip tone="neutral">{{ p.stageLabel }}</ar-chip>
-                              }
-                            </div>
-                          </div>
+                      @if (d.requirement) {
+                        <div class="qf-enq__req">
+                          <span class="qf-enq__k">Requirement / Notes</span>
+                          <p class="qf-enq__req-text">{{ d.requirement }}</p>
+                        </div>
+                      }
 
-                          <div class="qf-enq-preview__title">{{ p.title }}</div>
-
-                          <div class="qf-enq-preview__grid">
-                            <div class="qf-enq__fact">
-                              <span class="qf-enq__k">Customer</span>
-                              <span class="qf-enq__v">{{ p.contact || '—' }}</span>
-                              @if (p.company) {
-                                <span class="qf-enq__sub">{{ p.company }}</span>
-                              }
-                            </div>
-                            <div class="qf-enq__fact">
-                              <span class="qf-enq__k">Deal Value</span>
-                              <span class="qf-enq__v num">
-                                {{ p.valueInPaise != null ? money(p.valueInPaise) : '—' }}
-                              </span>
-                            </div>
-                            <div class="qf-enq__fact">
-                              <span class="qf-enq__k">Owner</span>
-                              <span class="qf-enq__v">{{ p.owner }}</span>
-                            </div>
-                            <div class="qf-enq__fact">
-                              <span class="qf-enq__k">Stage Age</span>
-                              <span class="qf-enq__v">{{ p.daysInStage }}d in stage</span>
-                            </div>
-                          </div>
-
-                          @if (p.loading) {
-                            <p class="qe__note">Loading history &amp; details…</p>
-                          } @else {
-                            @if (p.requirement) {
-                              <div class="qf-enq-preview__block">
-                                <span class="qf-enq__k">Requirement</span>
-                                <p class="qf-enq-preview__req">{{ p.requirement }}</p>
-                              </div>
+                      @if (d.renewalOf; as r) {
+                        <div class="qf-enq__req">
+                          <span class="qf-enq__k">AMC Renewal Asset</span>
+                          <p class="qf-enq__req-text">
+                            {{ r.description }}
+                            @if (r.serial) {
+                              · S/N {{ r.serial }}
                             }
+                            @if (r.site) {
+                              · {{ r.site }}
+                            }
+                            @if (r.amcEndsOn) {
+                              · Ends {{ enqWhen(r.amcEndsOn) }}
+                            }
+                          </p>
+                        </div>
+                      }
 
-                            <div class="qf-enq-preview__block">
-                              <div class="qf-enq-preview__sec">
-                                <span>History</span>
-                                <span class="qf-enq__count">{{ p.timeline.length }}</span>
-                              </div>
-                              @if (p.timeline.length) {
-                                <ul class="qf-enq-preview__hist">
-                                  @for (ev of p.timeline.slice(0, 4); track $index) {
-                                    <li>
-                                      <span class="qf-enq-preview__ev-k">{{ ev.kind }}</span>
-                                      <span class="qf-enq-preview__ev-t">{{ enqWhen(ev.at) }}</span>
-                                      @if (ev.summary) {
-                                        <div class="qf-enq-preview__ev-s">{{ ev.summary }}</div>
+                      <div class="qf-enq__split">
+                        <div class="qf-enq__col">
+                          <div class="qf-enq__sec-title">
+                            <span>Enquiry History</span>
+                            <span class="qf-enq__count">{{ d.timeline.length }}</span>
+                          </div>
+                          @if (d.timeline.length) {
+                            <ol class="qf-enq__timeline">
+                              @for (e of d.timeline; track $index) {
+                                <li class="qf-enq__event">
+                                  <span class="qf-enq__dot" aria-hidden="true"></span>
+                                  <div class="qf-enq__ev-body">
+                                    <div class="qf-enq__ev-meta">
+                                      <strong>{{ e.kind }}</strong>
+                                      @if (e.by) {
+                                        <span class="qf-enq__ev-by">by {{ e.by }}</span>
                                       }
-                                    </li>
-                                  }
-                                </ul>
-                              } @else {
-                                <span class="qe__note">No activity recorded yet.</span>
+                                      <span class="qf-enq__ev-at">{{ enqWhen(e.at, true) }}</span>
+                                    </div>
+                                    @if (e.summary) {
+                                      <p class="qf-enq__ev-sum">{{ e.summary }}</p>
+                                    }
+                                  </div>
+                                </li>
                               }
-                            </div>
+                            </ol>
+                          } @else {
+                            <p class="qe__note">No history events recorded on this enquiry yet.</p>
+                          }
+                        </div>
 
-                            @if (p.quotations.length) {
-                              <div class="qf-enq-preview__block">
-                                <div class="qf-enq-preview__sec">
-                                  <span>Prior Quotations</span>
-                                  <span class="qf-enq__count">{{ p.quotations.length }}</span>
-                                </div>
-                                <div class="qf-enq-preview__pq-row">
-                                  @for (pq of p.quotations.slice(0, 3); track pq.id) {
-                                    <span class="qf-enq-preview__pq-pill ar-mono">
-                                      {{ pq.reference }} ({{ pq.state }}) ·
+                        <div class="qf-enq__col">
+                          <div class="qf-enq__sec-title">
+                            <span>Prior Quotations</span>
+                            <span class="qf-enq__count">{{ d.quotations.length }}</span>
+                          </div>
+                          @if (d.quotations.length) {
+                            <ul class="qf-enq__quotes">
+                              @for (pq of d.quotations; track pq.id) {
+                                <li class="qf-enq__pq">
+                                  <div class="qf-enq__pq-left">
+                                    <span class="ar-mono qf-enq__pq-ref">{{ pq.reference }}</span>
+                                    @if (pq.issuedAt) {
+                                      <span class="qf-enq__sub">{{ enqWhen(pq.issuedAt) }}</span>
+                                    }
+                                  </div>
+                                  <div class="qf-enq__pq-right">
+                                    <ar-chip [tone]="enqQuoteTone(pq.state)">{{
+                                      pq.state
+                                    }}</ar-chip>
+                                    <span class="num qf-enq__pq-amt">
                                       {{ money(pq.totalInPaise) }}
                                     </span>
-                                  }
-                                </div>
-                              </div>
-                            }
+                                  </div>
+                                </li>
+                              }
+                            </ul>
+                          } @else {
+                            <p class="qe__note">No prior quotations on this enquiry yet.</p>
                           }
-                        } @else {
-                          <p class="qe__note">
-                            Hover any enquiry on the left to preview its details and history.
-                          </p>
+                        </div>
+                      </div>
+                    }
+                  </section>
+                }
+              }
+            } @else {
+              <div class="qf__seg" role="radiogroup" aria-label="Quote a contact or an account">
+                <button
+                  type="button"
+                  class="qf__seg-btn"
+                  role="radio"
+                  [attr.aria-checked]="manualFor() === 'contact'"
+                  [class.qf__seg-btn--on]="manualFor() === 'contact'"
+                  (click)="setManualFor('contact')"
+                >
+                  Contact
+                </button>
+                <button
+                  type="button"
+                  class="qf__seg-btn"
+                  role="radio"
+                  [attr.aria-checked]="manualFor() === 'account'"
+                  [class.qf__seg-btn--on]="manualFor() === 'account'"
+                  (click)="setManualFor('account')"
+                >
+                  Account
+                </button>
+              </div>
+              <div class="qf__grid">
+                @if (manualFor() === 'contact') {
+                  <div class="ar-field">
+                    <span class="ar-field__label">Customer <span class="qf__req">*</span></span>
+                    <ar-contact-picker
+                      [initial]="initialContact()"
+                      (picked)="onContactPicked($event)"
+                    />
+                  </div>
+                } @else {
+                  <div class="ar-field">
+                    <span class="ar-field__label">Account <span class="qf__req">*</span></span>
+                    @if (account(); as a) {
+                      <div class="qf__chosen">
+                        <span>{{ a.name }}</span>
+                        <button type="button" class="qe__link" (click)="clearAccount()">
+                          change
+                        </button>
+                      </div>
+                    } @else {
+                      <div class="qf__acct">
+                        <input
+                          id="quote-account"
+                          class="ar-field__input"
+                          type="search"
+                          autocomplete="off"
+                          placeholder="Search accounts by name"
+                          aria-label="Search accounts"
+                          [value]="accountTerm()"
+                          (input)="onAccountTerm($any($event.target).value)"
+                        />
+                        @if (accountResults().length) {
+                          <div class="qe__menu">
+                            @for (r of accountResults(); track r.id) {
+                              <button type="button" class="qf__acct-opt" (click)="chooseAccount(r)">
+                                <span>{{ r.name }}</span>
+                                @if (r.place) {
+                                  <small>{{ r.place }}</small>
+                                }
+                              </button>
+                            }
+                          </div>
+                        } @else if (accountTerm().trim().length > 1) {
+                          <p class="qe__note">No account matches “{{ accountTerm() }}”.</p>
                         }
-                      </aside>
-                    </div>
+                      </div>
+                    }
+                  </div>
+                  @if (account()) {
+                    <label class="ar-field" for="quote-addressee">
+                      <span class="ar-field__label"
+                        >Addressed to <span class="qf__req">*</span></span
+                      >
+                      @if (accountPeopleLoading()) {
+                        <p class="qe__note">Loading the account's people…</p>
+                      } @else if (accountPeople().length) {
+                        <select
+                          id="quote-addressee"
+                          class="ar-field__input"
+                          (change)="setAddressee($any($event.target).value)"
+                        >
+                          @for (c of accountPeople(); track c.id) {
+                            <option [value]="c.id" [selected]="c.id === header().contactId">
+                              {{ personName(c) }}
+                            </option>
+                          }
+                        </select>
+                      } @else {
+                        <p class="qe__note">
+                          This account has no people yet. Add a contact to it in Accounts first.
+                        </p>
+                      }
+                    </label>
                   }
-                </div>
-              } @else {
-                <p class="qe__note">
-                  No open enquiries on this pipeline. Use a manual quotation, or create an enquiry
-                  first.
-                </p>
+                }
+                <label class="ar-field" for="quote-title">
+                  <span class="ar-field__label"
+                    >What it is for <span class="ar-field__opt">(optional)</span></span
+                  >
+                  <input
+                    id="quote-title"
+                    class="ar-field__input"
+                    maxlength="256"
+                    placeholder="e.g. Walk-in: panel spares"
+                    [value]="header().title"
+                    (input)="setTitle($any($event.target).value)"
+                  />
+                </label>
+              </div>
+              <p class="qe__note">
+                An enquiry is opened for this customer behind the quotation, so its follow-ups,
+                won/lost and the pipeline figures work as for any other.
+              </p>
+            }
+          } @else if (quote(); as q) {
+            <div class="qf__meta">
+              <span class="ar-mono qf__ref">{{ q.reference }}</span>
+              @if (stateChip(); as sc) {
+                <ar-chip [tone]="sc.tone">{{ sc.label }}</ar-chip>
+              }
+              @if ((q.revisionNumber ?? 0) > 0) {
+                <span class="qe__note">rev {{ q.revisionNumber }}</span>
+              }
+              @if (customerLabel()) {
+                <span class="qf__who">{{ customerLabel() }}</span>
               }
             </div>
-
-            @if (header().enquiryId) {
+            @if (issuedBefore() && !readOnly()) {
+              <p class="qe__note">
+                This quotation has been issued. Changes are not sent to the customer until you issue
+                it again, which starts a new revision.
+              </p>
+            }
+            @if (locked()) {
+              <p class="qe__note">
+                This quotation has been decided or has expired, so it is a record and cannot be
+                changed.
+              </p>
+            }
+            @if (q.enquiryId) {
               @if (enquiryLoading()) {
                 <div class="qf-enq qf-enq--loading">
-                  <span class="qe__note">Loading enquiry details and history…</span>
+                  <span class="qe__note">Loading linked enquiry details and history…</span>
                 </div>
               } @else if (enquiryDetail(); as d) {
-                <section class="qf-enq" aria-label="Selected enquiry details and history">
+                <section class="qf-enq" aria-label="Linked enquiry details and history">
                   <div class="qf-enq__head">
                     <div class="qf-enq__title-wrap">
                       <span class="qf-enq__ref ar-mono">{{ d.reference }}</span>
@@ -306,9 +607,6 @@
                         </ar-chip>
                       }
                       <ar-chip tone="neutral">{{ d.stageName || d.stage }}</ar-chip>
-                      @if (d.pipelineName) {
-                        <span class="qf-enq__pipe">{{ d.pipelineName }}</span>
-                      }
                       <button
                         type="button"
                         class="qf-enq__toggle"
@@ -316,7 +614,7 @@
                         (click)="enquiryPanelOpen.set(!enquiryPanelOpen())"
                       >
                         <ar-icon name="chevron" [size]="13" />
-                        <span>{{ enquiryPanelOpen() ? 'Hide' : 'Show' }} details</span>
+                        <span>{{ enquiryPanelOpen() ? 'Hide' : 'Show' }} enquiry history</span>
                       </button>
                     </div>
                   </div>
@@ -358,24 +656,6 @@
                       </div>
                     }
 
-                    @if (d.renewalOf; as r) {
-                      <div class="qf-enq__req">
-                        <span class="qf-enq__k">AMC Renewal Asset</span>
-                        <p class="qf-enq__req-text">
-                          {{ r.description }}
-                          @if (r.serial) {
-                            · S/N {{ r.serial }}
-                          }
-                          @if (r.site) {
-                            · {{ r.site }}
-                          }
-                          @if (r.amcEndsOn) {
-                            · Ends {{ enqWhen(r.amcEndsOn) }}
-                          }
-                        </p>
-                      </div>
-                    }
-
                     <div class="qf-enq__split">
                       <div class="qf-enq__col">
                         <div class="qf-enq__sec-title">
@@ -409,7 +689,7 @@
 
                       <div class="qf-enq__col">
                         <div class="qf-enq__sec-title">
-                          <span>Prior Quotations</span>
+                          <span>Enquiry Quotations</span>
                           <span class="qf-enq__count">{{ d.quotations.length }}</span>
                         </div>
                         @if (d.quotations.length) {
@@ -432,7 +712,7 @@
                             }
                           </ul>
                         } @else {
-                          <p class="qe__note">No prior quotations on this enquiry yet.</p>
+                          <p class="qe__note">No quotations recorded on this enquiry yet.</p>
                         }
                       </div>
                     </div>
@@ -440,941 +720,681 @@
                 </section>
               }
             }
-          } @else {
-            <div class="qf__seg" role="radiogroup" aria-label="Quote a contact or an account">
-              <button
-                type="button"
-                class="qf__seg-btn"
-                role="radio"
-                [attr.aria-checked]="manualFor() === 'contact'"
-                [class.qf__seg-btn--on]="manualFor() === 'contact'"
-                (click)="setManualFor('contact')"
-              >
-                Contact
-              </button>
-              <button
-                type="button"
-                class="qf__seg-btn"
-                role="radio"
-                [attr.aria-checked]="manualFor() === 'account'"
-                [class.qf__seg-btn--on]="manualFor() === 'account'"
-                (click)="setManualFor('account')"
-              >
-                Account
-              </button>
-            </div>
-            <div class="qf__grid">
-              @if (manualFor() === 'contact') {
-                <div class="ar-field">
-                  <span class="ar-field__label">Customer <span class="qf__req">*</span></span>
-                  <ar-contact-picker
-                    [initial]="initialContact()"
-                    (picked)="onContactPicked($event)"
-                  />
-                </div>
-              } @else {
-                <div class="ar-field">
-                  <span class="ar-field__label">Account <span class="qf__req">*</span></span>
-                  @if (account(); as a) {
-                    <div class="qf__chosen">
-                      <span>{{ a.name }}</span>
-                      <button type="button" class="qe__link" (click)="clearAccount()">
-                        change
-                      </button>
-                    </div>
-                  } @else {
-                    <div class="qf__acct">
-                      <input
-                        id="quote-account"
-                        class="ar-field__input"
-                        type="search"
-                        autocomplete="off"
-                        placeholder="Search accounts by name"
-                        aria-label="Search accounts"
-                        [value]="accountTerm()"
-                        (input)="onAccountTerm($any($event.target).value)"
-                      />
-                      @if (accountResults().length) {
-                        <div class="qe__menu">
-                          @for (r of accountResults(); track r.id) {
-                            <button type="button" class="qf__acct-opt" (click)="chooseAccount(r)">
-                              <span>{{ r.name }}</span>
-                              @if (r.place) {
-                                <small>{{ r.place }}</small>
-                              }
-                            </button>
-                          }
-                        </div>
-                      } @else if (accountTerm().trim().length > 1) {
-                        <p class="qe__note">No account matches “{{ accountTerm() }}”.</p>
-                      }
-                    </div>
-                  }
-                </div>
-                @if (account()) {
-                  <label class="ar-field" for="quote-addressee">
-                    <span class="ar-field__label">Addressed to <span class="qf__req">*</span></span>
-                    @if (accountPeopleLoading()) {
-                      <p class="qe__note">Loading the account's people…</p>
-                    } @else if (accountPeople().length) {
-                      <select
-                        id="quote-addressee"
-                        class="ar-field__input"
-                        (change)="setAddressee($any($event.target).value)"
-                      >
-                        @for (c of accountPeople(); track c.id) {
-                          <option [value]="c.id" [selected]="c.id === header().contactId">
-                            {{ personName(c) }}
-                          </option>
-                        }
-                      </select>
-                    } @else {
-                      <p class="qe__note">
-                        This account has no people yet. Add a contact to it in Accounts first.
-                      </p>
-                    }
-                  </label>
-                }
-              }
-              <label class="ar-field" for="quote-title">
-                <span class="ar-field__label"
-                  >What it is for <span class="ar-field__opt">(optional)</span></span
-                >
-                <input
-                  id="quote-title"
-                  class="ar-field__input"
-                  maxlength="256"
-                  placeholder="e.g. Walk-in: panel spares"
-                  [value]="header().title"
-                  (input)="setTitle($any($event.target).value)"
-                />
-              </label>
-            </div>
-            <p class="qe__note">
-              An enquiry is opened for this customer behind the quotation, so its follow-ups,
-              won/lost and the pipeline figures work as for any other.
-            </p>
           }
-        } @else if (quote(); as q) {
-          <div class="qf__meta">
-            <span class="ar-mono qf__ref">{{ q.reference }}</span>
-            @if (stateChip(); as sc) {
-              <ar-chip [tone]="sc.tone">{{ sc.label }}</ar-chip>
-            }
-            @if ((q.revisionNumber ?? 0) > 0) {
-              <span class="qe__note">rev {{ q.revisionNumber }}</span>
-            }
-            @if (customerLabel()) {
-              <span class="qf__who">{{ customerLabel() }}</span>
-            }
-          </div>
-          @if (issuedBefore() && !readOnly()) {
-            <p class="qe__note">
-              This quotation has been issued. Changes are not sent to the customer until you issue
-              it again, which starts a new revision.
-            </p>
-          }
-          @if (locked()) {
-            <p class="qe__note">
-              This quotation has been decided or has expired, so it is a record and cannot be
-              changed.
-            </p>
-          }
-          @if (q.enquiryId) {
-            @if (enquiryLoading()) {
-              <div class="qf-enq qf-enq--loading">
-                <span class="qe__note">Loading linked enquiry details and history…</span>
-              </div>
-            } @else if (enquiryDetail(); as d) {
-              <section class="qf-enq" aria-label="Linked enquiry details and history">
-                <div class="qf-enq__head">
-                  <div class="qf-enq__title-wrap">
-                    <span class="qf-enq__ref ar-mono">{{ d.reference }}</span>
-                    <strong class="qf-enq__title">{{ d.title }}</strong>
-                  </div>
-                  <div class="qf-enq__badges">
-                    @if (d.score != null) {
-                      <ar-chip [tone]="enqBandTone(d.band)">
-                        {{ d.band === 'hot' ? 'Hot' : d.band === 'warm' ? 'Warm' : 'Cold' }} ·
-                        {{ d.score }}
-                      </ar-chip>
-                    }
-                    <ar-chip tone="neutral">{{ d.stageName || d.stage }}</ar-chip>
-                    <button
-                      type="button"
-                      class="qf-enq__toggle"
-                      [class.qf-enq__toggle--open]="enquiryPanelOpen()"
-                      (click)="enquiryPanelOpen.set(!enquiryPanelOpen())"
-                    >
-                      <ar-icon name="chevron" [size]="13" />
-                      <span>{{ enquiryPanelOpen() ? 'Hide' : 'Show' }} enquiry history</span>
-                    </button>
-                  </div>
-                </div>
+        </ar-card>
 
-                @if (enquiryPanelOpen()) {
-                  <div class="qf-enq__facts">
-                    <div class="qf-enq__fact">
-                      <span class="qf-enq__k">Customer</span>
-                      <span class="qf-enq__v">{{ d.contact || '—' }}</span>
-                      @if (d.company) {
-                        <span class="qf-enq__sub">{{ d.company }}</span>
-                      }
-                    </div>
-                    <div class="qf-enq__fact">
-                      <span class="qf-enq__k">Estimated Value</span>
-                      <span class="qf-enq__v num">
-                        {{ d.valueInPaise != null ? money(d.valueInPaise) : '—' }}
-                      </span>
-                    </div>
-                    <div class="qf-enq__fact">
-                      <span class="qf-enq__k">Owner</span>
-                      <span class="qf-enq__v">{{ d.owner || 'Unassigned' }}</span>
-                    </div>
-                    <div class="qf-enq__fact">
-                      <span class="qf-enq__k">Stage &amp; Close Target</span>
-                      <span class="qf-enq__v">{{ d.daysInStage }}d in stage</span>
-                      @if (d.expectedCloseDate) {
-                        <span class="qf-enq__sub"> Close: {{ enqWhen(d.expectedCloseDate) }} </span>
-                      }
-                    </div>
-                  </div>
-
-                  @if (d.requirement) {
-                    <div class="qf-enq__req">
-                      <span class="qf-enq__k">Requirement / Notes</span>
-                      <p class="qf-enq__req-text">{{ d.requirement }}</p>
-                    </div>
-                  }
-
-                  <div class="qf-enq__split">
-                    <div class="qf-enq__col">
-                      <div class="qf-enq__sec-title">
-                        <span>Enquiry History</span>
-                        <span class="qf-enq__count">{{ d.timeline.length }}</span>
-                      </div>
-                      @if (d.timeline.length) {
-                        <ol class="qf-enq__timeline">
-                          @for (e of d.timeline; track $index) {
-                            <li class="qf-enq__event">
-                              <span class="qf-enq__dot" aria-hidden="true"></span>
-                              <div class="qf-enq__ev-body">
-                                <div class="qf-enq__ev-meta">
-                                  <strong>{{ e.kind }}</strong>
-                                  @if (e.by) {
-                                    <span class="qf-enq__ev-by">by {{ e.by }}</span>
-                                  }
-                                  <span class="qf-enq__ev-at">{{ enqWhen(e.at, true) }}</span>
-                                </div>
-                                @if (e.summary) {
-                                  <p class="qf-enq__ev-sum">{{ e.summary }}</p>
-                                }
-                              </div>
-                            </li>
-                          }
-                        </ol>
-                      } @else {
-                        <p class="qe__note">No history events recorded on this enquiry yet.</p>
-                      }
-                    </div>
-
-                    <div class="qf-enq__col">
-                      <div class="qf-enq__sec-title">
-                        <span>Enquiry Quotations</span>
-                        <span class="qf-enq__count">{{ d.quotations.length }}</span>
-                      </div>
-                      @if (d.quotations.length) {
-                        <ul class="qf-enq__quotes">
-                          @for (pq of d.quotations; track pq.id) {
-                            <li class="qf-enq__pq">
-                              <div class="qf-enq__pq-left">
-                                <span class="ar-mono qf-enq__pq-ref">{{ pq.reference }}</span>
-                                @if (pq.issuedAt) {
-                                  <span class="qf-enq__sub">{{ enqWhen(pq.issuedAt) }}</span>
-                                }
-                              </div>
-                              <div class="qf-enq__pq-right">
-                                <ar-chip [tone]="enqQuoteTone(pq.state)">{{ pq.state }}</ar-chip>
-                                <span class="num qf-enq__pq-amt">
-                                  {{ money(pq.totalInPaise) }}
-                                </span>
-                              </div>
-                            </li>
-                          }
-                        </ul>
-                      } @else {
-                        <p class="qe__note">No quotations recorded on this enquiry yet.</p>
-                      }
-                    </div>
-                  </div>
-                }
-              </section>
-            }
-          }
-        }
-      </ar-card>
-
-      <!-- 2. Line items -->
-      <ar-card heading="Line items">
-        <div class="qf__body">
-          <div class="qe__bar">
-            @if (showCurrency()) {
-              <label class="qe__list" for="quote-currency">
-                <span class="ar-field__label">Currency</span>
-                <select
-                  id="quote-currency"
-                  class="ar-field__input"
-                  [disabled]="readOnly() || !isNew()"
-                  (change)="setCurrency($any($event.target).value)"
-                >
-                  @for (c of currencyChoices(); track c) {
-                    <option [value]="c" [selected]="c === quoteCurrency()">{{ c }}</option>
-                  }
-                </select>
-              </label>
-            }
-            <label class="qe__list" for="quote-price-list">
-              <span class="ar-field__label">Price list</span>
-              <select
-                id="quote-price-list"
-                class="ar-field__input"
-                [disabled]="readOnly()"
-                (change)="setListId($any($event.target).value)"
-              >
-                <option value="" [selected]="!listId()">Best fit for this customer</option>
-                @for (l of lists(); track l.id) {
-                  <option [value]="l.id" [selected]="l.id === listId()">{{ listLabel(l) }}</option>
-                }
-              </select>
-            </label>
-
-            @if (!readOnly()) {
-              <div class="qe__pick">
-                <label class="ar-field__label" for="quote-part-search"
-                  >Add a part from the catalogue</label
-                >
-                <input
-                  id="quote-part-search"
-                  class="ar-field__input"
-                  type="search"
-                  autocomplete="off"
-                  placeholder="Part number or name"
-                  [value]="term()"
-                  (focus)="openPicker()"
-                  (blur)="closePickerSoon()"
-                  (input)="onTerm($any($event.target).value)"
-                />
-                @if (pickerOpen()) {
-                  <div class="qe__menu">
-                    @if (searching() && !matches().length) {
-                      <p class="qe__note">Searching…</p>
-                    }
-                    @for (m of matches(); track m.partNumber) {
-                      <button type="button" class="qe__opt" (mousedown)="pick(m)">
-                        <span class="ar-mono">{{ m.partNumber }}</span>
-                        <span class="qe__opt-name">{{ m.name }}</span>
-                        <span class="qe__opt-price">
-                          {{ money(m.unitPriceInPaise ?? 0) }} / {{ m.unit }}
-                          @if (m.priceListName) {
-                            <em>{{ m.priceListName }}</em>
-                          } @else if (m.onlyInPriceList) {
-                            <em>list only</em>
-                          }
-                        </span>
-                      </button>
-                    } @empty {
-                      @if (!searching()) {
-                        <p class="qe__note">No part matches. Add a line by hand instead.</p>
-                      }
-                    }
-                  </div>
-                }
-              </div>
-              <button ar-button type="button" variant="ghost" icon="plus" (click)="addBlank()">
-                Add a line by hand
-              </button>
-            }
-          </div>
-
-          <ejs-grid
-            arGrid="quotation-lines"
-            [dataSource]="rows()"
-            aria-label="Quotation line items"
-            [arGridSearch]="false"
-            [arGridTools]="false"
-          >
-            <e-columns>
-              <e-column field="partName" headerText="Part name" width="220">
-                <ng-template #template let-r>
-                  @if (readOnly()) {
-                    <span>{{ r.partName || '—' }}</span>
-                  } @else {
-                    <ar-catalogue-item
-                      placeholder="Search the catalogue"
-                      [value]="r.partName ?? ''"
-                      (typed)="setPartName(r.key, $event)"
-                      (picked)="pickForRow(r, $event)"
-                    />
-                  }
-                </ng-template>
-              </e-column>
-              <e-column field="partNumber" headerText="Part number" width="140">
-                <ng-template #template let-r>
-                  <input
-                    class="ar-field__input ar-mono"
-                    aria-label="Part number"
-                    placeholder="optional"
-                    [disabled]="readOnly()"
-                    [value]="r.partNumber"
-                    (input)="edit(r.key, 'partNumber', $any($event.target).value)"
-                  />
-                </ng-template>
-              </e-column>
-              <e-column field="description" headerText="Description" width="240" minWidth="240">
-                <ng-template #template let-r>
-                  <div>
-                    <input
-                      class="ar-field__input"
-                      aria-label="Description"
-                      required
-                      [disabled]="readOnly()"
-                      [value]="r.description"
-                      (input)="edit(r.key, 'description', $any($event.target).value)"
-                    />
-                    <div class="qe__src" [class.qe__src--list]="r.fromList">
-                      {{ sourceLabel(r) }}
-                      @if (!r.fromList && r.partNumber.trim() && !readOnly()) {
-                        ·
-                        <button type="button" class="qe__link" (click)="useListPrice(r)">
-                          use list price
-                        </button>
-                      }
-                    </div>
-                    @if (canSpa() && r.partNumber.trim() && !readOnly()) {
-                      <div class="qe__src">
-                        <button type="button" class="qe__link" (click)="openSpa(r)">
-                          {{ r.spaLineId ? 'change special price' : 'special price' }}
-                        </button>
-                        @if (r.spaLineId) {
-                          ·
-                          <button type="button" class="qe__link" (click)="clearSpa(r)">
-                            stop using it
-                          </button>
-                        }
-                      </div>
-                    }
-                    @if (spaPickerFor() === r.key) {
-                      <ul class="qe__spa-list" aria-label="Special prices for this part">
-                        @for (o of spaOptions(); track o.spaLineId) {
-                          <li>
-                            <button type="button" class="qe__spa-pick" (click)="pickSpa(r, o)">
-                              <b>{{ o.reference }}</b>
-                              <span translate="no">{{ o.supplierName }}</span>
-                              <span
-                                >{{ o.remainingQty }} left{{
-                                  o.quotedElsewhereQty
-                                    ? ', ' + o.quotedElsewhereQty + ' on other quotes'
-                                    : ''
-                                }}</span
-                              >
-                              <span>to {{ spaDay(o.validTo) }}</span>
-                              @if (o.suggestedUnitPriceInPaise != null) {
-                                <span>{{ money(o.suggestedUnitPriceInPaise) }}</span>
-                              }
-                            </button>
-                          </li>
-                        }
-                      </ul>
-                    }
-                    @if (spaIssues(r); as f) {
-                      @for (b of f.blocks; track b) {
-                        <div class="qe__warn">{{ b }} It can't be issued like this.</div>
-                      }
-                      @for (w of f.warnings; track w) {
-                        <div class="qe__hint">{{ w }}</div>
-                      }
-                    }
-                    @if (spaMargin(r); as m) {
-                      <div class="qe__hint">
-                        Margin {{ m.before }}% on the normal buy price, {{ m.after }}% with the
-                        OEM's support.
-                      </div>
-                    }
-                    @if (unpriced(r)) {
-                      <div class="qe__warn">Price this line by hand before issuing.</div>
-                    }
-                    @if (below(r)) {
-                      <div class="qe__warn">
-                        Under the minimum order of {{ r.moq }} for this part.
-                      </div>
-                    }
-                    @if (discountedBy(r) > 0) {
-                      <div class="qe__hint">
-                        {{ money(discountedBy(r)) }} under the list price of
-                        {{ money(r.listPaise ?? 0) }}.
-                      </div>
-                    }
-                  </div>
-                </ng-template>
-              </e-column>
-              <e-column field="quantity" headerText="Qty" width="90" [textAlign]="'Right'">
-                <ng-template #template let-r>
-                  <input
-                    class="ar-field__input num"
-                    inputmode="decimal"
-                    aria-label="Quantity"
-                    required
-                    [disabled]="readOnly()"
-                    [value]="r.quantity"
-                    (input)="edit(r.key, 'quantity', $any($event.target).value)"
-                  />
-                </ng-template>
-              </e-column>
-              <e-column field="unit" headerText="Unit" width="80">
-                <ng-template #template let-r>
-                  <input
-                    class="ar-field__input"
-                    aria-label="Unit"
-                    [disabled]="readOnly()"
-                    [value]="r.unit"
-                    (input)="edit(r.key, 'unit', $any($event.target).value)"
-                  />
-                </ng-template>
-              </e-column>
-              <e-column
-                field="price"
-                [headerText]="priceHeader()"
-                width="110"
-                [textAlign]="'Right'"
-              >
-                <ng-template #template let-r>
-                  <input
-                    class="ar-field__input num"
-                    inputmode="decimal"
-                    aria-label="Unit price in rupees"
-                    [disabled]="readOnly()"
-                    [value]="r.price"
-                    (input)="edit(r.key, 'price', $any($event.target).value)"
-                  />
-                </ng-template>
-              </e-column>
-              <e-column field="discount" headerText="Disc %" width="90" [textAlign]="'Right'">
-                <ng-template #template let-r>
-                  <input
-                    class="ar-field__input num"
-                    inputmode="decimal"
-                    aria-label="Discount percent"
-                    [disabled]="readOnly()"
-                    [value]="r.discount"
-                    (input)="edit(r.key, 'discount', $any($event.target).value)"
-                  />
-                </ng-template>
-              </e-column>
-              <e-column
-                field="tax"
-                headerText="GST %"
-                width="90"
-                [textAlign]="'Right'"
-                [visible]="showGst()"
-              >
-                <ng-template #template let-r>
-                  <input
-                    class="ar-field__input num"
-                    inputmode="decimal"
-                    aria-label="GST percent"
-                    [attr.placeholder]="ratePct(taxRate())"
-                    [disabled]="readOnly()"
-                    [value]="r.tax"
-                    (input)="edit(r.key, 'tax', $any($event.target).value)"
-                  />
-                </ng-template>
-              </e-column>
-              <e-column headerText="Line total" width="130" [textAlign]="'Right'">
-                <ng-template #template let-r>
-                  <span class="num qe__total font-mono font-bold">{{ money(lineTotal(r)) }}</span>
-                </ng-template>
-              </e-column>
-              <e-column headerText="" width="50">
-                <ng-template #template let-r>
-                  @if (!readOnly()) {
-                    <button
-                      type="button"
-                      class="qe__x"
-                      aria-label="Remove line"
-                      (click)="remove(r.key)"
-                    >
-                      ×
-                    </button>
-                  }
-                </ng-template>
-              </e-column>
-            </e-columns>
-          </ejs-grid>
-
-          <div class="qf__foot">
-            @if (taxFree()) {
-              <p class="qe__note">GST is not charged on billing in a foreign currency.</p>
-            } @else {
-              <label class="qe__switch" for="quote-incl-gst">
-                <input
-                  id="quote-incl-gst"
-                  type="checkbox"
-                  [disabled]="readOnly()"
-                  [checked]="pricesIncludeGst()"
-                  (change)="pricesIncludeGst.set($any($event.target).checked)"
-                />
-                <span
-                  >Prices include GST (GST is not shown on the quotation, only the final
-                  price)</span
-                >
-              </label>
-              <label class="qe__rate" for="quote-gst">
-                <span class="ar-field__label">{{
-                  pricesIncludeGst()
-                    ? 'GST % inside the prices of lines without their own rate'
-                    : 'GST % for lines without their own rate'
-                }}</span>
-                <input
-                  id="quote-gst"
-                  class="ar-field__input num"
-                  inputmode="decimal"
-                  [disabled]="readOnly()"
-                  [value]="quoteRatePct()"
-                  (input)="setQuoteRate($any($event.target).value)"
-                />
-              </label>
-            }
-
-            <dl class="qe__sum">
-              @if (!pricesIncludeGst()) {
-                <div>
-                  <dt>Subtotal</dt>
-                  <dd>{{ money(totals().subtotalPaise) }}</dd>
-                </div>
-              }
-              @if (showGst()) {
-                @for (t of totals().breakdown; track t.rateBasisPoints) {
-                  <div>
-                    <dt>GST {{ ratePct(t.rateBasisPoints) }}%</dt>
-                    <dd>{{ money(t.taxPaise) }}</dd>
-                  </div>
-                } @empty {
-                  <div>
-                    <dt>GST</dt>
-                    <dd>{{ money(0) }}</dd>
-                  </div>
-                }
-              }
-              <div class="qe__sum-total">
-                <dt>Total</dt>
-                <dd>{{ money(totals().totalPaise) }}</dd>
-              </div>
-            </dl>
-          </div>
-
-          <p class="qe__note qe__words"><strong>Amount in words:</strong> {{ wordsOfTotal() }}</p>
-
-          <section class="qe__billing">
-            <label class="ar-field" for="quote-bank">
-              <span class="ar-field__label">Bank details</span>
-              <textarea
-                id="quote-bank"
-                class="ar-field__input"
-                rows="4"
-                maxlength="2000"
-                [disabled]="readOnly()"
-                [value]="bankDetails()"
-                (input)="setBankDetails($any($event.target).value)"
-              ></textarea>
-              <span class="ar-field__hint"
-                >Where the customer pays. Starts from Settings → Bank details and terms; change it
-                for this quotation if you need to.</span
-              >
-            </label>
-            <label class="ar-field" for="quote-terms">
-              <span class="ar-field__label">Terms and conditions</span>
-              <textarea
-                id="quote-terms"
-                class="ar-field__input"
-                rows="5"
-                maxlength="4000"
-                [disabled]="readOnly()"
-                [value]="terms()"
-                (input)="setTerms($any($event.target).value)"
-              ></textarea>
-            </label>
-          </section>
-
-          @if (quote() && !readOnly()) {
-            <section class="qe__reprice">
-              <div class="qe__reprice-head">
-                <div>
-                  <h3>Prices out of date?</h3>
-                  <p class="qe__note">
-                    Check the saved lines against the price list as it stands now. Lines priced by
-                    hand are left alone.
-                  </p>
-                </div>
-                <button
-                  ar-button
-                  type="button"
-                  variant="ghost"
-                  [disabled]="repricing() || dirty()"
-                  (click)="previewReprice()"
-                >
-                  {{ repricing() ? 'Checking…' : 'Check prices' }}
-                </button>
-              </div>
-              @if (dirty()) {
-                <p class="qe__note">
-                  Save your changes first; the check reads the saved quotation.
-                </p>
-              }
-              @if (reprice(); as rp) {
-                @if (changedLines().length === 0) {
-                  <p class="qe__note">Every list-priced line is already at today's price.</p>
-                } @else {
-                  <ejs-grid
-                    arGrid="quotation-reprice-preview"
-                    [dataSource]="changedLines()"
-                    aria-label="Reprice preview"
-                    [arGridSearch]="false"
-                    [arGridTools]="false"
-                  >
-                    <e-columns>
-                      <e-column field="partNumber" headerText="Part" minWidth="180">
-                        <ng-template #template let-l>
-                          <span class="ar-mono">{{ l.partNumber }}</span> {{ l.description }}
-                        </ng-template>
-                      </e-column>
-                      <e-column headerText="Now" width="120" [textAlign]="'Right'">
-                        <ng-template #template let-l>
-                          <span class="num font-mono">{{ money(l.oldUnitPriceInPaise ?? 0) }}</span>
-                        </ng-template>
-                      </e-column>
-                      <e-column headerText="Would be" width="120" [textAlign]="'Right'">
-                        <ng-template #template let-l>
-                          <span class="num font-mono font-bold">{{
-                            money(l.newUnitPriceInPaise ?? 0)
-                          }}</span>
-                        </ng-template>
-                      </e-column>
-                    </e-columns>
-                  </ejs-grid>
-                  <p class="qe__note">
-                    Subtotal {{ money(rp.oldSubtotalInPaise ?? 0) }} →
-                    <strong>{{ money(rp.newSubtotalInPaise ?? 0) }}</strong>
-                  </p>
-                  <button
-                    ar-button
-                    type="button"
-                    variant="primary"
-                    [disabled]="repricing()"
-                    (click)="applyReprice()"
-                  >
-                    Apply new prices
-                  </button>
-                }
-              }
-            </section>
-          }
-        </div>
-      </ar-card>
-
-      <!-- 3. Issue -->
-      @if (canIssue()) {
-        <ar-card heading="Issue to the customer">
+        <!-- 2. Line items -->
+        <ar-card heading="Line items">
           <div class="qf__body">
-            @if (taxFree()) {
-              <p class="qe__note">
-                Used by “Save and issue”. Issuing makes the PDF final and starts the follow-up
-                cadence{{ issuedBefore() ? '; issuing again sends a new revision' : '' }}. Total
-                {{ money(totals().totalPaise) }}.
-              </p>
-            } @else {
-              <p class="qe__note">
-                Used by “Save and issue”. Issuing makes the PDF final and starts the follow-up
-                cadence{{ issuedBefore() ? '; issuing again sends a new revision' : '' }}. Total
-                {{ money(totals().totalPaise) }}{{ pricesIncludeGst() ? '' : ' including GST' }}.
-              </p>
-            }
-            <div class="qf__grid">
-              <label class="ar-field" for="issue-days">
-                <span class="ar-field__label">Valid for (days)</span>
-                <input
-                  id="issue-days"
-                  class="ar-field__input"
-                  inputmode="numeric"
-                  [value]="validDays()"
-                  (input)="validDays.set($any($event.target).value)"
-                />
-              </label>
-              <div class="qf__checks" role="group" aria-label="Send it by">
-                <label class="qf__check" for="issue-wa">
-                  <input
-                    id="issue-wa"
-                    type="checkbox"
-                    [checked]="issueSendWa()"
-                    (change)="issueSendWa.set($any($event.target).checked)"
-                  />
-                  Send the PDF on WhatsApp
-                </label>
-                <label class="qf__check" for="issue-email">
-                  <input
-                    id="issue-email"
-                    type="checkbox"
-                    [checked]="issueSendEmail()"
-                    (change)="issueSendEmail.set($any($event.target).checked)"
-                  />
-                  Email the PDF
-                </label>
-              </div>
-            </div>
-
-            @if (issueSendWa() || issueSendEmail()) {
-              <div class="ar-field">
-                <span class="ar-field__label">Send to</span>
-                @if (recipientsLoading()) {
-                  <p class="qe__note">Loading who it can go to…</p>
-                } @else if (recipients().length) {
-                  <ul class="qf__people">
-                    @for (r of recipients(); track r.id; let first = $first) {
-                      <li>
-                        <label class="qf__person">
-                          <input
-                            type="checkbox"
-                            [checked]="sendTo().includes(r.id)"
-                            (change)="toggleRecipient(r.id, $any($event.target).checked)"
-                          />
-                          <span class="qf__person-name">
-                            {{ r.name }}
-                            @if (first) {
-                              <small>quotation contact</small>
-                            }
-                          </span>
-                          <span class="qf__person-ways">
-                            <span [class.qf__way--off]="!r.waId">{{
-                              r.waId ? 'WhatsApp +' + r.waId : 'no WhatsApp'
-                            }}</span>
-                            <span [class.qf__way--off]="!r.email">{{ r.email || 'no email' }}</span>
-                          </span>
-                        </label>
-                      </li>
+            <div class="qe__bar">
+              @if (showCurrency()) {
+                <label class="qe__list" for="quote-currency">
+                  <span class="ar-field__label">Currency</span>
+                  <select
+                    id="quote-currency"
+                    class="ar-field__input"
+                    [disabled]="readOnly() || !isNew()"
+                    (change)="setCurrency($any($event.target).value)"
+                  >
+                    @for (c of currencyChoices(); track c) {
+                      <option [value]="c" [selected]="c === quoteCurrency()">{{ c }}</option>
                     }
-                  </ul>
-                  @if (recipients().length === 1) {
-                    <p class="qe__note">
-                      Link this contact to an account to send it to their colleagues too.
-                    </p>
-                  }
-                } @else {
-                  <p class="qe__note">Choose who the quotation is for first.</p>
-                }
-                @if (unreachable().length) {
-                  <p class="qe__warn">
-                    {{ unreachable().join(', ') }}: no
-                    {{
-                      issueSendWa() && issueSendEmail()
-                        ? 'WhatsApp number or email address'
-                        : issueSendWa()
-                          ? 'WhatsApp number'
-                          : 'email address'
-                    }}
-                    on file, so it will not reach them.
-                  </p>
-                }
-              </div>
-            }
-
-            @if (issueSendEmail()) {
-              <label class="ar-field" for="issue-extra-emails">
-                <span class="ar-field__label"
-                  >Also email
-                  <span class="ar-field__opt">(optional, e.g. the purchase department)</span></span
-                >
-                <input
-                  id="issue-extra-emails"
-                  class="ar-field__input"
-                  type="text"
-                  inputmode="email"
-                  placeholder="purchase@customer.com, stores@customer.com"
-                  [value]="extraEmails()"
-                  (input)="extraEmails.set($any($event.target).value)"
-                />
-              </label>
-              <p class="qe__note">
-                The email uses the “Quotation issued” template (Settings › Email templates) with the
-                PDF attached, from your email channel if one is connected.
-              </p>
-            }
-            @if (issueSendWa()) {
-              <label class="ar-field" for="issue-template">
-                <span class="ar-field__label"
-                  >Template if their 24-hour window is closed
-                  <span class="ar-field__opt">(fills name, reference and total)</span></span
-                >
+                  </select>
+                </label>
+              }
+              <label class="qe__list" for="quote-price-list">
+                <span class="ar-field__label">Price list</span>
                 <select
-                  id="issue-template"
+                  id="quote-price-list"
                   class="ar-field__input"
-                  [value]="issueTemplateId()"
-                  (change)="issueTemplateId.set($any($event.target).value)"
+                  [disabled]="readOnly()"
+                  (change)="setListId($any($event.target).value)"
                 >
-                  <option value="">Automatic: the approved “quotation_ready” template</option>
-                  @for (t of issueTemplates(); track t.id) {
-                    <option [value]="t.id">
-                      {{ t.name }} ·
-                      {{ t.headerKind === 'document' ? 'attaches the PDF' : 'text only, no PDF' }}
+                  <option value="" [selected]="!listId()">Best fit for this customer</option>
+                  @for (l of lists(); track l.id) {
+                    <option [value]="l.id" [selected]="l.id === listId()">
+                      {{ listLabel(l) }}
                     </option>
                   }
                 </select>
               </label>
-              <p class="qe__note">
-                If the customer messaged in the last 24 hours, the PDF itself goes. Otherwise
-                WhatsApp only accepts an approved template, and the PDF goes only with a template
-                that has a document header. You will be told if the PDF or the message could not be
-                sent.
-              </p>
+
+              @if (!readOnly()) {
+                <div class="qe__pick">
+                  <label class="ar-field__label" for="quote-part-search"
+                    >Add a part from the catalogue</label
+                  >
+                  <input
+                    id="quote-part-search"
+                    class="ar-field__input"
+                    type="search"
+                    autocomplete="off"
+                    placeholder="Part number or name"
+                    [value]="term()"
+                    (focus)="openPicker()"
+                    (blur)="closePickerSoon()"
+                    (input)="onTerm($any($event.target).value)"
+                  />
+                  @if (pickerOpen()) {
+                    <div class="qe__menu">
+                      @if (searching() && !matches().length) {
+                        <p class="qe__note">Searching…</p>
+                      }
+                      @for (m of matches(); track m.partNumber) {
+                        <button type="button" class="qe__opt" (mousedown)="pick(m)">
+                          <span class="ar-mono">{{ m.partNumber }}</span>
+                          <span class="qe__opt-name">{{ m.name }}</span>
+                          <span class="qe__opt-price">
+                            {{ money(m.unitPriceInPaise ?? 0) }} / {{ m.unit }}
+                            @if (m.priceListName) {
+                              <em>{{ m.priceListName }}</em>
+                            } @else if (m.onlyInPriceList) {
+                              <em>list only</em>
+                            }
+                          </span>
+                        </button>
+                      } @empty {
+                        @if (!searching()) {
+                          <p class="qe__note">No part matches. Add a line by hand instead.</p>
+                        }
+                      }
+                    </div>
+                  }
+                </div>
+                <button ar-button type="button" variant="ghost" icon="plus" (click)="addBlank()">
+                  Add a line by hand
+                </button>
+              }
+            </div>
+
+            <ejs-grid
+              arGrid="quotation-lines"
+              [dataSource]="rows()"
+              aria-label="Quotation line items"
+              [arGridSearch]="false"
+              [arGridTools]="false"
+            >
+              <e-columns>
+                <e-column field="partName" headerText="Part name" width="220">
+                  <ng-template #template let-r>
+                    @if (readOnly()) {
+                      <span>{{ r.partName || '—' }}</span>
+                    } @else {
+                      <ar-catalogue-item
+                        placeholder="Search the catalogue"
+                        [value]="r.partName ?? ''"
+                        (typed)="setPartName(r.key, $event)"
+                        (picked)="pickForRow(r, $event)"
+                      />
+                    }
+                  </ng-template>
+                </e-column>
+                <e-column field="partNumber" headerText="Part number" width="140">
+                  <ng-template #template let-r>
+                    <input
+                      class="ar-field__input ar-mono"
+                      aria-label="Part number"
+                      placeholder="optional"
+                      [disabled]="readOnly()"
+                      [value]="r.partNumber"
+                      (input)="edit(r.key, 'partNumber', $any($event.target).value)"
+                    />
+                  </ng-template>
+                </e-column>
+                <e-column field="description" headerText="Description" width="240" minWidth="240">
+                  <ng-template #template let-r>
+                    <div>
+                      <input
+                        class="ar-field__input"
+                        aria-label="Description"
+                        required
+                        [disabled]="readOnly()"
+                        [value]="r.description"
+                        (input)="edit(r.key, 'description', $any($event.target).value)"
+                      />
+                      <div class="qe__src" [class.qe__src--list]="r.fromList">
+                        {{ sourceLabel(r) }}
+                        @if (!r.fromList && r.partNumber.trim() && !readOnly()) {
+                          ·
+                          <button type="button" class="qe__link" (click)="useListPrice(r)">
+                            use list price
+                          </button>
+                        }
+                      </div>
+                      @if (canSpa() && r.partNumber.trim() && !readOnly()) {
+                        <div class="qe__src">
+                          <button type="button" class="qe__link" (click)="openSpa(r)">
+                            {{ r.spaLineId ? 'change special price' : 'special price' }}
+                          </button>
+                          @if (r.spaLineId) {
+                            ·
+                            <button type="button" class="qe__link" (click)="clearSpa(r)">
+                              stop using it
+                            </button>
+                          }
+                        </div>
+                      }
+                      @if (spaPickerFor() === r.key) {
+                        <ul class="qe__spa-list" aria-label="Special prices for this part">
+                          @for (o of spaOptions(); track o.spaLineId) {
+                            <li>
+                              <button type="button" class="qe__spa-pick" (click)="pickSpa(r, o)">
+                                <b>{{ o.reference }}</b>
+                                <span translate="no">{{ o.supplierName }}</span>
+                                <span
+                                  >{{ o.remainingQty }} left{{
+                                    o.quotedElsewhereQty
+                                      ? ', ' + o.quotedElsewhereQty + ' on other quotes'
+                                      : ''
+                                  }}</span
+                                >
+                                <span>to {{ spaDay(o.validTo) }}</span>
+                                @if (o.suggestedUnitPriceInPaise != null) {
+                                  <span>{{ money(o.suggestedUnitPriceInPaise) }}</span>
+                                }
+                              </button>
+                            </li>
+                          }
+                        </ul>
+                      }
+                      @if (spaIssues(r); as f) {
+                        @for (b of f.blocks; track b) {
+                          <div class="qe__warn">{{ b }} It can't be issued like this.</div>
+                        }
+                        @for (w of f.warnings; track w) {
+                          <div class="qe__hint">{{ w }}</div>
+                        }
+                      }
+                      @if (spaMargin(r); as m) {
+                        <div class="qe__hint">
+                          Margin {{ m.before }}% on the normal buy price, {{ m.after }}% with the
+                          OEM's support.
+                        </div>
+                      }
+                      @if (unpriced(r)) {
+                        <div class="qe__warn">Price this line by hand before issuing.</div>
+                      }
+                      @if (below(r)) {
+                        <div class="qe__warn">
+                          Under the minimum order of {{ r.moq }} for this part.
+                        </div>
+                      }
+                      @if (discountedBy(r) > 0) {
+                        <div class="qe__hint">
+                          {{ money(discountedBy(r)) }} under the list price of
+                          {{ money(r.listPaise ?? 0) }}.
+                        </div>
+                      }
+                    </div>
+                  </ng-template>
+                </e-column>
+                <e-column field="quantity" headerText="Qty" width="90" [textAlign]="'Right'">
+                  <ng-template #template let-r>
+                    <input
+                      class="ar-field__input num"
+                      inputmode="decimal"
+                      aria-label="Quantity"
+                      required
+                      [disabled]="readOnly()"
+                      [value]="r.quantity"
+                      (input)="edit(r.key, 'quantity', $any($event.target).value)"
+                    />
+                  </ng-template>
+                </e-column>
+                <e-column field="unit" headerText="Unit" width="80">
+                  <ng-template #template let-r>
+                    <input
+                      class="ar-field__input"
+                      aria-label="Unit"
+                      [disabled]="readOnly()"
+                      [value]="r.unit"
+                      (input)="edit(r.key, 'unit', $any($event.target).value)"
+                    />
+                  </ng-template>
+                </e-column>
+                <e-column
+                  field="price"
+                  [headerText]="priceHeader()"
+                  width="110"
+                  [textAlign]="'Right'"
+                >
+                  <ng-template #template let-r>
+                    <input
+                      class="ar-field__input num"
+                      inputmode="decimal"
+                      aria-label="Unit price in rupees"
+                      [disabled]="readOnly()"
+                      [value]="r.price"
+                      (input)="edit(r.key, 'price', $any($event.target).value)"
+                    />
+                  </ng-template>
+                </e-column>
+                <e-column field="discount" headerText="Disc %" width="90" [textAlign]="'Right'">
+                  <ng-template #template let-r>
+                    <input
+                      class="ar-field__input num"
+                      inputmode="decimal"
+                      aria-label="Discount percent"
+                      [disabled]="readOnly()"
+                      [value]="r.discount"
+                      (input)="edit(r.key, 'discount', $any($event.target).value)"
+                    />
+                  </ng-template>
+                </e-column>
+                <e-column
+                  field="tax"
+                  headerText="GST %"
+                  width="90"
+                  [textAlign]="'Right'"
+                  [visible]="showGst()"
+                >
+                  <ng-template #template let-r>
+                    <input
+                      class="ar-field__input num"
+                      inputmode="decimal"
+                      aria-label="GST percent"
+                      [attr.placeholder]="ratePct(taxRate())"
+                      [disabled]="readOnly()"
+                      [value]="r.tax"
+                      (input)="edit(r.key, 'tax', $any($event.target).value)"
+                    />
+                  </ng-template>
+                </e-column>
+                <e-column headerText="Line total" width="130" [textAlign]="'Right'">
+                  <ng-template #template let-r>
+                    <span class="num qe__total font-mono font-bold">{{ money(lineTotal(r)) }}</span>
+                  </ng-template>
+                </e-column>
+                <e-column headerText="" width="50">
+                  <ng-template #template let-r>
+                    @if (!readOnly()) {
+                      <button
+                        type="button"
+                        class="qe__x"
+                        aria-label="Remove line"
+                        (click)="remove(r.key)"
+                      >
+                        ×
+                      </button>
+                    }
+                  </ng-template>
+                </e-column>
+              </e-columns>
+            </ejs-grid>
+
+            <div class="qf__foot">
+              @if (taxFree()) {
+                <p class="qe__note">GST is not charged on billing in a foreign currency.</p>
+              } @else {
+                <label class="qe__switch" for="quote-incl-gst">
+                  <input
+                    id="quote-incl-gst"
+                    type="checkbox"
+                    [disabled]="readOnly()"
+                    [checked]="pricesIncludeGst()"
+                    (change)="pricesIncludeGst.set($any($event.target).checked)"
+                  />
+                  <span
+                    >Prices include GST (GST is not shown on the quotation, only the final
+                    price)</span
+                  >
+                </label>
+                <label class="qe__rate" for="quote-gst">
+                  <span class="ar-field__label">{{
+                    pricesIncludeGst()
+                      ? 'GST % inside the prices of lines without their own rate'
+                      : 'GST % for lines without their own rate'
+                  }}</span>
+                  <input
+                    id="quote-gst"
+                    class="ar-field__input num"
+                    inputmode="decimal"
+                    [disabled]="readOnly()"
+                    [value]="quoteRatePct()"
+                    (input)="setQuoteRate($any($event.target).value)"
+                  />
+                </label>
+              }
+
+              <dl class="qe__sum">
+                @if (!pricesIncludeGst()) {
+                  <div>
+                    <dt>Subtotal</dt>
+                    <dd>{{ money(totals().subtotalPaise) }}</dd>
+                  </div>
+                }
+                @if (showGst()) {
+                  @for (t of totals().breakdown; track t.rateBasisPoints) {
+                    <div>
+                      <dt>GST {{ ratePct(t.rateBasisPoints) }}%</dt>
+                      <dd>{{ money(t.taxPaise) }}</dd>
+                    </div>
+                  } @empty {
+                    <div>
+                      <dt>GST</dt>
+                      <dd>{{ money(0) }}</dd>
+                    </div>
+                  }
+                }
+                <div class="qe__sum-total">
+                  <dt>Total</dt>
+                  <dd>{{ money(totals().totalPaise) }}</dd>
+                </div>
+              </dl>
+            </div>
+
+            <p class="qe__note qe__words"><strong>Amount in words:</strong> {{ wordsOfTotal() }}</p>
+
+            <section class="qe__billing">
+              <label class="ar-field" for="quote-bank">
+                <span class="ar-field__label">Bank details</span>
+                <textarea
+                  id="quote-bank"
+                  class="ar-field__input"
+                  rows="4"
+                  maxlength="2000"
+                  [disabled]="readOnly()"
+                  [value]="bankDetails()"
+                  (input)="setBankDetails($any($event.target).value)"
+                ></textarea>
+                <span class="ar-field__hint"
+                  >Where the customer pays. Starts from Settings → Bank details and terms; change it
+                  for this quotation if you need to.</span
+                >
+              </label>
+              <label class="ar-field" for="quote-terms">
+                <span class="ar-field__label">Terms and conditions</span>
+                <textarea
+                  id="quote-terms"
+                  class="ar-field__input"
+                  rows="5"
+                  maxlength="4000"
+                  [disabled]="readOnly()"
+                  [value]="terms()"
+                  (input)="setTerms($any($event.target).value)"
+                ></textarea>
+              </label>
+            </section>
+
+            @if (quote() && !readOnly()) {
+              <section class="qe__reprice">
+                <div class="qe__reprice-head">
+                  <div>
+                    <h3>Prices out of date?</h3>
+                    <p class="qe__note">
+                      Check the saved lines against the price list as it stands now. Lines priced by
+                      hand are left alone.
+                    </p>
+                  </div>
+                  <button
+                    ar-button
+                    type="button"
+                    variant="ghost"
+                    [disabled]="repricing() || dirty()"
+                    (click)="previewReprice()"
+                  >
+                    {{ repricing() ? 'Checking…' : 'Check prices' }}
+                  </button>
+                </div>
+                @if (dirty()) {
+                  <p class="qe__note">
+                    Save your changes first; the check reads the saved quotation.
+                  </p>
+                }
+                @if (reprice(); as rp) {
+                  @if (changedLines().length === 0) {
+                    <p class="qe__note">Every list-priced line is already at today's price.</p>
+                  } @else {
+                    <ejs-grid
+                      arGrid="quotation-reprice-preview"
+                      [dataSource]="changedLines()"
+                      aria-label="Reprice preview"
+                      [arGridSearch]="false"
+                      [arGridTools]="false"
+                    >
+                      <e-columns>
+                        <e-column field="partNumber" headerText="Part" minWidth="180">
+                          <ng-template #template let-l>
+                            <span class="ar-mono">{{ l.partNumber }}</span> {{ l.description }}
+                          </ng-template>
+                        </e-column>
+                        <e-column headerText="Now" width="120" [textAlign]="'Right'">
+                          <ng-template #template let-l>
+                            <span class="num font-mono">{{
+                              money(l.oldUnitPriceInPaise ?? 0)
+                            }}</span>
+                          </ng-template>
+                        </e-column>
+                        <e-column headerText="Would be" width="120" [textAlign]="'Right'">
+                          <ng-template #template let-l>
+                            <span class="num font-mono font-bold">{{
+                              money(l.newUnitPriceInPaise ?? 0)
+                            }}</span>
+                          </ng-template>
+                        </e-column>
+                      </e-columns>
+                    </ejs-grid>
+                    <p class="qe__note">
+                      Subtotal {{ money(rp.oldSubtotalInPaise ?? 0) }} →
+                      <strong>{{ money(rp.newSubtotalInPaise ?? 0) }}</strong>
+                    </p>
+                    <button
+                      ar-button
+                      type="button"
+                      variant="primary"
+                      [disabled]="repricing()"
+                      (click)="applyReprice()"
+                    >
+                      Apply new prices
+                    </button>
+                  }
+                }
+              </section>
             }
           </div>
         </ar-card>
-      }
 
-      @if (!readOnly()) {
-        <div class="qf__actions">
-          <button ar-button type="button" variant="ghost" (click)="cancel()">Cancel</button>
-          <button
-            ar-button
-            type="button"
-            [variant]="canIssue() ? 'ghost' : 'primary'"
-            [disabled]="saving()"
-            (click)="save(false)"
-          >
-            {{ saving() ? 'Saving…' : isNew() ? 'Save draft' : 'Save changes' }}
-          </button>
-          @if (canIssue()) {
+        <!-- 3. Issue -->
+        @if (canIssue()) {
+          <ar-card heading="Issue to the customer">
+            <div class="qf__body">
+              @if (taxFree()) {
+                <p class="qe__note">
+                  Used by “Save and issue”. Issuing makes the PDF final and starts the follow-up
+                  cadence{{ issuedBefore() ? '; issuing again sends a new revision' : '' }}. Total
+                  {{ money(totals().totalPaise) }}.
+                </p>
+              } @else {
+                <p class="qe__note">
+                  Used by “Save and issue”. Issuing makes the PDF final and starts the follow-up
+                  cadence{{ issuedBefore() ? '; issuing again sends a new revision' : '' }}. Total
+                  {{ money(totals().totalPaise) }}{{ pricesIncludeGst() ? '' : ' including GST' }}.
+                </p>
+              }
+              <div class="qf__grid">
+                <label class="ar-field" for="issue-days">
+                  <span class="ar-field__label">Valid for (days)</span>
+                  <input
+                    id="issue-days"
+                    class="ar-field__input"
+                    inputmode="numeric"
+                    [value]="validDays()"
+                    (input)="validDays.set($any($event.target).value)"
+                  />
+                </label>
+                <div class="qf__checks" role="group" aria-label="Send it by">
+                  <label class="qf__check" for="issue-wa">
+                    <input
+                      id="issue-wa"
+                      type="checkbox"
+                      [checked]="issueSendWa()"
+                      (change)="issueSendWa.set($any($event.target).checked)"
+                    />
+                    Send the PDF on WhatsApp
+                  </label>
+                  <label class="qf__check" for="issue-email">
+                    <input
+                      id="issue-email"
+                      type="checkbox"
+                      [checked]="issueSendEmail()"
+                      (change)="issueSendEmail.set($any($event.target).checked)"
+                    />
+                    Email the PDF
+                  </label>
+                </div>
+              </div>
+
+              @if (issueSendWa() || issueSendEmail()) {
+                <div class="ar-field">
+                  <span class="ar-field__label">Send to</span>
+                  @if (recipientsLoading()) {
+                    <p class="qe__note">Loading who it can go to…</p>
+                  } @else if (recipients().length) {
+                    <ul class="qf__people">
+                      @for (r of recipients(); track r.id; let first = $first) {
+                        <li>
+                          <label class="qf__person">
+                            <input
+                              type="checkbox"
+                              [checked]="sendTo().includes(r.id)"
+                              (change)="toggleRecipient(r.id, $any($event.target).checked)"
+                            />
+                            <span class="qf__person-name">
+                              {{ r.name }}
+                              @if (first) {
+                                <small>quotation contact</small>
+                              }
+                            </span>
+                            <span class="qf__person-ways">
+                              <span [class.qf__way--off]="!r.waId">{{
+                                r.waId ? 'WhatsApp +' + r.waId : 'no WhatsApp'
+                              }}</span>
+                              <span [class.qf__way--off]="!r.email">{{
+                                r.email || 'no email'
+                              }}</span>
+                            </span>
+                          </label>
+                        </li>
+                      }
+                    </ul>
+                    @if (recipients().length === 1) {
+                      <p class="qe__note">
+                        Link this contact to an account to send it to their colleagues too.
+                      </p>
+                    }
+                  } @else {
+                    <p class="qe__note">Choose who the quotation is for first.</p>
+                  }
+                  @if (unreachable().length) {
+                    <p class="qe__warn">
+                      {{ unreachable().join(', ') }}: no
+                      {{
+                        issueSendWa() && issueSendEmail()
+                          ? 'WhatsApp number or email address'
+                          : issueSendWa()
+                            ? 'WhatsApp number'
+                            : 'email address'
+                      }}
+                      on file, so it will not reach them.
+                    </p>
+                  }
+                </div>
+              }
+
+              @if (issueSendEmail()) {
+                <label class="ar-field" for="issue-extra-emails">
+                  <span class="ar-field__label"
+                    >Also email
+                    <span class="ar-field__opt"
+                      >(optional, e.g. the purchase department)</span
+                    ></span
+                  >
+                  <input
+                    id="issue-extra-emails"
+                    class="ar-field__input"
+                    type="text"
+                    inputmode="email"
+                    placeholder="purchase@customer.com, stores@customer.com"
+                    [value]="extraEmails()"
+                    (input)="extraEmails.set($any($event.target).value)"
+                  />
+                </label>
+                <p class="qe__note">
+                  The email uses the “Quotation issued” template (Settings › Email templates) with
+                  the PDF attached, from your email channel if one is connected.
+                </p>
+              }
+              @if (issueSendWa()) {
+                <label class="ar-field" for="issue-template">
+                  <span class="ar-field__label"
+                    >Template if their 24-hour window is closed
+                    <span class="ar-field__opt">(fills name, reference and total)</span></span
+                  >
+                  <select
+                    id="issue-template"
+                    class="ar-field__input"
+                    [value]="issueTemplateId()"
+                    (change)="issueTemplateId.set($any($event.target).value)"
+                  >
+                    <option value="">Automatic: the approved “quotation_ready” template</option>
+                    @for (t of issueTemplates(); track t.id) {
+                      <option [value]="t.id">
+                        {{ t.name }} ·
+                        {{ t.headerKind === 'document' ? 'attaches the PDF' : 'text only, no PDF' }}
+                      </option>
+                    }
+                  </select>
+                </label>
+                <p class="qe__note">
+                  If the customer messaged in the last 24 hours, the PDF itself goes. Otherwise
+                  WhatsApp only accepts an approved template, and the PDF goes only with a template
+                  that has a document header. You will be told if the PDF or the message could not
+                  be sent.
+                </p>
+              }
+            </div>
+          </ar-card>
+        }
+
+        @if (!readOnly()) {
+          <div class="qf__actions">
+            <button ar-button type="button" variant="ghost" (click)="cancel()">Cancel</button>
             <button
               ar-button
               type="button"
-              variant="primary"
+              [variant]="canIssue() ? 'ghost' : 'primary'"
               [disabled]="saving()"
-              (click)="save(true)"
+              (click)="save(false)"
             >
-              {{ saving() ? 'Saving…' : 'Save and issue' }}
+              {{ saving() ? 'Saving…' : isNew() ? 'Save draft' : 'Save changes' }}
             </button>
-          }
-        </div>
-      }
+            @if (canIssue()) {
+              <button
+                ar-button
+                type="button"
+                variant="primary"
+                [disabled]="saving()"
+                (click)="save(true)"
+              >
+                {{ saving() ? 'Saving…' : 'Save and issue' }}
+              </button>
+            }
+          </div>
+        }
 
-      @if (quote()?.id && quote()!.state !== 0 && quote()!.state !== 4) {
-        <ar-quotation-actions
-          [quotationId]="quote()!.id!"
-          [lines]="quote()!.lines ?? []"
-          [validUntilUtc]="quote()!.validUntilUtc"
-        />
+        @if (quote()?.id && quote()!.state !== 0 && quote()!.state !== 4) {
+          <ar-quotation-actions
+            [quotationId]="quote()!.id!"
+            [validUntilUtc]="quote()!.validUntilUtc"
+          />
+        }
+        @if (quote()?.id && quote()!.state !== 0) {
+          <ar-quote-revisions [quotationId]="quote()!.id!" [reference]="quote()!.reference ?? ''" />
+        }
       }
-      @if (quote()?.id && quote()!.state !== 0) {
-        <ar-quote-revisions [quotationId]="quote()!.id!" [reference]="quote()!.reference ?? ''" />
-      }
-    }
+    </div>
+    <aside class="qf__side" aria-label="Quotation history of this customer">
+      <ar-customer-quotes [contactIds]="historyContactIds()" [currentId]="quote()?.id ?? null" />
+    </aside>
   </div>
 </div>
