@@ -4,6 +4,7 @@ import {
   DoCheck,
   ElementRef,
   inject,
+  Injector,
   effect,
   input,
   OnInit,
@@ -119,7 +120,7 @@ export class ArGrid implements OnInit, DoCheck {
 
   private readonly grid = inject(GridComponent);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
-  private readonly account = inject(CurrentUserService);
+  private readonly injector = inject(Injector);
   /** How the columns were laid out before this person changed them: what Reset columns goes back to. */
   private defaults: GridLayout | null = null;
   private restoring = false;
@@ -320,7 +321,19 @@ export class ArGrid implements OnInit, DoCheck {
   private layoutKey(): string | null {
     const name = (this.arGrid() ?? '').trim();
     if (!name || name === 'export' || !this.arGridTools()) return null;
-    return `ar.grid.layout.${this.account.id() ?? 'anon'}.${name}`;
+    return `ar.grid.layout.${this.userId() ?? 'anon'}.${name}`;
+  }
+
+  /**
+   * The signed-in person's id, looked up only when a layout is read or kept (not when the grid is built), and quietly absent where
+   * there is no signed-in session to ask (a screen drawn on its own in a test), so a grid never fails for want of it.
+   */
+  private userId(): string | null {
+    try {
+      return this.injector.get(CurrentUserService).id();
+    } catch {
+      return null;
+    }
   }
 
   private readLayout(): GridLayout | null {

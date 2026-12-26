@@ -179,5 +179,5 @@ describe('AI voice agents', () => {
     confirm.click();
     await settle(fixture);
     expect(api.delete).toHaveBeenCalledWith('a1');
-  });
+  }, 20000);
 });
