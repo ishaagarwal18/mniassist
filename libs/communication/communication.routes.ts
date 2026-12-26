@@ -82,6 +82,11 @@ export const communicationRoutes: Routes = [
     loadComponent: () => import('./templates/templates').then((m) => m.ArTemplates),
   },
   {
+    path: 'templates/sms',
+    title: 'SMS templates · MNI Assist',
+    loadComponent: () => import('./templates/sms-templates').then((m) => m.ArSmsTemplates),
+  },
+  {
     path: 'templates/new',
     title: 'New template · MNI Assist',
     loadComponent: () => import('./templates/template-composer').then((m) => m.ArTemplateComposer),

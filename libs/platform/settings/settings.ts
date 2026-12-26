@@ -494,7 +494,7 @@ export class ArSettings {
         'Design and customize transactional email templates with dynamic tokens and brand styling.',
       category: 'Channels & Messaging',
       icon: 'template',
-      route: '/settings/email-templates',
+      route: '/templates/email',
       keywords: [
         'templates',
         'email templates',

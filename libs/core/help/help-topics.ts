@@ -2061,7 +2061,7 @@ const BASE_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'An administrator can unlock someone early from Users → Security.',
     ],
   },
-  'settings/email-templates': {
+  'templates/email': {
     benefits: [
       'Invitations, password resets and quotation emails in your own words.',
       'See exactly how each email will look before you save it.',

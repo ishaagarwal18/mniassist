@@ -582,7 +582,7 @@ export const SETTINGS_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'Save', text: 'Saves the rules for the whole workspace.' },
     ],
   },
-  'settings/email-templates': {
+  'templates/email': {
     benefits: [
       'Invitations, password resets and quotation emails in your own words.',
       'See exactly how each email will look before you save it.',
