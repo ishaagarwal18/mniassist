@@ -34,6 +34,7 @@ import { formatMoney, minorUnits } from '@autoreach/core/util/money';
 import { CurrencyStore } from '@autoreach/core/services/currency.store';
 import { PrintTemplate } from '@autoreach/api/business/models';
 import { rememberLook, rememberedLook } from '@autoreach/core/util/pdf-look';
+import { quoteRowsFromItems } from './enquiry-items.logic';
 import { amountInWords } from '@autoreach/core/util/money';
 import { BillingDocumentSettingsService } from '@autoreach/api/business/billing-document-settings.service';
 import { ArTopbar } from '@autoreach/layout/topbar';
@@ -608,6 +609,7 @@ export class ArQuotationForm implements OnInit {
     if (existing && existing !== 'loading' && existing !== 'error') {
       this.enquiryDetail.set(existing);
       if (this.isNew()) this.enquiryContactId.set(existing.contactId ?? null);
+      this.prefillFromEnquiry(existing);
       this.enquiryLoading.set(false);
       return;
     }
@@ -621,12 +623,33 @@ export class ArQuotationForm implements OnInit {
       if (this.isNew() && this.header().enquiryId !== enquiryId) return;
       this.enquiryDetail.set(detail);
       if (this.isNew()) this.enquiryContactId.set(detail.contactId ?? null);
+      this.prefillFromEnquiry(detail);
     } catch {
       // Parts are then priced without the customer's own list.
     } finally {
       if (seq === this.enquiryLoadSeq) this.enquiryLoading.set(false);
     }
   }
+
+  /**
+   * A new quotation made from an enquiry starts with the products the customer asked for as its lines, priced from the list where a
+   * part number allows. It never overwrites lines the person has already worked on.
+   */
+  private prefillFromEnquiry(detail: EnquiryDetail): void {
+    const items = detail.items ?? [];
+    if (!this.isNew() || items.length === 0 || this.dirty()) return;
+    const current = this.rows();
+    const untouched = current.length === 0 || current.every((r) => this.fromEnquiryKeys.has(r.key));
+    if (!untouched) return;
+    const rows = quoteRowsFromItems(items, this.nextKey);
+    this.nextKey += rows.length;
+    this.fromEnquiryKeys = new Set(rows.map((r) => r.key));
+    this.rows.set(rows);
+    for (const r of rows) if (r.partNumber.trim()) void this.useListPrice(r);
+  }
+
+  /** Lines that came from the enquiry and have not been edited: a different enquiry may replace them. */
+  private fromEnquiryKeys = new Set<number>();
 
   protected toggleEnquiryDropdown(): void {
     const next = !this.enquiryDropdownOpen();

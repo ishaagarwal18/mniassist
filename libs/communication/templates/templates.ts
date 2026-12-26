@@ -15,6 +15,7 @@ import {
   TemplateQuality,
   TemplateStatus,
 } from '@autoreach/core/models/template.model';
+import { ArTemplateTabs } from '@autoreach/layout/template-tabs';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArButton, ArChip, ArSearchBox, ArStatTile } from '@autoreach/ui';
 import { ChipTone } from '@autoreach/ui/chip';
@@ -57,6 +58,7 @@ const QUALITY_TONE: Record<TemplateQuality, ChipTone> = {
     ArSearchBox,
     ArStatTile,
     ArTemplateLanguages,
+    ArTemplateTabs,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './templates.html',

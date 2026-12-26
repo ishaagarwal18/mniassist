@@ -170,13 +170,16 @@ export const platformRoutes: Routes = [
     loadComponent: () => import('./settings/security-policy').then((m) => m.ArSecurityPolicy),
   },
   {
-    path: 'settings/email-templates',
+    path: 'templates/email',
     title: 'Email templates · MNI Assist',
     loadComponent: () => import('./settings/email-templates').then((m) => m.ArEmailTemplates),
   },
-  formPage('settings/email-templates/new', 'New email template · MNI Assist', 'new', () =>
+  formPage('templates/email/new', 'New email template · MNI Assist', 'new', () =>
     import('./settings/email-templates').then((m) => m.ArEmailTemplates),
   ),
+  // The email templates moved in with the other templates; the old addresses keep working.
+  { path: 'settings/email-templates', redirectTo: 'templates/email', pathMatch: 'full' },
+  { path: 'settings/email-templates/new', redirectTo: 'templates/email/new', pathMatch: 'full' },
   {
     path: 'admin/audit-logs',
     title: 'Audit log · MNI Assist',

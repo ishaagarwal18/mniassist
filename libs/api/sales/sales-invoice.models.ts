@@ -1,4 +1,5 @@
 import { PagedAndSortedResultRequestDto, FullAuditedEntityDto, EntityDto } from '@abp/ng.core';
+import type { PrintTemplate } from '@autoreach/api/business/models';
 import { SalesInvoiceKind, SalesInvoiceStatus, SalesPaymentMode } from './sales-enums';
 
 export interface SalesInvoiceLineDto extends EntityDto<string> {
@@ -31,6 +32,16 @@ export interface SalesInvoicePaymentDto extends EntityDto<string> {
   paymentMode: SalesPaymentMode;
   referenceNumber?: string;
   remarks?: string;
+}
+
+export interface SendSalesInvoiceInput {
+  sendOnWhatsApp: boolean;
+  sendByEmail: boolean;
+  /** Who gets it: the customer or other contacts of the same account. Empty is the invoice's own customer. */
+  contactIds?: string[];
+  extraEmails?: string[];
+  /** The PDF look; omitted is the workspace's choice. */
+  template?: PrintTemplate | null;
 }
 
 export interface SalesInvoiceDto extends FullAuditedEntityDto<string> {

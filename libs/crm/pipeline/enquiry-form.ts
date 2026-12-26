@@ -15,6 +15,9 @@ import { CurrencyStore } from '@autoreach/core/services/currency.store';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
+import type { ProductDto } from '@autoreach/api/library/product.service';
+import { ArCatalogueItem } from './catalogue-item';
+import { ItemRow, blankItem, itemsPayload } from './enquiry-items.logic';
 import { LeadSource } from '@autoreach/api/pipeline';
 import { ArBanner } from '@autoreach/ui/banner';
 import { ArButton } from '@autoreach/ui/button';
@@ -36,7 +39,7 @@ import {
  */
 @Component({
   selector: 'ar-enquiry-form',
-  imports: [ArTopbar, ArButton, ArCard, ArBanner, ArContactPicker],
+  imports: [ArTopbar, ArButton, ArCard, ArBanner, ArContactPicker, ArCatalogueItem],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './enquiry-form.html',
   styleUrl: './enquiry-form.scss',
@@ -58,6 +61,42 @@ export class ArEnquiryForm implements OnInit {
 
   protected readonly contact = signal<PickerOption | null>(null);
   protected readonly draft = signal<EnquiryDraft>({ ...BLANK_ENQUIRY_DRAFT });
+  /** The products the customer asked for. */
+  protected readonly items = signal<ItemRow[]>([]);
+  private nextItemKey = 1;
+
+  protected addItem(): void {
+    this.items.update((rows) => [...rows, blankItem(this.nextItemKey++)]);
+  }
+
+  protected removeItem(key: number): void {
+    this.items.update((rows) => rows.filter((r) => r.key !== key));
+  }
+
+  protected setItem(
+    key: number,
+    field: 'name' | 'partNumber' | 'quantity' | 'unit',
+    value: string,
+  ): void {
+    this.items.update((rows) => rows.map((r) => (r.key === key ? { ...r, [field]: value } : r)));
+  }
+
+  /** A catalogue part picked: its name, number and unit fill the row. */
+  protected pickItem(key: number, p: ProductDto): void {
+    this.items.update((rows) =>
+      rows.map((r) =>
+        r.key === key
+          ? {
+              ...r,
+              name: p.name?.trim() ?? r.name,
+              partNumber: p.partNumber?.trim() ?? '',
+              unit: p.unit?.trim() || r.unit,
+              productId: p.id ?? null,
+            }
+          : r,
+      ),
+    );
+  }
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly touched = signal(false);
@@ -180,6 +219,7 @@ export class ArEnquiryForm implements OnInit {
         title: currentDraft.title.trim(),
         requirement: currentDraft.requirement.trim() || undefined,
         estimatedValueInPaise,
+        items: itemsPayload(this.items()),
         ...(this.projectId() ? { projectId: this.projectId() } : {}),
       });
 

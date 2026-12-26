@@ -1,4 +1,4 @@
-import { countDltVariables } from './sms-setup';
+import { countDltVariables } from './sms-templates.logic';
 
 describe('countDltVariables', () => {
   it('counts each {#var#} placeholder', () => {

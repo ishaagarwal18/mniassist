@@ -422,6 +422,62 @@
           </div>
         </div>
       </ar-card>
+
+      <!-- Card 3: Products asked for: they arrive as the lines of the quotation made from this enquiry -->
+      <ar-card heading="Products requested">
+        <div class="form-section-body">
+          <p class="section-desc">
+            Add the products the customer asked for. A quotation made from this enquiry starts with
+            them as its lines, ready to price.
+          </p>
+          @if (items().length) {
+            <ul class="items" aria-label="Products requested">
+              @for (r of items(); track r.key) {
+                <li class="items__row">
+                  <ar-catalogue-item
+                    class="items__name"
+                    placeholder="Search the catalogue or type a name"
+                    [value]="r.name"
+                    (typed)="setItem(r.key, 'name', $event)"
+                    (picked)="pickItem(r.key, $event)"
+                  />
+                  <input
+                    class="ar-field__input ar-mono items__part"
+                    aria-label="Part number"
+                    placeholder="part number"
+                    [value]="r.partNumber"
+                    (input)="setItem(r.key, 'partNumber', $any($event.target).value)"
+                  />
+                  <input
+                    class="ar-field__input items__qty"
+                    inputmode="decimal"
+                    aria-label="Quantity"
+                    [value]="r.quantity"
+                    (input)="setItem(r.key, 'quantity', $any($event.target).value)"
+                  />
+                  <input
+                    class="ar-field__input items__unit"
+                    aria-label="Unit"
+                    [value]="r.unit"
+                    (input)="setItem(r.key, 'unit', $any($event.target).value)"
+                  />
+                  <button
+                    type="button"
+                    class="items__x"
+                    aria-label="Remove product"
+                    (click)="removeItem(r.key)"
+                  >
+                    ×
+                  </button>
+                </li>
+              }
+            </ul>
+          }
+          <button ar-button type="button" variant="ghost" icon="plus" (click)="addItem()">
+            Add a product
+          </button>
+        </div>
+      </ar-card>
     </form>
   </div>
 </div>

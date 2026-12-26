@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
@@ -7,6 +15,8 @@ import { readApiError } from '@autoreach/core/util/api-error';
 import { describeOrderSend, rememberedLook } from '@autoreach/core/util/pdf-look';
 import { SpaLineCheckDto, SpaService } from '@autoreach/api/oem/oem-pricing.service';
 import { SalesOrderService } from '@autoreach/api/sales/sales-order.service';
+import type { QuotationLineDto } from '@autoreach/api/pipeline/models';
+import { LinePick, acceptedLinesOf, defaultPicks } from './quotation-accept.logic';
 import { ArButton, ArChip } from '@autoreach/ui';
 
 /**
@@ -19,6 +29,15 @@ import { ArButton, ArChip } from '@autoreach/ui';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
+    .qa__h {
+      margin: 14px 0 4px;
+      font-size: var(--ar-fs-sm);
+      font-weight: 700;
+    }
+    .qa__qty {
+      width: 80px;
+      text-align: right;
+    }
     :host {
       display: block;
       height: auto;
@@ -59,12 +78,44 @@ import { ArButton, ArChip } from '@autoreach/ui';
           />
         </label>
       </div>
+      @if (lines().length > 1 || (lines().length === 1 && lines()[0].quantity! > 1)) {
+        <h3 class="qa__h">Lines the customer accepted</h3>
+        <p class="wp__muted">
+          Untick a line the customer did not approve, or lower its quantity. The sales order is made
+          from what is accepted.
+        </p>
+        <ul class="wp__list qa__lines">
+          @for (l of lines(); track l.id) {
+            <li class="wp__item">
+              <input
+                type="checkbox"
+                [attr.aria-label]="'Accept ' + (l.partNumber || l.description)"
+                [checked]="pick(l.id!).on"
+                (change)="setOn(l.id!, $any($event.target).checked)"
+              />
+              <span class="wp__grow">
+                <span class="wp__name" translate="no">{{ l.partNumber || l.description }}</span>
+                <span class="wp__sub">{{ l.partNumber ? l.description : '' }}</span>
+              </span>
+              <input
+                class="ar-field__input qa__qty"
+                inputmode="decimal"
+                [attr.aria-label]="'Quantity accepted of ' + (l.partNumber || l.description)"
+                [disabled]="!pick(l.id!).on"
+                [value]="pick(l.id!).qty"
+                (input)="setQty(l.id!, $any($event.target).value)"
+              />
+              <span class="wp__sub">of {{ l.quantity }} {{ l.unit }}</span>
+            </li>
+          }
+        </ul>
+      }
       <div class="wp__actions">
         <button
           ar-button
           type="button"
           variant="primary"
-          [disabled]="busy() !== null"
+          [disabled]="busy() !== null || nothingAccepted()"
           (click)="createOrder()"
         >
           {{ busy() === 'order' ? 'Creating…' : 'Create sales order' }}
@@ -109,6 +160,29 @@ export class ArQuotationActions {
   private readonly router = inject(Router);
 
   readonly quotationId = input.required<string>();
+  /** The quoted lines, so the customer's acceptance can be part of them. */
+  readonly lines = input<readonly QuotationLineDto[]>([]);
+  protected readonly picks = signal<Record<string, LinePick>>({});
+  protected readonly nothingAccepted = computed(() => {
+    const accepted = acceptedLinesOf(this.lines(), this.picks());
+    return accepted !== undefined && accepted.length === 0;
+  });
+
+  constructor() {
+    effect(() => this.picks.set(defaultPicks(this.lines())));
+  }
+
+  protected pick(id: string): LinePick {
+    return this.picks()[id] ?? { on: true, qty: '1' };
+  }
+
+  protected setOn(id: string, on: boolean): void {
+    this.picks.update((p) => ({ ...p, [id]: { ...this.pick(id), on } }));
+  }
+
+  protected setQty(id: string, qty: string): void {
+    this.picks.update((p) => ({ ...p, [id]: { ...this.pick(id), qty } }));
+  }
   readonly validUntilUtc = input<string | null | undefined>(null);
 
   protected readonly po = signal('');
@@ -154,6 +228,7 @@ export class ArQuotationActions {
             customerPoNumber: this.po().trim() || undefined,
             customerPoDate: this.poDate() ? new Date(this.poDate()).toISOString() : undefined,
             paymentTermsDays: Number.isFinite(days) && days >= 0 ? days : undefined,
+            acceptedLines: acceptedLinesOf(this.lines(), this.picks()),
           },
           { skipHandleError: true },
         ),

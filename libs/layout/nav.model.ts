@@ -523,7 +523,8 @@ export const NAV: readonly NavGroup[] = [
         label: 'Templates',
         icon: 'template',
         route: '/templates',
-        permission: 'AutoReach.Templates',
+        // WhatsApp, SMS and Email templates are tabs of this one page; each tab keeps its own permission.
+        permission: 'AutoReach.Templates || AutoReach.Channels.Manage || AutoReach.TextTemplates',
         //tenantOnly: true,
       },
       {
@@ -1019,13 +1020,6 @@ export const NAV: readonly NavGroup[] = [
         menu: 'settings',
         permission: 'AutoReach.Branding',
         //tenantOnly: true,
-      },
-      {
-        label: 'Email templates',
-        icon: 'mail',
-        route: '/settings/email-templates',
-        menu: 'settings',
-        permission: 'AutoReach.TextTemplates',
       },
       {
         label: 'Integrations',
