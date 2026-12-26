@@ -65,7 +65,10 @@ const STATE_LABEL: Record<TransferOrderState, string> = {
             <b class="ar-mono">{{ o.number }}</b>
             <ar-chip [tone]="tone(o.state)">{{ label(o.state) }}</ar-chip>
             <span class="route">{{ o.fromLocationName }} → {{ o.toLocationName }}</span>
-            <span class="when">{{ day(o.createdAtUtc) }}</span>
+            <span class="when"
+              >{{ day(o.createdAtUtc)
+              }}{{ o.expectedOn ? ' · expected ' + day(o.expectedOn) : '' }}</span
+            >
           </header>
           @if (o.note) {
             <p class="note">{{ o.note }}</p>
@@ -174,6 +177,16 @@ const STATE_LABEL: Record<TransferOrderState, string> = {
             </select>
           </label>
         </div>
+        <label class="ar-field" for="tr-due">
+          <span class="ar-field__label">Expected to arrive (optional)</span>
+          <input
+            id="tr-due"
+            type="date"
+            class="ar-field__input"
+            [value]="expected()"
+            (input)="expected.set($any($event.target).value)"
+          />
+        </label>
         <label class="ar-field" for="tr-note">
           <span class="ar-field__label">Note (optional)</span>
           <input
@@ -370,6 +383,7 @@ export class ArStockTransfers {
   protected readonly from = signal('');
   protected readonly to = signal('');
   protected readonly note = signal('');
+  protected readonly expected = signal('');
   protected readonly lines = signal<DraftLine[]>([]);
   protected readonly query = signal('');
   protected readonly found = signal<Omit<DraftLine, 'quantity'>[]>([]);
@@ -430,6 +444,7 @@ export class ArStockTransfers {
     this.from.set('');
     this.to.set('');
     this.note.set('');
+    this.expected.set('');
     this.lines.set([]);
     this.query.set('');
     this.found.set([]);
@@ -498,6 +513,7 @@ export class ArStockTransfers {
           fromLocationId: this.from(),
           toLocationId: this.to(),
           note: this.note().trim() || null,
+          expectedOn: this.expected() || null,
           lines,
         }),
       );
