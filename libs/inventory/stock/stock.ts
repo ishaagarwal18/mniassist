@@ -22,6 +22,8 @@ import {
   StockLevelDto,
 } from '@autoreach/api/inventory/inventory.service';
 import { ProductService } from '@autoreach/api/library/product.service';
+import { ChartOfAccountService } from '@autoreach/api/finance/chart-of-account.service';
+import { ChartOfAccountDto } from '@autoreach/api/finance/chart-of-account.models';
 import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
 import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
@@ -72,6 +74,8 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
     >
       @if (tracking()) {
         <a ar-button variant="ghost" routerLink="/stock/transfers">Transfers</a>
+        <a ar-button variant="ghost" routerLink="/stock/counts">Cycle counts</a>
+        <a ar-button variant="ghost" routerLink="/stock/adjustments">Adjustments</a>
         <button ar-button type="button" variant="ghost" icon="search" (click)="openTrace()">
           Trace a number
         </button>
@@ -1234,6 +1238,85 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
               }
             </select>
           </label>
+          <label class="bar__check" for="st-ledger">
+            <input
+              id="st-ledger"
+              type="checkbox"
+              [checked]="ledgerOn()"
+              (change)="setLedger($any($event.target).checked)"
+            />
+            Post stock movements to the ledger: receipts, issues, adjustments, counts and
+            standard-cost variance each post a voucher between the accounts below. Transfers,
+            set-asides and bin moves post nothing.
+          </label>
+          @if (ledgerOn()) {
+            @for (f of ledgerFields; track f.key) {
+              <label class="ar-field" [for]="'st-led-' + f.key">
+                <span class="ar-field__label">{{ f.label }} account ({{ f.hint }})</span>
+                <select
+                  [id]="'st-led-' + f.key"
+                  class="ar-field__input"
+                  [value]="ledgerPicks()[f.key]"
+                  (change)="pickLedger(f.key, $any($event.target).value)"
+                >
+                  <option value="" [selected]="!ledgerPicks()[f.key]">Choose…</option>
+                  @for (a of ledgerAccounts(); track a.id) {
+                    <option [value]="a.id" [selected]="a.id === ledgerPicks()[f.key]">
+                      {{ a.accountCode }} {{ a.accountName }}
+                    </option>
+                  }
+                </select>
+              </label>
+            }
+          }
+          <label class="bar__check" for="st-appr">
+            <input
+              id="st-appr"
+              type="checkbox"
+              [checked]="approvalOn()"
+              (change)="approvalOn.set($any($event.target).checked)"
+            />
+            Adjustments and counts worth more than the amount below wait for someone with the
+            approve permission before stock changes. Blank means every one.
+          </label>
+          @if (approvalOn()) {
+            <label class="ar-field" for="st-appr-limit">
+              <span class="ar-field__label"
+                >Approval needed above, ₹ (blank: every adjustment)</span
+              >
+              <input
+                id="st-appr-limit"
+                class="ar-field__input"
+                inputmode="decimal"
+                [value]="approvalLimit()"
+                (input)="approvalLimit.set($any($event.target).value)"
+              />
+            </label>
+          }
+          <label class="bar__check" for="st-pappr">
+            <input
+              id="st-pappr"
+              type="checkbox"
+              [checked]="purchaseApprovalOn()"
+              (change)="purchaseApprovalOn.set($any($event.target).checked)"
+            />
+            Purchase orders worth more than the amount below wait for someone with the
+            purchase-approval permission before they are sent. Blank means every order.
+          </label>
+          @if (purchaseApprovalOn()) {
+            <label class="ar-field" for="st-pappr-limit">
+              <span class="ar-field__label"
+                >Order approval needed above, ₹ (blank: every order)</span
+              >
+              <input
+                id="st-pappr-limit"
+                class="ar-field__input"
+                inputmode="decimal"
+                [value]="purchaseApprovalLimit()"
+                (input)="purchaseApprovalLimit.set($any($event.target).value)"
+              />
+            </label>
+          }
           <label class="bar__check" for="st-grn">
             <input
               id="st-grn"
@@ -1610,6 +1693,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
 export class ArStock {
   private readonly api = inject(InventoryService);
   private readonly productsApi = inject(ProductService);
+  private readonly chartApi = inject(ChartOfAccountService);
   private readonly permissions = inject(PermissionService);
   protected readonly canManage = grantedPolicy('AutoReach.Inventory.Manage', this.permissions);
   protected readonly canSettings = grantedPolicy('AutoReach.Inventory.Settings', this.permissions);
@@ -1688,6 +1772,32 @@ export class ArStock {
   protected readonly costingOptions: CostingMethod[] = ['WeightedAverage', 'Fifo', 'Standard'];
   protected readonly costingStandard = signal('');
   protected readonly postGoodsReceipts = signal(false);
+  protected readonly ledgerOn = signal(false);
+  protected readonly ledgerAccounts = signal<ChartOfAccountDto[]>([]);
+  protected readonly ledgerPicks = signal<Record<string, string>>({});
+  protected readonly ledgerFields: { key: string; label: string; hint: string }[] = [
+    { key: 'stock', label: 'Stock', hint: 'where stock is held (an asset)' },
+    {
+      key: 'goodsReceived',
+      label: 'Goods received not billed',
+      hint: 'the other side of a receipt until the bill is booked',
+    },
+    { key: 'costOfSales', label: 'Cost of sales', hint: 'goods issued, or taken back, for a sale' },
+    {
+      key: 'adjustments',
+      label: 'Stock adjustments',
+      hint: 'write-offs, finds and count differences',
+    },
+    {
+      key: 'priceVariance',
+      label: 'Price variance',
+      hint: 'standard cost: paid above or below the standard',
+    },
+  ];
+  protected readonly purchaseApprovalOn = signal(false);
+  protected readonly purchaseApprovalLimit = signal('');
+  protected readonly approvalOn = signal(false);
+  protected readonly approvalLimit = signal('');
   protected readonly costingDefault = signal<CostingMethod>('WeightedAverage');
   protected readonly costingFor = signal<StockItemDto | null>(null);
   protected readonly costingChoice = signal<CostingMethod | ''>('');
@@ -2233,6 +2343,7 @@ export class ArStock {
         unitCostInPaise: m.kind === 'receive' ? cost : null,
         binId: m.kind === 'transfer' || m.kind === 'min' ? null : this.moveBin() || null,
       };
+      let waiting: string | null = null;
       switch (m.kind) {
         case 'receive':
           await firstValueFrom(this.api.receive(input));
@@ -2253,10 +2364,10 @@ export class ArStock {
           );
           break;
         case 'adjust':
-          await firstValueFrom(this.api.adjust(input));
+          waiting = (await firstValueFrom(this.api.adjust(input)))?.pendingNumber ?? null;
           break;
         case 'count':
-          await firstValueFrom(this.api.count(input));
+          waiting = (await firstValueFrom(this.api.count(input)))?.pendingNumber ?? null;
           break;
         case 'min':
           await firstValueFrom(
@@ -2269,7 +2380,11 @@ export class ArStock {
           break;
       }
       this.items.set(await firstValueFrom(this.api.getLevels()));
-      this.notice.set(MOVE_LABEL[m.kind].done.replace('{0}', m.target.partNumber));
+      this.notice.set(
+        waiting
+          ? `${m.target.partNumber}: sent for approval as ${waiting}. Stock changes when it is approved.`
+          : MOVE_LABEL[m.kind].done.replace('{0}', m.target.partNumber),
+      );
       this.move.set(null);
     } catch (e: unknown) {
       this.dialogError.set(problem(e, 'That could not be saved.'));
@@ -2344,6 +2459,23 @@ export class ArStock {
     this.issueOnWin.set(s?.issueOnWin ?? true);
     this.costingDefault.set(s?.defaultCostingMethod ?? 'WeightedAverage');
     this.postGoodsReceipts.set(s?.postGoodsReceipts ?? false);
+    this.ledgerOn.set(s?.postLedger ?? false);
+    if (this.ledgerOn()) this.setLedger(true);
+    this.ledgerPicks.set({
+      stock: s?.stockAccountId ?? '',
+      goodsReceived: s?.goodsReceivedAccountId ?? '',
+      costOfSales: s?.costOfSalesAccountId ?? '',
+      adjustments: s?.stockAdjustmentAccountId ?? '',
+      priceVariance: s?.priceVarianceAccountId ?? '',
+    });
+    this.purchaseApprovalOn.set(s?.purchaseApprovalLimitInPaise != null);
+    this.purchaseApprovalLimit.set(
+      s?.purchaseApprovalLimitInPaise ? String(s.purchaseApprovalLimitInPaise / 100) : '',
+    );
+    this.approvalOn.set(s?.adjustmentApprovalLimitInPaise != null);
+    this.approvalLimit.set(
+      s?.adjustmentApprovalLimitInPaise ? String(s.adjustmentApprovalLimitInPaise / 100) : '',
+    );
     this.newLocation.set('');
     this.dialogError.set(null);
     this.settingsOpen.set(true);
@@ -2409,7 +2541,43 @@ export class ArStock {
     }
   }
 
+  protected setLedger(on: boolean): void {
+    this.ledgerOn.set(on);
+    if (on && !this.ledgerAccounts().length) {
+      void firstValueFrom(
+        this.chartApi.getList({ isActive: true, maxResultCount: 1000, skipCount: 0 }),
+      )
+        .then((page) => this.ledgerAccounts.set(page.items ?? []))
+        .catch(() => this.ledgerAccounts.set([]));
+    }
+  }
+
+  protected pickLedger(key: string, accountId: string): void {
+    this.ledgerPicks.update((p) => ({ ...p, [key]: accountId }));
+  }
+
   protected async saveSettings(): Promise<void> {
+    const picks = this.ledgerPicks();
+    if (this.ledgerOn() && this.ledgerFields.some((f) => !picks[f.key])) {
+      this.dialogError.set('Choose all five ledger accounts, or turn ledger posting off.');
+      return;
+    }
+    const parsed = parseRupees(this.approvalLimit());
+    if (this.approvalOn() && parsed === undefined) {
+      this.dialogError.set(
+        'Enter the approval amount in rupees, or leave it blank for every adjustment.',
+      );
+      return;
+    }
+    const parsedPurchase = parseRupees(this.purchaseApprovalLimit());
+    if (this.purchaseApprovalOn() && parsedPurchase === undefined) {
+      this.dialogError.set(
+        'Enter the order approval amount in rupees, or leave it blank for every order.',
+      );
+      return;
+    }
+    const purchaseLimit = this.purchaseApprovalOn() ? (parsedPurchase ?? 0) : null;
+    const limit = this.approvalOn() ? (parsed ?? 0) : null;
     this.busy.set(true);
     this.dialogError.set(null);
     try {
@@ -2421,6 +2589,16 @@ export class ArStock {
             issueOnWin: this.issueOnWin(),
             defaultCostingMethod: this.costingDefault(),
             postGoodsReceipts: this.postGoodsReceipts(),
+            adjustmentApprovalLimitInPaise: limit,
+            purchaseApprovalLimitInPaise: purchaseLimit,
+            ledger: {
+              on: this.ledgerOn(),
+              stockAccountId: picks['stock'] || null,
+              goodsReceivedAccountId: picks['goodsReceived'] || null,
+              costOfSalesAccountId: picks['costOfSales'] || null,
+              stockAdjustmentAccountId: picks['adjustments'] || null,
+              priceVarianceAccountId: picks['priceVariance'] || null,
+            },
           }),
         ),
       );

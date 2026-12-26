@@ -58,6 +58,9 @@ export interface PurchaseOrderDto {
   sentAtUtc?: string | null;
   creationTime: string;
   subtotalInPaise: number;
+  /** NotAsked, Waiting, Approved or Rejected: an order above the approval limit is put to the approvers instead of going out. */
+  approval?: 'NotAsked' | 'Waiting' | 'Approved' | 'Rejected';
+  approvalNote?: string | null;
   lines: PurchaseOrderLineDto[];
 }
 
@@ -228,6 +231,28 @@ export class PurchasingService {
         method: 'POST',
         headers: { Accept: 'application/json' },
         url: `${this.base}/${id}/mark-sent`,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  approve = (id: string, note?: string | null, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PurchaseOrderDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/${id}/approve`,
+        body: { note: note || null },
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  reject = (id: string, note?: string | null, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, PurchaseOrderDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/${id}/reject`,
+        body: { note: note || null },
       },
       { apiName: this.apiName, ...config },
     );
