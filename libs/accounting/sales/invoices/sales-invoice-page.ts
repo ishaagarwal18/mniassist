@@ -36,6 +36,7 @@ import {
   validateSalesPayment,
 } from '../sales-records.logic';
 import { ArSalesExport } from '../sales-export';
+import { ArSendInvoiceDialog } from './send-invoice-dialog';
 
 /**
  * One sales invoice on its own page (/sales/invoices/<id>): billed-to and GSTIN, the lines with CGST + SGST or IGST, totals, what
@@ -56,6 +57,7 @@ import { ArSalesExport } from '../sales-export';
     ArGrid,
     GridModule,
     ArInvoiceSpaPanel,
+    ArSendInvoiceDialog,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -453,6 +455,18 @@ import { ArSalesExport } from '../sales-export';
               hint="This invoice"
               [templates]="true"
             />
+            @if (canSend(inv)) {
+              <button
+                ar-button
+                variant="ghost"
+                type="button"
+                icon="send"
+                title="Send this invoice's PDF to the customer on WhatsApp and by email"
+                (click)="sending.set(true)"
+              >
+                Send to customer
+              </button>
+            }
             @if (mayCancel() && canCancel(inv)) {
               <button
                 ar-button
@@ -488,6 +502,15 @@ import { ArSalesExport } from '../sales-export';
               </button>
             }
           </footer>
+          @if (sending()) {
+            <ar-send-invoice-dialog
+              [invoiceId]="inv.id!"
+              [invoiceNumber]="inv.invoiceNumber"
+              [customerId]="inv.customerId"
+              [accountId]="inv.customerAccountId"
+              (closed)="sending.set(false)"
+            />
+          }
         </div>
       }
     </div>
@@ -535,6 +558,12 @@ export class ArSalesInvoicePage extends SalesRecordPage<SalesInvoiceDto> {
   protected readonly tone = invoiceStatusTone;
   protected readonly modeLabel = paymentModeLabel;
   protected readonly canIssue = canIssueInvoice;
+  protected readonly sending = signal(false);
+  /** An issued invoice can go to the customer; a draft or cancelled one cannot. */
+  protected readonly canSend = (inv: SalesInvoiceDto) =>
+    this.mayIssue() &&
+    inv.status !== SalesInvoiceStatus.Draft &&
+    inv.status !== SalesInvoiceStatus.Cancelled;
   protected readonly canPay = canPayInvoice;
   protected readonly creditNote = SalesInvoiceKind.CreditNote;
   protected readonly debitNote = SalesInvoiceKind.DebitNote;

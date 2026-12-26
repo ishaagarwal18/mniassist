@@ -2,11 +2,13 @@ import { Rest, RestService, PagedResultDto } from '@abp/ng.core';
 import type { PrintTemplate } from '@autoreach/api/business/models';
 import { Injectable, inject } from '@angular/core';
 import { SalesExportFormat } from './sales-enums';
+import type { SendSalesOrderResultDto } from './sales-order.models';
 import type {
   CreateSalesInvoiceDto,
   GetSalesInvoicesInput,
   RecordSalesInvoicePaymentDto,
   SalesInvoiceDto,
+  SendSalesInvoiceInput,
 } from './sales-invoice.models';
 
 @Injectable({
@@ -109,6 +111,17 @@ export class SalesInvoiceService {
         method: 'POST',
         headers: { Accept: 'application/json' },
         url: `/api/auto-reach/sales-invoice/${id}/cancel`,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  /** Sends the invoice's PDF to the chosen contacts on WhatsApp and/or by email; the result says what each channel did. */
+  send = (id: string, input: SendSalesInvoiceInput, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, SendSalesOrderResultDto>(
+      {
+        method: 'POST',
+        url: `/api/auto-reach/sales-invoice/${id}/send`,
+        body: input,
       },
       { apiName: this.apiName, ...config },
     );

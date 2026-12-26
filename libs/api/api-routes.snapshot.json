@@ -1253,6 +1253,7 @@
     "POST /api/auto-reach/sales-invoice/from-sales-order/{}",
     "POST /api/auto-reach/sales-invoice/{}/cancel",
     "POST /api/auto-reach/sales-invoice/{}/download",
+    "POST /api/auto-reach/sales-invoice/{}/send",
     "POST /api/auto-reach/sales-invoice/{}/issue",
     "POST /api/auto-reach/sales-invoice/{}/record-payment",
     "POST /api/auto-reach/sales-order",
