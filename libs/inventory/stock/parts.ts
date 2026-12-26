@@ -10,6 +10,7 @@ import {
   PartDetailsDto,
   PartDetailsService,
   PartDocumentType,
+  ItemGroupDto,
   PartLifecycle,
 } from '@autoreach/api/inventory/catalogue.service';
 import { ArButton } from '@autoreach/ui';
@@ -43,6 +44,18 @@ import { ArPartPicker, PickedPart } from './part-picker';
           (keydown.enter)="scan($any($event.target).value); $any($event.target).value = ''"
         />
       </label>
+
+      @if (groups().length) {
+        <section class="card">
+          <h2>Item groups</h2>
+          @for (g of groups(); track g.group) {
+            <p class="row">
+              <b>{{ g.group }}</b> · {{ g.parts }} parts · {{ g.available }} in stock
+              <span class="when">{{ g.sample.join(', ') }}</span>
+            </p>
+          }
+        </section>
+      }
 
       @if (d(); as p) {
         <section class="card">
@@ -79,6 +92,35 @@ import { ArPartPicker, PickedPart } from './part-picker';
               (input)="mpn.set($any($event.target).value)"
             />
           </label>
+          <p class="when">Item group: {{ p.group || '(none)' }} (the catalogue category)</p>
+          @if (variantOf()) {
+            <p class="row">
+              Variant of <b class="ar-mono">{{ variantOf()!.partNumber }}</b>
+              @if (canManage()) {
+                <button ar-button type="button" variant="ghost" (click)="variantOf.set(null)">
+                  Not a variant
+                </button>
+              }
+            </p>
+            <label class="ar-field">
+              <span class="ar-field__label">What sets it apart (24 V, red)</span>
+              <input
+                class="ar-field__input"
+                maxlength="64"
+                [value]="variantLabel()"
+                [disabled]="!canManage()"
+                (input)="variantLabel.set($any($event.target).value)"
+              />
+            </label>
+          } @else if (canManage()) {
+            <ar-part-picker label="Make this a variant of" (picked)="variantOf.set($event)" />
+          }
+          @for (v of p.variants; track v.productId) {
+            <p class="row">
+              Variant <b class="ar-mono">{{ v.partNumber }}</b> {{ v.label }} · {{ v.available }} in
+              stock
+            </p>
+          }
           <label class="ar-field">
             <span class="ar-field__label">Notes</span>
             <input
@@ -305,6 +347,9 @@ export class ArParts {
   protected readonly lifecycle = signal<PartLifecycle>('Active');
   protected readonly barcode = signal('');
   protected readonly mpn = signal('');
+  protected readonly variantOf = signal<PickedPart | null>(null);
+  protected readonly variantLabel = signal('');
+  protected readonly groups = signal<ItemGroupDto[]>([]);
   protected readonly notes = signal('');
   protected readonly convUnit = signal('');
   protected readonly convFactor = signal('');
@@ -318,6 +363,23 @@ export class ArParts {
     this.barcode.set(p.barcode ?? '');
     this.mpn.set(p.manufacturerPartNumber ?? '');
     this.notes.set(p.notes ?? '');
+    this.variantOf.set(
+      p.variantOfProductId
+        ? {
+            productId: p.variantOfProductId,
+            partNumber: p.variantOfPartNumber ?? '',
+            name: '',
+          }
+        : null,
+    );
+    this.variantLabel.set(p.variantLabel ?? '');
+  }
+
+  constructor() {
+    void firstValueFrom(this.api.getGroups()).then(
+      (g) => this.groups.set(g),
+      () => this.groups.set([]),
+    );
   }
 
   protected async load(productId: string): Promise<void> {
@@ -376,6 +438,8 @@ export class ArParts {
           barcode: this.barcode().trim() || null,
           manufacturerPartNumber: this.mpn().trim() || null,
           notes: this.notes().trim() || null,
+          variantOfProductId: this.variantOf()?.productId ?? null,
+          variantLabel: this.variantLabel().trim() || null,
           replacementProductId: p.replacementProductId ?? null,
         }),
       'Saved.',

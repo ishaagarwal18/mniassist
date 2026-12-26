@@ -17,6 +17,17 @@ export interface PartDetailsDto {
   barcode?: string | null;
   manufacturerPartNumber?: string | null;
   notes?: string | null;
+  variantOfProductId?: string | null;
+  variantOfPartNumber?: string | null;
+  variantLabel?: string | null;
+  variants: {
+    productId: string;
+    partNumber: string;
+    name: string;
+    label?: string | null;
+    available: number;
+  }[];
+  group?: string | null;
   conversions: { id: string; unit: string; factor: number }[];
   alternates: {
     id: string;
@@ -36,6 +47,13 @@ export interface BarcodeHitDto {
   name: string;
   onHand: number;
   available: number;
+}
+
+export interface ItemGroupDto {
+  group: string;
+  parts: number;
+  available: number;
+  sample: string[];
 }
 
 export interface LabelDto {
@@ -75,6 +93,9 @@ export class PartDetailsService {
       barcode?: string | null;
       manufacturerPartNumber?: string | null;
       notes?: string | null;
+      /** Always applied: the base part this is a variant of, or null. */
+      variantOfProductId?: string | null;
+      variantLabel?: string | null;
     },
     config?: Partial<Rest.Config>,
   ) => this.call<PartDetailsDto>('POST', `/${productId}/save`, input, undefined, config);
@@ -123,6 +144,9 @@ export class PartDetailsService {
       { documentId },
       config,
     );
+
+  getGroups = (config?: Partial<Rest.Config>) =>
+    this.call<ItemGroupDto[]>('GET', '/groups', undefined, undefined, config);
 
   getByBarcode = (code: string, config?: Partial<Rest.Config>) =>
     this.call<BarcodeHitDto | null>('GET', '/by-barcode', undefined, { code }, config);

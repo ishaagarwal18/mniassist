@@ -206,6 +206,26 @@ export class ArSalesOrderPage extends SalesRecordPage<SalesOrderDto> {
     );
   }
 
+  protected holdOrder(o: SalesOrderDto): void {
+    const reason = window
+      .prompt(`Why hold ${o.orderNumber}? (credit, a dispute, the customer asked)`)
+      ?.trim();
+    if (!reason) return;
+    void this.run(
+      () => this.api.hold(o.id!, reason, { skipHandleError: true }),
+      (saved) => `${saved.orderNumber} is on hold.`,
+      `${o.orderNumber} could not be put on hold.`,
+    );
+  }
+
+  protected releaseOrder(o: SalesOrderDto): void {
+    void this.run(
+      () => this.api.release(o.id!, { skipHandleError: true }),
+      (saved) => `${saved.orderNumber} released.`,
+      `${o.orderNumber} could not be released.`,
+    );
+  }
+
   protected deleteOrder(o: SalesOrderDto): void {
     void this.deleteRecord(`Draft order ${o.orderNumber}`, () =>
       this.api.delete(o.id!, { skipHandleError: true }),

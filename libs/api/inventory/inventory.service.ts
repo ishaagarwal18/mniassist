@@ -38,6 +38,10 @@ export interface InventorySettingsDto {
   adjustmentApprovalLimitInPaise?: number | null;
   /** Purchase orders worth more than this, in paise, wait for approval before they go out. Null: none do. Zero: all do. */
   purchaseApprovalLimitInPaise?: number | null;
+  /** Days ahead a batch counts as expiring soon. */
+  expiryAlertDays?: number;
+  /** Counting rhythm in days for class A parts (B twice, C four times that); null: no schedule. */
+  countEveryDays?: number | null;
   /** Stock movements post vouchers to the ledger. */
   postLedger?: boolean;
   stockAccountId?: string | null;
@@ -51,10 +55,23 @@ export interface InventorySettingsDto {
   included?: boolean;
 }
 
+export type LocationKind = 'Warehouse' | 'Store' | 'Transit' | 'Scrap' | 'Returns';
+
 export interface StockLocationDto {
   id: string;
   name: string;
   isActive: boolean;
+  kind?: LocationKind;
+}
+
+export interface CountDueDto {
+  productId: string;
+  partNumber: string;
+  description: string;
+  class: string;
+  lastCountedUtc?: string | null;
+  everyDays: number;
+  overdueDays: number;
 }
 
 export interface StockLevelDto {
@@ -273,6 +290,12 @@ export interface StockLotDto {
   expired: boolean;
   onHand: number;
   receivedAtUtc: string;
+  manufacturedOn?: string | null;
+  warrantyUntil?: string | null;
+  /** A batch that expires within the alert days. */
+  expiringSoon?: boolean;
+  warrantyExpired?: boolean;
+  status?: 'InStock' | 'Issued';
 }
 
 export interface ErpStockDto {
@@ -322,6 +345,7 @@ export interface StockMovementDto {
   purchaseOrderId?: string | null;
   /** The bin the stock went into or came out of. */
   binCode?: string | null;
+  projectRef?: string | null;
   /** Standard costing: paid above (positive) or below the standard, for the whole receipt, in paise. */
   varianceInPaise?: number | null;
   /** Set when the change is waiting for approval: nothing was posted. */
@@ -341,6 +365,10 @@ export interface StockQuantityInput {
   unitCostInPaise?: number | null;
   /** The bin the stock goes into (receiving) or comes out of; for a count, the bin counted. */
   binId?: string | null;
+  /** The project, machine or line the stock is for. */
+  projectRef?: string | null;
+  /** The unit the quantity is in, when not the part's own (a conversion on the part). */
+  unit?: string | null;
 }
 
 export interface StockImportLineDto {
@@ -386,6 +414,10 @@ export class InventoryService {
       adjustmentApprovalLimitInPaise?: number | null;
       /** Always applied: null turns purchase approval off. */
       purchaseApprovalLimitInPaise?: number | null;
+      /** Omit to keep the current alert window. */
+      expiryAlertDays?: number | null;
+      /** Always applied: null turns the counting schedule off. */
+      countEveryDays?: number | null;
       /** Omit to keep the ledger settings as they are. */
       ledger?: {
         on: boolean;
@@ -414,7 +446,10 @@ export class InventoryService {
       { apiName: this.apiName, ...config },
     );
 
-  createLocation = (input: { name: string; isActive: boolean }, config?: Partial<Rest.Config>) =>
+  createLocation = (
+    input: { name: string; isActive: boolean; kind?: LocationKind | null },
+    config?: Partial<Rest.Config>,
+  ) =>
     this.restService.request<any, StockLocationDto>(
       {
         method: 'POST',
@@ -427,7 +462,7 @@ export class InventoryService {
 
   updateLocation = (
     id: string,
-    input: { name: string; isActive: boolean },
+    input: { name: string; isActive: boolean; kind?: LocationKind | null },
     config?: Partial<Rest.Config>,
   ) =>
     this.restService.request<any, StockLocationDto>(
@@ -454,6 +489,7 @@ export class InventoryService {
   getMovements = (
     productId?: string | null,
     locationId?: string | null,
+    projectRef?: string | null,
     config?: Partial<Rest.Config>,
   ) =>
     this.restService.request<any, StockMovementDto[]>(
@@ -461,7 +497,11 @@ export class InventoryService {
         method: 'GET',
         headers: { Accept: 'application/json' },
         url: `${this.base}/movements`,
-        params: { productId: productId || undefined, locationId: locationId || undefined },
+        params: {
+          productId: productId || undefined,
+          locationId: locationId || undefined,
+          projectRef: projectRef || undefined,
+        },
       },
       { apiName: this.apiName, ...config },
     );
@@ -896,6 +936,47 @@ export class InventoryService {
         headers: { Accept: 'application/json' },
         url: `${this.base}/lots`,
         params: { productId: productId || undefined, locationId: locationId || undefined },
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  getCountsDue = (locationId: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, CountDueDto[]>(
+      {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/counts-due`,
+        params: { locationId },
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  getExpiringLots = (days?: number | null, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, StockLotDto[]>(
+      {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/expiring-lots`,
+        params: { days: days ?? undefined },
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  setLotDates = (
+    input: {
+      lotId: string;
+      manufacturedOn?: string | null;
+      warrantyUntil?: string | null;
+      expiresOn?: string | null;
+    },
+    config?: Partial<Rest.Config>,
+  ) =>
+    this.restService.request<any, StockLotDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/lot-dates`,
+        body: input,
       },
       { apiName: this.apiName, ...config },
     );

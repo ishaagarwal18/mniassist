@@ -36,6 +36,10 @@ export interface SalesOrderDto extends FullAuditedEntityDto<string> {
   quotationId?: string;
   quotationReference?: string;
   status: SalesOrderStatus;
+  /** Held: nothing is dispatched or invoiced against it until it is released. */
+  onHold?: boolean;
+  holdReason?: string | null;
+  heldAtUtc?: string | null;
   paymentTermsDays?: number;
   deliveryTerms?: string;
   billingAddress?: string;
@@ -131,4 +135,21 @@ export interface SendSalesOrderResultDto {
   whatsAppNote?: string | null;
   sentByEmail: boolean;
   emailNote?: string | null;
+}
+
+export interface BackorderLineDto {
+  salesOrderId: string;
+  orderNumber: string;
+  customerName: string;
+  onHold: boolean;
+  orderDateUtc: string;
+  expectedDeliveryDateUtc?: string | null;
+  productId?: string | null;
+  partNumber: string;
+  description: string;
+  /** Still to dispatch. */
+  outstanding: number;
+  /** What stock on hand can fill, after earlier orders took their share. */
+  available: number;
+  short: number;
 }

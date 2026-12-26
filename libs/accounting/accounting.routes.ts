@@ -26,6 +26,11 @@ export const accountingRoutes: Routes = [
     loadComponent: () => import('./project-billing/retention-page').then((m) => m.ArRetentionPage),
   },
   {
+    path: 'sales/backorders',
+    title: 'Backorders · MNI Assist',
+    loadComponent: () => import('./sales/orders/backorders').then((m) => m.ArBackorders),
+  },
+  {
     path: 'sales/orders',
     title: 'Sales orders · MNI Assist',
     loadComponent: () => import('./sales/orders/orders').then((m) => m.ArSalesOrders),

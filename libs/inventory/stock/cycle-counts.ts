@@ -7,6 +7,7 @@ import { readApiError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import {
   CycleCountDto,
+  CountDueDto,
   CycleCountScope,
   CycleCountState,
   InventoryService,
@@ -54,6 +55,49 @@ const SCOPE_LABEL: Record<CycleCountScope, string> = {
       @if (notice(); as n) {
         <p class="cc__ok" role="status">{{ n }}</p>
       }
+      <section class="count">
+        <header>
+          <b>Due for counting</b>
+          <select
+            class="ar-field__input"
+            aria-label="Location"
+            (change)="loadDue($any($event.target).value)"
+          >
+            <option value="" [selected]="!dueLocation()">Choose a location…</option>
+            @for (l of locations(); track l.id) {
+              <option [value]="l.id" [selected]="l.id === dueLocation()">{{ l.name }}</option>
+            }
+          </select>
+        </header>
+        @if (dueLocation() && !due().length) {
+          <p class="cc__hint">
+            Nothing is due. Set the counting rhythm in Stock settings (class A parts every N days, B
+            twice that, C four times).
+          </p>
+        }
+        @for (d of due(); track d.productId) {
+          <p class="cc__hint">
+            <b class="ar-mono">{{ d.partNumber }}</b> {{ d.description }} · class {{ d.class }} ·
+            {{ d.lastCountedUtc ? 'counted ' + day(d.lastCountedUtc) : 'never counted' }}
+            @if (d.overdueDays > 0 && d.lastCountedUtc) {
+              · {{ d.overdueDays }} days overdue
+            }
+          </p>
+        }
+        @if (due().length && canManage()) {
+          <div>
+            <button
+              ar-button
+              type="button"
+              variant="primary"
+              [disabled]="busy()"
+              (click)="startDue()"
+            >
+              Start a count of these {{ due().length }} parts
+            </button>
+          </div>
+        }
+      </section>
       @for (c of counts(); track c.id) {
         <section class="count">
           <header>
@@ -333,6 +377,8 @@ export class ArCycleCounts {
   protected readonly dialogError = signal<string | null>(null);
   protected readonly busy = signal(false);
 
+  protected readonly due = signal<CountDueDto[]>([]);
+  protected readonly dueLocation = signal('');
   protected readonly creating = signal(false);
   protected readonly location = signal('');
   protected readonly scope = signal<CycleCountScope>('Everything');
@@ -448,6 +494,41 @@ export class ArCycleCounts {
       await this.load();
     } catch (e: unknown) {
       this.error.set(readApiError(e, 'That could not be done.'));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async loadDue(locationId: string): Promise<void> {
+    this.dueLocation.set(locationId);
+    this.due.set([]);
+    if (!locationId) return;
+    try {
+      this.due.set(await firstValueFrom(this.api.getCountsDue(locationId)));
+    } catch (e: unknown) {
+      this.error.set(readApiError(e, 'Could not load the parts due for counting.'));
+    }
+  }
+
+  protected async startDue(): Promise<void> {
+    this.busy.set(true);
+    this.error.set(null);
+    try {
+      const count = await firstValueFrom(
+        this.api.createCycleCount({
+          locationId: this.dueLocation(),
+          scope: 'Chosen',
+          name: 'Scheduled count',
+          productIds: this.due().map((d) => d.productId),
+        }),
+      );
+      this.notice.set(`${count.number} started with ${count.lines.length} parts to count.`);
+      await this.load();
+      await this.loadDue(this.dueLocation());
+      this.openId.set(count.id);
+      this.entered.set({});
+    } catch (e: unknown) {
+      this.error.set(readApiError(e, 'The count could not be started.'));
     } finally {
       this.busy.set(false);
     }

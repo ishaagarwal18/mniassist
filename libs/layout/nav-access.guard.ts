@@ -27,6 +27,7 @@ const ACTION_PERMISSIONS: Readonly<Record<string, string>> = {
   '/enquiries/new': 'AutoReach.Pipeline.Create',
   '/quotations/new': 'AutoReach.Quotations.Create',
   '/quotations/:id/edit': 'AutoReach.Quotations.Update',
+  '/sales/backorders': 'AutoReach.SalesOrders',
   '/sales/orders/new': 'AutoReach.SalesOrders.Create',
   '/sales/orders/:id/edit': 'AutoReach.SalesOrders.Update',
   '/sales/challans/new': 'AutoReach.DeliveryChallans.Create',
