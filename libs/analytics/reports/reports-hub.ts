@@ -114,6 +114,19 @@ export const REPORT_GROUPS: readonly ReportGroup[] = [
     ],
   },
   {
+    heading: 'Service and installed machines',
+    reports: [
+      {
+        title: 'Spares due',
+        route: '/spares',
+        icon: 'spares-due',
+        description:
+          'Spare parts the installed machines are due for, so they can be quoted before they are needed.',
+        permission: 'AutoReach.InstalledBase',
+      },
+    ],
+  },
+  {
     heading: 'Your own views',
     reports: [
       {

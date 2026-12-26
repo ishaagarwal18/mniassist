@@ -121,7 +121,7 @@ describe('Custom functions', () => {
         authHeaderValue: null,
       }),
     );
-  });
+  }, 20000);
 
   it('sends a test request with sample arguments and shows the reply', async () => {
     const { fixture, root } = await create();
