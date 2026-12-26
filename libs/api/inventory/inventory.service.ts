@@ -5,7 +5,15 @@ export type StockKeptIn = 'NotTracked' | 'AutoReach' | 'Erp';
 /** How stock that leaves is costed. */
 export type CostingMethod = 'WeightedAverage' | 'Fifo';
 export type StockMovementKind =
-  'Opening' | 'Receipt' | 'Issue' | 'Adjustment' | 'Count' | 'TransferOut' | 'TransferIn';
+  | 'Opening'
+  | 'Receipt'
+  | 'Issue'
+  | 'Adjustment'
+  | 'Count'
+  | 'TransferOut'
+  | 'TransferIn'
+  | 'QuarantineIn'
+  | 'QuarantineOut';
 
 /** Stock moved between two locations. */
 export interface StockTransferInput {
@@ -43,6 +51,16 @@ export interface StockLevelDto {
   available: number;
   minLevel?: number | null;
   isLow: boolean;
+  /** Set aside: on hand but not available to sell. */
+  quarantine?: number;
+  maxLevel?: number | null;
+  /** Overrides the safety stock planning works out. */
+  safetyStock?: number | null;
+  /** On hand above the maximum level. */
+  isOver?: boolean;
+  /** The bin the part is normally kept in here. */
+  binId?: string | null;
+  binCode?: string | null;
 }
 
 export interface StockItemDto {
@@ -62,11 +80,74 @@ export interface StockItemDto {
   averageCostInPaise?: number | null;
   /** What the stock is worth: its cost layers when costed first in, first out, else on hand at the average. */
   valueInPaise?: number | null;
+  /** Dispatched on transfer orders and not yet received. */
+  inTransit?: number;
   /** The method this part is costed by. */
   costingMethod?: CostingMethod;
   /** True when the part has its own method rather than following the workspace. */
   costingMethodIsOwn?: boolean;
   locations: StockLevelDto[];
+}
+
+export interface StockBinDto {
+  id: string;
+  locationId: string;
+  locationName: string;
+  code: string;
+  zone?: string | null;
+  aisle?: string | null;
+  rack?: string | null;
+  shelf?: string | null;
+  maxCapacity?: number | null;
+  isActive: boolean;
+}
+
+export interface SaveStockBinInput {
+  locationId: string;
+  code: string;
+  zone?: string | null;
+  aisle?: string | null;
+  rack?: string | null;
+  shelf?: string | null;
+  maxCapacity?: number | null;
+  isActive?: boolean;
+}
+
+export type TransferOrderState = 'Requested' | 'InTransit' | 'Received' | 'Cancelled';
+
+export interface TransferOrderLineDto {
+  id: string;
+  productId: string;
+  partNumber: string;
+  description: string;
+  quantity: number;
+  receivedQuantity: number;
+  /** Dispatched and not yet received. */
+  inTransit: number;
+  /** Batch or serial numbers sent. */
+  lots: string[];
+}
+
+export interface TransferOrderDto {
+  id: string;
+  number: string;
+  fromLocationId: string;
+  fromLocationName: string;
+  toLocationId: string;
+  toLocationName: string;
+  state: TransferOrderState;
+  note?: string | null;
+  createdAtUtc: string;
+  dispatchedAtUtc?: string | null;
+  receivedAtUtc?: string | null;
+  lines: TransferOrderLineDto[];
+}
+
+export interface CreateTransferOrderInput {
+  fromLocationId: string;
+  toLocationId: string;
+  note?: string | null;
+  lines: { productId: string; quantity: number }[];
 }
 
 /** What is left of one receipt, at the cost it came in at (parts costed first in, first out). */
@@ -357,6 +438,151 @@ export class InventoryService {
         headers: { Accept: 'application/json' },
         url: `${this.base}/apply-import`,
         body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  getBins = (locationId?: string | null, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, StockBinDto[]>(
+      {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/bins`,
+        params: { locationId: locationId || undefined },
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  createBin = (input: SaveStockBinInput, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, StockBinDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/bin`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  updateBin = (id: string, input: SaveStockBinInput, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, StockBinDto>(
+      {
+        method: 'PUT',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/${id}/bin`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  /** The bin a part is normally kept in at a location; null clears it. */
+  setBin = (
+    input: { productId: string; locationId: string; binId?: string | null },
+    config?: Partial<Rest.Config>,
+  ) =>
+    this.restService.request<any, StockItemDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/set-bin`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  setLimits = (
+    input: {
+      productId: string;
+      locationId: string;
+      maxLevel?: number | null;
+      safetyStock?: number | null;
+    },
+    config?: Partial<Rest.Config>,
+  ) =>
+    this.restService.request<any, StockItemDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/set-limits`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  /** Sets stock aside so it cannot be sold, or releases it. */
+  quarantine = (
+    input: {
+      productId: string;
+      locationId: string;
+      quantity: number;
+      release: boolean;
+      reason?: string | null;
+    },
+    config?: Partial<Rest.Config>,
+  ) =>
+    this.restService.request<any, StockMovementDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/quarantine`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  getTransferOrders = (openOnly = false, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, TransferOrderDto[]>(
+      {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/transfer-orders`,
+        params: { openOnly },
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  createTransferOrder = (input: CreateTransferOrderInput, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, TransferOrderDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/transfer-order`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  dispatchTransferOrder = (id: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, TransferOrderDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/${id}/dispatch-transfer-order`,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  receiveTransferOrder = (
+    id: string,
+    input: { lines?: { lineId: string; receivedQuantity: number }[] | null },
+    config?: Partial<Rest.Config>,
+  ) =>
+    this.restService.request<any, TransferOrderDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/${id}/receive-transfer-order`,
+        body: input,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  cancelTransferOrder = (id: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, TransferOrderDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `${this.base}/${id}/cancel-transfer-order`,
       },
       { apiName: this.apiName, ...config },
     );

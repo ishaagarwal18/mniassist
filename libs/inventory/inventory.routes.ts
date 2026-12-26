@@ -8,6 +8,11 @@ export const inventoryRoutes: Routes = [
     loadComponent: () => import('./stock/stock').then((m) => m.ArStock),
   },
   {
+    path: 'stock/transfers',
+    title: 'Stock transfers · MNI Assist',
+    loadComponent: () => import('./stock/transfers').then((m) => m.ArStockTransfers),
+  },
+  {
     path: 'stock/planning',
     title: 'Stock planning · MNI Assist',
     loadComponent: () => import('./stock/stock-planning').then((m) => m.ArStockPlanning),
