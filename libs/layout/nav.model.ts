@@ -324,6 +324,13 @@ export const NAV: readonly NavGroup[] = [
         //tenantOnly: true,
       },
       {
+        label: 'Stock transfers',
+        icon: 'stock',
+        route: '/stock/transfers',
+        permission: 'AutoReach.Inventory',
+        feature: 'ErpSync',
+      },
+      {
         label: 'Stock planning',
         icon: 'stock-planning',
         route: '/stock/planning',

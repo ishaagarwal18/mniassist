@@ -94,6 +94,13 @@ type Tab = (typeof TABS)[number];
                 'bought in or opened'
               "
             />
+            @if (s.priceVarianceInPaise) {
+              <ar-stat-tile
+                label="Price variance"
+                [value]="money(s.priceVarianceInPaise)"
+                note="receipts above (+) or below (−) standard cost"
+              />
+            }
             <ar-stat-tile
               label="Turnover"
               [value]="s.annualTurnover == null ? '—' : s.annualTurnover + '× a year'"

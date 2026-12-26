@@ -101,6 +101,8 @@ export interface StockReportDto {
   receivedValueInPaise?: number;
   issuedValueInPaise?: number;
   adjustmentValueInPaise?: number;
+  /** Standard costing: what receipts cost above (positive) or below the standard. */
+  priceVarianceInPaise?: number;
   annualTurnover?: number | null;
   daysOfInventory?: number | null;
   byLocation?: StockLocationValueDto[];
