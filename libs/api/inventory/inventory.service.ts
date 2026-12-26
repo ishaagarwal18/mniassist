@@ -42,6 +42,8 @@ export interface InventorySettingsDto {
   expiryAlertDays?: number;
   /** Counting rhythm in days for class A parts (B twice, C four times that); null: no schedule. */
   countEveryDays?: number | null;
+  /** Whoever raised a requisition, purchase order or adjustment cannot approve it. */
+  separateApprovals?: boolean;
   /** Stock movements post vouchers to the ledger. */
   postLedger?: boolean;
   stockAccountId?: string | null;
@@ -130,6 +132,7 @@ export type AdjustmentState = 'Pending' | 'Approved' | 'Rejected' | 'Cancelled';
 
 /** An adjustment or count that waited for approval. */
 export interface StockAdjustmentDto {
+  projectRef?: string | null;
   id: string;
   number: string;
   productId: string;
@@ -418,6 +421,8 @@ export class InventoryService {
       expiryAlertDays?: number | null;
       /** Always applied: null turns the counting schedule off. */
       countEveryDays?: number | null;
+      /** Omit to keep the setting. */
+      separateApprovals?: boolean | null;
       /** Omit to keep the ledger settings as they are. */
       ledger?: {
         on: boolean;

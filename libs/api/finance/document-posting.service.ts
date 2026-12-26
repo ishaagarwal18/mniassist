@@ -10,6 +10,9 @@ export interface DocumentPostingForm {
   payablesAccountId?: string | null;
   purchasesAccountId?: string | null;
   inputTaxAccountId?: string | null;
+  postPayments?: boolean;
+  bankAccountId?: string | null;
+  tdsAccountId?: string | null;
 }
 
 export interface DocumentPostingSettingsDto extends DocumentPostingForm {

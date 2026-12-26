@@ -77,7 +77,8 @@ type Decision = { adjustment: StockAdjustmentDto; approve: boolean };
           </p>
           <p class="line">
             <b>{{ a.quantity > 0 ? '+' : '' }}{{ n(a.quantity) }}</b> worth
-            {{ money(a.valueImpactInPaise) }}: {{ a.reason }}
+            {{ money(a.valueImpactInPaise) }}: {{ a.reason
+            }}{{ a.projectRef ? ' · for ' + a.projectRef : '' }}
           </p>
           @if (a.decisionNote) {
             <p class="when">Decision note: {{ a.decisionNote }}</p>

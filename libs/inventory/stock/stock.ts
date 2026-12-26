@@ -1417,6 +1417,16 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
               />
             </label>
           }
+          <label class="bar__check" for="st-sepappr">
+            <input
+              id="st-sepappr"
+              type="checkbox"
+              [checked]="separateApprovals()"
+              (change)="separateApprovals.set($any($event.target).checked)"
+            />
+            The person who raised a requisition, purchase order or adjustment cannot approve it
+            themselves.
+          </label>
           <label class="ar-field" for="st-countdays">
             <span class="ar-field__label"
               >Count class A parts every, days (blank: no schedule; B twice, C four times)</span
@@ -1988,6 +1998,7 @@ export class ArStock {
     'Returns',
   ];
   protected readonly countDays = signal('');
+  protected readonly separateApprovals = signal(false);
   /** The location being renamed in the settings dialog, if any. */
   protected readonly editingLocation = signal<string | null>(null);
   protected readonly locationName = signal('');
@@ -2683,6 +2694,7 @@ export class ArStock {
     });
     this.expiryDays.set(String(s?.expiryAlertDays ?? 30));
     this.countDays.set(s?.countEveryDays ? String(s.countEveryDays) : '');
+    this.separateApprovals.set(!!s?.separateApprovals);
     this.purchaseApprovalOn.set(s?.purchaseApprovalLimitInPaise != null);
     this.purchaseApprovalLimit.set(
       s?.purchaseApprovalLimitInPaise ? String(s.purchaseApprovalLimitInPaise / 100) : '',
@@ -2814,6 +2826,7 @@ export class ArStock {
             postGoodsReceipts: this.postGoodsReceipts(),
             adjustmentApprovalLimitInPaise: limit,
             purchaseApprovalLimitInPaise: purchaseLimit,
+            separateApprovals: this.separateApprovals(),
             countEveryDays:
               Number(this.countDays()) > 0 ? Math.floor(Number(this.countDays())) : null,
             expiryAlertDays:
