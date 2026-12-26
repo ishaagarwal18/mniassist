@@ -161,6 +161,30 @@ ejs-grid[arGrid] {
     }
   }
 
+  &.ar-grid--medium {
+    flex: none !important;
+    height: auto !important;
+    max-height: none !important;
+    min-height: 0 !important;
+
+    .e-gridcontent {
+      flex: none !important;
+      height: auto !important;
+      max-height: none !important;
+      min-height: 0 !important;
+      overflow: visible !important;
+    }
+
+    .e-gridcontent > .e-content {
+      flex: none !important;
+      height: auto !important;
+      max-height: none !important;
+      min-height: 0 !important;
+      overflow-x: auto !important;
+      overflow-y: visible !important;
+    }
+  }
+
   &.ar-grid--compact,
   &.ar-grid--phone {
     flex: none !important;

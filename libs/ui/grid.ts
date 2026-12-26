@@ -193,9 +193,10 @@ export class ArGrid implements OnInit, DoCheck {
 
   private readonly destroyRef = inject(DestroyRef);
 
-  /** Switches the grid to a responsive 2-col / 1-col card layout when its container shrinks. */
+  /** Switches the grid to full-page scroll on medium widths and 2-col / 1-col cards on small widths. */
   private watchPhoneWidth(): void {
-    if (!this.arGridPhone() || typeof window === 'undefined') return;
+    if (typeof window === 'undefined') return;
+    const allowCards = this.arGridPhone();
 
     const hasManyColumns = () => {
       const cols = this.grid.columns as { visible?: boolean }[] | undefined;
@@ -205,14 +206,16 @@ export class ArGrid implements OnInit, DoCheck {
 
     const applyWidth = (width: number, refresh: boolean) => {
       const grid = this.grid;
-      const phone = width <= PHONE_WIDTH;
-      const compact = !phone && width <= COMPACT_WIDTH && hasManyColumns();
+      const phone = allowCards && width <= PHONE_WIDTH;
+      const compact = allowCards && !phone && width <= COMPACT_WIDTH && hasManyColumns();
       const cardMode = phone || compact;
+      const medium = !cardMode && width <= MEDIUM_WIDTH && this.arGridTools();
 
       this.host.classList.toggle('ar-grid--phone', phone);
       this.host.classList.toggle('ar-grid--compact', compact);
+      this.host.classList.toggle('ar-grid--medium', medium);
 
-      if (grid.enableAdaptiveUI === cardMode) return;
+      if (!allowCards || grid.enableAdaptiveUI === cardMode) return;
       grid.enableAdaptiveUI = cardMode;
       grid.rowRenderingMode = cardMode ? 'Vertical' : 'Horizontal';
       if (refresh) grid.refresh();
@@ -223,7 +226,7 @@ export class ArGrid implements OnInit, DoCheck {
       if (initialW > 0) {
         applyWidth(initialW, false);
       } else if (window.matchMedia) {
-        applyWidth(window.matchMedia(PHONE_QUERY).matches ? PHONE_WIDTH : COMPACT_WIDTH + 1, false);
+        applyWidth(window.matchMedia(PHONE_QUERY).matches ? PHONE_WIDTH : MEDIUM_WIDTH + 1, false);
       }
 
       let raf = 0;
@@ -243,9 +246,9 @@ export class ArGrid implements OnInit, DoCheck {
 
     if (!window.matchMedia) return;
     const query = window.matchMedia(PHONE_QUERY);
-    applyWidth(query.matches ? PHONE_WIDTH : COMPACT_WIDTH + 1, false);
+    applyWidth(query.matches ? PHONE_WIDTH : MEDIUM_WIDTH + 1, false);
     const onChange = (e: MediaQueryListEvent) =>
-      applyWidth(e.matches ? PHONE_WIDTH : COMPACT_WIDTH + 1, true);
+      applyWidth(e.matches ? PHONE_WIDTH : MEDIUM_WIDTH + 1, true);
     query.addEventListener('change', onChange);
     this.destroyRef.onDestroy(() => query.removeEventListener('change', onChange));
   }
@@ -281,11 +284,11 @@ export class ArGrid implements OnInit, DoCheck {
     if (grid.filterSettings?.columns?.length) grid.clearFiltering();
     grid.filterSettings = on
       ? {
-          type: 'FilterBar',
-          mode: 'Immediate',
-          immediateModeDelay: 400,
-          showFilterBarStatus: false,
-        }
+        type: 'FilterBar',
+        mode: 'Immediate',
+        immediateModeDelay: 400,
+        showFilterBarStatus: false,
+      }
       : { type: 'Excel' };
   }
 
@@ -461,8 +464,10 @@ export class ArGrid implements OnInit, DoCheck {
   }
 }
 
+/** The width below which grids keep table rows while scrolling the full page (small laptops). */
+export const MEDIUM_WIDTH = 1100;
 /** The width below which grids show 2-column cards based on actual container space. */
-export const COMPACT_WIDTH = 1040;
+export const COMPACT_WIDTH = 900;
 /** The width below which grids show stacked 1-column cards. */
 export const PHONE_WIDTH = 640;
 /** The width below which grids show stacked rows; matches the phone breakpoint used across the app. */
