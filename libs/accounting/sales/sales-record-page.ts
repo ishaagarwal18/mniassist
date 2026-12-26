@@ -66,6 +66,9 @@ export abstract class SalesRecordPage<T extends { id?: string }> {
       const saved = await firstValueFrom(call());
       this.record.set(saved);
       this.toasts.success(done(saved));
+      // What happened to stock (dispatching a challan, issuing a direct invoice): only said when there is something to know.
+      const stockNote = (saved as { stockNote?: string | null }).stockNote;
+      if (stockNote) this.toasts.warning(stockNote, 'Stock');
       return saved;
     } catch (e: unknown) {
       this.toasts.error(readApiError(e, failed));

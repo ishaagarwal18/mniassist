@@ -856,7 +856,9 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
               [checked]="issueOnWin()"
               (change)="issueOnWin.set($any($event.target).checked)"
             />
-            Issue a quotation's parts from stock when it is won
+            Issue the parts of a re-order portal order from stock when it is won. (Everything else
+            leaves stock when its delivery challan is dispatched, or when a direct invoice is
+            issued.)
           </label>
           <div class="locs">
             <span class="ar-field__label">Locations</span>

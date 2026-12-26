@@ -1164,3 +1164,10 @@
   font-size: var(--ar-fs-sm);
   color: var(--ar-ink-700);
 }
+
+.ni-returned {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: var(--ar-fs-sm);
+}

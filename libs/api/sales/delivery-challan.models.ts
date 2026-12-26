@@ -14,6 +14,8 @@ export interface DeliveryChallanLineDto extends EntityDto<string> {
 }
 
 export interface DeliveryChallanDto extends FullAuditedEntityDto<string> {
+  /** Only on the answer to dispatching: what happened to stock, when there is something to say. */
+  stockNote?: string | null;
   challanNumber: string;
   type: DeliveryChallanType;
   status: DeliveryChallanStatus;

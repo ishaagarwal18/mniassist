@@ -45,6 +45,8 @@ export interface SendSalesInvoiceInput {
 }
 
 export interface SalesInvoiceDto extends FullAuditedEntityDto<string> {
+  /** Only on the answer to issuing: what happened to stock, when there is something to say. */
+  stockNote?: string | null;
   /** ISO code the amounts are in, and the rate to the base currency fixed when it was made. */
   currency: string;
   exchangeRate: number;
@@ -58,6 +60,8 @@ export interface SalesInvoiceDto extends FullAuditedEntityDto<string> {
   invoiceNumber: string;
   kind: SalesInvoiceKind;
   status: SalesInvoiceStatus;
+  /** A credit note for goods sent back: issuing it puts its product lines back into stock. */
+  goodsReturned?: boolean;
   originalInvoiceId?: string;
   originalInvoiceNumber?: string;
   salesOrderId?: string;
@@ -120,6 +124,8 @@ export interface CreateSalesInvoiceDto {
   retentionHeldInPaise?: number;
   invoiceNumber?: string;
   kind?: SalesInvoiceKind;
+  /** On a credit note: the goods were sent back, so issuing it puts its product lines back into stock. */
+  goodsReturned?: boolean;
   originalInvoiceId?: string;
   salesOrderId?: string;
   deliveryChallanId?: string;
