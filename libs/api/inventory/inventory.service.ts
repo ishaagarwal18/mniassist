@@ -36,6 +36,8 @@ export interface InventorySettingsDto {
   postGoodsReceipts?: boolean;
   /** Adjustments and counts worth more than this, in paise, wait for approval. Null: none do. Zero: all do. */
   adjustmentApprovalLimitInPaise?: number | null;
+  /** Purchase orders worth more than this, in paise, wait for approval before they go out. Null: none do. Zero: all do. */
+  purchaseApprovalLimitInPaise?: number | null;
   /** Stock movements post vouchers to the ledger. */
   postLedger?: boolean;
   stockAccountId?: string | null;
@@ -382,6 +384,8 @@ export class InventoryService {
       postGoodsReceipts?: boolean;
       /** Always applied: null turns approval off. */
       adjustmentApprovalLimitInPaise?: number | null;
+      /** Always applied: null turns purchase approval off. */
+      purchaseApprovalLimitInPaise?: number | null;
       /** Omit to keep the ledger settings as they are. */
       ledger?: {
         on: boolean;

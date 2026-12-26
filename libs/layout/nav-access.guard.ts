@@ -35,6 +35,11 @@ const ACTION_PERMISSIONS: Readonly<Record<string, string>> = {
   // Reached from the Stock page, not the menu: any stock user can open them; approving needs its own permission on the buttons.
   '/stock/counts': 'AutoReach.Inventory',
   '/stock/adjustments': 'AutoReach.Inventory',
+  '/stock/quality': 'AutoReach.Inventory',
+  '/stock/fulfilment': 'AutoReach.Inventory',
+  '/stock/parts': 'AutoReach.Inventory',
+  '/purchasing/requisitions': 'AutoReach.Inventory',
+  '/purchasing/returns': 'AutoReach.Inventory',
   // Purchase orders and suppliers are changed under the stock permission on the server (PurchasingAppService).
   '/purchasing/orders/new': 'AutoReach.Inventory.Manage',
   '/purchasing/orders/:id/edit': 'AutoReach.Inventory.Manage',
