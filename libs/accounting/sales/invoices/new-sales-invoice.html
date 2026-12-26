@@ -191,6 +191,20 @@
                     }
                   </select>
                 </label>
+                @if (isCreditNote()) {
+                  <label class="ni-returned nsi-col-span-2" for="ni-returned">
+                    <input
+                      id="ni-returned"
+                      type="checkbox"
+                      [checked]="goodsReturned()"
+                      (change)="goodsReturned.set($any($event.target).checked)"
+                    />
+                    <span
+                      >The goods were returned: put the product lines back into stock when this is
+                      issued (leave it off for a price or discount credit)</span
+                    >
+                  </label>
+                }
               } @else if (challans().length) {
                 <label class="ar-field nsi-col-span-2" for="ni-challan">
                   <div class="ar-field__label-row">

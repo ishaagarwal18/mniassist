@@ -236,6 +236,7 @@ export class ArSalesInvoices {
       next: (updated) => {
         this.updateInvoiceInList(updated);
         this.toasts.success(`Invoice ${inv.invoiceNumber} issued successfully.`);
+        if (updated.stockNote) this.toasts.warning(updated.stockNote, 'Stock');
       },
       error: (e: unknown) =>
         this.toasts.error(errorMessage(e, `${inv.invoiceNumber} could not be issued.`)),

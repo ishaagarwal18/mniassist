@@ -117,6 +117,9 @@ export class ArNewSalesInvoice {
     () => this.kind() === SalesInvoiceKind.CreditNote || this.kind() === SalesInvoiceKind.DebitNote,
   );
   protected readonly originalInvoiceId = signal('');
+  /** A credit note for goods sent back: issuing it puts the goods back into stock. */
+  protected readonly goodsReturned = signal(false);
+  protected readonly isCreditNote = computed(() => this.kind() === SalesInvoiceKind.CreditNote);
   protected readonly challanId = signal('');
 
   // ---- Currency ------------------------------------------------------------------
@@ -493,6 +496,7 @@ export class ArNewSalesInvoice {
       bankDetails: sendBilling ? this.bankDetails().trim() : undefined,
       currency: this.followedCurrency() ? undefined : this.pickedCurrency() || undefined,
       originalInvoiceId: this.isNote() ? this.originalInvoiceId() || undefined : undefined,
+      goodsReturned: this.isCreditNote() ? this.goodsReturned() : undefined,
       deliveryChallanId: !this.isNote() ? this.challanId() || undefined : undefined,
       lines: toInvoiceLines(this.lines(), noGst),
       irn: irn || undefined,
