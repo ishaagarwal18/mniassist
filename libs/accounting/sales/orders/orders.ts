@@ -12,7 +12,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
-import { ActivatedRoute, NavigationStart, Router } from '@angular/router';
+import { ActivatedRoute, NavigationStart, Router, RouterLink } from '@angular/router';
 import { GridComponent, GridModule, RecordClickEventArgs } from '@syncfusion/ej2-angular-grids';
 import { filter, firstValueFrom } from 'rxjs';
 
@@ -48,6 +48,7 @@ import { salesOrdersEmptyText } from './orders-empty';
   standalone: true,
   imports: [
     CommonModule,
+    RouterLink,
     FormsModule,
     ArTopbar,
     ArButton,

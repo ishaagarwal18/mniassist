@@ -4,6 +4,7 @@
   help="Sales Orders capture confirmed customer PO numbers, delivery terms, and line items. From here you can issue GST Delivery Challans or Commercial Invoices directly."
 >
   <div actions class="so-header-actions">
+    <a ar-button variant="ghost" routerLink="/sales/backorders">Backorders</a>
     <ar-sales-export
       [fetch]="exportAll"
       [fileName]="exportName()"

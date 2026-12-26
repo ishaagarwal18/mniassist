@@ -14,6 +14,7 @@ import {
   ErpStockDto,
   StockLocationDto,
   StockLotDto,
+  LocationKind,
   StockMovementDto,
   StockTracking,
   CostingMethod,
@@ -457,6 +458,20 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
           </label>
         }
         @if (m.kind !== 'min' && m.target?.numbering === 'Serial') {
+          @if (m.kind === 'receive' || m.kind === 'issue') {
+            <label class="ar-field" for="st-proj">
+              <span class="ar-field__label"
+                >Project, machine or line <span class="ar-field__opt">optional</span></span
+              >
+              <input
+                id="st-proj"
+                class="ar-field__input"
+                maxlength="64"
+                [value]="moveProject()"
+                (input)="moveProject.set($any($event.target).value)"
+              />
+            </label>
+          }
           <label class="ar-field" for="st-lots">
             <span class="ar-field__label"
               >{{ m.kind === 'adjust' || m.kind === 'count' ? 'Serial number' : 'Serial numbers' }}
@@ -943,6 +958,23 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
                   {{ l.expiresOn ? day(l.expiresOn) : '—' }}
                   @if (l.expired) {
                     <ar-chip tone="warn">Expired</ar-chip>
+                  } @else if (l.expiringSoon) {
+                    <ar-chip tone="warn">Expires soon</ar-chip>
+                  }
+                </ng-template>
+              </e-column>
+              <e-column headerText="Made / warranty" width="200">
+                <ng-template #template let-l>
+                  {{ l.manufacturedOn ? day(l.manufacturedOn) : '—' }} /
+                  {{ l.warrantyUntil ? day(l.warrantyUntil) : '—' }}
+                  @if (l.warrantyExpired) {
+                    <ar-chip tone="warn">Out of warranty</ar-chip>
+                  }
+                  @if (l.status === 'Issued') {
+                    <ar-chip tone="neutral">Issued</ar-chip>
+                  }
+                  @if (canManage()) {
+                    <button type="button" class="act" (click)="openLotDates(l)">Dates</button>
                   }
                 </ng-template>
               </e-column>
@@ -965,6 +997,58 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
             </e-columns>
           </ejs-grid>
         }
+      </ar-dialog>
+    }
+
+    @if (lotDates(); as ld) {
+      <ar-dialog [title]="'Dates · ' + ld.number" (dismiss)="lotDates.set(null)">
+        <label class="ar-field" for="st-ld-made">
+          <span class="ar-field__label">Made on</span>
+          <input
+            id="st-ld-made"
+            type="date"
+            class="ar-field__input"
+            [value]="ldMade()"
+            (input)="ldMade.set($any($event.target).value)"
+          />
+        </label>
+        <label class="ar-field" for="st-ld-war">
+          <span class="ar-field__label">Warranty until</span>
+          <input
+            id="st-ld-war"
+            type="date"
+            class="ar-field__input"
+            [value]="ldWarranty()"
+            (input)="ldWarranty.set($any($event.target).value)"
+          />
+        </label>
+        <label class="ar-field" for="st-ld-exp">
+          <span class="ar-field__label">Expires on</span>
+          <input
+            id="st-ld-exp"
+            type="date"
+            class="ar-field__input"
+            [value]="ldExpiry()"
+            (input)="ldExpiry.set($any($event.target).value)"
+          />
+        </label>
+        @if (dialogError(); as e) {
+          <p class="st__err" role="alert">{{ e }}</p>
+        }
+        <div dialogActions>
+          <button ar-button type="button" variant="ghost" (click)="lotDates.set(null)">
+            Cancel
+          </button>
+          <button
+            ar-button
+            type="button"
+            variant="primary"
+            [disabled]="busy()"
+            (click)="saveLotDates(ld)"
+          >
+            Save dates
+          </button>
+        </div>
       </ar-dialog>
     }
 
@@ -1041,6 +1125,15 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
 
     @if (history(); as h) {
       <ar-dialog [title]="'History · ' + h.item.partNumber" (dismiss)="history.set(null)">
+        <label class="ar-field" for="st-hproj">
+          <span class="ar-field__label">Only this project, machine or line</span>
+          <input
+            id="st-hproj"
+            class="ar-field__input"
+            [value]="historyProject()"
+            (change)="filterHistory($any($event.target).value)"
+          />
+        </label>
         @if (h.rows.length === 0) {
           <p class="st__hint">No movements yet.</p>
         } @else {
@@ -1060,6 +1153,9 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
                   {{ kindLabel(r.kind) }}
                   @if (r.lotNumber) {
                     <span class="ar-mono"> · {{ r.lotNumber }}</span>
+                  }
+                  @if (r.projectRef) {
+                    <span class="sub block text-muted">For {{ r.projectRef }}</span>
                   }
                   @if (r.reason) {
                     <span class="sub block text-muted">{{ r.reason }}</span>
@@ -1317,6 +1413,28 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
               />
             </label>
           }
+          <label class="ar-field" for="st-countdays">
+            <span class="ar-field__label"
+              >Count class A parts every, days (blank: no schedule; B twice, C four times)</span
+            >
+            <input
+              id="st-countdays"
+              class="ar-field__input"
+              inputmode="numeric"
+              [value]="countDays()"
+              (input)="countDays.set($any($event.target).value)"
+            />
+          </label>
+          <label class="ar-field" for="st-expdays">
+            <span class="ar-field__label">Warn about batches expiring within, days</span>
+            <input
+              id="st-expdays"
+              class="ar-field__input"
+              inputmode="numeric"
+              [value]="expiryDays()"
+              (input)="expiryDays.set($any($event.target).value)"
+            />
+          </label>
           <label class="bar__check" for="st-grn">
             <input
               id="st-grn"
@@ -1391,6 +1509,18 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
                   </button>
                 } @else {
                   <span class="loc">{{ l.name }}{{ l.isActive ? '' : ' (closed)' }}</span>
+                  <select
+                    class="ar-field__input"
+                    [attr.aria-label]="'Kind of ' + l.name"
+                    [disabled]="busy()"
+                    (change)="setLocationKind(l, $any($event.target).value)"
+                  >
+                    @for (k of locationKinds; track k) {
+                      <option [value]="k" [selected]="k === (l.kind ?? 'Warehouse')">
+                        {{ k }}
+                      </option>
+                    }
+                  </select>
                   <button
                     ar-button
                     type="button"
@@ -1421,6 +1551,15 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
                 [value]="newLocation()"
                 (input)="newLocation.set($any($event.target).value)"
               />
+              <select
+                class="ar-field__input"
+                aria-label="Kind of the new location"
+                (change)="newKind.set($any($event.target).value)"
+              >
+                @for (k of locationKinds; track k) {
+                  <option [value]="k" [selected]="k === newKind()">{{ k }}</option>
+                }
+              </select>
               <button
                 ar-button
                 type="button"
@@ -1735,6 +1874,13 @@ export class ArStock {
   protected readonly moveQty = signal('');
   protected readonly moveReason = signal('');
   protected readonly moveLots = signal('');
+  protected readonly moveProject = signal('');
+  protected readonly lotDates = signal<StockLotDto | null>(null);
+  protected readonly ldMade = signal('');
+  protected readonly ldWarranty = signal('');
+  protected readonly ldExpiry = signal('');
+  protected readonly expiryDays = signal('30');
+  protected readonly historyProject = signal('');
   protected readonly moveExpiry = signal('');
   protected readonly moveCost = signal('');
   protected readonly moveBin = signal('');
@@ -1829,6 +1975,15 @@ export class ArStock {
   protected readonly defaultLocation = signal('');
   protected readonly issueOnWin = signal(true);
   protected readonly newLocation = signal('');
+  protected readonly newKind = signal<LocationKind>('Warehouse');
+  protected readonly locationKinds: LocationKind[] = [
+    'Warehouse',
+    'Store',
+    'Transit',
+    'Scrap',
+    'Returns',
+  ];
+  protected readonly countDays = signal('');
   /** The location being renamed in the settings dialog, if any. */
   protected readonly editingLocation = signal<string | null>(null);
   protected readonly locationName = signal('');
@@ -2187,6 +2342,56 @@ export class ArStock {
     }
   }
 
+  protected openLotDates(l: StockLotDto): void {
+    this.dialogError.set(null);
+    this.ldMade.set(l.manufacturedOn?.slice(0, 10) ?? '');
+    this.ldWarranty.set(l.warrantyUntil?.slice(0, 10) ?? '');
+    this.ldExpiry.set(l.expiresOn?.slice(0, 10) ?? '');
+    this.lotDates.set(l);
+  }
+
+  protected async saveLotDates(l: StockLotDto): Promise<void> {
+    this.busy.set(true);
+    this.dialogError.set(null);
+    try {
+      await firstValueFrom(
+        this.api.setLotDates({
+          lotId: l.id,
+          manufacturedOn: this.ldMade() || null,
+          warrantyUntil: this.ldWarranty() || null,
+          expiresOn: this.ldExpiry() || null,
+        }),
+      );
+      this.lotDates.set(null);
+      const lv = this.lots();
+      if (lv)
+        this.lots.set({
+          item: lv.item,
+          rows: await firstValueFrom(this.api.getLots(lv.item.productId)),
+        });
+    } catch (e: unknown) {
+      this.dialogError.set(problem(e, 'The dates could not be saved.'));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async filterHistory(text: string): Promise<void> {
+    this.historyProject.set(text);
+    const h = this.history();
+    if (!h) return;
+    try {
+      this.history.set({
+        item: h.item,
+        rows: await firstValueFrom(
+          this.api.getMovements(h.item.productId, null, text.trim() || null),
+        ),
+      });
+    } catch (e: unknown) {
+      this.error.set(problem(e, 'Could not load the history.'));
+    }
+  }
+
   protected openTrace(): void {
     this.dialogError.set(null);
     this.traceRows.set(null);
@@ -2237,6 +2442,7 @@ export class ArStock {
     this.moveQty.set('');
     this.moveReason.set('');
     this.moveLots.set('');
+    this.moveProject.set('');
     this.moveExpiry.set('');
     this.moveCost.set('');
     this.moveTo.set('');
@@ -2342,6 +2548,8 @@ export class ArStock {
         lots: lots.lots,
         unitCostInPaise: m.kind === 'receive' ? cost : null,
         binId: m.kind === 'transfer' || m.kind === 'min' ? null : this.moveBin() || null,
+        projectRef:
+          m.kind === 'receive' || m.kind === 'issue' ? this.moveProject().trim() || null : null,
       };
       let waiting: string | null = null;
       switch (m.kind) {
@@ -2395,6 +2603,7 @@ export class ArStock {
 
   protected async openHistory(item: StockItemDto): Promise<void> {
     try {
+      this.historyProject.set('');
       this.history.set({ item, rows: await firstValueFrom(this.api.getMovements(item.productId)) });
     } catch (e: unknown) {
       this.error.set(problem(e, 'Could not load the history.'));
@@ -2468,6 +2677,8 @@ export class ArStock {
       adjustments: s?.stockAdjustmentAccountId ?? '',
       priceVariance: s?.priceVarianceAccountId ?? '',
     });
+    this.expiryDays.set(String(s?.expiryAlertDays ?? 30));
+    this.countDays.set(s?.countEveryDays ? String(s.countEveryDays) : '');
     this.purchaseApprovalOn.set(s?.purchaseApprovalLimitInPaise != null);
     this.purchaseApprovalLimit.set(
       s?.purchaseApprovalLimitInPaise ? String(s.purchaseApprovalLimitInPaise / 100) : '',
@@ -2485,7 +2696,11 @@ export class ArStock {
     this.busy.set(true);
     try {
       const made = await firstValueFrom(
-        this.api.createLocation({ name: this.newLocation().trim(), isActive: true }),
+        this.api.createLocation({
+          name: this.newLocation().trim(),
+          isActive: true,
+          kind: this.newKind(),
+        }),
       );
       this.locations.update((list) => [...list, made]);
       this.newLocation.set('');
@@ -2517,6 +2732,10 @@ export class ArStock {
     }
   }
 
+  protected async setLocationKind(l: StockLocationDto, kind: LocationKind): Promise<void> {
+    await this.saveLocation(l, { name: l.name, isActive: l.isActive, kind }, 'changed');
+  }
+
   /** Closing keeps the location's history; the API refuses to close the default location. */
   protected async setLocationOpen(l: StockLocationDto, open: boolean): Promise<void> {
     await this.saveLocation(l, { name: l.name, isActive: open }, open ? 'reopened' : 'closed');
@@ -2524,7 +2743,7 @@ export class ArStock {
 
   private async saveLocation(
     l: StockLocationDto,
-    input: { name: string; isActive: boolean },
+    input: { name: string; isActive: boolean; kind?: LocationKind | null },
     verb: string,
   ): Promise<boolean> {
     this.busy.set(true);
@@ -2591,6 +2810,12 @@ export class ArStock {
             postGoodsReceipts: this.postGoodsReceipts(),
             adjustmentApprovalLimitInPaise: limit,
             purchaseApprovalLimitInPaise: purchaseLimit,
+            countEveryDays:
+              Number(this.countDays()) > 0 ? Math.floor(Number(this.countDays())) : null,
+            expiryAlertDays:
+              Number.isInteger(Number(this.expiryDays())) && Number(this.expiryDays()) > 0
+                ? Number(this.expiryDays())
+                : null,
             ledger: {
               on: this.ledgerOn(),
               stockAccountId: picks['stock'] || null,

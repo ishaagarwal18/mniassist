@@ -3,6 +3,7 @@ import type { PrintTemplate } from '@autoreach/api/business/models';
 import { Injectable, inject } from '@angular/core';
 import { SalesExportFormat } from './sales-enums';
 import type {
+  BackorderLineDto,
   CreateOrderFromQuotationDto,
   CreateSalesOrderDto,
   GetSalesOrdersInput,
@@ -95,6 +96,37 @@ export class SalesOrderService {
         method: 'POST',
         headers: { Accept: 'application/json' },
         url: `/api/auto-reach/sales-order/${id}/cancel`,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  hold = (id: string, reason: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, SalesOrderDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `/api/auto-reach/sales-order/${id}/hold`,
+        body: { reason },
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  release = (id: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, SalesOrderDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `/api/auto-reach/sales-order/${id}/release`,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
+  getBackorders = (config?: Partial<Rest.Config>) =>
+    this.restService.request<any, BackorderLineDto[]>(
+      {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        url: `/api/auto-reach/sales-order/backorders`,
       },
       { apiName: this.apiName, ...config },
     );

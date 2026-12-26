@@ -466,8 +466,12 @@
           </button>
         }
 
+        @if (o.onHold) {
+          <span class="sod-hold" role="status">On hold: {{ o.holdReason }}</span>
+        }
+
         <!-- Fulfilment Actions: Challan & Invoice -->
-        @if (canFulfil(o)) {
+        @if (canFulfil(o) && !o.onHold) {
           <button
             ar-button
             variant="ghost"
@@ -518,6 +522,28 @@
             (click)="deleteOrder(o)"
           >
             Delete Draft
+          </button>
+        }
+
+        @if (mayConfirm() && o.onHold) {
+          <button
+            ar-button
+            variant="ghost"
+            type="button"
+            [disabled]="busy()"
+            (click)="releaseOrder(o)"
+          >
+            Release hold
+          </button>
+        } @else if (mayConfirm() && canCancelOrder(o)) {
+          <button
+            ar-button
+            variant="ghost"
+            type="button"
+            [disabled]="busy()"
+            (click)="holdOrder(o)"
+          >
+            Put on hold
           </button>
         }
 
