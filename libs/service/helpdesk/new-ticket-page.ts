@@ -29,7 +29,7 @@ import { errorMessage } from '@autoreach/core/util/error-message';
           <div class="ar-field">
             <span class="ar-field__label">Customer Contact <span class="required">*</span></span>
             <ar-contact-picker (picked)="contact.set($event)" />
-            <span class="ar-field__hint">The person and organization reporting the incident.</span>
+            <span class="ar-field__hint">The person and organisation reporting the incident.</span>
           </div>
 
           <label class="ar-field">

@@ -223,6 +223,8 @@ export const routes: Routes = [
       ...communicationRoutes,
       ...billingRoutes,
       ...engagementRoutes,
+      // Before crmRoutes: its `installed-base/sites` must be tried before the machine page's `installed-base/:id`.
+      ...digitaltwinRoutes,
       ...crmRoutes,
       ...analyticsRoutes,
       ...operationsRoutes,
@@ -233,7 +235,6 @@ export const routes: Routes = [
       ...googleadsRoutes,
       ...linkedinRoutes,
       ...indiamartRoutes,
-      ...digitaltwinRoutes,
       ...inventoryRoutes,
     ],
   },

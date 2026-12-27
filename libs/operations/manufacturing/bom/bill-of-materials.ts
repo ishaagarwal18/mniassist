@@ -132,7 +132,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
           arGrid="bill-of-materials"
           [arGridSearch]="false"
           [dataSource]="filteredBoms()"
-          aria-label="Bill of Materials Catalog"
+          aria-label="Bill of Materials Catalogue"
         >
           <e-columns>
             <e-column field="bomNumber" headerText="BOM Number" width="125">

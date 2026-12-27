@@ -18,7 +18,7 @@ import { ArReorderBuyers } from './reorder-buyers';
     <ar-topbar
       title="Buyers & credit"
       subtitle="Manage buyer permissions, credit limits and payment policies."
-      help="Choose a customer company to configure its authorized buyer permissions on the re-order portal, set credit limits, payment terms and manual order review."
+      help="Choose a customer company to configure its authorised buyer permissions on the re-order portal, set credit limits, payment terms and manual order review."
     />
     <div class="credit-page ar-scroll">
       <ar-reorder-buyers [initialAccountId]="accountId" (closed)="done()" />
