@@ -993,6 +993,29 @@ export const FINANCE_PROJECTS_TOPICS: Readonly<Record<string, HelpTopic>> = {
       },
     ],
   },
+  'finance/document-posting': {
+    benefits: [
+      'Books issued sales invoices and approved vendor bills in the ledger without re-keying them.',
+      'Stays off until your accountant has agreed the accounts.',
+    ],
+    steps: [
+      'Turn on Post issued sales invoices and choose receivables, sales and output tax accounts.',
+      'Turn on Post approved vendor bills and choose payables, purchases and input tax accounts.',
+      'Optionally turn on receipts and supplier payments with a bank and a TDS payable account, then Save.',
+    ],
+    fields: [
+      {
+        name: 'Receivables',
+        text: 'What customers owe; debited by an invoice, credited by a receipt.',
+      },
+      { name: 'Output tax', text: 'GST payable on sales.' },
+      { name: 'Input tax', text: 'GST credit on purchases.' },
+      {
+        name: 'TDS payable',
+        text: 'TDS held back from supplier payments, split across part payments.',
+      },
+    ],
+  },
   'finance/chart-of-accounts': {
     benefits: [
       'The ledger accounts that every voucher and statement is built on.',

@@ -880,6 +880,25 @@ export const SALES_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'Invoice', text: 'Generates a GST invoice from a confirmed order.' },
     ],
   },
+  'sales/backorders': {
+    benefits: [
+      'Shows which open order lines stock cannot fill, so you can chase suppliers before customers chase you.',
+      'Earlier orders take stock first, so the list matches who should be served first.',
+    ],
+    steps: [
+      'Open it from Sales orders → Backorders.',
+      'Read each line: what is still to send, what stock can fill, and what is short.',
+      'Click an order number to open it; a held order is marked On hold.',
+    ],
+    fields: [
+      { name: 'To send', text: 'Quantity on the order not yet dispatched.' },
+      {
+        name: 'Can fill',
+        text: 'What stock on hand can cover, after earlier orders took their share.',
+      },
+      { name: 'Short', text: 'The part that stock cannot cover now.' },
+    ],
+  },
   'sales/orders/new': {
     benefits: [
       'Raise a sales order for an account and its contact person, with their PO, terms and items.',
