@@ -78,7 +78,12 @@ import { basisText, chosenMatches, rupeesText } from './bank-statement.logic';
                     {{ rupees(m.amountInPaise) }} on {{ m.creditDate ?? 'an unknown day' }}<br />
                     <small>{{ m.narration }}</small>
                   </td>
-                  <td>{{ basis(m) }}</td>
+                  <td>
+                    {{ basis(m) }}
+                    @if (m.remainingInPaise) {
+                      <br /><small>{{ rupees(m.remainingInPaise) }} would still be owing</small>
+                    }
+                  </td>
                 </tr>
               }
             </tbody>

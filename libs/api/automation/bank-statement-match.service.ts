@@ -15,6 +15,8 @@ export interface BankMatchDto {
   amountInPaise: number;
   narration: string;
   reference?: string | null;
+  /** What would still be owing if this credit were the whole payment, when it is less than the invoice (a part payment). */
+  remainingInPaise?: number | null;
 }
 
 export interface BankStatementPreviewDto {

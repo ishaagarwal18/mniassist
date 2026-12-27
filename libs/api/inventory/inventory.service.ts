@@ -760,7 +760,7 @@ export class InventoryService {
       {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        url: `${this.base}/${id}/post-cycle-count`,
+        url: `${this.base}/${id}/cycle-count`,
       },
       { apiName: this.apiName, ...config },
     );
@@ -950,8 +950,7 @@ export class InventoryService {
       {
         method: 'GET',
         headers: { Accept: 'application/json' },
-        url: `${this.base}/counts-due`,
-        params: { locationId },
+        url: `${this.base}/counts-due/${locationId}`,
       },
       { apiName: this.apiName, ...config },
     );
@@ -980,7 +979,7 @@ export class InventoryService {
       {
         method: 'POST',
         headers: { Accept: 'application/json' },
-        url: `${this.base}/lot-dates`,
+        url: `${this.base}/set-lot-dates`,
         body: input,
       },
       { apiName: this.apiName, ...config },
