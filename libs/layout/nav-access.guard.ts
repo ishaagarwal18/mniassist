@@ -124,6 +124,9 @@ const AREA_OF_URL: Readonly<Record<string, string>> = {
   '/projects/tender-feed': 'Tenders',
   '/messenger': 'Messenger',
   '/instagram': 'Instagram',
+  // No menu item matches these (the neighbours are /sales/orders and /finance/chart-of-accounts), so they name the plan feature.
+  '/sales/backorders': 'SalesAndPurchasing',
+  '/finance/document-posting': 'Finance',
 };
 
 /** The switchable area a URL belongs to when its screen has no menu item of its own. */

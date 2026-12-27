@@ -53,6 +53,12 @@ describe('areaForUrl', () => {
     expect(areaForUrl('/messenger/oauth-callback')).toBe('Messenger');
   });
 
+  it('ties the backorder and document posting screens to their plan features', () => {
+    expect(areaForUrl('/sales/backorders')).toBe('SalesAndPurchasing');
+    expect(areaForUrl('/finance/document-posting')).toBe('Finance');
+    expect(areaForUrl('/sales/orders')).toBeUndefined();
+  });
+
   it('is empty for a screen that is not under an area, or only shares a prefix', () => {
     expect(areaForUrl('/inbox')).toBeUndefined();
     expect(areaForUrl('/projects/tender-feed-archive')).toBeUndefined();
