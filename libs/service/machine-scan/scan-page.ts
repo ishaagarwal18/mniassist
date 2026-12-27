@@ -3,6 +3,8 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
+import { AssetTwinService } from '@autoreach/api/pipeline/asset-twin.service';
 
 import {
   DiagnosisOutcome,
@@ -43,6 +45,8 @@ type Task = 'breakdown' | 'service' | 'verify' | 'lookup' | null;
 export class ArMachineScanPage {
   private readonly api = inject(MachineScanPublicService);
   private readonly router = inject(Router);
+  private readonly user = inject(CurrentUserService);
+  private readonly twin = inject(AssetTwinService);
   protected readonly token = inject(ActivatedRoute).snapshot.paramMap.get('token') ?? '';
 
   protected readonly step = signal<Step>('loading');
@@ -89,7 +93,26 @@ export class ArMachineScanPage {
     void this.load();
   }
 
+  /**
+   * An engineer who is signed in and scans a sticker of their own workspace goes straight to the machine's field twin. Anyone else (a
+   * customer, someone signed in to another workspace, a signed-in user without the twin permission) sees the public page as before.
+   */
+  private async openFieldTwin(): Promise<boolean> {
+    if (!this.user.isAuthenticated()) return false;
+    try {
+      const found = await firstValueFrom(
+        this.twin.getBySticker(this.token, { skipHandleError: true }),
+      );
+      if (!found.assetId) return false;
+      await this.router.navigate(['/field/machine', found.assetId], { replaceUrl: true });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
   private async load(): Promise<void> {
+    if (await this.openFieldTwin()) return;
     try {
       const m = await firstValueFrom(this.api.get(this.token, this.session));
       this.machine.set(m);

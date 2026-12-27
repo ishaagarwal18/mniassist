@@ -23,6 +23,17 @@ export class AssetDocumentService {
       { apiName: this.apiName, ...config },
     );
 
+  setShared = (id: string, shared: boolean, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, AssetDocumentDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `/api/auto-reach/asset-document/${id}/set-shared`,
+        body: { shared },
+      },
+      { apiName: this.apiName, ...config },
+    );
+
   download = (input: DownloadAssetDocumentInput, config?: Partial<Rest.Config>) =>
     this.restService.request<any, Blob>(
       {

@@ -802,6 +802,8 @@ export interface AssetDocumentDto {
   uploadedByUserId?: string | null;
   uploadedByName?: string | null;
   uploadedAtUtc?: string;
+  /** The customer can download it from the re-order portal. */
+  sharedWithCustomer?: boolean;
 }
 
 export interface UploadAssetDocumentInput {

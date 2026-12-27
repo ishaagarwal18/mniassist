@@ -116,6 +116,14 @@
                 Download
               </button>
               @if (canManage()) {
+                <button
+                  type="button"
+                  class="md__btn"
+                  [disabled]="busy()"
+                  (click)="toggleShared(g.latest)"
+                >
+                  {{ g.latest.shared ? 'Shared with customer · Stop' : 'Share with customer' }}
+                </button>
                 <button type="button" class="md__btn" (click)="remove(g.latest)">Remove</button>
               }
             </td>

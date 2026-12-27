@@ -43,6 +43,8 @@ export interface PublicMachineTwinDto {
   nextServiceOn?: string | null;
   lastServicedOn?: string | null;
   openTickets?: number;
+  /** Files the workspace shared with the customer (the latest version of each). */
+  documents?: { id: string; name: string; sizeBytes: number }[];
 }
 
 export interface PublicReorderMachineDto {
@@ -170,6 +172,18 @@ export class ReorderPublicService {
   portal = (token: string, session: string) =>
     this.restService.request<any, PublicReorderPortalDto>(
       { method: 'GET', url: this.url(token, '/portal'), headers: this.session(session) },
+      { apiName: this.apiName, ...this.own },
+    );
+
+  /** A file the workspace shared on one of the customer's machines, as the bytes (the session goes in a header, so a plain link cannot do it). */
+  downloadDocument = (token: string, session: string, documentId: string) =>
+    this.restService.request<any, Blob>(
+      {
+        method: 'GET',
+        url: this.url(token, `/documents/${documentId}`),
+        headers: this.session(session),
+        responseType: 'blob',
+      },
       { apiName: this.apiName, ...this.own },
     );
 

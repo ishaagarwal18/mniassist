@@ -28,6 +28,18 @@ export class AssetTwinService {
       { apiName: this.apiName, ...config },
     );
 
+  /** The machine a QR sticker belongs to in this workspace (null asset when unknown, revoked or another workspace's). */
+  getBySticker = (token: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, { assetId?: string | null }>(
+      {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        url: '/api/auto-reach/asset-twin/by-sticker',
+        params: { token },
+      },
+      { apiName: this.apiName, ...config },
+    );
+
   getHealthSettings = (config?: Partial<Rest.Config>) =>
     this.restService.request<any, AssetHealthSettingsDto>(
       {
