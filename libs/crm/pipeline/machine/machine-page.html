@@ -136,18 +136,18 @@
     </nav>
 
     @if (shownTab() === 'overview') {
-      <ar-machine-overview
-        [assetId]="m.id ?? id"
-        [contactId]="m.contactId ?? null"
-        (openParts)="tab.set('parts')"
-        (openLive)="tab.set('live')"
+      <ar-slot
+        [slot]="slot"
+        panel="machine-overview"
+        [inputs]="{ assetId: m.id ?? id, contactId: m.contactId ?? null }"
+        [outputs]="openTab"
       />
     } @else if (shownTab() === 'live') {
-      <ar-machine-live [assetId]="m.id ?? id" />
+      <ar-slot [slot]="slot" panel="machine-live" [inputs]="{ assetId: m.id ?? id }" />
     } @else if (shownTab() === 'documents') {
-      <ar-machine-documents [assetId]="m.id ?? id" />
+      <ar-slot [slot]="slot" panel="machine-documents" [inputs]="{ assetId: m.id ?? id }" />
     } @else if (shownTab() === 'timeline') {
-      <ar-machine-timeline [assetId]="m.id ?? id" />
+      <ar-slot [slot]="slot" panel="machine-timeline" [inputs]="{ assetId: m.id ?? id }" />
     } @else {
       @if (canQr()) {
         <ar-machine-qr-card [assetId]="m.id ?? id" [serial]="m.serialNumber" />

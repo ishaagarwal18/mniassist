@@ -2,7 +2,9 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
-import { ArMachineDocuments, ArMachineOverview, ArMachineTimeline } from '@autoreach/crm';
+import { ArMachineDocuments } from '../machine/machine-documents';
+import { ArMachineOverview } from '../machine/machine-overview';
+import { ArMachineTimeline } from '../machine/machine-timeline';
 import { InstalledAssetService } from '@autoreach/api/pipeline/installed-asset.service';
 import { InstalledComponentService } from '@autoreach/api/pipeline/installed-component.service';
 import { readApiError } from '@autoreach/core/util/api-error';

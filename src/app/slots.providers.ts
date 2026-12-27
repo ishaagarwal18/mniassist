@@ -1,5 +1,6 @@
 import { accountingSlots } from '@autoreach/accounting/routes';
 import { crmSlots } from '@autoreach/crm/routes';
+import { digitaltwinSlots } from '@autoreach/digitaltwin/routes';
 import { operationsSlots } from '@autoreach/operations/routes';
 import { serviceSlots } from '@autoreach/service/routes';
 import { voiceSlots } from '@autoreach/voice/routes';
@@ -11,4 +12,5 @@ export const slotProviders = [
   ...serviceSlots,
   ...accountingSlots,
   ...voiceSlots,
+  ...digitaltwinSlots,
 ];

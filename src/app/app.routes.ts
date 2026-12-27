@@ -12,6 +12,7 @@ import { crmPages, crmRoutes } from '@autoreach/crm/routes';
 import { analyticsRoutes } from '@autoreach/analytics/routes';
 import { operationsRoutes } from '@autoreach/operations/routes';
 import { servicePages, serviceRoutes } from '@autoreach/service/routes';
+import { digitaltwinPages, digitaltwinRoutes } from '@autoreach/digitaltwin/routes';
 import { accountingRoutes } from '@autoreach/accounting/routes';
 import { voiceRoutes } from '@autoreach/voice/routes';
 import { onboardingPages, onboardingRoutes } from '@autoreach/onboarding/routes';
@@ -208,7 +209,7 @@ export const routes: Routes = [
     path: 'field/machine/:id',
     title: 'Machine · MNI Assist',
     canActivate: [appAuthGuard, navAccessGuard],
-    loadComponent: servicePages.fieldMachine,
+    loadComponent: digitaltwinPages.fieldMachine,
   },
   {
     path: '',
@@ -232,6 +233,7 @@ export const routes: Routes = [
       ...googleadsRoutes,
       ...linkedinRoutes,
       ...indiamartRoutes,
+      ...digitaltwinRoutes,
       ...inventoryRoutes,
     ],
   },
