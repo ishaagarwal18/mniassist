@@ -10,6 +10,8 @@
 //   - the enquiry drawer (crm) shows calls (voice) and tickets (service) on its "Calls & tickets" tab
 //   - the contacts list and the inbox (communication) open the re-order link dialog (service); the inbox opens the call dialog (voice)
 //   - a vendor bill (operations) shows the OEM special-price warning (accounting), and the spares page (crm) opens the re-order link (service)
+//   - the machine page (crm) shows the digital twin's overview, live, documents and timeline tabs (digitaltwin)
+// ONLY=text runs just the checks whose name contains it; SHOTS=dir saves a screenshot of each one that fails.
 // Exit code 1 if any panel does not appear.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -174,6 +176,18 @@ const data = {
     lines: [],
     payments: [],
   },
+  machine: {
+    id,
+    contactId: id,
+    contactDisplayName: 'Smoke Contact',
+    serialNumber: 'SN-1',
+    partNumber: 'PN-100',
+    description: 'Smoke press',
+    make: 'Smoke',
+    model: 'SP-1',
+    isRetired: false,
+    criticality: 1,
+  },
   spaFlags: [
     {
       vendorBillLineId: id,
@@ -233,10 +247,11 @@ const data = {
 const browser = await chromium.launch({ channel: process.env.SMOKE_BROWSER || 'msedge' });
 const results = [];
 
-async function check(label, selector, steps, text) {
+async function check(label, selector, steps, text, viewport = { width: 1366, height: 900 }) {
+  if (process.env.ONLY && !label.includes(process.env.ONLY)) return;
   const ctx = await browser.newContext({
     ignoreHTTPSErrors: true,
-    viewport: { width: 1366, height: 900 },
+    viewport,
   });
   await ctx.route(origin + '/**', (route) => {
     const req = route.request();
@@ -259,6 +274,7 @@ async function check(label, selector, steps, text) {
     if (req.method() !== 'GET') return json({ error: { message: 'stub' } }, 404);
     if (path === '/api/auto-reach/vendor-bill/' + id) return json(data.vendorBill);
     if (path === '/api/auto-reach/spares/due') return json(data.sparesDue);
+    if (path === '/api/auto-reach/installed-asset/' + id) return json(data.machine);
     if (path.startsWith('/api/auto-reach/customer360')) return json(data.customer360);
     if (/^\/api\/auto-reach\/enquiry\/[0-9a-f-]{36}\/detail/.test(path)) return json(data.enquiry);
     if (path === '/api/auto-reach/contact') return json({ totalCount: 1, items: [data.contact] });
@@ -279,6 +295,8 @@ async function check(label, selector, steps, text) {
     }
   } catch (e) {
     note = String(e.message).split('\n')[0].slice(0, 90);
+    if (process.env.SHOTS)
+      await page.screenshot({ path: join(process.env.SHOTS, label.replace(/\W+/g, '-') + '.png') });
   }
   results.push({ label, selector, ok: found > 0, note });
   await ctx.close();
@@ -321,8 +339,13 @@ await check(
   'ar-send-reorder-link',
   async (p) => {
     await open(p, '/contacts');
+    // The grid fills its rows a while after the page opens.
+    await p.getByText('Smoke Contact').first().waitFor({ state: 'visible', timeout: 60000 });
     await p.locator('button[title*="re-order link"]').first().click();
   },
+  undefined,
+  // Wide enough for the grid to draw its actions column (it draws only the columns in view).
+  { width: 2400, height: 1000 },
 );
 await check('Inbox: call dialog (voice -> communication)', 'ar-call-dialog', async (p) => {
   await open(p, '/inbox');
@@ -352,6 +375,24 @@ await check(
       .click();
   },
 );
+
+for (const [tab, selector] of [
+  ['Overview', 'ar-machine-overview'],
+  ['Live', 'ar-machine-live'],
+  ['Documents', 'ar-machine-documents'],
+  ['Timeline', 'ar-machine-timeline'],
+])
+  await check(
+    `Machine page: ${tab.toLowerCase()} tab (digitaltwin -> crm)`,
+    selector,
+    async (p) => {
+      await open(p, `/installed-base/${id}`);
+      await p
+        .getByRole('tab', { name: new RegExp('^\\s*' + tab) })
+        .first()
+        .click();
+    },
+  );
 
 await browser.close();
 for (const r of results)
