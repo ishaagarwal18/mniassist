@@ -61,8 +61,11 @@ const SAVED_KEY = 'ar.bank-statement.columns.';
             } @else if (source() === 'detected') {
               <p>These were found from the headings. Change any that are wrong.</p>
             }
-            @for (problem of sh.problems; track $index) {
-              <ar-banner tone="warn">{{ problem }}</ar-banner>
+            <!-- "Columns not recognised" is about the headings; with the columns chosen last time it only contradicts the line above. -->
+            @if (source() !== 'saved' || !sh.columns.length) {
+              @for (problem of sh.problems; track $index) {
+                <ar-banner tone="warn">{{ problem }}</ar-banner>
+              }
             }
             <label>
               Date
