@@ -792,6 +792,8 @@
     "POST /api/auto-reach/bank-guarantee",
     "POST /api/auto-reach/bank-guarantee/{}/mark-invoked",
     "POST /api/auto-reach/bank-guarantee/{}/mark-returned",
+    "POST /api/auto-reach/bank-statement-match/apply",
+    "POST /api/auto-reach/bank-statement-match/preview",
     "POST /api/auto-reach/bill-of-material",
     "POST /api/auto-reach/bill-of-material/{}/activate",
     "POST /api/auto-reach/bill-of-material/{}/obsolete",

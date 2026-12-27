@@ -22,6 +22,11 @@ export interface PaymentClaimDto {
   note?: string | null;
   status: 'Pending' | 'NotReceived';
   creationTime: string;
+  /** A credit in an uploaded bank statement was confirmed as this payment; the reminders keep waiting a while longer. */
+  foundInBank?: boolean;
+  bankCreditOn?: string | null;
+  bankAmountInPaise?: number | null;
+  bankReference?: string | null;
 }
 
 /** A problem a customer raised about an overdue invoice. A dispute or a wrong contact holds its reminders until resolved. */

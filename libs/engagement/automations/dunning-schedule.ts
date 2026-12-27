@@ -27,6 +27,7 @@ import { anchorsOf } from '@autoreach/core/models/automation-graph';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '@autoreach/ui';
 import { CollectionCalendarDialog } from './collection-calendar-dialog';
+import { BankStatementDialog } from './bank-statement-dialog';
 import { riskTone, scheduleLabel } from './collection-controls.logic';
 import { CollectionScheduleDialog } from './collection-schedule-dialog';
 import {
@@ -78,6 +79,7 @@ interface Loaded {
     ArChip,
     ArDialog,
     CollectionCalendarDialog,
+    BankStatementDialog,
     CollectionScheduleDialog,
     ArContactPicker,
   ],
@@ -93,6 +95,7 @@ interface Loaded {
         <button ar-button variant="ghost" (click)="calendarOpen.set(true)">
           Collection calendar
         </button>
+        <button ar-button variant="ghost" (click)="bankOpen.set(true)">Match bank statement</button>
       }
       <button
         ar-button
@@ -592,9 +595,16 @@ interface Loaded {
                   </td>
                   <td>
                     @if (o.claim; as c) {
-                      <ar-chip [tone]="c.status === 'Pending' ? 'amber' : 'bad'">{{
-                        c.status === 'Pending' ? 'Checking payment' : 'Not received'
-                      }}</ar-chip>
+                      <ar-chip
+                        [tone]="c.foundInBank ? 'good' : c.status === 'Pending' ? 'amber' : 'bad'"
+                        >{{
+                          c.foundInBank
+                            ? 'Found in bank'
+                            : c.status === 'Pending'
+                              ? 'Checking payment'
+                              : 'Not received'
+                        }}</ar-chip
+                      >
                       <span translate="no">{{ dateOf(c.verifyUntil) }}</span>
                       @if (c.reference) {
                         <span translate="no"> · {{ c.reference }}</span>
@@ -720,6 +730,9 @@ interface Loaded {
 
       @if (calendarOpen()) {
         <ar-collection-calendar-dialog (closed)="calendarOpen.set(false)" />
+      }
+      @if (bankOpen()) {
+        <ar-bank-statement-dialog (closed)="bankOpen.set(false)" (applied)="loadOverdue()" />
       }
       @if (scheduling(); as o) {
         <ar-collection-schedule-dialog
@@ -948,6 +961,7 @@ export class ArDunningSchedule {
   protected readonly promiseDate = signal('');
   protected readonly promiseNote = signal('');
   protected readonly calendarOpen = signal(false);
+  protected readonly bankOpen = signal(false);
   protected readonly scheduling = signal<OverdueInvoiceDto | null>(null);
   protected readonly tone = riskTone;
   protected readonly scheduleOf = scheduleLabel;
