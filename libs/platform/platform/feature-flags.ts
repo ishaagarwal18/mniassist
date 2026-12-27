@@ -58,7 +58,7 @@ export const FEATURE_DEFINITIONS: readonly FeatureDef[] = [
     label: 'WhatsApp Quick Reorder & Commerce',
     category: 'Commerce',
     description:
-      'Self-service spare parts catalog & instant quote-to-order flow for end customers.',
+      'Self-service spare parts catalogue & instant quote-to-order flow for end customers.',
     badge: 'Commerce',
   },
   {

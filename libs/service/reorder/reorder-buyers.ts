@@ -648,7 +648,7 @@ interface CreditForm {
         } @else if (!accountId()) {
           <div class="bc-state-empty">
             <ar-icon name="accounts" [size]="28" />
-            <p>Select a customer company above to view and manage its authorized buyers.</p>
+            <p>Select a customer company above to view and manage its authorised buyers.</p>
           </div>
         } @else if (buyers().length === 0) {
           <div class="bc-state-empty">

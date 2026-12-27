@@ -412,7 +412,7 @@ const REMINDERS: { label: string; minutes: number }[] = [
             </div>
             <div class="mt-card__titles">
               <h2 id="card-guests-title" class="mt-card__title">External Guests</h2>
-              <span class="mt-card__sub">Invite attendees outside your organization</span>
+              <span class="mt-card__sub">Invite attendees outside your organisation</span>
             </div>
           </div>
           <span class="mt-card__badge">{{ guests().length }} Guests</span>
