@@ -9,7 +9,7 @@ import { InstalledAssetService } from '@autoreach/api/pipeline/installed-asset.s
 import type { InstalledAssetDto } from '@autoreach/api/pipeline/models';
 import { inrCompact } from '@autoreach/core/util/format';
 import { bandLabel, bandTone } from '../machine/machine-overview.logic';
-import { savePdf } from '../machine/machine-qr.logic';
+import { savePdf } from '@autoreach/crm';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';

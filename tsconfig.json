@@ -54,6 +54,8 @@
       "@autoreach/inventory/routes": ["./libs/inventory/routes.ts"],
       "@autoreach/indiamart": ["./libs/indiamart/index.ts"],
       "@autoreach/indiamart/routes": ["./libs/indiamart/routes.ts"],
+      "@autoreach/digitaltwin": ["./libs/digitaltwin/index.ts"],
+      "@autoreach/digitaltwin/routes": ["./libs/digitaltwin/routes.ts"],
       "@app/*": ["./src/app/*"],
       "@env/*": ["./src/environments/*"]
     }

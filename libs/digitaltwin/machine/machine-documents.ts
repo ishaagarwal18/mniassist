@@ -18,7 +18,7 @@ import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { ArBanner, ArButton, ArChip, ArState } from '@autoreach/ui';
-import { savePdf } from './machine-qr.logic';
+import { savePdf } from '@autoreach/crm';
 import {
   DOCUMENT_KINDS,
   documentKindLabel,

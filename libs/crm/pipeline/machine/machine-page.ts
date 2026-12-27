@@ -21,12 +21,10 @@ import {
 } from '@autoreach/api/pipeline/installed-component.service';
 import type { InstalledAssetDto } from '@autoreach/api/pipeline/models';
 import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
+import { ArSlot } from '@autoreach/ui/slot';
 import { bandText, stageText, stageTone } from '../obsolescence/obsolescence.logic';
 import { ArMachineQrCard } from './machine-qr-card';
-import { ArMachineDocuments } from './machine-documents';
-import { ArMachineLive } from './machine-live';
-import { ArMachineOverview } from './machine-overview';
-import { ArMachineTimeline } from './machine-timeline';
+import { CRM_SLOT } from '../../crm.slot';
 
 const SOURCE_LABEL: Record<ComponentSource, string> = {
   [ComponentSource.Typed]: 'Typed',
@@ -65,16 +63,20 @@ function blank(): CreateUpdateInstalledComponentDto {
     RouterLink,
     DatePipe,
     ArMachineQrCard,
-    ArMachineTimeline,
-    ArMachineOverview,
-    ArMachineDocuments,
-    ArMachineLive,
+    ArSlot,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './machine-page.html',
   styleUrl: './machine-page.scss',
 })
 export class ArMachinePage {
+  /** The twin tabs (overview, live, documents, timeline) belong to the digital twin module, which comes after this one. */
+  protected readonly slot = CRM_SLOT;
+  protected readonly openTab = {
+    openParts: () => this.tab.set('parts'),
+    openLive: () => this.tab.set('live'),
+  };
+
   private readonly assetsApi = inject(InstalledAssetService);
   private readonly api = inject(InstalledComponentService);
   private readonly bomsApi = inject(BillOfMaterialService);
