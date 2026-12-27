@@ -27,6 +27,31 @@ export interface BankStatementPreviewDto {
   matches: BankMatchDto[];
 }
 
+/** Which column holds what, counted from 0; -1 means the statement has no such column. */
+export interface BankColumnsDto {
+  headerRow: number;
+  date: number;
+  narration: number;
+  reference: number;
+  /** A column of money coming in. -1 when the statement has one Amount column with a Dr/Cr column. */
+  credit: number;
+  amount: number;
+  kind: number;
+  /** One of the formats in `BankStatementShapeDto.dateFormats`; empty reads the usual day-first formats. */
+  dateFormat?: string | null;
+}
+
+/** The statement's heading row and first rows, and the columns recognised in it. */
+export interface BankStatementShapeDto {
+  headerRow: number;
+  columns: string[];
+  sample: string[][];
+  /** The columns found by their headings; null when none could be told. */
+  detected?: BankColumnsDto | null;
+  dateFormats: string[];
+  problems: string[];
+}
+
 export interface ApplyBankMatchItem {
   claimId: string;
   creditDate?: string | null;
@@ -42,8 +67,18 @@ export class BankStatementMatchService {
 
   private readonly base = '/api/auto-reach/bank-statement-match';
 
-  /** Reads the statement (CSV text) and pairs its credits with the standing payment claims. Changes nothing. */
-  preview = (input: { csv: string }, config?: Partial<Rest.Config>) =>
+  /** Reads the statement's heading row and first rows and the columns recognised in it. Changes nothing. */
+  inspect = (input: { csv: string }, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, BankStatementShapeDto>(
+      { method: 'POST', url: `${this.base}/inspect`, body: input },
+      { apiName: this.apiName, ...config },
+    );
+
+  /** Reads the statement (CSV text, with the columns the person chose, if any) and pairs its credits with the standing payment claims. Changes nothing. */
+  preview = (
+    input: { csv: string; columns?: BankColumnsDto | null },
+    config?: Partial<Rest.Config>,
+  ) =>
     this.restService.request<any, BankStatementPreviewDto>(
       { method: 'POST', url: `${this.base}/preview`, body: input },
       { apiName: this.apiName, ...config },
