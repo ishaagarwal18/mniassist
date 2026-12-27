@@ -126,6 +126,8 @@ export interface TwinLine {
 export interface TwinView {
   status: { label: string; tone: 'good' | 'warn' | 'bad' } | null;
   lines: TwinLine[];
+  /** Manuals and other files the workspace shared with this customer. */
+  documents: { id: string; name: string }[];
 }
 
 function dayOf(iso: string): string {
@@ -181,5 +183,9 @@ export function twinView(
   if (open > 0)
     lines.push({ label: `${open} open ticket${open === 1 ? '' : 's'} with us`, attention: false });
 
-  return { status, lines };
+  return {
+    status,
+    lines,
+    documents: (twin.documents ?? []).map((d) => ({ id: d.id, name: d.name })),
+  };
 }

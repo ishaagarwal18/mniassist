@@ -12,6 +12,7 @@ import {
   ReorderPublicService,
 } from '@autoreach/api/reorder/reorder-public.service';
 import { apiMessage } from '@autoreach/platform';
+import { savePdf } from '@autoreach/crm';
 import {
   CartLine,
   dueLabel,
@@ -204,6 +205,17 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
                         <li [class.rp__twin-attn]="line.attention">{{ line.label }}</li>
                       }
                     </ul>
+                    @if (t.documents.length) {
+                      <ul class="rp__twin-list" aria-label="Manuals and documents">
+                        @for (d of t.documents; track d.id) {
+                          <li>
+                            <button type="button" class="rp__link" (click)="downloadDocument(d)">
+                              {{ d.name }}
+                            </button>
+                          </li>
+                        }
+                      </ul>
+                    }
                   </div>
                 }
                 @for (part of m.parts; track part.partNumber) {
@@ -943,6 +955,22 @@ export class ArReorderPage {
       else next.set(key, { part, quantity: q });
       return next;
     });
+  }
+
+  protected async downloadDocument(d: { id: string; name: string }): Promise<void> {
+    this.problem.set(null);
+    try {
+      savePdf(
+        await firstValueFrom(this.api.downloadDocument(this.token, this.session, d.id)),
+        d.name,
+      );
+    } catch (e: unknown) {
+      this.problem.set(
+        (e as { status?: number })?.status === 401
+          ? 'Your session ended. Open your link again to download.'
+          : "That file couldn't be downloaded. Try again.",
+      );
+    }
   }
 
   protected async submit(): Promise<void> {

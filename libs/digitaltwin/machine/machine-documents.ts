@@ -146,6 +146,23 @@ export class ArMachineDocuments {
     }
   }
 
+  protected async toggleShared(d: DocView): Promise<void> {
+    this.busy.set(true);
+    try {
+      await firstValueFrom(this.api.setShared(d.id, !d.shared));
+      this.toasts.success(
+        d.shared
+          ? 'No longer shared with the customer.'
+          : 'Shared: the customer can download it from their portal.',
+      );
+      await this.load();
+    } catch (e) {
+      this.toasts.error(readApiError(e, 'Sharing could not be changed.'));
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
   protected async remove(d: DocView): Promise<void> {
     const ok = await this.dialogs.confirm({
       title: `Remove ${d.name}${d.version > 1 ? ' (version ' + d.version + ')' : ''}?`,

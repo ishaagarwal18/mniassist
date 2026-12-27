@@ -12,6 +12,8 @@ export interface DocView {
   note: string | null;
   uploadedByName: string | null;
   uploadedAtUtc: string;
+  /** The customer can download it from the re-order portal. */
+  shared: boolean;
 }
 
 export interface DocGroup {
@@ -54,6 +56,7 @@ export function toDocView(d: AssetDocumentDto): DocView {
     note: d.note ?? null,
     uploadedByName: d.uploadedByName ?? null,
     uploadedAtUtc: d.uploadedAtUtc ?? '',
+    shared: d.sharedWithCustomer ?? false,
   };
 }
 
