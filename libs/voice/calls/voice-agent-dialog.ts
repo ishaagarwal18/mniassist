@@ -40,6 +40,7 @@ import {
   noVoiceAgentAnalysis,
   noVoiceAgentTools,
 } from './voice-agent.service';
+import { clashingPaymentFields, withPaymentFields } from './payment-fields';
 import { voiceAgentTemplates } from './voice-agent-templates';
 import { ArVoiceAgentTest } from './voice-agent-test';
 import { ArVoiceAgentBuilder, VoiceAgentApply } from './voice-agent-builder';
@@ -892,6 +893,22 @@ import { IntegrationService } from '@autoreach/api/integrations/integration.serv
               {{ 'AutoReach::VoiceAgent.Analysis.add' | abpLocalization }}
             </button>
           }
+          <p>{{ 'AutoReach::VoiceAgent.Analysis.paymentHint' | abpLocalization }}</p>
+          @if (paymentClashes.length) {
+            <p role="alert">
+              {{ 'AutoReach::VoiceAgent.Analysis.paymentClash' | abpLocalization }}
+              <span translate="no">{{ paymentClashes.join(', ') }}</span>
+            </p>
+          }
+          <button
+            ar-button
+            type="button"
+            variant="ghost"
+            [disabled]="saving() || !canAddPaymentFields"
+            (click)="addPaymentFields()"
+          >
+            {{ 'AutoReach::VoiceAgent.Analysis.addPayment' | abpLocalization }}
+          </button>
         </fieldset>
         <p>{{ 'AutoReach::VoiceAgent.Scope' | abpLocalization }}</p>
         <ar-voice-agent-test [channelId]="channelId()" />
@@ -1477,6 +1494,22 @@ export class ArVoiceAgentDialog implements OnInit {
       ...this.analysis.fields,
       { key: '', label: '', type: 'text', choices: null },
     ];
+    this.saved.set(false);
+  }
+
+  protected get canAddPaymentFields(): boolean {
+    return withPaymentFields(this.analysis.fields) !== null;
+  }
+
+  protected get paymentClashes(): string[] {
+    return clashingPaymentFields(this.analysis.fields);
+  }
+
+  /** Adds the fields a payment-reminder call needs, so promises, claims and disputes said on the call are recorded. */
+  protected addPaymentFields(): void {
+    const next = withPaymentFields(this.analysis.fields);
+    if (!next) return;
+    this.analysis.fields = next;
     this.saved.set(false);
   }
 
