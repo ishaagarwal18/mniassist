@@ -32,6 +32,7 @@ export interface OverviewView {
   actions: OverviewAction[];
   dates: OverviewDates;
   runHours: number | null;
+  hoursToService: number | null;
 }
 
 export function toOverview(d: AssetTwinOverviewDto): OverviewView {
@@ -56,6 +57,7 @@ export function toOverview(d: AssetTwinOverviewDto): OverviewView {
       nextPmOn: d.dates?.nextPmOn ?? null,
     },
     runHours: d.runHours ?? null,
+    hoursToService: d.hoursToService ?? null,
   };
 }
 

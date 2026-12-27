@@ -107,6 +107,21 @@
             </dd>
           </div>
         }
+        @if (v.hoursToService !== null) {
+          <div>
+            <dt>Service by run hours</dt>
+            <dd>
+              {{
+                v.hoursToService >= 0
+                  ? v.hoursToService + ' h left'
+                  : -v.hoursToService + ' h overdue'
+              }}
+              @if (v.hoursToService < 0) {
+                <ar-chip tone="bad">Overdue</ar-chip>
+              }
+            </dd>
+          </div>
+        }
       </dl>
     </div>
 

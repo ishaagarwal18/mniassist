@@ -218,7 +218,17 @@
           (input)="patchAsset('pmIntervalDays', $any($event.target).value)"
         />
       </label>
-      <span></span>
+      <label class="ar-field" for="ib-serviceHours">
+        <span class="ar-field__label">Or service every (run hours)</span>
+        <input
+          id="ib-serviceHours"
+          class="ar-field__input"
+          inputmode="numeric"
+          placeholder="e.g. 500"
+          [value]="f().serviceHours"
+          (input)="patchAsset('serviceHours', $any($event.target).value)"
+        />
+      </label>
     </div>
 
     @if (error(); as err) {

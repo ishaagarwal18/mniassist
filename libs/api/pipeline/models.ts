@@ -57,6 +57,8 @@ export interface CreateUpdateInstalledAssetDto {
   amcEndsOn?: string | null;
   calibrationDueOn?: string | null;
   preventiveMaintenanceIntervalDays?: number | null;
+  /** Service is also due every this many run hours. */
+  serviceIntervalHours?: number | null;
   /** The current AMC term's value in paise, before GST — the renewal quote starts from it. */
   amcValueInPaise?: number | null;
   /** AMC term in months; empty means twelve. */
@@ -235,6 +237,8 @@ export interface InstalledAssetDto extends FullAuditedEntityDto<string> {
   amcEndsOn?: string | null;
   calibrationDueOn?: string | null;
   preventiveMaintenanceIntervalDays?: number | null;
+  /** Service is also due every this many run hours. */
+  serviceIntervalHours?: number | null;
   lastServicedOn?: string | null;
   isRetired?: boolean;
   amcValueInPaise?: number | null;
@@ -743,6 +747,8 @@ export interface AssetTwinOverviewDto {
   dates?: AssetKeyDatesDto;
   runHours?: number | null;
   runHoursRecordedOn?: string | null;
+  /** Run hours left before the hours interval is reached (negative when past it). */
+  hoursToService?: number | null;
 }
 
 export interface HealthDeductionDto {
@@ -833,6 +839,10 @@ export interface AssetSiteSummaryDto {
   migrationValueInPaise?: number;
   amcCovered?: number;
   amcCoverPercent?: number;
+  /** Machines with a live reading past its critical line right now. */
+  machinesInAlarm?: number;
+  /** Service tickets opened by a telemetry alarm and still open. */
+  openAlarmTickets?: number;
   machineRows?: AssetSiteSummaryMachineDto[];
 }
 
@@ -845,4 +855,6 @@ export interface AssetSiteSummaryMachineDto {
   score?: number | null;
   band?: AssetHealthBand | null;
   amcEndsOn?: string | null;
+  criticalTags?: number;
+  openAlarmTickets?: number;
 }
