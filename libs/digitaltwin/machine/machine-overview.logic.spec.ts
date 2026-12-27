@@ -42,6 +42,7 @@ describe('machine-overview.logic', () => {
       deductions: [],
       actions: [],
       runHours: null,
+      hoursToService: null,
     });
     expect(empty.dates.amcEndsOn).toBeNull();
 

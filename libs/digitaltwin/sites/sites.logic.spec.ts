@@ -107,6 +107,8 @@ describe('sites.logic', () => {
       atRisk: 1,
       migrationValueInPaise: 1234500,
       amcCoverPercent: 50,
+      machinesInAlarm: 1,
+      openAlarmTickets: 2,
       machineRows: [{ id: 'm1', score: 40, band: AssetHealthBand.AtRisk }, { id: 'm2' }],
     });
     expect(view).toMatchObject({
@@ -115,6 +117,8 @@ describe('sites.logic', () => {
       atRisk: 1,
       good: 0,
       amcCoverPercent: 50,
+      machinesInAlarm: 1,
+      openAlarmTickets: 2,
     });
     expect(view.byMachine.get('m1')).toEqual({ score: 40, band: AssetHealthBand.AtRisk });
     expect(view.byMachine.get('m2')).toEqual({ score: null, band: null });

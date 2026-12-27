@@ -126,6 +126,7 @@ export class ArInstalledBase {
     amcTermMonths: '',
     calibrationDueOn: '',
     pmIntervalDays: '',
+    serviceHours: '',
   });
   /** True while an edit loads the machine's full record, so nothing is saved half-filled. */
   protected readonly loadingAsset = signal(false);
@@ -195,6 +196,7 @@ export class ArInstalledBase {
       amcTermMonths: '',
       calibrationDueOn: '',
       pmIntervalDays: '',
+      serviceHours: '',
     });
     this.error.set(null);
     this.dialogOpen.set(true);
@@ -230,6 +232,7 @@ export class ArInstalledBase {
         pmIntervalDays: d.preventiveMaintenanceIntervalDays
           ? String(d.preventiveMaintenanceIntervalDays)
           : '',
+        serviceHours: d.serviceIntervalHours ? String(d.serviceIntervalHours) : '',
       });
       if (d.contactId) this.contact.set({ id: d.contactId, label: d.contactDisplayName ?? '' });
     } catch (e: unknown) {
@@ -253,6 +256,11 @@ export class ArInstalledBase {
       this.error.set(amc);
       return;
     }
+    const hours = v.serviceHours.trim();
+    if (hours && (!/^\d+$/.test(hours) || +hours < 1 || +hours > 1000000)) {
+      this.error.set('The service interval in run hours is a whole number, at least 1.');
+      return;
+    }
     const pm = v.pmIntervalDays.trim();
     if (pm && (!/^\d+$/.test(pm) || +pm < 1 || +pm > 3650)) {
       this.error.set('The maintenance interval is a whole number of days, from 1 to 3,650.');
@@ -272,6 +280,7 @@ export class ArInstalledBase {
       amcEndsOn: v.amcEndsOn || undefined,
       calibrationDueOn: v.calibrationDueOn || undefined,
       preventiveMaintenanceIntervalDays: pm ? Number(pm) : undefined,
+      serviceIntervalHours: hours ? Number(hours) : undefined,
       amcValueInPaise: amc.valueInPaise,
       amcTermMonths: amc.termMonths,
     };

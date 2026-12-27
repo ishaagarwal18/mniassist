@@ -243,6 +243,8 @@ export interface SiteSummaryView {
   migrationValueInPaise: number;
   amcCovered: number;
   amcCoverPercent: number;
+  machinesInAlarm: number;
+  openAlarmTickets: number;
   /** Each machine's score and band, by machine id. */
   byMachine: Map<string, MachineHealth>;
 }
@@ -259,6 +261,8 @@ export function toSummary(d: AssetSiteSummaryDto): SiteSummaryView {
     migrationValueInPaise: d.migrationValueInPaise ?? 0,
     amcCovered: d.amcCovered ?? 0,
     amcCoverPercent: d.amcCoverPercent ?? 0,
+    machinesInAlarm: d.machinesInAlarm ?? 0,
+    openAlarmTickets: d.openAlarmTickets ?? 0,
     byMachine: new Map(
       (d.machineRows ?? []).map((m) => [
         m.id ?? '',
