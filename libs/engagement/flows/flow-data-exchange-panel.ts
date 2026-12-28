@@ -15,7 +15,8 @@ import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { FlowDataExchangeService } from '@autoreach/api/flows/flow-data-exchange.service';
 import type { FlowEncryptionKeyDto } from '@autoreach/api/flows/models';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
+import { errorMessage } from '@autoreach/core/util/error-message';
 
 /**
  * One WhatsApp number's Flow data-exchange set-up: the encryption key Meta uses to send live Flow requests (rotate
@@ -23,7 +24,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
  */
 @Component({
   selector: 'ar-flow-data-exchange-panel',
-  imports: [ArButton, ArChip, DatePipe],
+  imports: [ArButton, ArChip, ArState, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
@@ -79,7 +80,17 @@ import { ArButton, ArChip } from '@autoreach/ui';
         }
       } @empty {
         <li class="wp__empty">
-          {{ loading() ? 'Loading…' : 'No key yet. Rotating creates the first one.' }}
+          @if (loadError(); as e) {
+            <ar-state [error]="true" [errorTitle]="e" what="keys" (retry)="retry()" />
+          } @else if (loading()) {
+            <ar-state [loading]="true" what="keys" />
+          } @else {
+            <ar-state
+              [empty]="true"
+              emptyTitle="No key yet."
+              emptyHint="Rotating creates the first one."
+            />
+          }
         </li>
       }
     </ul>
@@ -128,14 +139,22 @@ export class ArFlowDataExchangePanel {
     });
   }
 
+  protected readonly loadError = signal<string | null>(null);
+
+  protected retry(): void {
+    void this.load(this.channelId());
+  }
+
   private async load(channelId: string): Promise<void> {
     this.loading.set(true);
+    this.loadError.set(null);
     try {
       this.keys.set(
         (await firstValueFrom(this.api.getKeys(channelId, { skipHandleError: true }))).items ?? [],
       );
-    } catch {
+    } catch (e: unknown) {
       this.keys.set([]);
+      this.loadError.set(errorMessage(e, 'The keys could not be loaded.'));
     } finally {
       this.loading.set(false);
     }

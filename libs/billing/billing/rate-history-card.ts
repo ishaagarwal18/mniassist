@@ -5,6 +5,8 @@ import { firstValueFrom } from 'rxjs';
 import { BillingService } from '@autoreach/api/billing/billing.service';
 import type { RateHistoryDto } from '@autoreach/api/billing/models';
 import { PricingCategory } from '@autoreach/api/messaging/pricing-category.enum';
+import { errorMessage } from '@autoreach/core/util/error-message';
+import { ArState } from '@autoreach/ui';
 
 const CATEGORY: Partial<Record<PricingCategory, string>> = {
   [PricingCategory.Marketing]: 'Marketing',
@@ -21,7 +23,7 @@ export function categoryLabel(c: PricingCategory | undefined): string {
 /** What each WhatsApp message type has cost per message over time in India, and any change already scheduled. */
 @Component({
   selector: 'ar-rate-history-card',
-  imports: [DatePipe, DecimalPipe],
+  imports: [ArState, DatePipe, DecimalPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
@@ -79,7 +81,15 @@ export function categoryLabel(c: PricingCategory | undefined): string {
           </tbody>
         </table>
       } @empty {
-        <p class="wp__empty">{{ loading() ? 'Loading…' : 'No rate history yet.' }}</p>
+        <div class="wp__empty">
+          @if (loadError(); as e) {
+            <ar-state [error]="true" [errorTitle]="e" what="rate history" (retry)="retry()" />
+          } @else if (loading()) {
+            <ar-state [loading]="true" what="rate history" />
+          } @else {
+            <ar-state [empty]="true" emptyTitle="No rate history yet." />
+          }
+        </div>
       }
     </section>
   `,
@@ -89,15 +99,27 @@ export class ArRateHistoryCard implements OnInit {
 
   protected readonly history = signal<RateHistoryDto[]>([]);
   protected readonly loading = signal(true);
+  protected readonly loadError = signal<string | null>(null);
 
   async ngOnInit(): Promise<void> {
+    await this.load();
+  }
+
+  protected retry(): void {
+    this.loading.set(true);
+    void this.load();
+  }
+
+  private async load(): Promise<void> {
+    this.loadError.set(null);
     try {
       this.history.set(
         (await firstValueFrom(this.api.getRateHistory('IN', { skipHandleError: true }))).items ??
           [],
       );
-    } catch {
+    } catch (e: unknown) {
       this.history.set([]);
+      this.loadError.set(errorMessage(e, 'The rate history could not be loaded.'));
     } finally {
       this.loading.set(false);
     }

@@ -7,12 +7,13 @@ import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import type { ResellerNumberDto } from '@autoreach/api/channels/telecom.models';
 import { TelecomService } from '@autoreach/api/channels/telecom.service';
-import { ArButton } from '@autoreach/ui';
+import { ArButton, ArState } from '@autoreach/ui';
+import { errorMessage } from '@autoreach/core/util/error-message';
 
 /** Numbers free in the platform's pool, cheapest first; taking one allocates it to this workspace. */
 @Component({
   selector: 'ar-pool-numbers-card',
-  imports: [ArButton, DecimalPipe],
+  imports: [ArButton, ArState, DecimalPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
@@ -51,7 +52,13 @@ import { ArButton } from '@autoreach/ui';
           </li>
         } @empty {
           <li class="wp__empty">
-            {{ loading() ? 'Loading…' : 'No numbers are free in the pool right now.' }}
+            @if (loadError(); as e) {
+              <ar-state [error]="true" [errorTitle]="e" what="numbers" (retry)="retry()" />
+            } @else if (loading()) {
+              <ar-state [loading]="true" what="numbers" />
+            } @else {
+              <ar-state [empty]="true" emptyTitle="No numbers are free in the pool right now." />
+            }
           </li>
         }
       </ul>
@@ -68,18 +75,26 @@ export class ArPoolNumbersCard implements OnInit {
   protected readonly numbers = signal<ResellerNumberDto[]>([]);
   protected readonly loading = signal(true);
   protected readonly busy = signal<string | null>(null);
+  protected readonly loadError = signal<string | null>(null);
 
   async ngOnInit(): Promise<void> {
     await this.load();
   }
 
+  protected retry(): void {
+    this.loading.set(true);
+    void this.load();
+  }
+
   private async load(): Promise<void> {
+    this.loadError.set(null);
     try {
       this.numbers.set(
         await firstValueFrom(this.api.getAvailablePoolNumbers({ skipHandleError: true })),
       );
-    } catch {
+    } catch (e: unknown) {
       this.numbers.set([]);
+      this.loadError.set(errorMessage(e, 'The pool numbers could not be loaded.'));
     } finally {
       this.loading.set(false);
     }

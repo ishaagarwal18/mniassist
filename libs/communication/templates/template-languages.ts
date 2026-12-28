@@ -12,7 +12,8 @@ import { firstValueFrom } from 'rxjs';
 import type { TemplateDto, TemplateLanguageGroupDto } from '@autoreach/api/messaging/models';
 import { TemplateService } from '@autoreach/api/messaging/template.service';
 import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { ChipTone } from '@autoreach/ui/chip';
 
 const LANGUAGES: Record<string, string> = {
@@ -48,7 +49,7 @@ const STATUS: Partial<Record<TemplateStatus, ChipTone>> = {
  */
 @Component({
   selector: 'ar-template-languages',
-  imports: [ArButton, ArChip],
+  imports: [ArButton, ArChip, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
@@ -88,7 +89,15 @@ const STATUS: Partial<Record<TemplateStatus, ChipTone>> = {
             </li>
           }
         } @empty {
-          <li class="wp__empty">{{ loading() ? 'Loading…' : 'No templates yet.' }}</li>
+          <li class="wp__empty">
+            @if (loadError(); as e) {
+              <ar-state [error]="true" [errorTitle]="e" what="templates" (retry)="retry()" />
+            } @else if (loading()) {
+              <ar-state [loading]="true" what="templates" />
+            } @else {
+              <ar-state [empty]="true" emptyTitle="No templates yet." />
+            }
+          </li>
         }
       </ul>
       @if (groups().length >= shown()) {
@@ -129,15 +138,23 @@ export class ArTemplateLanguages {
     return (s !== undefined && STATUS[s]) || 'neutral';
   }
 
+  protected retry(): void {
+    void this.load(this.channelId() ?? undefined);
+  }
+
+  protected readonly loadError = signal<string | null>(null);
+
   private async load(channelId: string | undefined): Promise<void> {
     this.loading.set(true);
+    this.loadError.set(null);
     try {
       const r = await firstValueFrom(
         this.api.getLanguageGroups(channelId, { skipHandleError: true }),
       );
       this.all.set([...(r.items ?? [])].sort((a, b) => (a.name ?? '').localeCompare(b.name ?? '')));
-    } catch {
+    } catch (e: unknown) {
       this.all.set([]);
+      this.loadError.set(errorMessage(e, 'The templates could not be loaded.'));
     } finally {
       this.loading.set(false);
     }
