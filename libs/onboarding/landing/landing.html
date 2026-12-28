@@ -178,6 +178,23 @@
                 }
               }
             </span>
+            <div class="fix" aria-hidden="true">
+              @switch ($index) {
+                @case (0) {
+                  <span class="fix__chat">Price?</span><span class="fix__chat">Spare part?</span
+                  ><span class="fix__chat">Service visit?</span>
+                }
+                @case (1) {
+                  <span class="fix__swap"><i>Quote going cold</i><b>Follow-up sent ✓</b></span>
+                }
+                @case (2) {
+                  <span class="fix__bell">🔔</span><span class="fix__swap"><i>AMC date near</i><b>Reminder set ✓</b></span>
+                }
+                @case (3) {
+                  <span class="fix__swap"><i>Overdue</i><b>Paid ✓</b></span>
+                }
+              }
+            </div>
             <h3>{{ p.title }}</h3>
             <p>{{ p.text }}</p>
           </article>
