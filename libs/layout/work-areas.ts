@@ -7,7 +7,8 @@ import { NavGroup } from './nav.model';
 export const OPTIONAL_AREAS: readonly string[] = [
   'Sales',
   'Orders & invoices',
-  'Purchasing & stock',
+  'Purchasing',
+  'Stock',
   'Service',
   'Phone & calls',
   'Marketing',
@@ -29,9 +30,11 @@ export function readWorkAreas(userId: string | null): ReadonlySet<string> | null
     const raw = localStorage.getItem(workAreasKey(userId));
     if (raw === null) return null;
     const list: unknown = JSON.parse(raw);
-    return Array.isArray(list)
-      ? new Set(list.filter((h): h is string => typeof h === 'string'))
-      : null;
+    if (!Array.isArray(list)) return null;
+    const areas = new Set(list.filter((h): h is string => typeof h === 'string'));
+    // "Purchasing & stock" was one group; a saved choice for it covers both groups it became.
+    if (areas.delete('Purchasing & stock')) areas.add('Purchasing').add('Stock');
+    return areas;
   } catch {
     return null;
   }

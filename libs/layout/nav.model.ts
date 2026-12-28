@@ -273,7 +273,7 @@ export const NAV: readonly NavGroup[] = [
     ],
   },
   {
-    heading: 'Purchasing & stock',
+    heading: 'Purchasing',
     items: [
       {
         label: 'Supplier overview',
@@ -316,6 +316,25 @@ export const NAV: readonly NavGroup[] = [
         //tenantOnly: true,
       },
       {
+        label: 'Purchase requisitions',
+        icon: 'document',
+        route: '/purchasing/requisitions',
+        feature: 'SalesAndPurchasing',
+        permission: 'AutoReach.Inventory',
+      },
+      {
+        label: 'Returns to suppliers',
+        icon: 'debit-note',
+        route: '/purchasing/returns',
+        feature: 'SalesAndPurchasing',
+        permission: 'AutoReach.Inventory',
+      },
+    ],
+  },
+  {
+    heading: 'Stock',
+    items: [
+      {
         label: 'Stock',
         icon: 'stock',
         route: '/stock',
@@ -331,12 +350,54 @@ export const NAV: readonly NavGroup[] = [
         feature: 'ErpSync',
       },
       {
+        label: 'Stock adjustments',
+        icon: 'stock',
+        route: '/stock/adjustments',
+        feature: 'ErpSync',
+        permission: 'AutoReach.Inventory',
+      },
+      {
+        label: 'Cycle counts',
+        icon: 'stock',
+        route: '/stock/counts',
+        feature: 'ErpSync',
+        permission: 'AutoReach.Inventory',
+      },
+      {
+        label: 'Picking & assembly',
+        icon: 'stock',
+        route: '/stock/fulfilment',
+        feature: 'ErpSync',
+        permission: 'AutoReach.Inventory',
+      },
+      {
+        label: 'Expiring stock',
+        icon: 'clock',
+        route: '/stock/expiring',
+        feature: 'ErpSync',
+        permission: 'AutoReach.Inventory',
+      },
+      {
+        label: 'Stock quality',
+        icon: 'check',
+        route: '/stock/quality',
+        feature: 'ErpSync',
+        permission: 'AutoReach.Inventory',
+      },
+      {
         label: 'Stock planning',
         icon: 'stock-planning',
         route: '/stock/planning',
         permission: 'AutoReach.Inventory',
         feature: 'ErpSync',
         //tenantOnly: true,
+      },
+      {
+        label: 'Backorders',
+        icon: 'sales-orders',
+        route: '/sales/backorders',
+        feature: 'SalesAndPurchasing',
+        permission: 'AutoReach.SalesOrders',
       },
     ],
   },
@@ -696,6 +757,13 @@ export const NAV: readonly NavGroup[] = [
         feature: 'Finance',
         permission: 'AutoReach.GstCompliance',
         //tenantOnly: true,
+      },
+      {
+        label: 'Document posting',
+        icon: 'journal-entries',
+        route: '/finance/document-posting',
+        feature: 'Finance',
+        permission: 'AutoReach.ChartOfAccounts',
       },
     ],
   },

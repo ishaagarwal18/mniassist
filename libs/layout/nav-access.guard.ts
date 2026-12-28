@@ -35,7 +35,7 @@ const ACTION_PERMISSIONS: Readonly<Record<string, string>> = {
   '/sales/challans/new': 'AutoReach.DeliveryChallans.Create',
   '/sales/challans/:id/edit': 'AutoReach.DeliveryChallans.Update',
   '/sales/invoices/new': 'AutoReach.SalesInvoices.Create',
-  // Reached from the Stock page, not the menu: any stock user can open them; approving needs its own permission on the buttons.
+  // In the Stock and Purchasing menus and linked from the Stock page: any stock user can open them; approving needs its own permission on the buttons.
   '/stock/counts': 'AutoReach.Inventory',
   '/stock/adjustments': 'AutoReach.Inventory',
   '/stock/quality': 'AutoReach.Inventory',
@@ -124,7 +124,7 @@ const AREA_OF_URL: Readonly<Record<string, string>> = {
   '/projects/tender-feed': 'Tenders',
   '/messenger': 'Messenger',
   '/instagram': 'Instagram',
-  // No menu item matches these (the neighbours are /sales/orders and /finance/chart-of-accounts), so they name the plan feature.
+  // These have menu items now (Stock, Finance); the entries stay so a bookmarked URL is still refused when the plan feature is off.
   '/sales/backorders': 'SalesAndPurchasing',
   '/finance/document-posting': 'Finance',
 };

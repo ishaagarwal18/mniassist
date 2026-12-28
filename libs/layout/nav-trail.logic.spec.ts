@@ -59,8 +59,11 @@ describe('resolveNavTrail breadcrumb logic', () => {
   });
 
   it('resolves Purchasing & stock for purchasing and stock pages', () => {
-    for (const path of ['/purchasing', '/purchasing/grn', '/stock', '/stock/planning']) {
-      expect(resolveNavTrail(path, '').groupHeading).toBe('Purchasing & stock');
+    for (const path of ['/purchasing', '/purchasing/grn', '/purchasing/requisitions']) {
+      expect(resolveNavTrail(path, '').groupHeading).toBe('Purchasing');
+    }
+    for (const path of ['/stock', '/stock/planning', '/stock/counts', '/sales/backorders']) {
+      expect(resolveNavTrail(path, '').groupHeading).toBe('Stock');
     }
   });
 

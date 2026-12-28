@@ -584,7 +584,7 @@ export class ArTopbar {
       ? {
           link,
           name: origin.name,
-          group: 'Purchasing & stock',
+          group: 'Purchasing',
           groupRoute: '/purchasing',
           groupPage: 'Purchasing',
           cockpit: 'Supplier overview',
