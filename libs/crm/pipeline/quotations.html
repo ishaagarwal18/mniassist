@@ -1,6 +1,4 @@
-<ar-topbar
-  title="Quotations"
-  [subtitle]="
+<ar-topbar title="Quotations" [subtitle]="
     quotesError()
       ? ''
       : awaitingDecision() +
@@ -8,186 +6,140 @@
         money(awaitingDecisionValue()) +
         ' pipeline value'
   "
-  help="Enterprise quotation management dashboard. Track pending approvals, monitor deal values, review follow-up cadence, and issue, revise or download commercial quotations."
->
+  help="Enterprise quotation management dashboard. Track pending approvals, monitor deal values, review follow-up cadence, and issue, revise or download commercial quotations.">
   <div actions class="quotations-topbar-actions">
     @if (canCrossReference()) {
-      <a ar-button variant="ghost" class="topbar-btn" routerLink="/quotations/cross-references">
-        <ar-icon name="link" [size]="14" />
-        <span>Cross-references</span>
-      </a>
+    <a ar-button variant="ghost" class="topbar-btn" routerLink="/quotations/cross-references">
+      <ar-icon name="link" [size]="14" />
+      <span>Cross-references</span>
+    </a>
     }
     @if (canImport()) {
-      <a ar-button variant="ghost" class="topbar-btn" routerLink="/quotations/imports">
-        <ar-icon name="upload" [size]="14" />
-        <span>File imports</span>
-      </a>
+    <a ar-button variant="ghost" class="topbar-btn" routerLink="/quotations/imports">
+      <ar-icon name="upload" [size]="14" />
+      <span>File imports</span>
+    </a>
     }
     @if (canImport() && canCreate()) {
-      <a ar-button variant="ai" class="topbar-btn topbar-btn--ai" routerLink="/quotations/import">
-        <ar-icon name="sparkle" [size]="14" />
-        <span>Quote from a file</span>
-      </a>
+    <a ar-button variant="ai" class="topbar-btn topbar-btn--ai" routerLink="/quotations/import">
+      <ar-icon name="sparkle" [size]="14" />
+      <span>Quote from a file</span>
+    </a>
     }
     @if (canCreate()) {
-      <a
-        ar-button
-        variant="primary"
-        class="topbar-btn topbar-btn--primary"
-        routerLink="/quotations/new"
-      >
-        <ar-icon name="plus" [size]="14" />
-        <span>New quotation</span>
-      </a>
+    <a ar-button variant="primary" class="topbar-btn topbar-btn--primary" routerLink="/quotations/new">
+      <ar-icon name="plus" [size]="14" />
+      <span>New quotation</span>
+    </a>
     }
   </div>
 </ar-topbar>
 
 @if (signingFor(); as q) {
-  <ar-quote-signature-dialog
-    [quotationId]="q.id"
-    [reference]="q.reference"
-    [open]="canSign(q)"
-    (closed)="signingClosed()"
-  />
+<ar-quote-signature-dialog [quotationId]="q.id" [reference]="q.reference" [open]="canSign(q)"
+  (closed)="signingClosed()" />
 }
 
 <div class="q-dashboard ar-scroll">
   <!-- 1. KPI Summary Section (6 Compact Cards) -->
   <!-- Hidden when the quotations could not be loaded: zeros there would read as real figures. -->
   @if (!quotesError()) {
-    <section class="kpi-grid" aria-label="Quotations KPI Overview">
-      <!-- Card 1: Total Quotations -->
-      <div
-        class="kpi-card"
-        [class.kpi-card--active]="statusFilter() === 'all' && followUpFilter() === 'all'"
-        (click)="clearAllFilters()"
-        role="button"
-        (keydown.enter)="$any($event.currentTarget).click()"
-        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
-        tabindex="0"
-        title="Click to view all quotations"
-      >
-        <div class="kpi-card__top">
-          <span class="kpi-card__icon kpi-card__icon--blue">
-            <ar-icon name="document" [size]="14" />
-          </span>
-          <span class="kpi-card__label">TOTAL QUOTES</span>
-        </div>
-        <div class="kpi-card__num">{{ totalQuotesCount() }}</div>
-        <div class="kpi-card__sub">All records created</div>
+  <section class="kpi-grid" aria-label="Quotations KPI Overview">
+    <!-- Card 1: Total Quotations -->
+    <div class="kpi-card" [class.kpi-card--active]="statusFilter() === 'all' && followUpFilter() === 'all'"
+      (click)="clearAllFilters()" role="button" (keydown.enter)="$any($event.currentTarget).click()"
+      (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()" tabindex="0"
+      title="Click to view all quotations">
+      <div class="kpi-card__top">
+        <span class="kpi-card__icon kpi-card__icon--blue">
+          <ar-icon name="document" [size]="14" />
+        </span>
+        <span class="kpi-card__label">TOTAL QUOTES</span>
       </div>
+      <div class="kpi-card__num">{{ totalQuotesCount() }}</div>
+      <div class="kpi-card__sub">All records created</div>
+    </div>
 
-      <!-- Card 2: Draft -->
-      <div
-        class="kpi-card"
-        [class.kpi-card--active]="statusFilter() === 'draft'"
-        (click)="setStatusFilter('draft')"
-        role="button"
-        (keydown.enter)="$any($event.currentTarget).click()"
-        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
-        tabindex="0"
-        title="Click to filter draft quotations"
-      >
-        <div class="kpi-card__top">
-          <span class="kpi-card__icon kpi-card__icon--slate">
-            <ar-icon name="edit" [size]="14" />
-          </span>
-          <span class="kpi-card__label">DRAFT</span>
-        </div>
-        <div class="kpi-card__num">{{ draftQuotesCount() }}</div>
-        <div class="kpi-card__sub">Not yet issued</div>
+    <!-- Card 2: Draft -->
+    <div class="kpi-card" [class.kpi-card--active]="statusFilter() === 'draft'" (click)="setStatusFilter('draft')"
+      role="button" (keydown.enter)="$any($event.currentTarget).click()"
+      (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()" tabindex="0"
+      title="Click to filter draft quotations">
+      <div class="kpi-card__top">
+        <span class="kpi-card__icon kpi-card__icon--slate">
+          <ar-icon name="edit" [size]="14" />
+        </span>
+        <span class="kpi-card__label">DRAFT</span>
       </div>
+      <div class="kpi-card__num">{{ draftQuotesCount() }}</div>
+      <div class="kpi-card__sub">Not yet issued</div>
+    </div>
 
-      <!-- Card 3: Issued -->
-      <div
-        class="kpi-card"
-        [class.kpi-card--active]="statusFilter() === 'issued'"
-        (click)="setStatusFilter('issued')"
-        role="button"
-        (keydown.enter)="$any($event.currentTarget).click()"
-        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
-        tabindex="0"
-        title="Click to filter issued quotations"
-      >
-        <div class="kpi-card__top">
-          <span class="kpi-card__icon kpi-card__icon--indigo">
-            <ar-icon name="send" [size]="14" />
-          </span>
-          <span class="kpi-card__label">ISSUED</span>
-        </div>
-        <div class="kpi-card__num">{{ issuedQuotesCount() }}</div>
-        <div class="kpi-card__sub">Sent to customers</div>
+    <!-- Card 3: Issued -->
+    <div class="kpi-card" [class.kpi-card--active]="statusFilter() === 'issued'" (click)="setStatusFilter('issued')"
+      role="button" (keydown.enter)="$any($event.currentTarget).click()"
+      (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()" tabindex="0"
+      title="Click to filter issued quotations">
+      <div class="kpi-card__top">
+        <span class="kpi-card__icon kpi-card__icon--indigo">
+          <ar-icon name="send" [size]="14" />
+        </span>
+        <span class="kpi-card__label">ISSUED</span>
       </div>
+      <div class="kpi-card__num">{{ issuedQuotesCount() }}</div>
+      <div class="kpi-card__sub">Sent to customers</div>
+    </div>
 
-      <!-- Card 4: Awaiting Decision -->
-      <div
-        class="kpi-card"
-        [class.kpi-card--active]="statusFilter() === 'awaiting'"
-        (click)="setStatusFilter('awaiting')"
-        role="button"
-        (keydown.enter)="$any($event.currentTarget).click()"
-        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
-        tabindex="0"
-        title="Click to filter quotations awaiting customer decision"
-      >
-        <div class="kpi-card__top">
-          <span class="kpi-card__icon kpi-card__icon--amber">
-            <ar-icon name="clock" [size]="14" />
-          </span>
-          <span class="kpi-card__label">AWAITING</span>
-        </div>
-        <div class="kpi-card__num">{{ awaitingDecision() }}</div>
-        <div class="kpi-card__sub">{{ money(awaitingDecisionValue()) }} value</div>
+    <!-- Card 4: Awaiting Decision -->
+    <div class="kpi-card" [class.kpi-card--active]="statusFilter() === 'awaiting'" (click)="setStatusFilter('awaiting')"
+      role="button" (keydown.enter)="$any($event.currentTarget).click()"
+      (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()" tabindex="0"
+      title="Click to filter quotations awaiting customer decision">
+      <div class="kpi-card__top">
+        <span class="kpi-card__icon kpi-card__icon--amber">
+          <ar-icon name="clock" [size]="14" />
+        </span>
+        <span class="kpi-card__label">AWAITING</span>
       </div>
+      <div class="kpi-card__num">{{ awaitingDecision() }}</div>
+      <div class="kpi-card__sub">{{ money(awaitingDecisionValue()) }} value</div>
+    </div>
 
-      <!-- Card 5: Follow-ups Due -->
-      <div
-        class="kpi-card"
-        [class.kpi-card--active]="followUpFilter() === 'due'"
-        [class.kpi-card--alert]="followUpsDueCount() > 0"
-        (click)="setFollowUpFilter('due')"
-        role="button"
-        tabindex="0"
-        title="Click to view quotations requiring follow-up"
-      >
-        <div class="kpi-card__top">
-          <span class="kpi-card__icon kpi-card__icon--rose">
-            <ar-icon name="alert" [size]="14" />
-          </span>
-          <span class="kpi-card__label">FOLLOW-UPS DUE</span>
-        </div>
-        <div class="kpi-card__num">{{ followUpsDueCount() }}</div>
-        <div class="kpi-card__sub">
-          @if (followUpsDueCount() > 0) {
-            Action required
-          } @else {
-            Up to date
-          }
-        </div>
+    <!-- Card 5: Follow-ups Due -->
+    <div class="kpi-card" [class.kpi-card--active]="followUpFilter() === 'due'"
+      [class.kpi-card--alert]="followUpsDueCount() > 0" (click)="setFollowUpFilter('due')" role="button" tabindex="0"
+      title="Click to view quotations requiring follow-up">
+      <div class="kpi-card__top">
+        <span class="kpi-card__icon kpi-card__icon--rose">
+          <ar-icon name="alert" [size]="14" />
+        </span>
+        <span class="kpi-card__label">FOLLOW-UPS DUE</span>
       </div>
+      <div class="kpi-card__num">{{ followUpsDueCount() }}</div>
+      <div class="kpi-card__sub">
+        @if (followUpsDueCount() > 0) {
+        Action required
+        } @else {
+        Up to date
+        }
+      </div>
+    </div>
 
-      <!-- Card 6: Total Value -->
-      <div
-        class="kpi-card"
-        [class.kpi-card--active]="statusFilter() === 'all'"
-        (click)="clearAllFilters()"
-        role="button"
-        (keydown.enter)="$any($event.currentTarget).click()"
-        (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()"
-        tabindex="0"
-        title="Combined quotation value"
-      >
-        <div class="kpi-card__top">
-          <span class="kpi-card__icon kpi-card__icon--emerald">
-            <ar-icon name="billing" [size]="14" />
-          </span>
-          <span class="kpi-card__label">TOTAL VALUE</span>
-        </div>
-        <div class="kpi-card__num kpi-card__num--value">{{ money(totalQuotationValue()) }}</div>
-        <div class="kpi-card__sub">Combined value</div>
+    <!-- Card 6: Total Value -->
+    <div class="kpi-card" [class.kpi-card--active]="statusFilter() === 'all'" (click)="clearAllFilters()" role="button"
+      (keydown.enter)="$any($event.currentTarget).click()"
+      (keydown.space)="$event.preventDefault(); $any($event.currentTarget).click()" tabindex="0"
+      title="Combined quotation value">
+      <div class="kpi-card__top">
+        <span class="kpi-card__icon kpi-card__icon--emerald">
+          <ar-icon name="billing" [size]="14" />
+        </span>
+        <span class="kpi-card__label">TOTAL VALUE</span>
       </div>
-    </section>
+      <div class="kpi-card__num kpi-card__num--value">{{ money(totalQuotationValue()) }}</div>
+      <div class="kpi-card__sub">Combined value</div>
+    </div>
+  </section>
   }
 
   <!-- 2. Search & Filters Toolbar -->
@@ -196,22 +148,13 @@
       <!-- Search Input -->
       <div class="search-wrap">
         <ar-icon name="search" [size]="16" class="search-icon" />
-        <input
-          type="text"
-          class="search-input"
-          placeholder="Search by quote reference, customer, company, or enquiry..."
-          [value]="searchTerm()"
-          (input)="searchTerm.set($any($event.target).value)"
-        />
+        <input type="text" class="search-input"
+          placeholder="Search by quote reference, customer, company, or enquiry..." [value]="searchTerm()"
+          (input)="searchTerm.set($any($event.target).value)" />
         @if (searchTerm()) {
-          <button
-            type="button"
-            class="search-clear-btn"
-            title="Clear search"
-            (click)="searchTerm.set('')"
-          >
-            <ar-icon name="close" [size]="12" />
-          </button>
+        <button type="button" class="search-clear-btn" title="Clear search" (click)="searchTerm.set('')">
+          <ar-icon name="close" [size]="12" />
+        </button>
         }
       </div>
 
@@ -220,12 +163,8 @@
         <!-- Status Filter -->
         <div class="select-field">
           <label for="filter-status" class="visually-hidden">Filter Status</label>
-          <select
-            id="filter-status"
-            class="filter-select"
-            [value]="statusFilter()"
-            (change)="statusFilter.set($any($event.target).value)"
-          >
+          <select id="filter-status" class="filter-select" [value]="statusFilter()"
+            (change)="statusFilter.set($any($event.target).value)">
             <option value="all">All Statuses</option>
             <option value="draft">Draft</option>
             <option value="issued">Issued</option>
@@ -240,12 +179,8 @@
         <!-- Follow-up Filter -->
         <div class="select-field">
           <label for="filter-followup" class="visually-hidden">Follow-up Status</label>
-          <select
-            id="filter-followup"
-            class="filter-select"
-            [value]="followUpFilter()"
-            (change)="followUpFilter.set($any($event.target).value)"
-          >
+          <select id="filter-followup" class="filter-select" [value]="followUpFilter()"
+            (change)="followUpFilter.set($any($event.target).value)">
             <option value="all">All Follow-ups</option>
             <option value="due">Due Now / Overdue</option>
             <option value="scheduled">Scheduled</option>
@@ -256,12 +191,8 @@
         <!-- Validity Filter -->
         <div class="select-field">
           <label for="filter-validity" class="visually-hidden">Validity Status</label>
-          <select
-            id="filter-validity"
-            class="filter-select"
-            [value]="validityFilter()"
-            (change)="validityFilter.set($any($event.target).value)"
-          >
+          <select id="filter-validity" class="filter-select" [value]="validityFilter()"
+            (change)="validityFilter.set($any($event.target).value)">
             <option value="all">All Validity</option>
             <option value="valid">Active &amp; Valid</option>
             <option value="expiring">Expiring Soon (&le;3d)</option>
@@ -272,12 +203,8 @@
         <!-- Issue Date Preset Filter -->
         <div class="select-field">
           <label for="filter-date" class="visually-hidden">Date Range</label>
-          <select
-            id="filter-date"
-            class="filter-select"
-            [value]="dateRangePreset()"
-            (change)="dateRangePreset.set($any($event.target).value)"
-          >
+          <select id="filter-date" class="filter-select" [value]="dateRangePreset()"
+            (change)="dateRangePreset.set($any($event.target).value)">
             <option value="all">All Dates</option>
             <option value="7d">Last 7 Days</option>
             <option value="30d">Last 30 Days</option>
@@ -289,43 +216,23 @@
       <!-- Quick Action Utilities -->
       <div class="toolbar-actions">
         @if (activeFiltersCount() > 0) {
-          <button
-            type="button"
-            class="clear-filters-btn"
-            title="Reset all active filters"
-            (click)="clearAllFilters()"
-          >
-            <ar-icon name="close" [size]="12" />
-            <span>Clear filters ({{ activeFiltersCount() }})</span>
-          </button>
+        <button type="button" class="clear-filters-btn" title="Reset all active filters" (click)="clearAllFilters()">
+          <ar-icon name="close" [size]="12" />
+          <span>Clear filters ({{ activeFiltersCount() }})</span>
+        </button>
         }
 
-        <button
-          type="button"
-          class="tool-btn"
-          title="Export filtered records to Excel"
-          (click)="exportExcel()"
-        >
+        <button type="button" class="tool-btn" title="Export filtered records to Excel" (click)="exportExcel()">
           <ar-icon name="download" [size]="14" />
           <span>Excel</span>
         </button>
 
-        <button
-          type="button"
-          class="tool-btn"
-          title="Export filtered records to CSV"
-          (click)="exportCsv()"
-        >
+        <button type="button" class="tool-btn" title="Export filtered records to CSV" (click)="exportCsv()">
           <ar-icon name="download" [size]="14" />
           <span>CSV</span>
         </button>
 
-        <button
-          type="button"
-          class="tool-btn tool-btn--icon"
-          title="Refresh quotation list"
-          (click)="refreshData()"
-        >
+        <button type="button" class="tool-btn tool-btn--icon" title="Refresh quotation list" (click)="refreshData()">
           <ar-icon name="refresh" [size]="14" />
         </button>
       </div>
@@ -341,13 +248,13 @@
           Showing <strong>{{ filteredQuotes().length }}</strong> of {{ quotes().length }} quotations
         </span>
         @if (statusFilter() !== 'all') {
-          <span class="filter-tag">Status: {{ statusFilter() }}</span>
+        <span class="filter-tag">Status: {{ statusFilter() }}</span>
         }
         @if (followUpFilter() !== 'all') {
-          <span class="filter-tag">Follow-up: {{ followUpFilter() }}</span>
+        <span class="filter-tag">Follow-up: {{ followUpFilter() }}</span>
         }
         @if (validityFilter() !== 'all') {
-          <span class="filter-tag">Validity: {{ validityFilter() }}</span>
+        <span class="filter-tag">Validity: {{ validityFilter() }}</span>
         }
       </div>
 
@@ -360,33 +267,20 @@
 
     <!-- Syncfusion Grid Component with fixed bottom pagination and internal independent scroll -->
     <div class="grid-wrapper">
-      <ejs-grid
-        arGrid="quotations"
-        [arGridSearch]="false"
-        [arGridPhone]="false"
-        [arGridPageSize]="20"
+      <ejs-grid arGrid="quotations" [arGridSearch]="false" [arGridPageSize]="20"
         arGridEmpty="No quotations match your criteria. Adjust your search or click 'New quotation' to create one."
-        [arGridError]="quotesError() ? 'Couldn’t load your quotations.' : null"
-        (arGridRetry)="reloadQuotes()"
-        [dataSource]="filteredQuotes()"
-        aria-label="Quotations Directory"
-      >
+        [arGridError]="quotesError() ? 'Couldn’t load your quotations.' : null" (arGridRetry)="reloadQuotes()"
+        [dataSource]="filteredQuotes()" aria-label="Quotations Directory">
         <e-columns>
           <!-- 1. Quotation Reference -->
           <e-column field="reference" headerText="Quotation Ref" width="160">
             <ng-template #template let-q>
               <div class="cell-ref">
-                <a
-                  class="ref-link ar-mono"
-                  [routerLink]="['/quotations', q.id, 'edit']"
-                  title="Open quotation details"
-                >
+                <a class="ref-link ar-mono" [routerLink]="['/quotations', q.id, 'edit']" title="Open quotation details">
                   {{ q.reference }}
                 </a>
                 @if (q.revision > 0) {
-                  <span class="rev-pill" title="Revision {{ q.revision }}"
-                    >rev {{ q.revision }}</span
-                  >
+                <span class="rev-pill" title="Revision {{ q.revision }}">rev {{ q.revision }}</span>
                 }
               </div>
             </ng-template>
@@ -411,19 +305,14 @@
             <ng-template #template let-q>
               <div class="cell-enquiry">
                 @if (q.enquiryId) {
-                  <a
-                    class="enquiry-badge"
-                    [routerLink]="['/enquiries']"
-                    (mouseenter)="showEnquiryPreview(q.enquiryId, $event)"
-                    (mouseleave)="scheduleHideEnquiryPreview()"
-                    (focus)="showEnquiryPreview(q.enquiryId, $event)"
-                    (blur)="scheduleHideEnquiryPreview()"
-                  >
-                    <ar-icon name="enquiry" [size]="12" />
-                    <span>{{ enquiryRef(q) }}</span>
-                  </a>
+                <a class="enquiry-badge" [routerLink]="['/enquiries']"
+                  (mouseenter)="showEnquiryPreview(q.enquiryId, $event)" (mouseleave)="scheduleHideEnquiryPreview()"
+                  (focus)="showEnquiryPreview(q.enquiryId, $event)" (blur)="scheduleHideEnquiryPreview()">
+                  <ar-icon name="enquiry" [size]="12" />
+                  <span>{{ enquiryRef(q) }}</span>
+                </a>
                 } @else {
-                  <span class="manual-badge">Manual Quote</span>
+                <span class="manual-badge">Manual Quote</span>
                 }
               </div>
             </ng-template>
@@ -438,7 +327,7 @@
                   <span>{{ statusLabel(q.state) }}</span>
                 </span>
                 @if (sigChip(q); as sc) {
-                  <ar-chip [tone]="sc.tone" class="sig-chip">{{ sc.label }}</ar-chip>
+                <ar-chip [tone]="sc.tone" class="sig-chip">{{ sc.label }}</ar-chip>
                 }
               </div>
             </ng-template>
@@ -449,12 +338,12 @@
             <ng-template #template let-q>
               <div class="cell-gst" [attr.title]="gstTitle(q) || null">
                 @if (q.taxInPaise !== undefined) {
-                  <div class="tax-val num">{{ money(q.taxInPaise, q.currency) }}</div>
-                  @if ((q.taxBreakdown?.length ?? 0) > 1) {
-                    <div class="tax-rate-sub">{{ q.taxBreakdown?.length }} rates</div>
-                  }
+                <div class="tax-val num">{{ money(q.taxInPaise, q.currency) }}</div>
+                @if ((q.taxBreakdown?.length ?? 0) > 1) {
+                <div class="tax-rate-sub">{{ q.taxBreakdown?.length }} rates</div>
+                }
                 } @else {
-                  <span class="muted">—</span>
+                <span class="muted">—</span>
                 }
               </div>
             </ng-template>
@@ -475,7 +364,7 @@
               <div class="cell-date">
                 <div class="date-main">{{ when(q.issuedAt) }}</div>
                 @if (q.issuedAt && q.daysSinceIssue > 0) {
-                  <div class="date-sub">{{ q.daysSinceIssue }}d ago</div>
+                <div class="date-sub">{{ q.daysSinceIssue }}d ago</div>
                 }
               </div>
             </ng-template>
@@ -487,17 +376,17 @@
               @let val = validityInfo(q);
               <div class="cell-validity" [class.cell-validity--warn]="val.isWarning">
                 @if (val.status === 'expired') {
-                  <span class="val-badge val-badge--expired" title="Validity expired">
-                    <ar-icon name="alert" [size]="12" />
-                    <span>{{ val.label }}</span>
-                  </span>
+                <span class="val-badge val-badge--expired" title="Validity expired">
+                  <ar-icon name="alert" [size]="12" />
+                  <span>{{ val.label }}</span>
+                </span>
                 } @else if (val.status === 'expiring') {
-                  <span class="val-badge val-badge--expiring" title="Expiring soon">
-                    <ar-icon name="clock" [size]="12" />
-                    <span>{{ val.label }}</span>
-                  </span>
+                <span class="val-badge val-badge--expiring" title="Expiring soon">
+                  <ar-icon name="clock" [size]="12" />
+                  <span>{{ val.label }}</span>
+                </span>
                 } @else {
-                  <span class="val-text">{{ val.label }}</span>
+                <span class="val-text">{{ val.label }}</span>
                 }
               </div>
             </ng-template>
@@ -522,104 +411,59 @@
             <ng-template #template let-q>
               <div class="cell-actions">
                 <!-- View / Edit Link -->
-                <a
-                  ar-button
-                  variant="ghost"
-                  class="action-btn"
-                  [routerLink]="['/quotations', q.id, 'edit']"
-                  [title]="isRecord(q) || !canUpdate() ? 'View quotation' : 'Edit quotation'"
-                >
+                <a ar-button variant="ghost" class="action-btn" [routerLink]="['/quotations', q.id, 'edit']"
+                  [title]="isRecord(q) || !canUpdate() ? 'View quotation' : 'Edit quotation'">
                   <ar-icon [name]="isRecord(q) || !canUpdate() ? 'document' : 'edit'" [size]="13" />
                   <span>{{ isRecord(q) || !canUpdate() ? 'View' : 'Edit' }}</span>
                 </a>
 
                 <!-- Download PDF -->
-                <button
-                  ar-button
-                  type="button"
-                  variant="ghost"
-                  class="action-btn"
-                  title="Download quotation PDF"
-                  [disabled]="busy() === q.id"
-                  (click)="download(q)"
-                >
+                <button ar-button type="button" variant="ghost" class="action-btn" title="Download quotation PDF"
+                  [disabled]="busy() === q.id" (click)="download(q)">
                   <ar-icon name="download" [size]="13" />
                   <span>PDF</span>
                 </button>
 
                 <!-- Digital Signature -->
                 @if (signingAvailable && (canSign(q) || sigChip(q))) {
-                  <button
-                    ar-button
-                    type="button"
-                    variant="ghost"
-                    class="action-btn action-btn--sign"
-                    title="Digital signature status &amp; request"
-                    [disabled]="busy() === q.id"
-                    (click)="signingFor.set(q)"
-                  >
-                    <ar-icon name="shield" [size]="13" />
-                    <span>Sign</span>
-                  </button>
+                <button ar-button type="button" variant="ghost" class="action-btn action-btn--sign"
+                  title="Digital signature status &amp; request" [disabled]="busy() === q.id"
+                  (click)="signingFor.set(q)">
+                  <ar-icon name="shield" [size]="13" />
+                  <span>Sign</span>
+                </button>
                 }
 
                 <!-- Accept (Won) -->
                 @if (canUpdate() && (q.state === 'issued' || q.state === 'revised')) {
-                  <button
-                    ar-button
-                    type="button"
-                    variant="ghost"
-                    class="action-btn action-btn--won"
-                    title="Mark quotation as accepted / won"
-                    [disabled]="busy() === q.id"
-                    (click)="won(q)"
-                  >
-                    <ar-icon name="check" [size]="13" />
-                    <span>Accept</span>
-                  </button>
+                <button ar-button type="button" variant="ghost" class="action-btn action-btn--won"
+                  title="Mark quotation as accepted / won" [disabled]="busy() === q.id" (click)="won(q)">
+                  <ar-icon name="check" [size]="13" />
+                  <span>Accept</span>
+                </button>
                 }
 
                 <!-- Reject (Lost) -->
                 @if (canUpdate() && (q.state === 'issued' || q.state === 'revised')) {
-                  <button
-                    ar-button
-                    type="button"
-                    variant="ghost"
-                    class="action-btn action-btn--lost"
-                    title="Mark quotation as rejected / lost"
-                    [disabled]="busy() === q.id"
-                    (click)="lost(q)"
-                  >
-                    <ar-icon name="close" [size]="13" />
-                    <span>Reject</span>
-                  </button>
+                <button ar-button type="button" variant="ghost" class="action-btn action-btn--lost"
+                  title="Mark quotation as rejected / lost" [disabled]="busy() === q.id" (click)="lost(q)">
+                  <ar-icon name="close" [size]="13" />
+                  <span>Reject</span>
+                </button>
                 }
 
                 <!-- Duplicate Quotation -->
-                <button
-                  ar-button
-                  type="button"
-                  variant="ghost"
-                  class="action-btn"
-                  title="Duplicate as new quotation"
-                  (click)="duplicateQuote(q)"
-                >
+                <button ar-button type="button" variant="ghost" class="action-btn" title="Duplicate as new quotation"
+                  (click)="duplicateQuote(q)">
                   <ar-icon name="copy" [size]="13" />
                 </button>
 
                 <!-- Delete -->
                 @if (canDelete()) {
-                  <button
-                    ar-button
-                    type="button"
-                    variant="ghost"
-                    class="action-btn action-btn--danger"
-                    title="Delete quotation"
-                    [disabled]="busy() === q.id"
-                    (click)="remove(q)"
-                  >
-                    <ar-icon name="trash" [size]="13" />
-                  </button>
+                <button ar-button type="button" variant="ghost" class="action-btn action-btn--danger"
+                  title="Delete quotation" [disabled]="busy() === q.id" (click)="remove(q)">
+                  <ar-icon name="trash" [size]="13" />
+                </button>
                 }
               </div>
             </ng-template>
@@ -628,375 +472,78 @@
       </ejs-grid>
     </div>
 
-    <!-- Responsive Card Grid View (activated when viewport/container width shrinks) -->
-    <div class="q-cards-view" aria-label="Quotations Card Grid">
-      @if (quotesError()) {
-        <div class="q-cards-state q-cards-state--error" role="alert">
-          <ar-icon name="alert" [size]="22" />
-          <p class="q-cards-state__title">Couldn’t load your quotations.</p>
-          <p class="q-cards-state__sub">
-            Check your connection, then try again. Nothing you saved has been lost.
-          </p>
-          <button type="button" class="q-cards-state__btn" (click)="reloadQuotes()">
-            Try again
-          </button>
-        </div>
-      } @else if (pagedCardQuotes().length === 0) {
-        <div class="q-cards-state">
-          <ar-icon name="document" [size]="24" />
-          <p class="q-cards-state__title">No quotations match your criteria.</p>
-          <p class="q-cards-state__sub">
-            Adjust your search or filters, or create a new quotation.
-          </p>
-          @if (activeFiltersCount() > 0) {
-            <button type="button" class="q-cards-state__btn" (click)="clearAllFilters()">
-              Clear filters
-            </button>
-          }
-        </div>
-      } @else {
-        <div class="q-cards-grid">
-          @for (q of pagedCardQuotes(); track q.id) {
-            @let val = validityInfo(q);
-            @let fu = followUpInfo(q);
-            <article class="q-card" [class]="'q-card q-card--' + q.state">
-              <div class="q-card__head">
-                <div class="q-card__id-group">
-                  <div class="q-card__ref-line">
-                    <a
-                      class="ref-link ar-mono"
-                      [routerLink]="['/quotations', q.id, 'edit']"
-                      title="Open quotation details"
-                    >
-                      {{ q.reference }}
-                    </a>
-                    @if (q.revision > 0) {
-                      <span class="rev-pill" title="Revision {{ q.revision }}"
-                        >rev {{ q.revision }}</span
-                      >
-                    }
-                  </div>
-                  @if (q.enquiryId) {
-                    <a
-                      class="q-card__enq-chip"
-                      [routerLink]="['/enquiries']"
-                      (mouseenter)="showEnquiryPreview(q.enquiryId, $event)"
-                      (mouseleave)="scheduleHideEnquiryPreview()"
-                      (focus)="showEnquiryPreview(q.enquiryId, $event)"
-                      (blur)="scheduleHideEnquiryPreview()"
-                    >
-                      <ar-icon name="enquiry" [size]="11" />
-                      <span class="ar-mono">{{ enquiryRef(q) }}</span>
-                    </a>
-                  } @else {
-                    <span class="manual-badge">Manual Quote</span>
-                  }
-                </div>
-
-                <div class="q-card__status-stack">
-                  <span [class]="statusBadgeClass(q.state)">
-                    <span class="status-dot"></span>
-                    <span>{{ statusLabel(q.state) }}</span>
-                  </span>
-                  @if (sigChip(q); as sc) {
-                    <ar-chip [tone]="sc.tone" class="sig-chip">{{ sc.label }}</ar-chip>
-                  }
-                </div>
-              </div>
-
-              <div class="q-card__customer-band">
-                <div class="q-card__avatar" aria-hidden="true">{{ customerInitials(q) }}</div>
-                <div class="q-card__customer-meta">
-                  <div class="customer-name" [title]="customerName(q)">
-                    {{ customerName(q) }}
-                  </div>
-                  <div class="company-name" [title]="companyName(q) || 'Direct Customer'">
-                    {{ companyName(q) || 'Direct Customer' }}
-                  </div>
-                </div>
-              </div>
-
-              <div class="q-card__finance">
-                <div class="q-card__fin-item">
-                  <span class="q-card__fin-label">Total Amount</span>
-                  <strong class="q-card__fin-total num">{{
-                    money(q.totalInPaise, q.currency)
-                  }}</strong>
-                </div>
-                <div
-                  class="q-card__fin-item q-card__fin-item--gst"
-                  [attr.title]="gstTitle(q) || null"
-                >
-                  <span class="q-card__fin-label">GST</span>
-                  <span class="q-card__fin-gst num">
-                    @if (q.taxInPaise !== undefined) {
-                      {{ money(q.taxInPaise, q.currency) }}
-                    } @else {
-                      <span class="muted">—</span>
-                    }
-                  </span>
-                </div>
-              </div>
-
-              <div class="q-card__dates">
-                <div class="q-card__date-cell">
-                  <span class="q-card__date-label">Issued</span>
-                  <span class="q-card__date-val" [class.q-card__muted]="!q.issuedAt">
-                    {{ q.issuedAt ? when(q.issuedAt) : 'Not issued' }}
-                  </span>
-                </div>
-                <div class="q-card__date-cell">
-                  <span class="q-card__date-label">Valid until</span>
-                  <span class="q-card__date-val" [class.q-card__muted]="val.status === 'none'">
-                    @if (val.status === 'expired') {
-                      <span class="val-badge val-badge--expired" title="Validity expired">
-                        <ar-icon name="alert" [size]="11" />
-                        <span>{{ val.label }}</span>
-                      </span>
-                    } @else if (val.status === 'expiring') {
-                      <span class="val-badge val-badge--expiring" title="Expiring soon">
-                        <ar-icon name="clock" [size]="11" />
-                        <span>{{ val.label }}</span>
-                      </span>
-                    } @else {
-                      <span>{{ val.status === 'none' ? 'Not set' : val.label }}</span>
-                    }
-                  </span>
-                </div>
-              </div>
-
-              <div class="q-card__footer">
-                <span class="fu-badge" [class]="fu.badgeClass" [title]="fu.sub">
-                  <ar-icon [name]="fu.icon" [size]="11" />
-                  <span>{{ fu.label }}</span>
-                </span>
-
-                <div class="q-card__actions">
-                  <a
-                    ar-button
-                    variant="ghost"
-                    class="action-btn"
-                    [routerLink]="['/quotations', q.id, 'edit']"
-                    [title]="isRecord(q) || !canUpdate() ? 'View quotation' : 'Edit quotation'"
-                  >
-                    <ar-icon
-                      [name]="isRecord(q) || !canUpdate() ? 'document' : 'edit'"
-                      [size]="13"
-                    />
-                    <span>{{ isRecord(q) || !canUpdate() ? 'View' : 'Edit' }}</span>
-                  </a>
-
-                  <button
-                    ar-button
-                    type="button"
-                    variant="ghost"
-                    class="action-btn"
-                    title="Download quotation PDF"
-                    [disabled]="busy() === q.id"
-                    (click)="download(q)"
-                  >
-                    <ar-icon name="download" [size]="13" />
-                    <span>PDF</span>
-                  </button>
-
-                  @if (signingAvailable && (canSign(q) || sigChip(q))) {
-                    <button
-                      ar-button
-                      type="button"
-                      variant="ghost"
-                      class="action-btn action-btn--sign"
-                      title="Digital signature status &amp; request"
-                      [disabled]="busy() === q.id"
-                      (click)="signingFor.set(q)"
-                    >
-                      <ar-icon name="shield" [size]="13" />
-                      <span>Sign</span>
-                    </button>
-                  }
-
-                  @if (canUpdate() && (q.state === 'issued' || q.state === 'revised')) {
-                    <button
-                      ar-button
-                      type="button"
-                      variant="ghost"
-                      class="action-btn action-btn--won"
-                      title="Mark quotation as accepted / won"
-                      [disabled]="busy() === q.id"
-                      (click)="won(q)"
-                    >
-                      <ar-icon name="check" [size]="13" />
-                      <span>Accept</span>
-                    </button>
-
-                    <button
-                      ar-button
-                      type="button"
-                      variant="ghost"
-                      class="action-btn action-btn--lost"
-                      title="Mark quotation as rejected / lost"
-                      [disabled]="busy() === q.id"
-                      (click)="lost(q)"
-                    >
-                      <ar-icon name="close" [size]="13" />
-                      <span>Reject</span>
-                    </button>
-                  }
-
-                  <button
-                    ar-button
-                    type="button"
-                    variant="ghost"
-                    class="action-btn"
-                    title="Duplicate as new quotation"
-                    (click)="duplicateQuote(q)"
-                  >
-                    <ar-icon name="copy" [size]="13" />
-                  </button>
-
-                  @if (canDelete()) {
-                    <button
-                      ar-button
-                      type="button"
-                      variant="ghost"
-                      class="action-btn action-btn--danger"
-                      title="Delete quotation"
-                      [disabled]="busy() === q.id"
-                      (click)="remove(q)"
-                    >
-                      <ar-icon name="trash" [size]="13" />
-                    </button>
-                  }
-                </div>
-              </div>
-            </article>
-          }
-        </div>
-
-        @if (totalCardPages() > 1 || filteredQuotes().length > 10) {
-          <div class="q-cards-pager" aria-label="Quotations card pagination">
-            <div class="q-cards-pager__info">
-              <span>{{ cardRangeLabel() }}</span>
-              <label class="q-cards-pager__size">
-                <span class="visually-hidden">Items per page</span>
-                <select
-                  class="q-cards-pager__select"
-                  [value]="cardsPageSize()"
-                  (change)="setCardPageSize($any($event.target).value)"
-                >
-                  <option value="10">10 / page</option>
-                  <option value="20">20 / page</option>
-                  <option value="50">50 / page</option>
-                  <option value="100">100 / page</option>
-                </select>
-              </label>
-            </div>
-
-            @if (totalCardPages() > 1) {
-              <div class="q-cards-pager__nav">
-                <button
-                  type="button"
-                  class="q-cards-pager__btn"
-                  [disabled]="safeCardPage() <= 1"
-                  (click)="setCardPage(safeCardPage() - 1)"
-                >
-                  Prev
-                </button>
-                <span class="q-cards-pager__page">
-                  Page {{ safeCardPage() }} of {{ totalCardPages() }}
-                </span>
-                <button
-                  type="button"
-                  class="q-cards-pager__btn"
-                  [disabled]="safeCardPage() >= totalCardPages()"
-                  (click)="setCardPage(safeCardPage() + 1)"
-                >
-                  Next
-                </button>
-              </div>
-            }
-          </div>
-        }
-      }
-    </div>
   </section>
 
   <!-- Enquiry Detail Hover Popover (desktop table & responsive cards) -->
   @if (hoveredEnquiryView(); as enq) {
-    <div
-      class="enq-hover-card"
-      [class.enq-hover-card--above]="enq.placeAbove"
-      [style.top.px]="enq.top"
-      [style.left.px]="enq.left"
-      role="dialog"
-      aria-label="Enquiry details preview"
-      (mouseenter)="keepEnquiryPreview()"
-      (mouseleave)="scheduleHideEnquiryPreview()"
-    >
-      <div class="enq-hover-card__top">
-        <span class="enq-hover-card__ref ar-mono">{{ enq.reference }}</span>
-        <div class="enq-hover-card__badges">
-          @if (enq.scoreLabel) {
-            <span class="enq-hover-card__score" [attr.data-band]="enq.band">
-              {{ enq.scoreLabel }}
-            </span>
-          }
-          @if (enq.stageLabel) {
-            <span class="enq-hover-card__stage">{{ enq.stageLabel }}</span>
-          }
-        </div>
+  <div class="enq-hover-card" [class.enq-hover-card--above]="enq.placeAbove" [style.top.px]="enq.top"
+    [style.left.px]="enq.left" role="dialog" aria-label="Enquiry details preview" (mouseenter)="keepEnquiryPreview()"
+    (mouseleave)="scheduleHideEnquiryPreview()">
+    <div class="enq-hover-card__top">
+      <span class="enq-hover-card__ref ar-mono">{{ enq.reference }}</span>
+      <div class="enq-hover-card__badges">
+        @if (enq.scoreLabel) {
+        <span class="enq-hover-card__score" [attr.data-band]="enq.band">
+          {{ enq.scoreLabel }}
+        </span>
+        }
+        @if (enq.stageLabel) {
+        <span class="enq-hover-card__stage">{{ enq.stageLabel }}</span>
+        }
+      </div>
+    </div>
+
+    @if (enq.loading) {
+    <div class="enq-hover-card__loading">Loading enquiry details…</div>
+    } @else if (enq.failed) {
+    <div class="enq-hover-card__loading">Could not load full details for this enquiry.</div>
+    } @else {
+    <div class="enq-hover-card__title">
+      {{ enq.title || 'Linked Enquiry' }}
+    </div>
+
+    @if (enq.requirement) {
+    <p class="enq-hover-card__req">{{ enq.requirement }}</p>
+    }
+
+    <div class="enq-hover-card__grid">
+      <div class="enq-hover-card__cell">
+        <span class="enq-hover-card__k">Customer</span>
+        <span class="enq-hover-card__v">{{ enq.contact || '—' }}</span>
+        @if (enq.company) {
+        <span class="enq-hover-card__sub">{{ enq.company }}</span>
+        }
       </div>
 
-      @if (enq.loading) {
-        <div class="enq-hover-card__loading">Loading enquiry details…</div>
-      } @else if (enq.failed) {
-        <div class="enq-hover-card__loading">Could not load full details for this enquiry.</div>
-      } @else {
-        <div class="enq-hover-card__title">
-          {{ enq.title || 'Linked Enquiry' }}
-        </div>
+      <div class="enq-hover-card__cell">
+        <span class="enq-hover-card__k">Deal Value</span>
+        <span class="enq-hover-card__v num">
+          {{ enq.valueInPaise !== undefined ? money(enq.valueInPaise) : '—' }}
+        </span>
+      </div>
 
-        @if (enq.requirement) {
-          <p class="enq-hover-card__req">{{ enq.requirement }}</p>
-        }
+      <div class="enq-hover-card__cell">
+        <span class="enq-hover-card__k">Owner</span>
+        <span class="enq-hover-card__v">{{ enq.owner }}</span>
+      </div>
 
-        <div class="enq-hover-card__grid">
-          <div class="enq-hover-card__cell">
-            <span class="enq-hover-card__k">Customer</span>
-            <span class="enq-hover-card__v">{{ enq.contact || '—' }}</span>
-            @if (enq.company) {
-              <span class="enq-hover-card__sub">{{ enq.company }}</span>
-            }
-          </div>
+      <div class="enq-hover-card__cell">
+        <span class="enq-hover-card__k">Stage Age</span>
+        <span class="enq-hover-card__v"> {{ enq.daysInStage }}d in stage </span>
+      </div>
+    </div>
 
-          <div class="enq-hover-card__cell">
-            <span class="enq-hover-card__k">Deal Value</span>
-            <span class="enq-hover-card__v num">
-              {{ enq.valueInPaise !== undefined ? money(enq.valueInPaise) : '—' }}
-            </span>
-          </div>
-
-          <div class="enq-hover-card__cell">
-            <span class="enq-hover-card__k">Owner</span>
-            <span class="enq-hover-card__v">{{ enq.owner }}</span>
-          </div>
-
-          <div class="enq-hover-card__cell">
-            <span class="enq-hover-card__k">Stage Age</span>
-            <span class="enq-hover-card__v"> {{ enq.daysInStage }}d in stage </span>
-          </div>
-        </div>
-
-        @if (enq.pipelineName || enq.expectedCloseDate) {
-          <div class="enq-hover-card__foot">
-            @if (enq.pipelineName) {
-              <span>{{ enq.pipelineName }} pipeline</span>
-            }
-            @if (enq.expectedCloseDate) {
-              <span>Close: {{ when(enq.expectedCloseDate) }}</span>
-            }
-          </div>
-        }
+    @if (enq.pipelineName || enq.expectedCloseDate) {
+    <div class="enq-hover-card__foot">
+      @if (enq.pipelineName) {
+      <span>{{ enq.pipelineName }} pipeline</span>
+      }
+      @if (enq.expectedCloseDate) {
+      <span>Close: {{ when(enq.expectedCloseDate) }}</span>
       }
     </div>
+    }
+    }
+  </div>
   }
 </div>

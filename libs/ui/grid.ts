@@ -206,9 +206,11 @@ export class ArGrid implements OnInit, DoCheck {
 
     const applyWidth = (width: number, refresh: boolean) => {
       const grid = this.grid;
-      const phone = allowCards && width <= PHONE_WIDTH;
-      const narrowScreen = window.innerWidth < CARD_VIEWPORT;
-      const compact = allowCards && !phone && narrowScreen && hasManyColumns();
+      // Cards depend on the window, not the grid: on a small or zoomed laptop the sidebar and padding
+      // can leave the grid very narrow, and it should still stay a table.
+      const screen = window.innerWidth;
+      const phone = allowCards && screen <= PHONE_WIDTH;
+      const compact = allowCards && !phone && screen <= COMPACT_WIDTH && hasManyColumns();
       const cardMode = phone || compact;
       const medium = !cardMode && width <= MEDIUM_WIDTH && this.arGridTools();
 
@@ -467,12 +469,12 @@ export class ArGrid implements OnInit, DoCheck {
 
 /** The width below which grids keep table rows while scrolling the full page (small laptops). */
 export const MEDIUM_WIDTH = 1100;
-/** Screens narrower than this (phones, tablets) show rows as cards; from here up a grid is a full table. */
-export const CARD_VIEWPORT = 1024;
+/** The screen width below which grids show 2-column cards. */
+export const COMPACT_WIDTH = 900;
 /** The width below which grids show stacked 1-column cards. */
-export const PHONE_WIDTH = 640;
+export const PHONE_WIDTH = 500;
 /** The width below which grids show stacked rows; matches the phone breakpoint used across the app. */
-export const PHONE_QUERY = '(max-width: 640px)';
+export const PHONE_QUERY = '(max-width: 450px)';
 
 const escapeHtml = (s: string) =>
   s.replace(

@@ -367,29 +367,6 @@ export class ArQuotations {
     this.filteredQuotes().reduce((sum, q) => sum + this.inBase(q), 0),
   );
 
-  // ---- Responsive Card Grid Pagination ---------------------------------
-  protected readonly cardsPage = signal(1);
-  protected readonly cardsPageSize = signal(20);
-  protected readonly totalCardPages = computed(() =>
-    Math.max(1, Math.ceil(this.filteredQuotes().length / this.cardsPageSize())),
-  );
-  protected readonly safeCardPage = computed(() =>
-    Math.min(Math.max(1, this.cardsPage()), this.totalCardPages()),
-  );
-  protected readonly pagedCardQuotes = computed(() => {
-    const size = this.cardsPageSize();
-    const start = (this.safeCardPage() - 1) * size;
-    return this.filteredQuotes().slice(start, start + size);
-  });
-  protected readonly cardRangeLabel = computed(() => {
-    const total = this.filteredQuotes().length;
-    if (total === 0) return '0 items';
-    const size = this.cardsPageSize();
-    const start = (this.safeCardPage() - 1) * size + 1;
-    const end = Math.min(total, start + size - 1);
-    return `${start}–${end} of ${total}`;
-  });
-
   constructor() {
     effect(() => {
       const ids = this.quotes().map((q) => q.id);
@@ -613,7 +590,7 @@ export class ArQuotations {
     const parts = q.taxBreakdown ?? [];
     return parts.length > 1
       ? 'GST ' +
-          parts.map((t) => `${t.ratePercent}% ${formatMoney(t.taxInPaise, q.currency)}`).join(' · ')
+      parts.map((t) => `${t.ratePercent}% ${formatMoney(t.taxInPaise, q.currency)}`).join(' · ')
       : '';
   }
 
@@ -633,10 +610,10 @@ export class ArQuotations {
   protected when(iso?: string): string {
     return iso
       ? new Date(iso).toLocaleDateString('en-IN', {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-        })
+        day: '2-digit',
+        month: 'short',
+        year: 'numeric',
+      })
       : '—';
   }
 
@@ -734,12 +711,10 @@ export class ArQuotations {
   // ---- Filter and Preset Handlers --------------------------------------
   protected setStatusFilter(status: string): void {
     this.statusFilter.set(this.statusFilter() === status ? 'all' : status);
-    this.cardsPage.set(1);
   }
 
   protected setFollowUpFilter(filter: string): void {
     this.followUpFilter.set(this.followUpFilter() === filter ? 'all' : filter);
-    this.cardsPage.set(1);
   }
 
   protected clearAllFilters(): void {
@@ -748,18 +723,6 @@ export class ArQuotations {
     this.followUpFilter.set('all');
     this.validityFilter.set('all');
     this.dateRangePreset.set('all');
-    this.cardsPage.set(1);
-  }
-
-  protected setCardPage(page: number): void {
-    const max = this.totalCardPages();
-    this.cardsPage.set(Math.max(1, Math.min(page, max)));
-  }
-
-  protected setCardPageSize(rawSize: string | number): void {
-    const size = Number(rawSize) || 20;
-    this.cardsPageSize.set(size);
-    this.cardsPage.set(1);
   }
 
   protected refreshData(): void {
