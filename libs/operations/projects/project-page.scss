@@ -225,8 +225,8 @@
   color: #fff;
 }
 .pp__stages li.now .pp__stage-dot {
-  background: #fff;
-  border-color: #fff;
+  background: var(--ar-white);
+  border-color: var(--ar-white);
   color: var(--ar-blue-700);
 }
 .pp__stages li.now small {
