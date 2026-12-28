@@ -228,7 +228,7 @@ interface WalletView {
       height: 32px;
       padding: 0 14px;
       border: 1px solid var(--ar-line-300);
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-white);
       font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);

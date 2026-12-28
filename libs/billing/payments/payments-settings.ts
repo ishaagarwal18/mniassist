@@ -527,7 +527,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     }
     .pm__hook-row code {
       padding: 3px 6px;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
       background: var(--ar-bg-100);
       font-size: var(--ar-fs-xs);
       overflow-wrap: anywhere;

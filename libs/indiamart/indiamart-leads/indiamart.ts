@@ -587,7 +587,7 @@ type Tab = 'leads' | 'settings' | 'runs';
       padding: 10px 12px;
       cursor: pointer;
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-surface, #fff);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);

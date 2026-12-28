@@ -219,7 +219,7 @@ import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '@autore
       padding: 18px 24px 32px;
     }
     .na__form {
-      max-width: 880px;
+      max-width: var(--ar-page-form);
       display: flex;
       flex-direction: column;
       gap: 14px;

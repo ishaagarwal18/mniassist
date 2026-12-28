@@ -101,7 +101,7 @@ export { AR_DIALOG_INLINE } from './dialog-inline';
       gap: 8px;
     }
     .dlg-page {
-      max-width: 880px;
+      max-width: var(--ar-page-form);
       display: flex;
       flex-direction: column;
       gap: 16px;

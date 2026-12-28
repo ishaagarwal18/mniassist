@@ -56,7 +56,7 @@
 .tc__badge {
   display: inline-flex;
   padding: 1px 7px;
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   background: var(--ar-sand-300, #d4d4d8);
   font: 600 var(--ar-fs-xs) var(--ar-font-mono);
   color: var(--ar-ink-700);
@@ -300,7 +300,7 @@
   margin: 4px 0 0;
   padding: 6px 8px;
   background: var(--ar-sand-100, #fafafa);
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-600);
 }
@@ -311,7 +311,7 @@
   gap: 6px;
   padding: 6px 8px;
   background: #fef2f2;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   color: #dc2626;
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
@@ -430,7 +430,7 @@
   gap: 8px;
   padding: 10px 12px;
   background: #f0fdf4;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   color: #166534;
   font: 400 var(--ar-fs-xs)/1.4 var(--ar-font-sans);
 }
@@ -448,7 +448,7 @@
   padding: 10px 12px;
   background: var(--ar-sand-50, #fcfcfc);
   border: 1px solid var(--ar-line-200);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
 }
 
 .tc-check-item__icon {
@@ -488,7 +488,7 @@
   inset: 0;
   background: rgba(0, 0, 0, 0.45);
   backdrop-filter: blur(2px);
-  z-index: 1000;
+  z-index: var(--ar-z-popover);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -637,7 +637,7 @@
   padding: 10px 12px;
   background: #f0fdfa;
   border: 1px solid #ccfbf1;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -653,7 +653,7 @@
   padding: 12px;
   background: var(--ar-sand-50, #fcfcfc);
   border: 1px solid var(--ar-line-200);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
 }
 @include bp.small {
   .audit-summary {
@@ -698,14 +698,14 @@
   gap: 8px;
   padding: 8px 10px;
   background: #f0fdf4;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: #14532d;
 }
 
 .audit-checklist__badge {
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   background: #dcfce7;
   font: 700 var(--ar-fs-xs) var(--ar-font-mono);
   color: #15803d;
@@ -744,7 +744,7 @@
   margin: 12px 0 0;
   padding: 12px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   display: flex;
   flex-direction: column;
   gap: 6px;

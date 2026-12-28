@@ -53,7 +53,13 @@ describe('resolveNavTrail breadcrumb logic', () => {
   });
 
   it('resolves Orders & invoices for sales orders, invoices, re-orders and collections', () => {
-    for (const path of ['/sales/orders', '/sales/invoices', '/reorders', '/collections']) {
+    for (const path of [
+      '/sales/orders',
+      '/sales/backorders',
+      '/sales/invoices',
+      '/reorders',
+      '/collections',
+    ]) {
       expect(resolveNavTrail(path, '').groupHeading).toBe('Orders & invoices');
     }
   });
@@ -62,7 +68,7 @@ describe('resolveNavTrail breadcrumb logic', () => {
     for (const path of ['/purchasing', '/purchasing/grn', '/purchasing/requisitions']) {
       expect(resolveNavTrail(path, '').groupHeading).toBe('Purchasing');
     }
-    for (const path of ['/stock', '/stock/planning', '/stock/counts', '/sales/backorders']) {
+    for (const path of ['/stock', '/stock/planning', '/stock/counts', '/stock/parts']) {
       expect(resolveNavTrail(path, '').groupHeading).toBe('Stock');
     }
   });

@@ -714,7 +714,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       flex: none;
       width: 52px;
       height: 52px;
-      border-radius: 12px;
+      border-radius: var(--ar-radius-modal);
       display: grid;
       place-items: center;
       background: var(--ar-blue-100);
@@ -955,7 +955,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     .v3-tab__count {
       min-width: 20px;
       padding: 1px 6px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-bg-100);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
@@ -1079,7 +1079,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     .v3-skeleton__bar {
       height: 12px;
       width: 60%;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       background: linear-gradient(90deg, var(--ar-bg-100), var(--ar-bg-50), var(--ar-bg-100));
       background-size: 200% 100%;
       animation: v3-shimmer 1.2s linear infinite;

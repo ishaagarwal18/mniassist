@@ -165,7 +165,7 @@ export class CatalogueSearch {
     /* Fixed to the page under the box, so a table cell or a scrolling card cannot cut it off. */
     .ci__menu {
       position: fixed;
-      z-index: 1400;
+      z-index: var(--ar-z-top);
       width: max-content;
       max-width: min(520px, 90vw);
       padding: 4px;

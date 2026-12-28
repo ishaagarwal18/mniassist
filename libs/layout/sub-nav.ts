@@ -153,7 +153,7 @@ import { PageContextService } from './page-context.service';
       gap: 2px;
       padding: 3px;
       max-width: 100%;
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       background: var(--ar-bg-100);
       box-shadow: inset 0 0 0 1px var(--ar-line-200);
     }
@@ -162,7 +162,7 @@ import { PageContextService } from './page-context.service';
       display: inline-flex;
       align-items: center;
       padding: 3px 8px 3px 4px;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       color: var(--ar-ink-500);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       white-space: nowrap;
@@ -184,14 +184,14 @@ import { PageContextService } from './page-context.service';
     .sn__link:focus-visible {
       outline: 2px solid var(--ar-blue-500);
       outline-offset: 2px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
     }
     .sn__icon {
       display: grid;
       place-items: center;
       width: 22px;
       height: 22px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       color: var(--ar-ink-400);
       transition:
         background 0.15s,
@@ -233,7 +233,7 @@ import { PageContextService } from './page-context.service';
       margin-left: 2px;
       padding: 2px;
       border: 0;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
       background: transparent;
       color: var(--ar-ink-400);
       cursor: pointer;
@@ -297,7 +297,7 @@ import { PageContextService } from './page-context.service';
         height: 36px;
         padding: 0 10px 0 6px;
         border: 1px solid var(--ar-line-200);
-        border-radius: 12px;
+        border-radius: var(--ar-radius-modal);
         background: var(--ar-white);
         box-shadow: 0 1px 2px rgb(15 23 42 / 0.06);
         color: var(--ar-ink-900);
@@ -385,7 +385,7 @@ import { PageContextService } from './page-context.service';
         color: var(--ar-white);
         width: 26px;
         height: 26px;
-        border-radius: 7px;
+        border-radius: var(--ar-radius-control);
       }
       .sn__icon--ai {
         background: var(--ar-ai-500);

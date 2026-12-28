@@ -28,7 +28,7 @@
   height: 34px;
   padding: 0 12px;
   font: 500 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
-  border-radius: 7px;
+  border-radius: var(--ar-radius-control);
   transition: all 0.15s ease;
 
   &--primary {
@@ -123,7 +123,7 @@
   padding: 7px 11px;
   cursor: pointer;
   transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  box-shadow: var(--ar-shadow-card);
   display: flex;
   flex-direction: column;
   user-select: none;
@@ -236,7 +236,7 @@
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;
   padding: 8px 12px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  box-shadow: var(--ar-shadow-card);
   flex: 0 0 auto;
 }
 
@@ -270,7 +270,7 @@
   color: var(--ar-ink-900);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-300);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   transition: all 0.15s ease;
 
   &::placeholder {
@@ -296,7 +296,7 @@
   border: none;
   background: transparent;
   color: var(--ar-ink-400);
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   cursor: pointer;
 
   &:hover {
@@ -325,7 +325,7 @@
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
     no-repeat right 7px center;
   border: 1px solid var(--ar-line-300);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   cursor: pointer;
   appearance: none;
   transition: all 0.15s ease;
@@ -405,8 +405,8 @@
   min-height: 0;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
-  border-radius: 10px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  border-radius: var(--ar-radius-card);
+  box-shadow: var(--ar-shadow-card);
   display: flex;
   flex-direction: column;
   overflow: hidden;
@@ -453,7 +453,7 @@
   padding: 1px 6px;
   background: var(--ar-line-200);
   color: var(--ar-ink-700);
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   text-transform: capitalize;
 }

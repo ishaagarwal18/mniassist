@@ -41,7 +41,7 @@
 
 .ed__note {
   padding: 16px;
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   background: #f1f5f9;
 }
 
@@ -107,7 +107,7 @@
 .ed__cta {
   display: inline-block;
   padding: 10px 18px;
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: #2563eb;
   color: #fff;
   font-weight: 700;

@@ -187,6 +187,26 @@
   --ar-radius-inset: 8px;
   --ar-radius-card: 10px;
   --ar-radius-modal: 12px;
+  --ar-radius-pill: 999px;
+
+  /* Stacking layers above the page: dropdowns, then dialogs, then toasts, then anything that must cover them. */
+  --ar-z-popover: 1000;
+  --ar-z-modal: 1050;
+  --ar-z-toast: 1100;
+  --ar-z-top: 1400;
+  /* Content widths of a page: a form, a normal page, a wide board or table page. */
+  --ar-page-form: 880px;
+  --ar-page-default: 1160px;
+  --ar-page-wide: 1440px;
+
+  /* Spacing scale for new code (4px steps). Existing raw spacing is moved over when a file is touched. */
+  --ar-space-1: 4px;
+  --ar-space-2: 8px;
+  --ar-space-3: 12px;
+  --ar-space-4: 16px;
+  --ar-space-5: 20px;
+  --ar-space-6: 24px;
+  --ar-space-8: 32px;
 
   /* Density */
   --ar-control-h: 32px;

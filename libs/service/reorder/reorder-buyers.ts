@@ -67,7 +67,7 @@ interface CreditForm {
       background: #ffffff;
       border: 1px solid var(--ar-line-200);
       border-radius: 14px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      box-shadow: var(--ar-shadow-card);
       padding: 1.5rem;
       display: flex;
       flex-direction: column;
@@ -90,7 +90,7 @@ interface CreditForm {
     .bc-card__icon-box {
       width: 36px;
       height: 36px;
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -153,7 +153,7 @@ interface CreditForm {
     .bc-input {
       height: 40px;
       padding: 0 0.85rem;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       border: 1px solid var(--ar-line-300);
       background: #ffffff;
       color: #0f172a;
@@ -167,7 +167,7 @@ interface CreditForm {
     .bc-select:focus,
     .bc-input:focus {
       border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      box-shadow: var(--ar-focus-ring);
     }
 
     .bc-select:hover:not(:focus),
@@ -183,7 +183,7 @@ interface CreditForm {
       padding: 0.75rem 1rem;
       background: var(--ar-blue-100);
       border: 1px solid var(--ar-blue-200);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       font-size: 0.82rem;
       color: #1e40af;
       flex-wrap: wrap;
@@ -200,7 +200,7 @@ interface CreditForm {
       background: var(--ar-blue-100);
       color: #1d4ed8;
       padding: 2px 8px;
-      border-radius: 12px;
+      border-radius: var(--ar-radius-modal);
     }
 
     /* Buyers List */
@@ -218,7 +218,7 @@ interface CreditForm {
       padding: 1rem 1.25rem;
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       transition: all 0.15s ease;
     }
 
@@ -315,7 +315,7 @@ interface CreditForm {
       gap: 0.75rem;
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       padding: 0.85rem 1rem;
     }
 
@@ -369,7 +369,7 @@ interface CreditForm {
     .bc-toggle-box {
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       padding: 1.15rem 1.25rem;
       display: flex;
       flex-direction: column;
@@ -465,7 +465,7 @@ interface CreditForm {
       padding: 1rem 1.25rem;
       background: var(--ar-blue-100);
       border: 1px solid var(--ar-blue-200);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       font-size: 0.82rem;
       color: #1e40af;
       line-height: 1.5;
@@ -485,7 +485,7 @@ interface CreditForm {
       padding: 0.65rem 0.85rem;
       background: #fffbeb;
       border: 1px solid #fde68a;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       color: #92400e;
       font-size: 0.8125rem;
     }
@@ -497,7 +497,7 @@ interface CreditForm {
       padding: 0.75rem 1rem;
       background: #fef2f2;
       border: 1px solid #fecaca;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       color: #dc2626;
       font-size: 0.85rem;
     }
@@ -511,7 +511,7 @@ interface CreditForm {
       background: #ffffff;
       border: 1px solid var(--ar-line-200);
       border-radius: 14px;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      box-shadow: var(--ar-shadow-card);
       gap: 1rem;
       flex-wrap: wrap;
     }
@@ -531,7 +531,7 @@ interface CreditForm {
       gap: 0.35rem;
       background: #ecfdf5;
       padding: 4px 10px;
-      border-radius: 12px;
+      border-radius: var(--ar-radius-modal);
     }
 
     /* Empty States */

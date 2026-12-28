@@ -184,7 +184,7 @@ const SEARCH_DEBOUNCE_MS = 300;
     }
     .ca__caller {
       padding: 6px 8px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       background: var(--ar-bg-100);
     }
     .ca__who {
@@ -256,7 +256,7 @@ const SEARCH_DEBOUNCE_MS = 300;
     }
     .ca__answer {
       padding: 6px 8px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       border: 1px solid var(--ar-line-200);
     }
     .ca__source {

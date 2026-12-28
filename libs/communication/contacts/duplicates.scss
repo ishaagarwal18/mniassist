@@ -56,7 +56,7 @@
 .dup__count-badge {
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   padding: 2px 8px;
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: var(--ar-bg-100);
   color: var(--ar-ink-700);
   border: 1px solid var(--ar-line-300);
@@ -127,7 +127,7 @@
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   padding: 1px 8px;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   color: var(--ar-ink-700);
 }
 
@@ -147,7 +147,7 @@
   min-width: 0;
   padding: 12px 14px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
   display: flex;
   flex-direction: column;
@@ -217,7 +217,7 @@
 .who__tag {
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   background: var(--ar-bg-100);
   color: var(--ar-ink-700);
 }
@@ -269,7 +269,7 @@
   align-items: flex-start;
   padding: 10px 12px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
   cursor: pointer;
   transition: all 0.15s ease;
@@ -326,7 +326,7 @@
   flex: 1;
   padding: 6px 10px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   cursor: pointer;
   display: flex;
@@ -362,7 +362,7 @@
 
 .mg__consent {
   padding: 6px 10px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: var(--ar-bg-50);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);

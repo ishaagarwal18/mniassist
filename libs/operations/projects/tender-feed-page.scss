@@ -43,7 +43,7 @@
   gap: 16px 32px;
   padding: 14px 20px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   background: var(--ar-surface);
 }
 .tf__strip-main {
@@ -216,7 +216,7 @@
   gap: 8px;
   padding: 14px 16px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: var(--ar-surface);
   overflow-wrap: anywhere;
   transition:
@@ -241,7 +241,7 @@
 }
 .tf__close {
   padding: 2px 8px;
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: var(--ar-bg-100);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-600);
@@ -280,7 +280,7 @@
 }
 .tf__word {
   padding: 1px 7px;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   background: var(--ar-teal-50);
   color: var(--ar-teal-700);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
@@ -288,7 +288,7 @@
 .tf__problem {
   margin: 0;
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: var(--ar-red-100);
   color: var(--ar-red-600);
   font: 400 var(--ar-fs-xs)/1.45 var(--ar-font-sans);
@@ -305,7 +305,7 @@
   gap: 8px;
   padding: 40px 16px;
   border: 1px dashed var(--ar-line-200);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   text-align: center;
 }
 .tf__empty p {
@@ -334,7 +334,7 @@
   flex: none;
   width: 34px;
   height: 20px;
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: var(--ar-ink-300);
   transition: background 0.15s;
 }
@@ -373,7 +373,7 @@
   min-height: 38px;
   padding: 5px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-surface);
   cursor: text;
 }
@@ -386,7 +386,7 @@
   align-items: center;
   gap: 4px;
   padding: 2px 4px 2px 8px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: var(--ar-bg-100);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
@@ -399,7 +399,7 @@
   border: 0;
   background: transparent;
   padding: 0 4px;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   font: 400 var(--ar-fs-md)/1 var(--ar-font-sans);
   color: inherit;
   opacity: 0.6;
@@ -451,7 +451,7 @@
   min-width: 0;
   overflow-wrap: anywhere;
   padding: 6px 8px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-100);
   font: 400 var(--ar-fs-xs) var(--ar-font-mono, monospace);
@@ -480,7 +480,7 @@
 
 /* Skeleton */
 .tf__skel {
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: linear-gradient(90deg, var(--ar-bg-100), var(--ar-bg-50), var(--ar-bg-100));
   background-size: 200% 100%;
   animation: tf-shimmer 1.2s linear infinite;

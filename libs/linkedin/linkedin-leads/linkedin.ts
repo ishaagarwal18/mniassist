@@ -655,7 +655,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
       display: block;
       height: 10px;
       background: var(--ar-teal-600, #0f766e);
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
       min-width: 2px;
     }
     .li__bar b {

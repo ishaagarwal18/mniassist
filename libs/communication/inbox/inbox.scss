@@ -191,7 +191,7 @@
   gap: 5px;
   height: 22px;
   padding: 0 9px;
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .window--open {
@@ -240,7 +240,7 @@
   padding: 10px 14px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--ar-shadow-card);
   font: 400 var(--ar-fs-md)/1.55 var(--ar-font-sans);
   color: var(--ar-ink-900);
   background: var(--ar-white);
@@ -279,7 +279,7 @@
 .bubble__media {
   display: block;
   max-width: 280px;
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   overflow: hidden;
   border: 1px solid var(--ar-line-200);
 }
@@ -300,7 +300,7 @@
   display: block;
   width: 88px;
   height: 88px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   overflow: hidden;
   border: 1px solid var(--ar-line-200);
 }
@@ -316,7 +316,7 @@
   gap: 6px;
   padding: 8px 12px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: var(--ar-surface);
   color: var(--ar-ink-700);
   text-decoration: none;
@@ -431,10 +431,10 @@
   align-items: center;
   gap: 16px;
   padding: 16px 20px;
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   background: var(--ar-amber-100);
   border: 1px solid var(--ar-amber-200);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+  box-shadow: var(--ar-shadow-card);
 }
 
 .composer__locked-icon-box {
@@ -535,7 +535,7 @@
   color: var(--ar-ink-400);
   cursor: pointer;
   padding: 4px 6px;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   transition: all 0.15s ease;
 
   &:hover {
@@ -562,7 +562,7 @@
   padding: 20px 14px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   gap: 4px;
 }
 
@@ -610,7 +610,7 @@
   align-items: center;
   gap: 10px;
   padding: 9px 12px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   color: var(--ar-ink-700);
@@ -638,6 +638,6 @@
   gap: 8px;
   padding: 12px 14px;
   background: var(--ar-bg-50);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   border: 1px solid var(--ar-line-200);
 }

@@ -43,7 +43,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
   template: `
     <ar-topbar
       help="Every breakdown and service visit, from logging through engineer assignment to closure."
-      title="Field Service & Breakdown Tickets (Field ERP)"
+      title="Field service & breakdown tickets (Field ERP)"
     >
       <div actions class="topbar-actions">
         <a *ngIf="canCreate()" ar-button="primary" routerLink="/field-service/tickets/new"
@@ -433,13 +433,12 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       .kpi-card {
         background: var(--ar-surface, #ffffff);
         border: 1px solid var(--ar-border, #e2e8f0);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         padding: 1rem 1.25rem;
         display: flex;
         flex-direction: column;
         gap: 0.25rem;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-
+        box-shadow: var(--ar-shadow-card);
         &.bad {
           border-left: 4px solid #ef4444;
         }
@@ -483,7 +482,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
           width: 100%;
           padding: 0.5rem 0.85rem;
           border: 1px solid var(--ar-border, #cbd5e1);
-          border-radius: 6px;
+          border-radius: var(--ar-radius-chip);
           font-size: 0.875rem;
           background: var(--ar-surface, #ffffff);
         }
@@ -525,9 +524,9 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       .table-card {
         background: var(--ar-surface, #ffffff);
         border: 1px solid var(--ar-border, #e2e8f0);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         overflow: hidden;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        box-shadow: var(--ar-shadow-card);
       }
 
       .data-table {
@@ -641,12 +640,12 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       .detail-cockpit {
         background: var(--ar-surface, #ffffff);
         border: 1px solid var(--ar-border, #e2e8f0);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         padding: 1.5rem;
         display: flex;
         flex-direction: column;
         gap: 1.25rem;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        box-shadow: var(--ar-shadow-card);
       }
 
       .cockpit-header {
@@ -689,7 +688,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       .problem-box {
         background: var(--ar-bg-50);
         border: 1px solid var(--ar-line-200);
-        border-radius: 6px;
+        border-radius: var(--ar-radius-chip);
         padding: 1rem;
         display: flex;
         flex-direction: column;
@@ -789,8 +788,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
         background: #f0fdf4;
         border: 1px solid #bbf7d0;
         padding: 0.75rem 1rem;
-        border-radius: 6px;
-
+        border-radius: var(--ar-radius-chip);
         .signoff-item {
           display: flex;
           flex-direction: column;

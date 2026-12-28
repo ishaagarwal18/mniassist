@@ -53,10 +53,7 @@
       />
     </label>
 
-    <div
-      class="ar-field-row"
-      style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px"
-    >
+    <div class="ar-field-row ib__pair">
       <label class="ar-field">
         <span class="ar-field__label">Serial number</span>
         <input
@@ -77,10 +74,7 @@
       </label>
     </div>
 
-    <div
-      class="ar-field-row"
-      style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px"
-    >
+    <div class="ar-field-row ib__pair">
       <label class="ar-field">
         <span class="ar-field__label">Site name</span>
         <input
@@ -101,10 +95,7 @@
       </label>
     </div>
 
-    <div
-      class="ar-field-row"
-      style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px"
-    >
+    <div class="ar-field-row ib__pair">
       <label class="ar-field" for="ib-partNumber">
         <span class="ar-field__label">Part number</span>
         <input
@@ -125,10 +116,7 @@
       </label>
     </div>
 
-    <div
-      class="ar-field-row"
-      style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px"
-    >
+    <div class="ar-field-row ib__pair">
       <label class="ar-field" for="ib-siteCity">
         <span class="ar-field__label">Site city</span>
         <input
@@ -150,10 +138,7 @@
       </label>
     </div>
 
-    <div
-      class="ar-field-row"
-      style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px"
-    >
+    <div class="ar-field-row ib__pair">
       <label class="ar-field" for="ib-warrantyEndsOn">
         <span class="ar-field__label">Warranty ends on</span>
         <input
@@ -176,10 +161,7 @@
       </label>
     </div>
 
-    <div
-      class="ar-field-row"
-      style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px"
-    >
+    <div class="ar-field-row ib__pair">
       <label class="ar-field" for="ib-amcTermMonths">
         <span class="ar-field__label">AMC term (months)</span>
         <input
@@ -203,10 +185,7 @@
       </label>
     </div>
 
-    <div
-      class="ar-field-row"
-      style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 10px"
-    >
+    <div class="ar-field-row ib__pair">
       <label class="ar-field" for="ib-pmIntervalDays">
         <span class="ar-field__label">Maintenance every (days)</span>
         <input
@@ -232,10 +211,10 @@
     </div>
 
     @if (error(); as err) {
-      <p class="ib__err" role="alert" style="margin-top: 10px">{{ err }}</p>
+      <p class="ib__err ib__err--below" role="alert">{{ err }}</p>
     }
 
-    <div dialogActions style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px">
+    <div dialogActions class="ib__actions">
       <button ar-button type="button" variant="ghost" (click)="dialogOpen.set(false)">
         Cancel
       </button>

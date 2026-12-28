@@ -168,7 +168,7 @@
 .field select {
   padding: 8px 10px;
   border: 1px solid var(--ar-line-300);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   font: inherit;
   font-size: var(--ar-fs-sm);
   background: var(--ar-surface);
@@ -217,7 +217,7 @@
   gap: 12px;
   padding: 10px 12px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-surface-alt, rgba(0, 0, 0, 0.015));
 }
 
@@ -227,7 +227,7 @@
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: var(--ar-surface);
   border: 1px solid var(--ar-line-200);
   color: var(--ar-ink-500);
@@ -268,8 +268,7 @@
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-warn-600, #d9383a);
   padding: 4px 8px;
-  border-radius: 4px;
-
+  border-radius: var(--ar-radius-xs);
   &:hover {
     background: rgba(217, 56, 58, 0.08);
   }
@@ -311,7 +310,7 @@
   gap: 10px;
   padding: 8px 10px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: transparent;
   color: var(--ar-ink-700);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -341,7 +340,7 @@
   width: 26px;
   height: 26px;
   flex: none;
-  border-radius: 7px;
+  border-radius: var(--ar-radius-control);
   background: var(--ar-bg-100);
   color: var(--ar-ink-500);
 }
@@ -392,7 +391,7 @@
   height: 42px;
   padding: 0 40px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: var(--ar-white);
   font: 400 var(--ar-fs-md) var(--ar-font-sans);
   color: var(--ar-ink-900);
@@ -411,7 +410,7 @@
   width: 28px;
   height: 28px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: transparent;
   color: var(--ar-ink-500);
   cursor: pointer;
@@ -473,7 +472,7 @@
   width: 36px;
   height: 36px;
   flex: none;
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: var(--ar-blue-100);
   color: var(--ar-blue-700);
 }

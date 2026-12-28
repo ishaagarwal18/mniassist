@@ -12,7 +12,7 @@ import { ArVoiceAgentDialog } from './voice-agent-dialog';
   template: `
     <ar-topbar
       help="Build an AI voice agent: what it says and knows, its voice, the actions it can take and what is noted after each call. Test it, then publish."
-      title="Voice Agent Studio"
+      title="Voice agent studio"
       subtitle="Configure AI persona, tools, prompt and behaviors"
     >
       <button ar-button type="button" variant="ghost" (click)="back()">Back to Voice Agents</button>
@@ -27,7 +27,7 @@ import { ArVoiceAgentDialog } from './voice-agent-dialog';
     `
       .page-container {
         padding: 1.25rem 1.5rem 2rem;
-        max-width: 1080px;
+        max-width: var(--ar-page-default);
       }
     `,
   ],

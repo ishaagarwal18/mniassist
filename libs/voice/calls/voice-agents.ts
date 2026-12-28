@@ -414,7 +414,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       padding: 10px 14px;
       background: #fef3f2;
       border: 1px solid #fecdca;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       color: #b42318;
       font-size: 0.875rem;
       margin-bottom: 16px;
@@ -507,7 +507,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       color: var(--ar-ink-500);
       background: var(--ar-bg-100);
       padding: 2px 6px;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
     }
 
     .agent-card__name {
@@ -550,7 +550,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       gap: 6px;
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       padding: 4px 8px;
       font-size: 0.82rem;
       color: var(--ar-ink-700);
@@ -599,7 +599,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       padding: 8px 12px;
       background: #fef6ee;
       border: 1px solid #f9dbaf;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       color: #b54708;
       font-size: 0.8rem;
     }
@@ -629,7 +629,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       font-size: 0.82rem;
       padding: 5px 8px;
       height: 32px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
     }
 
     .agent-card__confirm-delete {
@@ -640,7 +640,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       gap: 8px;
       background: #fef3f2;
       border: 1px solid #fecdca;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       padding: 8px 12px;
       color: #b42318;
       font-size: 0.85rem;
@@ -658,7 +658,7 @@ import { ArGrid } from '@autoreach/ui/grid';
     .ar-table-responsive {
       overflow-x: auto;
       border: 1px solid var(--ar-line-200);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       max-height: 240px;
     }
 

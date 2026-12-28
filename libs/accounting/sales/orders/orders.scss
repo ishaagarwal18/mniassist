@@ -65,7 +65,7 @@
   gap: 12px;
   padding: 10px 16px;
   border: 1px solid var(--ar-blue-200);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: var(--ar-blue-100);
   color: var(--ar-blue-700);
   font-size: var(--ar-fs-sm);
@@ -103,7 +103,7 @@
   gap: 12px;
   padding: 10px 16px;
   border: 1px solid var(--ar-red-200);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: var(--ar-red-100);
   color: var(--ar-red-600);
   font-size: var(--ar-fs-sm);
@@ -140,7 +140,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+  box-shadow: var(--ar-shadow-card);
   cursor: pointer;
   overflow: hidden;
   transition: all 0.15s ease;
@@ -187,7 +187,7 @@
     place-items: center;
     width: 24px;
     height: 24px;
-    border-radius: 6px;
+    border-radius: var(--ar-radius-chip);
     flex-shrink: 0;
 
     ar-icon {
@@ -285,9 +285,8 @@
   flex: 0 0 auto;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
-  border-radius: 10px;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-
+  border-radius: var(--ar-radius-card);
+  box-shadow: var(--ar-shadow-card);
   &__top {
     display: flex;
     align-items: center;
@@ -323,7 +322,7 @@
     padding: 0 32px 0 34px;
     background: var(--ar-white);
     border: 1px solid var(--ar-line-300);
-    border-radius: 7px;
+    border-radius: var(--ar-radius-control);
     font-size: var(--ar-fs-sm);
     color: var(--ar-ink-900);
     transition: all 0.15s ease;
@@ -339,7 +338,7 @@
     &:focus {
       outline: none;
       border-color: var(--ar-primary, var(--ar-info-500));
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+      box-shadow: var(--ar-focus-ring);
     }
   }
 
@@ -395,7 +394,7 @@
 
   &__count {
     padding: 1px 6px;
-    border-radius: 10px;
+    border-radius: var(--ar-radius-card);
     background: rgba(15, 23, 42, 0.06);
     font-size: var(--ar-fs-xs);
     font-weight: 600;
@@ -462,8 +461,8 @@
   flex-direction: column;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  border-radius: var(--ar-radius-modal);
+  box-shadow: var(--ar-shadow-card);
   overflow: hidden;
   position: relative;
 }

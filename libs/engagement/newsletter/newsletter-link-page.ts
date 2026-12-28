@@ -138,7 +138,7 @@ type Mode = 'confirm' | 'unsubscribe';
       align-items: center;
       height: 46px;
       padding: 0 22px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: #1769ff;
       color: #fff;
       font: 600 var(--ar-fs-md) var(--ar-font-sans);

@@ -352,7 +352,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
     .seg {
       display: inline-flex;
       border: 1px solid var(--ar-line-200);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       overflow: hidden;
     }
     .seg button {

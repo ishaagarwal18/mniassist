@@ -113,7 +113,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       display: flex;
       gap: 8px;
       padding: 6px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.16);
       transition:
@@ -142,7 +142,7 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       height: 44px;
       padding: 0 22px;
       border: 0;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: #fff;
       color: #070d1c;
       font: 600 var(--ar-fs-md) var(--ar-font-sans);

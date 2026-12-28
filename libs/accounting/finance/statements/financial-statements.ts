@@ -79,7 +79,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
   template: `
     <ar-topbar
       help="Trial balance, profit and loss, and balance sheet from your posted entries, ready to export or print."
-      title="Financial Statements (Statutory Ledger)"
+      title="Financial statements (statutory ledger)"
     >
       <div actions class="topbar-actions">
         <ar-period-picker [comparable]="false" />
@@ -355,7 +355,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
       .statements-tabs-card {
         background: var(--ar-surface, #ffffff);
         border: 1px solid var(--ar-border, #e2e8f0);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         padding: 0.5rem;
       }
 
@@ -367,7 +367,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
           padding: 0.6rem 1.25rem;
           font-size: 0.9rem;
           font-weight: 600;
-          border-radius: 6px;
+          border-radius: var(--ar-radius-chip);
           border: none;
           background: transparent;
           color: #64748b;
@@ -393,7 +393,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
         align-items: center;
         background: var(--ar-surface, #ffffff);
         border: 1px solid var(--ar-border, #e2e8f0);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         padding: 1.25rem 1.5rem;
 
         h3 {
@@ -441,9 +441,9 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
       .table-card {
         background: var(--ar-surface, #ffffff);
         border: 1px solid var(--ar-border, #e2e8f0);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         overflow: hidden;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        box-shadow: var(--ar-shadow-card);
       }
 
       .statement-table {
@@ -504,7 +504,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
       }
 
       .code-pill {
-        font-family: monospace;
+        font-family: var(--ar-font-mono);
         font-weight: 600;
         background: var(--ar-bg-100);
         padding: 1px 5px;
@@ -528,7 +528,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
       .bs-column {
         background: var(--ar-surface, #ffffff);
         border: 1px solid var(--ar-border, #e2e8f0);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         padding: 1.5rem;
         display: flex;
         flex-direction: column;
@@ -549,7 +549,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
         gap: 0.5rem;
         background: var(--ar-bg-50);
         border: 1px solid var(--ar-line-200);
-        border-radius: 6px;
+        border-radius: var(--ar-radius-chip);
         padding: 1rem;
 
         .bs-sec-title {
@@ -584,7 +584,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
         align-items: center;
         background: var(--ar-bg-100);
         padding: 1rem;
-        border-radius: 6px;
+        border-radius: var(--ar-radius-chip);
         font-size: 1.05rem;
       }
 
@@ -592,7 +592,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
         font-weight: 700;
       }
       .font-mono {
-        font-family: monospace;
+        font-family: var(--ar-font-mono);
       }
       .text-debit {
         color: #0284c7;

@@ -245,7 +245,7 @@
       </section>
     </div>
   } @else if (activeTab() === 'CRM sync') {
-    <section class="crm ar-scroll" style="flex: 1; overflow-y: auto" aria-label="CRM two-way sync">
+    <section class="crm ar-scroll int__scroll" aria-label="CRM two-way sync">
       <h2 class="crm__title">CRM two-way sync</h2>
       <p class="crm__lead">
         Enquiries and quotations are pushed to a connected Zoho CRM, HubSpot or Salesforce as deals
@@ -368,15 +368,15 @@
       }
     </section>
   } @else if (activeTab() === 'ERP (Tally / SAP)') {
-    <div class="ar-scroll" style="flex: 1; padding: 20px; overflow-y: auto">
+    <div class="ar-scroll int__pane">
       <ar-erp-sync-section />
     </div>
   } @else if (activeTab() === 'Helpdesk & store') {
-    <div class="ar-scroll" style="flex: 1; padding: 20px; overflow-y: auto">
+    <div class="ar-scroll int__pane">
       <ar-helpdesk-shop-section />
     </div>
   } @else if (activeTab() === 'API keys') {
-    <div class="ar-scroll" style="flex: 1; padding: 20px; overflow-y: auto">
+    <div class="ar-scroll int__pane">
       <ar-api-keys-card />
     </div>
   }

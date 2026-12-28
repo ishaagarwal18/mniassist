@@ -14,7 +14,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
   template: `
     <ar-topbar
       help="Name a new AI voice agent and pick its language, then open it in Voice Agent Studio to set it up."
-      title="Create AI Voice Agent"
+      title="Create AI voice agent"
       subtitle="Design an autonomous AI voice agent for inbound or outbound calls"
     >
       <button ar-button type="button" variant="ghost" (click)="cancel()">

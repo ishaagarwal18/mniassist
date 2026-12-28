@@ -17,7 +17,7 @@ import { errorMessage } from '@autoreach/core/util/error-message';
   template: `
     <ar-topbar
       help="Raise a service ticket by hand for a customer, with the machine, the problem and its priority."
-      title="New Support Ticket"
+      title="New support ticket"
       subtitle="Log customer incident, plant technical issue or automation service request"
     >
       <button ar-button type="button" variant="ghost" (click)="cancel()">Back to Helpdesk</button>

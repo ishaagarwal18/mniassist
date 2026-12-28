@@ -22,7 +22,7 @@
 .mt-card {
   background: var(--ar-white, #ffffff);
   border: 1px solid var(--ar-line-200, #e2e8f0);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
   padding: 20px 22px;
   display: flex;
@@ -52,7 +52,7 @@
   &__icon {
     width: 30px;
     height: 30px;
-    border-radius: 7px;
+    border-radius: var(--ar-radius-control);
     background: var(--ar-blue-50, #eff6ff);
     color: var(--ar-primary, #2563eb);
     display: flex;
@@ -88,7 +88,7 @@
     background: var(--ar-blue-50, #eff6ff);
     border: 1px solid var(--ar-blue-200, #bfdbfe);
     padding: 2px 8px;
-    border-radius: 12px;
+    border-radius: var(--ar-radius-modal);
   }
 }
 
@@ -109,7 +109,7 @@
 .mt-providers-box {
   background: var(--ar-bg-50, #f8fafc);
   border: 1px solid var(--ar-line-200, #e2e8f0);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
@@ -148,7 +148,7 @@
     border: 1px solid var(--ar-line-300, #cbd5e1);
     color: var(--ar-ink-800, #1e293b);
     padding: 5px 12px;
-    border-radius: 6px;
+    border-radius: var(--ar-radius-chip);
     cursor: pointer;
     transition: all 0.15s ease;
 
@@ -237,7 +237,7 @@
   max-height: 180px;
   overflow-y: auto;
   border: 1px solid var(--ar-line-200, #e2e8f0);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-white, #ffffff);
   display: flex;
   flex-direction: column;
@@ -320,7 +320,7 @@
 .mt-guest-remove-btn {
   width: 32px;
   height: 32px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   border: 1px solid var(--ar-line-200, #e2e8f0);
   background: var(--ar-white, #ffffff);
   color: var(--ar-ink-500, #64748b);
@@ -351,7 +351,7 @@
   color: var(--ar-primary, #2563eb);
   cursor: pointer;
   padding: 4px 6px;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   transition: all 0.15s ease;
 
   &:hover {
@@ -362,7 +362,7 @@
 /* Availability & Free Slots */
 .mt-warn {
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-amber-50, #fffbeb);
   border: 1px solid var(--ar-amber-200, #fef3c7);
   color: var(--ar-amber-800, #92400e);
@@ -429,7 +429,7 @@
 .mt-err {
   margin: 0;
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-red-100, #fee2e2);
   border: 1px solid var(--ar-red-200, #fca5a5);
   color: var(--ar-red-600, #dc2626);
@@ -449,7 +449,7 @@
   box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.03);
 
   &__inner {
-    max-width: 960px;
+    max-width: var(--ar-page-default);
     margin: 0 auto;
     display: flex;
     align-items: center;

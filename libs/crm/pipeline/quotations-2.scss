@@ -305,7 +305,7 @@
   align-items: center;
   gap: 5px;
   padding: 2px 7px;
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   letter-spacing: 0.02em;
   height: 20px;
@@ -432,7 +432,7 @@
   align-items: center;
   gap: 3px;
   padding: 1px 5px;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
 
   &--expiring {
@@ -460,7 +460,7 @@
   align-items: center;
   gap: 4px;
   padding: 1px 6px;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   width: fit-content;
 
@@ -517,7 +517,7 @@
   color: var(--ar-ink-500);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   cursor: pointer;
   text-decoration: none;
   transition: all 0.12s ease;

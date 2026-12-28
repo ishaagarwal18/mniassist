@@ -144,12 +144,12 @@ import { ArState } from '@autoreach/ui/state';
       gap: 12px;
       padding: 16px;
       border: 1px solid var(--ar-border, #ddd);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       margin-bottom: 16px;
     }
     fieldset {
       border: 1px solid var(--ar-border, #ddd);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       display: grid;
       gap: 8px;
       padding: 12px;

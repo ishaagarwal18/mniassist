@@ -555,14 +555,14 @@ interface ReceiveRow {
       margin-left: 4px;
       font-size: var(--ar-fs-xs);
       padding: 0 6px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-blue-100);
       color: var(--ar-amber-800, #92400e);
     }
     .tbl {
       overflow-x: auto;
       border: 1px solid var(--ar-line-200, #e5e7eb);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       background: var(--ar-surface, #fff);
     }
     table {

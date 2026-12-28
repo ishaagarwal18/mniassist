@@ -14,7 +14,7 @@
 }
 
 .acc-form-container {
-  max-width: 820px;
+  max-width: var(--ar-page-form);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -194,7 +194,7 @@
   gap: 10px;
   padding: 12px 14px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
 }
 

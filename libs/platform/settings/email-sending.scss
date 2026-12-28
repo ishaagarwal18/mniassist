@@ -79,7 +79,7 @@
   display: inline-block;
   width: fit-content;
   padding: 1px 8px;
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   background: var(--ar-line-200);
 }

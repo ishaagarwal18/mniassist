@@ -181,7 +181,7 @@ function problem(e: unknown, fallback: string): string {
     }
     .sh__rates {
       border: 1px solid var(--ar-line-200, #e5e7eb);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       padding: 10px 12px;
       display: flex;
       flex-direction: column;

@@ -1038,7 +1038,7 @@ export function bankDetailsJson(v: {
       padding: 20px;
     }
     .page__col {
-      max-width: 1040px;
+      max-width: var(--ar-page-default);
       display: flex;
       flex-direction: column;
       gap: 16px;
@@ -1135,7 +1135,7 @@ export function bankDetailsJson(v: {
     .swatch {
       width: 18px;
       height: 18px;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
       border: 1px solid var(--ar-line-200);
     }
     .h3 {

@@ -15,7 +15,7 @@
 }
 
 .contact-form-container {
-  max-width: 860px;
+  max-width: var(--ar-page-form);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -38,7 +38,7 @@
   padding: 18px 24px;
   background: #ffffff;
   border: 1px solid var(--ar-line-200);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   box-shadow:
     0 1px 3px rgba(17, 28, 48, 0.04),
     0 4px 12px rgba(17, 28, 48, 0.02);
@@ -118,7 +118,7 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   font-size: var(--ar-fs-xs);
   font-weight: 600;
 
@@ -162,9 +162,8 @@
   padding: 16px 20px;
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(37, 99, 235, 0.04);
-
+  border-radius: var(--ar-radius-modal);
+  box-shadow: var(--ar-shadow-card);
   &__header {
     display: flex;
     align-items: flex-start;
@@ -174,7 +173,7 @@
   &__icon-box {
     width: 34px;
     height: 34px;
-    border-radius: 8px;
+    border-radius: var(--ar-radius-inset);
     background: var(--ar-blue-100);
     color: #2563eb;
     border: 1px solid var(--ar-blue-200);
@@ -221,12 +220,12 @@
   padding: 8px 14px;
   background: #ffffff;
   border: 1px solid var(--ar-line-300);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   font-size: var(--ar-fs-sm);
   font-weight: 500;
   color: #1e293b;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--ar-shadow-card);
   transition: all 0.15s ease-in-out;
 
   &:hover {
@@ -257,7 +256,7 @@
   padding: 10px 14px;
   background: #ecfdf5;
   border: 1px solid #a7f3d0;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   color: #065f46;
   font-size: var(--ar-fs-sm);
   line-height: 1.4;
@@ -303,7 +302,7 @@
 .form-section-card {
   background: #ffffff;
   border: 1px solid var(--ar-line-200);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   box-shadow:
     0 1px 3px rgba(17, 28, 48, 0.04),
     0 4px 12px rgba(17, 28, 48, 0.02);
@@ -321,7 +320,7 @@
   &__icon-box {
     width: 32px;
     height: 32px;
-    border-radius: 8px;
+    border-radius: var(--ar-radius-inset);
     background: var(--ar-blue-100);
     color: #2563eb;
     border: 1px solid var(--ar-blue-200);
@@ -419,11 +418,11 @@
   height: 44px;
   padding: 0 14px;
   border: 1px solid var(--ar-line-300);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: #ffffff;
   font-size: var(--ar-fs-md);
   color: #0f172a;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--ar-shadow-card);
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
   &::placeholder {
@@ -437,7 +436,7 @@
   &:focus {
     border-color: #2563eb;
     outline: none;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    box-shadow: var(--ar-focus-ring);
   }
 
   &--readonly,
@@ -492,7 +491,7 @@
 .more-details-accordion {
   background: #ffffff;
   border: 1px solid var(--ar-line-200);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   box-shadow:
     0 1px 3px rgba(17, 28, 48, 0.04),
     0 4px 12px rgba(17, 28, 48, 0.02);
@@ -528,7 +527,7 @@
   &__icon-box {
     width: 34px;
     height: 34px;
-    border-radius: 8px;
+    border-radius: var(--ar-radius-inset);
     background: var(--ar-blue-100);
     color: #2563eb;
     border: 1px solid var(--ar-blue-200);
@@ -561,7 +560,7 @@
     display: inline-flex;
     align-items: center;
     padding: 2px 8px;
-    border-radius: 12px;
+    border-radius: var(--ar-radius-modal);
     background: var(--ar-bg-100);
     color: #475569;
     border: 1px solid var(--ar-line-200);
@@ -579,7 +578,7 @@
   &__chevron {
     width: 28px;
     height: 28px;
-    border-radius: 6px;
+    border-radius: var(--ar-radius-chip);
     background: var(--ar-bg-100);
     color: #64748b;
     display: flex;
@@ -610,7 +609,7 @@
 .form-subcard {
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   padding: 18px 20px;
   display: flex;
   flex-direction: column;
@@ -649,7 +648,7 @@
   padding: 14px 24px;
   background: #ffffff;
   border: 1px solid var(--ar-line-200);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.05);
   z-index: 20;
 
@@ -725,7 +724,7 @@
 .import-action-lang select {
   padding: 8px 10px;
   border: 1px solid var(--ar-border, #cbd5e1);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-surface, #fff);
   color: inherit;
   font: inherit;

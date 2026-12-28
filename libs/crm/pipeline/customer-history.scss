@@ -12,7 +12,7 @@
 .ch__count {
   margin-left: 6px;
   padding: 1px 8px;
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: var(--ar-blue-100);
   color: #2563eb;
   font-size: var(--ar-fs-xs);

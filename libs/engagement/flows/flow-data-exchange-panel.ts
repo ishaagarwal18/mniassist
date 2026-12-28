@@ -37,7 +37,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
       font-size: var(--ar-fs-xs);
       background: var(--ar-bg-100);
       padding: 8px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
     }
   `,
   template: `

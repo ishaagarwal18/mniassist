@@ -77,7 +77,7 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
       border: 1px solid var(--ar-line-200);
       border-radius: 14px;
       padding: 1.25rem 1.5rem;
-      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+      box-shadow: var(--ar-shadow-card);
       transition: box-shadow 0.2s ease;
       display: flex;
       flex-direction: column;
@@ -177,7 +177,7 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
       font-size: 0.72rem;
       font-weight: 700;
       padding: 1px 6px;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
       font-family: var(--ar-font-mono, monospace);
       flex-shrink: 0;
     }
@@ -252,7 +252,7 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
       color: #475569;
       background: var(--ar-bg-100);
       padding: 1px 6px;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
     }
     .pe-info-muted {
       color: #64748b;
@@ -313,7 +313,7 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
       align-items: center;
       gap: 0.75rem;
       padding: 0.6rem 0.75rem;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       font-size: 0.82rem;

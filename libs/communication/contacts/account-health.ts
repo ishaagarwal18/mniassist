@@ -400,7 +400,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
       padding: 6px 12px;
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
     }
     .fc__kpi-lbl {
       font-size: var(--ar-fs-xs);
@@ -617,7 +617,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
     .reason-pill {
       font-size: var(--ar-fs-xs);
       padding: 2px 8px;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
       background: var(--ar-green-100);
       color: var(--ar-green-600);
       display: inline-flex;
@@ -651,7 +651,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
     }
     .tune {
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       margin: 0 0 10px;
       padding: 10px 14px;
       display: grid;

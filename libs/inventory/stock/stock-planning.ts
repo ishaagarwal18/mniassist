@@ -416,7 +416,7 @@ const STATUS: Record<Status, { label: string; tone: ChipTone }> = {
       gap: 6px;
       padding: 5px 11px;
       border: 1px solid var(--ar-line-300);
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-white);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-600, var(--ar-ink-500));

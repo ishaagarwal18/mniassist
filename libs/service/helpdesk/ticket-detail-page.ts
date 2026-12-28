@@ -329,7 +329,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       @use 'breakpoints' as bp;
       .page-container {
         padding: 1.5rem 2rem 3rem;
-        max-width: 1300px;
+        max-width: var(--ar-page-wide);
         margin: 0 auto;
       }
       .loading-state,

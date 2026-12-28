@@ -91,7 +91,7 @@
 .meetings-kpi-card {
   background: var(--ar-white, #ffffff);
   border: 1px solid var(--ar-line-200, #e2e8f0);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
   padding: 12px 14px;
   display: flex;
@@ -122,7 +122,7 @@
   &__icon-box {
     width: 26px;
     height: 26px;
-    border-radius: 6px;
+    border-radius: var(--ar-radius-chip);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -197,7 +197,7 @@
   gap: 12px;
   background: var(--ar-white, #ffffff);
   padding: 8px 12px;
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   border: 1px solid var(--ar-line-200, #e2e8f0);
 }
 
@@ -205,7 +205,7 @@
   display: inline-flex;
   background: var(--ar-bg-100, #f1f5f9);
   padding: 3px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   gap: 2px;
 }
 
@@ -218,7 +218,7 @@
   background: transparent;
   color: var(--ar-ink-500, #64748b);
   padding: 5px 12px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   cursor: pointer;
   transition: all 0.15s ease;
 
@@ -230,7 +230,7 @@
     background: var(--ar-white, #ffffff);
     color: var(--ar-ink-950, #0f172a);
     font-weight: 600;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    box-shadow: var(--ar-shadow-card);
   }
 }
 
@@ -255,7 +255,7 @@
 .wk__err {
   margin: 0;
   padding: 10px 14px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-red-100, #fee2e2);
   color: var(--ar-red-600, #dc2626);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -275,10 +275,10 @@
   flex: 1;
   min-height: 600px;
   border: 1px solid var(--ar-line-200, #e2e8f0);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   overflow: hidden;
   background: var(--ar-white, #ffffff);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  box-shadow: var(--ar-shadow-card);
   transition: opacity var(--ar-ease, 0.15s ease);
 
   &--loading {
@@ -303,7 +303,7 @@
     0 10px 15px -3px rgba(0, 0, 0, 0.08),
     0 4px 6px -4px rgba(0, 0, 0, 0.03);
   padding: 12px 18px;
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   max-width: 90%;
 
   &__icon {
@@ -434,7 +434,7 @@
       .e-today button {
         background: var(--ar-white, #ffffff);
         border: 1px solid var(--ar-line-300, #cbd5e1);
-        border-radius: 6px;
+        border-radius: var(--ar-radius-chip);
         padding: 5px 14px;
         font-size: var(--ar-fs-sm);
         font-weight: 600;
@@ -451,7 +451,7 @@
       .e-next button {
         width: 32px;
         height: 32px;
-        border-radius: 6px;
+        border-radius: var(--ar-radius-chip);
         border: 1px solid var(--ar-line-200, #e2e8f0);
         background: var(--ar-white, #ffffff);
         color: var(--ar-ink-600, #475569);
@@ -484,7 +484,7 @@
       display: inline-flex;
       align-items: center;
       background: var(--ar-bg-100, #f1f5f9);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       padding: 3px;
       gap: 2px;
       border: 1px solid var(--ar-line-200, #e2e8f0);
@@ -493,7 +493,7 @@
         button {
           background: transparent;
           border: none;
-          border-radius: 6px;
+          border-radius: var(--ar-radius-chip);
           padding: 4px 12px;
           font-size: var(--ar-fs-sm);
           font-weight: 500;
@@ -510,7 +510,7 @@
           background: var(--ar-white, #ffffff);
           color: var(--ar-ink-950, #0f172a);
           font-weight: 600;
-          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+          box-shadow: var(--ar-shadow-card);
         }
       }
     }
@@ -612,7 +612,7 @@
     background: var(--ar-primary, #2563eb);
     border: 0;
     border-left: 3.5px solid #1d4ed8;
-    border-radius: 6px;
+    border-radius: var(--ar-radius-chip);
     color: #ffffff;
     box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
     transition: all 0.15s ease;
@@ -646,7 +646,7 @@
   .e-month-view {
     .e-appointment {
       color: #ffffff;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
       font-size: var(--ar-fs-xs);
     }
   }
@@ -654,7 +654,7 @@
   .e-agenda-view {
     .e-appointment {
       color: #ffffff;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
     }
 
     .e-date-column {

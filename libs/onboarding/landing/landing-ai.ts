@@ -120,7 +120,7 @@ import { ArIcon } from '@autoreach/ui';
       flex: none;
       width: 30px;
       height: 30px;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       display: grid;
       place-items: center;
       background: #e6f8f6;
@@ -190,7 +190,7 @@ import { ArIcon } from '@autoreach/ui';
       padding: 10px 12px;
       border: 1px solid #a6ebe4;
       border-left: 3px solid #00b8a9;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: #f3fcfb;
     }
     .demo__summary p {
@@ -209,7 +209,7 @@ import { ArIcon } from '@autoreach/ui';
       max-width: 85%;
       padding: 8px 10px;
       border: 1px solid rgba(15, 23, 42, 0.06);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: #f9fafb;
     }
     .demo__suggest {
@@ -220,7 +220,7 @@ import { ArIcon } from '@autoreach/ui';
       text-align: left;
       padding: 8px 10px;
       border: 1px solid #a6ebe4;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: #f3fcfb;
       font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
       color: #17202a;

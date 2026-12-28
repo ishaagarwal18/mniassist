@@ -240,14 +240,14 @@ function totals(items: readonly CampaignResultDto[]): Totals {
     }
     .funnel__bar {
       height: 12px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       background: var(--ar-line-200, #e2e8f0);
       overflow: hidden;
     }
     .funnel__bar span {
       display: block;
       height: 100%;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       background: var(--ar-teal-600, #0d9488);
     }
     .funnel__value {

@@ -192,7 +192,7 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
     .si__card {
       background: var(--si-card);
       border: 1px solid var(--si-line);
-      border-radius: 12px;
+      border-radius: var(--ar-radius-modal);
       padding: 22px 20px;
       display: flex;
       flex-direction: column;
@@ -233,7 +233,7 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
       font: inherit;
       padding: 10px 12px;
       border: 1px solid var(--si-line);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--si-bg);
       color: var(--si-ink);
     }
@@ -244,7 +244,7 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
         sans-serif;
       padding: 12px;
       border: 0;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--si-accent);
       color: var(--si-on-accent);
       cursor: pointer;

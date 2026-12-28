@@ -519,7 +519,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
     .rp__review {
       background: var(--rp-card);
       border: 1px solid var(--rp-line);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -573,7 +573,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
     }
     .rp__twin-status {
       padding: 2px 10px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       border: 1px solid currentColor;
       font-size: var(--ar-fs-xs);
       font-weight: 600;
@@ -605,7 +605,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       font-size: var(--ar-fs-sm);
     }
     .rp__mono {
-      font-family: ui-monospace, Consolas, monospace;
+      font-family: var(--ar-font-mono);
       font-size: var(--ar-fs-sm);
     }
     .rp__note {
@@ -651,7 +651,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
     .rp__btn {
       align-self: flex-start;
       border: 0;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       padding: 11px 18px;
       font: inherit;
       font-weight: 600;
@@ -687,7 +687,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
     textarea {
       font: inherit;
       border: 1px solid var(--rp-line);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       padding: 9px 10px;
       background: #fff;
       color: var(--rp-ink);

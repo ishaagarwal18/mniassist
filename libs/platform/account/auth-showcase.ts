@@ -124,7 +124,7 @@ interface Highlight {
       flex: none;
       width: 32px;
       height: 32px;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       display: grid;
       place-items: center;
       background: rgba(59, 130, 246, 0.16);

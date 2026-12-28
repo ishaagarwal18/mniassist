@@ -41,7 +41,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
   template: `
     <ar-topbar
       help="Every annual maintenance contract with its planned visits, response time and renewal date."
-      title="Installed Base AMC Contracts"
+      title="Installed base AMC contracts"
       subtitle="Annual maintenance agreements, SLA compliance tracking & scheduled PM visits"
     >
       <div class="topbar-actions">
@@ -443,12 +443,12 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       .kpi-card {
         background: #fff;
         border: 1px solid var(--ar-line-200);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         padding: 1rem 1.25rem;
         display: flex;
         flex-direction: column;
         gap: 0.25rem;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        box-shadow: var(--ar-shadow-card);
         min-width: 0;
 
         &.amber {
@@ -504,7 +504,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
           box-sizing: border-box;
           padding: 0.45rem 0.85rem;
           border: 1px solid var(--ar-line-300);
-          border-radius: 6px;
+          border-radius: var(--ar-radius-chip);
           font-size: 0.875rem;
           background: #fff;
           color: #1e293b;
@@ -569,9 +569,9 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       .table-card {
         background: #fff;
         border: 1px solid var(--ar-line-200);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         overflow: hidden;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        box-shadow: var(--ar-shadow-card);
         min-width: 0;
         max-width: 100%;
         width: 100%;
@@ -614,7 +614,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
           background: #e0f2fe;
           color: #0369a1;
           padding: 1px 6px;
-          border-radius: 4px;
+          border-radius: var(--ar-radius-xs);
           width: fit-content;
           font-family: var(--ar-font-mono, monospace);
         }
@@ -633,7 +633,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
         background: var(--ar-bg-100);
         color: #334155;
         padding: 2px 7px;
-        border-radius: 4px;
+        border-radius: var(--ar-radius-xs);
         font-weight: 600;
         white-space: nowrap;
       }
@@ -654,12 +654,12 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       .detail-cockpit {
         background: #fff;
         border: 1px solid var(--ar-line-200);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         padding: 1.25rem;
         display: flex;
         flex-direction: column;
         gap: 1.15rem;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        box-shadow: var(--ar-shadow-card);
         min-width: 0;
         max-width: 100%;
         width: 100%;
@@ -736,7 +736,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
         gap: 0.75rem;
         background: var(--ar-bg-50);
         padding: 0.85rem;
-        border-radius: 6px;
+        border-radius: var(--ar-radius-chip);
         border: 1px solid var(--ar-line-200);
         min-width: 0;
 
@@ -794,7 +794,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       .contract-notes {
         background: #fffbeb;
         border: 1px solid #fef3c7;
-        border-radius: 6px;
+        border-radius: var(--ar-radius-chip);
         padding: 0.65rem 0.85rem;
         display: flex;
         flex-direction: column;
@@ -849,7 +849,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
               font-size: 0.72rem;
               background: var(--ar-line-200);
               padding: 2px 8px;
-              border-radius: 10px;
+              border-radius: var(--ar-radius-card);
               color: #475569;
               font-weight: 600;
             }
@@ -861,7 +861,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
         width: 100%;
         overflow-x: auto;
         border: 1px solid var(--ar-line-200);
-        border-radius: 6px;
+        border-radius: var(--ar-radius-chip);
         background: #fff;
         box-sizing: border-box;
       }
@@ -953,7 +953,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
           background: var(--ar-bg-100);
           color: #334155;
           padding: 2px 6px;
-          border-radius: 4px;
+          border-radius: var(--ar-radius-xs);
           font-size: 0.72rem;
           font-weight: 500;
           white-space: nowrap;

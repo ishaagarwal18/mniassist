@@ -25,7 +25,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
   template: `
     <ar-topbar
       help="Add a ledger account, such as a bank account or a cost head, under the right group."
-      title="Add General Ledger Account"
+      title="Add general ledger account"
       subtitle="Register an account ledger in the 5-tier financial hierarchy"
     >
       <button ar-button type="button" variant="ghost" (click)="cancel()">
@@ -186,7 +186,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
     @use 'breakpoints' as bp;
     .page-container {
       padding: 1.5rem 2rem 3rem;
-      max-width: 860px;
+      max-width: var(--ar-page-form);
       display: flex;
       flex-direction: column;
       gap: 1.5rem;

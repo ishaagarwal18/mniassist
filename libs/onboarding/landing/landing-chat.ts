@@ -112,7 +112,7 @@ import { ArIcon } from '@autoreach/ui';
       flex: none;
       padding: 2px 8px;
       border: 1px solid var(--ar-green-200);
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-green-100);
       color: var(--ar-green-600);
       font: 500 var(--ar-fs-xs) var(--ar-font-mono);

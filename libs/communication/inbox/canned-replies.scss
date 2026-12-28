@@ -20,7 +20,7 @@
 }
 
 .cr__inner {
-  max-width: 820px;
+  max-width: var(--ar-page-form);
   display: flex;
   flex-direction: column;
   gap: 16px;

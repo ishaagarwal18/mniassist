@@ -534,7 +534,7 @@ async function shrink(file: File): Promise<Blob> {
       align-items: center;
       gap: 6px;
       padding: 4px 10px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-amber-100, var(--ar-bg-50));
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-amber-600);

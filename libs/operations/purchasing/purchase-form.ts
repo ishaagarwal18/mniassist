@@ -161,7 +161,7 @@ export const PURCHASE_FORM_STYLES = `
     padding: 1.25rem 1.5rem 0;
   }
   .pf__form {
-    max-width: 1180px;
+    max-width: var(--ar-page-default);
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -198,7 +198,7 @@ export const PURCHASE_FORM_STYLES = `
     flex: none;
     width: 24px;
     height: 24px;
-    border-radius: 999px;
+    border-radius: var(--ar-radius-pill);
     display: grid;
     place-items: center;
     background: var(--ar-blue-100);
@@ -232,7 +232,7 @@ export const PURCHASE_FORM_STYLES = `
   .pf__chip {
     padding: 3px 10px;
     border: 1px solid var(--ar-line-300);
-    border-radius: 999px;
+    border-radius: var(--ar-radius-pill);
     background: var(--ar-white);
     font: 500 var(--ar-fs-xs) var(--ar-font-sans);
     color: var(--ar-ink-700);
@@ -414,7 +414,7 @@ export const PURCHASE_FORM_STYLES = `
     gap: 8px;
     padding: 7px 9px;
     border: 0;
-    border-radius: 6px;
+    border-radius: var(--ar-radius-chip);
     background: none;
     text-align: left;
     font: 400 var(--ar-fs-sm) var(--ar-font-sans);

@@ -4,12 +4,14 @@ import { firstValueFrom } from 'rxjs';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { InventoryService, StockLotDto } from '@autoreach/api/inventory/inventory.service';
-import { ArButton, ArChip, ArState } from '@autoreach/ui';
+import { GridModule } from '@syncfusion/ej2-angular-grids';
+import { ArButton, ArCard, ArChip, ArState } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
 
 /** Batches that expire within the alert window and serial units out of warranty, soonest first. */
 @Component({
   selector: 'ar-expiring-lots',
-  imports: [ArState, ArTopbar, ArButton, ArChip, RouterLink],
+  imports: [ArState, ArTopbar, ArButton, ArCard, ArChip, ArGrid, GridModule, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -29,62 +31,54 @@ import { ArButton, ArChip, ArState } from '@autoreach/ui';
         emptyTitle="Nothing is close to expiry."
         (retry)="reload()"
       >
-        <table aria-label="Expiring lots">
-          <thead>
-            <tr>
-              <th>Part</th>
-              <th>Number</th>
-              <th>Where</th>
-              <th class="num">On hand</th>
-              <th>Expires</th>
-              <th>Warranty until</th>
-            </tr>
-          </thead>
-          <tbody>
-            @for (r of rows(); track r.id) {
-              <tr>
-                <td class="ar-mono">{{ r.partNumber }}</td>
-                <td class="ar-mono">{{ r.number }}</td>
-                <td>{{ r.locationName }}</td>
-                <td class="num">{{ r.onHand }}</td>
-                <td>
+        <ar-card>
+          <ejs-grid arGrid="expiring-stock" [dataSource]="rows()">
+            <e-columns>
+              <e-column field="partNumber" headerText="Part" width="150">
+                <ng-template #template let-r>
+                  <span class="ar-mono">{{ r.partNumber }}</span>
+                </ng-template>
+              </e-column>
+              <e-column field="number" headerText="Number" width="150">
+                <ng-template #template let-r>
+                  <span class="ar-mono">{{ r.number }}</span>
+                </ng-template>
+              </e-column>
+              <e-column field="locationName" headerText="Where" width="150" />
+              <e-column
+                field="onHand"
+                headerText="On hand"
+                type="number"
+                textAlign="Right"
+                width="100"
+              />
+              <e-column field="expiresOn" headerText="Expires" width="200">
+                <ng-template #template let-r>
                   {{ r.expiresOn ? day(r.expiresOn) : '—' }}
                   @if (r.expired) {
                     <ar-chip tone="bad">Expired</ar-chip>
                   } @else if (r.expiringSoon) {
                     <ar-chip tone="warn">Expires soon</ar-chip>
                   }
-                </td>
-                <td>
+                </ng-template>
+              </e-column>
+              <e-column field="warrantyUntil" headerText="Warranty until" width="250">
+                <ng-template #template let-r>
                   {{ r.warrantyUntil ? day(r.warrantyUntil) : '—' }}
                   @if (r.warrantyExpired) {
                     <ar-chip tone="warn">Out of warranty</ar-chip>
                   }
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
+                </ng-template>
+              </e-column>
+            </e-columns>
+          </ejs-grid>
+        </ar-card>
       </ar-state>
     </div>
   `,
   styles: `
     .ex {
       padding: 16px 24px;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
-    }
-    th,
-    td {
-      padding: 6px 8px;
-      text-align: left;
-      border-bottom: 1px solid var(--ar-line-200);
-    }
-    .num {
-      text-align: right;
     }
   `,
 })

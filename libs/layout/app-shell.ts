@@ -140,7 +140,7 @@ import { ArSubNav } from './sub-nav';
         display: block;
         position: fixed;
         inset: 0;
-        z-index: 1050;
+        z-index: var(--ar-z-modal);
         border: 0;
         padding: 0;
         background: transparent;

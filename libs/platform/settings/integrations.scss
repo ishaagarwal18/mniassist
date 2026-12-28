@@ -300,7 +300,7 @@
   margin: 10px 0;
   padding: 10px 12px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
 }
 .signing__secret .ar-label {
   flex-basis: 100%;
@@ -310,4 +310,15 @@
   flex: 1 1 240px;
   overflow-wrap: anywhere;
   user-select: all;
+}
+
+.int__pane {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.int__scroll {
+  flex: 1;
+  overflow-y: auto;
 }

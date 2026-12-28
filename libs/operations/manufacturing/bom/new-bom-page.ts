@@ -34,7 +34,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
       "
       subtitle="Define assembly header, multi-level component explosion, scrap allowances and routing stages"
     >
-      <button ar-button variant="ghost" (click)="cancel()">Back to BOM Registry</button>
+      <button ar-button variant="ghost" (click)="cancel()">Back to BOM registry</button>
     </ar-topbar>
 
     <div class="page-container ar-scroll">
@@ -340,7 +340,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
     `
       .page-container {
         padding: 1.5rem 2rem 3rem;
-        max-width: 1200px;
+        max-width: var(--ar-page-default);
       }
       .form-grid {
         display: grid;

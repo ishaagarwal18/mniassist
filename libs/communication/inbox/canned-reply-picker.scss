@@ -31,7 +31,7 @@
   width: 100%;
   padding: 8px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: none;
   text-align: left;
   font: inherit;

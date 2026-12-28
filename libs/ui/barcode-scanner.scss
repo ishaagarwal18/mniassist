@@ -6,7 +6,7 @@
 .bs__frame {
   position: relative;
   background: #000;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   overflow: hidden;
   aspect-ratio: 4 / 3;
 }
@@ -22,7 +22,7 @@
   position: absolute;
   inset: 30% 12%;
   border: 2px solid rgba(255, 255, 255, 0.85);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   pointer-events: none;
 }
 

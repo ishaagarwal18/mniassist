@@ -685,7 +685,7 @@ const EMPTY_FORM: ConnectionForm = {
       overflow-x: auto;
       padding: 10px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       font: 400 var(--ar-fs-xs) var(--ar-font-mono, monospace);
     }
     .ga__detail {

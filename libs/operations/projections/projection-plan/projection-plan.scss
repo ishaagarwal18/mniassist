@@ -76,12 +76,12 @@
 // Action Outcome Notification
 .pp__outcome {
   padding: 12px 16px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   border: 1px solid var(--ar-green-200);
   background: var(--ar-green-100);
   color: var(--ar-green-600);
   font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans, system-ui, sans-serif);
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--ar-shadow-card);
 }
 
 .pp__outcome--warn {
@@ -144,10 +144,9 @@
   padding: 48px 24px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   text-align: center;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-
+  box-shadow: var(--ar-shadow-card);
   .empty-icon-wrap {
     display: inline-flex;
     align-items: center;
@@ -194,7 +193,7 @@
     padding: 12px 14px;
     background: var(--ar-bg-50);
     border: 1px solid var(--ar-line-200);
-    border-radius: 8px;
+    border-radius: var(--ar-radius-inset);
     font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans, system-ui, sans-serif);
     color: var(--ar-ink-700);
 
@@ -222,8 +221,8 @@
   padding: 14px 18px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
-  border-radius: 10px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  border-radius: var(--ar-radius-card);
+  box-shadow: var(--ar-shadow-card);
   position: relative;
 }
 
@@ -243,7 +242,7 @@
     display: inline-flex;
     align-items: center;
     padding: 2px 7px;
-    border-radius: 4px;
+    border-radius: var(--ar-radius-xs);
     background: var(--ar-blue-100);
     border: 1px solid var(--ar-blue-200);
     color: var(--ar-blue-700);
@@ -304,7 +303,7 @@
     height: 34px;
     padding: 0 28px 0 28px;
     border: 1px solid var(--ar-line-300);
-    border-radius: 6px;
+    border-radius: var(--ar-radius-chip);
     background: var(--ar-white);
     font: 500 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
     color: var(--ar-ink-900);
@@ -358,7 +357,7 @@
   padding: 3px 8px;
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   font-size: var(--ar-fs-xs);
   color: var(--ar-blue-700);
   font-weight: 500;
@@ -393,7 +392,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--ar-shadow-card);
   transition:
     transform 0.12s ease,
     box-shadow 0.12s ease;
@@ -415,7 +414,7 @@
     justify-content: center;
     width: 24px;
     height: 24px;
-    border-radius: 6px;
+    border-radius: var(--ar-radius-chip);
     flex-shrink: 0;
 
     &--blue {
@@ -505,14 +504,14 @@
   width: 100%;
   height: 5px;
   background: var(--ar-bg-100);
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   overflow: hidden;
 }
 
 .kpi-progress-fill {
   height: 100%;
   background: var(--ar-green-500);
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   transition: width 0.3s ease;
 }
 
@@ -532,7 +531,7 @@
   padding: 10px 14px;
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   color: var(--ar-blue-700);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
 
@@ -569,7 +568,7 @@
     gap: 5px;
     padding: 4px 10px;
     border: 1px solid var(--ar-blue-200);
-    border-radius: 6px;
+    border-radius: var(--ar-radius-chip);
     background: var(--ar-white);
     color: var(--ar-blue-700);
     font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);

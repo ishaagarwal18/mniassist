@@ -36,7 +36,7 @@
   width: 42px;
   height: 42px;
   border: 1px solid var(--lp-border, #e7ddef);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   background: var(--lp-soft, #f6edfc);
   color: var(--lp-accent, #9125b5);
 }

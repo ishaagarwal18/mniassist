@@ -528,7 +528,7 @@ import { ArOnboardingInviteTeam } from './invite-team';
     }
     .dot--on {
       width: 18px;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
       background: var(--ar-primary);
     }
 

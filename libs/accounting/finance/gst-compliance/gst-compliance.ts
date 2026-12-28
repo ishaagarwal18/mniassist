@@ -71,7 +71,7 @@ export function recentReturnPeriods(
   template: `
     <ar-topbar
       help="GSTR-1 and GSTR-3B prepared from your invoices and bills, with input credit matching, e-invoices and e-way bills."
-      title="GST Compliance & Statutory Auditor (GSTR-1, GSTR-3B, E-Way Bill)"
+      title="GST compliance & statutory auditor (GSTR-1, GSTR-3B, e-way bill)"
     >
       <div actions class="topbar-actions">
         <a ar-button="ghost" routerLink="/finance/gst-compliance/connection"
@@ -590,7 +590,7 @@ export function recentReturnPeriods(
         .period-select {
           padding: 0.45rem 0.85rem;
           border: 1px solid var(--ar-border, #cbd5e1);
-          border-radius: 6px;
+          border-radius: var(--ar-radius-chip);
           font-size: 0.85rem;
           background: var(--ar-surface, #ffffff);
           font-weight: 600;
@@ -606,13 +606,12 @@ export function recentReturnPeriods(
       .kpi-card {
         background: var(--ar-surface, #ffffff);
         border: 1px solid var(--ar-border, #e2e8f0);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         padding: 1rem 1.25rem;
         display: flex;
         flex-direction: column;
         gap: 0.25rem;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-
+        box-shadow: var(--ar-shadow-card);
         &.teal {
           border-left: 4px solid #0d9488;
         }
@@ -643,7 +642,7 @@ export function recentReturnPeriods(
       .gst-tabs-card {
         background: var(--ar-surface, #ffffff);
         border: 1px solid var(--ar-border, #e2e8f0);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         padding: 0.5rem;
       }
 
@@ -655,7 +654,7 @@ export function recentReturnPeriods(
           padding: 0.6rem 1.25rem;
           font-size: 0.9rem;
           font-weight: 600;
-          border-radius: 6px;
+          border-radius: var(--ar-radius-chip);
           border: none;
           background: transparent;
           color: #64748b;
@@ -672,9 +671,9 @@ export function recentReturnPeriods(
       .table-card {
         background: var(--ar-surface, #ffffff);
         border: 1px solid var(--ar-border, #e2e8f0);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         overflow: hidden;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        box-shadow: var(--ar-shadow-card);
       }
 
       .data-table,
@@ -729,7 +728,7 @@ export function recentReturnPeriods(
         background: var(--ar-bg-100);
         color: #334155;
         padding: 2px 6px;
-        border-radius: 4px;
+        border-radius: var(--ar-radius-xs);
         font-weight: 600;
       }
 
@@ -784,7 +783,7 @@ export function recentReturnPeriods(
         .summary-card {
           background: var(--ar-surface, #ffffff);
           border: 1px solid var(--ar-border, #e2e8f0);
-          border-radius: 8px;
+          border-radius: var(--ar-radius-inset);
           padding: 1.5rem;
           display: flex;
           flex-direction: column;
@@ -808,7 +807,7 @@ export function recentReturnPeriods(
 
             .amt {
               font-size: 1.4rem;
-              font-family: monospace;
+              font-family: var(--ar-font-mono);
               color: #0284c7;
             }
           }
@@ -886,7 +885,7 @@ export function recentReturnPeriods(
         font-weight: 700;
       }
       .font-mono {
-        font-family: monospace;
+        font-family: var(--ar-font-mono);
       }
       .text-tax {
         color: #f59e0b;

@@ -77,7 +77,7 @@ import { ArIcon } from '@autoreach/ui';
       color: var(--ar-ink-600, #475569);
       text-decoration: none;
       padding: 4px 8px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       transition: all 0.15s ease;
 
       &:hover {

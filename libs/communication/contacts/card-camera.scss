@@ -1,7 +1,7 @@
 .cam__frame {
   position: relative;
   background: #0f172a;
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   overflow: hidden;
   aspect-ratio: 16 / 9;
   display: flex;
@@ -30,7 +30,7 @@
 .cam__error {
   margin: 0;
   padding: 14px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: #fef2f2;
   color: #b91c1c;
   font-size: var(--ar-fs-sm);

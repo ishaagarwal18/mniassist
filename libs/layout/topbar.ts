@@ -392,7 +392,7 @@ import { pathOf } from './cockpit-origin.logic';
       position: absolute;
       top: calc(100% + 6px);
       left: 0;
-      z-index: 1050;
+      z-index: var(--ar-z-modal);
       min-width: 210px;
       max-width: 300px;
       padding: 6px;
@@ -433,7 +433,7 @@ import { pathOf } from './cockpit-origin.logic';
       color: var(--ar-ink-400);
       background: var(--ar-bg-100);
       padding: 1px 5px;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
     }
     .tb__group-dropdown-list {
       display: flex;
@@ -472,7 +472,7 @@ import { pathOf } from './cockpit-origin.logic';
       color: var(--ar-primary);
       background: rgba(59, 130, 246, 0.1);
       padding: 1px 5px;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
       text-transform: uppercase;
     }
     /* The page title is the largest text on a screen: one step above the section titles (16px) and the body (13px). */

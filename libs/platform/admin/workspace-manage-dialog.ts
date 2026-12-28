@@ -1122,7 +1122,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       margin-top: 16px;
       padding: 16px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-surface-100);
       display: grid;
       gap: 12px;
@@ -1210,7 +1210,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       margin-top: 8px;
       padding: 18px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       background: var(--ar-surface-100);
     }
     .wm__db-heading {
@@ -1243,7 +1243,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       min-width: 0;
       padding: 10px 8px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-surface-0, #fff);
       color: var(--ar-ink-500);
     }
@@ -1313,7 +1313,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       margin-top: 2px;
       padding: 12px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-surface-0, #fff);
     }
     .wm__db-connection code {

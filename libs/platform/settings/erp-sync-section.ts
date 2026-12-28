@@ -436,7 +436,7 @@ import { IntegrationState } from '@autoreach/api/integrations/integration-state.
       flex-direction: column;
       gap: 2px;
       padding: 8px 10px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       background: var(--ar-warn-50, #fff7e6);
     }
     .erp__what {

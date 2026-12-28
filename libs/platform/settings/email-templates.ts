@@ -341,7 +341,7 @@ const PREVIEW_DELAY_MS = 600;
       padding: 10px 12px;
       text-align: left;
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-white);
       cursor: pointer;
     }
@@ -393,7 +393,7 @@ const PREVIEW_DELAY_MS = 600;
     .et__var {
       padding: 3px 8px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-bg-100);
       font: 400 var(--ar-fs-xs) var(--ar-font-mono);
       color: var(--ar-ink-700);
@@ -420,7 +420,7 @@ const PREVIEW_DELAY_MS = 600;
       width: 100%;
       height: 360px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       background: #ffffff;
     }
   `,

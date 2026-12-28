@@ -41,7 +41,7 @@ import { ArGrid } from '@autoreach/ui/grid';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './dashboard.html',
-  styleUrl: './dashboard.scss',
+  styleUrls: ['./dashboard.scss', './dashboard-2.scss'],
 })
 export class ArDashboard {
   private readonly channels = inject(ChannelService);

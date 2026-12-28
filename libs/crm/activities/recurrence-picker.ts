@@ -151,7 +151,7 @@ import { DAY_NAMES, NO_REPEAT, RecurrenceDraft, WEEK_ORDER, recurrenceProblem } 
       padding: 5px 8px;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       cursor: pointer;
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-600);

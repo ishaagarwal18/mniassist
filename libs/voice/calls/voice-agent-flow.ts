@@ -171,7 +171,7 @@ import { VoiceAgentFlow, VoiceFlowStage } from './voice-agent.service';
     }
     .stage {
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       padding: 8px 12px;
       min-width: 0;
     }
@@ -209,7 +209,7 @@ import { VoiceAgentFlow, VoiceFlowStage } from './voice-agent.service';
     .icon {
       border: 1px solid var(--ar-line-200);
       background: transparent;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       min-width: 32px;
       min-height: 32px;
       cursor: pointer;

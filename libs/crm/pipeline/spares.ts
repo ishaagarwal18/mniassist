@@ -407,7 +407,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
     }
     .rule-form {
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       padding: 10px 12px;
       margin: 0;
       display: flex;

@@ -1130,7 +1130,7 @@ import { IntegrationService } from '@autoreach/api/integrations/integration.serv
   styles: `
     .tools {
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       padding: 12px 16px;
       margin: 12px 0;
     }
@@ -1194,7 +1194,7 @@ import { IntegrationService } from '@autoreach/api/integrations/integration.serv
     .notice {
       padding: 12px;
       border: 1px solid var(--ar-line, #dce1e8);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
     }
     textarea {
       resize: vertical;

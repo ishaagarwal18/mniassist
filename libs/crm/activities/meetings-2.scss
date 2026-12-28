@@ -67,7 +67,7 @@
   font-size: 22px;
   line-height: 1;
   padding: 2px 6px;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   transition: all 0.15s ease;
 
   &:hover {
@@ -99,8 +99,7 @@
   padding: 12px 14px;
   background: var(--ar-blue-50, #eff6ff);
   border: 1px solid var(--ar-blue-200, #bfdbfe);
-  border-radius: 10px;
-
+  border-radius: var(--ar-radius-card);
   .dt__join-left {
     display: flex;
     align-items: center;
@@ -137,7 +136,7 @@
   gap: 8px;
   background: var(--ar-bg-50, #f8fafc);
   padding: 12px 14px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   border: 1px solid var(--ar-line-200, #e2e8f0);
 }
 
@@ -185,7 +184,7 @@
   border: 1px solid var(--ar-blue-200, #bfdbfe);
   color: var(--ar-primary, #2563eb);
   padding: 1.5px 8px;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   font-size: var(--ar-fs-xs);
   font-weight: 500;
   text-decoration: none;
@@ -222,7 +221,7 @@
   padding: 8px 10px;
   background: var(--ar-white, #ffffff);
   border: 1px solid var(--ar-line-200, #e2e8f0);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
 }
 
 .dt__person-left {
@@ -279,8 +278,7 @@
   padding: 12px 14px;
   background: var(--ar-amber-50, #fffbeb);
   border: 1px solid var(--ar-amber-200, #fef3c7);
-  border-radius: 8px;
-
+  border-radius: var(--ar-radius-inset);
   &-text {
     display: flex;
     align-items: center;
@@ -301,7 +299,7 @@
 .dt__action-box {
   background: var(--ar-bg-50, #f8fafc);
   border: 1px solid var(--ar-line-200, #e2e8f0);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   padding: 12px;
   display: flex;
   flex-direction: column;
@@ -337,7 +335,7 @@
 .dt__err {
   margin: 0;
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: var(--ar-red-100, #fee2e2);
   color: var(--ar-red-600, #dc2626);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
@@ -368,7 +366,7 @@
     code {
       background: var(--ar-bg-100, #f1f5f9);
       padding: 1px 5px;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
       font-size: var(--ar-fs-xs);
       color: var(--ar-primary, #2563eb);
     }
@@ -377,7 +375,7 @@
 
 .ical-dropzone {
   border: 2px dashed var(--ar-line-300, #cbd5e1);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   padding: 28px 20px;
   text-align: center;
   background: var(--ar-bg-50, #f8fafc);
@@ -435,7 +433,7 @@
   gap: 6px;
   padding: 10px 14px;
   background: var(--ar-bg-50, #f8fafc);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   border: 1px solid var(--ar-line-200, #e2e8f0);
 }
 
@@ -459,7 +457,7 @@
   padding: 10px 14px;
   background: var(--ar-blue-50, #eff6ff);
   border: 1px solid var(--ar-blue-200, #bfdbfe);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   font-size: var(--ar-fs-sm);
   color: var(--ar-primary, #2563eb);
 }

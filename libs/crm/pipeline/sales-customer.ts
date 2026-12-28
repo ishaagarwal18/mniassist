@@ -156,7 +156,7 @@ interface AccountOption {
       align-self: flex-start;
       background: var(--ar-bg-100);
       padding: 3px;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       border: 1px solid var(--ar-line-300);
       gap: 2px;
     }
@@ -167,7 +167,7 @@ interface AccountOption {
       cursor: pointer;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
       color: var(--ar-ink-500);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       transition: all 0.15s ease;
     }
     .sc__seg-btn:hover:not(.sc__seg-btn--on) {
@@ -178,7 +178,7 @@ interface AccountOption {
       background: var(--ar-white);
       color: var(--ar-primary);
       font-weight: 600;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      box-shadow: var(--ar-shadow-card);
     }
     .sc__grid {
       display: grid;

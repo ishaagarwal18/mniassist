@@ -202,7 +202,7 @@ import { EMPTY_PARTY, defaultShipIndex, shipToText } from '@autoreach/crm';
       padding: 18px 24px 32px;
     }
     .nt__form {
-      max-width: 880px;
+      max-width: var(--ar-page-form);
       display: flex;
       flex-direction: column;
       gap: 14px;

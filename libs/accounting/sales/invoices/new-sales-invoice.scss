@@ -32,7 +32,7 @@
 
 .nsi-container {
   width: 100%;
-  max-width: 1540px;
+  max-width: var(--ar-page-wide);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -49,7 +49,7 @@
   padding: 12px 16px;
   background: var(--ar-red-100);
   border: 1px solid var(--ar-red-200);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   color: var(--ar-red-600);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
 
@@ -65,13 +65,12 @@
   padding: 16px 20px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-
+  border-radius: var(--ar-radius-modal);
+  box-shadow: var(--ar-shadow-card);
   &__icon {
     width: 44px;
     height: 44px;
-    border-radius: 10px;
+    border-radius: var(--ar-radius-card);
     background: var(--ar-blue-100);
     color: var(--ar-blue-600);
     display: flex;
@@ -113,7 +112,7 @@
   padding: 12px 16px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-300);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
   cursor: pointer;
   user-select: none;
@@ -212,8 +211,8 @@
 .nsi-card {
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
-  border-radius: 12px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  border-radius: var(--ar-radius-modal);
+  box-shadow: var(--ar-shadow-card);
   overflow: hidden;
 
   &__header {
@@ -238,7 +237,7 @@
   &__icon-badge {
     width: 32px;
     height: 32px;
-    border-radius: 8px;
+    border-radius: var(--ar-radius-inset);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -312,7 +311,7 @@
   padding: 10px 14px;
   background: var(--ar-amber-100);
   border: 1px solid var(--ar-amber-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-amber-600);
 }
@@ -403,7 +402,7 @@
     height: 40px;
     padding: 0 12px;
     border: 1px solid var(--ar-line-300);
-    border-radius: 8px;
+    border-radius: var(--ar-radius-inset);
     background: var(--ar-white);
     font: 400 var(--ar-fs-md) var(--ar-font-sans);
     color: var(--ar-ink-900);
@@ -421,7 +420,7 @@
     &:focus {
       outline: none;
       border-color: var(--ar-blue-500);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      box-shadow: var(--ar-focus-ring);
     }
   }
 
@@ -467,7 +466,7 @@
   padding: 14px 16px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   transition: all 0.15s ease;
 
   &:hover {
@@ -514,7 +513,7 @@
 .nsi-tax-pill {
   display: inline-block;
   padding: 1px 7px;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   font-size: var(--ar-fs-xs);
   font-weight: 600;
   background: var(--ar-blue-100);
@@ -544,8 +543,7 @@
   padding: 14px 16px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  border-radius: 10px;
-
+  border-radius: var(--ar-radius-card);
   &__head {
     display: flex;
     align-items: center;
@@ -563,7 +561,7 @@
     color: var(--ar-info-600);
     background: var(--ar-info-100);
     padding: 1px 6px;
-    border-radius: 4px;
+    border-radius: var(--ar-radius-xs);
   }
 }
 
@@ -577,7 +575,7 @@
   padding: 6px 12px;
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
-  border-radius: 7px;
+  border-radius: var(--ar-radius-control);
   font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-blue-600);
   cursor: pointer;
@@ -603,7 +601,7 @@
   padding: 14px 16px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   transition: all 0.15s ease;
 
   &:hover,
@@ -648,7 +646,7 @@
 .nsi-item-badge {
   width: 24px;
   height: 24px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: var(--ar-blue-100);
   color: var(--ar-blue-600);
   font: 700 var(--ar-fs-xs) var(--ar-font-sans);
@@ -678,7 +676,7 @@
 .nsi-item-remove-btn {
   width: 26px;
   height: 26px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   border: none;
   background: transparent;
   color: var(--ar-ink-400);
@@ -803,7 +801,7 @@
   padding: 10px;
   background: transparent;
   border: 1.5px dashed var(--ar-line-300);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-blue-600);
   cursor: pointer;
@@ -888,7 +886,7 @@
 .nsi-summary-card {
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
   overflow: hidden;
 
@@ -904,7 +902,7 @@
   &__icon-badge {
     width: 28px;
     height: 28px;
-    border-radius: 6px;
+    border-radius: var(--ar-radius-chip);
     background: var(--ar-blue-100);
     color: var(--ar-blue-600);
     display: flex;
@@ -965,8 +963,7 @@
     padding: 12px 14px;
     background: var(--ar-bg-50);
     border: 1px solid var(--ar-line-200);
-    border-radius: 8px;
-
+    border-radius: var(--ar-radius-inset);
     .nsi-summary-label {
       font-size: var(--ar-fs-md);
       font-weight: 700;
@@ -1018,7 +1015,7 @@
   gap: 6px;
   padding: 4px 10px;
   background: var(--ar-bg-100);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 

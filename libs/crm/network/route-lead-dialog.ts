@@ -124,7 +124,7 @@ import { place, title } from './network-logic';
     }
     .rl__list {
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       margin: 0;
       padding: 6px 10px 8px;
       display: flex;

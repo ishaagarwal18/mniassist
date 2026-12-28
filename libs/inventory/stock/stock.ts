@@ -1781,7 +1781,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
       max-height: 180px;
       overflow: auto;
       border: 1px solid var(--ar-line-200);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
     }
     .radio {
       border: 0;

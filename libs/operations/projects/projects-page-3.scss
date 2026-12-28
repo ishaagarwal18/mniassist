@@ -41,14 +41,13 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-left: 3px solid var(--ar-line-300);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   padding: 12px 14px;
   display: flex;
   flex-direction: column;
   gap: 9px;
   min-width: 0;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
-
+  box-shadow: var(--ar-shadow-card);
   &--0 {
     border-left-color: var(--ar-ink-400);
   }
@@ -103,7 +102,7 @@
   padding: 8px 10px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
 }
 
 .pj-list-card__cell {
@@ -153,7 +152,7 @@
 .pj-cards-state {
   background: var(--ar-white);
   border: 1px dashed var(--ar-line-300);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   padding: 24px 16px;
   display: flex;
   flex-direction: column;
@@ -172,7 +171,7 @@
     height: 28px;
     padding: 0 12px;
     border: 1px solid var(--ar-line-300);
-    border-radius: 6px;
+    border-radius: var(--ar-radius-chip);
     background: var(--ar-white);
     color: var(--ar-ink-900);
     font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
@@ -203,14 +202,14 @@
   padding: 1px 6px;
   background: var(--ar-bg-100);
   color: var(--ar-ink-500);
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   font-size: var(--ar-fs-xs);
 }
 
 .pj-list-card .stage-pill {
   display: inline-flex;
   padding: 2px 7px;
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
 
   &--0 {
@@ -249,7 +248,7 @@
   color: var(--ar-ink-500);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   text-decoration: none;
 
   &:hover {
@@ -266,7 +265,7 @@
   color: var(--ar-blue-700);
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   cursor: pointer;
 }

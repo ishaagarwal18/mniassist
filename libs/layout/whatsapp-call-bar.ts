@@ -327,7 +327,7 @@ const POLL_MS = 4000;
       align-items: center;
       gap: 10px;
       padding: 8px 10px 8px 14px;
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);

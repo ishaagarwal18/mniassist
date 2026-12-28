@@ -62,7 +62,7 @@
   display: block;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   border: 1px solid var(--ar-line-200);
   background: var(--ar-line-100, var(--ar-line-200));
 }

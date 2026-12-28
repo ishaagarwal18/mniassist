@@ -35,7 +35,7 @@ let nextId = 0;
     .ar-qr {
       padding: 8px;
       background: #ffffff;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       box-sizing: content-box;
       display: inline-flex;
       align-items: center;
