@@ -116,7 +116,7 @@ import {
       max-width: 100%;
       padding: 3px 4px 3px 8px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-bg-50);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }

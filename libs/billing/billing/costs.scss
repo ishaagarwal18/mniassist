@@ -66,13 +66,13 @@
 .co__meter {
   height: 12px;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: var(--ar-surface-2, #e2e8f0);
 }
 
 .co__meter-fill {
   height: 100%;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: var(--ar-blue-500, #3b82f6);
   transition: width 0.3s;
 }

@@ -237,7 +237,7 @@ import {
     .sd__chip {
       border: 1px solid var(--ar-line-200, #e5e7eb);
       background: var(--ar-white);
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       padding: 4px 10px;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
@@ -286,7 +286,7 @@ import {
     .tbl {
       overflow-x: auto;
       border: 1px solid var(--ar-line-200, #e5e7eb);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       background: var(--ar-surface, #fff);
     }
     .tbl[aria-busy='true'] {

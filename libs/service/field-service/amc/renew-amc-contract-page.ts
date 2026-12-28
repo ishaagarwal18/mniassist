@@ -20,14 +20,14 @@ import { ArButton, ArCard } from '@autoreach/ui';
   template: `
     <ar-topbar
       help="Renew a maintenance contract for a new period, with its new value and visit plan."
-      title="Renew Equipment AMC Contract"
+      title="Renew equipment AMC contract"
       [subtitle]="
         contract()
           ? contract()!.contractNumber + ' · ' + contract()!.customerName
           : 'Contract Renewal'
       "
     >
-      <button ar-button="ghost" (click)="cancel()">Back to AMC Contracts</button>
+      <button ar-button="ghost" (click)="cancel()">Back to AMC contracts</button>
     </ar-topbar>
 
     <div class="page-container ar-scroll">
@@ -129,7 +129,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
       @use 'breakpoints' as bp;
       .page-container {
         padding: 1.5rem 2rem 3rem;
-        max-width: 800px;
+        max-width: var(--ar-page-form);
       }
       .contract-banner {
         display: grid;

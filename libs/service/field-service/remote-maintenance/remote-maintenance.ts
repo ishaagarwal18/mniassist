@@ -945,7 +945,7 @@ type Tab = (typeof TABS)[number];
       height: 32px;
       display: grid;
       place-items: center;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-good-50);
       color: var(--ar-good-700);
     }
@@ -975,7 +975,7 @@ type Tab = (typeof TABS)[number];
     .rm__msg {
       max-width: 88%;
       padding: 9px 12px;
-      border-radius: 12px;
+      border-radius: var(--ar-radius-modal);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       line-height: 1.5;
       color: var(--ar-ink-800);
@@ -1052,7 +1052,7 @@ type Tab = (typeof TABS)[number];
     .rm__chip {
       padding: 4px 10px;
       border: 1px solid var(--ar-line-300);
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-white);
       cursor: pointer;
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
@@ -1181,7 +1181,7 @@ type Tab = (typeof TABS)[number];
       height: 48px;
       display: grid;
       place-items: center;
-      border-radius: 12px;
+      border-radius: var(--ar-radius-modal);
       background: var(--ar-blue-100);
       color: var(--ar-blue-700);
     }

@@ -22,7 +22,7 @@
   gap: 16px;
   background: #fff;
   border: 1px solid var(--ar-line-300);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
 }
 .ts__head {
   display: flex;
@@ -76,7 +76,7 @@
   padding: 10px;
   font-size: var(--ar-fs-lg);
   border: 1px solid var(--ar-line-300);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
 }
 .ts__consent {
   display: flex;
@@ -88,7 +88,7 @@
   align-self: flex-start;
   padding: 12px 22px;
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-blue-600, #1258e0);
   color: #fff;
   font-size: var(--ar-fs-lg);
@@ -101,7 +101,7 @@
 }
 .ts__done {
   padding: 14px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-100);
 }
 .ts__error {

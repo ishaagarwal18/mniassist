@@ -18,7 +18,7 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
       margin: 0;
       padding: 0.6rem 0.9rem;
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-blue-100, #eff6ff);
       font-size: 0.8125rem;
     }

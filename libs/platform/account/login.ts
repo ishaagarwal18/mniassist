@@ -434,7 +434,7 @@ export function looksLikeEmail(value: string): boolean {
     .lg__note {
       margin: 0 0 12px;
       padding: 10px 12px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       background: var(--ar-bg-100);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);

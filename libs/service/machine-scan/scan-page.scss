@@ -53,7 +53,7 @@
   gap: 10px;
   background: #fff;
   border: 1px solid var(--ms-line);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
 }
 .ms__card--done {
   background: var(--ar-green-100);
@@ -142,7 +142,7 @@
   min-height: 48px;
   padding: 12px 16px;
   border: 1px solid var(--ms-line);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: #fff;
   color: var(--ms-ink);
   font: inherit;
@@ -187,7 +187,7 @@
 .ms__field textarea {
   padding: 10px 12px;
   border: 1px solid var(--ms-line);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   font: inherit;
   font-weight: 400;
 }
@@ -234,7 +234,7 @@
 .ms__safety-note {
   margin: 0;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-amber-50, #fff8e6);
   border: 1px solid var(--ar-amber-200);
 }

@@ -454,7 +454,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       padding: 10px 14px;
       background: #fef3f2;
       border: 1px solid #fecdca;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       color: #b42318;
       font-size: 0.875rem;
     }
@@ -519,7 +519,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       height: 38px;
       padding: 2px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       cursor: pointer;
       background: none;
     }
@@ -559,7 +559,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .widget-preview-pane {
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       padding: 16px;
       display: flex;
       flex-direction: column;
@@ -577,7 +577,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .mock-browser {
       background: #ffffff;
       border: 1px solid var(--ar-line-200);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       overflow: hidden;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
     }
@@ -602,10 +602,10 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       flex: 1;
       background: #ffffff;
       padding: 2px 8px;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
       font-size: 0.72rem;
       color: #667085;
-      font-family: monospace;
+      font-family: var(--ar-font-mono);
     }
 
     .mock-browser__canvas {
@@ -624,7 +624,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .mock-content-lines .line {
       height: 8px;
       background: #eaecf0;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
     }
 
     .w-75 {
@@ -645,7 +645,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       align-items: center;
       gap: 6px;
       padding: 8px 14px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       color: #ffffff;
       font-size: 0.8rem;
       font-weight: 600;
@@ -728,7 +728,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       align-items: center;
       gap: 5px;
       padding: 5px 12px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       color: #ffffff;
       font-size: 0.78rem;
       font-weight: 600;
@@ -765,14 +765,14 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .meter-track {
       height: 6px;
       background: var(--ar-bg-100);
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       overflow: hidden;
     }
 
     .meter-fill {
       height: 100%;
       background: #027a48;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       transition: width 0.3s ease;
     }
 
@@ -804,7 +804,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .domain-pill {
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
       padding: 2px 8px;
       font-size: 0.8rem;
       font-family: var(--ar-font-mono, monospace);
@@ -815,7 +815,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .widget-card__code-section {
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       padding: 10px 12px;
       display: flex;
       flex-direction: column;
@@ -844,7 +844,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       background: var(--ar-white);
       padding: 8px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
     }
 
     .copied {

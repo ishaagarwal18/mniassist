@@ -397,7 +397,7 @@ export interface RoleTreeRow {
     .flag {
       border: 1px dashed var(--ar-ink-300);
       background: transparent;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       padding: 1px 8px;
       cursor: pointer;
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
@@ -429,7 +429,7 @@ export interface RoleTreeRow {
       width: 26px;
       height: 26px;
       border: 0;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       background: none;
       cursor: pointer;
       color: var(--ar-ink-400);

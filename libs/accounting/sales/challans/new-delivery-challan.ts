@@ -654,7 +654,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       align-items: center;
       gap: 6px;
       padding: 4px 12px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-blue-100);
       border: 1px solid var(--ar-blue-200);
       color: var(--ar-blue-700);
@@ -707,7 +707,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       padding: clamp(14px, 1.4vw, 24px);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-300);
-      border-radius: 12px;
+      border-radius: var(--ar-radius-modal);
       box-shadow: var(--ar-shadow-card);
       min-width: 0;
       animation: nc-in 0.25s ease backwards;
@@ -758,7 +758,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
     .nc__note {
       margin: 0;
       padding: 10px 12px;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       font-size: var(--ar-fs-sm);
@@ -775,7 +775,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       gap: 12px 16px;
       margin: 0;
       padding: 12px 14px;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-blue-100);
       border: 1px solid var(--ar-blue-200);
     }
@@ -831,7 +831,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       padding: 14px;
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-300);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
     }
     .nc__item--bad {
       border-color: var(--ar-red-200);
@@ -874,7 +874,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       height: 36px;
       padding: 0 12px;
       border: 1px solid var(--ar-line-300);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-white);
       color: var(--ar-red-600);
       font: 600 var(--ar-fs-sm) var(--ar-font-sans);
@@ -899,7 +899,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       height: 38px;
       padding: 0 16px;
       border: 1px dashed var(--ar-blue-600);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-blue-100);
       color: var(--ar-blue-700);
       font: 600 var(--ar-fs-sm) var(--ar-font-sans);
@@ -985,7 +985,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
     }
     .nc__ready {
       padding: 12px 14px;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-amber-100, var(--ar-bg-100));
       border: 1px solid var(--ar-amber-200);
     }

@@ -29,8 +29,7 @@
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
   overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
-
+  box-shadow: var(--ar-shadow-card);
   &--hidden {
     display: none;
   }
@@ -51,7 +50,7 @@
     background: var(--ar-bg-100);
     color: #64748b;
     padding: 1px 6px;
-    border-radius: 4px;
+    border-radius: var(--ar-radius-xs);
     font-weight: 600;
   }
 }
@@ -170,4 +169,22 @@
   overflow-y: auto;
   font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
   color: var(--ar-bad-600, #b42318);
+}
+
+.ib__pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.ib__err--below {
+  margin-top: 10px;
+}
+
+.ib__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
 }

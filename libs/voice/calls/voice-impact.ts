@@ -589,14 +589,14 @@ export function shareOf(part: number, whole: number): number {
     }
     .vi__bar-track {
       height: 8px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-bg-100);
       overflow: hidden;
     }
     .vi__bar-fill {
       display: block;
       height: 100%;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       min-width: 2px;
     }
     .vi__bar-value {
@@ -633,7 +633,7 @@ export function shareOf(part: number, whole: number): number {
       display: flex;
       gap: 2px;
       height: 14px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       overflow: hidden;
     }
     .vi__stack-part {
@@ -696,7 +696,7 @@ export function shareOf(part: number, whole: number): number {
       height: 32px;
       display: grid;
       place-items: center;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-blue-100);
       color: var(--ar-blue-700);
     }

@@ -827,7 +827,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     .filters__f {
       border: 1px solid var(--ar-line-200);
       background: var(--ar-white);
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       padding: 4px 10px;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700, #344054);
@@ -932,7 +932,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       gap: 2px;
       max-width: 85%;
       padding: 6px 10px;
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       background: var(--ar-bg-100);
       font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
       white-space: pre-wrap;

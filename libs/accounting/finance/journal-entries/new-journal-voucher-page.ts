@@ -277,7 +277,7 @@ const BLANK_LINE: VoucherLineVM = {
     @use 'breakpoints' as bp;
     .page-container {
       padding: 1.5rem 2rem 3rem;
-      max-width: 1080px;
+      max-width: var(--ar-page-default);
       display: flex;
       flex-direction: column;
       gap: 1.5rem;
@@ -324,7 +324,7 @@ const BLANK_LINE: VoucherLineVM = {
     .ar-field__input {
       padding: 0.5rem 0.75rem;
       border: 1px solid var(--ar-line-300);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       font-size: 0.875rem;
       background: #ffffff;
       color: #0f172a;
@@ -335,11 +335,11 @@ const BLANK_LINE: VoucherLineVM = {
       &:focus {
         outline: none;
         border-color: #0284c7;
-        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        box-shadow: var(--ar-focus-ring);
       }
     }
     .ar-mono {
-      font-family: monospace;
+      font-family: var(--ar-font-mono);
     }
     .lines-table-container {
       overflow-x: auto;
@@ -400,8 +400,7 @@ const BLANK_LINE: VoucherLineVM = {
       font-size: 0.85rem;
       cursor: pointer;
       padding: 0.35rem 0.5rem;
-      border-radius: 4px;
-
+      border-radius: var(--ar-radius-xs);
       &:hover {
         color: #ef4444;
         background: #fee2e2;
@@ -412,7 +411,7 @@ const BLANK_LINE: VoucherLineVM = {
     }
     .balance-bar {
       padding: 0.75rem 1rem;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       font-size: 0.875rem;
       display: flex;
       align-items: center;
@@ -434,7 +433,7 @@ const BLANK_LINE: VoucherLineVM = {
       border: 1px solid #fecaca;
       color: #b91c1c;
       padding: 0.75rem 1rem;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       font-size: 0.85rem;
       margin: 0;
     }

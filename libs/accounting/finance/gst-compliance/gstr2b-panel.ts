@@ -370,7 +370,7 @@ export function lineTax(l: Gstr2bLineDto): number {
       gap: 6px;
       padding: 4px 10px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: transparent;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);

@@ -30,7 +30,7 @@ import { ArContactPicker } from '@autoreach/communication';
   template: `
     <ar-topbar
       help="Start an AI-guided diagnosis with the customer's plant engineer on WhatsApp or the phone line."
-      title="Initiate AI Remote Diagnostic Session"
+      title="Initiate AI remote diagnostic session"
       subtitle="Engage customer plant engineer via WhatsApp or Voice IVR for real-time guided fault diagnosis"
     >
       <button ar-button variant="ghost" (click)="cancel()">Back to Diagnostics</button>
@@ -205,7 +205,7 @@ import { ArContactPicker } from '@autoreach/communication';
       @use 'breakpoints' as bp;
       .page-container {
         padding: 1.5rem 2rem 3rem;
-        max-width: 840px;
+        max-width: var(--ar-page-form);
       }
       .session-form {
         display: flex;

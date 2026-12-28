@@ -420,7 +420,7 @@ import {
       }
       .sf-flag {
         padding: 2px 9px;
-        border-radius: 999px;
+        border-radius: var(--ar-radius-pill);
         background: var(--ar-red-100);
         color: var(--ar-bad-600);
         font: 600 var(--ar-fs-xs) var(--ar-font-sans);

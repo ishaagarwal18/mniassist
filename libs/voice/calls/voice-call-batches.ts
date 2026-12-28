@@ -462,7 +462,7 @@ const toMinute = (clock: string) => {
       padding: 10px 14px;
       background: #fef3f2;
       border: 1px solid #fecdca;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       color: #b42318;
       font-size: 0.875rem;
     }
@@ -540,7 +540,7 @@ const toMinute = (clock: string) => {
       font: inherit;
       padding: 12px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-bg-50);
       cursor: pointer;
       display: flex;
@@ -641,7 +641,7 @@ const toMinute = (clock: string) => {
       color: var(--ar-ink-700);
       background: var(--ar-bg-100);
       padding: 2px 6px;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
     }
 
     .detail-title {
@@ -675,7 +675,7 @@ const toMinute = (clock: string) => {
       color: var(--ar-ink-700);
       background: var(--ar-bg-50);
       padding: 10px 14px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       border-left: 3px solid var(--ar-blue-500);
     }
 
@@ -689,7 +689,7 @@ const toMinute = (clock: string) => {
     .count-box {
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       padding: 10px;
       display: flex;
       flex-direction: column;
@@ -737,7 +737,7 @@ const toMinute = (clock: string) => {
       align-items: center;
       gap: 4px;
       padding: 2px 8px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-bg-100);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
     }
@@ -758,7 +758,7 @@ const toMinute = (clock: string) => {
       gap: 16px;
       padding: 16px;
       border: 1px dashed var(--ar-blue-300, #b2ccff);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-blue-50, #f8faff);
     }
 
@@ -788,7 +788,7 @@ const toMinute = (clock: string) => {
       background: #ffffff;
       border: 1px solid var(--ar-line-300);
       padding: 8px 16px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       font-size: 0.85rem;
       font-weight: 500;
       color: var(--ar-ink-900);
@@ -816,7 +816,7 @@ const toMinute = (clock: string) => {
       padding: 10px 14px;
       background: #eff8ff;
       border: 1px solid #b2ddff;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       font-size: 0.82rem;
       color: #175cd3;
       display: flex;
@@ -840,7 +840,7 @@ const toMinute = (clock: string) => {
     .ar-table-responsive {
       overflow-x: auto;
       border: 1px solid var(--ar-line-200);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       max-height: 420px;
     }
 

@@ -298,7 +298,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       align-items: center;
       gap: 7px;
       padding: 5px 12px;
-      border-radius: 9999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-blue-100);
       border: 1px solid rgba(37, 99, 235, 0.25);
       color: #2563eb;
@@ -386,7 +386,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
 
     .ip-problem-card {
       padding: 22px 20px;
-      border-radius: 12px;
+      border-radius: var(--ar-radius-modal);
       border: 1px solid transparent;
       display: flex;
       align-items: flex-start;
@@ -429,7 +429,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     .ip-problem-card__icon-box {
       width: 36px;
       height: 36px;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -477,7 +477,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     .ip-use-card__icon-box {
       width: 42px;
       height: 42px;
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       background: var(--ar-blue-100);
       color: #2563eb;
       display: flex;
@@ -555,7 +555,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       align-items: center;
       gap: 6px;
       padding: 6px 14px;
-      border-radius: 9999px;
+      border-radius: var(--ar-radius-pill);
       background: #ffffff;
       border: 1px solid var(--ar-line-300);
       font-size: var(--ar-fs-sm);
@@ -576,7 +576,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       gap: 12px;
       background: var(--ar-blue-100);
       border: 1px solid rgba(37, 99, 235, 0.2);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       padding: 14px 16px;
     }
 
@@ -659,7 +659,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
       gap: 8px;
       height: 42px;
       padding: 0 20px;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       font-size: var(--ar-fs-md);
       font-weight: 600;
       text-decoration: none;

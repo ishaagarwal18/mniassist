@@ -142,7 +142,7 @@
 
 .cn__people li {
   padding: 6px 8px;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   cursor: pointer;
 }

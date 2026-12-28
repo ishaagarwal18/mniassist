@@ -225,7 +225,7 @@ export class PhoneNumberPurchaseService {
     .card {
       background: var(--ar-surface-100);
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       padding: 12px 16px;
       min-width: 0;
     }

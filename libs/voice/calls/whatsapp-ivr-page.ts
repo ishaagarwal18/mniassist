@@ -27,7 +27,7 @@ import { ArWhatsAppIvrDialog } from './whatsapp-ivr-dialog';
     `
       .page-container {
         padding: 1.25rem 1.5rem 2rem;
-        max-width: 900px;
+        max-width: var(--ar-page-form);
       }
     `,
   ],

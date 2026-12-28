@@ -2,7 +2,7 @@
   height: 34px;
   padding: 0 30px 0 12px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 7px;
+  border-radius: var(--ar-radius-control);
   background: var(--ar-white);
   font-size: var(--ar-fs-sm);
   color: var(--ar-ink-900);
@@ -56,7 +56,7 @@
   min-width: 17px;
   height: 17px;
   padding: 0 4px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-primary);
   color: #ffffff;
   font-size: var(--ar-fs-xs);
@@ -72,7 +72,7 @@
   border: none;
   cursor: pointer;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   transition: background 0.15s ease;
 
   &:hover {
@@ -111,7 +111,7 @@
   padding: 2px 8px 2px 10px;
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   color: var(--ar-blue-700);
   font-size: var(--ar-fs-xs);
 
@@ -144,7 +144,7 @@
   padding: 0;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   box-shadow:
     0 1px 3px rgba(17, 28, 48, 0.04),
     0 4px 12px rgba(17, 28, 48, 0.02);
@@ -315,7 +315,7 @@
   width: 16px;
   height: 16px;
   accent-color: var(--ar-primary);
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   cursor: pointer;
 }
 
@@ -403,7 +403,7 @@
   display: inline-flex;
   align-items: center;
   padding: 2px 8px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   font-size: var(--ar-fs-xs);
   font-weight: 600;
   background: var(--ar-bg-100);
@@ -437,7 +437,7 @@
   align-items: center;
   gap: 6px;
   padding: 3px 8px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   font-size: var(--ar-fs-xs);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -508,7 +508,7 @@
   width: 28px;
   height: 28px;
   padding: 0;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   border: 1px solid var(--ar-line-200);
   background: var(--ar-white);
   color: var(--ar-ink-400);
@@ -567,7 +567,7 @@
 .skeleton-header {
   height: 36px;
   background: var(--ar-bg-100);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   animation: skeletonPulse 1.5s infinite ease-in-out;
 }
 
@@ -581,7 +581,7 @@
 
 .skeleton-col {
   height: 14px;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   background: var(--ar-bg-100);
   animation: skeletonPulse 1.5s infinite ease-in-out;
 }

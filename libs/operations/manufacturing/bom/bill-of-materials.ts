@@ -40,7 +40,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
   template: `
     <ar-topbar
       help="Every bill of materials: the components and quantities that go into each product you make."
-      title="Bill of Materials (BOM)"
+      title="Bill of materials (BOM)"
       subtitle="Multi-level product structures, component routing, scrap allowances & costing"
     >
       @if (canCreate()) {
@@ -237,7 +237,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
         display: flex;
         flex-direction: column;
         gap: 20px;
-        max-width: 1440px;
+        max-width: var(--ar-page-wide);
         margin: 0 auto;
         width: 100%;
         box-sizing: border-box;
@@ -276,7 +276,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       .chip-filter {
         padding: 6px 14px;
         font-size: 0.8rem;
-        border-radius: 999px;
+        border-radius: var(--ar-radius-pill);
         border: 1px solid var(--ar-line-200);
         background: var(--ar-bg-50);
         color: var(--ar-ink-700);
@@ -373,7 +373,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
         font-size: 0.75rem;
         background: var(--ar-bg-100);
         padding: 2px 6px;
-        border-radius: 4px;
+        border-radius: var(--ar-radius-xs);
         font-weight: 600;
         color: var(--ar-ink-700);
       }
@@ -383,7 +383,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
         background: #e0e7ff;
         color: #3730a3;
         padding: 1px 6px;
-        border-radius: 4px;
+        border-radius: var(--ar-radius-xs);
         margin-left: 6px;
       }
 
@@ -391,7 +391,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
         font-size: 0.75rem;
         background: var(--ar-bg-100);
         padding: 2px 8px;
-        border-radius: 4px;
+        border-radius: var(--ar-radius-xs);
         font-weight: 500;
         color: var(--ar-ink-700);
       }
@@ -429,7 +429,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
         background: #f0fdf4;
         border: 1px solid #bbf7d0;
         padding: 14px 20px;
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
       }
 
       .box-label {

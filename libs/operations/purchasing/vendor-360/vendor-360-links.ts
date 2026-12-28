@@ -98,7 +98,7 @@ import { vendorLinkGroups, visibleVendorLinkGroups } from './vendor-360-links.lo
       align-items: center;
       gap: 6px;
       padding: 4px 6px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       text-decoration: none;
       color: var(--ar-ink-900);
       font: 500 0.84rem var(--ar-font-sans);
@@ -116,7 +116,7 @@ import { vendorLinkGroups, visibleVendorLinkGroups } from './vendor-360-links.lo
     .vl__count {
       min-width: 20px;
       padding: 0 6px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);

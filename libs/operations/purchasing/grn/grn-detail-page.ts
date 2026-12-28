@@ -319,7 +319,7 @@ import { grnStatusChip, qcChip } from './grn-labels';
       }
       .gd-bin {
         padding: 2px 7px;
-        border-radius: 4px;
+        border-radius: var(--ar-radius-xs);
         background: var(--ar-blue-100);
         color: var(--ar-blue-700);
         font: 600 var(--ar-fs-xs) var(--ar-font-mono);

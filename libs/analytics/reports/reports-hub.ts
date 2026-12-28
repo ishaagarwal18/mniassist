@@ -241,7 +241,7 @@ export const REPORT_GROUPS: readonly ReportGroup[] = [
       place-items: center;
       width: 34px;
       height: 34px;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-line-100, var(--ar-line-200));
       color: var(--ar-primary);
     }

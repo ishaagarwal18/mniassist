@@ -41,7 +41,7 @@
   display: flex;
   align-items: center;
   border: 1px solid var(--ar-line-300);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: var(--ar-white);
   overflow: hidden;
   transition: all 0.15s ease;
@@ -52,7 +52,7 @@
 
   &:focus-within {
     border-color: var(--ar-blue-500);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    box-shadow: var(--ar-focus-ring);
   }
 
   .ar-input--addon {
@@ -112,8 +112,7 @@
   padding: 12px 14px;
   background: var(--ar-amber-100);
   border: 1.5px solid var(--ar-amber-200);
-  border-radius: 8px;
-
+  border-radius: var(--ar-radius-inset);
   .critical-head {
     display: flex;
     align-items: center;
@@ -126,7 +125,7 @@
     align-items: center;
     gap: 4px;
     padding: 2px 7px;
-    border-radius: 999px;
+    border-radius: var(--ar-radius-pill);
     background: var(--ar-amber-100);
     color: var(--ar-amber-600);
     font: 700 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
@@ -155,7 +154,7 @@
   height: 36px;
   padding: 0 10px;
   border: 1px solid var(--ar-line-300);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: var(--ar-white);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-ink-900);
@@ -169,7 +168,7 @@
   &:focus {
     outline: none;
     border-color: var(--ar-blue-500);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    box-shadow: var(--ar-focus-ring);
   }
 }
 
@@ -180,7 +179,7 @@
   padding: 5px 9px;
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-blue-700);
 }
@@ -193,8 +192,7 @@
   padding: 14px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  border-radius: 8px;
-
+  border-radius: var(--ar-radius-inset);
   .concessions-head {
     display: flex;
     align-items: flex-start;
@@ -232,7 +230,7 @@
     padding: 10px 12px;
     background: var(--ar-white);
     border: 1px solid var(--ar-line-200);
-    border-radius: 6px;
+    border-radius: var(--ar-radius-chip);
     cursor: pointer;
     transition: all 0.15s ease;
 
@@ -282,7 +280,7 @@
       height: 24px;
       padding: 0 4px;
       border: 1px solid var(--ar-line-300);
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
       color: var(--ar-ink-900);
       text-align: center;
@@ -303,8 +301,7 @@
   padding: 10px 12px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  border-radius: 6px;
-
+  border-radius: var(--ar-radius-chip);
   .ng__check {
     display: flex;
     align-items: center;
@@ -334,8 +331,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-
+  box-shadow: var(--ar-shadow-card);
   .saved-time {
     display: inline-flex;
     align-items: center;
@@ -409,7 +405,7 @@
   padding: 10px 12px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   transition: all 0.15s ease;
 
   .metric-top-label {
@@ -468,7 +464,7 @@
   align-items: center;
   gap: 5px;
   padding: 4px 8px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
 
   &--pass {
@@ -486,7 +482,7 @@
   padding: 10px 14px;
   background: var(--ar-green-100);
   border: 1px solid var(--ar-green-200);
-  border-radius: 7px;
+  border-radius: var(--ar-radius-control);
   font: 400 var(--ar-fs-sm)/1.55 var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-green-600);
 
@@ -503,7 +499,7 @@
   padding: 10px 14px;
   background: var(--ar-green-100);
   border: 1px solid var(--ar-green-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   margin-bottom: 14px;
 
   .intro-sparkle {
@@ -552,7 +548,7 @@
   box-sizing: border-box;
   padding: 8px 10px;
   border: 1px solid var(--ar-line-300);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-ink-900);
   resize: vertical;
@@ -561,7 +557,7 @@
   &:focus {
     outline: none;
     border-color: var(--ar-blue-500);
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    box-shadow: var(--ar-focus-ring);
   }
 }
 
@@ -572,7 +568,7 @@
   padding: 8px 12px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   margin-top: 4px;
 
   .preview-item {
@@ -606,7 +602,7 @@
   padding: 10px 12px;
   background: var(--ar-amber-100);
   border: 1px solid var(--ar-amber-200);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-amber-600);
 
@@ -624,7 +620,7 @@
   padding: 8px 12px;
   background: var(--ar-red-100);
   border: 1px solid var(--ar-red-200);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-red-600);
   margin-top: 10px;

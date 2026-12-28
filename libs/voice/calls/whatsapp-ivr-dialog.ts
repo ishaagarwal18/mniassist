@@ -455,7 +455,7 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
       background: var(--ar-bg-100);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
     }
     .ivr__hint {
       margin: 0 0 8px;

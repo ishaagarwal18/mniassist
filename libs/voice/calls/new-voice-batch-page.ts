@@ -198,7 +198,7 @@ function toMinute(time: string): number {
       @use 'breakpoints' as bp;
       .page-container {
         padding: 1.5rem 2rem 3rem;
-        max-width: 800px;
+        max-width: var(--ar-page-form);
       }
       .batch-form {
         display: flex;

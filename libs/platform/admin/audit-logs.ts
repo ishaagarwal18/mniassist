@@ -763,7 +763,7 @@ const numberOrUndefined = (s: string) => {
       padding: 10px;
       max-height: 260px;
       overflow: auto;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       background: var(--ar-ink-50);
       font: 400 var(--ar-fs-xs) var(--ar-font-mono);
       white-space: pre-wrap;

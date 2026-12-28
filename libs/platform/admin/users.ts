@@ -306,7 +306,7 @@ interface Row extends IdentityUserDto {
       padding: 20px;
     }
     .page__col {
-      max-width: 1180px;
+      max-width: var(--ar-page-default);
       display: flex;
       flex-direction: column;
       gap: 16px;

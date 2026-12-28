@@ -23,7 +23,7 @@
 }
 
 .enquiry-form-container {
-  max-width: 860px;
+  max-width: var(--ar-page-form);
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -164,7 +164,7 @@
     background: var(--ar-bg-50, #f1f5f9);
     color: var(--ar-ink-700, #334155);
     padding: 1px 5px;
-    border-radius: 4px;
+    border-radius: var(--ar-radius-xs);
     font-size: var(--ar-fs-xs);
     color: #334155;
     border: 1px solid var(--ar-line-200);
@@ -177,7 +177,7 @@
   height: 40px;
   padding: 0 12px;
   border: 1px solid var(--ar-line-300);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-input-bg, #ffffff);
   font-size: var(--ar-fs-md);
   font-family: inherit;
@@ -200,7 +200,7 @@
 
   &:focus {
     border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    box-shadow: var(--ar-focus-ring);
   }
 }
 
@@ -309,7 +309,7 @@
   padding: 3px 8px;
   background: #ecfdf5;
   border: 1px solid #a7f3d0;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   font-size: var(--ar-fs-xs);
   color: #065f46;
   width: fit-content;

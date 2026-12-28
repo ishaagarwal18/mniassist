@@ -319,7 +319,7 @@
   padding: 0 6px;
   border: 1px solid var(--ar-line-300);
   border-bottom-width: 3px;
-  border-radius: 7px;
+  border-radius: var(--ar-radius-control);
   background: var(--ar-white);
   font: 600 var(--ar-fs-md) var(--ar-font-mono, monospace);
   color: var(--ar-ink-900);

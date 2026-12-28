@@ -88,12 +88,12 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from '@autoreac
       display: inline-flex;
       padding: 3px;
       border: 1px solid var(--ar-line-300);
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-white);
     }
     .toggle button {
       border: 0;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       padding: 7px 14px;
       background: none;
       font: 600 var(--ar-fs-sm) var(--ar-font-sans);
@@ -179,7 +179,7 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from '@autoreac
       top: -11px;
       left: 18px;
       padding: 2px 9px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
       color: #fff;
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
@@ -346,7 +346,7 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from '@autoreac
       box-shadow: 0 16px 36px #632a9720;
     }
     .btn {
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
     }
     .btn:focus-visible,
     .toggle button:focus-visible {

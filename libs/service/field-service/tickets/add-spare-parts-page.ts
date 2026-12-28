@@ -33,7 +33,7 @@ interface SpareLineItem {
   template: `
     <ar-topbar
       help="Record the spare parts used on a field ticket; they come out of stock and onto the job's cost."
-      title="Add Spare Parts"
+      title="Add spare parts"
       subtitle="Select parts from the inventory catalogue and record them against this ticket"
     >
       <button ar-button type="button" variant="ghost" (click)="cancel()">Back to tickets</button>
@@ -299,7 +299,7 @@ interface SpareLineItem {
       padding: 10px 12px;
       background: var(--ar-slate-50, #f8fafc);
       border: 1px solid var(--ar-slate-200, #e2e8f0);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       display: flex;
       flex-direction: column;
       gap: 8px;

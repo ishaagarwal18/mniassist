@@ -21,7 +21,7 @@
   color: var(--ar-blue-700);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   text-decoration: none;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--ar-shadow-card);
   transition: all 0.12s ease;
 
   &:hover {
@@ -94,7 +94,7 @@
   padding: 8px 10px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   transition: background 0.12s ease;
 
   &:hover {
@@ -354,13 +354,12 @@
 
   &::-webkit-scrollbar-track {
     background: var(--ar-bg-50);
-    border-radius: 4px;
+    border-radius: var(--ar-radius-xs);
   }
 
   &::-webkit-scrollbar-thumb {
     background: var(--ar-line-300);
-    border-radius: 4px;
-
+    border-radius: var(--ar-radius-xs);
     &:hover {
       background: var(--ar-ink-300);
     }
@@ -383,7 +382,7 @@
   padding: 12px 14px;
   background: var(--ar-blue-100);
   border: 1.5px solid var(--ar-blue-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   margin-bottom: 12px;
 
   .team-quota-header {
@@ -397,7 +396,7 @@
   .team-quota-icon {
     width: 34px;
     height: 34px;
-    border-radius: 7px;
+    border-radius: var(--ar-radius-control);
     background: var(--ar-blue-100);
     color: var(--ar-blue-700);
     display: flex;
@@ -440,7 +439,7 @@
   align-items: center;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-300);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   overflow: hidden;
   height: 32px;
   transition:

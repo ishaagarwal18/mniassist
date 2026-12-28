@@ -312,7 +312,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       align-items: center;
       gap: 7px;
       padding: 5px 12px;
-      border-radius: 9999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-blue-100);
       border: 1px solid rgba(37, 99, 235, 0.25);
       color: #2563eb;
@@ -434,7 +434,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       padding: 0 14px;
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-300);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       font-size: var(--ar-fs-md);
       font-family: inherit;
       color: #0f172a;
@@ -454,7 +454,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       outline: none;
       background: #ffffff;
       border-color: #2563eb;
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+      box-shadow: var(--ar-focus-ring);
     }
 
     .ar-field__select {
@@ -475,7 +475,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
     }
 
     .roi-result-banner {
-      border-radius: 12px;
+      border-radius: var(--ar-radius-modal);
       padding: 22px 20px;
       text-align: center;
       display: flex;
@@ -544,7 +544,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       align-items: center;
       gap: 6px;
       padding: 4px 12px;
-      border-radius: 9999px;
+      border-radius: var(--ar-radius-pill);
       background: #ffffff;
       border: 1px solid rgba(22, 163, 74, 0.25);
       color: #15803d;
@@ -561,7 +561,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
     /* Breakdown Table */
     .roi-table-wrapper {
       border: 1px solid var(--ar-line-200);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       overflow: hidden;
     }
 
@@ -601,7 +601,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
     .roi-note-box {
       background: var(--ar-blue-100);
       border: 1px solid rgba(37, 99, 235, 0.18);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       padding: 12px 14px;
     }
 
@@ -622,7 +622,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       gap: 12px;
       background: var(--ar-bg-50);
       border: 1px dashed var(--ar-line-300);
-      border-radius: 12px;
+      border-radius: var(--ar-radius-modal);
     }
 
     .roi-empty-state__icon {
@@ -671,7 +671,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       gap: 8px;
       height: 42px;
       padding: 0 20px;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       font-size: var(--ar-fs-md);
       font-weight: 600;
       text-decoration: none;

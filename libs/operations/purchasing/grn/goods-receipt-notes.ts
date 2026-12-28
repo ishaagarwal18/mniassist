@@ -40,7 +40,7 @@ import { ArGrid } from '@autoreach/ui/grid';
   template: `
     <ar-topbar
       help="Every goods receipt: what arrived at the gate against the purchase order, its QC result and where it was stored."
-      title="Goods Receipt Notes (GRN)"
+      title="Goods receipt notes (GRN)"
       subtitle="Inward warehouse gate entry, QC inspection & put-away management"
     >
       @if (can().create) {
@@ -256,7 +256,7 @@ import { ArGrid } from '@autoreach/ui/grid';
         margin: 0;
         padding: 0.75rem 1rem;
         border: 1px solid #fecaca;
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         background: #fef2f2;
         color: #991b1b;
         font-size: 0.85rem;
@@ -284,13 +284,12 @@ import { ArGrid } from '@autoreach/ui/grid';
       .kpi-card {
         background: var(--ar-surface, #ffffff);
         border: 1px solid var(--ar-border, #e2e8f0);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         padding: 1rem 1.25rem;
         display: flex;
         flex-direction: column;
         gap: 0.25rem;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-
+        box-shadow: var(--ar-shadow-card);
         &.amber {
           border-left: 4px solid #f59e0b;
         }
@@ -337,7 +336,7 @@ import { ArGrid } from '@autoreach/ui/grid';
           width: 100%;
           padding: 0.5rem 0.85rem;
           border: 1px solid var(--ar-border, #cbd5e1);
-          border-radius: 6px;
+          border-radius: var(--ar-radius-chip);
           font-size: 0.875rem;
           background: var(--ar-surface, #ffffff);
         }
@@ -368,9 +367,9 @@ import { ArGrid } from '@autoreach/ui/grid';
       .table-card {
         background: var(--ar-surface, #ffffff);
         border: 1px solid var(--ar-border, #e2e8f0);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         overflow-x: auto;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+        box-shadow: var(--ar-shadow-card);
       }
 
       .data-table {
@@ -411,7 +410,7 @@ import { ArGrid } from '@autoreach/ui/grid';
         gap: 0.15rem;
 
         .code-link {
-          font-family: ui-monospace, monospace;
+          font-family: var(--ar-font-mono);
           font-weight: 600;
           color: #2563eb;
           cursor: pointer;
@@ -425,21 +424,21 @@ import { ArGrid } from '@autoreach/ui/grid';
       }
 
       .badge-transport {
-        font-family: ui-monospace, monospace;
+        font-family: var(--ar-font-mono);
         background: var(--ar-bg-100);
         padding: 0.15rem 0.4rem;
-        border-radius: 4px;
+        border-radius: var(--ar-radius-xs);
         font-weight: 600;
         font-size: 0.75rem;
         width: fit-content;
       }
 
       .badge-bin {
-        font-family: ui-monospace, monospace;
+        font-family: var(--ar-font-mono);
         background: #e0f2fe;
         color: #0369a1;
         padding: 0.15rem 0.45rem;
-        border-radius: 4px;
+        border-radius: var(--ar-radius-xs);
         font-size: 0.75rem;
         font-weight: 600;
       }
@@ -499,7 +498,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       .info-card {
         background: var(--ar-bg-50);
         padding: 0.75rem 1rem;
-        border-radius: 6px;
+        border-radius: var(--ar-radius-chip);
         border: 1px solid var(--ar-line-200);
 
         h5 {
@@ -518,7 +517,7 @@ import { ArGrid } from '@autoreach/ui/grid';
 
       .lines-table-wrapper {
         border: 1px solid var(--ar-line-200);
-        border-radius: 6px;
+        border-radius: var(--ar-radius-chip);
         overflow-x: auto;
       }
 
@@ -550,7 +549,7 @@ import { ArGrid } from '@autoreach/ui/grid';
         color: #b91c1c;
       }
       .font-mono {
-        font-family: ui-monospace, monospace;
+        font-family: var(--ar-font-mono);
       }
 
       .form-grid {
@@ -578,7 +577,7 @@ import { ArGrid } from '@autoreach/ui/grid';
         .form-control {
           padding: 0.45rem 0.65rem;
           border: 1px solid var(--ar-line-300);
-          border-radius: 6px;
+          border-radius: var(--ar-radius-chip);
           font-size: 0.82rem;
         }
       }

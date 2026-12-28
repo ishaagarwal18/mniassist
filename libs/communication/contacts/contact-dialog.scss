@@ -28,7 +28,7 @@
   gap: 12px;
   padding: 14px 16px;
   border: 1.5px dashed #cbd5e1;
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: #f8fafc;
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -59,7 +59,7 @@
   &__badge {
     width: 28px;
     height: 28px;
-    border-radius: 6px;
+    border-radius: var(--ar-radius-chip);
     background: #e2e8f0;
     color: #475569;
     display: flex;
@@ -120,7 +120,7 @@
   padding: 10px 12px;
   background: #ffffff;
   border: 1px solid #e2e8f0;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   cursor: pointer;
   transition: all 0.15s ease;
   overflow: hidden;
@@ -154,7 +154,7 @@
   &__icon-box {
     width: 34px;
     height: 34px;
-    border-radius: 7px;
+    border-radius: var(--ar-radius-control);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -203,8 +203,7 @@
   padding: 10px 14px;
   background: #f0fdf4;
   border: 1px solid #bbf7d0;
-  border-radius: 8px;
-
+  border-radius: var(--ar-radius-inset);
   &__icon {
     width: 22px;
     height: 22px;
@@ -259,7 +258,7 @@
   &__icon-wrap {
     width: 24px;
     height: 24px;
-    border-radius: 6px;
+    border-radius: var(--ar-radius-chip);
     background: #f1f5f9;
     color: #475569;
     display: flex;
@@ -348,7 +347,7 @@
     color: #0284c7;
     background: #e0f2fe;
     padding: 1px 7px;
-    border-radius: 4px;
+    border-radius: var(--ar-radius-xs);
     border: 1px solid #bae6fd;
   }
 
@@ -357,7 +356,7 @@
     height: 40px;
     padding: 0 12px;
     border: 1px solid #cbd5e1;
-    border-radius: 8px;
+    border-radius: var(--ar-radius-inset);
     background: #ffffff;
     font: 400 var(--ar-fs-md) var(--ar-font-sans);
     color: #0f172a;
@@ -375,7 +374,7 @@
     &:focus {
       outline: none;
       border-color: #0284c7;
-      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+      box-shadow: var(--ar-focus-ring);
     }
 
     &--readonly {

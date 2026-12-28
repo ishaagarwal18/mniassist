@@ -25,7 +25,7 @@ const plusDaysLocal = (days: number) =>
   template: `
     <ar-topbar
       help="Plan a production batch: the product, quantity, start and finish dates and supervisor."
-      title="New Work Order"
+      title="New work order"
       subtitle="Production batches: routing stages, material kitting, QC inspections and shop floor dispatch"
     >
       <div actions class="topbar-actions">
@@ -235,7 +235,7 @@ const plusDaysLocal = (days: number) =>
 
       .page-container {
         padding: 1.5rem 2rem;
-        max-width: 960px;
+        max-width: var(--ar-page-default);
         margin: 0 auto;
       }
 
@@ -254,7 +254,7 @@ const plusDaysLocal = (days: number) =>
       .bom-banner {
         background: #f0fdf4;
         border: 1px solid #bbf7d0;
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         padding: 1rem 1.25rem;
         display: flex;
         align-items: center;
@@ -288,7 +288,7 @@ const plusDaysLocal = (days: number) =>
           border: 1px solid #86efac;
           color: #166534;
           padding: 0.35rem 0.75rem;
-          border-radius: 4px;
+          border-radius: var(--ar-radius-xs);
           font-size: 0.8rem;
           font-weight: 500;
           cursor: pointer;
@@ -338,7 +338,7 @@ const plusDaysLocal = (days: number) =>
       .ar-field__input {
         padding: 0.55rem 0.85rem;
         border: 1px solid var(--ar-line-300);
-        border-radius: 6px;
+        border-radius: var(--ar-radius-chip);
         font-size: 0.9rem;
         background: #ffffff;
         color: #0f172a;
@@ -349,12 +349,12 @@ const plusDaysLocal = (days: number) =>
         &:focus {
           outline: none;
           border-color: #0284c7;
-          box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+          box-shadow: var(--ar-focus-ring);
         }
       }
 
       .font-mono {
-        font-family: monospace;
+        font-family: var(--ar-font-mono);
       }
 
       .form-error-alert {
@@ -362,7 +362,7 @@ const plusDaysLocal = (days: number) =>
         border: 1px solid #fecaca;
         color: #b91c1c;
         padding: 0.85rem 1rem;
-        border-radius: 6px;
+        border-radius: var(--ar-radius-chip);
         display: flex;
         align-items: center;
         gap: 0.5rem;

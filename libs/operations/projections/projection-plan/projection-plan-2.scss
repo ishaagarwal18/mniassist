@@ -56,7 +56,7 @@
     min-width: 18px;
     height: 18px;
     padding: 0 5px;
-    border-radius: 999px;
+    border-radius: var(--ar-radius-pill);
     background: var(--ar-bg-100);
     border: 1px solid var(--ar-line-200);
     font-size: var(--ar-fs-xs);
@@ -84,7 +84,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--ar-shadow-card);
   overflow: hidden;
 
   .table-card-head {
@@ -213,14 +213,14 @@
     flex: 1;
     height: 6px;
     background: var(--ar-line-200);
-    border-radius: 999px;
+    border-radius: var(--ar-radius-pill);
     overflow: hidden;
   }
 
   .tbl-progress-fill {
     height: 100%;
     background: var(--ar-primary);
-    border-radius: 999px;
+    border-radius: var(--ar-radius-pill);
   }
 
   .tbl-progress-pct {
@@ -244,7 +244,7 @@
     color: var(--ar-green-600);
     background: var(--ar-green-100);
     padding: 1px 5px;
-    border-radius: 4px;
+    border-radius: var(--ar-radius-xs);
     border: 1px solid var(--ar-green-200);
   }
 
@@ -267,8 +267,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-
+  box-shadow: var(--ar-shadow-card);
   .assumptions-header {
     display: flex;
     align-items: center;
@@ -281,7 +280,7 @@
     justify-content: center;
     width: 28px;
     height: 28px;
-    border-radius: 7px;
+    border-radius: var(--ar-radius-control);
     background: var(--ar-blue-100);
     color: var(--ar-blue-600);
     flex-shrink: 0;
@@ -320,7 +319,7 @@
     flex-direction: column;
     gap: 4px;
     padding: 10px 14px;
-    border-radius: 8px;
+    border-radius: var(--ar-radius-inset);
     border: 1px solid var(--ar-line-200);
     background: var(--ar-bg-50);
 
@@ -387,8 +386,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
-
+  box-shadow: var(--ar-shadow-card);
   .notes-header {
     display: flex;
     align-items: center;
@@ -422,7 +420,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  box-shadow: var(--ar-shadow-card);
   overflow: hidden;
 
   .lines-toolbar-card {
@@ -475,7 +473,7 @@
       height: 32px;
       padding: 0 24px 0 26px;
       border: 1px solid var(--ar-line-300);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       background: var(--ar-white);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
       color: var(--ar-ink-900);

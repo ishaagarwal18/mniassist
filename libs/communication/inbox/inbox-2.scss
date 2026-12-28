@@ -23,7 +23,7 @@
   padding: 12px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
 }
 
 /* The customer panel is a slide-over below 1366px. List + panel + the 224px sidebar left a 336px conversation at
@@ -174,7 +174,7 @@
 .bubble__action {
   align-self: flex-start;
   border: 1px solid var(--ar-line-200);
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   background: var(--ar-white);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-teal-700, #0f766e);
@@ -211,7 +211,7 @@
 
 .photo-more {
   border: 1px solid var(--ar-line-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   margin: 4px 0 0;
   padding: 6px 10px 8px;
   display: flex;
@@ -238,7 +238,7 @@
   gap: 6px;
   padding: 4px 10px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   background: var(--ar-white);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
@@ -365,13 +365,13 @@
   padding: 4px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   box-shadow: 0 8px 24px rgb(0 0 0 / 12%);
 }
 
 .thread__snooze-menu a {
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   font-size: var(--ar-fs-sm);
   color: var(--ar-ink-900);
   text-decoration: none;
@@ -397,7 +397,7 @@
 .thread__snooze-menu button {
   padding: 8px 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: none;
   text-align: left;
   font: inherit;
@@ -476,7 +476,7 @@
   display: grid;
   place-items: center;
   border: 2px solid var(--ar-white);
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   font: 700 var(--ar-fs-xs)/1 var(--ar-font-sans);
   color: #fff;
   background: var(--ar-ink-500);
@@ -513,7 +513,7 @@
   padding: 0 5px;
   display: grid;
   place-items: center;
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   background: var(--ar-blue-600);
   color: #fff;
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
@@ -558,7 +558,7 @@
 }
 .thread__day span {
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
 }

@@ -27,7 +27,7 @@ import { ArVoiceConversations } from './voice-conversations';
     `
       .page-container {
         padding: 1.25rem 1.5rem 2rem;
-        max-width: 1000px;
+        max-width: var(--ar-page-default);
       }
     `,
   ],

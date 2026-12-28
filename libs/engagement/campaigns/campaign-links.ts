@@ -80,7 +80,7 @@ import { campaignLinkGroups } from './campaign-links.logic';
       align-items: center;
       gap: 6px;
       padding: 4px 6px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       text-decoration: none;
       color: var(--ar-ink-900);
       font: 500 0.84rem var(--ar-font-sans);

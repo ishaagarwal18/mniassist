@@ -161,7 +161,7 @@ type Slot = 'quotation' | 'salesOrder' | 'invoice';
       padding: 8px;
       background: #fff;
       border: 1px solid var(--ar-line-100);
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
     }
     .mini__head {
       height: 10px;

@@ -14,7 +14,7 @@ import { ArTicketSettingsDialog } from './ticket-settings-dialog';
   template: `
     <ar-topbar
       help="Response times by priority, the public ticket portal, and the WhatsApp templates for sign-off and breakdown updates."
-      title="Helpdesk Settings"
+      title="Helpdesk settings"
       subtitle="Response SLAs by priority, automated notifications and customer ticket portal"
     >
       @if (canEscalate()) {
@@ -30,7 +30,7 @@ import { ArTicketSettingsDialog } from './ticket-settings-dialog';
     `
       .page-container {
         padding: 1.25rem 1.5rem 2rem;
-        max-width: 800px;
+        max-width: var(--ar-page-form);
       }
     `,
   ],

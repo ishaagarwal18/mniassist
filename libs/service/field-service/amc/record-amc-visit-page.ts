@@ -15,10 +15,10 @@ import { ArButton, ArCard } from '@autoreach/ui';
   template: `
     <ar-topbar
       help="Close a planned maintenance visit: what the engineer checked and found, and the customer's sign-off."
-      title="Record Completed PM Visit"
+      title="Record completed PM visit"
       subtitle="Sign off scheduled preventive maintenance visit and log field engineer findings"
     >
-      <button ar-button="ghost" (click)="cancel()">Back to AMC Contracts</button>
+      <button ar-button="ghost" (click)="cancel()">Back to AMC contracts</button>
     </ar-topbar>
 
     <div class="page-container ar-scroll">

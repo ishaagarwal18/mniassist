@@ -347,7 +347,7 @@ import { ArDialog } from '@autoreach/ui/dialog';
     .suggestion {
       background: var(--ar-surface-100);
       padding: 12px;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
     }
     .pager {
       display: flex;

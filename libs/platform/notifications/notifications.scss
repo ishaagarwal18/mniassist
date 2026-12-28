@@ -41,7 +41,7 @@
 .tab__n {
   font-size: var(--ar-fs-xs);
   padding: 1px 6px;
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   background: var(--ar-bg-200);
   color: var(--ar-ink-500);
 }
@@ -78,7 +78,7 @@
   width: 28px;
   height: 28px;
   flex: none;
-  border-radius: 7px;
+  border-radius: var(--ar-radius-control);
   display: grid;
   place-items: center;
 }

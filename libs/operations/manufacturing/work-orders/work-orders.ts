@@ -801,7 +801,7 @@ export function progressPercent(
     .wo__filter {
       padding: 5px 12px;
       border: 1px solid var(--ar-line-300);
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-white);
       cursor: pointer;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -883,7 +883,7 @@ export function progressPercent(
       height: 48px;
       display: grid;
       place-items: center;
-      border-radius: 12px;
+      border-radius: var(--ar-radius-modal);
       background: var(--ar-blue-100);
       color: var(--ar-blue-700);
     }
@@ -1006,7 +1006,7 @@ export function progressPercent(
       height: 28px;
       display: grid;
       place-items: center;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       border: 2px solid var(--ar-line-300);
       background: var(--ar-white);
       font: 700 var(--ar-fs-xs) var(--ar-font-sans);

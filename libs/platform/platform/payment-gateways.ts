@@ -586,7 +586,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
     .hook code {
       background: var(--ar-surface-100);
       padding: 3px 6px;
-      border-radius: 4px;
+      border-radius: var(--ar-radius-xs);
       font-size: var(--ar-fs-xs);
     }
     .mode {
@@ -642,7 +642,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
     .test {
       margin: 0;
       padding: 0.5rem 0.75rem;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .test--ok {

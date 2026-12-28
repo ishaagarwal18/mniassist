@@ -85,7 +85,7 @@ export function toVariables(values: readonly string[]): Record<string, string> {
     }
     .pv__msg {
       background: var(--ar-surface-100, #f3f4f6);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       padding: 12px;
       white-space: pre-wrap;
       font: 400 var(--ar-fs-md)/1.5 var(--ar-font-sans);
@@ -107,7 +107,7 @@ export function toVariables(values: readonly string[]): Record<string, string> {
       margin: 8px 6px 0 0;
       padding: 4px 10px;
       border: 1px solid var(--ar-line-200, #d1d5db);
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       font-size: var(--ar-fs-sm);
     }
     .pv__warn {

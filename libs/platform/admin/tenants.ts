@@ -248,7 +248,7 @@ import { ArWalletCreditDialog } from './wallet-credit-dialog';
       padding: 20px;
     }
     .page__col {
-      max-width: 800px;
+      max-width: var(--ar-page-form);
       display: flex;
       flex-direction: column;
       gap: 16px;

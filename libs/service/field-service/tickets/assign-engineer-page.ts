@@ -23,7 +23,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
   template: `
     <ar-topbar
       help="Send a field engineer to a ticket and set when they will reach the site."
-      title="Dispatch & Assign Field Engineer"
+      title="Dispatch & assign field engineer"
       subtitle="Assign an on-site engineer and schedule the visit date for the selected ticket"
     >
       <button ar-button type="button" variant="ghost" (click)="cancel()">Back to tickets</button>

@@ -28,7 +28,7 @@
   gap: 18px;
   background: #fff;
   border: 1px solid var(--sg-line);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
 }
 
 .sg__head {
@@ -69,7 +69,7 @@
 .sg__card {
   padding: 16px 18px;
   border: 1px solid var(--sg-line);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
 }
 .sg__card h2 {
   margin: 0 0 6px;
@@ -118,7 +118,7 @@
   display: block;
   font-size: var(--ar-fs-xs);
   color: var(--sg-soft);
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--ar-font-mono);
 }
 
 .sg__sum {
@@ -181,7 +181,7 @@
     sans-serif;
   color: var(--sg-ink);
   border: 1px solid var(--ar-line-300);
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: #fff;
   width: 100%;
   box-sizing: border-box;
@@ -212,7 +212,7 @@
 .sg__err {
   margin: 0;
   padding: 10px 12px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: var(--ar-red-100);
   color: var(--ar-red-600);
   font-size: var(--ar-fs-md);
@@ -235,7 +235,7 @@
   color: #fff;
   background: var(--sg-accent, var(--ar-blue-600));
   border: 1px solid var(--sg-accent, var(--ar-blue-600));
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
 }
 .sg__btn:disabled {
   opacity: 0.5;

@@ -33,7 +33,7 @@
   gap: 14px;
   padding: 16px 20px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   background: var(--ar-surface);
 }
 .at__hero-top {
@@ -51,7 +51,7 @@
 }
 .at__kind {
   padding: 3px 9px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: var(--ar-ink-800);
   color: #fff;
   font: 700 var(--ar-fs-xs) var(--ar-font-sans);
@@ -153,7 +153,7 @@
 .at__card {
   padding: 16px 18px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   background: var(--ar-surface);
   min-width: 0;
 }
@@ -203,7 +203,7 @@
   padding: 12px;
   border: 1px solid var(--ar-line-200);
   border-left: 4px solid var(--ar-line-200);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: var(--ar-surface);
 }
 .at__item.is-pass {
@@ -262,7 +262,7 @@
 }
 .at__punch-tag {
   padding: 2px 7px;
-  border-radius: 4px;
+  border-radius: var(--ar-radius-xs);
   background: var(--ar-red-500);
   color: #fff;
   font: 700 var(--ar-fs-xs) var(--ar-font-sans);
@@ -310,14 +310,14 @@
   display: inline-flex;
   padding: 2px;
   border: 1px solid var(--ar-line-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
 }
 .at__seg button {
   min-width: 46px;
   padding: 5px 10px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: transparent;
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
@@ -347,7 +347,7 @@
   width: 26px;
   height: 26px;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: transparent;
   font: 400 var(--ar-fs-xl)/1 var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -359,7 +359,7 @@
 }
 .at__badge {
   padding: 4px 10px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   font: 700 var(--ar-fs-xs) var(--ar-font-sans);
   background: var(--ar-bg-100);
   color: var(--ar-ink-500);
@@ -420,7 +420,7 @@
   list-style: none;
   margin: 0 0 14px;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
   display: flex;
   flex-direction: column;
@@ -443,7 +443,7 @@
 .at__problem {
   margin: 12px 0 0;
   padding: 8px 10px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: var(--ar-amber-50);
   color: var(--ar-amber-800);
   font: 500 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
@@ -466,7 +466,7 @@
   min-width: 0;
   overflow-wrap: anywhere;
   padding: 6px 8px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   border: 1px solid var(--ar-line-100);
   background: var(--ar-bg-50);
   font: 400 var(--ar-fs-xs) var(--ar-font-mono, monospace);
@@ -474,7 +474,7 @@
 
 /* Skeleton */
 .at__skel {
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   background: linear-gradient(90deg, var(--ar-bg-100), var(--ar-bg-50), var(--ar-bg-100));
   background-size: 200% 100%;
   animation: at-shimmer 1.2s linear infinite;

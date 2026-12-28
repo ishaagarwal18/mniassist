@@ -42,7 +42,7 @@
   place-items: center;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: transparent;
   color: var(--ar-ink-500);
   cursor: pointer;
@@ -85,7 +85,7 @@
   min-width: 16px;
   height: 16px;
   padding: 0 4px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-red-500);
   color: #fff;
   font: 600 11px/16px var(--ar-font-sans); /* style-tokens: allow */
@@ -112,7 +112,7 @@
 .rsb__pop {
   position: absolute;
   right: calc(100% + 10px);
-  z-index: 1000;
+  z-index: var(--ar-z-popover);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card, 10px);
@@ -265,7 +265,7 @@
   :host {
     position: fixed;
     inset: 0 0 0 auto;
-    z-index: 1100;
+    z-index: var(--ar-z-toast);
     width: 68px;
     padding: 16px 0;
     transform: translateX(100%);
@@ -310,7 +310,7 @@
 }
 .rsb__help-dialog {
   border: 1px solid var(--ar-line-200);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   padding: 0 10px;
   font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
 }

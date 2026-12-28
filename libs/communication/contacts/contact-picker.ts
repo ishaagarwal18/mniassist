@@ -268,7 +268,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
     .cp__chosen-avatar {
       width: 32px;
       height: 32px;
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: #2563eb;
       color: #ffffff;
       font-weight: 700;
@@ -313,7 +313,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
       background: #ffffff;
       border: 1px solid var(--ar-line-300);
       padding: 5px 10px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       cursor: pointer;
       font-size: var(--ar-fs-xs);
       font-weight: 600;
@@ -368,7 +368,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
       margin: 6px 0 0;
       padding: 6px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       max-height: 220px;
       overflow-y: auto;
       background: #ffffff;
@@ -393,7 +393,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
       text-align: left;
       padding: 8px 10px;
       border: 0;
-      border-radius: 7px;
+      border-radius: var(--ar-radius-control);
       background: none;
       cursor: pointer;
       transition: background 0.12s ease;
@@ -406,7 +406,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
     .cp__row-avatar {
       width: 28px;
       height: 28px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       background: var(--ar-blue-100);
       color: #2563eb;
       font-size: var(--ar-fs-xs);
@@ -469,7 +469,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
       padding: 10px 12px;
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       margin-top: 6px;
     }
 
@@ -486,7 +486,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
       margin-top: 8px;
       padding: 6px 10px;
       border: 1px dashed var(--ar-blue-200);
-      border-radius: 7px;
+      border-radius: var(--ar-radius-control);
       background: var(--ar-blue-100);
       cursor: pointer;
       font-size: var(--ar-fs-sm);
@@ -508,7 +508,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
       margin-top: 10px;
       padding: 14px;
       border: 1px solid var(--ar-blue-200);
-      border-radius: 10px;
+      border-radius: var(--ar-radius-card);
       background: var(--ar-bg-50);
     }
 
@@ -555,7 +555,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
     .cp__save {
       padding: 6px 14px;
       border: 0;
-      border-radius: 7px;
+      border-radius: var(--ar-radius-control);
       background: #2563eb;
       color: #ffffff;
       cursor: pointer;
@@ -584,7 +584,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
     .cp__scan-btn {
       padding: 6px 12px;
       border: 1px dashed var(--ar-blue-200);
-      border-radius: 7px;
+      border-radius: var(--ar-radius-control);
       background: var(--ar-blue-100);
       color: #2563eb;
       font-size: var(--ar-fs-sm);
@@ -601,7 +601,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
     .cp__scan-lang {
       padding: 5px 8px;
       border: 1px solid var(--ar-line-300);
-      border-radius: 7px;
+      border-radius: var(--ar-radius-control);
       font-size: var(--ar-fs-sm);
       background: #ffffff;
     }

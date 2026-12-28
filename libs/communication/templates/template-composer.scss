@@ -290,7 +290,7 @@
   gap: 4px;
   height: 120px;
   margin: -1px -1px 5px;
-  border-radius: 6px;
+  border-radius: var(--ar-radius-chip);
   background: rgba(0, 0, 0, 0.06);
   color: #54656f;
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
@@ -338,7 +338,7 @@
   gap: 6px;
   padding: 8px;
   background: #fff;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   color: #009de2;
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   box-shadow: 0 1px 0.5px rgba(0, 0, 0, 0.13);

@@ -635,7 +635,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg__badge {
       flex: none;
       padding: 3px 10px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-blue-100);
       border: 1px solid var(--ar-blue-200);
       color: var(--ar-blue-700);

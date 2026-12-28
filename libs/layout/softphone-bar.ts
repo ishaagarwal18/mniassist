@@ -150,7 +150,7 @@ import { ArButton, ArIcon } from '@autoreach/ui';
       align-items: center;
       gap: 7px;
       padding: 7px 14px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       border: 1px solid var(--ar-line-200);
       background: var(--ar-white);
       box-shadow: 0 8px 24px rgba(16, 20, 26, 0.16);

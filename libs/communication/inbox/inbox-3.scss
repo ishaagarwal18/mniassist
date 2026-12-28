@@ -79,7 +79,7 @@
   margin: 0 auto;
   max-height: min(70dvh, 420px);
   overflow-y: auto;
-  z-index: 1100;
+  z-index: var(--ar-z-toast);
 }
 
 /* Tablets: Filters and My @mentions sit at the left of the page header, and their panels (anchored right: 0) opened

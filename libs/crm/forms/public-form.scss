@@ -36,7 +36,7 @@
   gap: 16px;
   background: #fff;
   border: 1px solid var(--pf-line);
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
 }
 .pf--embedded .pf__card {
   border: 0;
@@ -86,7 +86,7 @@
   color: inherit;
   background: #fff;
   border: 1px solid var(--pf-line);
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
 }
 .pf__input:focus-visible,
 .pf__btn:focus-visible,
@@ -116,7 +116,7 @@ textarea.pf__input {
 .pf__fail {
   margin: 0;
   padding: 10px 12px;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   background: var(--ar-red-100);
   color: var(--pf-bad);
   font-weight: 500;
@@ -143,7 +143,7 @@ textarea.pf__input {
   color: #fff;
   background: var(--pf-accent);
   border: 0;
-  border-radius: 8px;
+  border-radius: var(--ar-radius-inset);
   cursor: pointer;
 }
 .pf__btn[disabled] {

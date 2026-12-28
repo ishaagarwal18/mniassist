@@ -259,7 +259,7 @@ const FIELDS: {
     .langs__tab {
       border: 1px solid var(--ar-line-200);
       background: var(--ar-white);
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       padding: 4px 12px;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700, #344054);
@@ -278,7 +278,7 @@ const FIELDS: {
       margin: 0;
       padding: 12px;
       background: var(--ar-bg-100);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       font: 400 var(--ar-fs-sm)/1.55 var(--ar-font-mono, ui-monospace, monospace);
       white-space: pre-wrap;
       overflow-x: auto;

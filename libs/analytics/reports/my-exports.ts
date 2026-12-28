@@ -144,7 +144,7 @@ export function fileSize(bytes: number): string {
   styles: `
     .me {
       padding: 20px;
-      max-width: 820px;
+      max-width: var(--ar-page-form);
     }
     .me {
       display: grid;

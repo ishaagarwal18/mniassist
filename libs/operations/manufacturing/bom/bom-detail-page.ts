@@ -39,7 +39,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       "
       subtitle="Assembly breakdown, multi-level component explosion, cost roll-up and routing stages"
     >
-      <button ar-button variant="ghost" (click)="back()">Back to BOM Registry</button>
+      <button ar-button variant="ghost" (click)="back()">Back to BOM registry</button>
     </ar-topbar>
 
     <div class="page-container ar-scroll">
@@ -162,7 +162,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
 
         <!-- Footer Actions -->
         <div class="footer-actions">
-          <button ar-button variant="ghost" (click)="back()">Back to BOM Registry</button>
+          <button ar-button variant="ghost" (click)="back()">Back to BOM registry</button>
           <button
             ar-button
             variant="primary"
@@ -205,7 +205,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       @use 'breakpoints' as bp;
       .page-container {
         padding: 1.5rem 2rem 3rem;
-        max-width: 1200px;
+        max-width: var(--ar-page-default);
       }
       .meta-row {
         display: flex;

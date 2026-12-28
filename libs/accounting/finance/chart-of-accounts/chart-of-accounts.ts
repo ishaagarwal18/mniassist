@@ -38,7 +38,7 @@ import { ArGrid } from '@autoreach/ui/grid';
   template: `
     <ar-topbar
       help="The ledger accounts every voucher, invoice and statement posts to, grouped as assets, liabilities, income and expenses."
-      title="Chart of Accounts (General Ledger)"
+      title="Chart of accounts (general ledger)"
     >
       <div actions class="topbar-actions">
         <a ar-button="ghost" routerLink="/finance/document-posting">Document posting</a>
@@ -363,13 +363,12 @@ import { ArGrid } from '@autoreach/ui/grid';
       .kpi-card {
         background: var(--ar-surface, #ffffff);
         border: 1px solid var(--ar-border, #e2e8f0);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         padding: 1rem 1.25rem;
         display: flex;
         flex-direction: column;
         gap: 0.25rem;
-        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
-
+        box-shadow: var(--ar-shadow-card);
         &.teal {
           border-left: 4px solid #0d9488;
         }
@@ -413,7 +412,7 @@ import { ArGrid } from '@autoreach/ui/grid';
           width: 100%;
           padding: 0.5rem 0.85rem;
           border: 1px solid var(--ar-border, #cbd5e1);
-          border-radius: 6px;
+          border-radius: var(--ar-radius-chip);
           font-size: 0.875rem;
           background: var(--ar-surface, #ffffff);
         }
@@ -445,9 +444,9 @@ import { ArGrid } from '@autoreach/ui/grid';
       .table-card {
         background: var(--ar-surface, #ffffff);
         border: 1px solid var(--ar-border, #e2e8f0);
-        border-radius: 8px;
+        border-radius: var(--ar-radius-inset);
         overflow: hidden;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+        box-shadow: var(--ar-shadow-card);
       }
 
       .data-table {
@@ -472,12 +471,12 @@ import { ArGrid } from '@autoreach/ui/grid';
       }
 
       .code-badge {
-        font-family: monospace;
+        font-family: var(--ar-font-mono);
         font-weight: 700;
         background: var(--ar-bg-100);
         color: #0f172a;
         padding: 2px 6px;
-        border-radius: 4px;
+        border-radius: var(--ar-radius-xs);
         font-size: 0.85rem;
       }
 
@@ -520,7 +519,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       }
 
       .balance-value {
-        font-family: monospace;
+        font-family: var(--ar-font-mono);
         font-size: 0.9rem;
         font-weight: 700;
 

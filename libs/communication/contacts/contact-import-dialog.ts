@@ -606,7 +606,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
     }
     .im__bar {
       height: 8px;
-      border-radius: 999px;
+      border-radius: var(--ar-radius-pill);
       background: var(--ar-bg-100);
       overflow: hidden;
     }

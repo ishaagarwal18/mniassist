@@ -94,7 +94,7 @@ import { VoiceAgentVersion } from './voice-agent.service';
       overflow-wrap: anywhere;
       font-size: 0.85em;
       border: 1px solid var(--ar-line-200);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       padding: 8px;
       max-height: 320px;
       overflow: auto;

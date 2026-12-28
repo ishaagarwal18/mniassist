@@ -59,7 +59,7 @@
   color: #fff;
 }
 .btn--primary {
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   box-shadow: 0 7px 24px #a522d44d;
 }
 .btn--primary:hover {
@@ -111,7 +111,7 @@
   display: inline-flex;
   padding: 9px 15px;
   border: 1px solid #aa64d44d;
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   background: #ffffff0d;
   color: #e9c9ff;
   font: 650 0.82rem var(--ar-font-sans);
@@ -132,7 +132,7 @@
   min-height: 48px;
 }
 .btn--light {
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   border-color: #a06bc77a;
 }
 .hero__note {
@@ -302,7 +302,7 @@
   display: inline-flex;
   padding: 6px 12px;
   border: 1px solid #eacbf4;
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   background: #fbf1ff;
   color: #a520ba;
   font: 700 0.72rem var(--ar-font-sans);
@@ -339,7 +339,7 @@
   place-items: center;
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
   background: var(--lp-soft);
 }
 .outcome-card__number,
@@ -377,7 +377,7 @@
 .journey button {
   padding: 10px 14px;
   border: 1px solid #e0cdec;
-  border-radius: 999px;
+  border-radius: var(--ar-radius-pill);
   background: #fff;
   color: #24354b;
   font: 600 0.9rem var(--ar-font-sans);
@@ -472,7 +472,7 @@
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 10px;
+  border-radius: var(--ar-radius-card);
 }
 .estimate-band__grid {
   display: grid;
@@ -491,7 +491,7 @@
   margin-top: 20px;
   padding: 12px 16px;
   border: 1px solid var(--lp-border);
-  border-radius: 12px;
+  border-radius: var(--ar-radius-modal);
   background: var(--lp-soft);
   color: var(--lp-accent);
   font-size: 0.85rem;

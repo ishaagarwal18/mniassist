@@ -547,7 +547,7 @@ const blankForm = (): FunctionForm => ({
       gap: 12px;
       padding: 12px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-surface-100);
     }
     .fns__grid {
@@ -563,7 +563,7 @@ const blankForm = (): FunctionForm => ({
       display: grid;
       gap: 8px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       padding: 8px 10px;
       min-width: 0;
     }
@@ -617,7 +617,7 @@ const blankForm = (): FunctionForm => ({
     .fns__test-card {
       padding: 12px 16px;
       border: 1px solid var(--ar-line-200);
-      border-radius: 8px;
+      border-radius: var(--ar-radius-inset);
       background: var(--ar-surface-100);
       display: grid;
       gap: 12px;
@@ -640,7 +640,7 @@ const blankForm = (): FunctionForm => ({
       white-space: pre-wrap;
       overflow-wrap: anywhere;
       background: var(--ar-bg-100);
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       font-size: 0.85em;
     }
   `,

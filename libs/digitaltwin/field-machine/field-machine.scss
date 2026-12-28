@@ -41,7 +41,7 @@
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .fm__mono {
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--ar-font-mono);
 }
 .fm__tabs {
   display: grid;

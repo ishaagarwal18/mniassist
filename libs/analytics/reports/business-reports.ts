@@ -618,7 +618,7 @@ type Tab = (typeof TABS)[number];
       place-items: center;
       width: 24px;
       height: 24px;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       font: 700 var(--ar-fs-xs) var(--ar-font-sans);
       color: #fff;
       background: var(--ar-ink-400);

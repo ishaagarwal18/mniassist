@@ -21,7 +21,7 @@ import { readApiError } from '@autoreach/core/util/api-error';
   template: `
     <ar-topbar
       help="Which parts each machine model wears out and how often, so spares reminders go out on time."
-      title="Spare Part Replacement Rules"
+      title="Spare part replacement rules"
       subtitle="Scheduled consumable wear-part intervals by machinery make and model"
     >
       <button ar-button type="button" variant="ghost" (click)="back()">Back to Spares Due</button>
@@ -254,7 +254,7 @@ import { readApiError } from '@autoreach/core/util/api-error';
       @use 'breakpoints' as bp;
       .page-container {
         padding: 1.5rem 2rem 3rem;
-        max-width: 1040px;
+        max-width: var(--ar-page-default);
         display: flex;
         flex-direction: column;
         gap: 1.5rem;

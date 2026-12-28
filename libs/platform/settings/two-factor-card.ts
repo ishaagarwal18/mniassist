@@ -301,7 +301,7 @@ const LOW_RECOVERY_CODES = 3;
       margin: 14px 0;
       padding: 12px 16px;
       list-style: none;
-      border-radius: 6px;
+      border-radius: var(--ar-radius-chip);
       background: var(--ar-ink-50);
       font-size: var(--ar-fs-sm);
     }
