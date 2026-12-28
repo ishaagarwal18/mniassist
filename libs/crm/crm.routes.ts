@@ -105,7 +105,7 @@ export const crmRoutes: Routes = [
   ),
   {
     path: 'network/incoming',
-    title: 'Leads for us · MNI Assist',
+    title: 'Enquiries for us · MNI Assist',
     data: { tab: 'incoming' },
     loadComponent: () => import('./network/network').then((m) => m.ArNetwork),
   },

@@ -565,7 +565,7 @@ export const VOICE_SERVICE_TOPICS: Readonly<Record<string, HelpTopic>> = {
       { name: 'AI calls', text: 'Calls an AI voice agent answered or placed.' },
       { name: 'Resolved by AI', text: 'Calls the AI completed without handing to a person.' },
       { name: 'Goal met', text: 'Share of judged calls where the agent’s goal was met.' },
-      { name: 'Meetings and leads', text: 'Meetings booked and enquiries opened on AI calls.' },
+      { name: 'Meetings and enquiries', text: 'Meetings booked and enquiries opened on AI calls.' },
       { name: 'AI cost', text: 'What the voice providers recorded for the calls.' },
       {
         name: 'Estimated saving',

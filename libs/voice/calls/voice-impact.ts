@@ -212,9 +212,9 @@ export function shareOf(part: number, whole: number): number {
             "
           />
           <ar-stat-tile
-            label="Meetings and leads"
+            label="Meetings and enquiries"
             [value]="r.meetingsBooked + r.leads"
-            [note]="r.meetingsBooked + ' meetings · ' + r.leads + ' leads'"
+            [note]="r.meetingsBooked + ' meetings · ' + r.leads + ' enquiries'"
             tone="teal"
           />
           <ar-stat-tile

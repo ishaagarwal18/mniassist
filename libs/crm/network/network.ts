@@ -38,9 +38,9 @@ import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '@autoreach/ui/grid';
 
-const TAB_LEADS = 'Routed leads';
+const TAB_LEADS = 'Routed enquiries';
 const TAB_DEALERS = 'Dealers';
-const TAB_INCOMING = 'Leads for us';
+const TAB_INCOMING = 'Enquiries for us';
 
 interface TerritoryDraft {
   states: string;
@@ -118,7 +118,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
 
           @switch (tab()) {
             @case (leadsTab) {
-              <div class="filters" role="group" aria-label="Filter leads">
+              <div class="filters" role="group" aria-label="Filter enquiries">
                 @for (f of leadFilters; track f.label) {
                   <button
                     type="button"
@@ -133,7 +133,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
               @if (visibleLeads().length === 0) {
                 <p class="nw__hint">
                   @if (leads().length === 0) {
-                    No leads routed yet. Open an enquiry on the board and choose “Route to a
+                    No enquiries routed yet. Open an enquiry on the board and choose “Route to a
                     dealer”.
                   } @else {
                     Nothing here.
@@ -185,7 +185,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
               @if (dealers().length === 0) {
                 <p class="nw__hint">
                   No dealers yet. Invite one: they get a code to enter in their own MNI Assist
-                  workspace, and from then on you can send them leads in their territory.
+                  workspace, and from then on you can send them enquiries in their territory.
                 </p>
               }
               <ul class="list">
@@ -233,7 +233,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
                             [disabled]="busy() === d.id"
                             (click)="linkAction(d, 'suspend')"
                           >
-                            Pause new leads
+                            Pause new enquiries
                           </button>
                         } @else if (d.state === 'Suspended') {
                           <button
@@ -265,9 +265,9 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
             @case (incomingTab) {
               @if (!runsNetwork()) {
                 <p class="nw__hint">
-                  Joining an OEM's dealer network and receiving its leads is free on every plan.
-                  Running your own dealer network (inviting dealers and routing leads to them) is
-                  part of Enterprise.
+                  Joining an OEM's dealer network and receiving its enquiries is free on every plan.
+                  Running your own dealer network (inviting dealers and routing enquiries to them)
+                  is part of Enterprise.
                 </p>
               }
               @if (canManage()) {
@@ -416,8 +416,8 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
         >
           @if (created(); as c) {
             <p class="nw__hint">
-              Send <b>{{ c.dealerName }}</b> this code. They enter it under Dealer network → Leads
-              for us in their own MNI Assist workspace. It works once, for 14 days.
+              Send <b>{{ c.dealerName }}</b> this code. They enter it under Dealer network →
+              Enquiries for us in their own MNI Assist workspace. It works once, for 14 days.
             </p>
             <p class="bigcode ar-mono">{{ c.inviteCode }}</p>
           } @else {
