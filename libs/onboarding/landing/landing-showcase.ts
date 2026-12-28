@@ -47,26 +47,27 @@ import {
     </section>
   `,
   styles: `
-    :host { display:block; color:#f8fafc; background:#07111f; }
+    :host { display:block; }
     section { display:flex; align-items:center; justify-content:center; gap:40px; padding:80px 20px; text-align:center; }
     h2 { margin:0; font-size:clamp(28px,5vw,58px); line-height:1.15; }
 
-    .morph { flex-wrap:wrap; }
+    .morph { flex-wrap:wrap; background:#ecfdf5; color:#064e3b; }
     .shape { width:220px; aspect-ratio:1; background:linear-gradient(160deg,#a5f3fc,#2563eb);
       transition:clip-path 1s cubic-bezier(.7,0,.2,1); animation:turn 16s linear infinite; }
-    .word { display:block; min-width:9ch; color:#34d399; }
+    .word { display:block; min-width:9ch; color:#0f766e; }
     .word span { display:inline-block; animation:up .5s both; }
 
-    .spin { background:#0f1f33; font-size:clamp(34px,7vw,90px); font-weight:700; gap:4vw; }
-    .spin svg { width:clamp(110px,22vw,260px); fill:none; stroke:#22d3ee; stroke-width:2;
+    .spin { background:#fff4e5; color:#431407; font-size:clamp(34px,7vw,90px); font-weight:700; gap:4vw; }
+    .spin svg { width:clamp(110px,22vw,260px); fill:none; stroke:#ea580c; stroke-width:2;
       transition:rotate 1.2s cubic-bezier(.3,1.4,.5,1); }
-    .spin circle { fill:#22d3ee; stroke:none; }
+    .spin circle { fill:#ea580c; stroke:none; }
     .spin:hover svg, .spin:focus svg { rotate:360deg; }
 
+    .lines { background:#134e4a; color:#f0fdfa; }
     .lines h2 { width:min(600px,100%); }
     .lines h2 > span { display:block; overflow:hidden; }
     .lines b { display:block; translate:0 110%; transition:translate .8s ease; }
-    .lines svg { width:100%; fill:none; stroke:#22d3ee; stroke-width:3; }
+    .lines svg { width:100%; fill:none; stroke:#5eead4; stroke-width:3; }
     .lines path { stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.2s .6s ease; }
     .lines.in b { translate:0 0; }
     .lines.in span:last-child b { transition-delay:1.4s; }

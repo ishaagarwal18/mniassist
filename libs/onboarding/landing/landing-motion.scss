@@ -103,3 +103,25 @@
 @keyframes lm-ring { 25% { rotate:18deg; } 75% { rotate:-18deg; } }
 @keyframes lm-travel { to { left:88%; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation:none !important; } }
+
+/* Section colour sequence: no two neighbours match. */
+.lm-stage { background:#1e1b4b; }
+#features { background:#e0f2fe; }
+#features h2 { color:#0c4a6e; }
+#features .eyebrow--dark { color:#0369a1; background:#fff; border-color:#7dd3fc; }
+#features .outcome-card { background:#fff; border-color:#bae6fd; }
+#features .outcome-card h3 { color:#0c4a6e; }
+#features .outcome-card p { color:#475569; }
+#features .fix { color:#0c4a6e; }
+#features .outcome-grid::before { background:#7dd3fc; }
+.journey-band { background:linear-gradient(160deg,#1e1b4b,#312e81); }
+.journey-band .journey__panel { background:#27245c; border-color:#4f46a5; }
+.journey-band .journey__label { color:#a5b4fc; }
+.journey-band .journey__buttons button:not(.is-selected) { background:#27245c; border-color:#4f46a5; color:#e0e7ff; }
+#industries { background:#ecfdf5; }
+#ai { background:#f5f3ff; }
+#estimate { background:#fff4e5; }
+#plans { background:#e0f2fe; }
+#faq { background:#f0fdfa; }
+.cta { background:#f0fdfa; }
+.sf { background:#07111f; }
