@@ -6,6 +6,7 @@ import {
   StockBinDto,
   StockLocationDto,
 } from '@autoreach/api/inventory/inventory.service';
+import { LabelDto, PartDetailsService } from '@autoreach/api/inventory/catalogue.service';
 import { ArButton } from '@autoreach/ui';
 
 /**
@@ -26,12 +27,22 @@ import { ArButton } from '@autoreach/ui';
             >{{ b.locationName }}{{ b.zone ? ' · zone ' + b.zone : ''
             }}{{ b.maxCapacity ? ' · holds ' + b.maxCapacity : '' }}</span
           >
+          <button ar-button type="button" variant="ghost" (click)="label(b)">Label</button>
           <button ar-button type="button" variant="ghost" [disabled]="busy()" (click)="toggle(b)">
             {{ b.isActive ? 'Stop using' : 'Use again' }}
           </button>
         </div>
       } @empty {
         <p class="bin-hint">No bins yet. Add one for each shelf or rack you want a part kept on.</p>
+      }
+      @if (zpl(); as z) {
+        <div class="bin-label">
+          <span class="ar-field__label">Label for {{ z.title }} (ZPL, for a Zebra printer)</span>
+          <pre class="ar-mono">{{ z.zpl }}</pre>
+          <button ar-button type="button" variant="ghost" (click)="download(z)">
+            Download .zpl
+          </button>
+        </div>
       }
       <div class="bin-add">
         <select
@@ -89,6 +100,11 @@ import { ArButton } from '@autoreach/ui';
       flex-direction: column;
       gap: 8px;
     }
+    .bin-label pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      margin: 4px 0;
+    }
     .bin-row {
       display: flex;
       gap: 12px;
@@ -120,6 +136,7 @@ import { ArButton } from '@autoreach/ui';
 })
 export class ArStockBins {
   private readonly api = inject(InventoryService);
+  private readonly parts = inject(PartDetailsService);
 
   readonly locations = input<StockLocationDto[]>([]);
 
@@ -129,6 +146,7 @@ export class ArStockBins {
   protected readonly zone = signal('');
   protected readonly capacity = signal('');
   protected readonly busy = signal(false);
+  protected readonly zpl = signal<LabelDto | null>(null);
   protected readonly error = signal<string | null>(null);
 
   constructor() {
@@ -170,6 +188,24 @@ export class ArStockBins {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  protected async label(b: StockBinDto): Promise<void> {
+    this.error.set(null);
+    try {
+      this.zpl.set(await firstValueFrom(this.parts.getBinLabel(b.id)));
+    } catch (e: unknown) {
+      this.error.set(readApiError(e, 'Could not make the label.'));
+    }
+  }
+
+  protected download(z: LabelDto): void {
+    const url = URL.createObjectURL(new Blob([z.zpl], { type: 'text/plain' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${z.title.replace(/[^\w.-]+/g, '-')}.zpl`;
+    a.click();
+    URL.revokeObjectURL(url);
   }
 
   protected async toggle(b: StockBinDto): Promise<void> {

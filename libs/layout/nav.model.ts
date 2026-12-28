@@ -674,6 +674,13 @@ export const NAV: readonly NavGroup[] = [
     heading: 'Products & documents',
     items: [
       {
+        label: 'Part details',
+        icon: 'products',
+        route: '/stock/parts',
+        feature: 'ErpSync',
+        permission: 'AutoReach.Inventory',
+      },
+      {
         label: 'Products',
         icon: 'products',
         route: '/documents/products',

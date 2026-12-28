@@ -14,12 +14,13 @@ import {
   PartLifecycle,
 } from '@autoreach/api/inventory/catalogue.service';
 import { ArButton } from '@autoreach/ui';
+import { ArBarcodeScanner } from './barcode-scanner';
 import { ArPartPicker, PickedPart } from './part-picker';
 
 /** One part's master record: life-cycle, barcode, unit conversions, alternates, documents and a label to print. */
 @Component({
   selector: 'ar-parts',
-  imports: [ArTopbar, ArButton, ArPartPicker, RouterLink],
+  imports: [ArTopbar, ArButton, ArPartPicker, RouterLink, ArBarcodeScanner],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -44,6 +45,15 @@ import { ArPartPicker, PickedPart } from './part-picker';
           (keydown.enter)="scan($any($event.target).value); $any($event.target).value = ''"
         />
       </label>
+      <button ar-button type="button" variant="ghost" (click)="scanning.set(true)">
+        Scan with the camera
+      </button>
+      @if (scanning()) {
+        <ar-barcode-scanner
+          (scanned)="scanning.set(false); scan($event)"
+          (closed)="scanning.set(false)"
+        />
+      }
 
       @if (groups().length) {
         <section class="card">
@@ -346,6 +356,7 @@ export class ArParts {
   protected readonly zpl = signal<LabelDto | null>(null);
   protected readonly lifecycle = signal<PartLifecycle>('Active');
   protected readonly barcode = signal('');
+  protected readonly scanning = signal(false);
   protected readonly mpn = signal('');
   protected readonly variantOf = signal<PickedPart | null>(null);
   protected readonly variantLabel = signal('');
