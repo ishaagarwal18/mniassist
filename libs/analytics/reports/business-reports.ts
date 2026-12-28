@@ -566,7 +566,7 @@ type Tab = (typeof TABS)[number];
     }
     .br__two {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
       gap: 16px;
     }
     .br__note {

@@ -431,6 +431,9 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .ww {
       padding: 24px 32px;
       display: grid;
+      /* One column that may shrink: without this the implicit track grew to its widest child (360px) and the page
+         scrolled sideways on a phone. */
+      grid-template-columns: minmax(0, 1fr);
       gap: 24px;
       max-width: 1440px;
       margin: 0 auto;
@@ -672,7 +675,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
 
     .ww__grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
       gap: 20px;
     }
 
