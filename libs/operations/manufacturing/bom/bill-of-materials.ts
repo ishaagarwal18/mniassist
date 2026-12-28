@@ -381,7 +381,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       .badge-sub {
         font-size: 0.7rem;
         background: var(--ar-blue-100);
-        color: #3730a3;
+        color: var(--ar-blue-700);
         padding: 1px var(--ar-space-1h);
         border-radius: var(--ar-radius-xs);
         margin-left: var(--ar-space-1h);

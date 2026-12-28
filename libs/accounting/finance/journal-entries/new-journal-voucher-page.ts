@@ -334,7 +334,7 @@ const BLANK_LINE: VoucherLineVM = {
 
       &:focus {
         outline: none;
-        border-color: #0284c7;
+        border-color: var(--ar-info-600);
         box-shadow: var(--ar-focus-ring);
       }
     }

@@ -455,7 +455,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
           border-left: 4px solid var(--ar-amber-500);
         }
         &.teal {
-          border-left: 4px solid #0d9488;
+          border-left: 4px solid var(--ar-ai-700);
         }
 
         .label {
@@ -512,7 +512,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
 
           &:focus {
             outline: none;
-            border-color: #0284c7;
+            border-color: var(--ar-info-600);
           }
         }
       }
@@ -793,7 +793,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       /* ── Notes / terms block ── */
       .contract-notes {
         background: var(--ar-amber-100);
-        border: 1px solid #fef3c7;
+        border: 1px solid var(--ar-amber-200);
         border-radius: var(--ar-radius-chip);
         padding: 0.65rem 0.85rem;
         display: flex;

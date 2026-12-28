@@ -604,7 +604,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       gap: var(--ar-space-2);
       padding: var(--ar-space-2) var(--ar-space-3);
       background: var(--ar-red-100);
-      border: 1px solid #f9dbaf;
+      border: 1px solid var(--ar-amber-200);
       border-radius: var(--ar-radius-chip);
       color: var(--ar-amber-600);
       font-size: 0.8rem;

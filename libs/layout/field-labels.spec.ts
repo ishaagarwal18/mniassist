@@ -74,7 +74,8 @@ describe('form controls have a name', () => {
       problems,
       'These controls have no label: add a <label for>, an aria-label or a placeholder',
     ).toEqual([]);
-  });
+    // It reads every template under libs/ synchronously, which takes about 5 seconds on a loaded machine.
+  }, 30_000);
 });
 
 describe('the label check itself', () => {

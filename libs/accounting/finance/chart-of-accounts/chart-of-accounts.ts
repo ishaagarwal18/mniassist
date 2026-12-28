@@ -370,7 +370,7 @@ import { ArGrid } from '@autoreach/ui/grid';
         gap: 0.25rem;
         box-shadow: var(--ar-shadow-card);
         &.teal {
-          border-left: 4px solid #0d9488;
+          border-left: 4px solid var(--ar-ai-700);
         }
         &.amber {
           border-left: 4px solid var(--ar-amber-500);
@@ -578,7 +578,7 @@ import { ArGrid } from '@autoreach/ui/grid';
 
           &:focus {
             outline: none;
-            border-color: #0284c7;
+            border-color: var(--ar-info-600);
           }
         }
       }

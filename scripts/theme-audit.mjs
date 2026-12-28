@@ -254,6 +254,30 @@ for (const [module, path] of targets) {
       document.documentElement.setAttribute('data-theme', t);
     }, theme);
     await page.waitForTimeout(Number(process.env.THEME_WAIT) || 800);
+    if (process.env.STABLE) {
+      const st = await page.evaluate(async () => {
+        const vals = [];
+        for (let i = 0; i < 24; i++) {
+          const g = document.querySelector('.e-grid');
+          vals.push(
+            g
+              ? Math.round(g.getBoundingClientRect().width) +
+                  'x' +
+                  Math.round(g.getBoundingClientRect().height)
+              : 'none',
+          );
+          await new Promise((r) => setTimeout(r, 150));
+        }
+        return { distinct: [...new Set(vals.slice(6))], vals: vals.slice(0, 8) };
+      });
+      console.log(
+        'STABLE',
+        path,
+        theme,
+        st.distinct.length > 1 ? 'FLICKER ' + JSON.stringify(st.distinct) : 'ok ' + st.distinct[0],
+      );
+      continue;
+    }
     if (process.env.CLICK) {
       await page
         .getByRole('tab', { name: process.env.CLICK })
