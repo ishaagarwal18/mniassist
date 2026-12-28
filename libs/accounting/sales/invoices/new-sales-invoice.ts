@@ -65,7 +65,7 @@ const localToday = () => plusDays(new Date().toLocaleDateString('en-CA'), 0);
   imports: [ArTopbar, ArButton, ArIcon, ArSalesCustomer, ArCatalogueItem, NgTemplateOutlet],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './new-sales-invoice.html',
-  styleUrl: './new-sales-invoice.scss',
+  styleUrls: ['./new-sales-invoice.scss', './new-sales-invoice-2.scss'],
 })
 export class ArNewSalesInvoice {
   private readonly api = inject(SalesInvoiceService);

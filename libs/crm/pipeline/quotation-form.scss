@@ -494,7 +494,7 @@
   padding: 6px 8px;
   border: 1px solid var(--ar-line-200);
   border-radius: 6px;
-  background: var(--ar-surface, #fff);
+  background: var(--ar-surface, var(--ar-white));
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   text-align: left;
   cursor: pointer;

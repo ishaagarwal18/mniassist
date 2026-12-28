@@ -17,7 +17,7 @@
       align-items: center !important;
       border: 1px solid var(--ar-line-200) !important;
       border-radius: 6px !important;
-      background: #ffffff !important;
+      background: var(--ar-white) !important;
       overflow: hidden !important;
       margin: 0 !important;
       padding: 0 !important;
@@ -46,14 +46,14 @@
       place-items: center !important;
       font-size: var(--ar-fs-xs) !important;
       font-weight: 500 !important;
-      color: #475569 !important;
+      color: var(--ar-ink-500) !important;
       text-decoration: none !important;
       border: none !important;
       border-right: 1px solid var(--ar-line-200) !important;
       border-radius: 0 !important;
       margin: 0 !important;
       padding: 0 !important;
-      background: #ffffff !important;
+      background: var(--ar-white) !important;
 
       &:last-child {
         border-right: none !important;
@@ -61,11 +61,11 @@
 
       &:hover:not([class*='disabled']):not(.e-disable):not(.e-currentitem) {
         background: var(--ar-bg-50) !important;
-        color: #0f172a !important;
+        color: var(--ar-ink-900) !important;
       }
 
       &.e-currentitem {
-        background: #2165f5 !important;
+        background: var(--ar-primary) !important;
         color: #ffffff !important;
         font-weight: 600 !important;
       }
@@ -73,7 +73,7 @@
       &[class*='disabled'],
       &.e-disable {
         opacity: 0.45 !important;
-        color: #94a3b8 !important;
+        color: var(--ar-ink-400) !important;
         cursor: default !important;
         pointer-events: none !important;
       }
@@ -99,14 +99,14 @@
       .e-pagerdropdown {
         border-radius: 6px !important;
         border: 1px solid var(--ar-line-300) !important;
-        background: #ffffff !important;
+        background: var(--ar-white) !important;
         height: 28px !important;
         box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
       }
 
       .e-pagerconstant {
         font-size: var(--ar-fs-xs) !important;
-        color: #475569 !important;
+        color: var(--ar-ink-500) !important;
         font-weight: 400 !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -116,7 +116,7 @@
     .e-parentmsgbar {
       margin-left: auto !important;
       font-size: var(--ar-fs-xs) !important;
-      color: #64748b !important;
+      color: var(--ar-ink-400) !important;
       font-weight: 500 !important;
       text-align: right !important;
       padding: 0 !important;

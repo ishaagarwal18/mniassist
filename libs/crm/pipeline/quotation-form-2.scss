@@ -132,8 +132,8 @@
   }
 
   &--selected {
-    background: #eff6ff;
-    border-color: #bfdbfe;
+    background: var(--ar-blue-100);
+    border-color: var(--ar-blue-200);
   }
 }
 
