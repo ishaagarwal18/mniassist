@@ -1,3 +1,4 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { PermissionService } from '@abp/ng.core';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
@@ -14,7 +15,7 @@ import {
   BankGuaranteeService,
   BankGuaranteeStatus,
 } from '@autoreach/api/project-billing/bank-guarantee.service';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArLoadFailed } from '@autoreach/ui';
 import {
   BG_KIND_TEXT,
   BG_RETURN_TEXT,
@@ -41,7 +42,7 @@ function rupees(paise: number): string {
 /** The order's bank guarantees: record one, and mark it returned or invoked. A performance guarantee can release the retention. */
 @Component({
   selector: 'ar-guarantees-panel',
-  imports: [ArButton, ArChip, DatePipe],
+  imports: [ArLoadFailed, ArButton, ArChip, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './guarantees-panel.html',
   styleUrl: './billing-plan-panel.scss',
@@ -56,6 +57,7 @@ export class ArGuaranteesPanel {
 
   protected readonly canSee = grantedPolicy('AutoReach.ProjectBilling.Invoice', this.permissions);
   protected readonly list = signal<BankGuaranteeDto[]>([]);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly loaded = signal(false);
   protected readonly adding = signal(false);
   protected readonly kind = signal(BankGuaranteeKind.Performance);
@@ -115,11 +117,13 @@ export class ArGuaranteesPanel {
     this.returnCondition.set(defaultReturn(k));
   }
 
-  private async load(id: string): Promise<void> {
+  protected async load(id: string): Promise<void> {
+    this.loadError.set(null);
     try {
       this.list.set(await firstValueFrom(this.api.getList({ salesOrderId: id })));
-    } catch {
+    } catch (e: unknown) {
       this.list.set([]);
+      this.loadError.set(errorMessage(e, 'The bank guarantees could not be loaded.'));
     } finally {
       this.loaded.set(true);
     }

@@ -16,5 +16,6 @@ export * from './date-input';
 export * from './select';
 export * from './grid';
 export * from './state';
+export * from './load-failed';
 export * from './password-field';
 export * from './phone-field';

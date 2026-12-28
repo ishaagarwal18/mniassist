@@ -1,3 +1,6 @@
+@if (loadError(); as e) {
+  <ar-load-failed [message]="e" (retry)="load(this.ticketId())" />
+}
 @if (clock(); as c) {
   <ar-card heading="Downtime clock">
     <p class="bc__time" [class.bc__time--stopped]="!c.running">

@@ -1,3 +1,4 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 
@@ -17,7 +18,7 @@ import type {
 } from '@autoreach/api/identity/models';
 import { TeamService } from '@autoreach/api/identity/team.service';
 import { WorkspaceMemberService } from '@autoreach/api/identity/workspace-member.service';
-import { ArButton, ArChip, ArState } from '@autoreach/ui';
+import { ArButton, ArChip, ArState, ArLoadFailed } from '@autoreach/ui';
 import { ArDialog } from '@autoreach/ui/dialog';
 
 /** The rule being added or edited in the dialog. Empty strings mean "not set". */
@@ -119,7 +120,7 @@ export function ruleSummary(r: AssignmentRuleDto): string {
  */
 @Component({
   selector: 'ar-routing-rules-card',
-  imports: [ArState, ArButton, ArChip, ArDialog],
+  imports: [ArLoadFailed, ArState, ArButton, ArChip, ArDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../../ui/work-page.scss', './routing-rules-card.scss'],
   template: `
@@ -136,6 +137,9 @@ export function ruleSummary(r: AssignmentRuleDto): string {
         Tried from the top. The first rule that matches assigns the conversation.
       </p>
       <ol class="wp__list">
+        @if (loadError(); as e) {
+          <ar-load-failed [message]="e" (retry)="load()" />
+        }
         @for (r of rules(); track r.id; let i = $index, last = $last) {
           <li class="wp__item">
             <span class="ar-mono">{{ i + 1 }}</span>
@@ -365,6 +369,8 @@ export class ArRoutingRulesCard implements OnInit {
   protected readonly roles = DECISION_ROLES;
 
   protected readonly rules = signal<AssignmentRuleDto[]>([]);
+
+  protected readonly loadError = signal<string | null>(null);
   protected readonly busy = signal(false);
   protected readonly teams = signal<TeamDto[]>([]);
   protected readonly members = signal<WorkspaceMemberDto[]>([]);
@@ -443,12 +449,14 @@ export class ArRoutingRulesCard implements OnInit {
     return ruleSummary(r);
   }
 
-  private async load(): Promise<void> {
+  protected async load(): Promise<void> {
+    this.loadError.set(null);
     try {
       const list = (await firstValueFrom(this.api.getRules({ skipHandleError: true }))).items ?? [];
       this.rules.set([...list].sort((a, b) => (a.priority ?? 0) - (b.priority ?? 0)));
-    } catch {
+    } catch (e: unknown) {
       this.rules.set([]);
+      this.loadError.set(errorMessage(e, 'The routing rules could not be loaded.'));
     }
   }
 

@@ -1,3 +1,4 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { PermissionService } from '@abp/ng.core';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
@@ -14,13 +15,13 @@ import {
   AcceptanceTestStatus,
   AcceptanceTestSummaryDto,
 } from '@autoreach/api/project-billing/acceptance-test.service';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArLoadFailed } from '@autoreach/ui';
 import { TEST_KIND_TEXT, TEST_STATUS_TEXT, TEST_STATUS_TONE } from './tests.logic';
 
 /** The order's FAT, SAT and commissioning records: create one from the standard checklist, open it to record and send for signature. */
 @Component({
   selector: 'ar-acceptance-tests-panel',
-  imports: [ArButton, ArChip, RouterLink, DatePipe],
+  imports: [ArLoadFailed, ArButton, ArChip, RouterLink, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (canSee() && loaded()) {
@@ -56,6 +57,9 @@ import { TEST_KIND_TEXT, TEST_STATUS_TEXT, TEST_STATUS_TONE } from './tests.logi
             </div>
           }
         </header>
+        @if (loadError(); as e) {
+          <ar-load-failed [message]="e" (retry)="load(this.orderId())" />
+        }
         @if (tests().length) {
           <table class="bp__table">
             <thead>
@@ -126,6 +130,7 @@ export class ArAcceptanceTestsPanel {
   protected readonly canSee = grantedPolicy('AutoReach.ProjectBilling', this.permissions);
   protected readonly canPlan = grantedPolicy('AutoReach.ProjectBilling.Plans', this.permissions);
   protected readonly tests = signal<AcceptanceTestSummaryDto[]>([]);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly loaded = signal(false);
   protected readonly busy = signal(false);
   protected readonly kind = signal(AcceptanceTestKind.Fat);
@@ -154,11 +159,13 @@ export class ArAcceptanceTestsPanel {
     return TEST_STATUS_TONE[s as keyof typeof TEST_STATUS_TONE];
   }
 
-  private async load(id: string): Promise<void> {
+  protected async load(id: string): Promise<void> {
+    this.loadError.set(null);
     try {
       this.tests.set(await firstValueFrom(this.api.getListForOrder(id)));
-    } catch {
+    } catch (e: unknown) {
       this.tests.set([]);
+      this.loadError.set(errorMessage(e, 'The acceptance tests could not be loaded.'));
     } finally {
       this.loaded.set(true);
     }

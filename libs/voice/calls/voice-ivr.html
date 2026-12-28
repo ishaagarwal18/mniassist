@@ -823,6 +823,9 @@
           the trunk at the call relay’s SIP address (ask your MNI contact) and list the addresses it
           sends from.
         </p>
+        @if (loadError(); as e) {
+          <ar-load-failed [message]="e" (retry)="loadTrunks()" />
+        }
         @if (trunks().length) {
           <table class="vi__numbers">
             <thead>

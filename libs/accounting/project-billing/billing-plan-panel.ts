@@ -1,3 +1,4 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { PermissionService } from '@abp/ng.core';
 import {
@@ -30,7 +31,7 @@ import {
   AdvanceSummaryDto,
   RetentionReleaseCondition,
 } from '@autoreach/api/project-billing/retention.service';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArLoadFailed } from '@autoreach/ui';
 import {
   MilestoneRow,
   STATUS_TEXT,
@@ -56,7 +57,7 @@ function rupees(paise: number | null | undefined): string {
  */
 @Component({
   selector: 'ar-billing-plan-panel',
-  imports: [ArButton, ArChip, RouterLink],
+  imports: [ArLoadFailed, ArButton, ArChip, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './billing-plan-panel.html',
   styleUrl: './billing-plan-panel.scss',
@@ -85,6 +86,8 @@ export class ArBillingPlanPanel {
   );
 
   protected readonly plan = signal<BillingPlanDto | null>(null);
+
+  protected readonly loadError = signal<string | null>(null);
   protected readonly loaded = signal(false);
   protected readonly editing = signal(false);
   protected readonly templates = signal<BillingPlanTemplateDto[]>([]);
@@ -146,7 +149,8 @@ export class ArBillingPlanPanel {
     return m.percentBp != null ? `${m.percentBp / 100}%` : '';
   }
 
-  private async load(id: string): Promise<void> {
+  protected async load(id: string): Promise<void> {
+    this.loadError.set(null);
     try {
       const [plan, templates] = await Promise.all([
         firstValueFrom(this.api.getForOrder(id)),
@@ -155,8 +159,9 @@ export class ArBillingPlanPanel {
       this.plan.set(plan ?? null);
       this.templates.set(templates);
       if (plan) this.advances.set(await firstValueFrom(this.advancesApi.getForOrder(id)));
-    } catch {
+    } catch (e: unknown) {
       this.plan.set(null);
+      this.loadError.set(errorMessage(e, 'The billing plan could not be loaded.'));
     } finally {
       this.loaded.set(true);
     }

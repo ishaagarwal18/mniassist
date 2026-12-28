@@ -1,3 +1,5 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
+import { ArLoadFailed } from '@autoreach/ui';
 import { LocalizationPipe } from '@abp/ng.core';
 import { DatePipe } from '@angular/common';
 import {
@@ -34,6 +36,7 @@ import { ArGrid } from '@autoreach/ui/grid';
 @Component({
   selector: 'ar-voice-agents',
   imports: [
+    ArLoadFailed,
     FormsModule,
     DatePipe,
     LocalizationPipe,
@@ -304,6 +307,9 @@ import { ArGrid } from '@autoreach/ui/grid';
 
                 @if (historyFor() === agent.id) {
                   <div class="history agent-card__history-pane">
+                    @if (loadError(); as e) {
+                      <ar-load-failed [message]="e" (retry)="loadHistory(historyFor()!)" />
+                    }
                     <ejs-grid
                       arGrid="voice-agent-assignment-history"
                       [dataSource]="history()"
@@ -714,6 +720,7 @@ export class ArVoiceAgents implements OnInit {
   protected readonly deleting = signal<string | null>(null);
   protected readonly historyFor = signal<string | null>(null);
   protected readonly history = signal<VoiceAgentAssignment[]>([]);
+  protected readonly loadError = signal<string | null>(null);
 
   protected readonly stats = computed(() => {
     const list = this.agents();
@@ -800,11 +807,13 @@ export class ArVoiceAgents implements OnInit {
     await this.loadHistory(id);
   }
 
-  private async loadHistory(id: string): Promise<void> {
+  protected async loadHistory(id: string): Promise<void> {
+    this.loadError.set(null);
     try {
       this.history.set(await firstValueFrom(this.api.assignments(id)));
-    } catch {
+    } catch (e: unknown) {
       this.history.set([]);
+      this.loadError.set(errorMessage(e, 'The agent history could not be loaded.'));
     }
   }
 

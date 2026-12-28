@@ -1,3 +1,4 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
@@ -7,7 +8,7 @@ import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import type { ApiKeyDto } from '@autoreach/api/integrations/models';
 import { IntegrationService } from '@autoreach/api/integrations/integration.service';
-import { ArButton, ArChip, ArState } from '@autoreach/ui';
+import { ArButton, ArChip, ArState, ArLoadFailed } from '@autoreach/ui';
 
 /**
  * API keys for apps and customers to call the public API. A key's secret is shown once, when it is made;
@@ -15,7 +16,7 @@ import { ArButton, ArChip, ArState } from '@autoreach/ui';
  */
 @Component({
   selector: 'ar-api-keys-card',
-  imports: [ArState, ArButton, ArChip, DatePipe, DecimalPipe],
+  imports: [ArLoadFailed, ArState, ArButton, ArChip, DatePipe, DecimalPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
@@ -65,6 +66,9 @@ import { ArButton, ArChip, ArState } from '@autoreach/ui';
       }
 
       <ul class="wp__list u-mt-3">
+        @if (loadError(); as e) {
+          <ar-load-failed [message]="e" (retry)="load()" />
+        }
         @for (k of keys(); track k.id) {
           <li class="wp__item">
             <span class="wp__grow">
@@ -112,6 +116,8 @@ export class ArApiKeysCard implements OnInit {
   private readonly dialogs = inject(ConfirmService);
 
   protected readonly keys = signal<ApiKeyDto[]>([]);
+
+  protected readonly loadError = signal<string | null>(null);
   protected readonly name = signal('');
   protected readonly busy = signal<string | null>(null);
   protected readonly created = signal<{ name: string; secret: string } | null>(null);
@@ -120,13 +126,15 @@ export class ArApiKeysCard implements OnInit {
     await this.load();
   }
 
-  private async load(): Promise<void> {
+  protected async load(): Promise<void> {
+    this.loadError.set(null);
     try {
       this.keys.set(
         (await firstValueFrom(this.api.getApiKeys({ skipHandleError: true }))).items ?? [],
       );
-    } catch {
+    } catch (e: unknown) {
       this.keys.set([]);
+      this.loadError.set(errorMessage(e, 'The API keys could not be loaded.'));
     }
   }
 

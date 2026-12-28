@@ -1,3 +1,5 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
+import { ArLoadFailed } from '@autoreach/ui';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -71,7 +73,17 @@ const SECRET_LABEL: Record<SecretField, string> = {
  */
 @Component({
   selector: 'ar-payment-gateways',
-  imports: [FormsModule, ArTopbar, ArButton, ArChip, ArPasswordField, ArTabs, ArGrid, GridModule],
+  imports: [
+    ArLoadFailed,
+    FormsModule,
+    ArTopbar,
+    ArButton,
+    ArChip,
+    ArPasswordField,
+    ArTabs,
+    ArGrid,
+    GridModule,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -464,6 +476,9 @@ const SECRET_LABEL: Record<SecretField, string> = {
               }}</span
             >
           </header>
+          @if (loadError(); as e) {
+            <ar-load-failed [message]="e" (retry)="loadRequests()" />
+          }
           <ejs-grid
             arGrid="payment-requests"
             [dataSource]="paymentRequests()"
@@ -703,6 +718,7 @@ export class ArPaymentGateways implements OnInit {
   protected readonly Status = PaymentRequestStatus;
   protected readonly money = rupees;
   protected readonly paymentRequests = signal<PaymentRequestDto[]>([]);
+  protected readonly loadError = signal<string | null>(null);
 
   protected toneOf(status: PaymentRequestStatus): ChipTone {
     return STATUS_TONE[status] ?? 'neutral';
@@ -732,12 +748,14 @@ export class ArPaymentGateways implements OnInit {
     }
   }
 
-  private async loadRequests(): Promise<void> {
+  protected async loadRequests(): Promise<void> {
+    this.loadError.set(null);
     try {
       const page = await firstValueFrom(this.paymentService.getList({ maxResultCount: 100 }));
       this.paymentRequests.set(page.items ?? []);
-    } catch {
+    } catch (e: unknown) {
       this.paymentRequests.set([]);
+      this.loadError.set(errorMessage(e, 'The payment requests could not be loaded.'));
     }
   }
 

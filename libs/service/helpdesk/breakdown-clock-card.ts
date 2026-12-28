@@ -1,3 +1,4 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -13,7 +14,7 @@ import {
   BreakdownClockDto,
   BreakdownClockService,
 } from '@autoreach/api/support/escalation.service';
-import { ArCard } from '@autoreach/ui';
+import { ArCard, ArLoadFailed } from '@autoreach/ui';
 import { ACTION_FIELDS, CONDITION_TEXT, duration, hasAction } from './escalation.logic';
 
 /**
@@ -22,7 +23,7 @@ import { ACTION_FIELDS, CONDITION_TEXT, duration, hasAction } from './escalation
  */
 @Component({
   selector: 'ar-breakdown-clock-card',
-  imports: [ArCard],
+  imports: [ArLoadFailed, ArCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './breakdown-clock-card.html',
   styleUrl: './breakdown-clock-card.scss',
@@ -34,6 +35,7 @@ export class ArBreakdownClockCard {
 
   private readonly api = inject(BreakdownClockService);
   protected readonly clock = signal<BreakdownClockDto | null>(null);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly duration = duration;
   protected readonly CONDITION_TEXT = CONDITION_TEXT;
 
@@ -46,11 +48,13 @@ export class ArBreakdownClockCard {
     });
   }
 
-  private async load(id: string): Promise<void> {
+  protected async load(id: string): Promise<void> {
+    this.loadError.set(null);
     try {
       this.clock.set(await firstValueFrom(this.api.get(id)));
-    } catch {
+    } catch (e: unknown) {
       this.clock.set(null);
+      this.loadError.set(errorMessage(e, 'The breakdown clock could not be loaded.'));
     }
   }
 
