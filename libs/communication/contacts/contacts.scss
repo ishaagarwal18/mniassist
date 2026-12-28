@@ -408,7 +408,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  background: #f3f6fa;
+  background: var(--ar-bg-100);
   overflow-y: auto;
   min-height: 0;
 }
@@ -430,13 +430,13 @@
   transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
 
   &--primary {
-    background: #2563eb !important;
+    background: var(--ar-primary) !important;
     color: #ffffff !important;
     font-weight: 600 !important;
     box-shadow: 0 1px 3px rgba(37, 99, 235, 0.24);
 
     &:hover {
-      background: #1d4ed8 !important;
+      background: var(--ar-primary-hover) !important;
       box-shadow: 0 4px 10px rgba(37, 99, 235, 0.32);
     }
   }
@@ -448,7 +448,7 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
   padding: 16px 24px;
-  background: #ffffff;
+  background: var(--ar-white);
   border-bottom: 1px solid var(--ar-line-200);
   animation: fadeUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 
@@ -466,7 +466,7 @@
   flex-direction: column;
   justify-content: space-between;
   padding: 14px 16px;
-  background: #ffffff;
+  background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 12px;
   box-shadow: 0 1px 3px rgba(17, 28, 48, 0.03);
@@ -489,7 +489,7 @@
   &__label {
     font-size: var(--ar-fs-xs);
     font-weight: 600;
-    color: #64748b;
+    color: var(--ar-ink-400);
     text-transform: uppercase;
     letter-spacing: 0.04em;
   }
@@ -513,7 +513,7 @@
   &__value {
     font-size: 22px;
     font-weight: 700;
-    color: #111c30;
+    color: var(--ar-ink-900);
     line-height: 1.1;
     font-variant-numeric: tabular-nums;
     letter-spacing: -0.02em;
@@ -528,13 +528,13 @@
 
   &__hint {
     font-size: var(--ar-fs-xs);
-    color: #64748b;
+    color: var(--ar-ink-400);
   }
 
   &--blue {
     .kpi-card__icon-box {
       background: var(--ar-blue-100);
-      color: #2563eb;
+      color: var(--ar-blue-600);
       border: 1px solid var(--ar-blue-200);
     }
 
@@ -546,36 +546,36 @@
   &--indigo {
     .kpi-card__icon-box {
       background: var(--ar-blue-100);
-      color: #4f46e5;
-      border: 1px solid #e0e7ff;
+      color: color-mix(in srgb, var(--ar-chart-service) 70%, var(--ar-ink-900));
+      border: 1px solid var(--ar-blue-200);
     }
 
     &:hover {
-      border-color: #a5b4fc;
+      border-color: color-mix(in srgb, var(--ar-chart-service) 45%, var(--ar-white));
     }
   }
 
   &--emerald {
     .kpi-card__icon-box {
-      background: #ecfdf5;
-      color: #059669;
-      border: 1px solid #a7f3d0;
+      background: var(--ar-green-100);
+      color: var(--ar-green-600);
+      border: 1px solid var(--ar-green-200);
     }
 
     &:hover {
-      border-color: #6ee7b7;
+      border-color: var(--ar-green-200);
     }
   }
 
   &--amber {
     .kpi-card__icon-box {
-      background: #fffbeb;
-      color: #d97706;
-      border: 1px solid #fde68a;
+      background: var(--ar-amber-100);
+      color: var(--ar-amber-600);
+      border: 1px solid var(--ar-amber-200);
     }
 
     &:hover {
-      border-color: #fcd34d;
+      border-color: var(--ar-amber-200);
     }
   }
 }
@@ -591,26 +591,26 @@
 
   &--blue {
     background: var(--ar-blue-100);
-    color: #1d4ed8;
+    color: var(--ar-blue-700);
     border: 1px solid var(--ar-blue-200);
   }
 
   &--indigo {
     background: var(--ar-blue-100);
-    color: #4338ca;
-    border: 1px solid #c7d2fe;
+    color: color-mix(in srgb, var(--ar-chart-service) 70%, var(--ar-ink-900));
+    border: 1px solid color-mix(in srgb, var(--ar-chart-service) 30%, var(--ar-white));
   }
 
   &--emerald {
-    background: #ecfdf5;
-    color: #047857;
-    border: 1px solid #a7f3d0;
+    background: var(--ar-green-100);
+    color: var(--ar-green-600);
+    border: 1px solid var(--ar-green-200);
   }
 
   &--amber {
-    background: #fffbeb;
-    color: #b45309;
-    border: 1px solid #fde68a;
+    background: var(--ar-amber-100);
+    color: var(--ar-amber-600);
+    border: 1px solid var(--ar-amber-200);
   }
 }
 
@@ -621,7 +621,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 12px 24px;
-  background: #ffffff;
+  background: var(--ar-white);
   border-bottom: 1px solid var(--ar-line-200);
   flex-wrap: wrap;
 }
