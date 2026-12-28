@@ -86,12 +86,18 @@
   </div>
 
   @if (error(); as msg) {
-    <p class="cl__err" role="alert">{{ msg }}</p>
+    @if (calls().length) {
+      <p class="cl__err" role="alert">{{ msg }}</p>
+    }
   }
 
-  @if (loading()) {
-    <p class="cl__empty">Loading calls…</p>
-  } @else {
+  <ar-state
+    [loading]="loading()"
+    [error]="!!error() && !calls().length"
+    [errorTitle]="error()"
+    what="calls"
+    (retry)="reload()"
+  >
     <ul class="cl__list">
       @for (c of filteredCalls(); track c.id) {
         <li class="cl__row" [class.cl__row--waiting]="needs(c)">
@@ -236,5 +242,5 @@
         </button>
       </div>
     }
-  }
+  </ar-state>
 </div>
