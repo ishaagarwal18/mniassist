@@ -162,18 +162,20 @@ const EMPTY_FORM: ConnectionForm = {
             [dataSource]="leads()"
           >
             <e-columns>
-              <e-column field="creationTime" headerText="Received" width="150">
+              <e-column width="140" field="creationTime" headerText="Received">
                 <ng-template #template let-l>{{ when(l.creationTime) }}</ng-template>
               </e-column>
-              <e-column field="name" headerText="Lead" width="180">
+              <e-column width="130" field="name" headerText="Lead">
                 <ng-template #template let-l>
                   {{ l.name || '—' }}
-                  @if (l.company) {
-                    <div class="ga__muted">{{ l.company }}</div>
+                  @if (l.company || l.city) {
+                    <div class="ga__muted">
+                      {{ l.company }}{{ l.company && l.city ? ' · ' : '' }}{{ l.city }}
+                    </div>
                   }
                 </ng-template>
               </e-column>
-              <e-column field="phone" headerText="Contact" width="190">
+              <e-column width="140" field="phone" headerText="Contact">
                 <ng-template #template let-l>
                   {{ l.phone || '' }}
                   @if (l.email) {
@@ -181,10 +183,7 @@ const EMPTY_FORM: ConnectionForm = {
                   }
                 </ng-template>
               </e-column>
-              <e-column field="city" headerText="City" width="120">
-                <ng-template #template let-l>{{ l.city || '—' }}</ng-template>
-              </e-column>
-              <e-column field="source" headerText="Source" width="170">
+              <e-column width="115" field="source" headerText="Source">
                 <ng-template #template let-l>
                   {{ sourceLabel(l.source) }}
                   @if (l.campaignId) {
@@ -192,7 +191,7 @@ const EMPTY_FORM: ConnectionForm = {
                   }
                 </ng-template>
               </e-column>
-              <e-column field="status" headerText="Status" width="170">
+              <e-column width="130" field="status" headerText="Status">
                 <ng-template #template let-l>
                   <ar-chip [tone]="statusTone(l.status, l.isTest)">{{
                     statusLabel(l.status, l.isTest)
@@ -202,7 +201,7 @@ const EMPTY_FORM: ConnectionForm = {
                   }
                 </ng-template>
               </e-column>
-              <e-column field="qualification" headerText="Qualified" width="140">
+              <e-column width="112" field="qualification" headerText="Qualified">
                 <ng-template #template let-l>
                   @if (!l.isTest) {
                     <span [title]="l.qualificationReasons ?? ''">
@@ -213,7 +212,7 @@ const EMPTY_FORM: ConnectionForm = {
                   }
                 </ng-template>
               </e-column>
-              <e-column field="responseStatus" headerText="Response" width="130">
+              <e-column width="112" field="responseStatus" headerText="Reply">
                 <ng-template #template let-l>
                   @if (!l.isTest) {
                     <ar-chip [tone]="responseTone(l.responseStatus)">{{
@@ -222,7 +221,7 @@ const EMPTY_FORM: ConnectionForm = {
                   }
                 </ng-template>
               </e-column>
-              <e-column headerText="" width="200" [allowSorting]="false">
+              <e-column width="115" headerText="" [allowSorting]="false">
                 <ng-template #template let-l>
                   <span class="ga__actions">
                     @if (l.enquiryId) {
@@ -603,6 +602,7 @@ const EMPTY_FORM: ConnectionForm = {
     @use 'breakpoints' as bp;
     .ga {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--ar-space-3h);
       padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
       align-content: start;
@@ -647,7 +647,10 @@ const EMPTY_FORM: ConnectionForm = {
       vertical-align: top;
     }
     .ga__actions {
-      white-space: nowrap;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--ar-space-1) var(--ar-space-2);
     }
     .ga__form {
       display: grid;
@@ -682,8 +685,11 @@ const EMPTY_FORM: ConnectionForm = {
     .ga__muted {
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
+      white-space: normal;
     }
     .ga__error {
+      white-space: normal;
+      overflow-wrap: anywhere;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-red-600);
     }

@@ -209,10 +209,10 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
             [dataSource]="leads()"
           >
             <e-columns>
-              <e-column field="creationTime" headerText="Received" width="150">
+              <e-column width="140" field="creationTime" headerText="Received">
                 <ng-template #template let-l>{{ when(l.creationTime) }}</ng-template>
               </e-column>
-              <e-column field="name" headerText="Lead" width="200">
+              <e-column width="160" field="name" headerText="Lead">
                 <ng-template #template let-l>
                   {{ l.name || '—' }}
                   @if (l.company) {
@@ -222,7 +222,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
                   }
                 </ng-template>
               </e-column>
-              <e-column field="email" headerText="Contact" width="200">
+              <e-column width="170" field="email" headerText="Contact">
                 <ng-template #template let-l>
                   {{ l.email || '' }}
                   @if (l.phone) {
@@ -230,7 +230,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
                   }
                 </ng-template>
               </e-column>
-              <e-column field="campaignName" headerText="Campaign" width="200">
+              <e-column width="145" field="campaignName" headerText="Campaign">
                 <ng-template #template let-l>
                   {{ l.campaignName || l.campaignId || '—' }}
                   @if (l.formName) {
@@ -238,7 +238,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
                   }
                 </ng-template>
               </e-column>
-              <e-column field="status" headerText="Status" width="170">
+              <e-column width="140" field="status" headerText="Status">
                 <ng-template #template let-l>
                   <ar-chip [tone]="statusTone(l.status, l.isTest)">{{
                     statusLabel(l.status, l.isTest)
@@ -248,7 +248,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
                   }
                 </ng-template>
               </e-column>
-              <e-column field="responseStatus" headerText="Answer" width="130">
+              <e-column width="112" field="responseStatus" headerText="Answer">
                 <ng-template #template let-l>
                   @if (!l.isTest) {
                     <ar-chip [tone]="responseTone(l.responseStatus)">{{
@@ -257,7 +257,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
                   }
                 </ng-template>
               </e-column>
-              <e-column headerText="" width="240" [allowSorting]="false">
+              <e-column width="130" headerText="" [allowSorting]="false">
                 <ng-template #template let-l>
                   <span class="li__actions">
                     <button ar-button variant="ghost" (click)="show(l)">Details</button>
@@ -618,6 +618,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     @use 'breakpoints' as bp;
     .li {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: var(--ar-space-3h);
       padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
       align-content: start;
@@ -712,7 +713,10 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
       vertical-align: top;
     }
     .li__actions {
-      white-space: nowrap;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--ar-space-1) var(--ar-space-2);
     }
     .li__form {
       display: grid;
@@ -751,8 +755,11 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     .li__muted {
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
+      white-space: normal;
     }
     .li__error {
+      white-space: normal;
+      overflow-wrap: anywhere;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-red-600);
     }

@@ -248,6 +248,15 @@ for (const [module, path] of targets) {
       document.documentElement.setAttribute('data-theme', t);
     }, theme);
     await page.waitForTimeout(Number(process.env.THEME_WAIT) || 800);
+    if (process.env.CLICK) {
+      await page
+        .getByRole('tab', { name: process.env.CLICK })
+        .or(page.getByRole('button', { name: process.env.CLICK, exact: true }))
+        .first()
+        .click({ timeout: 5000 })
+        .catch(() => undefined);
+      await page.waitForTimeout(1800);
+    }
     if (process.env.PROBE) {
       const probe = await page.evaluate(
         ([sel, th]) => {
