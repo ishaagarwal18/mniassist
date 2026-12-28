@@ -839,7 +839,10 @@ type Tab = (typeof TABS)[number];
     /* Console */
     .rm__console {
       display: grid;
-      grid-template-columns: minmax(240px, 1fr) minmax(360px, 1.6fr) minmax(260px, 1.1fr);
+      grid-template-columns: minmax(240px, 1fr) minmax(min(360px, 100%), 1.6fr) minmax(
+          260px,
+          1.1fr
+        );
       gap: 14px;
       align-items: start;
     }

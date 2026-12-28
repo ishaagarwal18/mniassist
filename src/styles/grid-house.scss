@@ -746,3 +746,20 @@ ejs-grid[arGrid] {
   flex-direction: column;
   min-height: 0;
 }
+
+/* Touch screens: the grid toolbar and its search box reach 44px (they were 32 to 34px, set with !important above).
+   The pager is not resized here: 44px page-number buttons make a pager with ten numbers wider than a phone, and it
+   hides what overflows (the page size and the record count). */
+@media (pointer: coarse) {
+  .e-grid,
+  .e-treegrid {
+    .e-toolbar .e-tbar-btn {
+      min-width: 44px !important;
+      min-height: 44px !important;
+    }
+
+    .e-toolbar .e-toolbar-item.e-search-wrapper .e-input-group {
+      min-height: 44px !important;
+    }
+  }
+}

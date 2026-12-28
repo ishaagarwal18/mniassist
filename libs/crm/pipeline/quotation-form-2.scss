@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 /* Enquiry Combobox Picker with Live Hover Preview Card + Selected Enquiry History Panel */
 .qf__card--above {
   position: relative;
@@ -65,6 +67,15 @@
   overflow: hidden;
 }
 
+/* Phones: the two panes (list and preview) stack; side by side they need 560px and the preview was cut off. */
+@include bp.small {
+  .qf-enq-dropdown {
+    grid-template-columns: minmax(0, 1fr);
+    max-height: min(70dvh, 520px);
+    overflow-y: auto;
+  }
+}
+
 .qf-enq-dropdown__left {
   display: flex;
   flex-direction: column;
@@ -108,7 +119,9 @@
   background: transparent;
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease;
 
   &:hover,
   &:focus-visible,

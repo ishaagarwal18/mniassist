@@ -71,7 +71,7 @@
 /* Two-Column Layout Grid */
 .tu-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr);
+  grid-template-columns: minmax(0, 1.4fr) minmax(min(320px, 100%), 1fr);
   gap: 24px;
   align-items: flex-start;
 }

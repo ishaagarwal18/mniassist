@@ -1387,6 +1387,15 @@ label:has(> :is(input, select, textarea):required):not(:has([class*='req']))
     min-width: 44px;
     min-height: 44px;
   }
+
+  /* Text fields were a fixed 36px, and the filter chips above lists 30px. */
+  .ar-field__input:not(textarea) {
+    height: var(--ar-control-h-touch);
+  }
+  button.chip-filter,
+  button[class*='filter-btn'] {
+    min-height: 44px;
+  }
 }
 
 /* Text for screen readers only (live announcements, extra labels): kept in the page, not shown. */

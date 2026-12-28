@@ -640,7 +640,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     }
     .li__two {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
       gap: 10px;
     }
     .li__bar {

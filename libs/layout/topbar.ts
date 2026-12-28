@@ -483,6 +483,26 @@ import { pathOf } from './cockpit-origin.logic';
       color: var(--ar-ink-900);
       white-space: nowrap;
     }
+    /* Phones: a long title wraps instead of pushing the page sideways ("Create Bill of Materials" was 383px in a
+       336px box and made the page scroll), and the subtitle, which repeats the menu, makes room for the content. */
+    @include bp.small {
+      .tb__title {
+        white-space: normal;
+        overflow-wrap: anywhere;
+      }
+      .tb__sub {
+        display: none;
+      }
+    }
+    /* Finger input: the breadcrumb links were 24px high. */
+    @include bp.touch {
+      .tb__crumb-link,
+      .tb__crumb-dropdown-btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+    }
     .tb__sub {
       margin: 1px 0 0;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
