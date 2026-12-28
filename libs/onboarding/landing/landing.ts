@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   DestroyRef,
+  ElementRef,
   HostListener,
   afterNextRender,
   inject,
@@ -22,6 +23,7 @@ import { ArNewsletterSignup } from './newsletter-signup';
 import { socialLinks } from './social-links';
 import { cleanAddress, cleanCin } from './company-details';
 import { environment } from '@env/environment';
+import { startParticles } from './particles';
 
 @Component({
   selector: 'ar-landing',
@@ -38,7 +40,7 @@ import { environment } from '@env/environment';
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './landing.html',
-  styleUrls: ['./landing.scss', './landing-2.scss', './landing-3.scss', './landing-value.scss'],
+  styleUrls: ['./landing.scss', './landing-2.scss', './landing-3.scss', './landing-value.scss', './landing-motion.scss'],
 })
 export class ArLanding {
   protected readonly signedIn = inject(CurrentUserService).isAuthenticated;
@@ -110,6 +112,7 @@ export class ArLanding {
     },
   ];
   private readonly destroyRef = inject(DestroyRef);
+  private readonly host = inject(ElementRef);
   private isClickScrolling = false;
   private scrollTimeout?: ReturnType<typeof setTimeout>;
 
@@ -122,6 +125,7 @@ export class ArLanding {
     afterNextRender(() => {
       this.initScrollSpy();
       this.initSectionMotion();
+      this.initEffects();
     });
   }
 
@@ -146,6 +150,44 @@ export class ArLanding {
     document.querySelectorAll('.band').forEach((section) => observer.observe(section));
     this.destroyRef.onDestroy(() => observer.disconnect());
   }
+  /** Scroll progress bar, cursor glow and a self-playing customer journey. */
+  private initEffects(): void {
+    const host: HTMLElement = this.host.nativeElement;
+    const canvas = host.querySelector<HTMLCanvasElement>('.lm-particles');
+    if (canvas) this.destroyRef.onDestroy(startParticles(canvas));
+    const onScroll = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      host.style.setProperty('--lm-scroll', String(max > 0 ? window.scrollY / max : 0));
+    };
+    const onMove = (event: PointerEvent) => {
+      const card = (event.target as Element).closest<HTMLElement>('.outcome-card');
+      if (!card) return;
+      const box = card.getBoundingClientRect();
+      card.style.setProperty('--lm-x', `${event.clientX - box.left}px`);
+      card.style.setProperty('--lm-y', `${event.clientY - box.top}px`);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    host.addEventListener('pointermove', onMove);
+    onScroll();
+
+    let timer: ReturnType<typeof setInterval> | undefined;
+    if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+      timer = setInterval(() => {
+        const journey = host.querySelector('.journey');
+        if (!journey || journey.matches(':hover, :focus-within')) return;
+        const box = journey.getBoundingClientRect();
+        if (box.top > window.innerHeight || box.bottom < 0) return;
+        this.activeJourney.update((i) => (i + 1) % this.journey.length);
+      }, 3500);
+    }
+
+    this.destroyRef.onDestroy(() => {
+      window.removeEventListener('scroll', onScroll);
+      host.removeEventListener('pointermove', onMove);
+      clearInterval(timer);
+    });
+  }
+
   private initScrollSpy(): void {
     if (typeof window === 'undefined') return;
 

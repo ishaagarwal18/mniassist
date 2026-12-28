@@ -34,6 +34,8 @@
     </button>
   </div>
 
+  <div class="lm-progress" aria-hidden="true"></div>
+
   @if (mobileMenuOpen()) {
     <div class="nav__mobile" (click)="closeMobileMenu()">
       <nav
@@ -103,6 +105,12 @@
         <button type="button" class="hero__estimate-link" (click)="scrollTo('estimate')">
           Estimate your time savings <span aria-hidden="true">→</span>
         </button>
+        <ol class="lm-flow" aria-label="How an enquiry moves through MNI Assist">
+          <li>Enquiry received</li>
+          <li>AI drafts a reply</li>
+          <li>Quotation sent</li>
+          <li>Payment reminder</li>
+        </ol>
       </div>
       <div
         class="voice-orbit"
@@ -140,6 +148,10 @@
       </div>
     </div>
   </section>
+
+  <div class="lm-stage" aria-hidden="true">
+    <canvas class="lm-particles"></canvas>
+  </div>
 
   <section class="band" id="features">
     <div class="wrap">
