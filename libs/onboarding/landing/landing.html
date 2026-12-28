@@ -208,60 +208,7 @@
       <p class="eyebrow eyebrow--dark">Example customer journey</p>
       <h2>From first enquiry to the next renewal</h2>
       <p class="section-intro">Explore a sample machinery enquiry at each stage.</p>
-      <div class="journey">
-        <div class="journey__buttons" aria-label="Choose a journey stage">
-          @for (step of journey; track step.title; let i = $index) {
-            <button
-              type="button"
-              [class.is-selected]="activeJourney() === i"
-              [attr.aria-pressed]="activeJourney() === i"
-              (click)="activeJourney.set(i)"
-            >
-              <span>{{ i + 1 }}</span> {{ step.title }}
-            </button>
-          }
-        </div>
-        <article class="journey__panel" aria-live="polite">
-          <div class="journey__copy">
-            <p class="journey__label">Stage {{ activeJourney() + 1 }} of {{ journey.length }}</p>
-            <h3>{{ journey[activeJourney()].title }}</h3>
-            <p>{{ journey[activeJourney()].text }}</p>
-            <div class="journey__actions">
-              <button
-                type="button"
-                [disabled]="activeJourney() === 0"
-                (click)="activeJourney.set(activeJourney() - 1)"
-              >
-                Previous
-              </button>
-              <button
-                type="button"
-                (click)="activeJourney.set((activeJourney() + 1) % journey.length)"
-              >
-                {{ activeJourney() === journey.length - 1 ? 'Start over' : 'Next stage' }}
-              </button>
-            </div>
-          </div>
-          <div class="product-preview">
-            <div class="product-preview__bar" aria-hidden="true">
-              <i></i><i></i><i></i><span>MNI Assist workspace</span>
-            </div>
-            <div class="product-preview__body">
-              <span class="product-preview__badge"
-                >Example · {{ journey[activeJourney()].title }}</span
-              >
-              <strong>{{ journey[activeJourney()].example }}</strong>
-              <img
-                src="/landing/industrial-workspace.svg"
-                alt="Illustrative MNI Assist Home dashboard with enquiries, conversations, action items and channel health"
-                width="1120"
-                height="680"
-                loading="lazy"
-              />
-            </div>
-          </div>
-        </article>
-      </div>
+      <ar-landing-journey [steps]="journey" />
     </div>
   </section>
 

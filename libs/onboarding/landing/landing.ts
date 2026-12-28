@@ -25,6 +25,7 @@ import { cleanAddress, cleanCin } from './company-details';
 import { environment } from '@env/environment';
 import { startParticles } from './particles';
 import { ArLandingShowcase } from './landing-showcase';
+import { ArLandingJourney } from './landing-journey';
 
 @Component({
   selector: 'ar-landing',
@@ -39,6 +40,7 @@ import { ArLandingShowcase } from './landing-showcase';
     ArLandingPlans,
     ArLandingFaq,
     ArLandingShowcase,
+    ArLandingJourney,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './landing.html',
@@ -152,7 +154,7 @@ export class ArLanding {
     document.querySelectorAll('.band').forEach((section) => observer.observe(section));
     this.destroyRef.onDestroy(() => observer.disconnect());
   }
-  /** Scroll progress bar, cursor glow and a self-playing customer journey. */
+  /** Scroll progress bar and cursor glow. */
   private initEffects(): void {
     const host: HTMLElement = this.host.nativeElement;
     const canvas = host.querySelector<HTMLCanvasElement>('.lm-particles');
@@ -172,21 +174,9 @@ export class ArLanding {
     host.addEventListener('pointermove', onMove);
     onScroll();
 
-    let timer: ReturnType<typeof setInterval> | undefined;
-    if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-      timer = setInterval(() => {
-        const journey = host.querySelector('.journey');
-        if (!journey || journey.matches(':hover, :focus-within')) return;
-        const box = journey.getBoundingClientRect();
-        if (box.top > window.innerHeight || box.bottom < 0) return;
-        this.activeJourney.update((i) => (i + 1) % this.journey.length);
-      }, 3500);
-    }
-
     this.destroyRef.onDestroy(() => {
       window.removeEventListener('scroll', onScroll);
       host.removeEventListener('pointermove', onMove);
-      clearInterval(timer);
     });
   }
 
