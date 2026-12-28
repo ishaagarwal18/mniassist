@@ -26,13 +26,19 @@
   border-radius: 10px;
 }
 
-@include bp.tablet {
+/* The customer panel is a slide-over below 1366px. List + panel + the 224px sidebar left a 336px conversation at
+   1280px (bubbles 210px wide, the composer pushed off the bottom); as an overlay the conversation keeps its width and
+   the panel covers its right edge until it is closed. From 1366px the three panes sit side by side. */
+.inbox {
+  position: relative;
+}
+@media (max-width: 1365px) {
   .info-panel {
     position: absolute;
     top: 0;
     right: 0;
     bottom: 0;
-    width: 300px;
+    width: min(320px, 100%);
     box-shadow: -4px 0 16px rgba(0, 0, 0, 0.1);
   }
 }

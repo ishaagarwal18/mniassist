@@ -88,10 +88,14 @@ import { channelBadge, clockTime, dayHeading, statusTicks } from './thread-displ
     ArSelect,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '(document:keydown.escape)': 'closeMenus()' },
+  host: {
+    '(document:keydown.escape)': 'closeMenus()',
+    // Phones: with a conversation open the page header above it is hidden (inbox-3.scss).
+    '[class.ar-inbox--thread]': "phonePane() === 'thread'",
+  },
   templateUrl: './inbox.html',
-  // Split in two so each stays under the 16 kB per-stylesheet budget; applied in this order.
-  styleUrls: ['./inbox.scss', './inbox-2.scss'],
+  // Split in three so each stays under the 16 kB per-stylesheet budget; applied in this order.
+  styleUrls: ['./inbox.scss', './inbox-2.scss', './inbox-3.scss'],
 })
 export class ArInbox {
   private readonly toasts = inject(ToastService);
@@ -109,6 +113,8 @@ export class ArInbox {
   protected readonly listCollapsed = persistedToggle('ar.inbox.listCollapsed');
   /** Collapsible right customer details sidebar */
   protected readonly infoOpen = persistedToggle('ar.inbox.infoOpen', false);
+  /** Phones: the thread header folds its second row (status, label, call, summarise) and the team notes behind this. */
+  protected readonly headOpen = signal(false);
   protected readonly listQuery = signal('');
   // Two or more letters go to the server, which also searches what was said in the messages; one letter filters what is loaded.
   private searchTimer: ReturnType<typeof setTimeout> | undefined;
@@ -246,6 +252,8 @@ export class ArInbox {
     this.snoozeOpen.set(false);
     this.assignOpen.set(false);
     this.filtersOpen.set(false);
+    // Escape left the "My @mentions" panel open, over the header buttons.
+    this.mentionsOpen.set(false);
   }
 
   /** Opens one header menu and closes the others. */
