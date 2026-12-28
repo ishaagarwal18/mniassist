@@ -252,8 +252,8 @@ const plusDaysLocal = (days: number) =>
       }
 
       .bom-banner {
-        background: #f0fdf4;
-        border: 1px solid #bbf7d0;
+        background: var(--ar-green-100);
+        border: 1px solid var(--ar-green-200);
         border-radius: var(--ar-radius-inset);
         padding: 1rem 1.25rem;
         display: flex;
@@ -279,7 +279,7 @@ const plusDaysLocal = (days: number) =>
           p {
             margin: 0.2rem 0 0 0;
             font-size: 0.8rem;
-            color: #15803d;
+            color: var(--ar-green-600);
           }
         }
 
@@ -294,7 +294,7 @@ const plusDaysLocal = (days: number) =>
           cursor: pointer;
 
           &:hover {
-            background: #dcfce7;
+            background: var(--ar-ai-100);
           }
         }
       }
@@ -323,7 +323,7 @@ const plusDaysLocal = (days: number) =>
       .form-label {
         font-size: 0.85rem;
         font-weight: 600;
-        color: #334155;
+        color: var(--ar-ink-700);
 
         .required {
           color: #ef4444;
@@ -332,7 +332,7 @@ const plusDaysLocal = (days: number) =>
 
       .field-hint {
         font-size: 0.75rem;
-        color: #64748b;
+        color: var(--ar-ink-400);
       }
 
       .ar-field__input {
@@ -340,8 +340,8 @@ const plusDaysLocal = (days: number) =>
         border: 1px solid var(--ar-line-300);
         border-radius: var(--ar-radius-chip);
         font-size: 0.9rem;
-        background: #ffffff;
-        color: #0f172a;
+        background: var(--ar-white);
+        color: var(--ar-ink-900);
         transition:
           border-color 0.15s ease,
           box-shadow 0.15s ease;
@@ -358,8 +358,8 @@ const plusDaysLocal = (days: number) =>
       }
 
       .form-error-alert {
-        background: #fef2f2;
-        border: 1px solid #fecaca;
+        background: var(--ar-red-100);
+        border: 1px solid var(--ar-red-200);
         color: #b91c1c;
         padding: 0.85rem 1rem;
         border-radius: var(--ar-radius-chip);

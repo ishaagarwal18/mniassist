@@ -12,7 +12,7 @@ import {
 import { DeliveryChallanService } from '@autoreach/api/sales/delivery-challan.service';
 import { SalesExportFormat } from '@autoreach/api/sales/sales-enums';
 import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
-import { ArButton, ArChip, ArIcon } from '@autoreach/ui';
+import { ArButton, ArChip, ArIcon, ArState } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '@autoreach/ui/grid';
 import { SALES_RECORD_STYLES, SalesRecordPage } from '../sales-record-page';
@@ -40,6 +40,7 @@ import { ArSalesExport } from '../sales-export';
 @Component({
   selector: 'ar-delivery-challan-page',
   imports: [
+    ArState,
     ArSalesChain,
     RouterLink,
     ArTopbar,
@@ -61,7 +62,7 @@ import { ArSalesExport } from '../sales-export';
 
     <div class="pf ar-scroll ar-scroll--bare">
       @if (loading()) {
-        <p class="sr-muted">Loading the challan…</p>
+        <ar-state [loading]="true" what="the challan" />
       } @else if (problem(); as p) {
         <section class="pf__card pf__denied" role="alert">
           <ar-icon name="alert" [size]="20" />

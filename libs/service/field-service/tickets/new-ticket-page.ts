@@ -199,7 +199,7 @@ import { EMPTY_PARTY, defaultShipIndex, shipToText } from '@autoreach/crm';
     .nt {
       flex: 1;
       min-height: 0;
-      padding: 18px 24px 32px;
+      padding: 18px var(--ar-space-6) var(--ar-space-8);
     }
     .nt__form {
       max-width: var(--ar-page-form);
@@ -213,14 +213,14 @@ import { EMPTY_PARTY, defaultShipIndex, shipToText } from '@autoreach/crm';
     .nt__grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 14px;
+      gap: var(--ar-space-3) 14px;
       align-items: start;
-      margin-top: 12px;
+      margin-top: var(--ar-space-3);
     }
     .nt__grid .ar-field {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--ar-space-1);
       min-width: 0;
     }
     .nt__wide {
@@ -238,11 +238,11 @@ import { EMPTY_PARTY, defaultShipIndex, shipToText } from '@autoreach/crm';
     .nt__actions {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     @include bp.small {
       .nt {
-        padding: 14px 16px 24px;
+        padding: 14px var(--ar-space-4) var(--ar-space-6);
       }
       .nt__grid {
         grid-template-columns: minmax(0, 1fr);

@@ -16,7 +16,7 @@ import {
   GstPortalMode,
   GstPortalReadinessDto,
 } from '@autoreach/api/finance';
-import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
+import { ArBanner, ArButton, ArCard, ArChip, ArState } from '@autoreach/ui';
 import {
   askCancelReason,
   EWayForm,
@@ -36,6 +36,7 @@ import {
   selector: 'ar-generate-eway-page',
   standalone: true,
   imports: [
+    ArState,
     DecimalPipe,
     DatePipe,
     FormsModule,
@@ -58,7 +59,7 @@ import {
 
     <div class="ewb ar-scroll">
       @if (loading()) {
-        <p class="ewb__muted">Loading the invoice…</p>
+        <ar-state [loading]="true" what="the invoice" />
       } @else if (loadError(); as e) {
         <ar-card>
           <div class="ewb__empty">
@@ -339,7 +340,7 @@ import {
     .ewb {
       flex: 1;
       min-height: 0;
-      padding: 18px 24px 32px;
+      padding: 18px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -352,7 +353,7 @@ import {
       margin: 0;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 12px 16px;
+      gap: var(--ar-space-3) var(--ar-space-4);
     }
     .ewb__facts dt {
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
@@ -367,7 +368,7 @@ import {
       font-weight: 700 !important;
     }
     .ewb__muted {
-      margin: 0 0 12px;
+      margin: 0 0 var(--ar-space-3);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -380,18 +381,18 @@ import {
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-bottom: 8px;
+      margin-bottom: var(--ar-space-2);
       font: 400 var(--ar-fs-md) var(--ar-font-sans);
     }
     .ewb__form {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px 14px;
+      gap: var(--ar-space-3) 14px;
     }
     .ewb__form .ar-field {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--ar-space-1);
       min-width: 0;
     }
     .ewb__wide {
@@ -399,7 +400,7 @@ import {
     }
     .ewb__error {
       margin: 0;
-      padding: 8px 12px;
+      padding: var(--ar-space-2) var(--ar-space-3);
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-bad-600);
@@ -408,23 +409,23 @@ import {
     .ewb__actions {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
-      padding-top: 12px;
+      gap: var(--ar-space-2);
+      padding-top: var(--ar-space-3);
       border-top: 1px solid var(--ar-line-100);
     }
     .ewb__empty {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
-      padding: 24px;
+      gap: var(--ar-space-3);
+      padding: var(--ar-space-6);
       text-align: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     @include bp.small {
       .ewb {
-        padding: 14px 16px 24px;
+        padding: 14px var(--ar-space-4) var(--ar-space-6);
       }
       .ewb__form {
         grid-template-columns: minmax(0, 1fr);

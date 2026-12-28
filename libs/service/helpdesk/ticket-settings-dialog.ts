@@ -213,7 +213,7 @@ import { ServiceTicketGateway } from './ticket-gateway';
     .ts__section {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .ts__h {
       margin: 0;
@@ -241,14 +241,14 @@ import { ServiceTicketGateway } from './ticket-gateway';
     }
     .ts__url {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .ts__url .ar-field__input {
       flex: 1;
     }
     .ts__ok {
       margin: 0;
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border-radius: var(--ar-radius-control);
       background: var(--ar-teal-100);
       color: var(--ar-teal-700);
@@ -256,7 +256,7 @@ import { ServiceTicketGateway } from './ticket-gateway';
     }
     .ts__err {
       margin: 0;
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);

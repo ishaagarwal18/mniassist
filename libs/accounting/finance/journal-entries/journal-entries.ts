@@ -319,8 +319,8 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        padding: 10px 12px;
+        gap: var(--ar-space-3);
+        padding: 10px var(--ar-space-3);
         color: var(--ar-text-muted, #5b6b7c);
         font-size: var(--ar-fs-sm);
       }
@@ -360,7 +360,7 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
           border-left: 4px solid #0d9488;
         }
         &.amber {
-          border-left: 4px solid #f59e0b;
+          border-left: 4px solid var(--ar-amber-500);
         }
 
         .label {
@@ -475,8 +475,8 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
           }
 
           &.selected-row {
-            background: #f0fdf4;
-            border-left: 3px solid #10b981;
+            background: var(--ar-green-100);
+            border-left: 3px solid var(--ar-green-500);
           }
         }
       }
@@ -484,13 +484,13 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
       .voucher-code {
         font-family: var(--ar-font-mono);
         font-weight: 700;
-        color: #0f172a;
+        color: var(--ar-ink-900);
       }
 
       .type-pill {
         font-size: 0.75rem;
         background: var(--ar-bg-100);
-        color: #334155;
+        color: var(--ar-ink-700);
         padding: 2px 6px;
         border-radius: var(--ar-radius-xs);
         font-weight: 500;
@@ -502,7 +502,7 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
         -webkit-box-orient: vertical;
         overflow: hidden;
         font-size: 0.78rem;
-        color: #64748b;
+        color: var(--ar-ink-400);
         max-width: 220px;
       }
 
@@ -538,20 +538,20 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
           h3 {
             margin: 0;
             font-size: 1.25rem;
-            color: #0f172a;
+            color: var(--ar-ink-900);
           }
         }
 
         .cockpit-sub {
           margin: 0.35rem 0 0 0;
           font-size: 0.85rem;
-          color: #475569;
+          color: var(--ar-ink-500);
         }
 
         .posted-info {
           margin: 0.2rem 0 0 0;
           font-size: 0.75rem;
-          color: #15803d;
+          color: var(--ar-green-600);
           font-weight: 500;
         }
 
@@ -570,14 +570,14 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
         .lbl {
           font-size: 0.72rem;
           text-transform: uppercase;
-          color: #64748b;
+          color: var(--ar-ink-400);
           font-weight: 600;
         }
 
         p {
           margin: 0.25rem 0 0 0;
           font-size: 0.85rem;
-          color: #1e293b;
+          color: var(--ar-ink-900);
         }
       }
 
@@ -594,15 +594,15 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
           h4 {
             margin: 0;
             font-size: 0.95rem;
-            color: #1e293b;
+            color: var(--ar-ink-900);
           }
 
           .badge-balanced {
             font-size: 0.75rem;
-            background: #dcfce7;
-            color: #15803d;
+            background: var(--ar-ai-100);
+            color: var(--ar-green-600);
             font-weight: 600;
-            padding: 2px 8px;
+            padding: 2px var(--ar-space-2);
             border-radius: var(--ar-radius-card);
           }
         }
@@ -617,7 +617,7 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
           background: var(--ar-bg-50);
           padding: 0.5rem 0.75rem;
           text-align: left;
-          color: #475569;
+          color: var(--ar-ink-500);
           font-weight: 600;
           border-bottom: 1px solid var(--ar-line-200);
         }
@@ -644,7 +644,7 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
           background: var(--ar-bg-50);
           padding: 0.4rem 0.5rem;
           text-align: left;
-          color: #475569;
+          color: var(--ar-ink-500);
           border-bottom: 1px solid var(--ar-line-200);
         }
 
@@ -691,7 +691,7 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
         label {
           font-size: 0.8rem;
           font-weight: 600;
-          color: #334155;
+          color: var(--ar-ink-700);
         }
 
         .form-control {
@@ -734,7 +734,7 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
         color: #dc2626;
       }
       .text-muted {
-        color: #64748b;
+        color: var(--ar-ink-400);
       }
       .text-right {
         text-align: right;

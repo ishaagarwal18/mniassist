@@ -65,7 +65,7 @@ import { ArRouteLeadDialog } from './route-lead-dialog';
     .en__row {
       margin: 0;
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       flex-wrap: wrap;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);

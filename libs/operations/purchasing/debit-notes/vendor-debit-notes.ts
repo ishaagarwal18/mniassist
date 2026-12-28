@@ -253,9 +253,9 @@ import { ArGrid } from '@autoreach/ui/grid';
       .load-error {
         margin: 0;
         padding: 0.75rem 1rem;
-        border: 1px solid #fecaca;
+        border: 1px solid var(--ar-red-200);
         border-radius: var(--ar-radius-inset);
-        background: #fef2f2;
+        background: var(--ar-red-100);
         color: #991b1b;
         font-size: 0.85rem;
       }
@@ -289,13 +289,13 @@ import { ArGrid } from '@autoreach/ui/grid';
         gap: 0.25rem;
         box-shadow: var(--ar-shadow-card);
         &.amber {
-          border-left: 4px solid #f59e0b;
+          border-left: 4px solid var(--ar-amber-500);
         }
         &.teal {
           border-left: 4px solid #0d9488;
         }
         &.red {
-          border-left: 4px solid #ef4444;
+          border-left: 4px solid var(--ar-red-500);
         }
 
         .label {
@@ -381,7 +381,7 @@ import { ArGrid } from '@autoreach/ui/grid';
           background: var(--ar-bg-50);
           border-bottom: 1px solid var(--ar-line-200);
           font-weight: 600;
-          color: #475569;
+          color: var(--ar-ink-500);
           text-transform: uppercase;
           font-size: 0.72rem;
           letter-spacing: 0.05em;
@@ -410,21 +410,21 @@ import { ArGrid } from '@autoreach/ui/grid';
         .code-link {
           font-family: var(--ar-font-mono);
           font-weight: 600;
-          color: #2563eb;
+          color: var(--ar-blue-600);
           cursor: pointer;
           text-decoration: underline;
         }
 
         .sub-text {
           font-size: 0.74rem;
-          color: #64748b;
+          color: var(--ar-ink-400);
         }
       }
 
       .badge-interstate {
         font-size: 0.72rem;
         background: var(--ar-bg-100);
-        color: #475569;
+        color: var(--ar-ink-500);
         padding: 0.1rem 0.35rem;
         border-radius: var(--ar-radius-xs);
         width: fit-content;
@@ -437,7 +437,7 @@ import { ArGrid } from '@autoreach/ui/grid';
         overflow: hidden;
         text-overflow: ellipsis;
         font-size: 0.82rem;
-        color: #334155;
+        color: var(--ar-ink-700);
       }
 
       .actions-col {
@@ -492,7 +492,7 @@ import { ArGrid } from '@autoreach/ui/grid';
           margin-bottom: 0.5rem;
           font-size: 0.8rem;
           text-transform: uppercase;
-          color: #64748b;
+          color: var(--ar-ink-400);
         }
 
         p {
@@ -529,7 +529,7 @@ import { ArGrid } from '@autoreach/ui/grid';
         text-align: right;
       }
       .text-good {
-        color: #15803d;
+        color: var(--ar-green-600);
       }
       .text-danger {
         color: #b91c1c;
@@ -557,7 +557,7 @@ import { ArGrid } from '@autoreach/ui/grid';
         label {
           font-size: 0.75rem;
           font-weight: 600;
-          color: #475569;
+          color: var(--ar-ink-500);
         }
 
         .form-control {

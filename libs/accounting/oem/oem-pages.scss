@@ -7,7 +7,7 @@
 .oe {
   flex: 1;
   min-height: 0;
-  padding: 16px 24px 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -16,7 +16,7 @@
 .oe__bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--ar-space-2);
   align-items: center;
 }
 .oe__bar .ar-field__input {
@@ -48,7 +48,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--ar-space-2);
   margin-top: 10px;
 }
 .oe__table {
@@ -58,14 +58,14 @@
 }
 .oe__table th {
   text-align: left;
-  padding: 6px 8px;
+  padding: 6px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
   white-space: nowrap;
 }
 .oe__table td {
-  padding: 5px 8px;
+  padding: 5px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-100);
   vertical-align: middle;
 }
@@ -91,7 +91,7 @@
 .oe__facts {
   display: grid;
   grid-template-columns: max-content 1fr;
-  gap: 4px 14px;
+  gap: var(--ar-space-1) 14px;
   margin: 0;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }

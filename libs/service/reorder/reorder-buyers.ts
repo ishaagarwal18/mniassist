@@ -64,7 +64,7 @@ interface CreditForm {
 
     /* Enterprise Cards */
     .bc-card {
-      background: #ffffff;
+      background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: 14px;
       box-shadow: var(--ar-shadow-card);
@@ -96,16 +96,16 @@ interface CreditForm {
       justify-content: center;
       flex-shrink: 0;
       background: var(--ar-blue-100);
-      color: #2563eb;
+      color: var(--ar-blue-600);
     }
 
     .bc-card__icon-box--buyers {
-      background: #f0fdfa;
+      background: var(--ar-info-100);
       color: #0d9488;
     }
 
     .bc-card__icon-box--credit {
-      background: #f5f3ff;
+      background: var(--ar-info-100);
       color: #8b5cf6;
     }
 
@@ -120,14 +120,14 @@ interface CreditForm {
       margin: 0;
       font-size: 1.05rem;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--ar-ink-900);
       letter-spacing: -0.01em;
     }
 
     .bc-card__desc {
       margin: 0;
       font-size: 0.82rem;
-      color: #64748b;
+      color: var(--ar-ink-400);
       line-height: 1.45;
     }
 
@@ -141,12 +141,12 @@ interface CreditForm {
     .bc-label {
       font-size: 0.8125rem;
       font-weight: 600;
-      color: #0f172a;
+      color: var(--ar-ink-900);
     }
 
     .bc-subtext {
       font-size: 0.75rem;
-      color: #64748b;
+      color: var(--ar-ink-400);
     }
 
     .bc-select,
@@ -155,8 +155,8 @@ interface CreditForm {
       padding: 0 0.85rem;
       border-radius: var(--ar-radius-inset);
       border: 1px solid var(--ar-line-300);
-      background: #ffffff;
-      color: #0f172a;
+      background: var(--ar-white);
+      color: var(--ar-ink-900);
       font-size: 0.875rem;
       font-family: inherit;
       transition: all 0.15s ease;
@@ -166,13 +166,13 @@ interface CreditForm {
 
     .bc-select:focus,
     .bc-input:focus {
-      border-color: #2563eb;
+      border-color: var(--ar-blue-600);
       box-shadow: var(--ar-focus-ring);
     }
 
     .bc-select:hover:not(:focus),
     .bc-input:hover:not(:focus) {
-      border-color: #94a3b8;
+      border-color: var(--ar-ink-300);
     }
 
     /* Company Selection Pill */
@@ -185,7 +185,7 @@ interface CreditForm {
       border: 1px solid var(--ar-blue-200);
       border-radius: var(--ar-radius-card);
       font-size: 0.82rem;
-      color: #1e40af;
+      color: var(--ar-blue-700);
       flex-wrap: wrap;
     }
 
@@ -198,8 +198,8 @@ interface CreditForm {
       font-size: 0.75rem;
       font-weight: 600;
       background: var(--ar-blue-100);
-      color: #1d4ed8;
-      padding: 2px 8px;
+      color: var(--ar-info-600);
+      padding: 2px var(--ar-space-2);
       border-radius: var(--ar-radius-modal);
     }
 
@@ -257,14 +257,14 @@ interface CreditForm {
 
     .bc-buyer-name {
       font-weight: 600;
-      color: #0f172a;
+      color: var(--ar-ink-900);
       font-size: 0.9rem;
       line-height: 1.2;
     }
 
     .bc-buyer-phone {
       font-size: 0.78rem;
-      color: #64748b;
+      color: var(--ar-ink-400);
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
@@ -273,7 +273,7 @@ interface CreditForm {
 
     .bc-buyer-pwd {
       font-size: 0.72rem;
-      color: #64748b;
+      color: var(--ar-ink-400);
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
@@ -305,7 +305,7 @@ interface CreditForm {
 
     .bc-role-hint {
       font-size: 0.72rem;
-      color: #64748b;
+      color: var(--ar-ink-400);
     }
 
     /* KPI Snapshot Strip */
@@ -330,13 +330,13 @@ interface CreditForm {
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #64748b;
+      color: var(--ar-ink-400);
     }
 
     .bc-kpi-val {
       font-size: 1.15rem;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--ar-ink-900);
       font-family: var(--ar-font-mono, monospace);
     }
 
@@ -378,8 +378,8 @@ interface CreditForm {
     }
 
     .bc-toggle-box--active {
-      background: #fffbeb;
-      border-color: #fde68a;
+      background: var(--ar-amber-100);
+      border-color: var(--ar-amber-200);
     }
 
     .bc-toggle-header {
@@ -410,7 +410,7 @@ interface CreditForm {
       left: 0;
       right: 0;
       bottom: 0;
-      background-color: #cbd5e1;
+      background-color: var(--ar-line-300);
       transition: 0.25s;
       border-radius: 24px;
     }
@@ -445,16 +445,16 @@ interface CreditForm {
     .bc-toggle-title {
       font-size: 0.875rem;
       font-weight: 600;
-      color: #0f172a;
+      color: var(--ar-ink-900);
     }
 
     .bc-toggle-desc {
       font-size: 0.78rem;
-      color: #64748b;
+      color: var(--ar-ink-400);
     }
 
     .bc-toggle-box--active .bc-toggle-desc {
-      color: #b45309;
+      color: var(--ar-amber-600);
     }
 
     /* Informational Callout Card */
@@ -467,12 +467,12 @@ interface CreditForm {
       border: 1px solid var(--ar-blue-200);
       border-radius: var(--ar-radius-card);
       font-size: 0.82rem;
-      color: #1e40af;
+      color: var(--ar-blue-700);
       line-height: 1.5;
     }
 
     .bc-info-card__icon {
-      color: #2563eb;
+      color: var(--ar-blue-600);
       margin-top: 2px;
       flex-shrink: 0;
     }
@@ -483,8 +483,8 @@ interface CreditForm {
       align-items: center;
       gap: 0.5rem;
       padding: 0.65rem 0.85rem;
-      background: #fffbeb;
-      border: 1px solid #fde68a;
+      background: var(--ar-amber-100);
+      border: 1px solid var(--ar-amber-200);
       border-radius: var(--ar-radius-inset);
       color: #92400e;
       font-size: 0.8125rem;
@@ -495,8 +495,8 @@ interface CreditForm {
       align-items: center;
       gap: 0.5rem;
       padding: 0.75rem 1rem;
-      background: #fef2f2;
-      border: 1px solid #fecaca;
+      background: var(--ar-red-100);
+      border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-inset);
       color: #dc2626;
       font-size: 0.85rem;
@@ -508,7 +508,7 @@ interface CreditForm {
       justify-content: space-between;
       align-items: center;
       padding: 1.25rem 1.5rem;
-      background: #ffffff;
+      background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: 14px;
       box-shadow: var(--ar-shadow-card);
@@ -529,8 +529,8 @@ interface CreditForm {
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      background: #ecfdf5;
-      padding: 4px 10px;
+      background: var(--ar-green-100);
+      padding: var(--ar-space-1) 10px;
       border-radius: var(--ar-radius-modal);
     }
 
@@ -539,7 +539,7 @@ interface CreditForm {
     .bc-state-loading {
       padding: 2.5rem 1.5rem;
       text-align: center;
-      color: #64748b;
+      color: var(--ar-ink-400);
       display: flex;
       flex-direction: column;
       align-items: center;

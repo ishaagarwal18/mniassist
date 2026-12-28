@@ -109,7 +109,7 @@ import { ArAuthShell } from './auth-shell';
   styles: `
     .lg__ok {
       margin: 0 0 14px;
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-bg-100);
       color: var(--ar-ink-700);
@@ -118,8 +118,8 @@ import { ArAuthShell } from './auth-shell';
     .fp__links {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
-      margin-top: 16px;
+      gap: var(--ar-space-3);
+      margin-top: var(--ar-space-4);
     }
     .fp__linkbtn {
       border: 0;

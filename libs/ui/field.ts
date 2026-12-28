@@ -38,7 +38,7 @@ import { ArIcon } from './icon';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: var(--ar-space-2);
       padding: 0 11px;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-300);

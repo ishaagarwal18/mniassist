@@ -91,8 +91,8 @@ import { supplierMatchDetail } from './supplier-finder.logic';
       right: 0;
       left: 0;
       z-index: 20;
-      margin-top: 4px;
-      padding: 4px;
+      margin-top: var(--ar-space-1);
+      padding: var(--ar-space-1);
       max-height: 360px;
       overflow-y: auto;
       background: var(--ar-white);
@@ -104,7 +104,7 @@ import { supplierMatchDetail } from './supplier-finder.logic';
       display: flex;
       flex-direction: column;
       gap: 1px;
-      padding: 7px 8px;
+      padding: 7px var(--ar-space-2);
       border-radius: var(--ar-radius-control);
       cursor: pointer;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
@@ -128,7 +128,7 @@ import { supplierMatchDetail } from './supplier-finder.logic';
     }
     .sf__note {
       margin: 0;
-      padding: 8px;
+      padding: var(--ar-space-2);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }

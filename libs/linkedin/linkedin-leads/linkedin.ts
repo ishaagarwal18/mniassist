@@ -606,16 +606,16 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     .li {
       display: grid;
       gap: 14px;
-      padding: 16px 24px 32px;
+      padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
       align-content: start;
     }
     .li__tabs {
       display: flex;
-      gap: 4px;
+      gap: var(--ar-space-1);
       border-bottom: 1px solid var(--ar-line-200);
     }
     .li__tabs button {
-      padding: 8px 14px;
+      padding: var(--ar-space-2) 14px;
       border: 0;
       background: none;
       cursor: pointer;
@@ -646,10 +646,10 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     .li__bar {
       display: grid;
       grid-template-columns: minmax(80px, 1.2fr) 2fr 36px;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
-      margin: 4px 0;
+      margin: var(--ar-space-1) 0;
     }
     .li__bar i {
       display: block;
@@ -676,7 +676,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     .li__filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
       margin-bottom: 10px;
     }
     .li__filters input {
@@ -694,7 +694,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     .li__table th,
     .li__table td {
       text-align: left;
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border-bottom: 1px solid var(--ar-line-200);
       vertical-align: top;
     }
@@ -704,12 +704,12 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     .li__form {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px 16px;
+      gap: 10px var(--ar-space-4);
       margin: 10px 0;
     }
     .li__form label {
       display: grid;
-      gap: 4px;
+      gap: var(--ar-space-1);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .li__form .li__check {
@@ -725,15 +725,15 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
       flex-wrap: wrap;
       gap: 10px;
       align-items: center;
-      margin-top: 8px;
+      margin-top: var(--ar-space-2);
     }
     .li__pager {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: flex-end;
-      gap: 12px;
-      padding-top: 8px;
+      gap: var(--ar-space-3);
+      padding-top: var(--ar-space-2);
     }
     .li__muted {
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
@@ -750,8 +750,8 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
       font: 400 var(--ar-fs-xs) var(--ar-font-mono, monospace);
     }
     .li__steps {
-      margin: 0 0 8px;
-      padding-left: 20px;
+      margin: 0 0 var(--ar-space-2);
+      padding-left: var(--ar-space-5);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .li__detail {
@@ -760,12 +760,12 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .li__h {
-      margin: 0 0 8px;
+      margin: 0 0 var(--ar-space-2);
       font: 600 var(--ar-fs-md, 16px) var(--ar-font-sans);
     }
     @include bp.small {
       .li {
-        padding: 12px;
+        padding: var(--ar-space-3);
       }
     }
   `,

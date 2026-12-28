@@ -323,11 +323,11 @@ import { ArGrid } from '@autoreach/ui/grid';
       .coa-form {
         display: flex;
         flex-direction: column;
-        gap: 12px;
+        gap: var(--ar-space-3);
       }
       .coa-check {
         display: inline-flex;
-        gap: 8px;
+        gap: var(--ar-space-2);
         align-items: center;
         font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       }
@@ -373,7 +373,7 @@ import { ArGrid } from '@autoreach/ui/grid';
           border-left: 4px solid #0d9488;
         }
         &.amber {
-          border-left: 4px solid #f59e0b;
+          border-left: 4px solid var(--ar-amber-500);
         }
 
         .label {
@@ -474,7 +474,7 @@ import { ArGrid } from '@autoreach/ui/grid';
         font-family: var(--ar-font-mono);
         font-weight: 700;
         background: var(--ar-bg-100);
-        color: #0f172a;
+        color: var(--ar-ink-900);
         padding: 2px 6px;
         border-radius: var(--ar-radius-xs);
         font-size: 0.85rem;
@@ -486,18 +486,18 @@ import { ArGrid } from '@autoreach/ui/grid';
 
         .acc-name {
           font-weight: 600;
-          color: #0f172a;
+          color: var(--ar-ink-900);
         }
 
         .acc-sub {
           font-size: 0.75rem;
-          color: #64748b;
+          color: var(--ar-ink-400);
         }
       }
 
       .subcat-tag {
         font-size: 0.75rem;
-        color: #475569;
+        color: var(--ar-ink-500);
         background: var(--ar-bg-50);
         border: 1px solid var(--ar-line-200);
         padding: 2px 6px;
@@ -510,10 +510,10 @@ import { ArGrid } from '@autoreach/ui/grid';
         padding: 2px 5px;
         border-radius: 3px;
         background: #fef3c7;
-        color: #b45309;
+        color: var(--ar-amber-600);
 
         &.nature-dr {
-          background: #e0f2fe;
+          background: var(--ar-blue-100);
           color: #0369a1;
         }
       }
@@ -567,7 +567,7 @@ import { ArGrid } from '@autoreach/ui/grid';
         label {
           font-size: 0.8rem;
           font-weight: 600;
-          color: #334155;
+          color: var(--ar-ink-700);
         }
 
         .form-control {

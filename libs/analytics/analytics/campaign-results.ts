@@ -185,7 +185,7 @@ function totals(items: readonly CampaignResultDto[]): Totals {
       min-height: 0;
       overflow-y: auto;
       overflow-x: auto;
-      padding: 18px 24px 32px;
+      padding: 18px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -208,7 +208,7 @@ function totals(items: readonly CampaignResultDto[]): Totals {
       display: grid;
       /* All six figures on one row on a laptop (auto-fill at 180px left "Cost per enquiry" alone). */
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .cr__note {
       margin: 10px 0 0;
@@ -226,7 +226,7 @@ function totals(items: readonly CampaignResultDto[]): Totals {
     .funnel {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .funnel__row {
       display: grid;
@@ -261,7 +261,7 @@ function totals(items: readonly CampaignResultDto[]): Totals {
     }
     @include bp.phone {
       .cr {
-        padding: 14px 16px 24px;
+        padding: 14px var(--ar-space-4) var(--ar-space-6);
       }
       .funnel__row {
         grid-template-columns: 84px 1fr 70px 44px;

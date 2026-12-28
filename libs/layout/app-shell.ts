@@ -181,8 +181,8 @@ import { ArSubNav } from './sub-nav';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 8px 16px;
+      gap: var(--ar-space-3);
+      padding: var(--ar-space-2) var(--ar-space-4);
       background: var(--ar-amber-500);
       color: var(--ar-on-attention);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -201,8 +201,8 @@ import { ArSubNav } from './sub-nav';
       flex: none;
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 7px 16px;
+      gap: var(--ar-space-3);
+      padding: 7px var(--ar-space-4);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .shell__banner--offline {
@@ -216,7 +216,7 @@ import { ArSubNav } from './sub-nav';
       justify-content: space-between;
     }
     .shell__banner--update button {
-      border: 1px solid #ffffff;
+      border: 1px solid var(--ar-bg-100);
       border-radius: var(--ar-radius-chip);
       background: transparent;
       color: #ffffff;

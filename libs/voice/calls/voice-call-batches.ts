@@ -440,9 +440,9 @@ const toMinute = (clock: string) => {
   styles: `
     @use 'breakpoints' as bp;
     .batches {
-      padding: 24px 32px;
+      padding: var(--ar-space-6) var(--ar-space-8);
       display: grid;
-      gap: 24px;
+      gap: var(--ar-space-6);
       max-width: 1440px;
       margin: 0 auto;
       width: 100%;
@@ -452,23 +452,23 @@ const toMinute = (clock: string) => {
     .batches__kpis {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
 
     .batches__alert {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       padding: 10px 14px;
-      background: #fef3f2;
-      border: 1px solid #fecdca;
+      background: var(--ar-red-100);
+      border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-chip);
-      color: #b42318;
+      color: var(--ar-red-600);
       font-size: 0.875rem;
     }
 
     .batches__state {
-      padding: 32px;
+      padding: var(--ar-space-8);
       text-align: center;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
@@ -477,7 +477,7 @@ const toMinute = (clock: string) => {
     }
 
     .batches__empty-state {
-      padding: 48px 24px;
+      padding: 48px var(--ar-space-6);
       text-align: center;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
@@ -485,7 +485,7 @@ const toMinute = (clock: string) => {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
 
     .empty-icon {
@@ -497,7 +497,7 @@ const toMinute = (clock: string) => {
     .cockpit-layout {
       display: grid;
       grid-template-columns: 320px 1fr;
-      gap: 24px;
+      gap: var(--ar-space-6);
       align-items: flex-start;
     }
 
@@ -511,12 +511,12 @@ const toMinute = (clock: string) => {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card, 10px);
-      padding: 16px;
+      padding: var(--ar-space-4);
       box-shadow: var(--ar-shadow-card, 0 1px 3px rgba(0, 0, 0, 0.05));
     }
 
     .sidebar-head {
-      margin-bottom: 12px;
+      margin-bottom: var(--ar-space-3);
     }
 
     .sidebar-title {
@@ -531,14 +531,14 @@ const toMinute = (clock: string) => {
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
 
     .batch-item {
       width: 100%;
       text-align: start;
       font: inherit;
-      padding: 12px;
+      padding: var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-bg-50);
@@ -550,12 +550,12 @@ const toMinute = (clock: string) => {
     }
 
     .batch-item:hover {
-      background: #ffffff;
+      background: var(--ar-white);
       border-color: var(--ar-blue-500);
     }
 
     .batch-item--selected {
-      background: #ffffff;
+      background: var(--ar-white);
       border-color: var(--ar-blue-500);
       box-shadow: 0 0 0 1px var(--ar-blue-500);
     }
@@ -564,7 +564,7 @@ const toMinute = (clock: string) => {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
 
     .batch-item__name {
@@ -603,18 +603,18 @@ const toMinute = (clock: string) => {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card, 10px);
-      padding: 24px;
+      padding: var(--ar-space-6);
       box-shadow: var(--ar-shadow-card, 0 1px 3px rgba(0, 0, 0, 0.05));
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: var(--ar-space-5);
     }
 
     .detail-header {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding-bottom: 16px;
+      gap: var(--ar-space-3);
+      padding-bottom: var(--ar-space-4);
       border-bottom: 1px solid var(--ar-line-200);
     }
 
@@ -622,14 +622,14 @@ const toMinute = (clock: string) => {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 16px;
+      gap: var(--ar-space-4);
       flex-wrap: wrap;
     }
 
     .detail-badges {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       margin-bottom: 6px;
     }
 
@@ -653,14 +653,14 @@ const toMinute = (clock: string) => {
     .detail-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
 
     .detail-meta-row {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       font-size: 0.82rem;
       color: var(--ar-ink-700);
     }
@@ -693,7 +693,7 @@ const toMinute = (clock: string) => {
       padding: 10px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--ar-space-1);
       text-align: center;
     }
 
@@ -712,15 +712,15 @@ const toMinute = (clock: string) => {
     }
 
     .count-good {
-      color: #027a48 !important;
+      color: var(--ar-green-600) !important;
     }
 
     /* Add existing contacts */
     .add-contacts {
       display: grid;
-      gap: 8px;
-      margin-top: 12px;
-      padding: 16px;
+      gap: var(--ar-space-2);
+      margin-top: var(--ar-space-3);
+      padding: var(--ar-space-4);
       border: 1px dashed var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
     }
@@ -735,8 +735,8 @@ const toMinute = (clock: string) => {
     .add-contacts__chip {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      padding: 2px 8px;
+      gap: var(--ar-space-1);
+      padding: 2px var(--ar-space-2);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-bg-100);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
@@ -755,8 +755,8 @@ const toMinute = (clock: string) => {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 16px;
-      padding: 16px;
+      gap: var(--ar-space-4);
+      padding: var(--ar-space-4);
       border: 1px dashed var(--ar-blue-300, #b2ccff);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-blue-50, #f8faff);
@@ -765,7 +765,7 @@ const toMinute = (clock: string) => {
     .upload-box__info {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
 
     .upload-icon {
@@ -785,9 +785,9 @@ const toMinute = (clock: string) => {
     }
 
     .upload-btn-label {
-      background: #ffffff;
+      background: var(--ar-white);
       border: 1px solid var(--ar-line-300);
-      padding: 8px 16px;
+      padding: var(--ar-space-2) var(--ar-space-4);
       border-radius: var(--ar-radius-chip);
       font-size: 0.85rem;
       font-weight: 500;
@@ -814,21 +814,21 @@ const toMinute = (clock: string) => {
 
     .import-notes {
       padding: 10px 14px;
-      background: #eff8ff;
-      border: 1px solid #b2ddff;
+      background: var(--ar-info-100);
+      border: 1px solid var(--ar-info-200);
       border-radius: var(--ar-radius-chip);
       font-size: 0.82rem;
-      color: #175cd3;
+      color: var(--ar-info-600);
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--ar-space-1);
     }
 
     /* Table styling adhering to modern-web-guidance responsive-table */
     .recipients-section {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
 
     .recipients-title {
@@ -856,14 +856,14 @@ const toMinute = (clock: string) => {
         color: var(--ar-ink-700);
         font-weight: 600;
         text-align: start;
-        padding: 8px 12px;
+        padding: var(--ar-space-2) var(--ar-space-3);
         border-bottom: 1px solid var(--ar-line-200);
         white-space: nowrap;
         z-index: 1;
       }
 
       tbody td {
-        padding: 8px 12px;
+        padding: var(--ar-space-2) var(--ar-space-3);
         border-bottom: 1px solid var(--ar-line-200);
         color: var(--ar-ink-900);
       }
@@ -882,19 +882,19 @@ const toMinute = (clock: string) => {
       display: flex;
       flex-direction: column;
       gap: 14px;
-      padding: 8px 0;
+      padding: var(--ar-space-2) 0;
     }
 
     .dialog-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
 
     .dialog-grid-3 {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
 
     @include bp.phone {
@@ -913,7 +913,7 @@ const toMinute = (clock: string) => {
     .dialog-actions {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
 
     .font-mono {

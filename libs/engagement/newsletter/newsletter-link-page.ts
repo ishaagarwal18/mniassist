@@ -66,12 +66,12 @@ type Mode = 'confirm' | 'unsubscribe';
         radial-gradient(ellipse 70% 50% at 50% 0%, rgba(235, 242, 255, 0.9), transparent 70%),
         #f8fafc;
       font-family: var(--ar-font-sans);
-      color: #0b1220;
+      color: var(--ar-ink-900);
     }
     .nlp {
       max-width: 560px;
       margin: 0 auto;
-      padding: 32px 20px 64px;
+      padding: var(--ar-space-8) var(--ar-space-5) 64px;
     }
     .nlp__head {
       display: flex;
@@ -83,9 +83,9 @@ type Mode = 'confirm' | 'unsubscribe';
       flex-direction: column;
       align-items: center;
       gap: 14px;
-      padding: 40px 32px;
+      padding: 40px var(--ar-space-8);
       border-radius: 24px;
-      background: #fff;
+      background: var(--ar-white);
       border: 1px solid rgba(15, 23, 42, 0.08);
       box-shadow: 0 30px 60px -36px rgba(15, 23, 42, 0.35);
       text-align: center;
@@ -100,7 +100,7 @@ type Mode = 'confirm' | 'unsubscribe';
       max-width: 42ch;
       font-size: var(--ar-fs-lg);
       line-height: 1.65;
-      color: #475467;
+      color: var(--ar-ink-500);
     }
     .nlp__icon {
       width: 56px;
@@ -115,11 +115,11 @@ type Mode = 'confirm' | 'unsubscribe';
       background: linear-gradient(135deg, #22c55e, #0ea5a4);
     }
     .nlp__icon--bad {
-      background: #f04438;
+      background: var(--ar-red-500);
     }
     .nlp__icon--wait {
-      border: 4px solid #dbe6ff;
-      border-top-color: #1769ff;
+      border: 4px solid var(--ar-bg-100);
+      border-top-color: var(--ar-blue-500);
       animation: nlp-spin 0.9s linear infinite;
     }
     @keyframes nlp-spin {
@@ -133,19 +133,19 @@ type Mode = 'confirm' | 'unsubscribe';
       }
     }
     .nlp__btn {
-      margin-top: 8px;
+      margin-top: var(--ar-space-2);
       display: inline-flex;
       align-items: center;
       height: 46px;
       padding: 0 22px;
       border-radius: var(--ar-radius-pill);
-      background: #1769ff;
+      background: var(--ar-blue-500);
       color: #fff;
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
       text-decoration: none;
     }
     .nlp__btn:hover {
-      background: #1258e0;
+      background: var(--ar-blue-600);
     }
   `,
 })

@@ -21,7 +21,7 @@ import {
   VendorBillStatus,
   VendorPaymentMode,
 } from '@autoreach/api/purchasing';
-import { ArButton, ArChip, ArIcon, ArDateInput, ArSelect } from '@autoreach/ui';
+import { ArButton, ArChip, ArIcon, ArDateInput, ArSelect, ArState } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '@autoreach/ui/grid';
 import { PURCHASE_FORM_STYLES, isoDay } from '../purchase-form';
@@ -48,6 +48,7 @@ import {
 @Component({
   selector: 'ar-bill-detail-page',
   imports: [
+    ArState,
     ArTopbar,
     ArButton,
     ArChip,
@@ -70,7 +71,7 @@ import {
 
     <div class="pf ar-scroll ar-scroll--bare">
       @if (loading()) {
-        <p class="bd-muted">Loading the bill…</p>
+        <ar-state [loading]="true" what="the bill" />
       } @else if (problem(); as p) {
         <section class="pf__card pf__denied" role="alert">
           <ar-icon name="alert" [size]="20" />

@@ -233,10 +233,10 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       }
 
       .page-content {
-        padding: 24px 32px;
+        padding: var(--ar-space-6) var(--ar-space-8);
         display: flex;
         flex-direction: column;
-        gap: 20px;
+        gap: var(--ar-space-5);
         max-width: var(--ar-page-wide);
         margin: 0 auto;
         width: 100%;
@@ -246,19 +246,19 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       .kpi-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 16px;
+        gap: var(--ar-space-4);
       }
 
       .filter-card {
         background: var(--ar-white);
         border: 1px solid var(--ar-line-200);
         border-radius: var(--ar-radius-card, 10px);
-        padding: 16px 20px;
+        padding: var(--ar-space-4) var(--ar-space-5);
         display: flex;
         flex-wrap: wrap;
         align-items: center;
         justify-content: space-between;
-        gap: 16px;
+        gap: var(--ar-space-4);
         box-shadow: var(--ar-shadow-card, 0 1px 3px rgba(0, 0, 0, 0.05));
       }
 
@@ -269,7 +269,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
 
       .filter-chips {
         display: flex;
-        gap: 8px;
+        gap: var(--ar-space-2);
         flex-wrap: wrap;
       }
 
@@ -320,14 +320,14 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
           background: var(--ar-bg-50);
           color: var(--ar-ink-700);
           font-weight: 600;
-          padding: 12px 16px;
+          padding: var(--ar-space-3) var(--ar-space-4);
           border-bottom: 1px solid var(--ar-line-200);
           white-space: nowrap;
           z-index: 1;
         }
 
         tbody td {
-          padding: 12px 16px;
+          padding: var(--ar-space-3) var(--ar-space-4);
           border-bottom: 1px solid var(--ar-line-200);
           color: var(--ar-ink-900);
           vertical-align: middle;
@@ -342,7 +342,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
         }
 
         tbody tr.selected {
-          background: #eff8ff;
+          background: var(--ar-info-100);
         }
       }
 
@@ -380,7 +380,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
 
       .badge-sub {
         font-size: 0.7rem;
-        background: #e0e7ff;
+        background: var(--ar-blue-100);
         color: #3730a3;
         padding: 1px 6px;
         border-radius: var(--ar-radius-xs);
@@ -390,7 +390,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       .badge-stage {
         font-size: 0.75rem;
         background: var(--ar-bg-100);
-        padding: 2px 8px;
+        padding: 2px var(--ar-space-2);
         border-radius: var(--ar-radius-xs);
         font-weight: 500;
         color: var(--ar-ink-700);
@@ -403,22 +403,22 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       }
 
       .dialog-body {
-        padding: 8px 0;
+        padding: var(--ar-space-2) 0;
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: var(--ar-space-4);
       }
 
       .meta-row {
         display: flex;
         justify-content: space-between;
         align-items: flex-start;
-        padding-bottom: 12px;
+        padding-bottom: var(--ar-space-3);
         border-bottom: 1px solid var(--ar-line-200);
       }
 
       .assembly-name {
-        margin: 4px 0 2px;
+        margin: var(--ar-space-1) 0 2px;
         font: 600 1.15rem var(--ar-font-sans);
         color: var(--ar-ink-900);
       }
@@ -426,9 +426,9 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       .cost-summary-box {
         display: flex;
         justify-content: space-between;
-        background: #f0fdf4;
-        border: 1px solid #bbf7d0;
-        padding: 14px 20px;
+        background: var(--ar-green-100);
+        border: 1px solid var(--ar-green-200);
+        padding: 14px var(--ar-space-5);
         border-radius: var(--ar-radius-inset);
       }
 
@@ -442,7 +442,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
 
       .cost-val,
       .parts-val {
-        margin: 4px 0 0;
+        margin: var(--ar-space-1) 0 0;
         color: #14532d;
         font-weight: 700;
       }
@@ -456,7 +456,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       .form-grid {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
+        gap: var(--ar-space-3);
       }
       @include bp.small {
         .form-grid {
@@ -470,7 +470,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
 
       .uom-field-group {
         display: flex;
-        gap: 8px;
+        gap: var(--ar-space-2);
       }
 
       .uom-input {
@@ -478,7 +478,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       }
 
       .table-input {
-        padding: 4px 8px;
+        padding: var(--ar-space-1) var(--ar-space-2);
         font-size: 0.8rem;
         height: 30px;
       }
@@ -494,8 +494,8 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       .dialog-actions {
         display: flex;
         justify-content: flex-end;
-        gap: 8px;
-        margin-top: 8px;
+        gap: var(--ar-space-2);
+        margin-top: var(--ar-space-2);
       }
 
       .empty-state {

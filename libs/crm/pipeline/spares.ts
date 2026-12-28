@@ -324,7 +324,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
       height: 100%;
     }
     .sp {
-      padding: 16px 20px 32px;
+      padding: var(--ar-space-4) var(--ar-space-5) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -333,10 +333,10 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 12px 14px;
+      padding: var(--ar-space-3) 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .grp__h {
       display: flex;
@@ -362,7 +362,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
       gap: 10px;
       align-items: center;
       flex-wrap: wrap;
-      padding: 8px 0;
+      padding: var(--ar-space-2) 0;
       border-top: 1px solid var(--ar-line-100, #eef0f2);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
@@ -381,16 +381,16 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
     }
     .rules {
       list-style: none;
-      margin: 0 0 12px;
+      margin: 0 0 var(--ar-space-3);
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
       font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
     }
     .rules li {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       justify-content: space-between;
       align-items: flex-start;
     }
@@ -408,32 +408,32 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
     .rule-form {
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .rule-form legend {
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
-      padding: 0 4px;
+      padding: 0 var(--ar-space-1);
     }
     .rule-form__row {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .rem__check {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .sp__empty {
       display: grid;
       gap: 6px;
-      padding: 24px 20px;
+      padding: var(--ar-space-6) var(--ar-space-5);
       border: 1px dashed var(--ar-line-300);
       border-radius: var(--ar-radius-card);
       background: var(--ar-white);
@@ -465,7 +465,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
     }
     @include bp.phone {
       .sp {
-        padding-inline: 12px;
+        padding-inline: var(--ar-space-3);
       }
     }
   `,

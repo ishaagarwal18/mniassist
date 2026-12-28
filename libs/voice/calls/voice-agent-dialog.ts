@@ -1131,59 +1131,59 @@ import { IntegrationService } from '@autoreach/api/integrations/integration.serv
     .tools {
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
-      padding: 12px 16px;
-      margin: 12px 0;
+      padding: var(--ar-space-3) var(--ar-space-4);
+      margin: var(--ar-space-3) 0;
     }
     .check {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
-      margin: 8px 0;
+      margin: var(--ar-space-2) 0;
     }
     .shared {
       border-inline-start: 3px solid var(--ar-line-300);
-      padding-inline-start: 8px;
+      padding-inline-start: var(--ar-space-2);
       overflow-wrap: anywhere;
     }
     .preview {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
-      margin: 8px 0;
+      margin: var(--ar-space-2) 0;
     }
     .build {
-      margin: 8px 0 12px;
+      margin: var(--ar-space-2) 0 var(--ar-space-3);
     }
     .build > summary {
       cursor: pointer;
       font-weight: 600;
-      margin-bottom: 8px;
+      margin-bottom: var(--ar-space-2);
     }
     .review {
       flex-basis: 100%;
     }
     .findings {
-      margin: 8px 0;
-      padding-inline-start: 20px;
+      margin: var(--ar-space-2) 0;
+      padding-inline-start: var(--ar-space-5);
       overflow-wrap: anywhere;
     }
     .findings li.warning strong {
       color: var(--ar-ink-900);
     }
     .transfer-teams {
-      margin-inline-start: 24px;
+      margin-inline-start: var(--ar-space-6);
     }
     .options {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 8px;
+      gap: var(--ar-space-2);
       width: 100%;
     }
     .publication-confirmation {
@@ -1192,7 +1192,7 @@ import { IntegrationService } from '@autoreach/api/integrations/integration.serv
       text-align: start;
     }
     .notice {
-      padding: 12px;
+      padding: var(--ar-space-3);
       border: 1px solid var(--ar-line, #dce1e8);
       border-radius: var(--ar-radius-inset);
     }
@@ -1207,7 +1207,7 @@ import { IntegrationService } from '@autoreach/api/integrations/integration.serv
       overflow-wrap: anywhere;
     }
     .version {
-      margin: 12px 0;
+      margin: var(--ar-space-3) 0;
     }
     summary {
       cursor: pointer;

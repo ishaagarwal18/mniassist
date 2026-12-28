@@ -36,7 +36,7 @@ export type { StatTone };
       display: flex;
       flex-direction: column;
       gap: 7px;
-      padding: 16px;
+      padding: var(--ar-space-4);
       line-height: normal;
     }
     .ar-stat__value {

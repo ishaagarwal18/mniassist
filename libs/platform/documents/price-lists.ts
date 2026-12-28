@@ -211,20 +211,20 @@ interface ItemRow {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 18px 24px 32px;
+      padding: 18px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: 10px;
       max-width: 760px;
     }
     .pl__empty {
-      margin: 8px 0;
+      margin: var(--ar-space-2) 0;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .pl__err {
       margin: 0;
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
@@ -270,7 +270,7 @@ interface ItemRow {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 13px 16px;
+      padding: 13px var(--ar-space-4);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);

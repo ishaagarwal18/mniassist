@@ -362,9 +362,9 @@ import { ArGrid } from '@autoreach/ui/grid';
   `,
   styles: `
     .agents {
-      padding: 24px 32px;
+      padding: var(--ar-space-6) var(--ar-space-8);
       display: grid;
-      gap: 24px;
+      gap: var(--ar-space-6);
       max-width: 1440px;
       margin: 0 auto;
       width: 100%;
@@ -374,25 +374,25 @@ import { ArGrid } from '@autoreach/ui/grid';
     .agents__kpis {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
 
     .agents__create-card {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card, 10px);
-      padding: 20px 24px;
+      padding: var(--ar-space-5) var(--ar-space-6);
       box-shadow: var(--ar-shadow-card, 0 1px 3px rgba(0, 0, 0, 0.05));
     }
 
     .create-card__header {
-      margin-bottom: 16px;
+      margin-bottom: var(--ar-space-4);
     }
 
     .create-card__title {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
 
     .create-card__title h3 {
@@ -402,7 +402,7 @@ import { ArGrid } from '@autoreach/ui/grid';
     }
 
     .create-card__desc {
-      margin: 4px 0 0;
+      margin: var(--ar-space-1) 0 0;
       color: var(--ar-ink-500);
       font-size: 0.875rem;
     }
@@ -410,20 +410,20 @@ import { ArGrid } from '@autoreach/ui/grid';
     .agents__alert {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       padding: 10px 14px;
-      background: #fef3f2;
-      border: 1px solid #fecdca;
+      background: var(--ar-red-100);
+      border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-chip);
-      color: #b42318;
+      color: var(--ar-red-600);
       font-size: 0.875rem;
-      margin-bottom: 16px;
+      margin-bottom: var(--ar-space-4);
     }
 
     .create-form {
       display: flex;
       flex-wrap: wrap;
-      gap: 16px;
+      gap: var(--ar-space-4);
       align-items: flex-end;
     }
 
@@ -440,7 +440,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 16px;
+      margin-bottom: var(--ar-space-4);
     }
 
     .directory__title {
@@ -450,7 +450,7 @@ import { ArGrid } from '@autoreach/ui/grid';
     }
 
     .agents__state {
-      padding: 32px;
+      padding: var(--ar-space-8);
       text-align: center;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
@@ -462,17 +462,17 @@ import { ArGrid } from '@autoreach/ui/grid';
     .agents__grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-      gap: 20px;
+      gap: var(--ar-space-5);
     }
 
     .agent-card {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card, 10px);
-      padding: 20px;
+      padding: var(--ar-space-5);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
       box-shadow: var(--ar-shadow-card, 0 1px 3px rgba(0, 0, 0, 0.05));
       transition:
         transform 0.15s ease,
@@ -488,7 +488,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
 
     .agent-card__badge-row {
@@ -541,7 +541,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       margin: 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
 
     .number-tag {
@@ -551,7 +551,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-chip);
-      padding: 4px 8px;
+      padding: var(--ar-space-1) var(--ar-space-2);
       font-size: 0.82rem;
       color: var(--ar-ink-700);
     }
@@ -581,8 +581,8 @@ import { ArGrid } from '@autoreach/ui/grid';
     }
 
     .number-tag__remove:hover {
-      background: #fee4e2;
-      color: #b42318;
+      background: var(--ar-red-100);
+      color: var(--ar-red-600);
     }
 
     .agent-card__empty-numbers {
@@ -595,12 +595,12 @@ import { ArGrid } from '@autoreach/ui/grid';
     .agent-card__warning {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      background: #fef6ee;
+      gap: var(--ar-space-2);
+      padding: var(--ar-space-2) var(--ar-space-3);
+      background: var(--ar-red-100);
       border: 1px solid #f9dbaf;
       border-radius: var(--ar-radius-chip);
-      color: #b54708;
+      color: var(--ar-amber-600);
       font-size: 0.8rem;
     }
 
@@ -609,14 +609,14 @@ import { ArGrid } from '@autoreach/ui/grid';
       padding-top: 14px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
 
     .agent-card__actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
 
     .assign-select {
@@ -627,7 +627,7 @@ import { ArGrid } from '@autoreach/ui/grid';
 
     .assign-select__input {
       font-size: 0.82rem;
-      padding: 5px 8px;
+      padding: 5px var(--ar-space-2);
       height: 32px;
       border-radius: var(--ar-radius-chip);
     }
@@ -637,12 +637,12 @@ import { ArGrid } from '@autoreach/ui/grid';
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      background: #fef3f2;
-      border: 1px solid #fecdca;
+      gap: var(--ar-space-2);
+      background: var(--ar-red-100);
+      border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-chip);
-      padding: 8px 12px;
-      color: #b42318;
+      padding: var(--ar-space-2) var(--ar-space-3);
+      color: var(--ar-red-600);
       font-size: 0.85rem;
     }
 
@@ -652,7 +652,7 @@ import { ArGrid } from '@autoreach/ui/grid';
     }
 
     .agent-card__history-pane {
-      margin-top: 8px;
+      margin-top: var(--ar-space-2);
     }
 
     .ar-table-responsive {

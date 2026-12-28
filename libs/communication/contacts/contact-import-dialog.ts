@@ -429,7 +429,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
       display: flex;
       align-items: center;
       gap: 6px;
-      padding-bottom: 8px;
+      padding-bottom: var(--ar-space-2);
       border-bottom: 2px solid var(--ar-line-200);
     }
     .im__steps li.on {
@@ -459,7 +459,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
       flex-direction: column;
       align-items: center;
       gap: 6px;
-      padding: 28px 20px;
+      padding: 28px var(--ar-space-5);
       text-align: center;
       border: 1.5px dashed var(--ar-line-300);
       border-radius: var(--ar-radius-card);
@@ -556,7 +556,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
     .im__tiles {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     @include bp.small {
       .im__tiles {
@@ -567,7 +567,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
       display: flex;
       flex-direction: column;
       gap: 2px;
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
       background: var(--ar-bg-50);

@@ -119,32 +119,32 @@ import { ArButton, ArDialog } from '@autoreach/ui';
   `,
   styles: `
     .si__note {
-      margin: 0 0 12px;
+      margin: 0 0 var(--ar-space-3);
       color: var(--ar-ink-500);
       font-size: var(--ar-fs-sm);
     }
     .si__channels {
       display: flex;
-      gap: 20px;
-      margin-bottom: 8px;
+      gap: var(--ar-space-5);
+      margin-bottom: var(--ar-space-2);
     }
     .si__h {
-      margin: 12px 0 6px;
+      margin: var(--ar-space-3) 0 6px;
       font-size: var(--ar-fs-sm);
       font-weight: 700;
     }
     .si__list {
       list-style: none;
-      margin: 0 0 12px;
+      margin: 0 0 var(--ar-space-3);
       padding: 0;
       max-height: 220px;
       overflow-y: auto;
     }
     .si__check {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
-      padding: 4px 0;
+      padding: var(--ar-space-1) 0;
     }
     .si__who {
       display: grid;

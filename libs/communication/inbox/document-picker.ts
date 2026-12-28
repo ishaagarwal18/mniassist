@@ -109,8 +109,8 @@ interface Row {
     .dp__head {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
+      gap: var(--ar-space-2);
+      padding: 10px var(--ar-space-3);
       border-bottom: 1px solid var(--ar-line-200);
     }
     .dp__search {
@@ -145,7 +145,7 @@ interface Row {
       gap: 10px;
       width: 100%;
       text-align: left;
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border: 0;
       border-radius: var(--ar-radius-control);
       background: none;
@@ -171,7 +171,7 @@ interface Row {
       color: var(--ar-ink-400);
     }
     .dp__none {
-      padding: 18px 12px;
+      padding: 18px var(--ar-space-3);
       text-align: center;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);

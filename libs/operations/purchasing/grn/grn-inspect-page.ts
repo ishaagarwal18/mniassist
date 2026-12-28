@@ -15,7 +15,7 @@ import {
   GoodsReceiptNoteService,
   QcInspectionStatus,
 } from '@autoreach/api/purchasing';
-import { ArButton, ArChip, ArIcon } from '@autoreach/ui';
+import { ArButton, ArChip, ArIcon, ArState } from '@autoreach/ui';
 import { PURCHASE_FORM_STYLES } from '../purchase-form';
 import { PURCHASING_PERMISSIONS } from '../purchasing-permissions';
 import {
@@ -35,7 +35,7 @@ import { qcChip } from './grn-labels';
  */
 @Component({
   selector: 'ar-grn-inspect-page',
-  imports: [ArTopbar, ArButton, ArChip, ArIcon],
+  imports: [ArState, ArTopbar, ArButton, ArChip, ArIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -55,7 +55,7 @@ import { qcChip } from './grn-labels';
           <button ar-button variant="ghost" type="button" (click)="back()">Go back</button>
         </section>
       } @else if (loading()) {
-        <p class="qi-muted">Loading the goods receipt…</p>
+        <ar-state [loading]="true" what="the goods receipt" />
       } @else if (problem(); as p) {
         <section class="pf__card pf__denied" role="alert">
           <ar-icon name="alert" [size]="20" />

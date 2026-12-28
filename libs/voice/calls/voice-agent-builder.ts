@@ -237,7 +237,7 @@ export interface VoiceAgentApply {
     .part {
       display: grid;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: var(--ar-space-3);
     }
     .part h3 {
       font-size: 1em;
@@ -246,7 +246,7 @@ export interface VoiceAgentApply {
     .row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: flex-end;
     }
     .row .ar-field {

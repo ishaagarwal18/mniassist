@@ -441,7 +441,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       }
 
       .kpi-card {
-        background: #fff;
+        background: var(--ar-white);
         border: 1px solid var(--ar-line-200);
         border-radius: var(--ar-radius-inset);
         padding: 1rem 1.25rem;
@@ -452,7 +452,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
         min-width: 0;
 
         &.amber {
-          border-left: 4px solid #f59e0b;
+          border-left: 4px solid var(--ar-amber-500);
         }
         &.teal {
           border-left: 4px solid #0d9488;
@@ -462,14 +462,14 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
           font-size: 0.72rem;
           text-transform: uppercase;
           letter-spacing: 0.04em;
-          color: #64748b;
+          color: var(--ar-ink-400);
           font-weight: 600;
         }
 
         .value {
           font-size: 1.5rem;
           font-weight: 700;
-          color: #0f172a;
+          color: var(--ar-ink-900);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -506,8 +506,8 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
           border: 1px solid var(--ar-line-300);
           border-radius: var(--ar-radius-chip);
           font-size: 0.875rem;
-          background: #fff;
-          color: #1e293b;
+          background: var(--ar-white);
+          color: var(--ar-ink-900);
           transition: border-color 0.15s;
 
           &:focus {
@@ -528,20 +528,20 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
           font-size: 0.78rem;
           border-radius: 20px;
           border: 1px solid var(--ar-line-300);
-          background: #fff;
-          color: #475569;
+          background: var(--ar-white);
+          color: var(--ar-ink-500);
           cursor: pointer;
           font-weight: 500;
           white-space: nowrap;
           transition: all 0.15s ease;
 
           &:hover {
-            border-color: #94a3b8;
+            border-color: var(--ar-ink-300);
             background: var(--ar-bg-50);
           }
 
           &.active {
-            background: #1e293b;
+            background: var(--ar-ink-900);
             color: #fff;
             border-color: #1e293b;
           }
@@ -567,7 +567,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
 
       /* ── Table Card ── */
       .table-card {
-        background: #fff;
+        background: var(--ar-white);
         border: 1px solid var(--ar-line-200);
         border-radius: var(--ar-radius-inset);
         overflow: hidden;
@@ -587,7 +587,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
 
         .client-name {
           font-weight: 600;
-          color: #0f172a;
+          color: var(--ar-ink-900);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -595,7 +595,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
 
         .client-addr {
           font-size: 0.72rem;
-          color: #64748b;
+          color: var(--ar-ink-400);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -611,7 +611,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
         .serial-badge {
           font-size: 0.72rem;
           font-weight: 700;
-          background: #e0f2fe;
+          background: var(--ar-blue-100);
           color: #0369a1;
           padding: 1px 6px;
           border-radius: var(--ar-radius-xs);
@@ -621,7 +621,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
 
         .model-name {
           font-size: 0.75rem;
-          color: #475569;
+          color: var(--ar-ink-500);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -631,7 +631,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       .type-pill {
         font-size: 0.72rem;
         background: var(--ar-bg-100);
-        color: #334155;
+        color: var(--ar-ink-700);
         padding: 2px 7px;
         border-radius: var(--ar-radius-xs);
         font-weight: 600;
@@ -646,13 +646,13 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
 
         .text-sub {
           font-size: 0.7rem;
-          color: #64748b;
+          color: var(--ar-ink-400);
         }
       }
 
       /* ── Cockpit Detail Column ── */
       .detail-cockpit {
-        background: #fff;
+        background: var(--ar-white);
         border: 1px solid var(--ar-line-200);
         border-radius: var(--ar-radius-inset);
         padding: 1.25rem;
@@ -693,7 +693,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
             margin: 0;
             font-size: 1.15rem;
             font-weight: 700;
-            color: #0f172a;
+            color: var(--ar-ink-900);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -703,7 +703,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
         .cockpit-sub {
           margin: 0.35rem 0 0;
           font-size: 0.82rem;
-          color: #475569;
+          color: var(--ar-ink-500);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -712,7 +712,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
         .cockpit-site {
           margin: 0.2rem 0 0;
           font-size: 0.76rem;
-          color: #64748b;
+          color: var(--ar-ink-400);
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -753,7 +753,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
           .lbl {
             font-size: 0.75rem;
             text-transform: uppercase;
-            color: #64748b;
+            color: var(--ar-ink-400);
             font-weight: 700;
             letter-spacing: 0.03em;
           }
@@ -774,7 +774,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
           .val-date {
             font-size: 0.8rem;
             font-weight: 600;
-            color: #1e293b;
+            color: var(--ar-ink-900);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -782,7 +782,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
 
           .sub-desc {
             font-size: 0.72rem;
-            color: #64748b;
+            color: var(--ar-ink-400);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -792,7 +792,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
 
       /* ── Notes / terms block ── */
       .contract-notes {
-        background: #fffbeb;
+        background: var(--ar-amber-100);
         border: 1px solid #fef3c7;
         border-radius: var(--ar-radius-chip);
         padding: 0.65rem 0.85rem;
@@ -842,15 +842,15 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
               margin: 0;
               font-size: 0.92rem;
               font-weight: 700;
-              color: #1e293b;
+              color: var(--ar-ink-900);
             }
 
             .badge-count {
               font-size: 0.72rem;
               background: var(--ar-line-200);
-              padding: 2px 8px;
+              padding: 2px var(--ar-space-2);
               border-radius: var(--ar-radius-card);
-              color: #475569;
+              color: var(--ar-ink-500);
               font-weight: 600;
             }
           }
@@ -862,7 +862,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
         overflow-x: auto;
         border: 1px solid var(--ar-line-200);
         border-radius: var(--ar-radius-chip);
-        background: #fff;
+        background: var(--ar-white);
         box-sizing: border-box;
       }
 
@@ -882,7 +882,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
             font-size: 0.7rem;
             text-transform: uppercase;
             letter-spacing: 0.03em;
-            color: #64748b;
+            color: var(--ar-ink-400);
             font-weight: 600;
             white-space: nowrap;
 
@@ -906,7 +906,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
             }
 
             &.row-completed {
-              background: #fafdfb;
+              background: var(--ar-bg-50);
             }
           }
 
@@ -930,7 +930,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
             width: 7px;
             height: 7px;
             border-radius: 50%;
-            background: #cbd5e1;
+            background: var(--ar-line-300);
             flex-shrink: 0;
 
             &.dot-done {
@@ -940,18 +940,18 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
         }
 
         .date-txt {
-          color: #334155;
+          color: var(--ar-ink-700);
           white-space: nowrap;
 
           &.date-completed {
-            color: #15803d;
+            color: var(--ar-green-600);
             font-weight: 500;
           }
         }
 
         .eng-badge {
           background: var(--ar-bg-100);
-          color: #334155;
+          color: var(--ar-ink-700);
           padding: 2px 6px;
           border-radius: var(--ar-radius-xs);
           font-size: 0.72rem;
@@ -968,7 +968,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
           .visit-note {
             margin: 0;
             font-size: 0.7rem;
-            color: #64748b;
+            color: var(--ar-ink-400);
             line-height: 1.3;
             max-width: 220px;
             overflow: hidden;
@@ -979,7 +979,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
 
         .btn-record-visit {
           font-size: 0.74rem;
-          padding: 3px 8px !important;
+          padding: 3px var(--ar-space-2) !important;
           white-space: nowrap;
         }
 

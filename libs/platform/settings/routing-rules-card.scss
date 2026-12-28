@@ -7,11 +7,11 @@
 .rd {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 
 .rd__h {
-  margin: 4px 0 0;
+  margin: var(--ar-space-1) 0 0;
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
   text-transform: uppercase;
@@ -21,7 +21,7 @@
 .rd__row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 
 @include bp.phone {
@@ -33,6 +33,6 @@
 .rd__check {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }

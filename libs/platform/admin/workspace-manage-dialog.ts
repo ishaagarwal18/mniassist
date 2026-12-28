@@ -1066,7 +1066,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: var(--ar-space-3);
     }
     .wm__facts {
       display: flex;
@@ -1077,7 +1077,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       color: var(--ar-ink-600);
     }
     .wm__p {
-      margin: 12px 0;
+      margin: var(--ar-space-3) 0;
       font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
@@ -1086,13 +1086,13 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      margin-top: 12px;
+      margin-top: var(--ar-space-3);
     }
     .wm__grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+      gap: var(--ar-space-3);
+      margin-top: var(--ar-space-3);
     }
     .wm__h {
       margin: 18px 0 0;
@@ -1102,8 +1102,8 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     .wm__check {
       display: flex;
       align-items: center;
-      gap: 8px;
-      margin-top: 12px;
+      gap: var(--ar-space-2);
+      margin-top: var(--ar-space-3);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .wm__user {
@@ -1119,13 +1119,13 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       white-space: nowrap;
     }
     .wm__pw-card {
-      margin-top: 16px;
-      padding: 16px;
+      margin-top: var(--ar-space-4);
+      padding: var(--ar-space-4);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-surface-100);
       display: grid;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .wm__pw-head {
       display: flex;
@@ -1141,7 +1141,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     .wm__check {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       font-size: var(--ar-fs-sm);
       color: var(--ar-ink-700);
     }
@@ -1157,7 +1157,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     .wm__table th,
     .wm__table td {
       text-align: left;
-      padding: 6px 8px;
+      padding: 6px var(--ar-space-2);
       border-top: 1px solid var(--ar-ink-100);
       vertical-align: middle;
     }
@@ -1171,14 +1171,14 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     .wm__profiles {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: var(--ar-space-2);
+      margin-bottom: var(--ar-space-2);
     }
     .wm__switch {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 8px 0;
+      gap: var(--ar-space-3);
+      padding: var(--ar-space-2) 0;
       border-bottom: 1px solid var(--ar-line-200);
     }
     .wm__switch-name {
@@ -1193,7 +1193,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       min-width: 150px;
     }
     .wm__inv {
-      margin-top: 16px;
+      margin-top: var(--ar-space-4);
     }
     .wm__link {
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -1206,8 +1206,8 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     }
     .wm__db {
       display: grid;
-      gap: 16px;
-      margin-top: 8px;
+      gap: var(--ar-space-4);
+      margin-top: var(--ar-space-2);
       padding: 18px;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
@@ -1217,7 +1217,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
     .wm__db-title {
       margin: 0;
@@ -1231,7 +1231,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     .wm__db-steps {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
+      gap: var(--ar-space-2);
       margin: 0;
       padding: 0;
       list-style: none;
@@ -1239,9 +1239,9 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     .wm__db-steps li {
       display: flex;
       align-items: flex-start;
-      gap: 8px;
+      gap: var(--ar-space-2);
       min-width: 0;
-      padding: 10px 8px;
+      padding: 10px var(--ar-space-2);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-surface-0, #fff);
@@ -1299,9 +1299,9 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     .wm__db-location {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
-      padding-top: 4px;
+      padding-top: var(--ar-space-1);
     }
     .wm__db-label {
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
@@ -1311,7 +1311,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       display: grid;
       gap: 6px;
       margin-top: 2px;
-      padding: 12px;
+      padding: var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-surface-0, #fff);
@@ -1328,7 +1328,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     }
     .fld__k {
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: var(--ar-space-1);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }

@@ -78,7 +78,7 @@ import { ArGrid } from '@autoreach/ui/grid';
   `,
   styles: `
     .ex {
-      padding: 16px 24px;
+      padding: var(--ar-space-4) var(--ar-space-6);
     }
   `,
 })

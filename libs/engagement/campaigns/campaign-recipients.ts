@@ -29,14 +29,14 @@ const PAGE = 50;
   styles: `
     :host {
       display: block;
-      margin-top: 12px;
+      margin-top: var(--ar-space-3);
     }
     .cr__bar {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: var(--ar-space-2);
     }
     .cr__table {
       width: 100%;
@@ -46,7 +46,7 @@ const PAGE = 50;
     .cr__table th,
     .cr__table td {
       text-align: left;
-      padding: 6px 8px;
+      padding: 6px var(--ar-space-2);
       border-bottom: 1px solid var(--ar-line-200, #e5e7eb);
     }
     .cr__wrap {

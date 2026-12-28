@@ -279,13 +279,13 @@ import { ArBrand } from '@autoreach/layout/brand';
     .pp {
       max-width: 760px;
       margin: 0 auto;
-      padding: 24px 20px 80px;
+      padding: var(--ar-space-6) var(--ar-space-5) 80px;
     }
     .pp__head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 32px;
+      margin-bottom: var(--ar-space-8);
     }
     .pp__back {
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -296,7 +296,7 @@ import { ArBrand } from '@autoreach/layout/brand';
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 32px 36px 40px;
+      padding: var(--ar-space-8) 36px 40px;
       font: 400 var(--ar-fs-md)/1.65 var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
@@ -313,11 +313,11 @@ import { ArBrand } from '@autoreach/layout/brand';
     .pp__meta {
       color: var(--ar-ink-400);
       font-size: var(--ar-fs-sm);
-      margin: 0 0 24px;
+      margin: 0 0 var(--ar-space-6);
     }
     .pp__doc ul {
-      margin: 0 0 12px;
-      padding-left: 20px;
+      margin: 0 0 var(--ar-space-3);
+      padding-left: var(--ar-space-5);
     }
     .pp__doc li {
       margin-bottom: 6px;
@@ -325,7 +325,7 @@ import { ArBrand } from '@autoreach/layout/brand';
     .pp__table {
       width: 100%;
       border-collapse: collapse;
-      margin: 12px 0 20px;
+      margin: var(--ar-space-3) 0 var(--ar-space-5);
       font-size: var(--ar-fs-md);
     }
     /* Phones: stack each row cleanly so no column clips; narrow tablets scroll horizontally. */
@@ -383,7 +383,7 @@ import { ArBrand } from '@autoreach/layout/brand';
     .pp__table th,
     .pp__table td {
       text-align: left;
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border: 1px solid var(--ar-line-200);
       vertical-align: top;
     }
@@ -394,8 +394,8 @@ import { ArBrand } from '@autoreach/layout/brand';
     .pp__callout {
       background: var(--ar-bg-100);
       border-radius: var(--ar-radius-control);
-      padding: 12px 16px;
-      margin: 12px 0 20px;
+      padding: var(--ar-space-3) var(--ar-space-4);
+      margin: var(--ar-space-3) 0 var(--ar-space-5);
     }
   `,
 })

@@ -183,7 +183,7 @@ import { PORTAL_MODES } from './gst-portal.logic';
     .gpc {
       flex: 1;
       min-height: 0;
-      padding: 18px 24px 32px;
+      padding: 18px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -193,7 +193,7 @@ import { PORTAL_MODES } from './gst-portal.logic';
       display: block;
     }
     .gpc__muted {
-      margin: 0 0 12px;
+      margin: 0 0 var(--ar-space-3);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -201,7 +201,7 @@ import { PORTAL_MODES } from './gst-portal.logic';
       margin: 0;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 12px 16px;
+      gap: var(--ar-space-3) var(--ar-space-4);
     }
     .gpc__facts dt {
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
@@ -221,7 +221,7 @@ import { PORTAL_MODES } from './gst-portal.logic';
       display: flex;
       gap: 10px;
       align-items: flex-start;
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       cursor: pointer;
@@ -242,17 +242,17 @@ import { PORTAL_MODES } from './gst-portal.logic';
     .gpc__form {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 14px;
+      gap: var(--ar-space-3) 14px;
     }
     .gpc__form .ar-field {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--ar-space-1);
       min-width: 0;
     }
     .gpc__error {
       margin: 0;
-      padding: 8px 12px;
+      padding: var(--ar-space-2) var(--ar-space-3);
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-bad-600);
@@ -261,11 +261,11 @@ import { PORTAL_MODES } from './gst-portal.logic';
     .gpc__actions {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     @include bp.small {
       .gpc {
-        padding: 14px 16px 24px;
+        padding: 14px var(--ar-space-4) var(--ar-space-6);
       }
       .gpc__modes,
       .gpc__form {

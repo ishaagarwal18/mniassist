@@ -69,7 +69,7 @@ import { ArButton, ArDialog } from '@autoreach/ui';
     .sl__ok,
     .sl__warn {
       margin: 0;
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border-radius: var(--ar-radius-control);
       font: 500 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
     }
@@ -83,7 +83,7 @@ import { ArButton, ArDialog } from '@autoreach/ui';
     }
     .sl__url {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .sl__url input {
       flex: 1;

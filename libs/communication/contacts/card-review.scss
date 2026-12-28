@@ -1,8 +1,8 @@
 @use 'breakpoints' as bp;
 .cr {
   display: grid;
-  gap: 12px;
-  padding: 16px;
+  gap: var(--ar-space-3);
+  padding: var(--ar-space-4);
   border: 1px solid var(--ar-border, #cbd5e1);
   border-radius: var(--ar-radius-modal);
   background: var(--ar-surface, #fff);
@@ -22,7 +22,7 @@
 
 .cr__body {
   display: grid;
-  gap: 16px;
+  gap: var(--ar-space-4);
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
 }
 
@@ -57,13 +57,13 @@
 
 .cr__map {
   display: grid;
-  gap: 8px;
+  gap: var(--ar-space-2);
   align-content: start;
 }
 
 .cr__row {
   display: grid;
-  gap: 8px;
+  gap: var(--ar-space-2);
   align-items: center;
   grid-template-columns: 120px minmax(0, 1fr) minmax(0, 190px);
 }
@@ -82,7 +82,7 @@
 .cr__input,
 .cr__pick {
   min-width: 0;
-  padding: 8px 10px;
+  padding: var(--ar-space-2) 10px;
   border: 1px solid var(--ar-border, #cbd5e1);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-surface, #fff);
@@ -94,12 +94,12 @@
 .cr__actions {
   display: flex;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 
 .cr__warn {
   margin: 0;
-  padding: 10px 12px;
+  padding: 10px var(--ar-space-3);
   border-radius: var(--ar-radius-inset);
   background: #fef3c7;
   color: #78350f;

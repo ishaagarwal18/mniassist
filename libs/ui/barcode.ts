@@ -31,8 +31,8 @@ let nextId = 0;
   styles: `
     .ar-bc {
       display: inline-block;
-      padding: 4px;
-      background: #ffffff;
+      padding: var(--ar-space-1);
+      background: var(--ar-white);
       box-sizing: content-box;
     }
   `,

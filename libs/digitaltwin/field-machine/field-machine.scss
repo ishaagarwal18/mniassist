@@ -23,7 +23,7 @@
   padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .fm__hero {
   display: flex;
@@ -52,7 +52,7 @@
   background: transparent;
   border: 0;
   border-bottom: 2px solid transparent;
-  padding: 10px 4px;
+  padding: 10px var(--ar-space-1);
   cursor: pointer;
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500);
@@ -65,7 +65,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 12px 14px;
+  padding: var(--ar-space-3) 14px;
 }
 .fm__parts {
   list-style: none;

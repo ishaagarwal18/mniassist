@@ -324,23 +324,23 @@ export function lineTax(l: Gstr2bLineDto): number {
     .g2b__head {
       display: flex;
       justify-content: space-between;
-      gap: 12px;
+      gap: var(--ar-space-3);
       flex-wrap: wrap;
       margin-bottom: 10px;
     }
     .g2b__line {
-      margin: 0 0 4px;
+      margin: 0 0 var(--ar-space-1);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .g2b__muted {
-      margin: 0 0 12px;
+      margin: 0 0 var(--ar-space-3);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .g2b__actions {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: flex-start;
     }
     .g2b__file {
@@ -361,14 +361,14 @@ export function lineTax(l: Gstr2bLineDto): number {
     .g2b__chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: var(--ar-space-2);
+      margin-bottom: var(--ar-space-3);
     }
     .g2b__filter {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
+      padding: var(--ar-space-1) 10px;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-pill);
       background: transparent;
@@ -391,14 +391,14 @@ export function lineTax(l: Gstr2bLineDto): number {
     }
     .g2b__table th {
       text-align: left;
-      padding: 6px 8px;
+      padding: 6px var(--ar-space-2);
       border-bottom: 1px solid var(--ar-line-200);
       font-weight: 600;
       color: var(--ar-ink-500);
       white-space: nowrap;
     }
     .g2b__table td {
-      padding: 6px 8px;
+      padding: 6px var(--ar-space-2);
       border-bottom: 1px solid var(--ar-line-100);
       vertical-align: top;
       color: var(--ar-ink-900);
@@ -416,7 +416,7 @@ export function lineTax(l: Gstr2bLineDto): number {
     }
     .g2b__error {
       margin: 10px 0 0;
-      padding: 8px 12px;
+      padding: var(--ar-space-2) var(--ar-space-3);
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-bad-600);

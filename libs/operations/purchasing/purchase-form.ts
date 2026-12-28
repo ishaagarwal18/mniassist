@@ -97,7 +97,7 @@ export class SupplierOptionsService {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: var(--ar-space-2);
       padding: 0 11px;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);

@@ -20,7 +20,7 @@
   padding: 10px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--ar-space-1);
   overflow-y: auto;
 }
 
@@ -54,7 +54,7 @@
 
 .cd__view {
   background: var(--ar-bg-50);
-  padding: 20px 24px;
+  padding: var(--ar-space-5) var(--ar-space-6);
   overflow-y: auto;
 }
 
@@ -71,11 +71,11 @@
 }
 .cd__head-actions {
   display: flex;
-  gap: 4px;
+  gap: var(--ar-space-1);
 }
 
 .cd__empty {
-  padding: 40px 12px;
+  padding: 40px var(--ar-space-3);
   text-align: center;
   color: var(--ar-ink-400);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
@@ -84,7 +84,7 @@
 .cd__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 @include bp.tablet {
   .cd__grid {
@@ -108,7 +108,7 @@
     max-width: 200px;
   }
   .cd__view {
-    padding: 16px;
+    padding: var(--ar-space-4);
   }
 }
 .cd__hint {
@@ -118,7 +118,7 @@
 }
 
 .tile {
-  padding: 16px;
+  padding: var(--ar-space-4);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -137,7 +137,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .tile__label {
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
@@ -186,7 +186,7 @@
 }
 
 .cd__wh {
-  margin: 16px 0 6px;
+  margin: var(--ar-space-4) 0 6px;
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -235,12 +235,12 @@
 .cd__row-now {
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
-  padding-left: 4px;
+  padding-left: var(--ar-space-1);
 }
 .cd__row-move {
   flex: none;
   display: flex;
-  gap: 4px;
+  gap: var(--ar-space-1);
 }
 .cd__row-x:disabled {
   opacity: 0.35;
@@ -257,7 +257,7 @@
   cursor: pointer;
 }
 .cd__add {
-  margin-top: 4px;
+  margin-top: var(--ar-space-1);
   padding: 6px 10px;
   border: 1px dashed var(--ar-line-300);
   border-radius: var(--ar-radius-control);
@@ -267,7 +267,7 @@
   cursor: pointer;
 }
 .cd__err {
-  margin: 8px 0 0;
+  margin: var(--ar-space-2) 0 0;
   color: var(--ar-warn-600);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }

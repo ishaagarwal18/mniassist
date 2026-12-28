@@ -705,18 +705,18 @@ export const RELEASES: Release[] = [
       overflow-y: auto;
       box-sizing: border-box;
       width: 100%;
-      padding: 16px 16px 32px;
+      padding: var(--ar-space-4) var(--ar-space-4) var(--ar-space-8);
       display: grid;
       align-content: start;
-      gap: 20px;
+      gap: var(--ar-space-5);
     }
     .wn__release li a {
-      padding-block: 4px;
+      padding-block: var(--ar-space-1);
     }
     .wn__release {
       min-width: 0;
       overflow-wrap: anywhere;
-      padding: 16px 18px;
+      padding: var(--ar-space-4) 18px;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
@@ -727,7 +727,7 @@ export const RELEASES: Release[] = [
       font-size: var(--ar-fs-xs);
     }
     h2 {
-      margin: 4px 0 10px;
+      margin: var(--ar-space-1) 0 10px;
       font: 600 var(--ar-fs-lg) var(--ar-font-sans);
     }
     ul {
@@ -747,10 +747,10 @@ export const RELEASES: Release[] = [
     @include bp.phone {
       .wn {
         gap: 14px;
-        padding: 12px 12px 24px;
+        padding: var(--ar-space-3) var(--ar-space-3) var(--ar-space-6);
       }
       .wn__release {
-        padding: 12px 14px;
+        padding: var(--ar-space-3) 14px;
       }
       h2 {
         font-size: var(--ar-fs-lg);

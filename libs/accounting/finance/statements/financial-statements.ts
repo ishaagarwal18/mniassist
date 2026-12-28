@@ -370,7 +370,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
           border-radius: var(--ar-radius-chip);
           border: none;
           background: transparent;
-          color: #64748b;
+          color: var(--ar-ink-400);
           cursor: pointer;
           transition: all 0.15s ease;
 
@@ -399,23 +399,23 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
         h3 {
           margin: 0;
           font-size: 1.25rem;
-          color: #0f172a;
+          color: var(--ar-ink-900);
         }
 
         p {
           margin: 0.25rem 0 0 0;
           font-size: 0.85rem;
-          color: #64748b;
+          color: var(--ar-ink-400);
         }
 
         .badge-balanced {
-          background: #dcfce7;
-          color: #15803d;
+          background: var(--ar-ai-100);
+          color: var(--ar-green-600);
           font-weight: 600;
           font-size: 0.85rem;
           padding: 0.4rem 0.85rem;
           border-radius: 20px;
-          border: 1px solid #bbf7d0;
+          border: 1px solid var(--ar-green-200);
         }
 
         .kpi-mini {
@@ -426,7 +426,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
           .lbl {
             font-size: 0.75rem;
             text-transform: uppercase;
-            color: #64748b;
+            color: var(--ar-ink-400);
             font-weight: 600;
           }
 
@@ -469,31 +469,31 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
         .section-heading-row td {
           background: var(--ar-bg-50);
           font-weight: 700;
-          color: #0f172a;
+          color: var(--ar-ink-900);
           padding-top: 1rem;
           font-size: 0.9rem;
         }
 
         .subtotal-row td {
           border-top: 1px solid var(--ar-line-300);
-          background: #fdfdfd;
+          background: var(--ar-white);
           font-weight: 600;
         }
 
         .highlight-row td {
-          background: #f0fdf4;
+          background: var(--ar-green-100);
           font-weight: 700;
           font-size: 0.9rem;
-          border-top: 1px solid #bbf7d0;
-          border-bottom: 1px solid #bbf7d0;
+          border-top: 1px solid var(--ar-green-200);
+          border-bottom: 1px solid var(--ar-green-200);
         }
 
         .net-profit-row td {
-          background: #ecfdf5;
+          background: var(--ar-green-100);
           font-weight: 800;
           font-size: 1.05rem;
-          border-top: 2px solid #10b981;
-          border-bottom: 2px solid #10b981;
+          border-top: 2px solid var(--ar-green-500);
+          border-bottom: 2px solid var(--ar-green-500);
         }
 
         .statement-total-row td {
@@ -537,7 +537,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
         h4 {
           margin: 0;
           font-size: 1.1rem;
-          color: #0f172a;
+          color: var(--ar-ink-900);
           padding-bottom: 0.75rem;
           border-bottom: 2px solid var(--ar-line-200);
         }
@@ -555,7 +555,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
         .bs-sec-title {
           font-size: 0.85rem;
           font-weight: 700;
-          color: #334155;
+          color: var(--ar-ink-700);
           text-transform: uppercase;
           letter-spacing: 0.03em;
         }
@@ -564,7 +564,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
           display: flex;
           justify-content: space-between;
           font-size: 0.82rem;
-          color: #475569;
+          color: var(--ar-ink-500);
           padding: 0.2rem 0;
           border-bottom: 1px dashed var(--ar-line-200);
         }
@@ -574,7 +574,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
           justify-content: space-between;
           font-size: 0.85rem;
           padding-top: 0.4rem;
-          color: #0f172a;
+          color: var(--ar-ink-900);
         }
       }
 

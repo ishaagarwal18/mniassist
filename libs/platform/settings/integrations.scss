@@ -26,7 +26,7 @@
   display: block;
   width: 100%;
   text-align: left;
-  padding: 11px 12px;
+  padding: 11px var(--ar-space-3);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
   background: var(--ar-white);
@@ -42,7 +42,7 @@
 .hook__top {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   justify-content: space-between;
 }
 .hook__name {
@@ -58,7 +58,7 @@
   white-space: nowrap;
 }
 .hook__events {
-  margin: 4px 0 0;
+  margin: var(--ar-space-1) 0 0;
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
@@ -66,7 +66,7 @@
 .intg__detail {
   flex: 1;
   min-width: 0;
-  padding: 18px 24px 28px;
+  padding: 18px var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -76,13 +76,13 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 20px 22px;
+  padding: var(--ar-space-5) 22px;
 }
 .panel__head {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--ar-space-5);
 }
 .panel__title {
   margin: 0;
@@ -94,7 +94,7 @@
   font-size: var(--ar-fs-md);
 }
 .panel__url {
-  margin: 4px 0 0;
+  margin: var(--ar-space-1) 0 0;
   font-size: var(--ar-fs-xs);
   color: var(--ar-ink-400);
   word-break: break-all;
@@ -106,7 +106,7 @@
 }
 .panel__error {
   margin: 14px 0 0;
-  padding: 9px 12px;
+  padding: 9px var(--ar-space-3);
   border-radius: var(--ar-radius-control);
   background: var(--ar-red-100);
   color: var(--ar-red-600);
@@ -116,9 +116,9 @@
 .facts {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 16px;
+  gap: var(--ar-space-4);
   margin: 18px 0 0;
-  padding-top: 16px;
+  padding-top: var(--ar-space-4);
   border-top: 1px solid var(--ar-line-200);
 }
 .facts dt {
@@ -144,16 +144,16 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 8px;
+  margin-top: var(--ar-space-2);
 }
 
 .signing {
-  margin-top: 20px;
-  padding-top: 16px;
+  margin-top: var(--ar-space-5);
+  padding-top: var(--ar-space-4);
   border-top: 1px solid var(--ar-line-200);
 }
 .signing__text {
-  margin: 8px 0 12px;
+  margin: var(--ar-space-2) 0 var(--ar-space-3);
   max-width: 74ch;
   font: 400 var(--ar-fs-sm)/1.6 var(--ar-font-sans);
   color: var(--ar-ink-500);
@@ -173,14 +173,14 @@
 .empty {
   text-align: center;
   color: var(--ar-ink-400);
-  padding: 26px 12px;
+  padding: 26px var(--ar-space-3);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 
 .intg__events {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 6px 12px;
+  gap: 6px var(--ar-space-3);
 }
 @include bp.small {
   .intg__events {
@@ -201,8 +201,8 @@
 }
 
 .crm {
-  margin: 24px;
-  padding: 20px 22px;
+  margin: var(--ar-space-6);
+  padding: var(--ar-space-5) 22px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -213,7 +213,7 @@
   color: var(--ar-ink-900);
 }
 .crm__lead {
-  margin: 0 0 16px;
+  margin: 0 0 var(--ar-space-4);
   max-width: 78ch;
   font: 400 var(--ar-fs-sm)/1.6 var(--ar-font-sans);
   color: var(--ar-ink-500);
@@ -261,8 +261,8 @@
   display: flex;
   gap: 9px;
   flex-wrap: wrap;
-  margin-bottom: 16px;
-  padding-bottom: 16px;
+  margin-bottom: var(--ar-space-4);
+  padding-bottom: var(--ar-space-4);
   border-bottom: 1px solid var(--ar-line-200);
 }
 .crm__mapping-lead {
@@ -271,12 +271,12 @@
   color: var(--ar-ink-500);
 }
 .crm__mapping-heading {
-  margin: 16px 0 8px;
+  margin: var(--ar-space-4) 0 var(--ar-space-2);
 }
 .crm__mapping-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px 12px;
+  gap: 10px var(--ar-space-3);
 }
 @include bp.small {
   .crm__mapping-grid {
@@ -296,9 +296,9 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   margin: 10px 0;
-  padding: 10px 12px;
+  padding: 10px var(--ar-space-3);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
 }
@@ -314,7 +314,7 @@
 
 .int__pane {
   flex: 1;
-  padding: 20px;
+  padding: var(--ar-space-5);
   overflow-y: auto;
 }
 

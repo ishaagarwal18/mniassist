@@ -9,7 +9,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  padding: 14px 24px 0;
+  padding: 14px var(--ar-space-6) 0;
 }
 .pd__bar ar-search-box {
   flex: 1;
@@ -31,10 +31,10 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 14px 24px 32px;
+  padding: 14px var(--ar-space-6) var(--ar-space-8);
 }
 .pd__empty {
-  margin: 8px 0;
+  margin: var(--ar-space-2) 0;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
@@ -56,7 +56,7 @@
 }
 .pd__err {
   margin: 0;
-  padding: 8px 10px;
+  padding: var(--ar-space-2) 10px;
   border-radius: var(--ar-radius-control);
   background: var(--ar-red-100);
   color: var(--ar-red-600);
@@ -73,7 +73,7 @@
 }
 .tbl th {
   text-align: left;
-  padding: 9px 12px;
+  padding: 9px var(--ar-space-3);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -81,7 +81,7 @@
   letter-spacing: 0.03em;
 }
 .tbl td {
-  padding: 9px 12px;
+  padding: 9px var(--ar-space-3);
   border-bottom: 1px solid var(--ar-line-200);
   color: var(--ar-ink-800);
   vertical-align: middle;
@@ -101,13 +101,13 @@
 }
 .actions {
   display: flex;
-  gap: 4px;
+  gap: var(--ar-space-1);
   justify-content: flex-end;
 }
 
 .pd__unit-add {
   display: flex;
-  gap: 8px;
+  gap: var(--ar-space-2);
   align-items: center;
 }
 .pd__unit-add input {
@@ -127,9 +127,9 @@
 .pd__units li {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
-  gap: 12px;
+  gap: var(--ar-space-3);
   align-items: center;
-  padding: 6px 12px;
+  padding: 6px var(--ar-space-3);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .pd__units li + li {
@@ -142,16 +142,16 @@
 .pd__ratings {
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
-  padding: 10px 12px;
+  padding: 10px var(--ar-space-3);
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .pd__rating {
   display: grid;
   grid-template-columns: 180px 1fr auto;
-  gap: 8px;
+  gap: var(--ar-space-2);
   align-items: center;
 }
 .pd__ratings .pd__link {

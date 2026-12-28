@@ -93,7 +93,7 @@ const STATUS_TONE: Record<TicketStatus, ChipTone> = {
       display: block;
     }
     .et__t {
-      margin: 0 0 8px;
+      margin: 0 0 var(--ar-space-2);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -122,7 +122,7 @@ const STATUS_TONE: Record<TicketStatus, ChipTone> = {
     .et__main {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .et__ref {
       font-size: var(--ar-fs-xs);
@@ -149,11 +149,11 @@ const STATUS_TONE: Record<TicketStatus, ChipTone> = {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: var(--ar-space-2);
     }
     .et__err {
-      margin: 0 0 8px;
-      padding: 8px 10px;
+      margin: 0 0 var(--ar-space-2);
+      padding: var(--ar-space-2) 10px;
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);

@@ -41,7 +41,7 @@ import { ArMeter } from './meter';
       align-items: center;
       gap: 14px;
       height: var(--ar-control-h);
-      padding: 0 12px;
+      padding: 0 var(--ar-space-3);
       background: var(--ar-bg-100);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);

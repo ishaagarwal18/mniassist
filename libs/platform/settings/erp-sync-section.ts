@@ -378,13 +378,13 @@ import { IntegrationState } from '@autoreach/api/integrations/integration-state.
     .erp {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding: 20px 24px;
+      gap: var(--ar-space-3);
+      padding: var(--ar-space-5) var(--ar-space-6);
     }
     .erp__top {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       justify-content: space-between;
     }
@@ -402,8 +402,8 @@ import { IntegrationState } from '@autoreach/api/integrations/integration-state.
     .erp__row {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 14px 16px;
+      gap: var(--ar-space-2);
+      padding: 14px var(--ar-space-4);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
@@ -411,7 +411,7 @@ import { IntegrationState } from '@autoreach/api/integrations/integration-state.
     .erp__head {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       flex-wrap: wrap;
     }
     .erp__name {
@@ -435,7 +435,7 @@ import { IntegrationState } from '@autoreach/api/integrations/integration-state.
       display: flex;
       flex-direction: column;
       gap: 2px;
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border-radius: var(--ar-radius-chip);
       background: var(--ar-warn-50, #fff7e6);
     }
@@ -450,7 +450,7 @@ import { IntegrationState } from '@autoreach/api/integrations/integration-state.
     }
     .erp__actions {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       flex-wrap: wrap;
     }
     .erp__empty {
@@ -471,11 +471,11 @@ import { IntegrationState } from '@autoreach/api/integrations/integration-state.
     .erp__form {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .erp__check {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: flex-start;
       font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
       color: var(--ar-ink-800, var(--ar-ink-900));

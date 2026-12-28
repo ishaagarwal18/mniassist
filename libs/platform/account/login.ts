@@ -406,7 +406,7 @@ export function looksLikeEmail(value: string): boolean {
       align-items: center;
       justify-content: center;
       gap: 18px;
-      padding: 72px 24px 32px;
+      padding: 72px var(--ar-space-6) var(--ar-space-8);
     }
     .lg__top {
       position: absolute;
@@ -415,7 +415,7 @@ export function looksLikeEmail(value: string): boolean {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .lg__code {
       font: 600 var(--ar-fs-xl) var(--ar-font-mono);
@@ -432,8 +432,8 @@ export function looksLikeEmail(value: string): boolean {
       font-size: var(--ar-fs-sm);
     }
     .lg__note {
-      margin: 0 0 12px;
-      padding: 10px 12px;
+      margin: 0 0 var(--ar-space-3);
+      padding: 10px var(--ar-space-3);
       border-radius: var(--ar-radius-chip);
       background: var(--ar-bg-100);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
@@ -442,7 +442,7 @@ export function looksLikeEmail(value: string): boolean {
     .lg__card {
       width: 380px;
       max-width: 100%;
-      padding: 32px 30px 26px;
+      padding: var(--ar-space-8) 30px 26px;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-modal);
@@ -516,7 +516,7 @@ export function looksLikeEmail(value: string): boolean {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin: 16px 0 12px;
+      margin: var(--ar-space-4) 0 var(--ar-space-3);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -528,8 +528,8 @@ export function looksLikeEmail(value: string): boolean {
     }
     .lg__sso {
       display: grid;
-      gap: 8px;
-      padding: 10px 12px;
+      gap: var(--ar-space-2);
+      padding: 10px var(--ar-space-3);
       border: 1px solid var(--ar-teal-200, var(--ar-line-200));
       border-radius: var(--ar-radius-inset);
       background: var(--ar-teal-50, var(--ar-bg-100));
@@ -541,7 +541,7 @@ export function looksLikeEmail(value: string): boolean {
     }
     .lg__external {
       display: grid;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .lg__hint {
       margin: 14px 0 0;
@@ -560,7 +560,7 @@ export function looksLikeEmail(value: string): boolean {
     }
     .lg__new {
       margin: 18px 0 0;
-      padding-top: 16px;
+      padding-top: var(--ar-space-4);
       border-top: 1px solid var(--ar-line-200);
       text-align: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);

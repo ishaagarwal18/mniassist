@@ -1035,13 +1035,13 @@ export function bankDetailsJson(v: {
   `,
   styles: `
     .page {
-      padding: 20px;
+      padding: var(--ar-space-5);
     }
     .page__col {
       max-width: var(--ar-page-default);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
     .tbl-wrap {
       overflow-x: auto;
@@ -1054,7 +1054,7 @@ export function bankDetailsJson(v: {
     }
     .sub {
       display: inline-block;
-      margin-left: 8px;
+      margin-left: var(--ar-space-2);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
@@ -1072,14 +1072,14 @@ export function bankDetailsJson(v: {
       cursor: pointer;
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
-      margin-left: 12px;
+      margin-left: var(--ar-space-3);
     }
     .link--danger {
       color: var(--ar-red-600);
     }
     .empty {
       color: var(--ar-ink-400);
-      margin: 12px 0;
+      margin: var(--ar-space-3) 0;
     }
     .lead {
       max-width: 62ch;
@@ -1090,8 +1090,8 @@ export function bankDetailsJson(v: {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: var(--ar-space-2);
+      margin-bottom: var(--ar-space-3);
     }
     .spacer {
       flex: 1;
@@ -1099,13 +1099,13 @@ export function bankDetailsJson(v: {
     .tiles {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
+      gap: var(--ar-space-3);
       margin: 14px 0;
     }
     .facts {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px 20px;
+      gap: 10px var(--ar-space-5);
       margin: 14px 0;
     }
     .facts dt {
@@ -1123,13 +1123,13 @@ export function bankDetailsJson(v: {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      margin: 12px 0;
+      gap: var(--ar-space-2);
+      margin: var(--ar-space-3) 0;
     }
     .brand {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       margin-top: 14px;
     }
     .swatch {
@@ -1140,7 +1140,7 @@ export function bankDetailsJson(v: {
     }
     .h3 {
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
-      margin: 20px 0 6px;
+      margin: var(--ar-space-5) 0 6px;
     }
   `,
 })

@@ -216,21 +216,21 @@ interface DraftLine {
     .vr {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding: 16px 24px;
+      gap: var(--ar-space-3);
+      padding: var(--ar-space-4) var(--ar-space-6);
     }
     .ret {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 16px;
+      padding: var(--ar-space-4);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .ret header {
       display: flex;
-      gap: 12px;
+      gap: var(--ar-space-3);
       align-items: center;
       flex-wrap: wrap;
     }
@@ -247,7 +247,7 @@ interface DraftLine {
     }
     th,
     td {
-      padding: 6px 8px;
+      padding: 6px var(--ar-space-2);
       text-align: left;
       border-bottom: 1px solid var(--ar-line-200);
     }
@@ -256,7 +256,7 @@ interface DraftLine {
     }
     .acts {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .pair {
       display: grid;
@@ -266,7 +266,7 @@ interface DraftLine {
     .line {
       display: grid;
       grid-template-columns: 1fr 100px 160px auto;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
     }
     .pick {
@@ -277,7 +277,7 @@ interface DraftLine {
     .act {
       background: none;
       border: 0;
-      padding: 4px 0;
+      padding: var(--ar-space-1) 0;
       cursor: pointer;
       text-align: left;
       font: inherit;

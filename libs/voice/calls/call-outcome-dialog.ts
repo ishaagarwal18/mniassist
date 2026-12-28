@@ -69,13 +69,13 @@ import { OUTCOME_CHOICES, OUTCOME_LABEL, callHeadline, outcomeToOffer } from './
   styles: `
     @use 'breakpoints' as bp;
     .co__what {
-      margin: 0 0 12px;
+      margin: 0 0 var(--ar-space-3);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .co__choices {
       border: 0;
-      margin: 0 0 12px;
+      margin: 0 0 var(--ar-space-3);
       padding: 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -94,8 +94,8 @@ import { OUTCOME_CHOICES, OUTCOME_LABEL, callHeadline, outcomeToOffer } from './
     .co__choice {
       display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
+      gap: var(--ar-space-2);
+      padding: var(--ar-space-2) 10px;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
@@ -107,8 +107,8 @@ import { OUTCOME_CHOICES, OUTCOME_LABEL, callHeadline, outcomeToOffer } from './
       background: var(--ar-bg-100);
     }
     .co__err {
-      margin: 8px 0 0;
-      padding: 8px 10px;
+      margin: var(--ar-space-2) 0 0;
+      padding: var(--ar-space-2) 10px;
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);

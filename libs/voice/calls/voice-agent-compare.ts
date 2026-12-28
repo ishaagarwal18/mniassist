@@ -70,12 +70,12 @@ import { VoiceAgentVersion } from './voice-agent.service';
     .compare caption {
       text-align: start;
       font-weight: 600;
-      padding-bottom: 4px;
+      padding-bottom: var(--ar-space-1);
     }
     .compare th,
     .compare td {
       border-bottom: 1px solid var(--ar-line-200);
-      padding: 4px 8px;
+      padding: var(--ar-space-1) var(--ar-space-2);
       text-align: start;
       vertical-align: top;
       overflow-wrap: anywhere;
@@ -85,7 +85,7 @@ import { VoiceAgentVersion } from './voice-agent.service';
     }
     .badge {
       display: inline-block;
-      margin-inline-start: 4px;
+      margin-inline-start: var(--ar-space-1);
       font-size: 0.8em;
       font-weight: 400;
       color: var(--ar-ink-500);
@@ -95,7 +95,7 @@ import { VoiceAgentVersion } from './voice-agent.service';
       font-size: 0.85em;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-chip);
-      padding: 8px;
+      padding: var(--ar-space-2);
       max-height: 320px;
       overflow: auto;
     }

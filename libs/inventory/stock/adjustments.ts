@@ -184,12 +184,12 @@ type Decision = { adjustment: StockAdjustmentDto; approve: boolean };
     .ad {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding: 16px 24px;
+      gap: var(--ar-space-3);
+      padding: var(--ar-space-4) var(--ar-space-6);
     }
     .ad__filter {
       display: flex;
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
     .ad__radio {
       display: flex;
@@ -201,14 +201,14 @@ type Decision = { adjustment: StockAdjustmentDto; approve: boolean };
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 16px;
+      padding: var(--ar-space-4);
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
     .adj header {
       display: flex;
-      gap: 12px;
+      gap: var(--ar-space-3);
       align-items: center;
       flex-wrap: wrap;
     }
@@ -224,7 +224,7 @@ type Decision = { adjustment: StockAdjustmentDto; approve: boolean };
     }
     .acts {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .ad__ok {
       margin: 0;

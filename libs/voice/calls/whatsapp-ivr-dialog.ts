@@ -449,8 +449,8 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
   styles: `
     @use 'breakpoints' as bp;
     .ivr__script {
-      margin: 0 0 8px;
-      padding: 8px 10px;
+      margin: 0 0 var(--ar-space-2);
+      padding: var(--ar-space-2) 10px;
       white-space: pre-line;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
@@ -458,16 +458,16 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
       border-radius: var(--ar-radius-chip);
     }
     .ivr__hint {
-      margin: 0 0 8px;
+      margin: 0 0 var(--ar-space-2);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .ivr__warn {
-      margin-top: 8px;
+      margin-top: var(--ar-space-2);
       color: var(--ar-warn-700, #b54708);
     }
     .ivr__heard {
-      margin: 4px 0 0;
+      margin: var(--ar-space-1) 0 0;
       font-size: var(--ar-fs-xs);
     }
     .ivr__words {
@@ -475,16 +475,16 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
       color: var(--ar-ink-700);
     }
     .ivr__err {
-      margin: 8px 0 0;
+      margin: var(--ar-space-2) 0 0;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-bad-600, #b42318);
     }
     .ivr__list {
-      margin: 4px 0 0;
+      margin: var(--ar-space-1) 0 0;
       padding-left: 18px;
     }
     .ivr__section {
-      margin-top: 16px;
+      margin-top: var(--ar-space-4);
     }
     .ivr__h {
       margin: 0 0 6px;
@@ -497,12 +497,12 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
       padding: 0;
     }
     .ivr__level--sub {
-      margin: 8px 0 0 12px;
-      padding-left: 12px;
+      margin: var(--ar-space-2) 0 0 var(--ar-space-3);
+      padding-left: var(--ar-space-3);
       border-left: 2px solid var(--ar-line-200);
     }
     .ivr__opt {
-      padding: 8px 0;
+      padding: var(--ar-space-2) 0;
       border-bottom: 1px solid var(--ar-line-100, var(--ar-line-200));
     }
     .ivr__level--sub > .ivr__opt:last-child {
@@ -511,7 +511,7 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
     .ivr__row {
       display: grid;
       grid-template-columns: 64px 1fr 1.2fr auto;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: end;
     }
     .ivr__row--more {
@@ -523,12 +523,12 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
       margin-top: 6px;
     }
     .ivr__add {
-      margin-top: 4px;
+      margin-top: var(--ar-space-1);
     }
     .ivr__timing {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .ivr__timing .ivr__h {
       grid-column: 1 / -1;
@@ -537,7 +537,7 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
       display: flex;
       gap: 6px;
       align-items: center;
-      margin-top: 16px;
+      margin-top: var(--ar-space-4);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     audio {

@@ -245,13 +245,13 @@ import { ArWalletCreditDialog } from './wallet-credit-dialog';
   `,
   styles: `
     .page {
-      padding: 20px;
+      padding: var(--ar-space-5);
     }
     .page__col {
       max-width: var(--ar-page-form);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
     .ta-actions {
       text-align: right;
@@ -267,7 +267,7 @@ import { ArWalletCreditDialog } from './wallet-credit-dialog';
       cursor: pointer;
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
-      margin-left: 12px;
+      margin-left: var(--ar-space-3);
     }
     .link--danger {
       color: var(--ar-red-600);
@@ -277,14 +277,14 @@ import { ArWalletCreditDialog } from './wallet-credit-dialog';
     }
     .fld__k {
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: var(--ar-space-1);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .fld__hint,
     .fld__bad {
       display: block;
-      margin-top: 4px;
+      margin-top: var(--ar-space-1);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }

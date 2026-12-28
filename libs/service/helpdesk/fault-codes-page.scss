@@ -8,7 +8,7 @@
 .fc {
   flex: 1;
   min-height: 0;
-  padding: 16px 24px 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -22,11 +22,11 @@
 .fc__tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--ar-space-1);
   border-bottom: 1px solid var(--ar-line-200);
 }
 .fc__tabs button {
-  padding: 8px 14px;
+  padding: var(--ar-space-2) 14px;
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
@@ -57,13 +57,13 @@
   }
 }
 .fc__h {
-  margin: 12px 0 6px;
+  margin: var(--ar-space-3) 0 6px;
   font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-800);
 }
 .fc__row {
   display: flex;
-  gap: 8px;
+  gap: var(--ar-space-2);
   align-items: center;
   margin-bottom: 6px;
 }
@@ -87,7 +87,7 @@
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .fc__problem {
-  margin: 8px 0 0;
+  margin: var(--ar-space-2) 0 0;
   color: var(--ar-amber-700);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
@@ -95,8 +95,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-top: 12px;
+  gap: var(--ar-space-2);
+  margin-top: var(--ar-space-3);
 }
 .fc__spacer {
   flex: 1;
@@ -104,7 +104,7 @@
 .fc__bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--ar-space-2);
   align-items: center;
 }
 .fc__search {
@@ -119,11 +119,11 @@
   width: 100%;
   border-collapse: collapse;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
-  background: #fff;
+  background: var(--ar-white);
 }
 .fc__table th {
   text-align: left;
-  padding: 6px 8px;
+  padding: 6px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -131,7 +131,7 @@
   letter-spacing: 0.03em;
 }
 .fc__table td {
-  padding: 7px 8px;
+  padding: 7px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-100);
   vertical-align: top;
 }
@@ -144,13 +144,13 @@
   cursor: pointer;
 }
 .fc__empty {
-  padding: 18px 8px;
+  padding: 18px var(--ar-space-2);
   color: var(--ar-ink-400);
   text-align: center;
 }
 .fc__proposal {
   display: flex;
-  gap: 12px;
+  gap: var(--ar-space-3);
   justify-content: space-between;
   align-items: flex-start;
   padding: 10px 0;
@@ -158,10 +158,10 @@
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .fc__cause {
-  margin: 4px 0;
+  margin: var(--ar-space-1) 0;
 }
 .fc__runs {
-  margin: 8px 0 0;
+  margin: var(--ar-space-2) 0 0;
   padding: 0;
   list-style: none;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
@@ -178,7 +178,7 @@
 }
 @include bp.phone {
   .fc {
-    padding-inline: 12px;
+    padding-inline: var(--ar-space-3);
   }
   .fc__grid {
     grid-template-columns: minmax(0, 1fr);

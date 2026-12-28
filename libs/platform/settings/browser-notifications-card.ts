@@ -110,7 +110,7 @@ import { ArAlertTemplateStatus } from '../notifications/alert-template-status';
       margin-top: 10px;
     }
     .bn__scope {
-      margin: 12px 0 0;
+      margin: var(--ar-space-3) 0 0;
       padding: 0;
       border: 0;
       display: flex;
@@ -120,7 +120,7 @@ import { ArAlertTemplateStatus } from '../notifications/alert-template-status';
       color: var(--ar-ink-700);
     }
     .bn__scope legend {
-      margin-bottom: 4px;
+      margin-bottom: var(--ar-space-1);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
     }
     .bn__scope label {

@@ -91,7 +91,7 @@ export const PUBLIC_HOME_PATH = environment.production ? '/' : '/welcome';
     :host-context([data-theme='dark']) .br__mark {
       padding: 3px 5px;
       border-radius: var(--ar-radius-control);
-      background: #fff;
+      background: var(--ar-white);
     }
     :host(.br--dark) .br__mark img,
     :host-context([data-theme='dark']) .br__mark img {

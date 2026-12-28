@@ -10,7 +10,7 @@
   width: 100%;
   border-collapse: collapse;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
-  margin-bottom: 12px;
+  margin-bottom: var(--ar-space-3);
 }
 .rv__table th {
   text-align: left;
@@ -43,9 +43,9 @@
 .rv__compare {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   flex-wrap: wrap;
-  margin: 4px 0 10px;
+  margin: var(--ar-space-1) 0 10px;
 }
 .rv__label {
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
@@ -54,10 +54,10 @@
 .rv__select {
   width: auto;
   min-width: 72px;
-  padding: 4px 8px;
+  padding: var(--ar-space-1) var(--ar-space-2);
 }
 .rv__summary {
-  margin: 0 0 8px;
+  margin: 0 0 var(--ar-space-2);
   font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-800);
 }

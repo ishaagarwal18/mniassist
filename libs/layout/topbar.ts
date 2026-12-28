@@ -192,8 +192,8 @@ import { pathOf } from './cockpit-origin.logic';
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px 16px;
-      padding: 8px 22px;
+      gap: 6px var(--ar-space-4);
+      padding: var(--ar-space-2) 22px;
       background: var(--ar-header-bg);
       border-bottom: 1px solid var(--ar-line-200);
     }
@@ -261,8 +261,8 @@ import { pathOf } from './cockpit-origin.logic';
         height: auto;
         min-height: 56px;
         flex-wrap: wrap;
-        gap: 8px 10px;
-        padding: 10px 12px;
+        gap: var(--ar-space-2) 10px;
+        padding: 10px var(--ar-space-3);
       }
       .tb__menu {
         display: grid;
@@ -291,7 +291,7 @@ import { pathOf } from './cockpit-origin.logic';
         order: 3;
         flex: 1 1 100%;
         flex-wrap: wrap;
-        gap: 8px;
+        gap: var(--ar-space-2);
       }
       .tb__actions:empty {
         display: none;
@@ -350,7 +350,7 @@ import { pathOf } from './cockpit-origin.logic';
       align-items: center;
       gap: 5px;
       height: 28px;
-      padding: 0 8px 0 10px;
+      padding: 0 var(--ar-space-2) 0 10px;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
       background: var(--ar-bg-100, #f8fafc);
@@ -418,8 +418,8 @@ import { pathOf } from './cockpit-origin.logic';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 5px 8px 6px;
-      margin-bottom: 4px;
+      padding: 5px var(--ar-space-2) 6px;
+      margin-bottom: var(--ar-space-1);
       border-bottom: 1px solid var(--ar-line-100, #f1f5f9);
     }
     .tb__group-dropdown-title {
@@ -445,7 +445,7 @@ import { pathOf } from './cockpit-origin.logic';
     .tb__group-dropdown-item {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       padding: 7px 10px;
       border-radius: var(--ar-radius-control, 6px);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);

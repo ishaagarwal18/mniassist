@@ -15,7 +15,7 @@
       }
 
       .e-rowcell {
-        padding: 8px 14px !important;
+        padding: var(--ar-space-2) 14px !important;
         border-bottom: 1px solid var(--ar-line-200) !important;
         font-size: var(--ar-fs-sm) !important;
         color: var(--ar-ink-900) !important;

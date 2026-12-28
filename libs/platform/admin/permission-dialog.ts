@@ -148,7 +148,7 @@ interface TreeRow {
     .hint {
       color: var(--ar-ink-400);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
-      padding: 16px 0;
+      padding: var(--ar-space-4) 0;
     }
     .perm-toolbar {
       display: flex;
@@ -163,11 +163,11 @@ interface TreeRow {
     }
     .perm-toolbar__actions {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .perms-tree {
       display: block;
-      margin-bottom: 12px;
+      margin-bottom: var(--ar-space-3);
     }
     .perm {
       display: inline-flex;

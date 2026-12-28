@@ -108,7 +108,7 @@ const TONE: Record<Quotation['state'], ChipTone> = {
     }
     .cq__count {
       margin-left: 6px;
-      padding: 1px 8px;
+      padding: 1px var(--ar-space-2);
       border-radius: var(--ar-radius-chip);
       background: var(--ar-bg-50);
       color: var(--ar-ink-500);
@@ -116,7 +116,7 @@ const TONE: Record<Quotation['state'], ChipTone> = {
     }
     .cq__muted,
     .cq__sum {
-      margin: 0 0 8px;
+      margin: 0 0 var(--ar-space-2);
       color: var(--ar-ink-500);
       font-size: var(--ar-fs-sm);
     }
@@ -135,9 +135,9 @@ const TONE: Record<Quotation['state'], ChipTone> = {
     .cq__head {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 2px 8px;
+      gap: 2px var(--ar-space-2);
       width: 100%;
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border: 0;
       background: none;
       text-align: left;
@@ -166,7 +166,7 @@ const TONE: Record<Quotation['state'], ChipTone> = {
     }
     .cq__lines th,
     .cq__lines td {
-      padding: 3px 4px;
+      padding: 3px var(--ar-space-1);
       border-bottom: 1px solid var(--ar-line-200);
       text-align: left;
     }
@@ -175,7 +175,7 @@ const TONE: Record<Quotation['state'], ChipTone> = {
     }
     .cq__open {
       display: inline-block;
-      margin-top: 8px;
+      margin-top: var(--ar-space-2);
       font-size: var(--ar-fs-xs);
     }
   `,

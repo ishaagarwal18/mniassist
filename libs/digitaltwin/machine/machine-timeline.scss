@@ -6,7 +6,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 14px 16px;
+  padding: 14px var(--ar-space-4);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -54,7 +54,7 @@
   gap: 6px;
 }
 .mt__day {
-  margin: 8px 0 0;
+  margin: var(--ar-space-2) 0 0;
   font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
@@ -81,7 +81,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
+  gap: var(--ar-space-1) 10px;
 }
 .mt__summary {
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);

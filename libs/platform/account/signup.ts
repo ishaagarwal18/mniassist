@@ -243,15 +243,15 @@ import { ArCaptcha } from '@autoreach/ui/captcha';
     .lg__rules {
       display: flex;
       flex-wrap: wrap;
-      gap: 2px 12px;
+      gap: 2px var(--ar-space-3);
     }
     .lg__plan {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin: 0 0 16px;
-      padding: 10px 12px;
+      margin: 0 0 var(--ar-space-4);
+      padding: 10px var(--ar-space-3);
       border: 1px solid var(--ar-blue-200);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-blue-100);

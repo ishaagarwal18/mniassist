@@ -94,7 +94,7 @@ export function stateOf(
       justify-content: center;
       gap: 6px;
       min-height: 160px;
-      padding: 28px 16px;
+      padding: 28px var(--ar-space-4);
       text-align: center;
       font: 400 var(--ar-fs-md)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
@@ -137,10 +137,10 @@ export function stateOf(
       display: none;
     }
     .st__action {
-      margin-top: 8px;
+      margin-top: var(--ar-space-2);
     }
     .st__retry {
-      margin-top: 8px;
+      margin-top: var(--ar-space-2);
       height: var(--ar-control-h);
       padding: 0 14px;
       border: 1px solid var(--ar-line-200);

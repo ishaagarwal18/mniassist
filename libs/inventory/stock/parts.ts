@@ -280,8 +280,8 @@ import { ArPartPicker, PickedPart } from './part-picker';
     .p {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding: 16px 24px;
+      gap: var(--ar-space-3);
+      padding: var(--ar-space-4) var(--ar-space-6);
     }
     .card {
       background: var(--ar-white);
@@ -290,7 +290,7 @@ import { ArPartPicker, PickedPart } from './part-picker';
       padding: 14px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     h2 {
       margin: 0;
@@ -306,15 +306,15 @@ import { ArPartPicker, PickedPart } from './part-picker';
     .add {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .acts {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .zpl {
       margin: 0;
-      padding: 8px;
+      padding: var(--ar-space-2);
       overflow: auto;
       background: var(--ar-line-100, #f4f4f5);
       font: 400 var(--ar-fs-sm) var(--ar-font-mono, monospace);

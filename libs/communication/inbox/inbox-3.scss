@@ -115,8 +115,8 @@
 
   .thread__top {
     flex-wrap: wrap;
-    gap: 8px 10px;
-    padding: 8px 12px;
+    gap: var(--ar-space-2) 10px;
+    padding: var(--ar-space-2) var(--ar-space-3);
   }
   .thread__details-toggle {
     display: grid;
@@ -158,11 +158,11 @@
     display: none;
   }
   .thread__bar {
-    padding: 8px 12px;
+    padding: var(--ar-space-2) var(--ar-space-3);
   }
 
   .thread__messages {
-    padding: 12px;
+    padding: var(--ar-space-3);
   }
   .bubble {
     max-width: 88%;
@@ -175,7 +175,7 @@
   }
   .composer__tools {
     flex-wrap: wrap;
-    gap: 4px 6px;
+    gap: var(--ar-space-1) 6px;
   }
   .composer__free,
   .composer__divider {

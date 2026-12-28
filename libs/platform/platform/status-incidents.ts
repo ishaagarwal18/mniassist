@@ -222,14 +222,14 @@ function localInput(utc?: string | null): string {
     .si {
       display: grid;
       gap: 10px;
-      padding: 16px 24px 32px;
+      padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
       align-content: start;
     }
     .si__row {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 8px 14px;
-      padding: 14px 16px;
+      gap: var(--ar-space-2) 14px;
+      padding: 14px var(--ar-space-4);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card, 10px);
       background: var(--ar-white);
@@ -241,7 +241,7 @@ function localInput(utc?: string | null): string {
       min-width: 0;
     }
     .si__main h2 {
-      margin: 0 0 4px;
+      margin: 0 0 var(--ar-space-1);
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
     }
     .si__msg {
@@ -251,7 +251,7 @@ function localInput(utc?: string | null): string {
     }
     .si__meta,
     .si__empty {
-      margin: 4px 0 0;
+      margin: var(--ar-space-1) 0 0;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -259,11 +259,11 @@ function localInput(utc?: string | null): string {
       grid-column: 1 / -1;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .si__form {
       display: grid;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .si__parts {
       display: grid;

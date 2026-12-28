@@ -7,10 +7,10 @@
 .bl {
   flex: 1;
   min-height: 0;
-  padding: 16px 24px 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .bl__muted {
   margin: 0;
@@ -18,7 +18,7 @@
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .bl__empty {
-  padding: 32px 0;
+  padding: var(--ar-space-8) 0;
   text-align: center;
   font-size: var(--ar-fs-sm);
 }

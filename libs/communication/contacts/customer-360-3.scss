@@ -127,7 +127,7 @@
   align-items: center;
   gap: 6px;
   height: 44px;
-  padding: 0 16px;
+  padding: 0 var(--ar-space-4);
   border-radius: var(--ar-radius-card);
   border: 1px solid var(--ar-line-200);
   background: var(--ar-white);
@@ -205,7 +205,7 @@
 .c360-card-grid {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
   width: 100%;
 }
 
@@ -213,7 +213,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--ar-space-5);
   padding: 18px 22px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
@@ -287,7 +287,7 @@
 .c360-account-card__header-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--ar-space-3);
   flex-wrap: wrap;
 }
 
@@ -307,7 +307,7 @@
   font: 500 var(--ar-fs-xs) var(--ar-font-mono, monospace);
   color: var(--ar-ink-500);
   background: var(--ar-bg-100);
-  padding: 2px 8px;
+  padding: 2px var(--ar-space-2);
   border-radius: var(--ar-radius-chip);
   border: 1px solid var(--ar-line-200);
 }
@@ -352,7 +352,7 @@
   color: var(--ar-ink-500);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  padding: 7px 16px;
+  padding: 7px var(--ar-space-4);
   border-radius: var(--ar-radius-inset);
   flex-shrink: 0;
   transition: all 0.18s ease;
@@ -404,7 +404,7 @@
   display: inline-flex;
   align-items: center;
   margin-top: 0.5rem;
-  padding: 8px 16px;
+  padding: var(--ar-space-2) var(--ar-space-4);
   border-radius: var(--ar-radius-inset);
   border: 1px solid var(--ar-line-300);
   background: var(--ar-white);
@@ -424,7 +424,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--ar-space-4);
   flex-wrap: wrap;
   padding-top: 18px;
   border-top: 1px solid var(--ar-line-200);
@@ -482,7 +482,7 @@
 .c360-page-indicator {
   display: inline-flex;
   align-items: center;
-  padding: 0 8px;
+  padding: 0 var(--ar-space-2);
   font: 500 0.8125rem var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
@@ -496,24 +496,24 @@
 
 @include bp.small {
   .c360-shell {
-    padding: 16px;
+    padding: var(--ar-space-4);
   }
 
   .c360-dir-container {
-    padding: 0 0 16px;
+    padding: 0 0 var(--ar-space-4);
   }
 
   .c360-kpis {
     grid-template-columns: 1fr;
-    gap: 12px;
+    gap: var(--ar-space-3);
   }
 
   .c360-kpi-card {
-    padding: 16px;
+    padding: var(--ar-space-4);
   }
 
   .c360-directory-box {
-    padding: 16px;
+    padding: var(--ar-space-4);
     border-radius: var(--ar-radius-modal);
   }
 
@@ -539,7 +539,7 @@
     padding: 14px;
     flex-direction: column;
     align-items: flex-start;
-    gap: 12px;
+    gap: var(--ar-space-3);
   }
 
   .c360-account-card__action {
@@ -578,7 +578,7 @@
 }
 
 .c360-escalated {
-  margin: 0 0 12px;
+  margin: 0 0 var(--ar-space-3);
   padding: 10px 14px;
   border: 1px solid var(--ar-red-600);
   border-radius: var(--ar-radius-inset);
@@ -593,5 +593,5 @@
 }
 
 .c360-consent {
-  margin: 16px 0;
+  margin: var(--ar-space-4) 0;
 }

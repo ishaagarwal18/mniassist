@@ -290,10 +290,10 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
     .cp {
       max-width: 760px;
       margin: 0 auto;
-      padding: 28px 16px 48px;
+      padding: 28px var(--ar-space-4) 48px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
     .cp__head {
       display: flex;
@@ -320,7 +320,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
       background: var(--cp-card);
       border: 1px solid var(--cp-line);
       border-radius: var(--ar-radius-modal);
-      padding: 16px;
+      padding: var(--ar-space-4);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -347,7 +347,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
     .cp__find {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .cp__find input {
       flex: 1 1 220px;
@@ -413,7 +413,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
     .cp__form label {
       font-weight: 600;
       font-size: var(--ar-fs-md);
-      margin-top: 4px;
+      margin-top: var(--ar-space-1);
     }
     .cp__pair {
       display: grid;
@@ -427,7 +427,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
     }
     .cp__consent {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: flex-start;
       font-weight: 400 !important;
     }
@@ -442,7 +442,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
       font:
         600 var(--ar-fs-lg) 'IBM Plex Sans',
         sans-serif;
-      padding: 12px;
+      padding: var(--ar-space-3);
       border: 0;
       border-radius: var(--ar-radius-inset);
       background: var(--cp-accent);
@@ -461,7 +461,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
         500 var(--ar-fs-md) 'IBM Plex Sans',
         sans-serif;
       cursor: pointer;
-      padding: 4px 0;
+      padding: var(--ar-space-1) 0;
       text-align: left;
     }
     .cp__bad {

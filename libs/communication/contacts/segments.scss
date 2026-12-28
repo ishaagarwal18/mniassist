@@ -9,12 +9,12 @@
 .sg {
   flex: 1;
   min-height: 0;
-  padding: 18px 24px 28px;
+  padding: 18px var(--ar-space-6) 28px;
 }
 .sg__cols {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 380px;
-  gap: 16px;
+  gap: var(--ar-space-4);
   align-items: start;
 }
 
@@ -28,7 +28,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 18px 20px 20px;
+  padding: 18px var(--ar-space-5) var(--ar-space-5);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -40,7 +40,7 @@
 .pane__head {
   display: flex;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--ar-space-5);
 }
 .pane__title {
   margin: 0;
@@ -78,7 +78,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--ar-space-3);
   padding: 9px 11px;
   border-bottom: 1px solid var(--ar-line-200);
 }
@@ -87,7 +87,7 @@
 }
 .grp__actions {
   display: flex;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 
 .link {
@@ -116,7 +116,7 @@
   padding: 9px 11px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .rows__empty {
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
@@ -130,7 +130,7 @@
   align-items: start;
 }
 .row__joint {
-  padding-top: 8px;
+  padding-top: var(--ar-space-2);
   text-align: right;
   font: 500 var(--ar-fs-xs) var(--ar-font-mono);
   color: var(--ar-ink-400);
@@ -148,7 +148,7 @@
 }
 .clause__hint {
   grid-column: 2;
-  margin: 4px 0 0;
+  margin: var(--ar-space-1) 0 0;
   max-width: 70ch;
   font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -157,7 +157,7 @@
 .sel {
   height: var(--ar-control-h);
   min-width: 0;
-  padding: 0 8px;
+  padding: 0 var(--ar-space-2);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-control);
   background: var(--ar-white);
@@ -240,7 +240,7 @@
 .saved__row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .saved__item {
   flex: 1;
@@ -259,11 +259,11 @@
 .saved__actions {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--ar-space-1);
   flex: none;
 }
 .saved__btn {
-  padding: 5px 8px;
+  padding: 5px var(--ar-space-2);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
@@ -302,7 +302,7 @@
 .saved__meta {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   font-size: var(--ar-fs-xs);
   color: var(--ar-ink-500);
 }
@@ -321,7 +321,7 @@
   gap: 10px;
 }
 .fig {
-  padding: 12px 14px;
+  padding: var(--ar-space-3) 14px;
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-100);
   display: flex;
@@ -336,7 +336,7 @@
 }
 .fig--split > div {
   flex: 1;
-  padding: 10px 12px;
+  padding: 10px var(--ar-space-3);
   background: var(--ar-bg-100);
   border-radius: var(--ar-radius-inset);
   display: flex;
@@ -344,7 +344,7 @@
   gap: 2px;
 }
 .fig--split > div + div {
-  margin-left: 8px;
+  margin-left: var(--ar-space-2);
 }
 .fig__n {
   font: 600 26px var(--ar-font-mono);
@@ -361,7 +361,7 @@
 
 .gap {
   margin: 0;
-  padding: 10px 12px;
+  padding: 10px var(--ar-space-3);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-warn-100);
   color: var(--ar-warn-600);
@@ -382,7 +382,7 @@
 }
 
 .side__title {
-  margin: 4px 0 0;
+  margin: var(--ar-space-1) 0 0;
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
   letter-spacing: 0.03em;
@@ -448,7 +448,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--ar-space-3);
   padding-bottom: 7px;
   border-bottom: 1px solid var(--ar-line-200);
 }
@@ -475,7 +475,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 4px;
+  gap: var(--ar-space-1);
   flex: none;
 }
 .sample__none {
@@ -492,7 +492,7 @@
 .sg__left {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--ar-space-4);
   min-width: 0;
 }
 .ppl {
@@ -506,8 +506,8 @@
 .ppl__chip {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px 4px 3px 10px;
+  gap: var(--ar-space-1);
+  padding: 3px var(--ar-space-1) 3px 10px;
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-pill);
   background: var(--ar-bg-50);

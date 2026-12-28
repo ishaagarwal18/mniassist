@@ -216,7 +216,7 @@ import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '@autore
     .na {
       flex: 1;
       min-height: 0;
-      padding: 18px 24px 32px;
+      padding: 18px var(--ar-space-6) var(--ar-space-8);
     }
     .na__form {
       max-width: var(--ar-page-form);
@@ -230,11 +230,11 @@ import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '@autore
     .na__grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 14px;
+      gap: var(--ar-space-3) 14px;
       align-items: start;
     }
     ar-sales-customer + .na__grid {
-      margin-top: 12px;
+      margin-top: var(--ar-space-3);
     }
     .na__grid--3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -244,7 +244,7 @@ import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '@autore
     .na__number {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--ar-space-1);
       min-width: 0;
     }
     .na__wide {
@@ -253,7 +253,7 @@ import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '@autore
     .na__check {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       margin-top: 14px;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
@@ -263,7 +263,7 @@ import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '@autore
       margin-top: 14px;
     }
     .na__number {
-      margin-top: 12px;
+      margin-top: var(--ar-space-3);
       max-width: 280px;
     }
     .na__error {
@@ -278,7 +278,7 @@ import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '@autore
     .na__actions {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     @include bp.small {
       .na__grid--3 {
@@ -287,7 +287,7 @@ import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '@autore
     }
     @include bp.phone {
       .na {
-        padding: 14px 16px 24px;
+        padding: 14px var(--ar-space-4) var(--ar-space-6);
       }
       .na__grid,
       .na__grid--3 {

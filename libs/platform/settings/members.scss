@@ -7,10 +7,10 @@
 .mb {
   flex: 1;
   min-height: 0;
-  padding: 18px 24px 28px;
+  padding: 18px var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--ar-space-4);
 }
 
 .block,
@@ -18,7 +18,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 20px 22px;
+  padding: var(--ar-space-5) 22px;
 }
 .block__t,
 .invite__t {
@@ -28,7 +28,7 @@
 }
 .block__empty,
 .invite__hint {
-  margin: 12px 0 0;
+  margin: var(--ar-space-3) 0 0;
   max-width: 76ch;
   font: 400 var(--ar-fs-xs)/1.55 var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -37,7 +37,7 @@
 .invite__grid {
   display: grid;
   grid-template-columns: 1fr 180px;
-  gap: 12px 14px;
+  gap: var(--ar-space-3) 14px;
 }
 .fld {
   display: flex;
@@ -70,7 +70,7 @@
 }
 .invite__row {
   display: flex;
-  gap: 8px;
+  gap: var(--ar-space-2);
   margin-top: 14px;
 }
 
@@ -139,7 +139,7 @@
   background: none;
   border: 0;
   cursor: pointer;
-  padding: 4px 6px;
+  padding: var(--ar-space-1) 6px;
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
@@ -181,7 +181,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--ar-space-3);
   padding: 10px 0;
   border-top: 1px solid var(--ar-ink-100);
 }

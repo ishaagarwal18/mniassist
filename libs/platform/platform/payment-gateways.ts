@@ -629,7 +629,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
       border-color: var(--ar-teal-600);
     }
     .pair legend {
-      padding: 0 4px;
+      padding: 0 var(--ar-space-1);
       font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
@@ -658,7 +658,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
     .row-actions {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: var(--ar-space-1);
       justify-content: flex-end;
     }
   `,

@@ -95,7 +95,7 @@ const OUTCOMES: Record<string, { tone: 'good' | 'bad'; text: string }> = {
   `,
   styles: `
     .gc__note {
-      margin: 0 0 8px;
+      margin: 0 0 var(--ar-space-2);
       color: var(--ar-ink-600);
       font-size: 0.9em;
     }

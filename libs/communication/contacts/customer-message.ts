@@ -413,7 +413,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 24px clamp(14px, 2.2vw, 40px) 40px;
+      padding: var(--ar-space-6) clamp(14px, 2.2vw, 40px) 40px;
       box-sizing: border-box;
     }
     .msg__state {
@@ -426,14 +426,14 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg__layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr) clamp(320px, 28vw, 460px);
-      gap: 20px;
+      gap: var(--ar-space-5);
       align-items: start;
       width: 100%;
     }
     .msg__side {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
       min-width: 0;
       position: sticky;
       top: 0;
@@ -443,8 +443,8 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg__card {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      padding: 20px 24px;
+      gap: var(--ar-space-4);
+      padding: var(--ar-space-5) var(--ar-space-6);
       background: var(--ar-white);
       background-image: var(--ar-card-sheen);
       border: 1px solid var(--ar-line-300);
@@ -468,7 +468,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg__to {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 10px;
+      gap: var(--ar-space-1) 10px;
       align-items: baseline;
       font-size: var(--ar-fs-md);
       color: var(--ar-ink-700);
@@ -486,7 +486,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg__error {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       padding: 10px 14px;
       border-radius: var(--ar-radius-inset);
       background: var(--ar-red-100);
@@ -504,8 +504,8 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg__seg {
       display: inline-flex;
       flex-wrap: wrap;
-      gap: 4px;
-      padding: 4px;
+      gap: var(--ar-space-1);
+      padding: var(--ar-space-1);
       width: fit-content;
       max-width: 100%;
       background: var(--ar-bg-100);
@@ -515,9 +515,9 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg__seg-btn {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       min-height: 36px;
-      padding: 0 16px;
+      padding: 0 var(--ar-space-4);
       border: 1px solid transparent;
       border-radius: var(--ar-radius-control);
       background: transparent;
@@ -546,7 +546,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg__vars {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
     .msg__grid:empty {
       display: none;
@@ -564,13 +564,13 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg textarea.ar-field__input {
       height: auto;
       min-height: clamp(150px, 26vh, 320px);
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       line-height: 1.5;
     }
     .msg__label-row {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .msg__tpl {
       display: flex;
@@ -579,7 +579,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     }
     .msg__preview {
       white-space: pre-wrap;
-      padding: 12px 14px;
+      padding: var(--ar-space-3) 14px;
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
@@ -593,10 +593,10 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       z-index: 1;
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       margin: 4px -24px -20px;
-      padding: 14px 24px;
+      padding: 14px var(--ar-space-6);
       background: var(--ar-white);
       border-top: 1px solid var(--ar-line-200);
       border-radius: 0 0 var(--ar-radius-card) var(--ar-radius-card);
@@ -610,7 +610,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       flex-direction: row;
       align-items: center;
       gap: 14px;
-      padding: 16px 20px;
+      padding: var(--ar-space-4) var(--ar-space-5);
     }
     .msg__recipient-text {
       display: flex;
@@ -646,8 +646,8 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg__bubble {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding: 12px 14px;
+      gap: var(--ar-space-2);
+      padding: var(--ar-space-3) 14px;
       background: var(--ar-blue-100);
       border: 1px solid var(--ar-blue-200);
       border-radius: 4px var(--ar-radius-card) var(--ar-radius-card) var(--ar-radius-card);
@@ -688,14 +688,14 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .docs__chosen {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
-      padding: 10px 12px;
+      gap: var(--ar-space-2);
+      padding: 10px var(--ar-space-3);
       border: 1px solid var(--ar-blue-600);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-blue-100);
@@ -708,7 +708,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       color: var(--ar-ink-500);
     }
     .docs__group {
-      margin: 8px 0 0;
+      margin: var(--ar-space-2) 0 0;
     }
     .docs__meta {
       font-size: var(--ar-fs-sm);
@@ -730,14 +730,14 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-bg-50);
-      padding: 4px 8px 8px;
+      padding: var(--ar-space-1) var(--ar-space-2) var(--ar-space-2);
     }
     .docs__row {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 10px;
+      gap: var(--ar-space-1) 10px;
       align-items: baseline;
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border: 0;
       border-radius: var(--ar-radius-chip);
       background: none;
@@ -774,17 +774,17 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     /* Phones */
     @include bp.small {
       .msg {
-        padding: 14px 12px 28px;
+        padding: 14px var(--ar-space-3) 28px;
       }
       .msg__side {
         grid-template-columns: minmax(0, 1fr);
       }
       .msg__card {
-        padding: 16px;
+        padding: var(--ar-space-4);
       }
       .msg__actions {
         margin: 4px -16px -16px;
-        padding: 12px 16px;
+        padding: var(--ar-space-3) var(--ar-space-4);
       }
       .msg__actions > :not(.msg__spacer) {
         flex: 1;
@@ -809,14 +809,14 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
         padding-top: 28px;
       }
       .msg__layout {
-        gap: 24px;
+        gap: var(--ar-space-6);
       }
       .msg__card {
-        padding: 24px 28px;
+        padding: var(--ar-space-6) 28px;
       }
       .msg__actions {
         margin: 4px -28px -24px;
-        padding: 16px 28px;
+        padding: var(--ar-space-4) 28px;
       }
       .msg .ar-field__input {
         height: 42px;

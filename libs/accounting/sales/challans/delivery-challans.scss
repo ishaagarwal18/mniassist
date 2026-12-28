@@ -20,7 +20,7 @@
 .dc-header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   flex-wrap: wrap;
 
   .btn-new-challan {
@@ -48,7 +48,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 12px 20px 24px;
+  padding: var(--ar-space-3) var(--ar-space-5) var(--ar-space-6);
   flex: 1;
   min-height: 0;
   max-width: 100%;
@@ -59,8 +59,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px;
+  gap: var(--ar-space-3);
+  padding: 10px var(--ar-space-4);
   border: 1px solid var(--ar-blue-200);
   border-radius: var(--ar-radius-card);
   background: var(--ar-blue-100);
@@ -70,7 +70,7 @@
   &__content {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ar-space-2);
   }
 
   &__icon {
@@ -97,8 +97,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px;
+  gap: var(--ar-space-3);
+  padding: 10px var(--ar-space-4);
   border: 1px solid var(--ar-red-200);
   border-radius: var(--ar-radius-card);
   background: var(--ar-red-100);
@@ -108,7 +108,7 @@
   &__content {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ar-space-2);
   }
 
   &__icon {
@@ -163,8 +163,8 @@
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
+    gap: var(--ar-space-2);
+    margin-bottom: var(--ar-space-2);
   }
 
   &__label {
@@ -270,7 +270,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 10px 16px;
+  padding: 10px var(--ar-space-4);
   flex: 0 0 auto;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200, #e2e8f0);
@@ -280,7 +280,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: var(--ar-space-4);
     flex-wrap: wrap;
   }
 
@@ -555,7 +555,7 @@
     font-weight: 500;
     background: var(--ar-bg-100);
     color: var(--ar-ink-700);
-    padding: 2px 8px;
+    padding: 2px var(--ar-space-2);
     border-radius: 5px;
     border: 1px solid var(--ar-line-200);
     white-space: nowrap;
@@ -710,7 +710,7 @@
 }
 
 .row-btn-view {
-  padding: 4px 10px;
+  padding: var(--ar-space-1) 10px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-300, #cbd5e1);
   border-radius: var(--ar-radius-chip);
@@ -787,7 +787,7 @@
 .dc-action-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   width: 100%;
   padding: 7px 10px;
   background: transparent;
@@ -836,7 +836,7 @@
 }
 
 .dc-action-sep {
-  margin: 4px 0;
+  margin: var(--ar-space-1) 0;
   border: none;
   border-top: 1px solid var(--ar-line-200, #e2e8f0);
 }
@@ -884,8 +884,8 @@
 
 @include bp.small {
   .dc-shell {
-    padding: 14px 16px 24px;
-    gap: 12px;
+    padding: 14px var(--ar-space-4) var(--ar-space-6);
+    gap: var(--ar-space-3);
   }
 
   .dc-kpi-grid {
@@ -903,7 +903,7 @@
 
   .dc-status-filters {
     overflow-x: auto;
-    padding-bottom: 4px;
+    padding-bottom: var(--ar-space-1);
     flex-wrap: nowrap;
     -webkit-overflow-scrolling: touch;
   }

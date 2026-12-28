@@ -418,20 +418,20 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
   `,
   styles: `
     .pm {
-      padding: 20px 24px 40px;
+      padding: var(--ar-space-5) var(--ar-space-6) 40px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
       max-width: 980px;
     }
     .pm__card {
-      padding: 16px 18px;
+      padding: var(--ar-space-4) 18px;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .pm__h {
       margin: 0;
@@ -457,7 +457,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
       display: flex;
       gap: 10px;
       align-items: flex-start;
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       cursor: pointer;
@@ -480,11 +480,11 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     .pm__pairs {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .pm__pair {
       margin: 0;
-      padding: 10px 12px 12px;
+      padding: 10px var(--ar-space-3) var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       display: flex;
@@ -497,13 +497,13 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
       border-color: var(--ar-teal-600);
     }
     .pm__pair legend {
-      padding: 0 4px;
+      padding: 0 var(--ar-space-1);
       font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .pm__check {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
@@ -522,7 +522,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     .pm__hook-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       flex-wrap: wrap;
     }
     .pm__hook-row code {
@@ -535,7 +535,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     .pm__actions {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .pm__ok {
       margin: 0;
@@ -558,14 +558,14 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     }
     .pm__table th {
       text-align: left;
-      padding: 6px 8px;
+      padding: 6px var(--ar-space-2);
       font-weight: 600;
       color: var(--ar-ink-500);
       border-bottom: 1px solid var(--ar-line-200);
       white-space: nowrap;
     }
     .pm__table td {
-      padding: 8px;
+      padding: var(--ar-space-2);
       border-bottom: 1px solid var(--ar-line-200);
       vertical-align: top;
     }

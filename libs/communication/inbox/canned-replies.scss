@@ -10,12 +10,12 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 20px 24px 32px;
+  padding: var(--ar-space-5) var(--ar-space-6) var(--ar-space-8);
 }
 
 @include bp.phone {
   .cr {
-    padding-inline: 16px;
+    padding-inline: var(--ar-space-4);
   }
 }
 
@@ -23,13 +23,13 @@
   max-width: var(--ar-page-form);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--ar-space-4);
 }
 
 .cr__search {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--ar-space-1);
   max-width: 360px;
 }
 
@@ -66,7 +66,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 
 .cr__title {
@@ -82,11 +82,11 @@
 .cr__actions {
   margin-left: auto;
   display: inline-flex;
-  gap: 4px;
+  gap: var(--ar-space-1);
 }
 
 .cr__body {
-  margin: 4px 0 0;
+  margin: var(--ar-space-1) 0 0;
   font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
   color: var(--ar-ink-700);
   white-space: pre-wrap;
@@ -98,7 +98,7 @@
 
 .cr__empty {
   margin: 0;
-  padding: 24px 0;
+  padding: var(--ar-space-6) 0;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
@@ -106,13 +106,13 @@
 .crd {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 
 .crd__row {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 
 @include bp.phone {

@@ -162,7 +162,7 @@ import { ArSelect } from '@autoreach/ui/select';
     }
     .cl__check {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
@@ -174,7 +174,7 @@ import { ArSelect } from '@autoreach/ui/select';
     }
     @include bp.phone {
       .cs {
-        padding-inline: 12px;
+        padding-inline: var(--ar-space-3);
       }
     }
   `,

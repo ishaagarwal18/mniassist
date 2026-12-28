@@ -101,16 +101,16 @@ import { ArButton, ArCard } from '@autoreach/ui';
   `,
   styles: `
     .am {
-      padding: 20px 24px;
+      padding: var(--ar-space-5) var(--ar-space-6);
       max-width: 760px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
     .am__body {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--ar-space-3);
       align-items: flex-start;
     }
     .am__body .ar-field {
@@ -132,7 +132,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
     }
     .am__list li {
       display: flex;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .am__ok {
       color: var(--ar-good-600, #067647);

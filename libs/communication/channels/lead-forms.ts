@@ -212,13 +212,13 @@ function when(utc: string | null | undefined): string {
     .lf {
       display: grid;
       gap: 14px;
-      padding: 16px 24px 32px;
+      padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
       align-content: start;
     }
     .lf__page {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto auto;
-      gap: 8px 16px;
+      gap: var(--ar-space-2) var(--ar-space-4);
       align-items: center;
       padding: 10px 0;
       border-top: 1px solid var(--ar-line-200);
@@ -262,7 +262,7 @@ function when(utc: string | null | undefined): string {
     td {
       text-align: left;
       vertical-align: top;
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border-bottom: 1px solid var(--ar-line-200);
     }
     th {
@@ -291,7 +291,7 @@ function when(utc: string | null | undefined): string {
         grid-template-columns: minmax(0, 1fr);
       }
       .lf {
-        padding: 12px 16px 24px;
+        padding: var(--ar-space-3) var(--ar-space-4) var(--ar-space-6);
       }
     }
   `,

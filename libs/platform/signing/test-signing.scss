@@ -4,7 +4,7 @@
   background: var(--ar-bg-100);
 }
 .ts {
-  padding: 24px 16px 64px;
+  padding: var(--ar-space-6) var(--ar-space-4) 64px;
   font:
     400 var(--ar-fs-lg)/1.5 system-ui,
     -apple-system,
@@ -16,11 +16,11 @@
 .ts__doc {
   max-width: 820px;
   margin: 0 auto;
-  padding: 24px;
+  padding: var(--ar-space-6);
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  background: #fff;
+  gap: var(--ar-space-4);
+  background: var(--ar-white);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-card);
 }
@@ -54,22 +54,22 @@
 .ts__table th,
 .ts__table td {
   text-align: left;
-  padding: 6px 8px;
+  padding: 6px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   vertical-align: top;
 }
 .ts__fail td {
-  background: #fff4f2;
+  background: var(--ar-red-100);
 }
 .ts__sign {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .ts__field {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--ar-space-1);
   font-size: var(--ar-fs-sm);
 }
 .ts__field input {
@@ -80,13 +80,13 @@
 }
 .ts__consent {
   display: flex;
-  gap: 8px;
+  gap: var(--ar-space-2);
   align-items: flex-start;
   font-size: var(--ar-fs-sm);
 }
 .ts__button {
   align-self: flex-start;
-  padding: 12px 22px;
+  padding: var(--ar-space-3) 22px;
   border: 0;
   border-radius: var(--ar-radius-inset);
   background: var(--ar-blue-600, #1258e0);

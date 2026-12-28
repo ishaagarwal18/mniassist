@@ -54,7 +54,7 @@ import { blobErrorMessage, exportExtension, safeFileName } from './sales-export.
   styles: `
     :host {
       display: inline-flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       flex-wrap: wrap;
       align-items: center;
     }

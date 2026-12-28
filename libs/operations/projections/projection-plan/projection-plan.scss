@@ -17,7 +17,7 @@
   width: 100%;
   max-width: 1560px;
   margin-inline: auto;
-  padding: 16px 24px 32px;
+  padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -44,8 +44,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 60px 20px;
-  gap: 12px;
+  padding: 60px var(--ar-space-5);
+  gap: var(--ar-space-3);
 }
 
 .pp__loading-spinner {
@@ -75,7 +75,7 @@
 
 // Action Outcome Notification
 .pp__outcome {
-  padding: 12px 16px;
+  padding: var(--ar-space-3) var(--ar-space-4);
   border-radius: var(--ar-radius-inset);
   border: 1px solid var(--ar-green-200);
   background: var(--ar-green-100);
@@ -120,7 +120,7 @@
   line-height: 1;
   color: inherit;
   opacity: 0.65;
-  padding: 0 4px;
+  padding: 0 var(--ar-space-1);
   transition: opacity 0.12s ease;
 
   &:hover {
@@ -141,7 +141,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 48px 24px;
+  padding: 48px var(--ar-space-6);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -180,7 +180,7 @@
   .empty-features {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 300px));
-    gap: 12px;
+    gap: var(--ar-space-3);
     margin-bottom: 22px;
     text-align: left;
 
@@ -190,7 +190,7 @@
   }
 
   .feat-box {
-    padding: 12px 14px;
+    padding: var(--ar-space-3) 14px;
     background: var(--ar-bg-50);
     border: 1px solid var(--ar-line-200);
     border-radius: var(--ar-radius-inset);
@@ -217,7 +217,7 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 14px 20px;
+  gap: 14px var(--ar-space-5);
   padding: 14px 18px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
@@ -229,13 +229,13 @@
 .pp__header-left {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--ar-space-1);
   min-width: 0;
 
   .plan-meta-row {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ar-space-2);
   }
 
   .plan-fy-pill {
@@ -271,14 +271,14 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: var(--ar-space-3);
   margin-left: auto;
 }
 
 .plan-picker-box {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
 
   .picker-lbl {
     font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
@@ -350,11 +350,11 @@
   position: absolute;
   top: 100%;
   right: 18px;
-  margin-top: 4px;
+  margin-top: var(--ar-space-1);
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 3px 8px;
+  padding: 3px var(--ar-space-2);
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
   border-radius: var(--ar-radius-xs);
@@ -369,7 +369,7 @@
 .pp__kpi-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 12px;
+  gap: var(--ar-space-3);
 
   @include bp.tablet {
     grid-template-columns: repeat(3, 1fr);
@@ -388,7 +388,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 12px 14px;
+  padding: var(--ar-space-3) 14px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;
@@ -405,7 +405,7 @@
   .kpi-card__top {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ar-space-2);
   }
 
   .kpi-card__icon {
@@ -463,7 +463,7 @@
     margin-top: 1px;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--ar-space-1);
   }
 }
 
@@ -496,7 +496,7 @@
 .kpi-progress-wrap {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--ar-space-1);
   width: 100%;
 }
 
@@ -527,7 +527,7 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px 16px;
+  gap: 10px var(--ar-space-4);
   padding: 10px 14px;
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
@@ -550,7 +550,7 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 4px 8px;
+    gap: var(--ar-space-1) var(--ar-space-2);
 
     strong {
       font-weight: 600;
@@ -566,7 +566,7 @@
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    padding: 4px 10px;
+    padding: var(--ar-space-1) 10px;
     border: 1px solid var(--ar-blue-200);
     border-radius: var(--ar-radius-chip);
     background: var(--ar-white);

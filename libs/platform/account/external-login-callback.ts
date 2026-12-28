@@ -67,7 +67,7 @@ function grantError(e: unknown): string {
       display: grid;
       place-items: center;
       min-height: 100vh;
-      padding: 24px 16px;
+      padding: var(--ar-space-6) var(--ar-space-4);
       background: var(--ar-bg-100);
     }
     .xl__card {

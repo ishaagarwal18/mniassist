@@ -63,17 +63,17 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
     :host {
       display: block;
       height: auto;
-      margin: 16px 0;
+      margin: var(--ar-space-4) 0;
     }
     .ci {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
     .ah-card,
     .pe-card,
     .fh-card {
-      background: #ffffff;
+      background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: 14px;
       padding: 1.25rem 1.5rem;
@@ -101,12 +101,12 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      color: #0f172a;
+      color: var(--ar-ink-900);
     }
     .ah-card__title {
       font-size: 0.95rem;
       font-weight: 700;
-      color: #0f172a;
+      color: var(--ar-ink-900);
       margin: 0;
       letter-spacing: -0.01em;
     }
@@ -139,13 +139,13 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
     .ah-gauge__val {
       font-size: 1.25rem;
       font-weight: 800;
-      color: #0f172a;
+      color: var(--ar-ink-900);
       font-family: var(--ar-font-mono, monospace);
     }
     .ah-gauge__max {
       font-size: 0.75rem;
       font-weight: 600;
-      color: #64748b;
+      color: var(--ar-ink-400);
       margin-top: 2px;
     }
     .ah-factors {
@@ -160,7 +160,7 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #64748b;
+      color: var(--ar-ink-400);
     }
     .ah-factors__list {
       display: flex;
@@ -182,20 +182,20 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
       flex-shrink: 0;
     }
     .ah-factor-pts--pos {
-      background: #ecfdf5;
+      background: var(--ar-green-100);
       color: #059669;
     }
     .ah-factor-pts--neg {
-      background: #fef2f2;
+      background: var(--ar-red-100);
       color: #dc2626;
     }
     .ah-factor-desc {
-      color: #334155;
+      color: var(--ar-ink-700);
       line-height: 1.3;
     }
     .ah-factors__empty {
       font-size: 0.8rem;
-      color: #64748b;
+      color: var(--ar-ink-400);
       margin: 0;
     }
     .ah-card__footer {
@@ -203,14 +203,14 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
       align-items: center;
       gap: 0.35rem;
       font-size: 0.75rem;
-      color: #64748b;
+      color: var(--ar-ink-400);
       padding-top: 0.5rem;
       border-top: 1px solid var(--ar-line-200);
     }
     .ah-empty-state {
       padding: 1.5rem 0;
       text-align: center;
-      color: #64748b;
+      color: var(--ar-ink-400);
       font-size: 0.85rem;
       display: flex;
       flex-direction: column;
@@ -233,11 +233,11 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #64748b;
+      color: var(--ar-ink-400);
     }
     .pe-price-link {
       font-weight: 600;
-      color: #2563eb;
+      color: var(--ar-blue-600);
       text-decoration: none;
       display: inline-flex;
       align-items: center;
@@ -249,13 +249,13 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
     .pe-tag {
       font-size: 0.7rem;
       font-weight: 500;
-      color: #475569;
+      color: var(--ar-ink-500);
       background: var(--ar-bg-100);
       padding: 1px 6px;
       border-radius: var(--ar-radius-xs);
     }
     .pe-info-muted {
-      color: #64748b;
+      color: var(--ar-ink-400);
     }
     .pe-score-row {
       display: flex;
@@ -275,7 +275,7 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
       font-weight: 600;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #64748b;
+      color: var(--ar-ink-400);
     }
     .pe-score-val-wrap {
       display: inline-flex;
@@ -285,19 +285,19 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
     .pe-score-val {
       font-size: 1.25rem;
       font-weight: 800;
-      color: #0f172a;
+      color: var(--ar-ink-900);
       font-family: var(--ar-font-mono, monospace);
     }
     .pe-score-time {
       font-size: 0.72rem;
-      color: #64748b;
+      color: var(--ar-ink-400);
     }
     .pe-recompute-btn {
       font-size: 0.78rem;
     }
     .fh-card__subtitle {
       font-size: 0.78rem;
-      color: #64748b;
+      color: var(--ar-ink-400);
       margin: 0.15rem 0 0;
     }
     .fh-timeline {
@@ -334,14 +334,14 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
     }
     .fh-title {
       font-weight: 600;
-      color: #0f172a;
+      color: var(--ar-ink-900);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
     .fh-detail {
       font-size: 0.75rem;
-      color: #64748b;
+      color: var(--ar-ink-400);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -351,7 +351,7 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
       align-items: center;
       gap: 0.3rem;
       font-size: 0.72rem;
-      color: #64748b;
+      color: var(--ar-ink-400);
       flex-shrink: 0;
     }
     .fh-actor {
@@ -360,7 +360,7 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
     .fh-empty {
       padding: 1.5rem;
       text-align: center;
-      color: #64748b;
+      color: var(--ar-ink-400);
       font-size: 0.82rem;
     }
   `,

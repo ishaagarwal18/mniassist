@@ -55,8 +55,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 10px;
+  gap: var(--ar-space-3);
+  padding: var(--ar-space-2) 10px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-chip);
@@ -102,11 +102,11 @@
 // ---- Settings Section (Forecast Assumptions) ----
 .modal-setting-section {
   margin-bottom: 18px;
-  padding-bottom: 16px;
+  padding-bottom: var(--ar-space-4);
   border-bottom: 1px solid var(--ar-line-200);
 
   &:last-of-type {
-    margin-bottom: 8px;
+    margin-bottom: var(--ar-space-2);
     padding-bottom: 0;
     border-bottom: none;
   }
@@ -115,12 +115,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
+    gap: var(--ar-space-2);
+    margin-bottom: var(--ar-space-2);
   }
 
   .setting-section-title {
-    margin: 0 0 4px;
+    margin: 0 0 var(--ar-space-1);
     font-size: var(--ar-fs-sm);
     font-weight: 700;
     color: var(--ar-ink-900);
@@ -137,7 +137,7 @@
 
 .modal-fields-row {
   display: flex;
-  gap: 12px;
+  gap: var(--ar-space-3);
   margin-bottom: 10px;
 }
 
@@ -179,7 +179,7 @@
   .modal-select {
     width: 100%;
     height: 34px;
-    padding: 0 12px 0 32px;
+    padding: 0 var(--ar-space-3) 0 var(--ar-space-8);
     border: 1px solid var(--ar-line-300);
     border-radius: var(--ar-radius-chip);
     background: var(--ar-white);
@@ -209,7 +209,7 @@
   align-items: flex-start;
   gap: 10px;
   margin-top: 10px;
-  padding: 10px 12px;
+  padding: 10px var(--ar-space-3);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-chip);
@@ -268,8 +268,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  margin-top: 8px;
+  gap: var(--ar-space-2);
+  margin-top: var(--ar-space-2);
   padding: 6px 10px;
   background: var(--ar-amber-100);
   border: 1px solid var(--ar-amber-200);
@@ -280,11 +280,11 @@
   .revert-btn {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--ar-space-1);
     background: var(--ar-white);
     border: 1px solid var(--ar-amber-200);
     border-radius: var(--ar-radius-xs);
-    padding: 3px 8px;
+    padding: 3px var(--ar-space-2);
     font-size: var(--ar-fs-xs);
     font-weight: 600;
     color: var(--ar-amber-600);
@@ -302,13 +302,13 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  margin-top: 8px;
+  margin-top: var(--ar-space-2);
 }
 
 .modal-stage-input-row {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--ar-space-3);
   padding: 7px 10px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
@@ -434,7 +434,7 @@
       border: none !important;
       outline: none !important;
       box-shadow: none !important;
-      padding: 0 4px 0 8px;
+      padding: 0 var(--ar-space-1) 0 var(--ar-space-2);
       font-size: var(--ar-fs-xs);
       font-weight: 600;
       text-align: right;
@@ -462,9 +462,9 @@
 .modal-error-banner {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  padding: 8px 12px;
+  gap: var(--ar-space-2);
+  margin-top: var(--ar-space-3);
+  padding: var(--ar-space-2) var(--ar-space-3);
   background: var(--ar-red-100);
   border: 1px solid var(--ar-red-200);
   border-radius: var(--ar-radius-chip);
@@ -477,15 +477,15 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
-  padding-top: 4px;
+  gap: var(--ar-space-2);
+  padding-top: var(--ar-space-1);
 }
 
 // ---------------------------------------------------------------------------
 // Fallback Legacy Dialog Styles (for backwards compatibility)
 // ---------------------------------------------------------------------------
 .dlg__text {
-  margin: 0 0 12px;
+  margin: 0 0 var(--ar-space-3);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-ink-500);
 }
@@ -501,7 +501,7 @@
 .qt__row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 
 .qt__name {
@@ -526,14 +526,14 @@
 .fc__check {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
+  gap: var(--ar-space-2);
+  margin-bottom: var(--ar-space-3);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-ink-900);
 }
 
 .fc__err {
-  margin: 8px 0 0;
+  margin: var(--ar-space-2) 0 0;
   color: var(--ar-red-600);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
 }

@@ -42,7 +42,7 @@ export function responseFields(
     dl {
       display: grid;
       grid-template-columns: max-content 1fr;
-      gap: 2px 12px;
+      gap: 2px var(--ar-space-3);
       margin: 6px 0 0;
       font-size: var(--ar-fs-sm);
     }

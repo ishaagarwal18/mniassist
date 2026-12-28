@@ -142,7 +142,7 @@ import { PageContextService } from './page-context.service';
      */
     .sn {
       display: flex;
-      padding: 5px 16px;
+      padding: 5px var(--ar-space-4);
       background: linear-gradient(180deg, var(--ar-white), var(--ar-bg-50, var(--ar-white)));
       border-bottom: 1px solid var(--ar-line-200);
       overflow: hidden;
@@ -161,7 +161,7 @@ import { PageContextService } from './page-context.service';
       position: relative;
       display: inline-flex;
       align-items: center;
-      padding: 3px 8px 3px 4px;
+      padding: 3px var(--ar-space-2) 3px var(--ar-space-1);
       border-radius: var(--ar-radius-inset);
       color: var(--ar-ink-500);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -277,8 +277,8 @@ import { PageContextService } from './page-context.service';
       .sn {
         position: relative;
         align-items: center;
-        gap: 8px;
-        padding: 5px 12px;
+        gap: var(--ar-space-2);
+        padding: 5px var(--ar-space-3);
         overflow: visible;
       }
       .sn__phone {
@@ -371,7 +371,7 @@ import { PageContextService } from './page-context.service';
           0 12px 32px rgb(15 23 42 / 0.16);
       }
       .sn--open .sn__item {
-        padding: 10px 10px 10px 8px;
+        padding: 10px 10px 10px var(--ar-space-2);
         font-size: var(--ar-fs-md);
       }
       .sn--open .sn__label {
@@ -393,7 +393,7 @@ import { PageContextService } from './page-context.service';
     }
     @include bp.shell-drawer {
       .sn {
-        padding: 8px 12px;
+        padding: var(--ar-space-2) var(--ar-space-3);
       }
       .sn__item {
         padding: 5px 10px 5px 6px;

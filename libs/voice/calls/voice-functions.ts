@@ -525,7 +525,7 @@ const blankForm = (): FunctionForm => ({
     .fns__head {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       justify-content: space-between;
     }
@@ -544,8 +544,8 @@ const blankForm = (): FunctionForm => ({
     }
     .fns__form {
       display: grid;
-      gap: 12px;
-      padding: 12px;
+      gap: var(--ar-space-3);
+      padding: var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-surface-100);
@@ -553,7 +553,7 @@ const blankForm = (): FunctionForm => ({
     .fns__grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-      gap: 8px 12px;
+      gap: var(--ar-space-2) var(--ar-space-3);
       align-items: end;
     }
     .fns__wide {
@@ -561,16 +561,16 @@ const blankForm = (): FunctionForm => ({
     }
     .fns__params {
       display: grid;
-      gap: 8px;
+      gap: var(--ar-space-2);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-chip);
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       min-width: 0;
     }
     .fns__param {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: flex-end;
     }
     .fns__param .ar-field {
@@ -582,7 +582,7 @@ const blankForm = (): FunctionForm => ({
     }
     .fns__check {
       display: inline-flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       min-width: 0;
       padding-bottom: 6px;
@@ -604,7 +604,7 @@ const blankForm = (): FunctionForm => ({
     .fns__table th,
     .fns__table td {
       border-bottom: 1px solid var(--ar-line-200);
-      padding: 6px 8px;
+      padding: 6px var(--ar-space-2);
       text-align: start;
       vertical-align: top;
     }
@@ -615,12 +615,12 @@ const blankForm = (): FunctionForm => ({
       color: var(--ar-ink-500);
     }
     .fns__test-card {
-      padding: 12px 16px;
+      padding: var(--ar-space-3) var(--ar-space-4);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-surface-100);
       display: grid;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .fns__test-header {
       display: flex;
@@ -629,12 +629,12 @@ const blankForm = (): FunctionForm => ({
     }
     .fns__test {
       display: grid;
-      gap: 8px;
+      gap: var(--ar-space-2);
       max-width: 720px;
     }
     .fns__resp {
       margin: 0;
-      padding: 8px;
+      padding: var(--ar-space-2);
       max-height: 240px;
       overflow: auto;
       white-space: pre-wrap;

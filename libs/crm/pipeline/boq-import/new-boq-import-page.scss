@@ -7,23 +7,23 @@
 .bi {
   flex: 1;
   min-height: 0;
-  padding: 20px 24px 28px;
+  padding: var(--ar-space-5) var(--ar-space-6) 28px;
 }
 .bi__wrap {
   max-width: 760px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--ar-space-4);
 }
 .bi__card {
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 18px 20px;
+  padding: 18px var(--ar-space-5);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .bi__h {
   margin: 0;
@@ -46,8 +46,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 28px 16px;
+  gap: var(--ar-space-1);
+  padding: 28px var(--ar-space-4);
   border: 1.5px dashed var(--ar-line-300);
   border-radius: var(--ar-radius-card);
   cursor: pointer;
@@ -88,8 +88,8 @@
 .bi__file {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 8px 12px;
+  gap: var(--ar-space-3);
+  padding: var(--ar-space-2) var(--ar-space-3);
   border-bottom: 1px solid var(--ar-line-200);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }

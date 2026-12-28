@@ -49,7 +49,7 @@ const HEIGHT = 200;
       position: relative;
       border: 1px dashed var(--sg-line, var(--ar-line-300));
       border-radius: var(--ar-radius-inset);
-      background: #fff;
+      background: var(--ar-white);
     }
     .pad__canvas {
       display: block;

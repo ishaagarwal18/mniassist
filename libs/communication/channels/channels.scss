@@ -8,14 +8,14 @@
 .ch {
   flex: 1;
   min-height: 0;
-  padding: 16px 24px 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .ch__off {
   margin: 0;
-  padding: 12px 14px;
+  padding: var(--ar-space-3) 14px;
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
   background: var(--ar-white);
@@ -31,7 +31,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 16px 18px;
+  padding: var(--ar-space-4) 18px;
 }
 .chan--restricted {
   border-left: 3px solid var(--ar-red-600);
@@ -40,7 +40,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 20px;
+  gap: var(--ar-space-5);
   padding-bottom: 14px;
   border-bottom: 1px solid var(--ar-line-200);
 }
@@ -65,7 +65,7 @@
 .chan__body {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 24px;
+  gap: var(--ar-space-6);
   padding-top: 15px;
 }
 @include bp.small {
@@ -78,12 +78,12 @@
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .chan__facts div {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .chan__facts dt {
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
@@ -97,8 +97,8 @@
 }
 
 .chan__sync {
-  margin: 12px 0 0;
-  padding: 10px 12px;
+  margin: var(--ar-space-3) 0 0;
+  padding: 10px var(--ar-space-3);
   border: 1px solid var(--ar-ink-200);
   border-radius: var(--ar-radius-md, 8px);
   font: 400 var(--ar-fs-sm) / 1.5 var(--ar-font-sans);

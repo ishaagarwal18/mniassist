@@ -101,14 +101,14 @@ import { ArButton, ArDialog } from '@autoreach/ui';
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .wc__k {
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
-      margin-bottom: 4px;
+      margin-bottom: var(--ar-space-1);
     }
   `,
 })

@@ -449,7 +449,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
       }
       .sub-bom {
         display: block;
-        margin-top: 4px;
+        margin-top: var(--ar-space-1);
         min-width: 140px;
         font-size: var(--ar-fs-xs);
       }

@@ -5,7 +5,7 @@
     display: flex !important;
     align-items: center !important;
     justify-content: flex-start !important;
-    padding: 6px 16px !important;
+    padding: 6px var(--ar-space-4) !important;
     min-height: 42px !important;
     background: var(--ar-bg-50) !important;
     border-top: 1px solid var(--ar-line-200) !important;
@@ -93,7 +93,7 @@
     .e-pagesizes {
       display: inline-flex !important;
       align-items: center !important;
-      gap: 8px !important;
+      gap: var(--ar-space-2) !important;
       margin-left: 14px !important;
 
       .e-pagerdropdown {

@@ -12,7 +12,7 @@ import { readSupplierScope, supplierScopeParams } from '@autoreach/core/util/sup
 import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { GoodsReceiptNoteDto, GoodsReceiptNoteService, GrnStatus } from '@autoreach/api/purchasing';
-import { ArButton, ArChip, ArIcon } from '@autoreach/ui';
+import { ArButton, ArChip, ArIcon, ArState } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '@autoreach/ui/grid';
 import { PURCHASE_FORM_STYLES } from '../purchase-form';
@@ -26,7 +26,7 @@ import { grnStatusChip, qcChip } from './grn-labels';
  */
 @Component({
   selector: 'ar-grn-detail-page',
-  imports: [ArTopbar, ArButton, ArChip, ArIcon, DatePipe, RouterLink, ArGrid, GridModule],
+  imports: [ArState, ArTopbar, ArButton, ArChip, ArIcon, DatePipe, RouterLink, ArGrid, GridModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -37,7 +37,7 @@ import { grnStatusChip, qcChip } from './grn-labels';
 
     <div class="pf ar-scroll ar-scroll--bare">
       @if (loading()) {
-        <p class="gd-muted">Loading the goods receipt…</p>
+        <ar-state [loading]="true" what="the goods receipt" />
       } @else if (problem(); as p) {
         <section class="pf__card pf__denied" role="alert">
           <ar-icon name="alert" [size]="20" />

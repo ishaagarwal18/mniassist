@@ -8,7 +8,7 @@
 .pp {
   flex: 1;
   min-height: 0;
-  padding: 16px 24px 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -18,7 +18,7 @@
 }
 @include bp.phone {
   .pp {
-    padding: 12px 16px 24px;
+    padding: var(--ar-space-3) var(--ar-space-4) var(--ar-space-6);
   }
 }
 .pp__muted {
@@ -39,7 +39,7 @@
 .pp__alerts {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 
 /* Hero */
@@ -48,8 +48,8 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px 32px;
-  padding: 16px 20px;
+  gap: var(--ar-space-4) var(--ar-space-8);
+  padding: var(--ar-space-4) var(--ar-space-5);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-modal);
   background: var(--ar-surface);
@@ -67,20 +67,20 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .pp__ref {
   font: 600 var(--ar-fs-xs) var(--ar-font-mono, monospace);
   color: var(--ar-ink-600);
 }
 .pp__hero-sub {
-  margin: 4px 0 0;
+  margin: var(--ar-space-1) 0 0;
   font: 500 var(--ar-fs-md) var(--ar-font-sans);
   color: var(--ar-ink-800);
   overflow-wrap: anywhere;
 }
 .pp__sep {
-  margin: 0 4px;
+  margin: 0 var(--ar-space-1);
   color: var(--ar-ink-300);
 }
 .pp__avatar {
@@ -113,7 +113,7 @@
 .pp__kpis {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 28px;
+  gap: var(--ar-space-2) 28px;
   margin: 0;
 }
 .pp__kpis > div {
@@ -162,10 +162,10 @@
 .pp__stages li > * {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   width: 100%;
   height: 100%;
-  padding: 10px 12px;
+  padding: 10px var(--ar-space-3);
   border: 0;
   background: none;
   text-align: left;
@@ -246,7 +246,7 @@
 .pp__dlg {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .pp__dlg .ar-field__input {
   width: 100%;
@@ -287,7 +287,7 @@
   display: inline-block;
   min-width: 18px;
   padding: 0 5px;
-  margin-left: 4px;
+  margin-left: var(--ar-space-1);
   border-radius: 9px;
   background: var(--ar-bg-100);
   font: 600 var(--ar-fs-xs)/18px var(--ar-font-sans);
@@ -320,8 +320,8 @@
 .pp__next {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 14px 16px;
+  gap: var(--ar-space-1);
+  padding: 14px var(--ar-space-4);
   border-radius: var(--ar-radius-modal);
   border: 1px solid var(--ar-blue-200);
   border-left: 4px solid var(--ar-blue-600);
@@ -353,7 +353,7 @@
   margin: 0;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 20px;
+  gap: var(--ar-space-3) var(--ar-space-5);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .pp__facts div {
@@ -378,7 +378,7 @@
 }
 .pp__status-note {
   margin: 14px 0 0;
-  padding: 10px 12px;
+  padding: 10px var(--ar-space-3);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
   font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
@@ -395,7 +395,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  margin-top: 12px;
+  margin-top: var(--ar-space-3);
 }
 .pp__member {
   display: inline-flex;
@@ -418,9 +418,9 @@
   position: relative;
   display: grid;
   grid-template-columns: 14px minmax(0, 1fr) auto;
-  gap: 12px;
+  gap: var(--ar-space-3);
   align-items: start;
-  padding: 0 0 16px;
+  padding: 0 0 var(--ar-space-4);
 }
 .pp__dates li:last-child {
   padding-bottom: 0;
@@ -487,7 +487,7 @@
 }
 .pp__table th {
   text-align: left;
-  padding: 8px;
+  padding: var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -495,7 +495,7 @@
   letter-spacing: 0.03em;
 }
 .pp__table td {
-  padding: 10px 8px;
+  padding: 10px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-100);
   vertical-align: top;
 }
@@ -536,8 +536,8 @@
   flex-wrap: wrap;
   gap: 10px;
   align-items: start;
-  margin-top: 12px;
-  padding-top: 12px;
+  margin-top: var(--ar-space-3);
+  padding-top: var(--ar-space-3);
   border-top: 1px solid var(--ar-line-100);
 }
 .pp__add > input,
@@ -568,15 +568,15 @@
   margin-bottom: 0;
 }
 .pp__h {
-  margin: 0 0 8px;
+  margin: 0 0 var(--ar-space-2);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 .pp__party {
-  padding: 12px 14px;
-  margin-bottom: 8px;
+  padding: var(--ar-space-3) 14px;
+  margin-bottom: var(--ar-space-2);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
@@ -607,7 +607,7 @@
   font-weight: 600;
 }
 .pp__people {
-  margin: 8px 0 0;
+  margin: var(--ar-space-2) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -630,12 +630,12 @@
   background: var(--ar-bg-50);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .pp__person-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--ar-space-2);
   align-items: center;
 }
 .pp__person-row select {
@@ -644,14 +644,14 @@
 
 /* Spec */
 .pp__clause {
-  margin-top: 4px;
+  margin-top: var(--ar-space-1);
   font-style: italic;
 }
 .pp__spec-form {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 12px;
+  gap: var(--ar-space-3);
+  margin-bottom: var(--ar-space-3);
 }
 .pp__spec-form .ar-field__input,
 ar-dialog textarea.ar-field__input {
@@ -670,8 +670,8 @@ ar-dialog textarea.ar-field__input {
 /* Timeline tab */
 .pp__note {
   display: flex;
-  gap: 8px;
-  margin-bottom: 16px;
+  gap: var(--ar-space-2);
+  margin-bottom: var(--ar-space-4);
 }
 .pp__note input {
   flex: 1;
@@ -686,7 +686,7 @@ ar-dialog textarea.ar-field__input {
   position: relative;
   display: grid;
   grid-template-columns: 14px 140px minmax(0, 1fr) auto;
-  gap: 12px;
+  gap: var(--ar-space-3);
   align-items: start;
   padding: 0 0 14px;
 }
@@ -704,7 +704,7 @@ ar-dialog textarea.ar-field__input {
 }
 .pp__events li.pp__events-empty {
   display: block;
-  padding: 16px 0;
+  padding: var(--ar-space-4) 0;
   text-align: center;
 }
 .pp__when {

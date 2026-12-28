@@ -45,7 +45,7 @@
   .e-toolbar {
     background: var(--ar-bg-50) !important;
     border-bottom: 1px solid var(--ar-line-200) !important;
-    padding: 6px 12px !important;
+    padding: 6px var(--ar-space-3) !important;
     min-height: 42px !important;
 
     .e-toolbar-items {
@@ -57,7 +57,7 @@
       border: 1px solid var(--ar-line-300) !important;
       border-radius: 6px !important;
       padding: 3px 10px !important;
-      margin: 0 4px !important;
+      margin: 0 var(--ar-space-1) !important;
 
       &:hover {
         background: var(--ar-bg-100) !important;
@@ -86,7 +86,7 @@
 
         input {
           font-size: var(--ar-fs-sm) !important;
-          padding-left: 8px !important;
+          padding-left: var(--ar-space-2) !important;
         }
       }
     }

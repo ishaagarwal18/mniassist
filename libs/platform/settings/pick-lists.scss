@@ -9,22 +9,22 @@
 .pl {
   flex: 1;
   min-height: 0;
-  padding: 16px 24px 32px;
+  padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--ar-space-4);
 }
 
 .pl__layout {
   display: grid;
   grid-template-columns: minmax(220px, 280px) 1fr;
-  gap: 20px;
+  gap: var(--ar-space-5);
   align-items: start;
 }
 
 @include bp.tablet {
   .pl {
-    padding: 12px 16px 24px;
+    padding: var(--ar-space-3) var(--ar-space-4) var(--ar-space-6);
   }
   .pl__layout {
     grid-template-columns: 1fr;
@@ -38,11 +38,11 @@
   background: var(--ar-surface);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 8px;
+  padding: var(--ar-space-2);
 }
 
 .pl__area {
-  margin: 10px 8px 4px;
+  margin: 10px var(--ar-space-2) var(--ar-space-1);
   font-size: var(--ar-fs-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -50,7 +50,7 @@
   color: var(--ar-ink-500);
 
   &:first-child {
-    margin-top: 4px;
+    margin-top: var(--ar-space-1);
   }
 }
 
@@ -58,9 +58,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--ar-space-2);
   width: 100%;
-  padding: 8px 10px;
+  padding: var(--ar-space-2) 10px;
   border: 0;
   border-radius: var(--ar-radius-control);
   background: transparent;
@@ -85,7 +85,7 @@
   background: var(--ar-surface);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 20px;
+  padding: var(--ar-space-5);
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -96,11 +96,11 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 
 .pl__title {
-  margin: 0 0 4px;
+  margin: 0 0 var(--ar-space-1);
   font-size: var(--ar-fs-lg);
   font-weight: 600;
   color: var(--ar-ink-900);
@@ -118,13 +118,13 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 
 .pl__row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   flex-wrap: wrap;
 
   &--off .pl__label {
@@ -165,9 +165,9 @@
 .pl__actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   flex-wrap: wrap;
-  padding-top: 12px;
+  padding-top: var(--ar-space-3);
   border-top: 1px solid var(--ar-line-200);
 }
 

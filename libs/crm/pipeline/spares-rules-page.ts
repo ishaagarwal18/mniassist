@@ -11,12 +11,12 @@ import {
   SaveConsumableRuleInput,
   SparesService,
 } from '@autoreach/api/pipeline/spares.service';
-import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
+import { ArBanner, ArButton, ArCard, ArChip, ArState } from '@autoreach/ui';
 import { readApiError } from '@autoreach/core/util/api-error';
 
 @Component({
   selector: 'ar-spares-rules-page',
-  imports: [CommonModule, FormsModule, ArTopbar, ArBanner, ArButton, ArCard, ArChip],
+  imports: [ArState, CommonModule, FormsModule, ArTopbar, ArBanner, ArButton, ArCard, ArChip],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -59,7 +59,7 @@ import { readApiError } from '@autoreach/core/util/api-error';
       <!-- Rules List Grid / Table -->
       <ar-card heading="Configured Consumable & Wear Part Rules">
         @if (loading()) {
-          <p class="loading-state">Loading spare part rules…</p>
+          <ar-state [loading]="true" what="spare part rules" />
         } @else if (rules().length === 0) {
           <div class="empty-state">
             <p>No replacement rules defined yet.</p>

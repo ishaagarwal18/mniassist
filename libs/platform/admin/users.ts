@@ -303,13 +303,13 @@ interface Row extends IdentityUserDto {
   `,
   styles: `
     .page {
-      padding: 20px;
+      padding: var(--ar-space-5);
     }
     .page__col {
       max-width: var(--ar-page-default);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
     .u-name {
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -352,7 +352,7 @@ interface Row extends IdentityUserDto {
       cursor: pointer;
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
-      margin-left: 12px;
+      margin-left: var(--ar-space-3);
     }
     .link--danger {
       color: var(--ar-red-600);
@@ -362,25 +362,25 @@ interface Row extends IdentityUserDto {
     }
     .fld-row {
       display: flex;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .fld-row .fld {
       flex: 1;
     }
     .chk-row {
       display: flex;
-      gap: 24px;
-      margin: 4px 0;
+      gap: var(--ar-space-6);
+      margin: var(--ar-space-1) 0;
     }
     .fld__k {
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: var(--ar-space-1);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .fld__hint {
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: var(--ar-space-1);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
@@ -394,8 +394,8 @@ interface Row extends IdentityUserDto {
     .roles {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 16px;
-      margin-top: 4px;
+      gap: 6px var(--ar-space-4);
+      margin-top: var(--ar-space-1);
     }
   `,
 })

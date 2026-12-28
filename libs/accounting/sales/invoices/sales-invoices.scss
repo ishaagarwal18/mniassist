@@ -20,7 +20,7 @@
 .si-header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   flex-wrap: wrap;
 
   .btn-new-invoice {
@@ -48,7 +48,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 12px 20px 24px;
+  padding: var(--ar-space-3) var(--ar-space-5) var(--ar-space-6);
   flex: 1;
   min-height: 0;
   width: 100%;
@@ -61,8 +61,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px;
+  gap: var(--ar-space-3);
+  padding: 10px var(--ar-space-4);
   border: 1px solid var(--ar-blue-200);
   border-radius: var(--ar-radius-card);
   background: var(--ar-blue-100);
@@ -72,7 +72,7 @@
   &__content {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ar-space-2);
   }
 
   &__icon {
@@ -99,8 +99,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px;
+  gap: var(--ar-space-3);
+  padding: 10px var(--ar-space-4);
   border: 1px solid var(--ar-red-200);
   border-radius: var(--ar-radius-card);
   background: var(--ar-red-100);
@@ -110,7 +110,7 @@
   &__content {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ar-space-2);
   }
 
   &__icon {
@@ -136,7 +136,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 8px 14px;
+  padding: var(--ar-space-2) 14px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -167,8 +167,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 4px;
+    gap: var(--ar-space-2);
+    margin-bottom: var(--ar-space-1);
   }
 
   &__label {
@@ -264,7 +264,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 10px 16px;
+  padding: 10px var(--ar-space-4);
   flex: 0 0 auto;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
@@ -277,7 +277,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: var(--ar-space-4);
     flex-wrap: wrap;
   }
 
@@ -361,7 +361,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
+  padding: 5px var(--ar-space-3);
   border-radius: var(--ar-radius-pill);
   border: 1px solid var(--ar-line-200);
   background: var(--ar-bg-100);
@@ -440,7 +440,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: var(--ar-space-3);
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(2px);
   color: var(--ar-ink-400);
@@ -558,7 +558,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 4px 10px;
+  padding: var(--ar-space-1) 10px;
   font-size: var(--ar-fs-xs);
   font-weight: 500;
   border-radius: var(--ar-radius-chip);
@@ -620,11 +620,11 @@
 @include bp.tablet {
   .si-kpi-grid {
     grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
+    gap: var(--ar-space-2);
   }
 
   .si-kpi-card {
-    padding: 8px 12px;
+    padding: var(--ar-space-2) var(--ar-space-3);
 
     &__value {
       font-size: var(--ar-fs-xl);
@@ -634,12 +634,12 @@
 
 @include bp.small {
   .si-shell {
-    padding: 10px 12px 18px;
+    padding: 10px var(--ar-space-3) 18px;
   }
 
   .si-kpi-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 8px;
+    gap: var(--ar-space-2);
   }
 
   .si-controls-card__top {

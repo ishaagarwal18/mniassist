@@ -220,7 +220,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
     .form-actions {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     @include bp.small {
       .form-grid {

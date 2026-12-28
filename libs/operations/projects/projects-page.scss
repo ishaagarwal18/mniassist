@@ -34,7 +34,7 @@
     align-items: center;
     min-height: 24px;
     gap: 5px;
-    padding: 4px 10px;
+    padding: var(--ar-space-1) 10px;
     border: none;
     background: transparent;
     font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
@@ -91,10 +91,10 @@
 .pj-container {
   flex: 1;
   min-height: 0;
-  padding: 8px 18px 24px;
+  padding: var(--ar-space-2) 18px var(--ar-space-6);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ar-space-2);
   overflow: hidden;
   animation: pjFadeIn 0.2s ease-out;
 }
@@ -120,7 +120,7 @@
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--ar-space-2);
   flex: 0 0 auto;
 
   @include bp.desktop {
@@ -249,7 +249,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 
 .search-box {
@@ -323,7 +323,7 @@
 
 .filter-select {
   height: 31px;
-  padding: 0 22px 0 8px;
+  padding: 0 22px 0 var(--ar-space-2);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-ink-900);
   background: var(--ar-bg-50)
@@ -384,9 +384,9 @@
 .clear-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--ar-space-1);
   height: 29px;
-  padding: 0 8px;
+  padding: 0 var(--ar-space-2);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-red-600);
   background: var(--ar-red-100);
@@ -402,7 +402,7 @@
 .apply-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--ar-space-1);
   height: 29px;
   padding: 0 10px;
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
@@ -425,7 +425,7 @@
   background: var(--ar-ai-100);
   border: 1px solid var(--ar-ai-200);
   border-radius: var(--ar-radius-inset);
-  padding: 6px 12px;
+  padding: 6px var(--ar-space-3);
   flex: 0 0 auto;
 
   &__head {
@@ -438,7 +438,7 @@
   &__title {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ar-space-2);
     font: 500 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
     color: var(--ar-ai-700);
 
@@ -465,7 +465,7 @@
   &__toggle {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--ar-space-1);
     font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
     color: var(--ar-ai-700);
   }
@@ -474,7 +474,7 @@
     display: flex;
     gap: 10px;
     overflow-x: auto;
-    padding: 10px 0 4px;
+    padding: 10px 0 var(--ar-space-1);
   }
 }
 
@@ -522,13 +522,13 @@
   &__chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: var(--ar-space-1);
   }
 
   .tender-doc-link {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--ar-space-1);
     font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
     color: var(--ar-blue-600);
     text-decoration: none;
@@ -541,12 +541,12 @@
   &__actions {
     display: flex;
     gap: 6px;
-    margin-top: 4px;
+    margin-top: var(--ar-space-1);
   }
 
   .tender-btn {
     height: 26px;
-    padding: 0 8px;
+    padding: 0 var(--ar-space-2);
     font-size: var(--ar-fs-xs);
   }
 }
@@ -565,7 +565,7 @@
 .kanban-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(185px, 1fr));
-  gap: 8px;
+  gap: var(--ar-space-2);
   flex: 1 1 auto;
   min-height: 0;
   height: 100%;
@@ -582,7 +582,7 @@
 /* Adapt cleanly as dashboard width decreases (split-screen, laptop sidebar, tablet, phone). */
 @container pjpage (max-width: 1240px) {
   .pj-container {
-    padding: 10px 14px 20px;
+    padding: 10px 14px var(--ar-space-5);
     overflow-y: auto;
     overflow-x: hidden;
   }
@@ -610,7 +610,7 @@
     gap: 10px;
     height: auto;
     overflow: visible;
-    padding-bottom: 4px;
+    padding-bottom: var(--ar-space-1);
   }
 }
 

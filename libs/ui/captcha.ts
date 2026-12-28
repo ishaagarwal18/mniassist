@@ -67,10 +67,10 @@ function loadTurnstile(): Promise<void> {
       display: none;
     }
     .ar-captcha {
-      margin: 4px 0 12px;
+      margin: var(--ar-space-1) 0 var(--ar-space-3);
     }
     .ar-captcha__err {
-      margin: 0 0 12px;
+      margin: 0 0 var(--ar-space-3);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-red-600);
     }

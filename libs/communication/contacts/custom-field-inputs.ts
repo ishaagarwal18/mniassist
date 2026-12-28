@@ -114,7 +114,7 @@ import { optionsOf, splitMulti, toggleMulti } from './custom-field-values';
       display: flex;
       flex-wrap: wrap;
       gap: 6px 14px;
-      padding-top: 4px;
+      padding-top: var(--ar-space-1);
     }
     .cf__option {
       display: inline-flex;

@@ -592,16 +592,16 @@ const EMPTY_FORM: ConnectionForm = {
     .ga {
       display: grid;
       gap: 14px;
-      padding: 16px 24px 32px;
+      padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
       align-content: start;
     }
     .ga__tabs {
       display: flex;
-      gap: 4px;
+      gap: var(--ar-space-1);
       border-bottom: 1px solid var(--ar-line-200);
     }
     .ga__tabs button {
-      padding: 8px 14px;
+      padding: var(--ar-space-2) 14px;
       border: 0;
       background: none;
       cursor: pointer;
@@ -613,7 +613,7 @@ const EMPTY_FORM: ConnectionForm = {
     }
     .ga__filters {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       margin-bottom: 10px;
     }
     .ga__filters input {
@@ -630,7 +630,7 @@ const EMPTY_FORM: ConnectionForm = {
     .ga__table th,
     .ga__table td {
       text-align: left;
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border-bottom: 1px solid var(--ar-line-200);
       vertical-align: top;
     }
@@ -640,12 +640,12 @@ const EMPTY_FORM: ConnectionForm = {
     .ga__form {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px 16px;
+      gap: 10px var(--ar-space-4);
       margin: 10px 0;
     }
     .ga__form label {
       display: grid;
-      gap: 4px;
+      gap: var(--ar-space-1);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .ga__form .ga__check {
@@ -664,8 +664,8 @@ const EMPTY_FORM: ConnectionForm = {
       flex-wrap: wrap;
       align-items: center;
       justify-content: flex-end;
-      gap: 12px;
-      padding-top: 8px;
+      gap: var(--ar-space-3);
+      padding-top: var(--ar-space-2);
     }
     .ga__muted {
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
@@ -694,12 +694,12 @@ const EMPTY_FORM: ConnectionForm = {
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .ga__h {
-      margin: 0 0 8px;
+      margin: 0 0 var(--ar-space-2);
       font: 600 var(--ar-fs-md, 16px) var(--ar-font-sans);
     }
     @include bp.small {
       .ga {
-        padding: 12px 16px 24px;
+        padding: var(--ar-space-3) var(--ar-space-4) var(--ar-space-6);
       }
     }
   `,

@@ -98,7 +98,7 @@ function readLast(): { name: string; address: string; where: string } | null {
   `,
   styles: `
     .loc__or {
-      margin: 12px 0 4px;
+      margin: var(--ar-space-3) 0 var(--ar-space-1);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }

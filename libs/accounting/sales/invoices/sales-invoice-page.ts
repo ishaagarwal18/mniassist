@@ -15,7 +15,7 @@ import {
 } from '@autoreach/api/sales/sales-enums';
 import { SalesInvoiceDto } from '@autoreach/api/sales/sales-invoice.models';
 import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
-import { ArButton, ArChip, ArIcon } from '@autoreach/ui';
+import { ArButton, ArChip, ArIcon, ArState } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '@autoreach/ui/grid';
 import { SALES_RECORD_STYLES, SalesRecordPage } from '../sales-record-page';
@@ -46,6 +46,7 @@ import { ArSendInvoiceDialog } from './send-invoice-dialog';
 @Component({
   selector: 'ar-sales-invoice-page',
   imports: [
+    ArState,
     ArSalesChain,
     RouterLink,
     ArTopbar,
@@ -69,7 +70,7 @@ import { ArSendInvoiceDialog } from './send-invoice-dialog';
 
     <div class="pf ar-scroll ar-scroll--bare">
       @if (loading()) {
-        <p class="sr-muted">Loading the invoice…</p>
+        <ar-state [loading]="true" what="the invoice" />
       } @else if (problem(); as p) {
         <section class="pf__card pf__denied" role="alert">
           <ar-icon name="alert" [size]="20" />
