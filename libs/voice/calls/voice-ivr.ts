@@ -1,3 +1,4 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { firstValueFrom } from 'rxjs';
 import { PermissionService } from '@abp/ng.core';
@@ -41,6 +42,7 @@ import {
   ArPasswordField,
   ArTabs,
   ArState,
+  ArLoadFailed,
 } from '@autoreach/ui';
 import { buildMenuTree, setupStatus, VoiceIvrTab } from './voice-ivr.logic';
 import { ArSelect } from '@autoreach/ui/select';
@@ -95,6 +97,7 @@ const STATE_TONE: Record<ChannelState, ChipTone> = {
 @Component({
   selector: 'ar-voice-ivr',
   imports: [
+    ArLoadFailed,
     ArTopbar,
     ArButton,
     ArChip,
@@ -494,6 +497,7 @@ export class ArVoiceIvr {
 
   private readonly sipApi = inject(SipTrunkService);
   protected readonly trunks = signal<SipTrunkDto[]>([]);
+  protected readonly loadError = signal<string | null>(null);
   /** The trunk form: null when closed; id null for a new trunk. */
   protected readonly trunkForm = signal<
     (SaveSipTrunkInput & { id: string | null; addresses: string }) | null
@@ -501,10 +505,12 @@ export class ArVoiceIvr {
   protected readonly trunkNote = signal('');
 
   protected async loadTrunks(): Promise<void> {
+    this.loadError.set(null);
     try {
       this.trunks.set(await firstValueFrom(this.sipApi.getList()));
-    } catch {
+    } catch (e: unknown) {
       this.trunks.set([]);
+      this.loadError.set(errorMessage(e, 'The trunks could not be loaded.'));
     }
   }
 

@@ -1,3 +1,4 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -18,7 +19,7 @@ import {
   SignatureRequestStatus,
   SigningDeliveryDto,
 } from '@autoreach/api/pipeline';
-import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArButton, ArChip, ArDialog, ArLoadFailed } from '@autoreach/ui';
 import { ArSelect } from '@autoreach/ui/select';
 import { ChipTone } from '@autoreach/ui/chip';
 import {
@@ -45,7 +46,7 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
  */
 @Component({
   selector: 'ar-quote-signature-dialog',
-  imports: [ArDialog, ArButton, ArChip, ArSelect],
+  imports: [ArLoadFailed, ArDialog, ArButton, ArChip, ArSelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-dialog [title]="'Signature · ' + reference()" (dismiss)="closed.emit()">
@@ -227,6 +228,9 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
         <p class="qs__err">{{ msg }}</p>
       }
 
+      @if (loadError(); as e) {
+        <ar-load-failed [message]="e" (retry)="loadHistory()" />
+      }
       @if (history().length) {
         <h3 class="qs__h">Requests on this quotation</h3>
         <ul class="qs__list">
@@ -404,6 +408,7 @@ export class ArQuoteSignatureDialog implements OnInit {
   protected readonly busy = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly history = signal<SignatureRequestDto[]>([]);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly link = signal<string | null>(null);
   protected readonly copied = signal(false);
   protected readonly sendMail = signal(false);
@@ -445,11 +450,13 @@ export class ArQuoteSignatureDialog implements OnInit {
     await this.loadHistory();
   }
 
-  private async loadHistory(): Promise<void> {
+  protected async loadHistory(): Promise<void> {
+    this.loadError.set(null);
     try {
       this.history.set(await firstValueFrom(this.api.getForQuotation(this.quotationId())));
-    } catch {
+    } catch (e: unknown) {
       this.history.set([]);
+      this.loadError.set(errorMessage(e, 'The signature requests could not be loaded.'));
     }
   }
 

@@ -1,3 +1,5 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
+import { ArLoadFailed } from '@autoreach/ui';
 import { LocalizationPipe } from '@abp/ng.core';
 import { DatePipe } from '@angular/common';
 import {
@@ -22,7 +24,7 @@ import { ArButton } from '@autoreach/ui/button';
  */
 @Component({
   selector: 'ar-voice-agent-test',
-  imports: [DatePipe, LocalizationPipe, ArButton],
+  imports: [ArLoadFailed, DatePipe, LocalizationPipe, ArButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <details class="test" (toggle)="opened($event)">
@@ -46,6 +48,9 @@ import { ArButton } from '@autoreach/ui/button';
             {{ turn.text }}
           </p>
         }
+      }
+      @if (loadError(); as e) {
+        <ar-load-failed [message]="e" (retry)="loadTests()" />
       }
       @if (tests().length) {
         <h4>{{ 'AutoReach::VoiceAgentTest.Recent' | abpLocalization }}</h4>
@@ -129,6 +134,7 @@ export class ArVoiceAgentTest {
   protected readonly session = signal<string | null>(null);
   protected readonly live = signal<VoiceAgentTestDto['turns']>([]);
   protected readonly tests = signal<VoiceAgentTestDto[]>([]);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   private pc: RTCPeerConnection | null = null;
@@ -148,11 +154,13 @@ export class ArVoiceAgentTest {
     }
   }
 
-  private async loadTests(): Promise<void> {
+  protected async loadTests(): Promise<void> {
+    this.loadError.set(null);
     try {
       this.tests.set(await firstValueFrom(this.api.getList(this.channelId())));
-    } catch {
+    } catch (e: unknown) {
       this.tests.set([]);
+      this.loadError.set(errorMessage(e, 'The test calls could not be loaded.'));
     }
   }
 

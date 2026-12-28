@@ -1,3 +1,6 @@
+@if (loadError(); as e) {
+  <ar-load-failed [message]="e" (retry)="load(this.orderId())" />
+}
 @if (canSee() && loaded()) {
   <section class="bp" aria-labelledby="so-billing">
     <header class="bp__head">

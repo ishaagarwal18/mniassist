@@ -1,3 +1,4 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, OnInit, inject, signal } from '@angular/core';
@@ -9,7 +10,7 @@ import { readApiError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ConversationLabelService } from '@autoreach/api/messaging/conversation-label.service';
 import type { ConversationLabelDto } from '@autoreach/api/messaging/models';
-import { ArButton, ArState } from '@autoreach/ui';
+import { ArButton, ArState, ArLoadFailed } from '@autoreach/ui';
 
 /** The colours a label can take: distinct from each other and readable as a dot on white or dark. */
 export const LABEL_COLOURS = [
@@ -42,7 +43,7 @@ export function labelProblem(
 /** Settings → Conversation labels: the tags agents put on inbox conversations (Hot lead, Warranty, Spares…). */
 @Component({
   selector: 'ar-conversation-labels',
-  imports: [ArState, ArTopbar, ArButton],
+  imports: [ArLoadFailed, ArState, ArTopbar, ArButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
@@ -131,6 +132,9 @@ export function labelProblem(
 
       <section class="wp__card">
         <ul class="wp__list">
+          @if (loadError(); as e) {
+            <ar-load-failed [message]="e" (retry)="load()" />
+          }
           @for (l of labels(); track l.id) {
             <li class="wp__item">
               <span class="lbl__dot" [style.background]="l.colourHex"></span>
@@ -168,6 +172,7 @@ export class ArConversationLabels implements OnInit {
 
   protected readonly colours = LABEL_COLOURS;
   protected readonly labels = signal<ConversationLabelDto[]>([]);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly name = signal('');
   protected readonly colour = signal(LABEL_COLOURS[0]);
   protected readonly editingId = signal<string | null>(null);
@@ -181,7 +186,8 @@ export class ArConversationLabels implements OnInit {
     await this.load();
   }
 
-  private async load(): Promise<void> {
+  protected async load(): Promise<void> {
+    this.loadError.set(null);
     try {
       const page = await firstValueFrom(
         this.api.getList(
@@ -190,8 +196,9 @@ export class ArConversationLabels implements OnInit {
         ),
       );
       this.labels.set(page.items ?? []);
-    } catch {
+    } catch (e: unknown) {
       this.labels.set([]);
+      this.loadError.set(errorMessage(e, 'The labels could not be loaded.'));
     }
   }
 

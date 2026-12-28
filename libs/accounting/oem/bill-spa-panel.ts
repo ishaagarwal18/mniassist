@@ -1,3 +1,5 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
+import { ArLoadFailed } from '@autoreach/ui';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
@@ -13,9 +15,12 @@ import { rupees } from './oem.logic';
  */
 @Component({
   selector: 'ar-bill-spa-panel',
-  imports: [RouterLink],
+  imports: [ArLoadFailed, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
+    @if (loadError(); as e) {
+      <ar-load-failed [message]="e" (retry)="load(this.billId())" />
+    }
     @if (flags().length) {
       <section class="spa__card spa__card--warn" role="alert" aria-labelledby="bd-spa">
         <header class="spa__head">
@@ -66,6 +71,7 @@ export class ArBillSpaPanel {
 
   private readonly canSee = grantedPolicy('AutoReach.Spa', this.permissions);
   protected readonly flags = signal<SpaBillCheckDto[]>([]);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly total = signal(0);
   protected readonly rupees = rupees;
 
@@ -76,13 +82,15 @@ export class ArBillSpaPanel {
     });
   }
 
-  private async load(id: string): Promise<void> {
+  protected async load(id: string): Promise<void> {
+    this.loadError.set(null);
     try {
       const flags = await firstValueFrom(this.api.checkVendorBill(id));
       this.flags.set(flags);
       this.total.set(flags.reduce((n, f) => n + f.overchargedInPaise, 0));
-    } catch {
+    } catch (e: unknown) {
       this.flags.set([]);
+      this.loadError.set(errorMessage(e, 'The SPA check could not be loaded.'));
     }
   }
 }

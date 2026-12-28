@@ -1,3 +1,5 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
+import { ArLoadFailed } from '@autoreach/ui';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { ArContactPicker } from '@autoreach/communication';
 import type { PickerOption } from '@autoreach/core/services/pipeline.service';
@@ -57,6 +59,7 @@ const toMinute = (clock: string) => {
 @Component({
   selector: 'ar-voice-call-batches',
   imports: [
+    ArLoadFailed,
     ArContactPicker,
     FormsModule,
     DatePipe,
@@ -363,6 +366,9 @@ const toMinute = (clock: string) => {
               <!-- Recipients Roster Table adhering to modern-web-guidance responsive-table -->
               <div class="recipients-section">
                 <h3 class="recipients-title">Recipients Log ({{ recipients().length }})</h3>
+                @if (loadError(); as e) {
+                  <ar-load-failed [message]="e" (retry)="loadRecipients(selected()!.id)" />
+                }
                 <ejs-grid
                   arGrid="voice-call-recipients"
                   [dataSource]="recipients()"
@@ -948,6 +954,7 @@ export class ArVoiceCallBatches implements OnInit {
   protected readonly batches = signal<VoiceCallBatchDto[]>([]);
   protected readonly selected = signal<VoiceCallBatchDto | null>(null);
   protected readonly recipients = signal<VoiceCallRecipientDto[]>([]);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly channels = signal<ChannelDto[]>([]);
   protected readonly form = signal<BatchForm | null>(null);
   protected readonly loading = signal(true);
@@ -1015,12 +1022,14 @@ export class ArVoiceCallBatches implements OnInit {
     await this.loadRecipients(batch.id);
   }
 
-  private async loadRecipients(batchId: string): Promise<void> {
+  protected async loadRecipients(batchId: string): Promise<void> {
+    this.loadError.set(null);
     try {
       const page = await firstValueFrom(this.api.getRecipients(batchId, { maxResultCount: 200 }));
       this.recipients.set(page.items ?? []);
-    } catch {
+    } catch (e: unknown) {
       this.recipients.set([]);
+      this.loadError.set(errorMessage(e, 'The recipients could not be loaded.'));
     }
   }
 

@@ -1,3 +1,4 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -20,7 +21,7 @@ import {
   SmsTemplateStatus,
   SmsChannelService,
 } from '@autoreach/api/sms/sms-channel.service';
-import { ArButton, ArChip, ArState } from '@autoreach/ui';
+import { ArButton, ArChip, ArState, ArLoadFailed } from '@autoreach/ui';
 import { ChipTone } from '@autoreach/ui/chip';
 import { countDltVariables } from './sms-templates.logic';
 
@@ -43,7 +44,7 @@ const STATUS: Record<SmsTemplateStatus, { tone: ChipTone; label: string }> = {
  */
 @Component({
   selector: 'ar-sms-templates',
-  imports: [ArState, ArTopbar, ArTemplateTabs, ArButton, ArChip],
+  imports: [ArLoadFailed, ArState, ArTopbar, ArTemplateTabs, ArButton, ArChip],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   template: `
@@ -139,6 +140,9 @@ const STATUS: Record<SmsTemplateStatus, { tone: ChipTone; label: string }> = {
         <h2 class="wp__title">Templates</h2>
         <p class="wp__muted">Mark each one approved or rejected once the DLT portal decides.</p>
         <ul class="wp__list">
+          @if (loadError(); as e) {
+            <ar-load-failed [message]="e" (retry)="loadTemplates()" />
+          }
           @for (t of templates(); track t.id) {
             <li class="wp__item">
               <span class="wp__grow">
@@ -203,6 +207,8 @@ export class ArSmsTemplates implements OnInit {
   protected readonly varToken = '{#var#}';
 
   protected readonly templates = signal<SmsTemplateDto[]>([]);
+
+  protected readonly loadError = signal<string | null>(null);
   protected readonly busy = signal<string | null>(null);
   /** The provider templates are sent through: MSG91 templates also need a flow ID. */
   protected readonly savedProvider = signal<SmsProvider>(SmsProvider.Exotel);
@@ -249,11 +255,13 @@ export class ArSmsTemplates implements OnInit {
     await this.loadTemplates();
   }
 
-  private async loadTemplates(): Promise<void> {
+  protected async loadTemplates(): Promise<void> {
+    this.loadError.set(null);
     try {
       this.templates.set(await firstValueFrom(this.api.getTemplates()));
-    } catch {
+    } catch (e: unknown) {
       this.templates.set([]);
+      this.loadError.set(errorMessage(e, 'The SMS templates could not be loaded.'));
     }
   }
 

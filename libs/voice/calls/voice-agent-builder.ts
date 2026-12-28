@@ -1,3 +1,5 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
+import { ArLoadFailed } from '@autoreach/ui';
 import { readError } from '@autoreach/core/util/api-error';
 import { LocalizationPipe } from '@abp/ng.core';
 import {
@@ -34,7 +36,7 @@ export interface VoiceAgentApply {
  */
 @Component({
   selector: 'ar-voice-agent-builder',
-  imports: [FormsModule, LocalizationPipe, ArButton, ArVoicePlaybooks],
+  imports: [ArLoadFailed, FormsModule, LocalizationPipe, ArButton, ArVoicePlaybooks],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <section class="part" aria-labelledby="vab-playbooks">
@@ -91,6 +93,9 @@ export interface VoiceAgentApply {
 
     <section class="part" aria-labelledby="vab-templates">
       <h3 id="vab-templates">{{ 'AutoReach::VoiceAgent.Library' | abpLocalization }}</h3>
+      @if (loadError(); as e) {
+        <ar-load-failed [message]="e" (retry)="loadTemplates()" />
+      }
       @if (templates().length > 0) {
         <div class="row">
           <label class="ar-field"
@@ -268,6 +273,7 @@ export class ArVoiceAgentBuilder implements OnInit {
   protected readonly drafting = signal(false);
   protected readonly busy = signal(false);
   protected readonly templates = signal<VoiceAgentTemplateRecord[]>([]);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly templateId = signal('');
   protected readonly deleting = signal(false);
   protected readonly saveName = signal('');
@@ -285,11 +291,13 @@ export class ArVoiceAgentBuilder implements OnInit {
     await this.loadTemplates();
   }
 
-  private async loadTemplates(): Promise<void> {
+  protected async loadTemplates(): Promise<void> {
+    this.loadError.set(null);
     try {
       this.templates.set(await firstValueFrom(this.api.templates()));
-    } catch {
+    } catch (e: unknown) {
       this.templates.set([]);
+      this.loadError.set(errorMessage(e, 'The templates could not be loaded.'));
     }
   }
 

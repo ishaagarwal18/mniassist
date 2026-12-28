@@ -1,3 +1,4 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { ArPhoneField } from '@autoreach/ui/phone-field';
 import { phoneProblem } from '@autoreach/core/util/phone-countries';
 import { toInternationalDigits } from '@autoreach/core/util/phone-digits';
@@ -22,7 +23,7 @@ import { ConsentSource } from '@autoreach/api/contacts/consent-source.enum';
 import { ContactPhoneNumberService } from '@autoreach/api/contacts/contact-phone-number.service';
 import { ContactPhoneRole } from '@autoreach/api/contacts/contact-phone-role.enum';
 import type { ContactPhoneNumberDto } from '@autoreach/api/contacts/models';
-import { ArButton, ArChip, ArState } from '@autoreach/ui';
+import { ArButton, ArChip, ArState, ArLoadFailed } from '@autoreach/ui';
 
 import { numberState, ROLE_LABEL, ROLES, type NumberState } from './contact-phone-numbers.logic';
 
@@ -33,7 +34,7 @@ import { numberState, ROLE_LABEL, ROLES, type NumberState } from './contact-phon
  */
 @Component({
   selector: 'ar-contact-phone-numbers',
-  imports: [ArState, ArButton, ArChip, ArPhoneField],
+  imports: [ArLoadFailed, ArState, ArButton, ArChip, ArPhoneField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
@@ -51,6 +52,9 @@ import { numberState, ROLE_LABEL, ROLES, type NumberState } from './contact-phon
       </p>
 
       <ul class="wp__list">
+        @if (loadError(); as e) {
+          <ar-load-failed [message]="e" (retry)="load(this.contactId())" />
+        }
         @for (n of numbers(); track n.id; let first = $first) {
           <li class="wp__item">
             <span class="wp__grow">
@@ -205,6 +209,7 @@ export class ArContactPhoneNumbers {
 
   protected readonly roles = ROLES;
   protected readonly numbers = signal<ContactPhoneNumberDto[]>([]);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly number = signal('');
   /** What is wrong with the number for its country (its length), or null. */
   protected readonly numberProblem = computed(() =>
@@ -245,12 +250,14 @@ export class ArContactPhoneNumbers {
         : 'Opted out';
   }
 
-  private async load(id: string): Promise<void> {
+  protected async load(id: string): Promise<void> {
+    this.loadError.set(null);
     try {
       const list = await firstValueFrom(this.api.getList(id, { skipHandleError: true }));
       this.numbers.set(list.items ?? []);
-    } catch {
+    } catch (e: unknown) {
       this.numbers.set([]);
+      this.loadError.set(errorMessage(e, 'The phone numbers could not be loaded.'));
     }
   }
 

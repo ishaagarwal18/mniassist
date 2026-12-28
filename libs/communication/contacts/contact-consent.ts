@@ -1,3 +1,4 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
 import { PermissionService } from '@abp/ng.core';
 import {
@@ -19,7 +20,7 @@ import { ConsentScope } from '@autoreach/api/contacts/consent-scope.enum';
 import { ConsentSource } from '@autoreach/api/contacts/consent-source.enum';
 import { ContactService } from '@autoreach/api/contacts/contact.service';
 import type { ConsentRecordDto } from '@autoreach/api/contacts/models';
-import { ArButton, ArChip, ArState } from '@autoreach/ui';
+import { ArButton, ArChip, ArState, ArLoadFailed } from '@autoreach/ui';
 
 const SOURCE_LABEL: Record<ConsentSource, string> = {
   [ConsentSource.Website]: 'Website form',
@@ -58,7 +59,7 @@ export function sourceLabel(s: ConsentSource | undefined): string {
  */
 @Component({
   selector: 'ar-contact-consent',
-  imports: [ArState, ArButton, ArChip, DatePipe],
+  imports: [ArLoadFailed, ArState, ArButton, ArChip, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
@@ -132,6 +133,9 @@ export function sourceLabel(s: ConsentSource | undefined): string {
     <section class="wp__card u-mt-3h">
       <h2 class="wp__title">Consent history</h2>
       <ul class="wp__list">
+        @if (loadError(); as e) {
+          <ar-load-failed [message]="e" (retry)="load(this.contactId())" />
+        }
         @for (r of history(); track r.id) {
           <li class="wp__item">
             <span class="wp__grow">
@@ -178,6 +182,8 @@ export class ArContactConsent {
   protected readonly manualSources = MANUAL_SOURCES;
 
   protected readonly history = signal<ConsentRecordDto[]>([]);
+
+  protected readonly loadError = signal<string | null>(null);
   protected readonly scope = signal<ConsentScope>(ConsentScope.MarketingAndUtility);
   protected readonly source = signal<ConsentSource>(ConsentSource.Manual);
   protected readonly evidence = signal('');
@@ -194,7 +200,8 @@ export class ArContactConsent {
     return sourceLabel(s);
   }
 
-  private async load(id: string): Promise<void> {
+  protected async load(id: string): Promise<void> {
+    this.loadError.set(null);
     try {
       const list = await firstValueFrom(this.api.getConsentHistory(id, { skipHandleError: true }));
       this.history.set(
@@ -202,8 +209,9 @@ export class ArContactConsent {
           (b.recordedAtUtc ?? '').localeCompare(a.recordedAtUtc ?? ''),
         ),
       );
-    } catch {
+    } catch (e: unknown) {
       this.history.set([]);
+      this.loadError.set(errorMessage(e, 'The consent history could not be loaded.'));
     }
   }
 

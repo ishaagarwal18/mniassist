@@ -170,6 +170,12 @@ await ctx.route(origin + '/**', (route) => {
       body: JSON.stringify(body),
     });
   if (url.pathname.endsWith('/.well-known/openid-configuration')) return json(discovery);
+  if (
+    process.env.STUB_ERRORS &&
+    req.method() === 'GET' &&
+    process.env.STUB_ERRORS.split(',').some((e) => url.pathname.includes(e))
+  )
+    return json({ error: { message: 'The server could not be reached.' } }, 500);
   if (process.env.STUB_FILE) {
     const o = JSON.parse(readFileSync(process.env.STUB_FILE, 'utf8'));
     if (req.method() === 'GET' && o[url.pathname]) return json(o[url.pathname]);

@@ -1,3 +1,4 @@
+import { errorMessage } from '@autoreach/core/util/error-message';
 import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { readApiError } from '@autoreach/core/util/api-error';
@@ -7,7 +8,7 @@ import {
   StockLocationDto,
 } from '@autoreach/api/inventory/inventory.service';
 import { LabelDto, PartDetailsService } from '@autoreach/api/inventory/catalogue.service';
-import { ArButton } from '@autoreach/ui';
+import { ArButton, ArLoadFailed } from '@autoreach/ui';
 import { ArLabelPrint, PrintLabel } from './label-print';
 
 /**
@@ -16,11 +17,14 @@ import { ArLabelPrint, PrintLabel } from './label-print';
  */
 @Component({
   selector: 'ar-stock-bins',
-  imports: [ArButton, ArLabelPrint],
+  imports: [ArLoadFailed, ArButton, ArLabelPrint],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="bins">
       <span class="ar-field__label">Bins</span>
+      @if (loadError(); as e) {
+        <ar-load-failed [message]="e" (retry)="load()" />
+      }
       @for (b of bins(); track b.id) {
         <div class="bin-row" [class.bin-row--off]="!b.isActive">
           <span class="ar-mono">{{ b.code }}</span>
@@ -151,6 +155,8 @@ export class ArStockBins {
   readonly locations = input<StockLocationDto[]>([]);
 
   protected readonly bins = signal<StockBinDto[]>([]);
+
+  protected readonly loadError = signal<string | null>(null);
   protected readonly location = signal('');
   protected readonly code = signal('');
   protected readonly zone = signal('');
@@ -164,11 +170,13 @@ export class ArStockBins {
     void this.load();
   }
 
-  private async load(): Promise<void> {
+  protected async load(): Promise<void> {
+    this.loadError.set(null);
     try {
       this.bins.set(await firstValueFrom(this.api.getBins()));
-    } catch {
+    } catch (e: unknown) {
       this.bins.set([]);
+      this.loadError.set(errorMessage(e, 'The bins could not be loaded.'));
     }
   }
 
