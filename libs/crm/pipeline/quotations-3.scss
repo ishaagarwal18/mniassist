@@ -5,7 +5,7 @@
   position: fixed;
   z-index: 1200;
   width: min(330px, calc(100vw - 24px));
-  background: #ffffff;
+  background: var(--ar-white);
   border: 1px solid var(--ar-line-300);
   border-radius: 10px;
   padding: 12px 14px;
@@ -30,7 +30,7 @@
 
   &__ref {
     font: 700 var(--ar-fs-xs) var(--ar-font-mono, ui-monospace, monospace);
-    color: #1d4ed8;
+    color: var(--ar-blue-700);
   }
 
   &__badges {
@@ -44,42 +44,42 @@
     border-radius: 10px;
     font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
     background: var(--ar-bg-100);
-    color: #334155;
+    color: var(--ar-ink-700);
 
     &[data-band='hot'] {
-      background: #fef2f2;
-      color: #b91c1c;
+      background: var(--ar-red-100);
+      color: var(--ar-red-600);
     }
 
     &[data-band='warm'] {
-      background: #fffbeb;
-      color: #b45309;
+      background: var(--ar-amber-100);
+      color: var(--ar-amber-600);
     }
 
     &[data-band='cold'] {
-      background: #eff6ff;
-      color: #1d4ed8;
+      background: var(--ar-blue-100);
+      color: var(--ar-blue-700);
     }
   }
 
   &__stage {
     padding: 1px 7px;
     border-radius: 10px;
-    background: #eff6ff;
-    color: #1d4ed8;
+    background: var(--ar-blue-100);
+    color: var(--ar-blue-700);
     font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   }
 
   &__title {
     font: 600 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
-    color: #0f172a;
+    color: var(--ar-ink-900);
     line-height: 1.35;
   }
 
   &__req {
     margin: 0;
     font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-    color: #475569;
+    color: var(--ar-ink-500);
     line-height: 1.4;
     display: -webkit-box;
     -webkit-line-clamp: 2;
@@ -104,18 +104,18 @@
 
   &__k {
     font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-    color: #64748b;
+    color: var(--ar-ink-400);
   }
 
   &__v {
     font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-    color: #0f172a;
+    color: var(--ar-ink-900);
     overflow-wrap: anywhere;
   }
 
   &__sub {
     font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-    color: #64748b;
+    color: var(--ar-ink-400);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -129,12 +129,12 @@
     justify-content: space-between;
     gap: 8px;
     font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-    color: #64748b;
+    color: var(--ar-ink-400);
   }
 
   &__loading {
     font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-    color: #64748b;
+    color: var(--ar-ink-400);
     padding: 4px 0;
   }
 }

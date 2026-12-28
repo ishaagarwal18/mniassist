@@ -1,13 +1,13 @@
 ::ng-deep .sod-table-wrap {
   .e-gridcontent {
-    background: #ffffff !important;
+    background: var(--ar-white) !important;
 
     .e-row {
       height: 48px !important;
       transition: background 0.12s ease;
 
       &:nth-child(even) {
-        background: #fbfcfd;
+        background: var(--ar-bg-50);
       }
 
       &:hover {
@@ -18,7 +18,7 @@
         padding: 8px 14px !important;
         border-bottom: 1px solid var(--ar-line-200) !important;
         font-size: var(--ar-fs-sm) !important;
-        color: #0f172a !important;
+        color: var(--ar-ink-900) !important;
         vertical-align: middle !important;
       }
     }

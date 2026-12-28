@@ -9,13 +9,13 @@
   margin: 2px 0 0;
   font-size: var(--ar-fs-xl);
   font-weight: 700;
-  color: #0f172a;
+  color: var(--ar-ink-900);
 }
 
 .sod-items-sub {
   margin: 4px 0 0;
   font-size: var(--ar-fs-sm);
-  color: #64748b;
+  color: var(--ar-ink-400);
 }
 
 .sod-table-wrap {
@@ -24,7 +24,7 @@
 
 .sod-line-num {
   font-size: var(--ar-fs-xs);
-  color: #64748b;
+  color: var(--ar-ink-400);
 }
 
 .sod-item-info {
@@ -36,18 +36,18 @@
 .sod-part-num {
   font-size: var(--ar-fs-sm);
   font-weight: 700;
-  color: #0f172a;
+  color: var(--ar-ink-900);
 }
 
 .sod-part-desc {
   font-size: var(--ar-fs-xs);
-  color: #64748b;
+  color: var(--ar-ink-400);
   line-height: 1.35;
 }
 
 .sod-hsn-badge {
   font-size: var(--ar-fs-xs);
-  color: #475569;
+  color: var(--ar-ink-500);
 }
 
 .sod-qty-val,
@@ -58,15 +58,15 @@
 
 .sod-line-total {
   font-weight: 700;
-  color: #0f172a;
+  color: var(--ar-ink-900);
 }
 
 .sod-progress-ratio {
   font-size: var(--ar-fs-sm);
-  color: #475569;
+  color: var(--ar-ink-500);
 
   &--done {
-    color: #059669;
+    color: var(--ar-green-600);
     font-weight: 600;
   }
 }
@@ -90,7 +90,7 @@
   flex-direction: column;
   gap: 12px;
   padding: 16px 20px;
-  background: #ffffff;
+  background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 10px;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
@@ -102,7 +102,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: #64748b;
+  color: var(--ar-ink-400);
 }
 
 .sod-summary-rows {
@@ -116,10 +116,10 @@
   align-items: center;
   justify-content: space-between;
   font-size: var(--ar-fs-md);
-  color: #334155;
+  color: var(--ar-ink-700);
 
   &--discount {
-    color: #059669;
+    color: var(--ar-green-600);
     font-weight: 600;
   }
 
@@ -140,18 +140,18 @@
 .sod-grand-label {
   font-size: var(--ar-fs-md);
   font-weight: 700;
-  color: #1e40af;
+  color: var(--ar-blue-700);
 }
 
 .sod-grand-sub {
   font-size: var(--ar-fs-xs);
-  color: #3b82f6;
+  color: var(--ar-blue-600);
 }
 
 .sod-grand-amount {
   font-size: var(--ar-fs-xl);
   font-weight: 800;
-  color: #1d4ed8;
+  color: var(--ar-blue-700);
   letter-spacing: -0.01em;
 }
 

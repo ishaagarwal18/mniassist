@@ -24,60 +24,60 @@
   &--draft {
     background: var(--ar-bg-100);
     border: 1px solid var(--ar-line-200);
-    color: #475569;
+    color: var(--ar-ink-500);
 
     .so-status-badge__dot {
-      background: #94a3b8;
+      background: var(--ar-ink-300);
     }
   }
 
   &--confirmed {
     background: var(--ar-blue-100);
     border: 1px solid var(--ar-blue-200);
-    color: #1d4ed8;
+    color: var(--ar-blue-700);
 
     .so-status-badge__dot {
-      background: #3b82f6;
+      background: var(--ar-blue-500);
     }
   }
 
   &--partial {
-    background: #fffbeb;
-    border: 1px solid #fde68a;
-    color: #b45309;
+    background: var(--ar-amber-100);
+    border: 1px solid var(--ar-amber-200);
+    color: var(--ar-amber-600);
 
     .so-status-badge__dot {
-      background: #f59e0b;
+      background: var(--ar-amber-500);
     }
   }
 
   &--dispatched {
-    background: #f5f3ff;
-    border: 1px solid #ddd6fe;
-    color: #6d28d9;
+    background: color-mix(in srgb, var(--ar-chart-service) 12%, var(--ar-white));
+    border: 1px solid color-mix(in srgb, var(--ar-chart-service) 30%, var(--ar-white));
+    color: color-mix(in srgb, var(--ar-chart-service) 70%, var(--ar-ink-900));
 
     .so-status-badge__dot {
-      background: #8b5cf6;
+      background: var(--ar-chart-service);
     }
   }
 
   &--completed {
-    background: #ecfdf5;
-    border: 1px solid #a7f3d0;
-    color: #047857;
+    background: var(--ar-green-100);
+    border: 1px solid var(--ar-green-200);
+    color: var(--ar-green-600);
 
     .so-status-badge__dot {
-      background: #10b981;
+      background: var(--ar-green-500);
     }
   }
 
   &--cancelled {
-    background: #fef2f2;
-    border: 1px solid #fecaca;
-    color: #b91c1c;
+    background: var(--ar-red-100);
+    border: 1px solid var(--ar-red-200);
+    color: var(--ar-red-600);
 
     .so-status-badge__dot {
-      background: #ef4444;
+      background: var(--ar-red-500);
     }
   }
 }
@@ -96,19 +96,19 @@
 
 .row-btn-view {
   padding: 3px 9px;
-  background: #ffffff;
-  border: 1px solid var(--ar-line-300, #cbd5e1);
+  background: var(--ar-white);
+  border: 1px solid var(--ar-line-300);
   border-radius: 6px;
   font-size: var(--ar-fs-xs);
   font-weight: 600;
-  color: var(--ar-ink-700, #334155);
+  color: var(--ar-ink-700);
   cursor: pointer;
   transition: all 0.15s ease;
 
   &:hover {
-    background: var(--ar-bg-100, #f1f5f9);
-    border-color: #94a3b8;
-    color: #0f172a;
+    background: var(--ar-bg-100);
+    border-color: var(--ar-line-300);
+    color: var(--ar-ink-900);
   }
 }
 
@@ -122,22 +122,22 @@
   width: 26px;
   height: 26px;
   padding: 0;
-  background: #ffffff;
-  border: 1px solid var(--ar-line-300, #cbd5e1);
+  background: var(--ar-white);
+  border: 1px solid var(--ar-line-300);
   border-radius: 6px;
-  color: var(--ar-ink-500, #64748b);
+  color: var(--ar-ink-500, var(--ar-ink-400));
   cursor: pointer;
   transition: all 0.15s ease;
 
   &:hover {
-    background: var(--ar-bg-100, #f1f5f9);
-    color: #0f172a;
+    background: var(--ar-bg-100);
+    color: var(--ar-ink-900);
   }
 
   &--active {
     background: var(--ar-blue-100) !important;
     border-color: var(--ar-blue-200) !important;
-    color: #2563eb !important;
+    color: var(--ar-blue-600) !important;
   }
 }
 
@@ -148,8 +148,8 @@
   z-index: 1000;
   min-width: 190px;
   padding: 5px;
-  background: #ffffff;
-  border: 1px solid var(--ar-line-200, #e2e8f0);
+  background: var(--ar-white);
+  border: 1px solid var(--ar-line-200);
   border-radius: 10px;
   box-shadow:
     0 10px 25px -5px rgba(15, 23, 42, 0.12),
@@ -179,32 +179,32 @@
   border-radius: 6px;
   font-size: var(--ar-fs-sm);
   font-weight: 500;
-  color: var(--ar-ink-700, #334155);
+  color: var(--ar-ink-700);
   text-align: left;
   cursor: pointer;
   transition: all 0.12s ease;
 
   &:hover {
-    background: var(--ar-bg-100, #f1f5f9);
-    color: var(--ar-ink-900, #0f172a);
+    background: var(--ar-bg-100);
+    color: var(--ar-ink-900);
   }
 
   &--primary {
-    color: #2563eb;
+    color: var(--ar-blue-600);
     font-weight: 600;
 
     &:hover {
       background: var(--ar-blue-100);
-      color: #1d4ed8;
+      color: var(--ar-blue-700);
     }
   }
 
   &--danger {
-    color: #dc2626;
+    color: var(--ar-red-600);
 
     &:hover {
-      background: #fef2f2;
-      color: #b91c1c;
+      background: var(--ar-red-100);
+      color: var(--ar-red-600);
     }
   }
 }
@@ -212,7 +212,7 @@
 .order-action-sep {
   margin: 4px 0;
   border: none;
-  border-top: 1px solid var(--ar-line-200, #e2e8f0);
+  border-top: 1px solid var(--ar-line-200);
 }
 
 // ---------------------------------------------------------------------------
