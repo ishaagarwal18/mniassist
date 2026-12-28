@@ -1,5 +1,5 @@
 /** Particles that gather into a word, scatter from the pointer and return. */
-const SHAPE_TEXT = 'MNI'; // change this to form a different word
+const SHAPE_TEXT = 'MNI Assist'; // change this to form a different word
 const GATHER_PULL = 0.0015; // lower = slower opening gather
 
 export function startParticles(canvas: HTMLCanvasElement): () => void {
@@ -31,15 +31,20 @@ export function startParticles(canvas: HTMLCanvasElement): () => void {
     off.width = width;
     off.height = height;
     const pen = off.getContext('2d', { willReadFrequently: true })!;
-    const wide = width > 900;
-    const size = Math.min(width * 0.26, height * 0.75);
+    // Fit the words to the screen: one line when there is room, two on phones.
+    const lines = width < 600 ? SHAPE_TEXT.split(' ') : [SHAPE_TEXT];
+    pen.font = '900 100px system-ui, sans-serif';
+    const longest = Math.max(...lines.map((line) => pen.measureText(line).width));
+    const size = Math.min(((width * 0.9) / longest) * 100, (height * 0.8) / lines.length);
     pen.font = `900 ${size}px system-ui, sans-serif`;
     pen.textAlign = 'center';
     pen.textBaseline = 'middle';
-    pen.fillText(SHAPE_TEXT, width / 2, height / 2);
+    lines.forEach((line, n) =>
+      pen.fillText(line, width / 2, height / 2 + (n - (lines.length - 1) / 2) * size),
+    );
     const data = pen.getImageData(0, 0, width, height).data;
 
-    const gap = wide ? 6 : 5;
+    const gap = width > 900 ? 5 : 4;
     const old = dots;
     dots = [];
     for (let y = 0; y < height; y += gap) {

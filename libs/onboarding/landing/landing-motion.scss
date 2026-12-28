@@ -1,3 +1,5 @@
+@use 'breakpoints' as bp;
+
 /* Motion and colour layer. Loaded last so it overrides the earlier files. */
 :host { --lm-blue:#2563eb; --lm-cyan:#06b6d4; --lm-mint:#34d399; --lm-bg:#07111f; --lm-card:#0f1f33; }
 
@@ -126,3 +128,14 @@
 .cta { background:#f0fdfa; }
 .sf { background:#07111f; }
 #how .eyebrow--dark { color:#67e8f9; background:rgba(6,182,212,.12); border-color:rgba(6,182,212,.35); }
+
+/* Small screens: stack and wrap so nothing sits on top of anything else. */
+h1, h2, h3, p, blockquote { overflow-wrap:break-word; }
+@include bp.small {
+  .voice-orbit { display:flex; flex-direction:column; align-items:center; gap:10px; height:auto; aspect-ratio:auto; }
+  .voice-orbit__ring, .voice-orbit__particle { display:none; }
+  .voice-orbit__core { position:static; translate:none; transform:none; width:150px; height:150px; margin:0 0 8px; }
+  .voice-orbit__tag { position:static; width:min(100%,260px); animation:none; }
+  .hero__cta { flex-direction:column; align-items:stretch; }
+  .hero__cta .btn { white-space:normal; }
+}

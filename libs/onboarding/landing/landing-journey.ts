@@ -6,7 +6,7 @@ type Step = { title: string; text: string; example: string };
 @Component({
   selector: 'ar-landing-journey',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '(keydown.escape)': 'close()' },
+  host: { '(keydown.escape)': 'close()', '(document:click)': 'outside($event)' },
   template: `
     <div class="stack" [class.open]="open()">
       <div class="tiles">
@@ -48,7 +48,7 @@ type Step = { title: string; text: string; example: string };
     button { font:inherit; color:inherit; cursor:pointer; }
     .stack { display:grid; }
     .tiles, .detail { grid-area:1/1; min-width:0; }
-    .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; }
+    .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:16px; }
     .tile { display:grid; gap:8px; align-content:center; padding:28px 22px; text-align:left; border-radius:18px;
       border:1px solid #4f46a5; background:#27245c; transition:opacity .4s, translate .3s, border-color .3s;
       transition-delay:calc(var(--n) * 40ms), 0s, 0s; }
@@ -57,7 +57,7 @@ type Step = { title: string; text: string; example: string };
     .tile small { color:#c7d2fe; }
     .open .tiles { visibility:hidden; transition:visibility 0s .5s; }
     .open .tile { opacity:0; }
-    .detail { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); visibility:hidden;
+    .detail { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); visibility:hidden;
       overflow:hidden; border-radius:22px; background:#27245c; border:1px solid #4f46a5; }
     .open .detail { visibility:visible; }
     .visual { display:grid; place-items:center; padding:20px; background:#eef2ff; }
@@ -90,12 +90,18 @@ export class ArLandingJourney {
     );
   }
 
-  protected close(): void {
+  /** A click anywhere outside the open stage brings all stages back. */
+  protected outside(event: Event): void {
+    const stack = this.host.querySelector('.stack');
+    if (stack && !stack.contains(event.target as Node)) this.close(false);
+  }
+
+  protected close(refocus = true): void {
     if (!this.open()) return;
     const n = this.i();
     const done = () => {
       this.open.set(false);
-      setTimeout(() => this.tile(n).focus({ preventScroll: true }), 80);
+      if (refocus) setTimeout(() => this.tile(n).focus({ preventScroll: true }), 80);
     };
     const animation = this.morph(n, true);
     if (animation) animation.onfinish = done;
