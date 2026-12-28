@@ -93,7 +93,7 @@ export { AR_DIALOG_INLINE } from './dialog-inline';
     .dlg__body {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .dlg__foot {
       display: flex;

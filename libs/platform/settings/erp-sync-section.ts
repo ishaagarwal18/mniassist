@@ -429,12 +429,12 @@ import { IntegrationState } from '@autoreach/api/integrations/integration-state.
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .erp__fails li {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       padding: var(--ar-space-2) 10px;
       border-radius: var(--ar-radius-chip);
       background: var(--ar-warn-50, #fff7e6);

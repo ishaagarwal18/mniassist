@@ -1065,14 +1065,14 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       margin-bottom: var(--ar-space-3);
     }
     .wm__facts {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
@@ -1085,7 +1085,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       margin-top: var(--ar-space-3);
     }
     .wm__grid {
@@ -1095,7 +1095,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       margin-top: var(--ar-space-3);
     }
     .wm__h {
-      margin: 18px 0 0;
+      margin: var(--ar-space-4h) 0 0;
       font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
@@ -1134,8 +1134,8 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     }
     .wm__pw {
       display: grid;
-      gap: 10px;
-      padding: 6px 0;
+      gap: var(--ar-space-2h);
+      padding: var(--ar-space-1h) 0;
       max-width: 420px;
     }
     .wm__check {
@@ -1208,7 +1208,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       display: grid;
       gap: var(--ar-space-4);
       margin-top: var(--ar-space-2);
-      padding: 18px;
+      padding: var(--ar-space-4h);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
       background: var(--ar-surface-100);
@@ -1309,8 +1309,8 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     }
     .wm__db-connection {
       display: grid;
-      gap: 6px;
-      margin-top: 2px;
+      gap: var(--ar-space-1h);
+      margin-top: var(--ar-space-0h);
       padding: var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
@@ -1340,7 +1340,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     }
     @media (max-width: 680px) {
       .wm__db {
-        padding: 14px;
+        padding: var(--ar-space-3h);
       }
       .wm__db-steps {
         grid-template-columns: repeat(2, minmax(0, 1fr));

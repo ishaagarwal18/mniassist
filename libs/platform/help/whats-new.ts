@@ -732,21 +732,21 @@ export const RELEASES: Release[] = [
     }
     ul {
       margin: 0;
-      padding-left: 18px;
+      padding-left: var(--ar-space-4h);
       display: grid;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     li {
       line-height: 1.5;
     }
     li a {
-      margin-left: 6px;
+      margin-left: var(--ar-space-1h);
       font-size: var(--ar-fs-sm);
       white-space: nowrap;
     }
     @include bp.phone {
       .wn {
-        gap: 14px;
+        gap: var(--ar-space-3h);
         padding: var(--ar-space-3) var(--ar-space-3) var(--ar-space-6);
       }
       .wn__release {

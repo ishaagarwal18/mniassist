@@ -38,15 +38,15 @@ import { APP_LANGUAGES, AppLanguage, LanguageService } from '@autoreach/core/i18
     }
     .ls {
       display: inline-flex;
-      gap: 2px;
-      padding: 2px;
+      gap: var(--ar-space-0h);
+      padding: var(--ar-space-0h);
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-control);
       background: var(--ar-bg-100);
     }
     .ls__opt {
       height: 26px;
-      padding: 0 10px;
+      padding: 0 var(--ar-space-2h);
       border: 0;
       border-radius: 5px;
       background: transparent;
@@ -60,7 +60,7 @@ import { APP_LANGUAGES, AppLanguage, LanguageService } from '@autoreach/core/i18
     }
     :host(.ls--compact) .ls__opt {
       min-width: 28px;
-      padding: 0 6px;
+      padding: 0 var(--ar-space-1h);
     }
     .ls__opt:hover {
       color: var(--ar-ink-900);

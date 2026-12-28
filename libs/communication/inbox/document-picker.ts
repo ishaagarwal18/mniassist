@@ -136,13 +136,13 @@ interface Row {
     .dp__list {
       list-style: none;
       margin: 0;
-      padding: 6px;
+      padding: var(--ar-space-1h);
       overflow-y: auto;
     }
     .dp__row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       width: 100%;
       text-align: left;
       padding: var(--ar-space-2) 10px;

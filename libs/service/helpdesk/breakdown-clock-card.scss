@@ -12,12 +12,12 @@
   color: var(--ar-ink-400);
 }
 .bc__steps {
-  margin: 10px 0 0;
+  margin: var(--ar-space-2h) 0 0;
   padding: 0;
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .bc__step {

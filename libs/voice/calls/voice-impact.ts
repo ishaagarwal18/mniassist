@@ -442,7 +442,7 @@ export function shareOf(part: number, whole: number): number {
       padding: 18px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .vi > ar-card {
       display: block;
@@ -457,8 +457,8 @@ export function shareOf(part: number, whole: number): number {
     .vi__alert {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
+      gap: var(--ar-space-2h);
+      padding: var(--ar-space-2h) var(--ar-space-3h);
       background: var(--ar-red-100);
       border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-control);
@@ -499,7 +499,7 @@ export function shareOf(part: number, whole: number): number {
     .vi__cols {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .vi__cols ar-card {
       display: block;
@@ -524,8 +524,8 @@ export function shareOf(part: number, whole: number): number {
       font-variant-numeric: tabular-nums;
     }
     .vi__sum-row--total {
-      margin-top: 2px;
-      padding-top: 10px;
+      margin-top: var(--ar-space-0h);
+      padding-top: var(--ar-space-2h);
       border-top: 1px solid var(--ar-line-200);
       align-items: baseline;
     }
@@ -553,7 +553,7 @@ export function shareOf(part: number, whole: number): number {
     .vi__assume-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .vi__assume-row .ar-field {
       display: flex;
@@ -562,7 +562,7 @@ export function shareOf(part: number, whole: number): number {
       min-width: 0;
     }
     .vi__hint {
-      margin: 10px 0 0;
+      margin: var(--ar-space-2h) 0 0;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       line-height: 1.45;
@@ -577,12 +577,12 @@ export function shareOf(part: number, whole: number): number {
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .vi__bar {
       display: grid;
       grid-template-columns: 140px minmax(0, 1fr) 48px 40px;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
@@ -631,7 +631,7 @@ export function shareOf(part: number, whole: number): number {
 
     .vi__stack {
       display: flex;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       height: 14px;
       border-radius: var(--ar-radius-pill);
       overflow: hidden;
@@ -642,7 +642,7 @@ export function shareOf(part: number, whole: number): number {
     }
     .vi__legend {
       list-style: none;
-      margin: 14px 0 0;
+      margin: var(--ar-space-3h) 0 0;
       padding: 0;
       display: flex;
       flex-direction: column;
@@ -653,7 +653,7 @@ export function shareOf(part: number, whole: number): number {
     .vi__legend li {
       display: grid;
       grid-template-columns: 10px minmax(0, 1fr) auto 40px;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: center;
     }
     .vi__legend strong {
@@ -677,13 +677,13 @@ export function shareOf(part: number, whole: number): number {
       padding: 0;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .vi__action {
       display: grid;
       grid-template-columns: 32px minmax(0, 1fr);
       grid-template-rows: auto auto;
-      column-gap: 10px;
+      column-gap: var(--ar-space-2h);
       align-items: center;
       padding: 10px var(--ar-space-3);
       border: 1px solid var(--ar-line-100);
@@ -734,13 +734,13 @@ export function shareOf(part: number, whole: number): number {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       padding: var(--ar-space-8) var(--ar-space-4);
       text-align: center;
       color: var(--ar-ink-400);
     }
     .vi__empty h2 {
-      margin: 6px 0 0;
+      margin: var(--ar-space-1h) 0 0;
       font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }

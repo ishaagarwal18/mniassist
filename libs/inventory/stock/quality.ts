@@ -235,7 +235,7 @@ type Dialog = 'raise' | 'action' | 'close' | 'calibration' | null;
     .q {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       padding: var(--ar-space-4) var(--ar-space-6);
     }
     h2 {
@@ -246,15 +246,15 @@ type Dialog = 'raise' | 'action' | 'close' | 'calibration' | null;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 14px;
+      padding: var(--ar-space-3h);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .card header,
     .row {
       display: flex;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: center;
       flex-wrap: wrap;
       margin: 0;

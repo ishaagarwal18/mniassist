@@ -331,7 +331,7 @@ const PREVIEW_DELAY_MS = 600;
     .et__list {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .et__item {
       display: flex;
@@ -388,7 +388,7 @@ const PREVIEW_DELAY_MS = 600;
     .et__var-list {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .et__var {
       padding: 3px var(--ar-space-2);
@@ -408,13 +408,13 @@ const PREVIEW_DELAY_MS = 600;
       margin-top: var(--ar-space-4);
     }
     .et__subject {
-      margin: 0 0 10px;
+      margin: 0 0 var(--ar-space-2h);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .et__subject span {
       color: var(--ar-ink-500);
       font-weight: 400;
-      margin-right: 6px;
+      margin-right: var(--ar-space-1h);
     }
     .et__frame {
       width: 100%;

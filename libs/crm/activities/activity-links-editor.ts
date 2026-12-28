@@ -98,13 +98,13 @@ import {
     .al {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-bottom: 10px;
+      gap: var(--ar-space-1h);
+      margin-bottom: var(--ar-space-2h);
     }
     .al__chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       margin: 0;
       padding: 0;
       list-style: none;
@@ -112,7 +112,7 @@ import {
     .al__chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       max-width: 100%;
       padding: 3px var(--ar-space-1) 3px var(--ar-space-2);
       border: 1px solid var(--ar-line-200);

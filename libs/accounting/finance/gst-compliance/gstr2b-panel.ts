@@ -316,7 +316,7 @@ export function lineTax(l: Gstr2bLineDto): number {
     .g2b {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .g2b ar-card {
       display: block;
@@ -326,7 +326,7 @@ export function lineTax(l: Gstr2bLineDto): number {
       justify-content: space-between;
       gap: var(--ar-space-3);
       flex-wrap: wrap;
-      margin-bottom: 10px;
+      margin-bottom: var(--ar-space-2h);
     }
     .g2b__line {
       margin: 0 0 var(--ar-space-1);
@@ -367,7 +367,7 @@ export function lineTax(l: Gstr2bLineDto): number {
     .g2b__filter {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       padding: var(--ar-space-1) 10px;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-pill);
@@ -382,7 +382,7 @@ export function lineTax(l: Gstr2bLineDto): number {
     }
     .g2b__table-wrap {
       overflow-x: auto;
-      margin-bottom: 10px;
+      margin-bottom: var(--ar-space-2h);
     }
     .g2b__table {
       width: 100%;
@@ -415,7 +415,7 @@ export function lineTax(l: Gstr2bLineDto): number {
       color: var(--ar-bad-600) !important;
     }
     .g2b__error {
-      margin: 10px 0 0;
+      margin: var(--ar-space-2h) 0 0;
       padding: var(--ar-space-2) var(--ar-space-3);
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);

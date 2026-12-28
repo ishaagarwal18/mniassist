@@ -175,7 +175,7 @@ const SEARCH_DEBOUNCE_MS = 300;
       flex-basis: 100%;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       max-height: min(60vh, 520px);
       overflow: auto;
       padding-top: var(--ar-space-2);
@@ -189,7 +189,7 @@ const SEARCH_DEBOUNCE_MS = 300;
     }
     .ca__who {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-items: baseline;
       flex-wrap: wrap;
     }
@@ -212,7 +212,7 @@ const SEARCH_DEBOUNCE_MS = 300;
     }
     .ca__hit {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-items: baseline;
       flex-wrap: wrap;
     }

@@ -1637,7 +1637,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
     .st__pair {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: end;
     }
     .st__radio {
@@ -1789,7 +1789,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
     }
     .radio legend {
@@ -1825,7 +1825,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
     .loc-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       flex-wrap: wrap;
     }
     .loc-row .loc {

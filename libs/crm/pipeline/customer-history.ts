@@ -12,6 +12,7 @@ import { firstValueFrom } from 'rxjs';
 import { EnquiryService } from '@autoreach/api/pipeline';
 import type { EnquiryDto } from '@autoreach/api/pipeline/models';
 import { EnquiryDetail, PipelineStore } from '@autoreach/core/services/pipeline.service';
+import { ArState } from '@autoreach/ui';
 import { ArSlot } from '@autoreach/ui/slot';
 import { CRM_SLOT } from '../crm.slot';
 
@@ -21,7 +22,7 @@ import { CRM_SLOT } from '../crm.slot';
  */
 @Component({
   selector: 'ar-customer-history',
-  imports: [ArSlot],
+  imports: [ArSlot, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h3 class="ch__title">
@@ -31,11 +32,13 @@ import { CRM_SLOT } from '../crm.slot';
       }
     </h3>
 
-    @if (loading()) {
-      <p class="ch__muted">Loading…</p>
-    } @else if (failed()) {
-      <p class="ch__muted">The customer's other enquiries could not be loaded.</p>
-    } @else {
+    <ar-state
+      [loading]="loading()"
+      [error]="failed()"
+      errorTitle="The customer's other enquiries could not be loaded."
+      what="earlier enquiries"
+      (retry)="reload()"
+    >
       @for (e of others(); track e.id) {
         <div class="ch__item">
           <button
@@ -88,7 +91,7 @@ import { CRM_SLOT } from '../crm.slot';
       } @empty {
         <p class="ch__muted">No other enquiries from this customer.</p>
       }
-    }
+    </ar-state>
   `,
   styleUrl: './customer-history.scss',
 })
@@ -116,6 +119,10 @@ export class ArCustomerHistory {
       const contactId = this.contactId();
       untracked(() => void this.load(id, contactId));
     });
+  }
+
+  protected reload(): void {
+    void this.load(this.enquiryId(), this.contactId());
   }
 
   private async load(id: string, contactId?: string): Promise<void> {

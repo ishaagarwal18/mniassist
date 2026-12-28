@@ -15,7 +15,7 @@
 .cws__select {
   font: inherit;
   font-size: var(--ar-fs-sm);
-  padding: 2px 6px;
+  padding: var(--ar-space-0h) var(--ar-space-1h);
   border: 1px solid var(--border, #ccc);
   border-radius: var(--ar-radius-chip);
   background: var(--surface, transparent);

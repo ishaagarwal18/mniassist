@@ -102,9 +102,9 @@ const STATUS_TONE: Record<TicketStatus, ChipTone> = {
     .et__row {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       width: 100%;
-      padding: 6px 0;
+      padding: var(--ar-space-1h) 0;
       border: 0;
       background: none;
       font: inherit;
@@ -148,7 +148,7 @@ const STATUS_TONE: Record<TicketStatus, ChipTone> = {
     .et__add {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       margin-top: var(--ar-space-2);
     }
     .et__err {

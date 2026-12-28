@@ -47,7 +47,7 @@
 .dc-shell {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: var(--ar-space-3) var(--ar-space-5) var(--ar-space-6);
   flex: 1;
   min-height: 0;
@@ -123,7 +123,7 @@
 .dc-kpi-grid {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 10px;
+  gap: var(--ar-space-2h);
   flex: 0 0 auto;
 }
 
@@ -132,7 +132,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 10px 14px;
+  padding: var(--ar-space-2h) var(--ar-space-3h);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200, #e2e8f0);
   border-radius: var(--ar-radius-modal);
@@ -212,7 +212,7 @@
   &__body {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--ar-space-0h);
   }
 
   &__value {
@@ -269,7 +269,7 @@
 .dc-controls-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: 10px var(--ar-space-4);
   flex: 0 0 auto;
   background: var(--ar-white);
@@ -355,14 +355,14 @@
 .dc-status-filters {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   flex-wrap: wrap;
 }
 
 .dc-filter-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   padding: 5px 11px;
   background: var(--ar-bg-100, #f1f5f9);
   border: 1px solid var(--ar-line-200, #e2e8f0);
@@ -382,7 +382,7 @@
   }
 
   &__count {
-    padding: 1px 6px;
+    padding: 1px var(--ar-space-1h);
     border-radius: var(--ar-radius-card);
     background: rgba(15, 23, 42, 0.06);
     font-size: var(--ar-fs-xs);
@@ -456,7 +456,7 @@
 .challan-num-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
 
   .challan-num-link {
     font-weight: 700;
@@ -486,7 +486,7 @@
 .cust-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
   min-width: 0;
 
   .cust-title {
@@ -514,7 +514,7 @@
 
   .order-ref-badge {
     display: inline-block;
-    padding: 2px 7px;
+    padding: var(--ar-space-0h) 7px;
     background: var(--ar-bg-100);
     border: 1px solid var(--ar-line-200);
     border-radius: 5px;
@@ -569,7 +569,7 @@
 .date-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
 
   .date-val {
     font-size: var(--ar-fs-sm);
@@ -587,7 +587,7 @@
 .logistics-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
 
   .vehicle-badge {
     font-size: var(--ar-fs-xs);
@@ -627,7 +627,7 @@
 .dc-status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   padding: 3px 9px;
   border-radius: var(--ar-radius-modal);
   font-size: var(--ar-fs-xs);
@@ -706,7 +706,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 .row-btn-view {
@@ -789,7 +789,7 @@
   align-items: center;
   gap: var(--ar-space-2);
   width: 100%;
-  padding: 7px 10px;
+  padding: 7px var(--ar-space-2h);
   background: transparent;
   border: none;
   border-radius: var(--ar-radius-chip);

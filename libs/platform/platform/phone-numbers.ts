@@ -252,7 +252,7 @@ export class PhoneNumberPurchaseService {
       padding: 0;
       margin: var(--ar-space-2) 0 0;
       display: grid;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .list li {
       display: flex;

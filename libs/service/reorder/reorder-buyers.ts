@@ -101,7 +101,7 @@ interface CreditForm {
 
     .bc-card__icon-box--buyers {
       background: var(--ar-info-100);
-      color: #0d9488;
+      color: var(--ar-ai-700);
     }
 
     .bc-card__icon-box--credit {
@@ -277,13 +277,13 @@ interface CreditForm {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      margin-top: 2px;
+      margin-top: var(--ar-space-0h);
     }
 
     .bc-btn-remove-pwd {
       background: transparent;
       border: none;
-      color: #dc2626;
+      color: var(--ar-red-600);
       font-size: 0.72rem;
       font-weight: 600;
       cursor: pointer;
@@ -341,11 +341,11 @@ interface CreditForm {
     }
 
     .bc-kpi-val--warn {
-      color: #d97706;
+      color: var(--ar-amber-600);
     }
 
     .bc-kpi-val--bad {
-      color: #dc2626;
+      color: var(--ar-red-600);
     }
 
     /* 3-Column Responsive Grid */
@@ -429,7 +429,7 @@ interface CreditForm {
     }
 
     .bc-switch input:checked + .bc-switch__slider {
-      background-color: #f59e0b;
+      background-color: var(--ar-amber-500);
     }
 
     .bc-switch input:checked + .bc-switch__slider:before {
@@ -473,7 +473,7 @@ interface CreditForm {
 
     .bc-info-card__icon {
       color: var(--ar-blue-600);
-      margin-top: 2px;
+      margin-top: var(--ar-space-0h);
       flex-shrink: 0;
     }
 
@@ -486,7 +486,7 @@ interface CreditForm {
       background: var(--ar-amber-100);
       border: 1px solid var(--ar-amber-200);
       border-radius: var(--ar-radius-inset);
-      color: #92400e;
+      color: var(--ar-amber-600);
       font-size: 0.8125rem;
     }
 
@@ -498,7 +498,7 @@ interface CreditForm {
       background: var(--ar-red-100);
       border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-inset);
-      color: #dc2626;
+      color: var(--ar-red-600);
       font-size: 0.85rem;
     }
 
@@ -525,7 +525,7 @@ interface CreditForm {
     .bc-saved-pill {
       font-size: 0.8125rem;
       font-weight: 600;
-      color: #059669;
+      color: var(--ar-green-600);
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;

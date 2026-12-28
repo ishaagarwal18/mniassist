@@ -3,7 +3,7 @@
 }
 .sc {
   display: grid;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: var(--ar-space-3) var(--ar-space-4);
   border: 1px solid var(--ar-line-100);
   border-radius: var(--ar-radius-card, 10px);
@@ -12,7 +12,7 @@
 .sc__steps {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 0;
+  gap: var(--ar-space-1h) 0;
   margin: 0;
   padding: 0;
   list-style: none;

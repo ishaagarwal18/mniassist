@@ -111,14 +111,14 @@ type Slot = 'quotation' | 'salesOrder' | 'invoice';
       padding: var(--ar-space-5) 22px;
     }
     .block__t {
-      margin: 0 0 14px;
+      margin: 0 0 var(--ar-space-3h);
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .cards {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .card {
       display: flex;
@@ -129,7 +129,7 @@ type Slot = 'quotation' | 'salesOrder' | 'invoice';
     .card__pick {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       text-align: left;
       padding: var(--ar-space-3);
       background: var(--ar-white);
@@ -192,7 +192,7 @@ type Slot = 'quotation' | 'salesOrder' | 'invoice';
       border: 0;
     }
     .mini[data-look='2'] {
-      gap: 2px;
+      gap: var(--ar-space-0h);
     }
     .mini[data-look='2'] .mini__head {
       height: 6px;

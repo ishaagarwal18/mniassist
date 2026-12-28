@@ -48,7 +48,7 @@ export function rupeeTextToPaise(text: string): number | null {
     :host {
       display: block;
       height: auto;
-      margin-top: 14px;
+      margin-top: var(--ar-space-3h);
     }
   `,
   template: `

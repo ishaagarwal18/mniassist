@@ -432,7 +432,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
 
           .val-profit {
             font-size: 1.4rem;
-            color: #16a34a;
+            color: var(--ar-green-600);
             font-weight: 700;
           }
         }
@@ -595,16 +595,16 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
         font-family: var(--ar-font-mono);
       }
       .text-debit {
-        color: #0284c7;
+        color: var(--ar-info-600);
       }
       .text-credit {
-        color: #16a34a;
+        color: var(--ar-green-600);
       }
       .text-success {
-        color: #16a34a;
+        color: var(--ar-green-600);
       }
       .text-profit {
-        color: #059669;
+        color: var(--ar-green-600);
       }
       .text-right {
         text-align: right;

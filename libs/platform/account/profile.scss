@@ -16,7 +16,7 @@
   max-width: 560px;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: var(--ar-space-4h);
 }
 
 .pf__empty {
@@ -63,7 +63,7 @@
 }
 
 .pf__note {
-  margin: 10px 0 0;
+  margin: var(--ar-space-2h) 0 0;
   font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
   color: var(--ar-ink-500);
 }

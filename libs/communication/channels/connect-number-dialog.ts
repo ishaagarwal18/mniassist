@@ -315,7 +315,7 @@ const PROVIDER_LABELS: readonly string[] = [
       color: var(--ar-ink-900);
     }
     .cn__err {
-      margin: 6px 0 0;
+      margin: var(--ar-space-1h) 0 0;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-warn-600);
     }

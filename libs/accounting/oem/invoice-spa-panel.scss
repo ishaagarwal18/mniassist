@@ -6,7 +6,7 @@
   padding: 1.1rem 1.25rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 .spa__head h2 {
   margin: 0;
@@ -14,7 +14,7 @@
   color: var(--ar-ink-900);
 }
 .spa__head p {
-  margin: 2px 0 0;
+  margin: var(--ar-space-0h) 0 0;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }

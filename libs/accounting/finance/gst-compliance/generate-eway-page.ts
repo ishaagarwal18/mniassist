@@ -343,7 +343,7 @@ import {
       padding: 18px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       max-width: 920px;
     }
     .ewb ar-card {
@@ -360,7 +360,7 @@ import {
       color: var(--ar-ink-500);
     }
     .ewb__facts dd {
-      margin: 2px 0 0;
+      margin: var(--ar-space-0h) 0 0;
       font: 500 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
@@ -373,14 +373,14 @@ import {
       color: var(--ar-ink-500);
     }
     .ewb__list {
-      margin: 6px 0 0;
-      padding-left: 18px;
+      margin: var(--ar-space-1h) 0 0;
+      padding-left: var(--ar-space-4h);
     }
     .ewb__done {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       margin-bottom: var(--ar-space-2);
       font: 400 var(--ar-fs-md) var(--ar-font-sans);
     }

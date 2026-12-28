@@ -126,7 +126,7 @@ import { ArState } from '@autoreach/ui/state';
       border-radius: var(--ar-radius-modal);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       text-align: center;
     }
     .pay__card--paid {
@@ -177,7 +177,7 @@ import { ArState } from '@autoreach/ui/state';
     .pay__choice {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .pay__choice .pay__btn {
       flex: 1 1 160px;

@@ -12,7 +12,7 @@
   padding: 18px var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 
 .panel {
@@ -39,7 +39,7 @@
   display: flex;
   gap: 9px;
   flex: none;
-  margin-top: 14px;
+  margin-top: var(--ar-space-3h);
 }
 .panel__head .panel__actions {
   margin-top: 0;
@@ -49,7 +49,7 @@
    field's label. */
 .panel > :is(.ar-field, .ai__grid, .ai__channels, .ai__ask) + :is(.ar-field, .ai__grid, .ai__ask),
 .panel > .ai__hint + .ar-field {
-  margin-top: 18px;
+  margin-top: var(--ar-space-4h);
 }
 
 .ai__grid {
@@ -72,7 +72,7 @@
 }
 .ai__hint {
   display: block;
-  margin: 6px 0 0;
+  margin: var(--ar-space-1h) 0 0;
   max-width: 78ch;
   font: 400 var(--ar-fs-xs)/1.6 var(--ar-font-sans);
   color: var(--ar-ink-500);
@@ -108,14 +108,14 @@
 .ai__ask {
   display: flex;
   gap: 9px;
-  margin-top: 10px;
+  margin-top: var(--ar-space-2h);
 }
 .ai__ask input {
   flex: 1;
 }
 .ai__result {
   margin-top: var(--ar-space-4);
-  padding-top: 14px;
+  padding-top: var(--ar-space-3h);
   border-top: 1px solid var(--ar-line-200);
 }
 .ai__result-head {
@@ -127,7 +127,7 @@
 }
 .ai__answer {
   margin: var(--ar-space-3) 0 0;
-  padding: 11px 14px;
+  padding: 11px var(--ar-space-3h);
   border-radius: var(--ar-radius-control);
   background: var(--ar-bg-100);
   font: 400 var(--ar-fs-sm)/1.6 var(--ar-font-sans);
@@ -135,7 +135,7 @@
   white-space: pre-wrap;
 }
 .ai__passage {
-  margin-top: 10px;
+  margin-top: var(--ar-space-2h);
   padding: 10px var(--ar-space-3);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
@@ -148,7 +148,7 @@
   color: var(--ar-ink-700);
 }
 .ai__passage p {
-  margin: 6px 0 0;
+  margin: var(--ar-space-1h) 0 0;
   font: 400 var(--ar-fs-xs)/1.6 var(--ar-font-sans);
   color: var(--ar-ink-500);
   white-space: pre-wrap;
@@ -192,5 +192,5 @@
 }
 .ai__channels .ai__hint {
   flex-basis: 100%;
-  margin: 2px 0 0;
+  margin: var(--ar-space-0h) 0 0;
 }

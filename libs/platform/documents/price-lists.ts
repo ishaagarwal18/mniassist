@@ -214,7 +214,7 @@ interface ItemRow {
       padding: 18px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       max-width: 760px;
     }
     .pl__empty {
@@ -236,8 +236,8 @@ interface ItemRow {
     .pl__row {
       display: grid;
       grid-template-columns: 1fr 1.4fr 0.8fr 24px;
-      gap: 6px;
-      margin-bottom: 6px;
+      gap: var(--ar-space-1h);
+      margin-bottom: var(--ar-space-1h);
     }
     @include bp.small {
       .pl__row {
@@ -269,7 +269,7 @@ interface ItemRow {
     .pr {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       padding: 13px var(--ar-space-4);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
@@ -288,13 +288,13 @@ interface ItemRow {
       color: var(--ar-ink-900);
     }
     .pr__scope {
-      margin: 2px 0 0;
+      margin: var(--ar-space-0h) 0 0;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
     .pr__act {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
   `,
 })

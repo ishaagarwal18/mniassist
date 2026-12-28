@@ -15,8 +15,8 @@
 .nav-tab-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 9px 14px;
+  gap: var(--ar-space-1h);
+  padding: 9px var(--ar-space-3h);
   border: 0;
   border-bottom: 2px solid transparent;
   background: transparent;
@@ -71,7 +71,7 @@
 .pp__tables-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  gap: var(--ar-space-3h);
 
   @include bp.tablet {
     grid-template-columns: 1fr;
@@ -95,7 +95,7 @@
     .head-text {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
     }
 
     .head-title {
@@ -115,8 +115,8 @@
   .table-footnote {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 9px 14px;
+    gap: var(--ar-space-1h);
+    padding: 9px var(--ar-space-3h);
     background: var(--ar-bg-50);
     border-top: 1px solid var(--ar-line-200);
     font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
@@ -234,7 +234,7 @@
   .invoiced-with-realization {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--ar-space-1h);
     justify-content: flex-end;
   }
 
@@ -263,7 +263,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-3);
-  padding: 14px 18px;
+  padding: var(--ar-space-3h) var(--ar-space-4h);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;
@@ -271,7 +271,7 @@
   .assumptions-header {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--ar-space-2h);
   }
 
   .assumptions-icon-box {
@@ -318,7 +318,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--ar-space-1);
-    padding: 10px 14px;
+    padding: var(--ar-space-2h) var(--ar-space-3h);
     border-radius: var(--ar-radius-inset);
     border: 1px solid var(--ar-line-200);
     background: var(--ar-bg-50);
@@ -356,7 +356,7 @@
     .pill-top {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
 
     .metric-label {
@@ -382,7 +382,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-2);
-  padding: 14px 18px;
+  padding: var(--ar-space-3h) var(--ar-space-4h);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;
@@ -436,7 +436,7 @@
     .toolbar-left {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
     }
 
     .lines-title {

@@ -22,7 +22,7 @@
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .tf__hint {
-  margin: 6px 0 0;
+  margin: var(--ar-space-1h) 0 0;
   color: var(--ar-ink-400);
   font: 400 var(--ar-fs-xs)/1.45 var(--ar-font-sans);
 }
@@ -54,7 +54,7 @@
 .tf__strip-main > div {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
 }
 .tf__strip-main strong {
   font: 600 var(--ar-fs-md) var(--ar-font-sans);
@@ -89,7 +89,7 @@
   color: var(--ar-ink-400);
 }
 .tf__stats dd {
-  margin: 2px 0 0;
+  margin: var(--ar-space-0h) 0 0;
   font: 700 var(--ar-fs-xl) var(--ar-font-sans);
   color: var(--ar-ink-800);
   font-variant-numeric: tabular-nums;
@@ -129,7 +129,7 @@
 .tf__main {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   min-width: 0;
 }
 .tf__side {
@@ -205,7 +205,7 @@
 .tf__alerts {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -317,7 +317,7 @@
 .tf__switch {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   margin-bottom: var(--ar-space-4);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-800);
@@ -364,7 +364,7 @@
 }
 .tf__group .ar-field__label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: var(--ar-space-1h);
 }
 .tf__tags {
   display: flex;
@@ -444,7 +444,7 @@
   flex-wrap: wrap;
   gap: var(--ar-space-2);
   align-items: center;
-  margin-top: 10px;
+  margin-top: var(--ar-space-2h);
 }
 .tf__address code {
   flex: 1;

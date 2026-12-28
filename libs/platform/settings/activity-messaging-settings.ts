@@ -127,7 +127,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .am__list li {

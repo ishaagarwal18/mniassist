@@ -652,7 +652,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
     .nc__status {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       padding: var(--ar-space-1) var(--ar-space-3);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-blue-100);
@@ -743,7 +743,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       color: var(--ar-ink-900);
     }
     .nc__hint {
-      margin: 2px 0 0;
+      margin: var(--ar-space-0h) 0 0;
       font-size: var(--ar-fs-sm);
       color: var(--ar-ink-500);
     }
@@ -786,7 +786,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       color: var(--ar-ink-500);
     }
     .nc__facts dd {
-      margin: 2px 0 0;
+      margin: var(--ar-space-0h) 0 0;
       font-size: var(--ar-fs-md);
       font-weight: 600;
       color: var(--ar-ink-900);
@@ -828,7 +828,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-3);
-      padding: 14px;
+      padding: var(--ar-space-3h);
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-card);
@@ -870,7 +870,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
       flex: none;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       height: 36px;
       padding: 0 var(--ar-space-3);
       border: 1px solid var(--ar-line-300);
@@ -894,7 +894,7 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
     .nc__add {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-self: flex-start;
       height: 38px;
       padding: 0 var(--ar-space-4);
@@ -922,9 +922,9 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
     .nc__ov-toggle {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       width: 100%;
-      padding: 14px 18px;
+      padding: var(--ar-space-3h) var(--ar-space-4h);
       border: 0;
       background: none;
       text-align: left;
@@ -944,8 +944,8 @@ export const CHALLAN_TYPES = withOptionNames('sales.challan-type', [
     .nc__ov-body {
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      padding: 0 18px 18px;
+      gap: var(--ar-space-3h);
+      padding: 0 var(--ar-space-4h) var(--ar-space-4h);
     }
     .nc__dl {
       display: flex;

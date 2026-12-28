@@ -5,7 +5,7 @@
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
   border-radius: var(--ar-radius-xs);
-  padding: 1px 6px;
+  padding: 1px var(--ar-space-1h);
   font-variant-numeric: tabular-nums;
   line-height: 1.3;
 }
@@ -14,8 +14,8 @@
 .modal-section-divider {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 14px 0 10px;
+  gap: var(--ar-space-2h);
+  margin: var(--ar-space-3h) 0 var(--ar-space-2h);
 
   .divider-line {
     flex: 1;
@@ -36,10 +36,10 @@
 .modal-members-list-container {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   max-height: 270px;
   overflow-y: auto;
-  padding-right: 2px;
+  padding-right: var(--ar-space-0h);
 
   &::-webkit-scrollbar {
     width: 5px;
@@ -72,7 +72,7 @@
   .member-info-col {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--ar-space-2h);
     min-width: 0;
     flex: 1;
   }
@@ -101,7 +101,7 @@
 
 // ---- Settings Section (Forecast Assumptions) ----
 .modal-setting-section {
-  margin-bottom: 18px;
+  margin-bottom: var(--ar-space-4h);
   padding-bottom: var(--ar-space-4);
   border-bottom: 1px solid var(--ar-line-200);
 
@@ -128,7 +128,7 @@
   }
 
   .setting-section-sub {
-    margin: 0 0 10px;
+    margin: 0 0 var(--ar-space-2h);
     font-size: var(--ar-fs-xs);
     color: var(--ar-ink-400);
     line-height: 1.4;
@@ -138,7 +138,7 @@
 .modal-fields-row {
   display: flex;
   gap: var(--ar-space-3);
-  margin-bottom: 10px;
+  margin-bottom: var(--ar-space-2h);
 }
 
 .modal-field-block {
@@ -207,8 +207,8 @@
 .modal-checkbox-card {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  margin-top: 10px;
+  gap: var(--ar-space-2h);
+  margin-top: var(--ar-space-2h);
   padding: 10px var(--ar-space-3);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
@@ -229,7 +229,7 @@
   .modal-native-checkbox {
     width: 16px;
     height: 16px;
-    margin-top: 2px;
+    margin-top: var(--ar-space-0h);
     accent-color: var(--ar-primary);
     cursor: pointer;
   }
@@ -237,7 +237,7 @@
   .checkbox-card-body {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--ar-space-0h);
     flex: 1;
   }
 
@@ -261,7 +261,7 @@
   background: var(--ar-amber-100);
   border: 1px solid var(--ar-amber-200);
   border-radius: var(--ar-radius-xs);
-  padding: 2px 6px;
+  padding: var(--ar-space-0h) var(--ar-space-1h);
 }
 
 .override-action-strip {
@@ -270,7 +270,7 @@
   justify-content: space-between;
   gap: var(--ar-space-2);
   margin-top: var(--ar-space-2);
-  padding: 6px 10px;
+  padding: var(--ar-space-1h) var(--ar-space-2h);
   background: var(--ar-amber-100);
   border: 1px solid var(--ar-amber-200);
   border-radius: var(--ar-radius-chip);
@@ -301,7 +301,7 @@
 .modal-stage-inputs-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   margin-top: var(--ar-space-2);
 }
 
@@ -309,7 +309,7 @@
   display: flex;
   align-items: center;
   gap: var(--ar-space-3);
-  padding: 7px 10px;
+  padding: 7px var(--ar-space-2h);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-chip);
@@ -329,7 +329,7 @@
   .stage-name-line {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--ar-space-1h);
   }
 
   .stage-label {
@@ -444,7 +444,7 @@
     }
 
     .percent-addon {
-      padding: 0 6px;
+      padding: 0 var(--ar-space-1h);
       font-size: var(--ar-fs-xs);
       font-weight: 600;
       color: var(--ar-ink-400);
@@ -493,7 +493,7 @@
 .qt {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   max-height: 320px;
   overflow-y: auto;
 }

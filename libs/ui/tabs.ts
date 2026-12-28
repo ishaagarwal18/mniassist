@@ -40,6 +40,26 @@ import { ensureSyncfusionTheme } from '@autoreach/core/ui/syncfusion-theme';
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       text-transform: none;
     }
+    /* Syncfusion's own theme is light; these keep the strip on the page's tokens in dark mode. */
+    :host ::ng-deep .e-tab.ar-tabs,
+    :host ::ng-deep .e-tab.ar-tabs .e-tab-header,
+    :host ::ng-deep .e-tab.ar-tabs .e-tab-header .e-toolbar-items,
+    :host ::ng-deep .e-tab.ar-tabs .e-tab-header .e-toolbar-item {
+      background: transparent;
+    }
+    :host ::ng-deep .e-tab.ar-tabs .e-tab-header .e-tab-text {
+      color: var(--ar-ink-500);
+    }
+    :host ::ng-deep .e-tab.ar-tabs .e-tab-header .e-toolbar-item:hover .e-tab-text,
+    :host ::ng-deep .e-tab.ar-tabs .e-tab-header .e-toolbar-item.e-active .e-tab-text {
+      color: var(--ar-blue-600);
+    }
+    :host ::ng-deep .e-tab.ar-tabs .e-tab-header .e-indicator {
+      background: var(--ar-blue-500);
+    }
+    :host ::ng-deep .e-tab.ar-tabs .e-tab-header::before {
+      border-color: var(--ar-line-200);
+    }
   `,
 })
 export class ArTabs {

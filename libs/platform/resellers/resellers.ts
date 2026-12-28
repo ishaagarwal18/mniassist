@@ -1084,7 +1084,7 @@ export function bankDetailsJson(v: {
     .lead {
       max-width: 62ch;
       color: var(--ar-ink-500);
-      margin: 0 0 14px;
+      margin: 0 0 var(--ar-space-3h);
     }
     .head-row {
       display: flex;
@@ -1100,13 +1100,13 @@ export function bankDetailsJson(v: {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
       gap: var(--ar-space-3);
-      margin: 14px 0;
+      margin: var(--ar-space-3h) 0;
     }
     .facts {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 10px var(--ar-space-5);
-      margin: 14px 0;
+      margin: var(--ar-space-3h) 0;
     }
     .facts dt {
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
@@ -1115,7 +1115,7 @@ export function bankDetailsJson(v: {
       color: var(--ar-ink-400);
     }
     .facts dd {
-      margin: 2px 0 0;
+      margin: var(--ar-space-0h) 0 0;
       color: var(--ar-ink-700);
       overflow-wrap: anywhere;
     }
@@ -1130,7 +1130,7 @@ export function bankDetailsJson(v: {
       display: flex;
       align-items: center;
       gap: var(--ar-space-2);
-      margin-top: 14px;
+      margin-top: var(--ar-space-3h);
     }
     .swatch {
       width: 18px;

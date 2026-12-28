@@ -289,10 +289,10 @@ type Num = {
     .sp__inline {
       width: 80px;
       display: inline-block;
-      margin: 0 6px;
+      margin: 0 var(--ar-space-1h);
     }
     .sp__muted {
-      margin: 10px 0 0;
+      margin: var(--ar-space-2h) 0 0;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }

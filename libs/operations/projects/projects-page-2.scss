@@ -17,7 +17,7 @@
     border-bottom: 1px solid var(--ar-line-200);
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--ar-space-0h);
   }
 
   &__title-row {
@@ -46,7 +46,7 @@
   }
 
   .stage-count-badge {
-    padding: 1px 6px;
+    padding: 1px var(--ar-space-1h);
     background: var(--ar-bg-100);
     color: var(--ar-ink-500);
     border-radius: var(--ar-radius-card);
@@ -147,13 +147,13 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 6px;
+      margin-bottom: var(--ar-space-1h);
     }
 
     .empty-title {
       font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
       color: var(--ar-ink-400);
-      margin: 0 0 2px 0;
+      margin: 0 0 var(--ar-space-0h) 0;
     }
 
     .empty-desc {
@@ -254,7 +254,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 2px;
+    padding-top: var(--ar-space-0h);
     border-top: 1px dashed var(--ar-line-200);
   }
 
@@ -281,7 +281,7 @@
     display: inline-flex;
     align-items: center;
     gap: 3px;
-    padding: 2px 5px;
+    padding: var(--ar-space-0h) 5px;
     background: var(--ar-blue-100);
     color: var(--ar-blue-700);
     border-radius: var(--ar-radius-xs);
@@ -292,7 +292,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 3px;
-    padding-top: 2px;
+    padding-top: var(--ar-space-0h);
 
     .card-chip {
       font-size: var(--ar-fs-xs);
@@ -305,7 +305,7 @@
     flex-direction: column;
     gap: 5px;
     padding-top: 5px;
-    margin-top: 2px;
+    margin-top: var(--ar-space-0h);
     border-top: 1px solid var(--ar-line-200);
   }
 
@@ -426,7 +426,7 @@
       font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif) !important;
       text-transform: uppercase !important;
       letter-spacing: 0.04em !important;
-      padding: 7px 10px !important;
+      padding: 7px var(--ar-space-2h) !important;
       border-color: var(--ar-line-200) !important;
       height: 32px !important;
     }
@@ -466,7 +466,7 @@
     }
 
     td.e-rowcell {
-      padding: 5px 10px !important;
+      padding: 5px var(--ar-space-2h) !important;
       border-color: var(--ar-line-200) !important;
       color: var(--ar-ink-900);
       font-size: var(--ar-fs-xs);
@@ -525,7 +525,7 @@
 
 .sector-tag {
   display: inline-flex;
-  padding: 1px 6px;
+  padding: 1px var(--ar-space-1h);
   background: var(--ar-bg-100);
   color: var(--ar-ink-500);
   border-radius: var(--ar-radius-xs);
@@ -540,7 +540,7 @@
 
 .stage-pill {
   display: inline-flex;
-  padding: 2px 7px;
+  padding: var(--ar-space-0h) 7px;
   border-radius: var(--ar-radius-card);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
 
@@ -625,7 +625,7 @@
   align-items: center;
   gap: 3px;
   height: 24px;
-  padding: 0 6px;
+  padding: 0 var(--ar-space-1h);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-ink-500);
   background: var(--ar-bg-50);

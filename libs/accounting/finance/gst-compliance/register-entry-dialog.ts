@@ -198,7 +198,7 @@ const rupees = (paise: number) =>
     }
     .re__note,
     .re__tax {
-      margin: 0 0 10px;
+      margin: 0 0 var(--ar-space-2h);
       font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }

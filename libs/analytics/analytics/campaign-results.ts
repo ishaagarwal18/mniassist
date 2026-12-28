@@ -188,7 +188,7 @@ function totals(items: readonly CampaignResultDto[]): Totals {
       padding: 18px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     /* Cards keep their natural height: in this flex column they shrank, and the funnel's note ran over
        the card's bottom edge. */
@@ -211,7 +211,7 @@ function totals(items: readonly CampaignResultDto[]): Totals {
       gap: var(--ar-space-3);
     }
     .cr__note {
-      margin: 10px 0 0;
+      margin: var(--ar-space-2h) 0 0;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -232,7 +232,7 @@ function totals(items: readonly CampaignResultDto[]): Totals {
       display: grid;
       grid-template-columns: 110px 1fr 90px 56px;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .funnel__label {

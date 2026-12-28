@@ -206,7 +206,7 @@ interface ConnectionForm {
   styles: `
     .hs {
       display: grid;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       min-width: 0;
     }
     .hs__head {
@@ -245,7 +245,7 @@ interface ConnectionForm {
     .hs__actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .hs__list {
       list-style: none;
@@ -261,7 +261,7 @@ interface ConnectionForm {
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--ar-line-200);
-      padding: 6px 0;
+      padding: var(--ar-space-1h) 0;
       min-width: 0;
     }
   `,

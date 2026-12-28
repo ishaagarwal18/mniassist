@@ -1,6 +1,6 @@
 .sb {
   display: flex;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 .sb input {

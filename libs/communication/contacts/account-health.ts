@@ -368,7 +368,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
       padding: var(--ar-space-4) var(--ar-space-5);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .fc__h {
       display: flex;
@@ -396,7 +396,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
     .fc__kpi {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       padding: 6px var(--ar-space-3);
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
@@ -431,7 +431,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       min-width: 96px;
     }
     .fc__track {
@@ -509,7 +509,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
       border-right: 1px solid var(--ar-line-200);
       background: var(--ar-white);
       color: var(--ar-ink-700);
-      padding: 6px 14px;
+      padding: var(--ar-space-1h) var(--ar-space-3h);
       cursor: pointer;
       transition: all 0.15s ease;
     }
@@ -530,7 +530,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .acc {
       display: flex;
@@ -539,7 +539,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
       box-shadow: var(--ar-shadow-card);
-      padding: 14px 18px;
+      padding: var(--ar-space-3h) var(--ar-space-4h);
       align-items: flex-start;
       transition: border-color var(--ar-ease, 0.15s ease);
     }
@@ -589,7 +589,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
     }
     .acc__top {
       display: flex;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: center;
       flex-wrap: wrap;
     }
@@ -612,7 +612,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
     .reasons {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .reason-pill {
       font-size: var(--ar-fs-xs);
@@ -652,8 +652,8 @@ const BAND_LABEL: Record<HealthBand, string> = {
     .tune {
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
-      margin: 0 0 10px;
-      padding: 10px 14px;
+      margin: 0 0 var(--ar-space-2h);
+      padding: var(--ar-space-2h) var(--ar-space-3h);
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: var(--ar-space-2) var(--ar-space-4);

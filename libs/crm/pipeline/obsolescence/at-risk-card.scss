@@ -14,7 +14,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   margin-bottom: var(--ar-space-2);
 }
 .ark__title {
@@ -36,7 +36,7 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 .ark__list li {
   display: flex;

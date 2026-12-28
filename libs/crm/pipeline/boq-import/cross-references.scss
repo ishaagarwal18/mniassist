@@ -20,7 +20,7 @@
   padding: 14px var(--ar-space-4);
   display: grid;
   grid-template-columns: 140px 1fr 1fr 140px 1.4fr auto;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   align-items: end;
 }
 @include bp.tablet {
@@ -29,8 +29,8 @@
   }
 }
 .xr__problems {
-  margin: 6px 0 0;
-  padding-left: 18px;
+  margin: var(--ar-space-1h) 0 0;
+  padding-left: var(--ar-space-4h);
 }
 .xr__bar {
   display: flex;
@@ -74,7 +74,7 @@
 .xr__cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
   white-space: normal;
 }
 .xr__btns {

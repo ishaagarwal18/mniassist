@@ -211,7 +211,7 @@ function when(utc: string | null | undefined): string {
     @use 'breakpoints' as bp;
     .lf {
       display: grid;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
       align-content: start;
     }
@@ -220,7 +220,7 @@ function when(utc: string | null | undefined): string {
       grid-template-columns: minmax(0, 1fr) auto auto;
       gap: var(--ar-space-2) var(--ar-space-4);
       align-items: center;
-      padding: 10px 0;
+      padding: var(--ar-space-2h) 0;
       border-top: 1px solid var(--ar-line-200);
     }
     .lf__page:first-child {
@@ -228,7 +228,7 @@ function when(utc: string | null | undefined): string {
     }
     .lf__who {
       display: grid;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       min-width: 0;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
@@ -242,13 +242,13 @@ function when(utc: string | null | undefined): string {
     }
     .lf__toggle {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .lf__act {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .lf__table {
       overflow-x: auto;
@@ -270,16 +270,16 @@ function when(utc: string | null | undefined): string {
       color: var(--ar-ink-500);
     }
     .lf__ref {
-      margin-left: 6px;
+      margin-left: var(--ar-space-1h);
       font: 500 var(--ar-fs-xs) var(--ar-font-mono);
     }
     .lf__choices {
       display: grid;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .lf__choice {
       display: flex;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: flex-start;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }

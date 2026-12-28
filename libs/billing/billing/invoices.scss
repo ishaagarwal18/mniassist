@@ -14,7 +14,7 @@
 .inv__list {
   width: 260px;
   flex: none;
-  padding: 14px;
+  padding: var(--ar-space-3h);
   overflow-y: auto;
   background: var(--ar-white);
   border-right: 1px solid var(--ar-line-200);
@@ -50,7 +50,7 @@
   color: var(--ar-ink-700);
 }
 .li__period {
-  margin: 6px 0 0;
+  margin: var(--ar-space-1h) 0 0;
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
@@ -80,7 +80,7 @@
   gap: var(--ar-space-6);
 }
 .doc__no {
-  margin: 6px 0 0;
+  margin: var(--ar-space-1h) 0 0;
   font-size: var(--ar-fs-lg);
   font-weight: 600;
   color: var(--ar-ink-900);
@@ -99,7 +99,7 @@
   color: var(--ar-ink-900);
 }
 .doc__amount-label {
-  margin: 2px 0 0;
+  margin: var(--ar-space-0h) 0 0;
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
@@ -142,7 +142,7 @@
 }
 
 .lines {
-  margin-top: 18px;
+  margin-top: var(--ar-space-4h);
 }
 .lines .num,
 .rec__table .num {
@@ -151,10 +151,10 @@
 }
 
 .totals {
-  margin: 18px 0 0;
+  margin: var(--ar-space-4h) 0 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   align-items: flex-end;
 }
 .totals > div {
@@ -187,7 +187,7 @@
 }
 
 .rec {
-  margin-top: 18px;
+  margin-top: var(--ar-space-4h);
   padding: 18px var(--ar-space-5);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
@@ -213,7 +213,7 @@
   color: var(--ar-ink-400);
 }
 .rec__table {
-  margin-top: 14px;
+  margin-top: var(--ar-space-3h);
 }
 .rec__cause {
   margin: var(--ar-space-1) 0 0;
@@ -235,7 +235,7 @@
 // ---- Check Meta's invoice ------------------------------------------------------------------------------------------------
 
 .rec__ack {
-  margin-left: 6px;
+  margin-left: var(--ar-space-1h);
   border: 0;
   background: none;
   padding: 0;
@@ -295,16 +295,16 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   margin-top: var(--ar-space-2);
 }
 
 .rec__latest {
   list-style: none;
-  margin: 6px 0 0;
+  margin: var(--ar-space-1h) 0 0;
   padding: 0;
   display: grid;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 
   li {
     display: flex;

@@ -585,7 +585,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
     }
     .hook code {
       background: var(--ar-surface-100);
-      padding: 3px 6px;
+      padding: 3px var(--ar-space-1h);
       border-radius: var(--ar-radius-xs);
       font-size: var(--ar-fs-xs);
     }

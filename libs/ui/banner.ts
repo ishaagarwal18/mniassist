@@ -48,7 +48,7 @@ const SF_SEVERITY: Record<BannerTone, string> = {
       display: flex;
       align-items: center;
       gap: 9px;
-      padding: 11px 14px;
+      padding: 11px var(--ar-space-3h);
       border-radius: var(--ar-radius-card);
       font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
     }
@@ -61,7 +61,7 @@ const SF_SEVERITY: Record<BannerTone, string> = {
       background: repeating-linear-gradient(45deg, currentColor 0 6px, transparent 6px 12px);
     }
     .ar-banner__hazard ~ .ar-banner__icon {
-      margin-left: 6px;
+      margin-left: var(--ar-space-1h);
     }
     .ar-banner__icon {
       flex: none;

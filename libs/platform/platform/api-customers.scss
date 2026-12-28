@@ -96,7 +96,7 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 400 var(--ar-fs-sm) / 1.5 var(--ar-font-sans);
 }
 

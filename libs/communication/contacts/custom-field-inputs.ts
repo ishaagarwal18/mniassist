@@ -113,13 +113,13 @@ import { optionsOf, splitMulti, toggleMulti } from './custom-field-values';
     .cf__options {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px 14px;
+      gap: var(--ar-space-1h) var(--ar-space-3h);
       padding-top: var(--ar-space-1);
     }
     .cf__option {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }

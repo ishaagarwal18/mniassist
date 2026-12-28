@@ -49,7 +49,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: var(--ar-space-6);
   text-align: center;
   font: 400 var(--ar-fs-sm)/1.6 var(--ar-font-sans);
@@ -71,8 +71,8 @@
 .bubble__buttons {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 6px;
+  gap: var(--ar-space-1h);
+  margin-top: var(--ar-space-1h);
 }
 .bubble__btn {
   padding: 5px var(--ar-space-3);
@@ -87,7 +87,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-1);
-  margin: 6px 0 2px;
+  margin: var(--ar-space-1h) 0 var(--ar-space-0h);
 }
 .composer__suggest-h {
   display: inline-flex;
@@ -98,7 +98,7 @@
 }
 .composer__suggest-chip {
   text-align: left;
-  padding: 6px 9px;
+  padding: var(--ar-space-1h) 9px;
   border: 1px solid var(--ar-ai-200);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-ai-100);
@@ -178,7 +178,7 @@
   background: var(--ar-white);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-teal-700, #0f766e);
-  padding: 3px 10px;
+  padding: 3px var(--ar-space-2h);
   cursor: pointer;
 }
 
@@ -235,7 +235,7 @@
 .inbox__assignee {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   padding: var(--ar-space-1) 10px;
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-pill);
@@ -251,7 +251,7 @@
 .bubble__removed {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   margin: 0 0 var(--ar-space-1);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-red-600);
@@ -319,7 +319,7 @@
 .fp__foot {
   display: flex;
   justify-content: space-between;
-  padding-top: 6px;
+  padding-top: var(--ar-space-1h);
   border-top: 1px solid var(--ar-line-200);
 }
 .fp__link {
@@ -333,8 +333,8 @@
 .list__empty {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 18px 14px;
+  gap: var(--ar-space-1h);
+  padding: var(--ar-space-4h) var(--ar-space-3h);
   font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
@@ -427,8 +427,8 @@
 /* Quick tabs above the list. */
 .list__tabs {
   display: flex;
-  gap: 2px;
-  padding: 6px 10px;
+  gap: var(--ar-space-0h);
+  padding: var(--ar-space-1h) var(--ar-space-2h);
   border-bottom: 1px solid var(--ar-line-200);
 }
 .list__tabs button {
@@ -533,7 +533,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--ar-space-1);
-  margin-top: 6px;
+  margin-top: var(--ar-space-1h);
 }
 .conv__chips .conv__chip {
   margin-top: 0;
@@ -544,8 +544,8 @@
   align-self: stretch;
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin: 6px 0;
+  gap: var(--ar-space-2h);
+  margin: var(--ar-space-1h) 0;
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
@@ -557,7 +557,7 @@
   background: var(--ar-line-200);
 }
 .thread__day span {
-  padding: 3px 10px;
+  padding: 3px var(--ar-space-2h);
   border-radius: var(--ar-radius-pill);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
@@ -660,7 +660,7 @@
 
   .thread__primary {
     flex-wrap: wrap;
-    row-gap: 6px;
+    row-gap: var(--ar-space-1h);
   }
 
   .composer__free {
@@ -670,6 +670,6 @@
   /* The Send button was pushed past the edge of the 360px thread; the tool icons wrap above it instead. */
   .composer__tools {
     flex-wrap: wrap;
-    row-gap: 6px;
+    row-gap: var(--ar-space-1h);
   }
 }

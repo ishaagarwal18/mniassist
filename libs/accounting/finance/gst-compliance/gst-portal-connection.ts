@@ -186,7 +186,7 @@ import { PORTAL_MODES } from './gst-portal.logic';
       padding: 18px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       max-width: 820px;
     }
     .gpc ar-card {
@@ -208,18 +208,18 @@ import { PORTAL_MODES } from './gst-portal.logic';
       color: var(--ar-ink-500);
     }
     .gpc__facts dd {
-      margin: 2px 0 0;
+      margin: var(--ar-space-0h) 0 0;
       font: 500 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     .gpc__modes {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .gpc__mode {
       display: flex;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: flex-start;
       padding: 10px var(--ar-space-3);
       border: 1px solid var(--ar-line-200);

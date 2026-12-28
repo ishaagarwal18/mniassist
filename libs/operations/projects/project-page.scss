@@ -11,7 +11,7 @@
   padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
   width: 100%;
   max-width: 1240px;
   box-sizing: border-box;
@@ -57,7 +57,7 @@
 .pp__hero-main {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--ar-space-3h);
   min-width: 0;
 }
 .pp__hero-text {
@@ -128,7 +128,7 @@
   color: var(--ar-ink-400);
 }
 .pp__kpis dd {
-  margin: 2px 0 0;
+  margin: var(--ar-space-0h) 0 0;
   font: 700 var(--ar-fs-xl) var(--ar-font-sans);
   color: var(--ar-ink-900);
   font-variant-numeric: tabular-nums;
@@ -256,13 +256,13 @@
 /* Tabs */
 .pp__tabs {
   display: flex;
-  gap: 2px;
+  gap: var(--ar-space-0h);
   overflow-x: auto;
   border-bottom: 1px solid var(--ar-line-200);
 }
 .pp__tabs button {
   flex: none;
-  padding: 9px 14px;
+  padding: 9px var(--ar-space-3h);
   margin-bottom: -1px;
   border: 0;
   border-bottom: 2px solid transparent;
@@ -303,13 +303,13 @@
 .pp__cols {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 14px;
+  gap: var(--ar-space-3h);
   align-items: start;
 }
 .pp__stack {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
   min-width: 0;
 }
 @include bp.tablet {
@@ -359,7 +359,7 @@
 .pp__facts div {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
   min-width: 0;
 }
 .pp__facts dt {
@@ -377,7 +377,7 @@
   }
 }
 .pp__status-note {
-  margin: 14px 0 0;
+  margin: var(--ar-space-3h) 0 0;
   padding: 10px var(--ar-space-3);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
@@ -388,20 +388,20 @@
 .pp__owner {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .pp__team {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   margin-top: var(--ar-space-3);
 }
 .pp__member {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 3px 10px 3px 3px;
+  gap: var(--ar-space-1h);
+  padding: 3px var(--ar-space-2h) 3px 3px;
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-pill);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
@@ -449,7 +449,7 @@
   z-index: 1;
   width: 14px;
   height: 14px;
-  margin-top: 2px;
+  margin-top: var(--ar-space-0h);
   border-radius: 50%;
   border: 2px solid var(--ar-line-300);
   background: var(--ar-surface);
@@ -522,19 +522,19 @@
 .pp__roles {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
+  gap: var(--ar-space-1h) var(--ar-space-3h);
 }
 .pp__check {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   cursor: pointer;
 }
 .pp__add {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   align-items: start;
   margin-top: var(--ar-space-3);
   padding-top: var(--ar-space-3);
@@ -547,7 +547,7 @@
 }
 .pp__move {
   display: flex;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   align-items: end;
   flex-wrap: wrap;
 }
@@ -562,7 +562,7 @@
 
 /* Influence map */
 .pp__group {
-  margin-bottom: 18px;
+  margin-bottom: var(--ar-space-4h);
 }
 .pp__group:last-child {
   margin-bottom: 0;
@@ -584,7 +584,7 @@
 }
 .pp__party-head {
   display: flex;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   align-items: center;
   flex-wrap: wrap;
 }
@@ -613,10 +613,10 @@
 }
 .pp__people li {
   display: flex;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   align-items: center;
   flex-wrap: wrap;
-  padding: 6px 0;
+  padding: var(--ar-space-1h) 0;
   border-top: 1px solid var(--ar-line-100);
 }
 .pp__blocker {
@@ -624,8 +624,8 @@
   font-weight: 600;
 }
 .pp__people-edit {
-  margin-top: 10px;
-  padding: 10px;
+  margin-top: var(--ar-space-2h);
+  padding: var(--ar-space-2h);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
   display: flex;
@@ -688,7 +688,7 @@ ar-dialog textarea.ar-field__input {
   grid-template-columns: 14px 140px minmax(0, 1fr) auto;
   gap: var(--ar-space-3);
   align-items: start;
-  padding: 0 0 14px;
+  padding: 0 0 var(--ar-space-3h);
 }
 .pp__events li:not(:last-child)::before {
   content: '';

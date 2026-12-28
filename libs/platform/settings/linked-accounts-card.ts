@@ -142,7 +142,7 @@ import { ArBanner, ArButton, ArCard, ArPasswordField } from '@autoreach/ui';
   `,
   styles: `
     .la {
-      margin: 0 0 10px;
+      margin: 0 0 var(--ar-space-2h);
       padding: 0;
       list-style: none;
     }
@@ -165,7 +165,7 @@ import { ArBanner, ArButton, ArCard, ArPasswordField } from '@autoreach/ui';
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .la__muted {
-      margin: 0 0 10px;
+      margin: 0 0 var(--ar-space-2h);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -179,12 +179,12 @@ import { ArBanner, ArButton, ArCard, ArPasswordField } from '@autoreach/ui';
     .la__form {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .la__btns {
       grid-column: 1 / -1;
       display: flex;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .fld__k {
       display: block;

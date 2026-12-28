@@ -727,7 +727,7 @@ export function recentReturnPeriods(
         font-size: 0.75rem;
         background: var(--ar-bg-100);
         color: var(--ar-ink-700);
-        padding: 2px 6px;
+        padding: var(--ar-space-0h) var(--ar-space-1h);
         border-radius: var(--ar-radius-xs);
         font-weight: 600;
       }
@@ -740,7 +740,7 @@ export function recentReturnPeriods(
       }
       .register-note {
         margin: 0 0 var(--ar-space-3);
-        padding: 10px 14px;
+        padding: var(--ar-space-2h) var(--ar-space-3h);
         border-radius: var(--ar-radius-control);
         background: var(--ar-bg-50);
         border: 1px solid var(--ar-line-200);
@@ -771,7 +771,7 @@ export function recentReturnPeriods(
 
       .text-success-check {
         font-size: 0.8rem;
-        color: #16a34a;
+        color: var(--ar-green-600);
         font-weight: 600;
       }
 
@@ -808,7 +808,7 @@ export function recentReturnPeriods(
             .amt {
               font-size: 1.4rem;
               font-family: var(--ar-font-mono);
-              color: #0284c7;
+              color: var(--ar-info-600);
             }
           }
 
@@ -888,17 +888,17 @@ export function recentReturnPeriods(
         font-family: var(--ar-font-mono);
       }
       .text-tax {
-        color: #f59e0b;
+        color: var(--ar-amber-600);
         font-weight: 600;
       }
       .text-bad {
         color: var(--ar-bad-600);
       }
       .text-success {
-        color: #16a34a;
+        color: var(--ar-green-600);
       }
       .text-profit {
-        color: #059669;
+        color: var(--ar-green-600);
       }
       .text-right {
         text-align: right;

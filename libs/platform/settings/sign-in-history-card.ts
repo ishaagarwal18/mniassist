@@ -52,8 +52,8 @@ const SHOWN = 10;
     .sh__row {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 6px 0;
+      gap: var(--ar-space-2h);
+      padding: var(--ar-space-1h) 0;
       border-top: 1px solid var(--ar-ink-100);
     }
     .sh__row:first-child {
@@ -65,7 +65,7 @@ const SHOWN = 10;
       color: var(--ar-ink-500);
     }
     .sh__muted {
-      margin: 0 0 10px;
+      margin: 0 0 var(--ar-space-2h);
     }
   `,
 })

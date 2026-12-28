@@ -56,10 +56,10 @@ export function autoTopUpProblem(
     .atu__card {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       flex-wrap: wrap;
       padding: 10px var(--ar-space-3);
-      margin: 10px 0;
+      margin: var(--ar-space-2h) 0;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       background: var(--ar-bg-50);

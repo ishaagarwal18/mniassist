@@ -170,12 +170,12 @@ const day = 86_400_000;
       padding: var(--ar-space-4) var(--ar-space-5) var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .kpis {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .kpi {
       background: var(--ar-white);
@@ -184,7 +184,7 @@ const day = 86_400_000;
       padding: var(--ar-space-3) 14px;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
     }
     .kpi__l {
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);

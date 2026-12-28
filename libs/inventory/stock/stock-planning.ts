@@ -399,7 +399,7 @@ const STATUS: Record<Status, { label: string; tone: ChipTone }> = {
     .sp__tiles {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
       transition: opacity 0.15s;
     }
     .sp__tiles--loading {
@@ -408,12 +408,12 @@ const STATUS: Record<Status, { label: string; tone: ChipTone }> = {
     .sp__filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .sp__filter {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       padding: 5px 11px;
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-pill);

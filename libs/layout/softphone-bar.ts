@@ -135,7 +135,7 @@ import { ArButton, ArIcon } from '@autoreach/ui';
     .sp {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .sp--live {
       background: var(--ar-white);
@@ -149,7 +149,7 @@ import { ArButton, ArIcon } from '@autoreach/ui';
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      padding: 7px 14px;
+      padding: 7px var(--ar-space-3h);
       border-radius: var(--ar-radius-pill);
       border: 1px solid var(--ar-line-200);
       background: var(--ar-white);
@@ -167,9 +167,9 @@ import { ArButton, ArIcon } from '@autoreach/ui';
 
     .sp__dialer {
       display: flex;
-      gap: 6px;
-      margin-top: 6px;
-      padding: 10px;
+      gap: var(--ar-space-1h);
+      margin-top: var(--ar-space-1h);
+      padding: var(--ar-space-2h);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
@@ -187,7 +187,7 @@ import { ArButton, ArIcon } from '@autoreach/ui';
     .sp__row {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
       white-space: nowrap;
@@ -199,7 +199,7 @@ import { ArButton, ArIcon } from '@autoreach/ui';
     .sp__keys {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
+      gap: var(--ar-space-1h);
       margin-top: var(--ar-space-2);
     }
     .sp__key {

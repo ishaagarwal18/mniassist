@@ -15,12 +15,12 @@
 .br__head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   flex-wrap: wrap;
 }
 .br__files {
   display: flex;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   flex-wrap: wrap;
 }
 .br__file {
@@ -28,7 +28,7 @@
   color: var(--ar-ink-600);
   background: var(--ar-line-100);
   border-radius: var(--ar-radius-pill);
-  padding: 2px 10px;
+  padding: var(--ar-space-0h) var(--ar-space-2h);
 }
 .br__card {
   background: var(--ar-white);
@@ -42,7 +42,7 @@
 .br__card--busy {
   flex-direction: row;
   align-items: center;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 .br__pulse {
   width: 12px;
@@ -123,7 +123,7 @@
 .br__cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
   min-width: 0;
 }
 .br__part {
@@ -232,7 +232,7 @@
 .br__remember {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }

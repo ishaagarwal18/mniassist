@@ -128,7 +128,7 @@ import { DAY_NAMES, NO_REPEAT, RecurrenceDraft, WEEK_ORDER, recurrenceProblem } 
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-2);
-      margin-bottom: 10px;
+      margin-bottom: var(--ar-space-2h);
     }
     .rp__every,
     .rp__row {
@@ -173,7 +173,7 @@ import { DAY_NAMES, NO_REPEAT, RecurrenceDraft, WEEK_ORDER, recurrenceProblem } 
     .rp__ends {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }

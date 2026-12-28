@@ -222,7 +222,7 @@ import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '@autore
       max-width: var(--ar-page-form);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .na__form ar-card {
       display: block;
@@ -254,13 +254,13 @@ import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '@autore
       display: flex;
       align-items: center;
       gap: var(--ar-space-2);
-      margin-top: 14px;
+      margin-top: var(--ar-space-3h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
       cursor: pointer;
     }
     .na__notes {
-      margin-top: 14px;
+      margin-top: var(--ar-space-3h);
     }
     .na__number {
       margin-top: var(--ar-space-3);

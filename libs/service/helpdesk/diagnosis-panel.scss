@@ -1,6 +1,6 @@
 .dp__form {
   display: flex;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 .dp__form input {
   flex: 1;
@@ -35,7 +35,7 @@
   cursor: pointer;
 }
 .dp__answer {
-  margin: 6px 0;
+  margin: var(--ar-space-1h) 0;
   padding: var(--ar-space-2);
   white-space: pre-wrap;
   background: var(--ar-bg-100);
@@ -43,26 +43,26 @@
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .dp__entry {
-  margin-top: 10px;
-  padding-top: 10px;
+  margin-top: var(--ar-space-2h);
+  padding-top: var(--ar-space-2h);
   border-top: 1px solid var(--ar-line-100);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .dp__head {
   display: flex;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   align-items: center;
   flex-wrap: wrap;
 }
 .dp__safety {
-  margin: 6px 0;
+  margin: var(--ar-space-1h) 0;
   padding: 6px var(--ar-space-2);
   border-left: 3px solid var(--ar-amber-500);
   background: var(--ar-amber-50);
 }
 .dp__list {
-  margin: 6px 0;
-  padding-left: 18px;
+  margin: var(--ar-space-1h) 0;
+  padding-left: var(--ar-space-4h);
 }
 .dp__h {
   margin: var(--ar-space-3) 0 var(--ar-space-1);

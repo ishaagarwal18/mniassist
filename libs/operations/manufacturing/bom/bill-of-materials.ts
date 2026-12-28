@@ -274,7 +274,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       }
 
       .chip-filter {
-        padding: 6px 14px;
+        padding: var(--ar-space-1h) var(--ar-space-3h);
         font-size: 0.8rem;
         border-radius: var(--ar-radius-pill);
         border: 1px solid var(--ar-line-200);
@@ -349,7 +349,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       .cell-main {
         display: flex;
         flex-direction: column;
-        gap: 2px;
+        gap: var(--ar-space-0h);
       }
 
       .code-link {
@@ -372,7 +372,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       .badge-rev {
         font-size: 0.75rem;
         background: var(--ar-bg-100);
-        padding: 2px 6px;
+        padding: var(--ar-space-0h) var(--ar-space-1h);
         border-radius: var(--ar-radius-xs);
         font-weight: 600;
         color: var(--ar-ink-700);
@@ -382,9 +382,9 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
         font-size: 0.7rem;
         background: var(--ar-blue-100);
         color: #3730a3;
-        padding: 1px 6px;
+        padding: 1px var(--ar-space-1h);
         border-radius: var(--ar-radius-xs);
-        margin-left: 6px;
+        margin-left: var(--ar-space-1h);
       }
 
       .badge-stage {
@@ -398,7 +398,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
 
       .action-buttons {
         display: flex;
-        gap: 6px;
+        gap: var(--ar-space-1h);
         justify-content: flex-end;
       }
 
@@ -434,7 +434,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
 
       .box-label {
         font-size: 0.75rem;
-        color: #166534;
+        color: var(--ar-green-600);
         text-transform: uppercase;
         font-weight: 600;
         letter-spacing: 0.03em;
@@ -443,7 +443,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       .cost-val,
       .parts-val {
         margin: var(--ar-space-1) 0 0;
-        color: #14532d;
+        color: var(--ar-green-600);
         font-weight: 700;
       }
 
@@ -484,7 +484,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       }
 
       .input-sm {
-        padding: 2px 6px;
+        padding: var(--ar-space-0h) var(--ar-space-1h);
       }
 
       .input-xs {

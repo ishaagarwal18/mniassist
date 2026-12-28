@@ -12,7 +12,7 @@
   padding: 14px var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 
 .hd__stats {
@@ -25,7 +25,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .hd__seg {
   display: inline-flex;
@@ -47,7 +47,7 @@
 }
 .hd__status {
   height: var(--ar-control-h);
-  padding: 0 10px;
+  padding: 0 var(--ar-space-2h);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
   background: var(--ar-white);
@@ -57,7 +57,7 @@
 .hd__chk {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
@@ -88,7 +88,7 @@
 .subject-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
 }
 
 .subject-title {

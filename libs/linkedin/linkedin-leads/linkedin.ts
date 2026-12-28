@@ -605,7 +605,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     @use 'breakpoints' as bp;
     .li {
       display: grid;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
       align-content: start;
     }
@@ -628,7 +628,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     .li__tiles {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .li__tiles b {
       display: block;
@@ -641,7 +641,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     .li__two {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .li__bar {
       display: grid;
@@ -664,7 +664,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     .li__days {
       display: flex;
       align-items: flex-end;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       height: 90px;
     }
     .li__days i {
@@ -677,7 +677,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
       display: flex;
       flex-wrap: wrap;
       gap: var(--ar-space-2);
-      margin-bottom: 10px;
+      margin-bottom: var(--ar-space-2h);
     }
     .li__filters input {
       flex: 1;
@@ -705,7 +705,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 10px var(--ar-space-4);
-      margin: 10px 0;
+      margin: var(--ar-space-2h) 0;
     }
     .li__form label {
       display: grid;
@@ -714,7 +714,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     }
     .li__form .li__check {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-items: center;
     }
     .li__wide {
@@ -723,7 +723,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     .li__row {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: center;
       margin-top: var(--ar-space-2);
     }
@@ -756,7 +756,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     }
     .li__detail {
       display: grid;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .li__h {

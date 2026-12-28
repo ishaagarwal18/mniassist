@@ -11,7 +11,7 @@
   padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 .mp__facts {
   display: grid;
@@ -24,7 +24,7 @@
   color: var(--ar-ink-400);
   text-transform: uppercase;
   letter-spacing: 0.03em;
-  margin-bottom: 2px;
+  margin-bottom: var(--ar-space-0h);
 }
 .mp__facts dd {
   margin: 0;
@@ -32,7 +32,7 @@
   color: var(--ar-ink-800);
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   flex-wrap: wrap;
 }
 .mp__select {
@@ -50,13 +50,13 @@
   flex: 1;
 }
 .mp__problems {
-  margin: 6px 0 0;
-  padding-left: 18px;
+  margin: var(--ar-space-1h) 0 0;
+  padding-left: var(--ar-space-4h);
 }
 .mp__form {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: var(--ar-space-3);
   border: 1px solid var(--ar-teal-500);
   border-radius: var(--ar-radius-control);
@@ -97,7 +97,7 @@
 }
 .mp__table th {
   text-align: left;
-  padding: 6px 10px;
+  padding: var(--ar-space-1h) var(--ar-space-2h);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -105,12 +105,12 @@
   letter-spacing: 0.03em;
 }
 .mp__table td {
-  padding: 7px 10px;
+  padding: 7px var(--ar-space-2h);
   border-bottom: 1px solid var(--ar-line-100);
   color: var(--ar-ink-800);
 }
 .mp__small {
-  margin-top: 2px;
+  margin-top: var(--ar-space-0h);
   color: var(--ar-ink-400);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }

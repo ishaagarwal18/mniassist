@@ -39,7 +39,7 @@ import { ArMeter } from './meter';
     :host {
       display: inline-flex;
       align-items: center;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       height: var(--ar-control-h);
       padding: 0 var(--ar-space-3);
       background: var(--ar-bg-100);

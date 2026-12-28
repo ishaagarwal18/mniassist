@@ -822,7 +822,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     .filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .filters__f {
       border: 1px solid var(--ar-line-200);
@@ -857,7 +857,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 10px 14px;
+      padding: var(--ar-space-2h) var(--ar-space-3h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: inherit;
       cursor: pointer;
@@ -873,7 +873,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     .lead__main {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       min-width: 0;
       flex: 1 1 260px;
     }
@@ -907,10 +907,10 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 10px 14px;
+      padding: var(--ar-space-2h) var(--ar-space-3h);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .dealer--ended {
@@ -929,9 +929,9 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     .chat__m {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       max-width: 85%;
-      padding: 6px 10px;
+      padding: var(--ar-space-1h) var(--ar-space-2h);
       border-radius: var(--ar-radius-card);
       background: var(--ar-bg-100);
       font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
@@ -978,7 +978,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     .offer__acts {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .offer__acts {
       justify-content: flex-end;
@@ -1000,7 +1000,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     .members {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .members__m {
       display: flex;
@@ -1036,7 +1036,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     .snap {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .snap__facts {
       display: grid;
@@ -1094,7 +1094,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     }
     .act small {
       color: var(--ar-ink-500);
-      margin-right: 6px;
+      margin-right: var(--ar-space-1h);
     }
     @include bp.phone {
       .nw {

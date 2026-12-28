@@ -205,7 +205,7 @@ import { EMPTY_PARTY, defaultShipIndex, shipToText } from '@autoreach/crm';
       max-width: var(--ar-page-form);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .nt__form ar-card {
       display: block;

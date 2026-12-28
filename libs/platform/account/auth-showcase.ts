@@ -83,17 +83,17 @@ interface Highlight {
       display: flex;
       flex-direction: column;
       justify-content: center;
-      gap: 18px;
+      gap: var(--ar-space-4h);
     }
     .sc__eyebrow {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       margin: 0;
       font: 600 var(--ar-fs-xs) var(--ar-font-mono);
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: #2dd4bf;
+      color: var(--ar-ai-700);
     }
     .sc__title {
       margin: 0;
@@ -109,8 +109,8 @@ interface Highlight {
     }
     .sc__list {
       display: grid;
-      gap: 14px;
-      margin: 6px 0 0;
+      gap: var(--ar-space-3h);
+      margin: var(--ar-space-1h) 0 0;
       padding: 0;
       list-style: none;
     }
@@ -132,7 +132,7 @@ interface Highlight {
     }
     .sc__item--ai .sc__icon {
       background: rgba(45, 212, 191, 0.14);
-      color: #2dd4bf;
+      color: var(--ar-ai-700);
     }
     .sc__list strong {
       display: block;
@@ -140,13 +140,13 @@ interface Highlight {
       color: #fff;
     }
     .sc__text {
-      color: #94a3b8;
+      color: var(--ar-ink-400);
     }
     .sc__ai {
-      margin: 6px 0 0;
+      margin: var(--ar-space-1h) 0 0;
       padding: var(--ar-space-3) 14px;
       border: 1px solid rgba(45, 212, 191, 0.3);
-      border-left: 3px solid #2dd4bf;
+      border-left: 3px solid var(--ar-ai-500);
       border-radius: var(--ar-radius-inset);
       background: rgba(45, 212, 191, 0.07);
     }
@@ -155,10 +155,10 @@ interface Highlight {
       align-items: center;
       gap: 5px;
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
-      color: #2dd4bf;
+      color: var(--ar-ai-700);
     }
     .sc__ai p {
-      margin: 6px 0 0;
+      margin: var(--ar-space-1h) 0 0;
       font-size: var(--ar-fs-sm);
       line-height: 1.55;
       color: #e2e8f0;
@@ -166,7 +166,7 @@ interface Highlight {
     .sc__foot {
       margin: 0;
       font-size: var(--ar-fs-xs);
-      color: #94a3b8;
+      color: var(--ar-ink-400);
     }
   `,
 })

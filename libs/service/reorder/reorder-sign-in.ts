@@ -222,12 +222,12 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
     .si__form {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .si__form label {
       font-weight: 600;
       font-size: var(--ar-fs-md);
-      margin-top: 6px;
+      margin-top: var(--ar-space-1h);
     }
     .si__form input {
       font: inherit;
@@ -238,7 +238,7 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
       color: var(--si-ink);
     }
     .si__btn {
-      margin-top: 10px;
+      margin-top: var(--ar-space-2h);
       font:
         600 var(--ar-fs-lg) 'IBM Plex Sans',
         sans-serif;

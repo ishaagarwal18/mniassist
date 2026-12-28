@@ -8,7 +8,7 @@
   padding: var(--ar-space-4) 18px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 .cm__h {
   margin: 0 0 var(--ar-space-1);
@@ -27,7 +27,7 @@
 .cm__file {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   border-top: 1px solid var(--ar-line-200);
   padding-top: var(--ar-space-3);
 }
@@ -56,12 +56,12 @@
 .cm__inline {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
 .cm__select {
-  padding: 3px 6px;
+  padding: 3px var(--ar-space-1h);
   font-size: var(--ar-fs-xs);
   min-width: 112px;
 }

@@ -42,8 +42,8 @@ import { ArIcon } from '@autoreach/ui';
     }
     .tt {
       display: inline-flex;
-      gap: 2px;
-      padding: 2px;
+      gap: var(--ar-space-0h);
+      padding: var(--ar-space-0h);
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-control);
       background: var(--ar-bg-100);
@@ -51,9 +51,9 @@ import { ArIcon } from '@autoreach/ui';
     .tt__opt {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       height: 26px;
-      padding: 0 10px;
+      padding: 0 var(--ar-space-2h);
       border: 0;
       border-radius: 5px;
       background: transparent;

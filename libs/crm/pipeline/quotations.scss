@@ -24,7 +24,7 @@
 .topbar-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   height: 34px;
   padding: 0 var(--ar-space-3);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
@@ -152,8 +152,8 @@
   &__top {
     display: flex;
     align-items: center;
-    gap: 6px;
-    margin-bottom: 2px;
+    gap: var(--ar-space-1h);
+    margin-bottom: var(--ar-space-0h);
   }
 
   &__icon {
@@ -309,7 +309,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 .select-field {
@@ -346,7 +346,7 @@
 .toolbar-actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   margin-left: auto;
 }
 
@@ -418,7 +418,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--ar-space-2) 14px;
-  padding: 9px 14px;
+  padding: 9px var(--ar-space-3h);
   border-bottom: 1px solid var(--ar-line-200);
   background: var(--ar-bg-50);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
@@ -450,7 +450,7 @@
 .filter-tag {
   display: inline-flex;
   align-items: center;
-  padding: 1px 6px;
+  padding: 1px var(--ar-space-1h);
   background: var(--ar-line-200);
   color: var(--ar-ink-700);
   border-radius: var(--ar-radius-xs);
@@ -492,7 +492,7 @@
 @container qpage (max-width: 1120px) {
   .q-dashboard {
     padding: var(--ar-space-3) 14px;
-    gap: 10px;
+    gap: var(--ar-space-2h);
     overflow-y: auto;
     overflow-x: hidden;
   }
@@ -500,7 +500,7 @@
   .quotations-topbar-actions {
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 6px;
+    gap: var(--ar-space-1h);
   }
 
   .kpi-grid {
@@ -521,7 +521,7 @@
     flex: 1 1 100%;
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 6px;
+    gap: var(--ar-space-1h);
   }
 
   .filter-select {
@@ -561,7 +561,7 @@
 
   .quotations-topbar-actions {
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--ar-space-1h);
   }
 }
 
@@ -575,8 +575,8 @@
 
 @include bp.small {
   .q-dashboard {
-    padding: 10px;
-    gap: 10px;
+    padding: var(--ar-space-2h);
+    gap: var(--ar-space-2h);
     overflow-y: auto !important;
     overflow-x: hidden !important;
   }
@@ -584,7 +584,7 @@
   .quotations-topbar-actions {
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 6px;
+    gap: var(--ar-space-1h);
   }
 
   .table-infobar__right {

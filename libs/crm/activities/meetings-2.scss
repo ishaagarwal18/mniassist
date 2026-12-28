@@ -66,7 +66,7 @@
   color: var(--ar-ink-400, #94a3b8);
   font-size: 22px;
   line-height: 1;
-  padding: 2px 6px;
+  padding: var(--ar-space-0h) var(--ar-space-1h);
   border-radius: var(--ar-radius-xs);
   transition: all 0.15s ease;
 
@@ -81,13 +81,13 @@
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 
 .dt__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 /* Join Video Call Banner */
@@ -103,7 +103,7 @@
   .dt__join-left {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--ar-space-2h);
     color: var(--ar-primary, #2563eb);
     min-width: 0;
   }
@@ -173,7 +173,7 @@
 .dt__links {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 .dt__link-pill {
@@ -210,14 +210,14 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 .dt__person-card {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: var(--ar-space-2) 10px;
   background: var(--ar-white, #ffffff);
   border: 1px solid var(--ar-line-200, #e2e8f0);
@@ -274,7 +274,7 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: var(--ar-space-3) 14px;
   background: var(--ar-amber-50, #fffbeb);
   border: 1px solid var(--ar-amber-200, #fef3c7);
@@ -303,7 +303,7 @@
   padding: var(--ar-space-3);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 
   &--cancel {
     background: var(--ar-red-50, #fef2f2);
@@ -329,7 +329,7 @@
 .dt__share-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 .dt__err {
@@ -382,7 +382,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   cursor: pointer;
   transition: all 0.18s ease;
 
@@ -430,8 +430,8 @@
 .ical-features-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 10px 14px;
+  gap: var(--ar-space-1h);
+  padding: var(--ar-space-2h) var(--ar-space-3h);
   background: var(--ar-bg-50, #f8fafc);
   border-radius: var(--ar-radius-inset);
   border: 1px solid var(--ar-line-200, #e2e8f0);
@@ -453,8 +453,8 @@
 .ical-import-loading {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: var(--ar-space-2h);
+  padding: var(--ar-space-2h) var(--ar-space-3h);
   background: var(--ar-blue-50, #eff6ff);
   border: 1px solid var(--ar-blue-200, #bfdbfe);
   border-radius: var(--ar-radius-inset);

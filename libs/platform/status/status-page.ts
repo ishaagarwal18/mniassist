@@ -143,7 +143,7 @@ const REFRESH_MS = 60_000;
     }
     .st__main {
       display: grid;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       max-width: 760px;
       margin: 0 auto;
       padding: var(--ar-space-2) var(--ar-space-4) 48px;
@@ -154,7 +154,7 @@ const REFRESH_MS = 60_000;
       letter-spacing: -0.02em;
     }
     .st__h2 {
-      margin: 18px 0 0;
+      margin: var(--ar-space-4h) 0 0;
       font: 600 var(--ar-fs-lg) var(--ar-font-sans);
     }
     .st__banner {
@@ -202,7 +202,7 @@ const REFRESH_MS = 60_000;
     }
     .inc {
       display: grid;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       padding: 14px var(--ar-space-4);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card, 10px);
@@ -236,7 +236,7 @@ const REFRESH_MS = 60_000;
       color: var(--ar-ink-500);
     }
     .st__help {
-      margin-top: 18px;
+      margin-top: var(--ar-space-4h);
     }
     .st__mail {
       font-family: var(--ar-font-mono);

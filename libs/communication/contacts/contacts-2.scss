@@ -27,7 +27,7 @@
 .subsidiaries-toggle {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font-size: var(--ar-fs-xs);
   font-weight: 500;
   color: var(--ar-ink-500);
@@ -40,7 +40,7 @@
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 
   &--active {
     border-color: var(--ar-blue-500) !important;
@@ -84,7 +84,7 @@
 .btn-control-columns {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 /* 4. Active Filters Ribbon */
@@ -107,7 +107,7 @@
 .chip-filter {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   padding: 2px var(--ar-space-2) 2px 10px;
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
@@ -126,7 +126,7 @@
     cursor: pointer;
     font-size: var(--ar-fs-md);
     line-height: 1;
-    padding: 0 2px;
+    padding: 0 var(--ar-space-0h);
     border-radius: 50%;
 
     &:hover {
@@ -284,7 +284,7 @@
       order: 1 !important;
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       margin: 0 var(--ar-space-3) 0 0 !important;
     }
 
@@ -323,8 +323,8 @@
 .contact-who {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 0;
+  gap: var(--ar-space-2h);
+  padding: var(--ar-space-1h) 0;
   cursor: pointer;
   transition: opacity 0.2s ease;
 
@@ -435,7 +435,7 @@
 .score-badge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   padding: 3px var(--ar-space-2);
   border-radius: var(--ar-radius-inset);
   font-size: var(--ar-fs-xs);
@@ -466,7 +466,7 @@
 .score-bars {
   display: flex;
   align-items: flex-end;
-  gap: 2px;
+  gap: var(--ar-space-0h);
   height: 10px;
 }
 
@@ -545,7 +545,7 @@
     font-size: var(--ar-fs-lg);
     font-weight: 600;
     color: var(--ar-ink-900);
-    margin: 0 0 6px;
+    margin: 0 0 var(--ar-space-1h);
   }
 
   p {

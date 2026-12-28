@@ -128,7 +128,7 @@ const EMPTY: Record<Field, string> = {
       padding: var(--ar-space-5) 22px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .block__t {
       margin: 0;

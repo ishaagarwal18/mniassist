@@ -193,7 +193,7 @@ import { ArSubNav } from './sub-nav';
       background: transparent;
       color: var(--ar-on-attention);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
-      padding: 3px 10px;
+      padding: 3px var(--ar-space-2h);
       min-height: 24px;
       cursor: pointer;
     }
@@ -221,7 +221,7 @@ import { ArSubNav } from './sub-nav';
       background: transparent;
       color: #ffffff;
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
-      padding: 3px 10px;
+      padding: 3px var(--ar-space-2h);
       min-height: 24px;
       cursor: pointer;
     }

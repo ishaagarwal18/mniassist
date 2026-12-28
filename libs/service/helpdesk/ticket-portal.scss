@@ -59,7 +59,7 @@
 .tp__field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 .tp__label {
   font-weight: 600;
@@ -72,7 +72,7 @@
 .tp__req {
   font-style: normal;
   color: var(--tp-bad);
-  margin-left: 2px;
+  margin-left: var(--ar-space-0h);
 }
 .tp__input {
   width: 100%;
@@ -116,7 +116,7 @@ textarea.tp__input {
 .tp__chk {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   font-size: var(--ar-fs-md);
   cursor: pointer;
 }
@@ -154,7 +154,7 @@ textarea.tp__input {
 
 @include bp.phone {
   .tp__card {
-    padding: 18px;
+    padding: var(--ar-space-4h);
   }
   .tp__btn {
     width: 100%;

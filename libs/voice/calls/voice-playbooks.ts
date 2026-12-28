@@ -118,12 +118,12 @@ const ACTIONS: [keyof VoiceAgentTools, string][] = [
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .pb > li {
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-chip);
-      padding: 6px 10px;
+      padding: var(--ar-space-1h) var(--ar-space-2h);
       min-width: 0;
     }
     .pb summary {
@@ -141,9 +141,9 @@ const ACTIONS: [keyof VoiceAgentTools, string][] = [
     .pb__needs,
     .pb__tries {
       margin: 0 0 var(--ar-space-2);
-      padding-left: 18px;
+      padding-left: var(--ar-space-4h);
       display: grid;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       font-size: 0.9em;
     }
     .pb__missing {

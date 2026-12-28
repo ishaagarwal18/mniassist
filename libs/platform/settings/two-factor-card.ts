@@ -249,7 +249,7 @@ const LOW_RECOVERY_CODES = 3;
     .tf__state {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .tf__note {
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
@@ -270,10 +270,10 @@ const LOW_RECOVERY_CODES = 3;
     }
     .tf__steps {
       margin: 0;
-      padding-left: 18px;
+      padding-left: var(--ar-space-4h);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .tf__steps p {
@@ -282,7 +282,7 @@ const LOW_RECOVERY_CODES = 3;
     .tf__qr {
       display: flex;
       justify-content: center;
-      margin: 6px 0;
+      margin: var(--ar-space-1h) 0;
     }
     .tf__key {
       font: 500 var(--ar-fs-sm) var(--ar-font-mono);
@@ -298,7 +298,7 @@ const LOW_RECOVERY_CODES = 3;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 6px var(--ar-space-6);
-      margin: 14px 0;
+      margin: var(--ar-space-3h) 0;
       padding: var(--ar-space-3) var(--ar-space-4);
       list-style: none;
       border-radius: var(--ar-radius-chip);
@@ -324,7 +324,7 @@ const LOW_RECOVERY_CODES = 3;
       cursor: pointer;
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
-      margin-left: 6px;
+      margin-left: var(--ar-space-1h);
     }
   `,
 })

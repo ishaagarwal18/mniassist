@@ -591,7 +591,7 @@ const EMPTY_FORM: ConnectionForm = {
     @use 'breakpoints' as bp;
     .ga {
       display: grid;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
       align-content: start;
     }
@@ -614,7 +614,7 @@ const EMPTY_FORM: ConnectionForm = {
     .ga__filters {
       display: flex;
       gap: var(--ar-space-2);
-      margin-bottom: 10px;
+      margin-bottom: var(--ar-space-2h);
     }
     .ga__filters input {
       flex: 1;
@@ -641,7 +641,7 @@ const EMPTY_FORM: ConnectionForm = {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 10px var(--ar-space-4);
-      margin: 10px 0;
+      margin: var(--ar-space-2h) 0;
     }
     .ga__form label {
       display: grid;
@@ -650,7 +650,7 @@ const EMPTY_FORM: ConnectionForm = {
     }
     .ga__form .ga__check {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-items: center;
     }
     .ga__wide {
@@ -683,14 +683,14 @@ const EMPTY_FORM: ConnectionForm = {
     }
     .ga__code {
       overflow-x: auto;
-      padding: 10px;
+      padding: var(--ar-space-2h);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
       font: 400 var(--ar-fs-xs) var(--ar-font-mono, monospace);
     }
     .ga__detail {
       display: grid;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .ga__h {

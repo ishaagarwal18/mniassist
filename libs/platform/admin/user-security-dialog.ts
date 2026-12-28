@@ -140,10 +140,10 @@ const FOREVER_MS = 50 * 365 * 24 * 3_600_000;
     .us__chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .us__muted {
-      margin: 10px 0;
+      margin: var(--ar-space-2h) 0;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -157,7 +157,7 @@ const FOREVER_MS = 50 * 365 * 24 * 3_600_000;
     .us__row {
       display: flex;
       align-items: flex-end;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .us__row .fld {
       flex: 1;

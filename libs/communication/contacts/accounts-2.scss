@@ -4,7 +4,7 @@
 .ac-cell-loc {
   display: inline-flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
   vertical-align: middle;
 }
 
@@ -113,7 +113,7 @@
 .ac-contacts-total {
   opacity: 0.85;
   font-weight: 400;
-  margin-left: 2px;
+  margin-left: var(--ar-space-0h);
 }
 
 /* Row Action Buttons (Standardized 30x30px) */
@@ -222,7 +222,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--ar-space-3);
-  padding-bottom: 14px;
+  padding-bottom: var(--ar-space-3h);
   border-bottom: 1px solid var(--ar-line-200);
   margin-bottom: var(--ar-space-3);
   flex-wrap: wrap;
@@ -289,7 +289,7 @@ ul.pp {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 14px;
+  gap: var(--ar-space-3h);
   padding: var(--ar-space-3) 14px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
@@ -306,7 +306,7 @@ ul.pp {
 .pp__who {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
   min-width: 0;
   flex: 1 1 160px;
 }
@@ -385,7 +385,7 @@ ul.pp {
 .pp__actions {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   flex-shrink: 0;
 }
 
@@ -394,7 +394,7 @@ ul.pp {
   align-items: center !important;
   gap: var(--ar-space-1) !important;
   height: 30px !important;
-  padding: 0 10px !important;
+  padding: 0 var(--ar-space-2h) !important;
   font-size: 0.75rem !important;
   font-weight: 500 !important;
   border: 1px solid var(--ar-line-200) !important;
@@ -414,7 +414,7 @@ ul.pp {
   align-items: center !important;
   gap: var(--ar-space-1) !important;
   height: 30px !important;
-  padding: 0 10px !important;
+  padding: 0 var(--ar-space-2h) !important;
   font-size: 0.75rem !important;
   font-weight: 500 !important;
   border: 1px solid var(--ar-red-200) !important;
@@ -442,7 +442,7 @@ ul.pp {
 .pp-subview__header {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 
 .pp-subview__title {
@@ -471,7 +471,7 @@ ul.pp-candidates-list {
   align-items: center;
   justify-content: space-between;
   gap: var(--ar-space-3);
-  padding: 10px 14px;
+  padding: var(--ar-space-2h) var(--ar-space-3h);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -486,7 +486,7 @@ ul.pp-candidates-list {
 .pp-candidate-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
   min-width: 0;
   flex: 1;
 }
@@ -499,7 +499,7 @@ ul.pp-candidates-list {
 .pp-candidate-meta {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 400 0.75rem var(--ar-font-sans);
   color: var(--ar-ink-400);
   flex-wrap: wrap;

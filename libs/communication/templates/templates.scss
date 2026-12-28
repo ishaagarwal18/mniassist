@@ -12,7 +12,7 @@
   padding: 18px var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 
 .tpl__numbar {
@@ -100,7 +100,7 @@
 .tp__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   justify-content: flex-end;
 }
 
@@ -131,8 +131,8 @@
 .tp__btns {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 2px;
+  gap: var(--ar-space-1h);
+  margin-top: var(--ar-space-0h);
 }
 .tp__btn {
   padding: 3px 9px;
@@ -143,7 +143,7 @@
 }
 
 .tp__reject {
-  margin: 2px 0 0;
+  margin: var(--ar-space-0h) 0 0;
   padding: var(--ar-space-2) 10px;
   border-radius: var(--ar-radius-inset);
   background: var(--ar-red-100);
@@ -158,7 +158,7 @@
   justify-content: space-between;
   gap: var(--ar-space-3);
   margin-top: var(--ar-space-1);
-  padding-top: 10px;
+  padding-top: var(--ar-space-2h);
   border-top: 1px solid var(--ar-line-200);
 }
 .tp__when {

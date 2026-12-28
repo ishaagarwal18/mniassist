@@ -72,7 +72,7 @@ function grantError(e: unknown): string {
     }
     .xl__card {
       display: grid;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       width: 380px;
       max-width: 100%;
       padding: 30px;

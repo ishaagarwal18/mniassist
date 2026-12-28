@@ -106,7 +106,7 @@ import { ArReminderChannels } from './reminder-channels';
   `,
   styles: `
     .sd__what {
-      margin: 0 0 10px;
+      margin: 0 0 var(--ar-space-2h);
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
@@ -126,7 +126,7 @@ import { ArReminderChannels } from './reminder-channels';
       display: flex;
       gap: var(--ar-space-2);
       align-items: center;
-      padding: 7px 10px;
+      padding: 7px var(--ar-space-2h);
       cursor: pointer;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
@@ -137,7 +137,7 @@ import { ArReminderChannels } from './reminder-channels';
     }
     .sd__result {
       margin: 0;
-      padding-left: 18px;
+      padding-left: var(--ar-space-4h);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-1);

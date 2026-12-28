@@ -306,7 +306,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       }
       .coa-actions {
         display: inline-flex;
-        gap: 10px;
+        gap: var(--ar-space-2h);
       }
       .coa-link {
         border: 0;
@@ -475,7 +475,7 @@ import { ArGrid } from '@autoreach/ui/grid';
         font-weight: 700;
         background: var(--ar-bg-100);
         color: var(--ar-ink-900);
-        padding: 2px 6px;
+        padding: var(--ar-space-0h) var(--ar-space-1h);
         border-radius: var(--ar-radius-xs);
         font-size: 0.85rem;
       }
@@ -500,21 +500,21 @@ import { ArGrid } from '@autoreach/ui/grid';
         color: var(--ar-ink-500);
         background: var(--ar-bg-50);
         border: 1px solid var(--ar-line-200);
-        padding: 2px 6px;
+        padding: var(--ar-space-0h) var(--ar-space-1h);
         border-radius: 3px;
       }
 
       .nature-tag {
         font-size: 0.72rem;
         font-weight: 600;
-        padding: 2px 5px;
+        padding: var(--ar-space-0h) 5px;
         border-radius: 3px;
-        background: #fef3c7;
+        background: var(--ar-amber-100);
         color: var(--ar-amber-600);
 
         &.nature-dr {
           background: var(--ar-blue-100);
-          color: #0369a1;
+          color: var(--ar-info-600);
         }
       }
 
@@ -524,10 +524,10 @@ import { ArGrid } from '@autoreach/ui/grid';
         font-weight: 700;
 
         &.text-debit {
-          color: #0284c7;
+          color: var(--ar-info-600);
         }
         &.text-credit {
-          color: #16a34a;
+          color: var(--ar-green-600);
         }
       }
 
@@ -537,7 +537,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       .empty-cell {
         text-align: center;
         padding: 2.5rem 1rem;
-        color: #94a3b8;
+        color: var(--ar-ink-400);
       }
 
       .modal-body-container {

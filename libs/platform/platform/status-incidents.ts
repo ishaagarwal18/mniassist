@@ -221,7 +221,7 @@ function localInput(utc?: string | null): string {
   styles: `
     .si {
       display: grid;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
       align-content: start;
     }
@@ -267,7 +267,7 @@ function localInput(utc?: string | null): string {
     }
     .si__parts {
       display: grid;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       margin: 0;
       padding: 0;
       border: 0;
@@ -276,7 +276,7 @@ function localInput(utc?: string | null): string {
     .si__when {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .si__error {
       margin: 0;

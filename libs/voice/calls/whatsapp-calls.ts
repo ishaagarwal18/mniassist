@@ -324,7 +324,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       padding: var(--ar-space-3) var(--ar-space-4);
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       position: relative;
       overflow: hidden;
       transition:
@@ -380,7 +380,7 @@ import { ArGrid } from '@autoreach/ui/grid';
 
     .wa__bulk {
       display: flex;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: center;
       padding: var(--ar-space-2) 14px;
       background: var(--ar-bg-50);
@@ -398,7 +398,7 @@ import { ArGrid } from '@autoreach/ui/grid';
     }
     .wa__toggle {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-items: center;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
@@ -431,13 +431,13 @@ import { ArGrid } from '@autoreach/ui/grid';
       color: var(--ar-ink-500);
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 10px 14px;
+      padding: var(--ar-space-2h) var(--ar-space-3h);
       background: var(--ar-bg-50);
       border-bottom: 2px solid var(--ar-line-200);
       white-space: nowrap;
     }
     .tbl td {
-      padding: 10px 14px;
+      padding: var(--ar-space-2h) var(--ar-space-3h);
       border-bottom: 1px solid var(--ar-line-200);
       color: var(--ar-ink-900);
       vertical-align: middle;

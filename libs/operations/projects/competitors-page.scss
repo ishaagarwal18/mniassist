@@ -15,7 +15,7 @@
   padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 .cb__layout {
   display: grid;
@@ -58,7 +58,7 @@
 }
 .cb__brand {
   display: grid;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   overflow-wrap: anywhere;
 }
 .cb__brand h3 {
@@ -85,7 +85,7 @@
   border-style: dashed;
 }
 .cb__empty p {
-  margin-top: 6px;
+  margin-top: var(--ar-space-1h);
 }
 @include bp.tablet {
   .cb__layout {

@@ -91,7 +91,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .xl__muted {
-      margin: 0 0 10px;
+      margin: 0 0 var(--ar-space-2h);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }

@@ -142,17 +142,17 @@ export class VoiceComplianceService {
       gap: var(--ar-space-2);
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
-      padding-bottom: 6px;
+      padding-bottom: var(--ar-space-1h);
     }
     .ac__text {
       flex: 1 1 320px;
       min-width: 0;
     }
     .ac__rules {
-      margin: 14px 0 0;
-      padding-left: 18px;
+      margin: var(--ar-space-3h) 0 0;
+      padding-left: var(--ar-space-4h);
       display: grid;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }

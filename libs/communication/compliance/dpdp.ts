@@ -188,7 +188,7 @@ const FIELDS: {
       padding: var(--ar-space-4) var(--ar-space-5) var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       max-width: 980px;
     }
     .dp__sum {
@@ -210,7 +210,7 @@ const FIELDS: {
     }
     .check {
       display: flex;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: flex-start;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
@@ -219,7 +219,7 @@ const FIELDS: {
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .check p {
-      margin: 2px 0 0;
+      margin: var(--ar-space-0h) 0 0;
       color: var(--ar-ink-500);
       font-size: var(--ar-fs-sm);
       line-height: 1.45;
@@ -231,7 +231,7 @@ const FIELDS: {
       padding: 14px var(--ar-space-4);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .card h2 {
       margin: 0;
@@ -241,7 +241,7 @@ const FIELDS: {
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .grid .wide {
       grid-column: 1 / -1;

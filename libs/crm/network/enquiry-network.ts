@@ -52,7 +52,7 @@ import { ArRouteLeadDialog } from './route-lead-dialog';
     .en {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-items: flex-start;
     }
     .en__t {

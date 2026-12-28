@@ -259,7 +259,7 @@ import { ArWalletCreditDialog } from './wallet-credit-dialog';
     }
     .ta-empty {
       color: var(--ar-ink-400);
-      padding: 14px 0;
+      padding: var(--ar-space-3h) 0;
     }
     .link {
       border: 0;

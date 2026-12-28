@@ -27,7 +27,7 @@ import { ArIcon } from './icon';
     :host {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .ar-field__label {
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);

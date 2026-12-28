@@ -11,7 +11,7 @@
   padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
   max-width: 900px;
 }
 .os__table {
@@ -46,7 +46,7 @@
 .os__grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: var(--ar-space-2h);
   align-items: end;
 }
 .os__wide {
@@ -60,12 +60,12 @@
 .os__check {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
 .os__muted {
-  margin: 0 0 10px;
+  margin: 0 0 var(--ar-space-2h);
   color: var(--ar-ink-400);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }

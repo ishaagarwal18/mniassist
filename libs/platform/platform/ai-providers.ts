@@ -519,7 +519,7 @@ export class AiProviderSettingsService {
     .keyhead {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: center;
     }
     .keyfields {
@@ -585,7 +585,7 @@ export class AiProviderSettingsService {
     .switch {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       cursor: pointer;
     }
     .badge--on {

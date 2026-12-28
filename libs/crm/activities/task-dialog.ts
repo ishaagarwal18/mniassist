@@ -208,7 +208,7 @@ const REMINDERS: { label: string; minutes: number | null }[] = [
   `,
   styles: `
     .td__hint {
-      margin: 0 0 10px;
+      margin: 0 0 var(--ar-space-2h);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }

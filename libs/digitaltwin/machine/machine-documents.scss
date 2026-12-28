@@ -9,14 +9,14 @@
   padding: 14px var(--ar-space-4);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .md__head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .md__muted {
   margin: 0;
@@ -26,8 +26,8 @@
 .md__form {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 10px 14px;
-  padding: 10px 0;
+  gap: var(--ar-space-2h) var(--ar-space-3h);
+  padding: var(--ar-space-2h) 0;
   @include bp.tablet {
     grid-template-columns: 1fr;
   }
@@ -52,7 +52,7 @@
 .md__link {
   background: none;
   border: 0;
-  padding: 0 0 0 6px;
+  padding: 0 0 0 var(--ar-space-1h);
   cursor: pointer;
   text-decoration: underline;
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);

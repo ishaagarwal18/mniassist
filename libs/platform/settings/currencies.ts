@@ -142,7 +142,7 @@ import { ArBanner, ArButton } from '@autoreach/ui';
       padding: var(--ar-space-5) 22px;
     }
     .block__t {
-      margin: 0 0 14px;
+      margin: 0 0 var(--ar-space-3h);
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
@@ -172,7 +172,7 @@ import { ArBanner, ArButton } from '@autoreach/ui';
     .chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       padding: 6px var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-pill);

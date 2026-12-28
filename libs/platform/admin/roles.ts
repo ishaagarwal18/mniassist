@@ -348,7 +348,7 @@ export interface RoleTreeRow {
     .row-role {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .row-role__editor {
       min-width: 120px;
@@ -374,7 +374,7 @@ export interface RoleTreeRow {
     .perm {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       cursor: pointer;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
@@ -444,7 +444,7 @@ export interface RoleTreeRow {
       gap: 7px;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
-      margin-top: 10px;
+      margin-top: var(--ar-space-2h);
     }
     .fld {
       display: block;

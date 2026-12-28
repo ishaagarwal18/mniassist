@@ -303,7 +303,7 @@ const EMPTY: UpdateWorkspaceProfileInput = {
       padding: var(--ar-space-5) 22px;
     }
     .block__t {
-      margin: 0 0 14px;
+      margin: 0 0 var(--ar-space-3h);
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
@@ -345,7 +345,7 @@ const EMPTY: UpdateWorkspaceProfileInput = {
     .preview {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }

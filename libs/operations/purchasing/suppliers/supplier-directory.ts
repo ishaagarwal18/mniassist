@@ -206,7 +206,7 @@ import {
     :host {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       min-width: 0;
     }
     .sd__bar,
@@ -223,7 +223,7 @@ import {
     .sd__sort {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .sd__label {
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -232,7 +232,7 @@ import {
     .sd__seg {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .sd__chip {
       border: 1px solid var(--ar-line-200, #e5e7eb);
@@ -249,14 +249,14 @@ import {
       background: var(--ar-bg-100);
     }
     .sd__n {
-      margin-left: 2px;
+      margin-left: var(--ar-space-0h);
       font-variant-numeric: tabular-nums;
       color: var(--ar-ink-500);
     }
     .sd__dues {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .sd__hint {
@@ -276,7 +276,7 @@ import {
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -334,7 +334,7 @@ import {
       color: var(--ar-teal-700, #0f766e);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       cursor: pointer;
-      padding: 2px 6px;
+      padding: var(--ar-space-0h) var(--ar-space-1h);
       text-decoration: none;
     }
     .act:disabled {

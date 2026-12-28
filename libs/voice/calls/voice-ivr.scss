@@ -10,7 +10,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 18px 22px 40px;
+  padding: var(--ar-space-4h) 22px 40px;
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-4);
@@ -24,7 +24,7 @@
 
 .vi__err {
   margin: 0;
-  padding: 10px 14px;
+  padding: var(--ar-space-2h) var(--ar-space-3h);
   background: var(--ar-red-100);
   color: var(--ar-red-600);
   border-radius: var(--ar-radius-control);
@@ -35,12 +35,12 @@
 .vi__status {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .vi__tile {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: 10px var(--ar-space-3);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -104,7 +104,7 @@
   padding: var(--ar-space-4) 18px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .vi__section-title {
   margin: 0;
@@ -117,7 +117,7 @@
   color: var(--ar-ink-900);
 }
 .vi__once {
-  margin-left: 6px;
+  margin-left: var(--ar-space-1h);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
   text-transform: uppercase;
@@ -140,7 +140,7 @@
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-green-600);
 }
@@ -178,7 +178,7 @@
 .vi__menu {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 18px;
+  gap: var(--ar-space-4h);
   align-items: start;
 
   @include bp.tablet {
@@ -194,7 +194,7 @@
 .vi__side {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
   position: sticky;
   top: 0;
 
@@ -223,7 +223,7 @@
 .vi__card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: 14px var(--ar-space-4);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
@@ -237,7 +237,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   flex-wrap: wrap;
 
   h3 {
@@ -298,12 +298,12 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 .vi__branch {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   min-height: 34px;
 }
 .vi__branch--none {
@@ -316,7 +316,7 @@
   place-items: center;
   min-width: 30px;
   height: 30px;
-  padding: 0 6px;
+  padding: 0 var(--ar-space-1h);
   border: 1px solid var(--ar-line-300);
   border-bottom-width: 3px;
   border-radius: var(--ar-radius-control);
@@ -331,7 +331,7 @@
   flex: 1;
   min-width: 0;
   display: flex;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   align-items: baseline;
   flex-wrap: wrap;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
@@ -383,7 +383,7 @@
 /* try it */
 .vi__try {
   display: flex;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .vi__try-key {
   display: flex;
@@ -408,7 +408,7 @@
   li {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: var(--ar-space-1h);
     padding: 10px var(--ar-space-3);
     border-left: 3px solid var(--ar-teal-600);
     background: var(--ar-bg-100);
@@ -455,9 +455,9 @@
 .vi__step {
   display: grid;
   grid-template-columns: 32px minmax(0, 1fr);
-  gap: 14px;
+  gap: var(--ar-space-3h);
   position: relative;
-  padding-bottom: 18px;
+  padding-bottom: var(--ar-space-4h);
 
   &:not(:last-child)::before {
     content: '';
@@ -492,13 +492,13 @@
   padding: 14px var(--ar-space-4);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   min-width: 0;
 }
 .vi__step-head {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   flex-wrap: wrap;
 
   .vi__section-title {
@@ -584,13 +584,13 @@
 .vi__lines {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
   max-width: 920px;
 }
 .vi__trunk {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-  gap: 10px;
+  gap: var(--ar-space-2h);
   align-items: end;
 
   .vi__row {

@@ -16,7 +16,7 @@
 .pp__toggle {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-600);
 }
@@ -36,7 +36,7 @@
 .pp__card {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   padding: 14px var(--ar-space-4);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
@@ -85,9 +85,9 @@
 }
 .pp__actions {
   margin-top: auto;
-  padding-top: 6px;
+  padding-top: var(--ar-space-1h);
   display: flex;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 .pf {
@@ -106,7 +106,7 @@
 .pf__check {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   margin-top: var(--ar-space-1);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-600);
@@ -125,7 +125,7 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
   gap: 6px var(--ar-space-3);
-  margin-top: 6px;
+  margin-top: var(--ar-space-1h);
   max-height: 220px;
   overflow: auto;
   padding: var(--ar-space-2) 10px;
@@ -135,7 +135,7 @@
 .pf__mod {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
