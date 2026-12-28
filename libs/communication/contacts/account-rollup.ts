@@ -105,12 +105,14 @@ export class ArAccountRollup {
 
   protected stageColor(stage: string): string {
     const s = stage.toLowerCase();
-    if (s.includes('won') || s.includes('closed won')) return '#0D9488'; // teal
-    if (s.includes('lost') || s.includes('dropped')) return '#EF4444'; // red
-    if (s.includes('negotiat') || s.includes('proposal')) return '#7C3AED'; // purple
-    if (s.includes('qualif') || s.includes('contacted') || s.includes('meeting')) return '#2563EB'; // blue
-    if (s.includes('enquiry') || s.includes('lead') || s.includes('new')) return '#D97706'; // amber
-    return '#64748B'; // slate
+    if (s.includes('won') || s.includes('closed won')) return 'var(--ar-ai-700)'; // teal
+    if (s.includes('lost') || s.includes('dropped')) return 'var(--ar-red-500)'; // red
+    if (s.includes('negotiat') || s.includes('proposal')) return 'var(--ar-violet-600)'; // purple
+    if (s.includes('qualif') || s.includes('contacted') || s.includes('meeting'))
+      return 'var(--ar-blue-500)'; // blue
+    if (s.includes('enquiry') || s.includes('lead') || s.includes('new'))
+      return 'var(--ar-amber-500)'; // amber
+    return 'var(--ar-ink-400)'; // slate
   }
 
   protected activeContacts(r: CustomerAccountRollupDto): AccountContactDto[] {

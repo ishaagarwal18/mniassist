@@ -240,7 +240,7 @@ import { PageContextService } from './page-context.service';
       opacity: 0;
     }
     .sn__star:hover {
-      color: #c98d00;
+      color: var(--ar-amber-600);
     }
     .sn__item:hover .sn__star,
     .sn__star:focus-visible,
@@ -248,7 +248,7 @@ import { PageContextService } from './page-context.service';
       opacity: 1;
     }
     .sn__star--on {
-      color: #e0a100;
+      color: var(--ar-amber-500);
     }
     .sn__phone {
       display: none;

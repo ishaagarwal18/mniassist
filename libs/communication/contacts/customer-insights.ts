@@ -382,13 +382,20 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
             <!-- Circular SVG Progress Gauge (radius 30, dasharray 188.5) -->
             <div class="ah-gauge-container">
               <svg class="ah-gauge" viewBox="0 0 80 80" width="80" height="80">
-                <circle cx="40" cy="40" r="30" fill="none" stroke="#E2E8F0" stroke-width="7" />
                 <circle
                   cx="40"
                   cy="40"
                   r="30"
                   fill="none"
-                  [attr.stroke]="scoreColor(h.score)"
+                  [style.stroke]="'var(--ar-line-200)'"
+                  stroke-width="7"
+                />
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="30"
+                  fill="none"
+                  [style.stroke]="scoreColor(h.score)"
                   stroke-width="7"
                   stroke-linecap="round"
                   stroke-dasharray="188.5"
@@ -568,9 +575,9 @@ export class ArCustomerInsights {
   }
 
   protected scoreColor(score: number): string {
-    if (score >= 80) return '#10B981';
-    if (score >= 50) return '#F59E0B';
-    return '#EF4444';
+    if (score >= 80) return 'var(--ar-green-500)';
+    if (score >= 50) return 'var(--ar-amber-500)';
+    return 'var(--ar-red-500)';
   }
 
   private async load(customerId: string, contactId: string | null): Promise<void> {

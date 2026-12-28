@@ -285,7 +285,7 @@ const plusDaysLocal = (days: number) =>
 
         .btn-clear-bom {
           background: none;
-          border: 1px solid #86efac;
+          border: 1px solid var(--ar-green-200);
           color: var(--ar-green-600);
           padding: 0.35rem 0.75rem;
           border-radius: var(--ar-radius-xs);
@@ -348,7 +348,7 @@ const plusDaysLocal = (days: number) =>
 
         &:focus {
           outline: none;
-          border-color: #0284c7;
+          border-color: var(--ar-info-600);
           box-shadow: var(--ar-focus-ring);
         }
       }

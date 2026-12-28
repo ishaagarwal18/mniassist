@@ -294,7 +294,7 @@ import { ArGrid } from '@autoreach/ui/grid';
           border-left: 4px solid var(--ar-amber-500);
         }
         &.teal {
-          border-left: 4px solid #0d9488;
+          border-left: 4px solid var(--ar-ai-700);
         }
         &.red {
           border-left: 4px solid var(--ar-red-500);

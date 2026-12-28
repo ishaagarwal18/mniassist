@@ -413,6 +413,15 @@
   min-height: 0;
 }
 
+/* The global grid rule (styles.scss) unwraps every ancestor of a medium-width grid with `flex: 0 0 auto`, which is right for
+   column layouts but made this pane, a row item beside the segments list, as wide as the grid's content. At that width the
+   grid stopped being medium, the rule switched off, the pane shrank, the grid became medium again, and the page flickered for
+   ever. The pane keeps its row sizing; the extra :not(#_) calls out-rank the global rule's specificity. */
+.contacts > .table-pane:not(#_):not(#_):not(#_):not(#_):not(#_):not(#_) {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+}
+
 /* 1. Topbar Navigation & Actions */
 .contacts-topbar-actions {
   display: flex;

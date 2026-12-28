@@ -443,7 +443,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
           border-left: 4px solid var(--ar-red-500);
         }
         &.teal {
-          border-left: 4px solid #0d9488;
+          border-left: 4px solid var(--ar-ai-700);
         }
 
         .label {
