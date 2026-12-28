@@ -104,7 +104,7 @@ describe('AI impact report', () => {
     );
     expect(tiles.some((t) => t.startsWith('AI calls 120'))).toBe(true);
     expect(tiles.some((t) => t.startsWith('Goal met 70%'))).toBe(true);
-    expect(tiles.some((t) => t.startsWith('Meetings and leads 30'))).toBe(true);
+    expect(tiles.some((t) => t.startsWith('Meetings and enquiries 30'))).toBe(true);
     expect(tiles.some((t) => t.startsWith('AI cost ₹1,500'))).toBe(true);
     const text = root.textContent!;
     expect(text).toContain('Estimated saving');

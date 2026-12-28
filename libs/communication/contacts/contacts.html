@@ -1,7 +1,7 @@
 <ar-topbar
   title="Contacts"
   subtitle="Manage individual contacts, roles, marketing consent and customer scores in one place."
-  help="Your full customer list. Consent is shown with both a label and a colour — an imported list is flagged as the weakest evidence you have that someone agreed to be messaged."
+  help="Your full list of contacts. Consent is shown with both a label and a colour — an imported list is flagged as the weakest evidence you have that someone agreed to be messaged."
 >
   <div actions class="contacts-topbar-actions">
     @if (canExport()) {
@@ -433,7 +433,7 @@
         </div>
       } @else if (loadError()) {
         <div class="directory-error" role="alert">
-          <p>Could not load customer contacts from server.</p>
+          <p>Could not load contacts from the server.</p>
           <button ar-button type="button" variant="ghost" (click)="retry()">Try again</button>
         </div>
       } @else {
@@ -761,7 +761,7 @@
             }
           </div>
           <span class="drawer-company" translate="no">{{
-            pc.company || 'Independent Customer'
+            pc.company || 'No company'
           }}</span>
         </div>
       </div>

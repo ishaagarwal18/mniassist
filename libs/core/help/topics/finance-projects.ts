@@ -2006,7 +2006,7 @@ export const FINANCE_PROJECTS_TOPICS: Readonly<Record<string, HelpTopic>> = {
       'As the OEM: click Invite a dealer, give the territory and share the code, then Edit territory for each dealer as needed.',
       'Route an enquiry to a dealer from the board. Track it under Your queue, Waiting, With dealers, Won and Lost.',
       'Use Take back or Route again if a dealer is not acting on a lead.',
-      'As a dealer: enter the OEM’s invite code, then accept or decline each lead under Leads for us.',
+      'As a dealer: enter the OEM’s invite code, then accept or decline each lead under Enquiries for us.',
     ],
     tips: [
       'Joining an OEM’s network is free on every plan; running your own network is part of Enterprise.',
@@ -2015,7 +2015,7 @@ export const FINANCE_PROJECTS_TOPICS: Readonly<Record<string, HelpTopic>> = {
     fields: [
       { name: 'Settings · Invite a dealer', text: 'Network settings, and a new dealer invite.' },
       {
-        name: 'Routed leads · Dealers · Leads for us',
+        name: 'Routed enquiries · Dealers · Enquiries for us',
         text: 'Leads you sent, your dealers, and leads OEMs have offered you.',
       },
       {
@@ -2032,7 +2032,7 @@ export const FINANCE_PROJECTS_TOPICS: Readonly<Record<string, HelpTopic>> = {
         text: 'The code the dealer enters in their own workspace. It works once, for 14 days.',
       },
       {
-        name: 'Edit territory · Pause new leads · End link',
+        name: 'Edit territory · Pause new enquiries · End link',
         text: 'Change where a dealer gets leads, stop sending them new ones, or end the link.',
       },
       { name: 'Dealer’s name', text: 'In the invite: the dealer company.' },

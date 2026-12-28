@@ -133,7 +133,7 @@ const NETWORK: HelpTopic = {
     'As the OEM: click Invite a dealer and share the code, then Edit territory for each dealer.',
     'Route an enquiry to a dealer. Track it under the With dealers, Waiting, Won and Lost tabs.',
     'Use Take back or Route again if a dealer is not acting on a lead.',
-    'As a dealer: enter the OEM’s invite code, then accept or decline each lead under Leads for us.',
+    'As a dealer: enter the OEM’s invite code, then accept or decline each lead under Enquiries for us.',
   ],
 };
 
