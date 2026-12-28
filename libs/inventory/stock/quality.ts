@@ -11,7 +11,7 @@ import {
   NonConformanceReportDto,
   QualityService,
 } from '@autoreach/api/inventory/quality.service';
-import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArButton, ArChip, ArDialog, ArBanner, ArState } from '@autoreach/ui';
 import { ArPartPicker, PickedPart } from './part-picker';
 
 type Dialog = 'raise' | 'action' | 'close' | 'calibration' | null;
@@ -19,7 +19,7 @@ type Dialog = 'raise' | 'action' | 'close' | 'calibration' | null;
 /** Quality: reports of parts that were not right (a rejected goods receipt raises one itself) and instrument calibration dates. */
 @Component({
   selector: 'ar-quality',
-  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArPartPicker, RouterLink],
+  imports: [ArBanner, ArState, ArTopbar, ArButton, ArChip, ArDialog, ArPartPicker, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -40,65 +40,80 @@ type Dialog = 'raise' | 'action' | 'close' | 'calibration' | null;
 
     <div class="q ar-scroll">
       @if (error(); as e) {
-        <p class="q__err" role="alert">{{ e }}</p>
+        <ar-banner tone="bad">{{ e }}</ar-banner>
       }
       <h2>Calibration due in 30 days</h2>
-      @for (c of due(); track c.id) {
-        <p class="row">
-          <b class="ar-mono">{{ c.partNumber }}</b> {{ c.name }}
-          @if (c.serialNumber) {
-            <span class="when">serial {{ c.serialNumber }}</span>
-          }
-          <ar-chip [tone]="c.daysToDue < 0 ? 'bad' : 'warn'">
-            {{
-              c.daysToDue < 0
-                ? 'Overdue by ' + -c.daysToDue + ' days'
-                : 'Due in ' + c.daysToDue + ' days'
-            }}
-          </ar-chip>
-        </p>
-      } @empty {
-        <p class="when">No instrument is due.</p>
-      }
+      <ar-state
+        [loading]="loading()"
+        [error]="!!loadError()"
+        [errorTitle]="loadError()"
+        what="calibrations"
+        [empty]="!due().length"
+        emptyTitle="No instrument is due."
+        (retry)="reload()"
+      >
+        @for (c of due(); track c.id) {
+          <p class="row">
+            <b class="ar-mono">{{ c.partNumber }}</b> {{ c.name }}
+            @if (c.serialNumber) {
+              <span class="when">serial {{ c.serialNumber }}</span>
+            }
+            <ar-chip [tone]="c.daysToDue < 0 ? 'bad' : 'warn'">
+              {{
+                c.daysToDue < 0
+                  ? 'Overdue by ' + -c.daysToDue + ' days'
+                  : 'Due in ' + c.daysToDue + ' days'
+              }}
+            </ar-chip>
+          </p>
+        }
+      </ar-state>
 
       <h2>Reports</h2>
-      @for (r of reports(); track r.id) {
-        <section class="card">
-          <header>
-            <b class="ar-mono">{{ r.number }}</b>
-            <ar-chip
-              [tone]="r.state === 'Closed' ? 'good' : r.severity === 'Minor' ? 'neutral' : 'bad'"
-            >
-              {{ r.state === 'ActionAssigned' ? 'Action assigned' : r.state }} · {{ r.severity }}
-            </ar-chip>
-            @if (r.partNumber) {
-              <span class="ar-mono">{{ r.partNumber }}</span>
+      <ar-state
+        [loading]="loading()"
+        [error]="false"
+        what="reports"
+        [empty]="!reports().length && !loadError()"
+        emptyTitle="No reports yet."
+        (retry)="reload()"
+      >
+        @for (r of reports(); track r.id) {
+          <section class="card">
+            <header>
+              <b class="ar-mono">{{ r.number }}</b>
+              <ar-chip
+                [tone]="r.state === 'Closed' ? 'good' : r.severity === 'Minor' ? 'neutral' : 'bad'"
+              >
+                {{ r.state === 'ActionAssigned' ? 'Action assigned' : r.state }} · {{ r.severity }}
+              </ar-chip>
+              @if (r.partNumber) {
+                <span class="ar-mono">{{ r.partNumber }}</span>
+              }
+              @if (r.supplierName) {
+                <span>{{ r.supplierName }}</span>
+              }
+            </header>
+            <p>{{ r.description }}</p>
+            @if (r.rootCause) {
+              <p class="when">Cause: {{ r.rootCause }} · Fix: {{ r.correctiveAction }}</p>
             }
-            @if (r.supplierName) {
-              <span>{{ r.supplierName }}</span>
+            @if (r.closingNote) {
+              <p class="when">Closed: {{ r.closingNote }}</p>
             }
-          </header>
-          <p>{{ r.description }}</p>
-          @if (r.rootCause) {
-            <p class="when">Cause: {{ r.rootCause }} · Fix: {{ r.correctiveAction }}</p>
-          }
-          @if (r.closingNote) {
-            <p class="when">Closed: {{ r.closingNote }}</p>
-          }
-          @if (canManage() && r.state !== 'Closed') {
-            <div class="acts">
-              <button ar-button type="button" variant="ghost" (click)="open('action', r)">
-                Record cause and fix
-              </button>
-              <button ar-button type="button" variant="ghost" (click)="open('close', r)">
-                Close
-              </button>
-            </div>
-          }
-        </section>
-      } @empty {
-        <p class="when">No reports yet.</p>
-      }
+            @if (canManage() && r.state !== 'Closed') {
+              <div class="acts">
+                <button ar-button type="button" variant="ghost" (click)="open('action', r)">
+                  Record cause and fix
+                </button>
+                <button ar-button type="button" variant="ghost" (click)="open('close', r)">
+                  Close
+                </button>
+              </div>
+            }
+          </section>
+        }
+      </ar-state>
     </div>
 
     @if (dialog(); as d) {
@@ -205,7 +220,7 @@ type Dialog = 'raise' | 'action' | 'close' | 'calibration' | null;
           }
         }
         @if (dialogError(); as e) {
-          <p class="q__err" role="alert">{{ e }}</p>
+          <ar-banner tone="bad">{{ e }}</ar-banner>
         }
         <div dialogActions>
           <button ar-button type="button" variant="ghost" (click)="dialog.set(null)">Cancel</button>
@@ -256,11 +271,6 @@ type Dialog = 'raise' | 'action' | 'close' | 'calibration' | null;
       display: flex;
       gap: 8px;
     }
-    .q__err {
-      margin: 0;
-      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
-      color: var(--ar-bad-600, #b42318);
-    }
   `,
 })
 export class ArQuality {
@@ -272,6 +282,8 @@ export class ArQuality {
   protected readonly reports = signal<NonConformanceReportDto[]>([]);
   protected readonly due = signal<CalibrationRecordDto[]>([]);
   protected readonly error = signal<string | null>(null);
+  protected readonly loading = signal(true);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly dialogError = signal<string | null>(null);
   protected readonly busy = signal(false);
   protected readonly dialog = signal<Dialog>(null);
@@ -296,7 +308,13 @@ export class ArQuality {
     }[d];
   }
 
+  protected reload(): void {
+    this.loading.set(true);
+    void this.load();
+  }
+
   private async load(): Promise<void> {
+    this.loadError.set(null);
     try {
       const [reports, due] = await Promise.all([
         firstValueFrom(this.api.getReports()),
@@ -305,7 +323,9 @@ export class ArQuality {
       this.reports.set(reports);
       this.due.set(due);
     } catch (e: unknown) {
-      this.error.set(readApiError(e, 'Could not load quality records.'));
+      this.loadError.set(readApiError(e, 'Could not load quality records.'));
+    } finally {
+      this.loading.set(false);
     }
   }
 

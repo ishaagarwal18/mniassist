@@ -16,7 +16,7 @@ import {
 import { ProductService } from '@autoreach/api/library/product.service';
 import { PartDetailsService } from '@autoreach/api/inventory/catalogue.service';
 import { ArScanBox } from '@autoreach/ui/scan-box';
-import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArButton, ArChip, ArDialog, ArBanner, ArState } from '@autoreach/ui';
 import { qty } from './stock-logic';
 
 const SCOPE_LABEL: Record<CycleCountScope, string> = {
@@ -34,7 +34,7 @@ const SCOPE_LABEL: Record<CycleCountScope, string> = {
  */
 @Component({
   selector: 'ar-cycle-counts',
-  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArScanBox, RouterLink],
+  imports: [ArBanner, ArState, ArTopbar, ArButton, ArChip, ArDialog, ArScanBox, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -52,7 +52,7 @@ const SCOPE_LABEL: Record<CycleCountScope, string> = {
 
     <div class="cc ar-scroll">
       @if (error(); as e) {
-        <p class="cc__err" role="alert">{{ e }}</p>
+        <ar-banner tone="bad">{{ e }}</ar-banner>
       }
       @if (notice(); as n) {
         <p class="cc__ok" role="status">{{ n }}</p>
@@ -100,98 +100,105 @@ const SCOPE_LABEL: Record<CycleCountScope, string> = {
           </div>
         }
       </section>
-      @for (c of counts(); track c.id) {
-        <section class="count">
-          <header>
-            <b class="ar-mono">{{ c.number }}</b>
-            <ar-chip [tone]="tone(c.state)">{{ c.state }}</ar-chip>
-            <span>{{ c.name || label(c.scope) }} at {{ c.locationName }}</span>
-            <span class="when">{{ day(c.createdAtUtc) }}</span>
-            <button
-              type="button"
-              class="act"
-              [attr.aria-expanded]="openId() === c.id"
-              (click)="toggle(c)"
-            >
-              {{ openId() === c.id ? 'Hide' : c.state === 'Counting' ? 'Count' : 'Show' }}
-            </button>
-          </header>
-          @if (openId() === c.id) {
-            @if (c.state === 'Counting' && canManage()) {
-              <ar-scan-box label="Scan a part to count one" (code)="scan(c, $event)" />
-            }
-            <table [attr.aria-label]="'Lines of ' + c.number">
-              <thead>
-                <tr>
-                  <th>Part</th>
-                  <th class="num">System says</th>
-                  <th class="num">Counted</th>
-                  <th>Result</th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (l of c.lines; track l.id) {
+      <ar-state
+        [loading]="loading()"
+        [error]="!!loadError()"
+        [errorTitle]="loadError()"
+        what="counts"
+        [empty]="!counts().length"
+        emptyTitle="No counts yet."
+        emptyHint="Use New count to list the parts at a location and enter what you find."
+        (retry)="reload()"
+      >
+        @for (c of counts(); track c.id) {
+          <section class="count">
+            <header>
+              <b class="ar-mono">{{ c.number }}</b>
+              <ar-chip [tone]="tone(c.state)">{{ c.state }}</ar-chip>
+              <span>{{ c.name || label(c.scope) }} at {{ c.locationName }}</span>
+              <span class="when">{{ day(c.createdAtUtc) }}</span>
+              <button
+                type="button"
+                class="act"
+                [attr.aria-expanded]="openId() === c.id"
+                (click)="toggle(c)"
+              >
+                {{ openId() === c.id ? 'Hide' : c.state === 'Counting' ? 'Count' : 'Show' }}
+              </button>
+            </header>
+            @if (openId() === c.id) {
+              @if (c.state === 'Counting' && canManage()) {
+                <ar-scan-box label="Scan a part to count one" (code)="scan(c, $event)" />
+              }
+              <table [attr.aria-label]="'Lines of ' + c.number">
+                <thead>
                   <tr>
-                    <td>
-                      <b class="ar-mono">{{ l.partNumber }}</b> {{ l.description }}
-                    </td>
-                    <td class="num">{{ n(l.systemQuantity) }}</td>
-                    <td class="num">
-                      @if (c.state === 'Counting' && canManage()) {
-                        <input
-                          class="ar-field__input cc__qty"
-                          inputmode="decimal"
-                          [attr.aria-label]="'Counted ' + l.partNumber"
-                          [value]="entered()[l.id]"
-                          (input)="enter(l.id, $any($event.target).value)"
-                        />
-                      } @else {
-                        {{ l.countedQuantity == null ? '—' : n(l.countedQuantity) }}
-                      }
-                    </td>
-                    <td>{{ l.outcome ?? '' }}</td>
+                    <th>Part</th>
+                    <th class="num">System says</th>
+                    <th class="num">Counted</th>
+                    <th>Result</th>
                   </tr>
-                }
-              </tbody>
-            </table>
-            @if (c.state === 'Counting' && canManage()) {
-              <div class="acts">
-                <button
-                  ar-button
-                  type="button"
-                  variant="ghost"
-                  [disabled]="busy()"
-                  (click)="save(c)"
-                >
-                  Save counts
-                </button>
-                <button
-                  ar-button
-                  type="button"
-                  variant="primary"
-                  [disabled]="busy()"
-                  (click)="post(c)"
-                >
-                  Post differences
-                </button>
-                <button
-                  ar-button
-                  type="button"
-                  variant="ghost"
-                  [disabled]="busy()"
-                  (click)="cancel(c)"
-                >
-                  Cancel count
-                </button>
-              </div>
+                </thead>
+                <tbody>
+                  @for (l of c.lines; track l.id) {
+                    <tr>
+                      <td>
+                        <b class="ar-mono">{{ l.partNumber }}</b> {{ l.description }}
+                      </td>
+                      <td class="num">{{ n(l.systemQuantity) }}</td>
+                      <td class="num">
+                        @if (c.state === 'Counting' && canManage()) {
+                          <input
+                            class="ar-field__input cc__qty"
+                            inputmode="decimal"
+                            [attr.aria-label]="'Counted ' + l.partNumber"
+                            [value]="entered()[l.id]"
+                            (input)="enter(l.id, $any($event.target).value)"
+                          />
+                        } @else {
+                          {{ l.countedQuantity == null ? '—' : n(l.countedQuantity) }}
+                        }
+                      </td>
+                      <td>{{ l.outcome ?? '' }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+              @if (c.state === 'Counting' && canManage()) {
+                <div class="acts">
+                  <button
+                    ar-button
+                    type="button"
+                    variant="ghost"
+                    [disabled]="busy()"
+                    (click)="save(c)"
+                  >
+                    Save counts
+                  </button>
+                  <button
+                    ar-button
+                    type="button"
+                    variant="primary"
+                    [disabled]="busy()"
+                    (click)="post(c)"
+                  >
+                    Post differences
+                  </button>
+                  <button
+                    ar-button
+                    type="button"
+                    variant="ghost"
+                    [disabled]="busy()"
+                    (click)="cancel(c)"
+                  >
+                    Cancel count
+                  </button>
+                </div>
+              }
             }
-          }
-        </section>
-      } @empty {
-        <p class="cc__hint">
-          No counts yet. Use New count to list the parts at a location and enter what you find.
-        </p>
-      }
+          </section>
+        }
+      </ar-state>
     </div>
 
     @if (creating()) {
@@ -266,7 +273,7 @@ const SCOPE_LABEL: Record<CycleCountScope, string> = {
           }
         }
         @if (dialogError(); as e) {
-          <p class="cc__err" role="alert">{{ e }}</p>
+          <ar-banner tone="bad">{{ e }}</ar-banner>
         }
         <div dialogActions>
           <button ar-button type="button" variant="ghost" (click)="creating.set(false)">
@@ -348,11 +355,6 @@ const SCOPE_LABEL: Record<CycleCountScope, string> = {
       text-align: left;
       font: inherit;
     }
-    .cc__err {
-      margin: 0;
-      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
-      color: var(--ar-bad-600, #b42318);
-    }
     .cc__ok {
       margin: 0;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -379,6 +381,8 @@ export class ArCycleCounts {
   protected readonly openId = signal<string | null>(null);
   protected readonly entered = signal<Record<string, string>>({});
   protected readonly error = signal<string | null>(null);
+  protected readonly loading = signal(true);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly notice = signal<string | null>(null);
   protected readonly dialogError = signal<string | null>(null);
   protected readonly busy = signal(false);
@@ -422,7 +426,13 @@ export class ArCycleCounts {
     });
   }
 
+  protected reload(): void {
+    this.loading.set(true);
+    void this.load();
+  }
+
   private async load(): Promise<void> {
+    this.loadError.set(null);
     try {
       const [counts, locations] = await Promise.all([
         firstValueFrom(this.api.getCycleCounts()),
@@ -431,7 +441,9 @@ export class ArCycleCounts {
       this.counts.set(counts);
       this.locations.set(locations.filter((l) => l.isActive));
     } catch (e: unknown) {
-      this.error.set(readApiError(e, 'Could not load the counts.'));
+      this.loadError.set(readApiError(e, 'Could not load the counts.'));
+    } finally {
+      this.loading.set(false);
     }
   }
 
