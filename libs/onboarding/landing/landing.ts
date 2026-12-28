@@ -24,6 +24,7 @@ import { socialLinks } from './social-links';
 import { cleanAddress, cleanCin } from './company-details';
 import { environment } from '@env/environment';
 import { startParticles } from './particles';
+import { ArLandingShowcase } from './landing-showcase';
 
 @Component({
   selector: 'ar-landing',
@@ -37,6 +38,7 @@ import { startParticles } from './particles';
     ArLandingAi,
     ArLandingPlans,
     ArLandingFaq,
+    ArLandingShowcase,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './landing.html',

@@ -1,5 +1,6 @@
 /** Particles that gather into a word, scatter from the pointer and return. */
 const SHAPE_TEXT = 'MNI'; // change this to form a different word
+const GATHER_PULL = 0.0015; // lower = slower opening gather
 
 export function startParticles(canvas: HTMLCanvasElement): () => void {
   const ctx = canvas.getContext('2d');
@@ -13,6 +14,7 @@ export function startParticles(canvas: HTMLCanvasElement): () => void {
   let width = 0;
   let height = 0;
   let frame = 0;
+  let age = 0;
   const mouse = { x: -999, y: -999 };
 
   const build = () => {
@@ -59,6 +61,11 @@ export function startParticles(canvas: HTMLCanvasElement): () => void {
 
   const draw = () => {
     ctx.clearRect(0, 0, width, height);
+    // Gentle at first, then firmer so the hover response stays quick.
+    if (dots.length) age++;
+    const t = Math.min(age / 300, 1);
+    const pull = GATHER_PULL + (0.02 - GATHER_PULL) * t * t;
+    const damping = 0.92 - 0.06 * t;
     for (const d of dots) {
       const dx = d.x - mouse.x;
       const dy = d.y - mouse.y;
@@ -69,8 +76,8 @@ export function startParticles(canvas: HTMLCanvasElement): () => void {
         d.vy += (dy / dist) * push;
       }
       // Spring back to the home position, with damping.
-      d.vx = (d.vx + (d.tx - d.x) * 0.02) * 0.86;
-      d.vy = (d.vy + (d.ty - d.y) * 0.02) * 0.86;
+      d.vx = (d.vx + (d.tx - d.x) * pull) * damping;
+      d.vy = (d.vy + (d.ty - d.y) * pull) * damping;
       d.x += d.vx;
       d.y += d.vy;
       ctx.fillStyle = d.c;
