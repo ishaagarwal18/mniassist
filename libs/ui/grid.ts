@@ -207,7 +207,8 @@ export class ArGrid implements OnInit, DoCheck {
     const applyWidth = (width: number, refresh: boolean) => {
       const grid = this.grid;
       const phone = allowCards && width <= PHONE_WIDTH;
-      const compact = allowCards && !phone && width <= COMPACT_WIDTH && hasManyColumns();
+      const narrowScreen = window.innerWidth < CARD_VIEWPORT;
+      const compact = allowCards && !phone && narrowScreen && hasManyColumns();
       const cardMode = phone || compact;
       const medium = !cardMode && width <= MEDIUM_WIDTH && this.arGridTools();
 
@@ -284,11 +285,11 @@ export class ArGrid implements OnInit, DoCheck {
     if (grid.filterSettings?.columns?.length) grid.clearFiltering();
     grid.filterSettings = on
       ? {
-        type: 'FilterBar',
-        mode: 'Immediate',
-        immediateModeDelay: 400,
-        showFilterBarStatus: false,
-      }
+          type: 'FilterBar',
+          mode: 'Immediate',
+          immediateModeDelay: 400,
+          showFilterBarStatus: false,
+        }
       : { type: 'Excel' };
   }
 
@@ -466,8 +467,8 @@ export class ArGrid implements OnInit, DoCheck {
 
 /** The width below which grids keep table rows while scrolling the full page (small laptops). */
 export const MEDIUM_WIDTH = 1100;
-/** The width below which grids show 2-column cards based on actual container space. */
-export const COMPACT_WIDTH = 900;
+/** Screens narrower than this (phones, tablets) show rows as cards; from here up a grid is a full table. */
+export const CARD_VIEWPORT = 1024;
 /** The width below which grids show stacked 1-column cards. */
 export const PHONE_WIDTH = 640;
 /** The width below which grids show stacked rows; matches the phone breakpoint used across the app. */
