@@ -139,7 +139,7 @@
   height: 36px;
   padding: 0 var(--ar-space-4);
   border-radius: var(--ar-radius-inset);
-  background: var(--primary);
+  background: var(--ar-primary);
   color: #ffffff;
   font-size: var(--ar-fs-sm);
   font-weight: 600;
@@ -470,7 +470,7 @@
   border-top-color: var(--primary);
 
   .col__indicator {
-    background: var(--primary);
+    background: var(--ar-primary);
   }
 
   .col__count {

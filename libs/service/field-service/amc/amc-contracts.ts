@@ -541,9 +541,9 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
           }
 
           &.active {
-            background: var(--ar-ink-900);
+            background: var(--ar-primary);
             color: #fff;
-            border-color: #1e293b;
+            border-color: var(--ar-primary);
           }
         }
       }

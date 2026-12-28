@@ -566,6 +566,10 @@
   }
 
   /* Time labels column */
+  .e-time-cells-wrap .e-time-slots span {
+    color: var(--ar-ink-500);
+  }
+
   .e-time-cells-wrap {
     background: var(--ar-bg-50, #f8fafc);
     border-right: 1px solid var(--ar-line-200, #e2e8f0);
