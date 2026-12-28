@@ -220,6 +220,13 @@ await ctx.route(origin + '/**', (route) => {
     ? json({ totalCount: 0, items: [] })
     : json({ error: { message: 'stub' } }, 404);
 });
+await ctx.addInitScript(() => {
+  document.addEventListener('DOMContentLoaded', () => {
+    const st = document.createElement('style');
+    st.textContent = '*,*::before,*::after{transition:none!important;animation:none!important}';
+    document.head.appendChild(st);
+  });
+});
 const page = await ctx.newPage();
 const targets = Object.entries(modules)
   .filter(([m]) => !only || m === only)
@@ -240,7 +247,7 @@ for (const [module, path] of targets) {
     await page.evaluate((t) => {
       document.documentElement.setAttribute('data-theme', t);
     }, theme);
-    await page.waitForTimeout(800);
+    await page.waitForTimeout(Number(process.env.THEME_WAIT) || 800);
     if (process.env.PROBE) {
       const probe = await page.evaluate(
         ([sel, th]) => {
@@ -252,13 +259,46 @@ for (const [module, path] of targets) {
             bg: cs.backgroundColor,
             color: cs.color,
             bgImage: cs.backgroundImage.slice(0, 80),
-            white: getComputedStyle(document.documentElement).getPropertyValue('--ar-white'),
+            white: cs.getPropertyValue('--ar-white'),
+            ink: cs.getPropertyValue('--ar-ink-900'),
+            parent:
+              el.parentElement?.className +
+              ' > ' +
+              (el.closest('[class*=card],[class*=dialog]')?.className || ''),
             cls: el.className,
           });
         },
         [process.env.PROBE, theme],
       );
       console.log(path, theme, probe);
+      if (process.env.RULES) {
+        console.log(
+          await page.evaluate((sel) => {
+            const el = document.querySelector(sel);
+            const out = [];
+            const walk = (rules) => {
+              for (const r of rules) {
+                try {
+                  if (r.cssRules && !r.selectorText) walk(r.cssRules);
+                  else if (
+                    r.selectorText &&
+                    el.matches(r.selectorText) &&
+                    /background|color/.test(r.cssText) &&
+                    /(^|[ ;{])(background|color|background-color)\s*:/.test(r.cssText)
+                  )
+                    out.push(r.cssText.slice(0, 900));
+                } catch {}
+              }
+            };
+            for (const sh of document.styleSheets) {
+              try {
+                walk(sh.cssRules);
+              } catch {}
+            }
+            return out.slice(0, 14).join('\n');
+          }, process.env.PROBE),
+        );
+      }
       if (process.env.ROWS)
         console.log(
           '  grid rows:',
