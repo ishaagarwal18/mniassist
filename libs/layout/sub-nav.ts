@@ -1,10 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
-  DestroyRef,
   ElementRef,
-  afterNextRender,
-  effect,
   computed,
   inject,
   signal,
@@ -33,7 +30,6 @@ import { PageContextService } from './page-context.service';
         <nav
           class="sn"
           [class.sn--open]="open()"
-          [class.sn--compact]="compact()"
           [attr.aria-label]="i18n.t(group.heading ?? 'Menu')"
         >
           <!-- On a phone the screen's menu and ⋯ buttons sit up here, above the tabs (the top bar hides its own). -->
@@ -276,20 +272,7 @@ import { PageContextService } from './page-context.service';
     .sn__brand {
       display: none;
     }
-    /* Names show while they all fit; when they don't, the other pages fold to icons (name on hover). */
-    .sn__track {
-      flex-wrap: nowrap;
-    }
-    /* Not in drawer mode: there the pages are a full list under the picker, always with names. */
-    @media (min-width: 960px) and (min-height: 501px), (min-width: 1025px) {
-      .sn--compact .sn__item:not(.sn__item--on) {
-        padding: 3px 4px;
-      }
-      .sn--compact .sn__item:not(.sn__item--on) .sn__label,
-      .sn--compact .sn__item:not(.sn__item--on) .sn__star {
-        display: none;
-      }
-    }
+    /* Every page keeps its name. When they don't fit on one line the menu wraps to a second line; icons alone hid the pages. */
     @include bp.shell-drawer {
       .sn {
         position: relative;
@@ -426,42 +409,9 @@ export class ArSubNav {
   protected readonly pageContext = inject(PageContextService);
   protected readonly branding = inject(BrandingStore);
   private readonly host = inject(ElementRef<HTMLElement>);
-  private readonly destroyRef = inject(DestroyRef);
 
   /** The phone picker's page list. */
   protected readonly open = signal(false);
-  /** True when the page names don't all fit, so the other pages show as icons. */
-  protected readonly compact = signal(false);
-  /** Width of the track with every name showing, measured while not compact. */
-  private fullWidth = 0;
-
-  constructor() {
-    // Re-measure with names showing whenever the pages, the lit page or the language change.
-    effect(() => {
-      this.sub.group();
-      this.sub.active();
-      this.i18n.lang();
-      this.compact.set(false);
-      requestAnimationFrame(() => this.measure());
-    });
-    afterNextRender(() => {
-      const observer = new ResizeObserver(() => this.measure());
-      observer.observe(this.host.nativeElement);
-      this.destroyRef.onDestroy(() => observer.disconnect());
-    });
-  }
-
-  private measure(): void {
-    const el = this.host.nativeElement as HTMLElement;
-    const nav = el.querySelector('.sn') as HTMLElement | null;
-    const track = el.querySelector('.sn__track') as HTMLElement | null;
-    if (!nav || !track || !track.offsetParent) return;
-    if (!this.compact()) this.fullWidth = track.scrollWidth;
-    const cs = getComputedStyle(nav);
-    const room = nav.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
-    this.compact.set(this.fullWidth > room + 1);
-  }
-
   protected readonly current = computed(
     () => this.sub.group()?.items.find((i) => i.route === this.sub.active()) ?? null,
   );
