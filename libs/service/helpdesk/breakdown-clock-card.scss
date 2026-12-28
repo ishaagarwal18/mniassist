@@ -23,14 +23,14 @@
 .bc__step {
   display: grid;
   grid-template-columns: 76px 1fr;
-  gap: 8px;
+  gap: var(--ar-space-2);
   color: var(--ar-ink-700);
 }
 .bc__when {
   font-weight: 600;
 }
 .bc__state {
-  margin-left: 4px;
+  margin-left: var(--ar-space-1);
   font-size: var(--ar-fs-xs);
   color: var(--ar-ink-400);
 }

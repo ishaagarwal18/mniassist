@@ -98,13 +98,13 @@ export { AR_DIALOG_INLINE } from './dialog-inline';
     .dlg__foot {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .dlg-page {
       max-width: var(--ar-page-form);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
       padding: 1.25rem 1.5rem;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
@@ -117,7 +117,7 @@ export { AR_DIALOG_INLINE } from './dialog-inline';
       color: var(--ar-ink-900);
     }
     .dlg-page .dlg__foot {
-      padding-top: 12px;
+      padding-top: var(--ar-space-3);
       border-top: 1px solid var(--ar-line-200);
     }
   `,

@@ -126,7 +126,7 @@ import { place, title } from './network-logic';
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
       margin: 0;
-      padding: 6px 10px 8px;
+      padding: 6px 10px var(--ar-space-2);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -134,12 +134,12 @@ import { place, title } from './network-logic';
     .rl__list legend {
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
-      padding: 0 4px;
+      padding: 0 var(--ar-space-1);
     }
     .rl__opt,
     .rl__consent {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: flex-start;
       font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
     }

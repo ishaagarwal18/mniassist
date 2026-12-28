@@ -11,7 +11,7 @@
 .bp__head {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--ar-space-3);
   align-items: flex-start;
 }
 .bp__head h2 {
@@ -46,13 +46,13 @@
 }
 .bp__table th {
   text-align: left;
-  padding: 6px 8px;
+  padding: 6px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 .bp__table td {
-  padding: 6px 8px;
+  padding: 6px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-100);
   vertical-align: middle;
 }
@@ -95,9 +95,9 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .bp__advance h3 {
-  margin: 4px 0 6px;
+  margin: var(--ar-space-1) 0 6px;
   font: 600 var(--ar-fs-sm) var(--ar-font-sans);
 }

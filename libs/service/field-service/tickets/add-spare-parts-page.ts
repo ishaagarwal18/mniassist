@@ -182,7 +182,7 @@ interface SpareLineItem {
     .sp {
       flex: 1;
       min-height: 0;
-      padding: 18px 24px 32px;
+      padding: 18px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -190,7 +190,7 @@ interface SpareLineItem {
     .sp__context-banner {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       flex-wrap: wrap;
       padding: 10px 14px;
       background: var(--ar-blue-50, #eff6ff);
@@ -229,11 +229,11 @@ interface SpareLineItem {
     .sp__empty {
       font-size: 0.85rem;
       color: var(--ar-slate-400, #94a3b8);
-      padding: 12px 0;
+      padding: var(--ar-space-3) 0;
     }
     .sp__empty--basket {
       text-align: center;
-      padding: 24px 0;
+      padding: var(--ar-space-6) 0;
     }
     .sp__product-list {
       display: flex;
@@ -246,8 +246,8 @@ interface SpareLineItem {
       display: grid;
       grid-template-columns: 20px 110px 1fr 90px 90px;
       align-items: center;
-      gap: 8px;
-      padding: 8px 10px;
+      gap: var(--ar-space-2);
+      padding: var(--ar-space-2) 10px;
       border-radius: 5px;
       cursor: pointer;
       font-size: 0.82rem;
@@ -293,21 +293,21 @@ interface SpareLineItem {
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: var(--ar-space-3);
     }
     .sp__basket-row {
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       background: var(--ar-slate-50, #f8fafc);
       border: 1px solid var(--ar-slate-200, #e2e8f0);
       border-radius: var(--ar-radius-chip);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .sp__basket-info {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .sp__basket-name {
       font-size: 0.82rem;
@@ -332,7 +332,7 @@ interface SpareLineItem {
     .sp__bill-label {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: var(--ar-space-1);
       font-size: 0.8rem;
       cursor: pointer;
       white-space: nowrap;
@@ -352,8 +352,8 @@ interface SpareLineItem {
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 8px;
-      padding: 8px 0;
+      gap: var(--ar-space-2);
+      padding: var(--ar-space-2) 0;
       border-top: 1px solid var(--ar-slate-200, #e2e8f0);
       font-size: 0.88rem;
       color: var(--ar-slate-600, #475569);
@@ -363,7 +363,7 @@ interface SpareLineItem {
       color: var(--ar-green-700, #15803d);
     }
     .sp__error {
-      margin: 0 0 8px;
+      margin: 0 0 var(--ar-space-2);
       padding: 0.75rem 1rem;
       border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-control);
@@ -374,8 +374,8 @@ interface SpareLineItem {
     .sp__actions {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
-      padding-top: 8px;
+      gap: var(--ar-space-2);
+      padding-top: var(--ar-space-2);
     }
     @include bp.tablet {
       .sp__layout {

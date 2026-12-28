@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--ar-space-2);
   font-size: var(--ar-fs-sm);
 }
 
@@ -19,8 +19,8 @@
 .info-panel__permission-box {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
+  gap: var(--ar-space-2);
+  padding: var(--ar-space-3);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -50,7 +50,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  padding: 24px;
+  padding: var(--ar-space-6);
   text-align: center;
   font: 400 var(--ar-fs-sm)/1.6 var(--ar-font-sans);
   color: var(--ar-ink-500);
@@ -75,7 +75,7 @@
   margin-top: 6px;
 }
 .bubble__btn {
-  padding: 5px 12px;
+  padding: 5px var(--ar-space-3);
   border-radius: 14px;
   border: 1px solid var(--ar-line-300);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
@@ -86,7 +86,7 @@
 .composer__suggest {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--ar-space-1);
   margin: 6px 0 2px;
 }
 .composer__suggest-h {
@@ -115,13 +115,13 @@
 }
 
 .composer__sms-note {
-  margin: 0 0 8px;
+  margin: 0 0 var(--ar-space-2);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .composer__sms-preview {
-  margin: 6px 0 8px;
-  padding: 8px 10px;
+  margin: 6px 0 var(--ar-space-2);
+  padding: var(--ar-space-2) 10px;
   border-radius: var(--ar-radius-control);
   background: var(--ar-bg-100);
   font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
@@ -129,15 +129,15 @@
   white-space: pre-wrap;
 }
 .composer__sms-error {
-  margin: 0 0 8px;
+  margin: 0 0 var(--ar-space-2);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-warn-600);
 }
 
 .thread__summary {
   position: relative;
-  margin: 8px 16px 0;
-  padding: 10px 32px 10px 12px;
+  margin: var(--ar-space-2) var(--ar-space-4) 0;
+  padding: 10px var(--ar-space-8) 10px var(--ar-space-3);
   border: 1px solid var(--ar-line-200);
   border-left: 3px solid var(--ar-ai-500);
   border-radius: var(--ar-radius-inset);
@@ -154,8 +154,8 @@
 .thread__summary-by {
   display: flex;
   align-items: center;
-  gap: 4px;
-  margin-top: 4px;
+  gap: var(--ar-space-1);
+  margin-top: var(--ar-space-1);
   font-size: var(--ar-fs-xs);
   color: var(--ar-ai-700);
 }
@@ -188,12 +188,12 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ar-space-2);
 
   li {
     display: grid;
     grid-template-columns: auto 1fr auto;
-    gap: 8px;
+    gap: var(--ar-space-2);
     align-items: start;
     font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   }
@@ -212,22 +212,22 @@
 .photo-more {
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
-  margin: 4px 0 0;
-  padding: 6px 10px 8px;
+  margin: var(--ar-space-1) 0 0;
+  padding: 6px 10px var(--ar-space-2);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--ar-space-1);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 
   legend {
     font: 600 var(--ar-fs-xs) var(--ar-font-sans);
     color: var(--ar-ink-500);
-    padding: 0 4px;
+    padding: 0 var(--ar-space-1);
   }
 
   label {
     display: flex;
-    gap: 8px;
+    gap: var(--ar-space-2);
     align-items: center;
   }
 }
@@ -236,7 +236,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px;
+  padding: var(--ar-space-1) 10px;
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-pill);
   background: var(--ar-white);
@@ -252,7 +252,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  margin: 0 0 4px;
+  margin: 0 0 var(--ar-space-1);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-red-600);
 }
@@ -268,8 +268,8 @@
   width: 280px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 12px;
+  gap: var(--ar-space-2);
+  padding: var(--ar-space-3);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -289,7 +289,7 @@
 }
 .fp__seg button {
   flex: 1;
-  padding: 6px 4px;
+  padding: 6px var(--ar-space-1);
   border: 0;
   background: none;
   cursor: pointer;
@@ -306,7 +306,7 @@
 .fp__row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-900);
   cursor: pointer;
@@ -358,11 +358,11 @@
   z-index: 20;
   top: 100%;
   right: 0;
-  margin-top: 4px;
+  margin-top: var(--ar-space-1);
   display: flex;
   flex-direction: column;
   min-width: 240px;
-  padding: 4px;
+  padding: var(--ar-space-1);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
@@ -370,7 +370,7 @@
 }
 
 .thread__snooze-menu a {
-  padding: 8px 10px;
+  padding: var(--ar-space-2) 10px;
   border-radius: var(--ar-radius-chip);
   font-size: var(--ar-fs-sm);
   color: var(--ar-ink-900);
@@ -391,11 +391,11 @@
 }
 .thread__menu-sep {
   height: 1px;
-  margin: 4px 0;
+  margin: var(--ar-space-1) 0;
   background: var(--ar-line-200);
 }
 .thread__snooze-menu button {
-  padding: 8px 10px;
+  padding: var(--ar-space-2) 10px;
   border: 0;
   border-radius: var(--ar-radius-chip);
   background: none;
@@ -415,7 +415,7 @@
 }
 
 .thread__menu-empty {
-  padding: 8px 10px;
+  padding: var(--ar-space-2) 10px;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
@@ -437,7 +437,7 @@
   align-items: center;
   justify-content: center;
   gap: 5px;
-  padding: 6px 4px;
+  padding: 6px var(--ar-space-1);
   border: 0;
   border-radius: var(--ar-radius-control);
   background: none;
@@ -488,7 +488,7 @@
   background: #d6249f;
 }
 .conv__badge--fb {
-  background: #0866ff;
+  background: var(--ar-blue-500);
 }
 .conv__badge--email {
   background: var(--ar-blue-600);
@@ -499,7 +499,7 @@
 .conv__line {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   min-width: 0;
 }
 .conv__line .conv__snippet {
@@ -532,7 +532,7 @@
 .conv__chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: var(--ar-space-1);
   margin-top: 6px;
 }
 .conv__chips .conv__chip {
@@ -641,8 +641,7 @@
   }
 }
 
-/* Tablets (721–1024px, between the phone layout and desktop). Checked at 768px with a real conversation:
-   - the customer panel was positioned against the whole main area, so its header and × sat behind the page
+/* Tablets (721–1024px, between the phone layout and desktop). Checked at 768px with a real conversation: - the customer panel was positioned against the whole main area, so its header and × sat behind the page
      header; it now sits inside the inbox, below the header, and covers the thread area (a clear full view
      with its own close) instead of a 300px box over most of a 360px thread;
    - Assign / Snooze / Resolve / Profile ran ~70px past the screen edge and scrolled the page sideways;

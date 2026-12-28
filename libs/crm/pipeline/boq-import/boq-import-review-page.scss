@@ -7,10 +7,10 @@
 .br {
   flex: 1;
   min-height: 0;
-  padding: 16px 24px 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .br__head {
   display: flex;
@@ -34,10 +34,10 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 16px 18px;
+  padding: var(--ar-space-4) 18px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .br__card--busy {
   flex-direction: row;
@@ -82,17 +82,17 @@
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .br__empty {
-  padding: 24px 0;
+  padding: var(--ar-space-6) 0;
   text-align: center;
 }
 .br__actions {
   display: flex;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .br__bar {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   flex-wrap: wrap;
 }
 .br__summary {
@@ -104,14 +104,14 @@
 }
 .br__tabs {
   display: flex;
-  gap: 4px;
+  gap: var(--ar-space-1);
   border-bottom: 1px solid var(--ar-line-200);
 }
 .br__tab {
   background: none;
   border: 0;
   border-bottom: 2px solid transparent;
-  padding: 8px 12px;
+  padding: var(--ar-space-2) var(--ar-space-3);
   cursor: pointer;
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500);
@@ -141,11 +141,11 @@
 }
 .br__qty {
   width: 72px;
-  padding: 4px 6px;
+  padding: var(--ar-space-1) 6px;
 }
 .br__btns {
   display: flex;
-  gap: 4px;
+  gap: var(--ar-space-1);
   align-items: center;
   flex-wrap: wrap;
 }
@@ -170,7 +170,7 @@
 .br__done {
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-green-600);
-  margin-right: 4px;
+  margin-right: var(--ar-space-1);
 }
 .br__editor {
   border-color: var(--ar-teal-500);
@@ -186,7 +186,7 @@
   color: var(--ar-ink-800);
 }
 .br__label {
-  margin: 4px 0 0;
+  margin: var(--ar-space-1) 0 0;
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
   text-transform: uppercase;
@@ -205,9 +205,9 @@
   width: 100%;
   display: grid;
   grid-template-columns: 180px 1fr auto;
-  gap: 12px;
+  gap: var(--ar-space-3);
   align-items: center;
-  padding: 8px 12px;
+  padding: var(--ar-space-2) var(--ar-space-3);
   background: none;
   border: 0;
   border-bottom: 1px solid var(--ar-line-200);
@@ -223,7 +223,7 @@
 }
 .br__search {
   display: flex;
-  gap: 8px;
+  gap: var(--ar-space-2);
   align-items: flex-end;
 }
 .br__search .ar-field__input {

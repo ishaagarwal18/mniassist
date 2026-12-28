@@ -74,15 +74,15 @@ import { ArButton, ArDialog } from '@autoreach/ui';
   `,
   styles: `
     .so__note {
-      margin: 0 0 12px;
+      margin: 0 0 var(--ar-space-3);
       color: var(--ar-ink-500);
       font-size: var(--ar-fs-sm);
     }
     .so__check {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: var(--ar-space-2);
     }
     .so__err {
       color: var(--ar-red-600, #b91c1c);

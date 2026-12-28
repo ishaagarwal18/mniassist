@@ -4,7 +4,7 @@
 .sc {
   display: grid;
   gap: 10px;
-  padding: 12px 16px;
+  padding: var(--ar-space-3) var(--ar-space-4);
   border: 1px solid var(--ar-line-100);
   border-radius: var(--ar-radius-card, 10px);
   background: var(--ar-surface, var(--ar-paper, transparent));
@@ -20,7 +20,7 @@
 .sc__step {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   min-width: 0;
   padding-right: 28px;
   position: relative;
@@ -87,7 +87,7 @@ a.sc__name {
 
 .sc__next {
   margin: 0;
-  padding: 8px 10px;
+  padding: var(--ar-space-2) 10px;
   border-radius: var(--ar-radius-inset, 6px);
   background: color-mix(in srgb, var(--ar-blue-500) 8%, transparent);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);

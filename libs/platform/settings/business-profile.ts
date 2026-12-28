@@ -290,17 +290,17 @@ const EMPTY: UpdateWorkspaceProfileInput = {
     .bp {
       flex: 1;
       min-height: 0;
-      padding: 18px 24px 28px;
+      padding: 18px var(--ar-space-6) 28px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
       max-width: 900px;
     }
     .block {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 20px 22px;
+      padding: var(--ar-space-5) 22px;
     }
     .block__t {
       margin: 0 0 14px;
@@ -310,12 +310,12 @@ const EMPTY: UpdateWorkspaceProfileInput = {
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px 16px;
+      gap: 14px var(--ar-space-4);
     }
     .fld {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--ar-space-1);
       min-width: 0;
     }
     .fld--wide {
@@ -361,7 +361,7 @@ const EMPTY: UpdateWorkspaceProfileInput = {
     }
     @include bp.small {
       .bp {
-        padding: 14px 12px 24px;
+        padding: 14px var(--ar-space-3) var(--ar-space-6);
       }
       .grid {
         grid-template-columns: minmax(0, 1fr);

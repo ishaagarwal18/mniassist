@@ -33,8 +33,8 @@
   .scen-card {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    padding: 16px;
+    gap: var(--ar-space-3);
+    padding: var(--ar-space-4);
     background: var(--ar-white);
     border: 1px solid var(--ar-line-200);
     border-radius: 9px;
@@ -85,7 +85,7 @@
     .scen-metric-list {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
 
     .scen-metric-item {
@@ -116,7 +116,7 @@
   .pp__summary-card {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: var(--ar-space-2);
     padding: 14px 18px;
     background: var(--ar-white);
     border: 1px solid var(--ar-line-200);
@@ -159,7 +159,7 @@
   overflow: hidden;
 
   .table-card-head {
-    padding: 12px 16px;
+    padding: var(--ar-space-3) var(--ar-space-4);
     background: var(--ar-bg-50);
     border-bottom: 1px solid var(--ar-line-200);
 
@@ -219,12 +219,12 @@
 .modal-ai-banner {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 12px 16px;
+  gap: var(--ar-space-3);
+  padding: var(--ar-space-3) var(--ar-space-4);
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
   border-radius: var(--ar-radius-card);
-  margin-bottom: 16px;
+  margin-bottom: var(--ar-space-4);
 
   .ai-sparkle-box {
     display: inline-flex;
@@ -299,7 +299,7 @@
   width: 100%;
   box-sizing: border-box;
   height: 38px;
-  padding: 0 12px;
+  padding: 0 var(--ar-space-3);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-control);
   background: var(--ar-white);
@@ -326,7 +326,7 @@
 .modal-textarea {
   width: 100%;
   box-sizing: border-box;
-  padding: 9px 12px;
+  padding: 9px var(--ar-space-3);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-control);
   background: var(--ar-white);
@@ -368,7 +368,7 @@
     width: 100%;
     box-sizing: border-box;
     height: 38px;
-    padding: 0 30px 0 32px;
+    padding: 0 30px 0 var(--ar-space-8);
     border: 1px solid var(--ar-line-300);
     border-radius: var(--ar-radius-control);
     background: var(--ar-white);
@@ -413,7 +413,7 @@
     flex: 1;
     min-width: 0;
     height: 38px;
-    padding: 0 12px;
+    padding: 0 var(--ar-space-3);
     border: 0;
     outline: none;
     font: 500 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
@@ -434,7 +434,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0 12px;
+    padding: 0 var(--ar-space-3);
     height: 38px;
     background: var(--ar-bg-50);
     border-left: 1px solid var(--ar-line-200);
@@ -454,7 +454,7 @@
 
 // Pipeline Configuration Card
 .pipeline-config-card {
-  padding: 12px 14px;
+  padding: var(--ar-space-3) 14px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
@@ -504,7 +504,7 @@
   align-items: center;
   gap: 10px;
   height: 38px;
-  padding: 0 12px;
+  padding: 0 var(--ar-space-3);
   background: var(--ar-bg-50);
   border: 1px dashed var(--ar-line-300);
   border-radius: var(--ar-radius-control);
@@ -572,14 +572,14 @@
 .modal-error-alert {
   display: flex;
   align-items: center;
-  gap: 8px;
-  padding: 9px 12px;
+  gap: var(--ar-space-2);
+  padding: 9px var(--ar-space-3);
   background: var(--ar-red-100);
   border: 1px solid var(--ar-red-200);
   border-radius: var(--ar-radius-control);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-red-600);
-  margin-top: 12px;
+  margin-top: var(--ar-space-3);
 }
 
 // Modal Actions Footer
@@ -588,8 +588,8 @@
   align-items: center;
   justify-content: flex-end;
   gap: 10px;
-  margin-top: 16px;
-  padding-top: 12px;
+  margin-top: var(--ar-space-4);
+  padding-top: var(--ar-space-3);
   border-top: 1px solid var(--ar-line-200);
 
   .btn-cta-primary {

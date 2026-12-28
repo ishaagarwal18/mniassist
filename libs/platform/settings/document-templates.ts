@@ -98,17 +98,17 @@ type Slot = 'quotation' | 'salesOrder' | 'invoice';
     .dt {
       flex: 1;
       min-height: 0;
-      padding: 18px 24px 28px;
+      padding: 18px var(--ar-space-6) 28px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
       max-width: 980px;
     }
     .block {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 20px 22px;
+      padding: var(--ar-space-5) 22px;
     }
     .block__t {
       margin: 0 0 14px;
@@ -123,7 +123,7 @@ type Slot = 'quotation' | 'salesOrder' | 'invoice';
     .card {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: stretch;
     }
     .card__pick {
@@ -131,7 +131,7 @@ type Slot = 'quotation' | 'salesOrder' | 'invoice';
       flex-direction: column;
       gap: 6px;
       text-align: left;
-      padding: 12px;
+      padding: var(--ar-space-3);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
@@ -158,8 +158,8 @@ type Slot = 'quotation' | 'salesOrder' | 'invoice';
       flex-direction: column;
       gap: 3px;
       height: 96px;
-      padding: 8px;
-      background: #fff;
+      padding: var(--ar-space-2);
+      background: var(--ar-white);
       border: 1px solid var(--ar-line-100);
       border-radius: var(--ar-radius-xs);
     }
@@ -169,7 +169,7 @@ type Slot = 'quotation' | 'salesOrder' | 'invoice';
     }
     .mini__row {
       height: 6px;
-      border-bottom: 1px solid #e5e7eb;
+      border-bottom: 1px solid var(--ar-bg-100);
     }
     .mini__total {
       height: 8px;
@@ -185,7 +185,7 @@ type Slot = 'quotation' | 'salesOrder' | 'invoice';
       border: 0;
     }
     .mini[data-look='1'] .mini__row:nth-child(odd) {
-      background: #f4f6f9;
+      background: var(--ar-bg-50);
     }
     .mini[data-look='1'] .mini__total {
       background: #1f3864;

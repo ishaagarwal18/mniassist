@@ -212,7 +212,7 @@ interface ConnectionForm {
     .hs__head {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       justify-content: space-between;
     }
@@ -232,9 +232,9 @@ interface ConnectionForm {
     .hs__form {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
-      gap: 8px 12px;
+      gap: var(--ar-space-2) var(--ar-space-3);
       align-items: end;
-      padding: 12px;
+      padding: var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
     }
@@ -252,12 +252,12 @@ interface ConnectionForm {
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .hs__list li {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
       justify-content: space-between;
       align-items: center;
       border-bottom: 1px solid var(--ar-line-200);

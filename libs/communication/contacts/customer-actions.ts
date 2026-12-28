@@ -42,7 +42,7 @@ import { ArIcon } from '@autoreach/ui/icon';
       align-items: center !important;
       gap: 6px !important;
       height: 38px !important;
-      padding: 0 16px !important;
+      padding: 0 var(--ar-space-4) !important;
       font: 500 0.8125rem var(--ar-font-sans) !important;
       border-radius: 8px !important;
       transition: all 0.18s ease !important;
@@ -50,36 +50,36 @@ import { ArIcon } from '@autoreach/ui/icon';
     }
     .ca-btn--primary {
       background: #2563eb !important;
-      border-color: #2563eb !important;
+      border-color: var(--ar-blue-600) !important;
       color: #ffffff !important;
       box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25) !important;
 
       &:hover {
-        background: #1d4ed8 !important;
-        border-color: #1d4ed8 !important;
+        background: var(--ar-blue-600) !important;
+        border-color: var(--ar-blue-600) !important;
         transform: translateY(-1px);
         box-shadow: 0 4px 8px -1px rgba(37, 99, 235, 0.3) !important;
       }
     }
     .ca-btn--ghost {
-      background: #ffffff !important;
+      background: var(--ar-white) !important;
       border: 1px solid var(--ar-line-200) !important;
-      color: #334155 !important;
+      color: var(--ar-ink-700) !important;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04) !important;
 
       ar-icon {
-        color: #64748b;
+        color: var(--ar-ink-400);
         transition: color 0.16s ease;
       }
 
       &:hover {
         background: var(--ar-bg-50) !important;
         border-color: var(--ar-line-300) !important;
-        color: #0f172a !important;
+        color: var(--ar-ink-900) !important;
         transform: translateY(-1px);
 
         ar-icon {
-          color: #0f172a;
+          color: var(--ar-ink-900);
         }
       }
     }

@@ -185,7 +185,7 @@ const FIELDS: {
       height: 100%;
     }
     .dp {
-      padding: 16px 20px 32px;
+      padding: var(--ar-space-4) var(--ar-space-5) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -206,7 +206,7 @@ const FIELDS: {
       padding: 0;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .check {
       display: flex;
@@ -215,7 +215,7 @@ const FIELDS: {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .check p {
@@ -228,7 +228,7 @@ const FIELDS: {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 14px 16px;
+      padding: 14px var(--ar-space-4);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -248,19 +248,19 @@ const FIELDS: {
     }
     .actions {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       justify-content: flex-end;
     }
     .langs {
       display: flex;
-      gap: 4px;
-      margin-bottom: 8px;
+      gap: var(--ar-space-1);
+      margin-bottom: var(--ar-space-2);
     }
     .langs__tab {
       border: 1px solid var(--ar-line-200);
       background: var(--ar-white);
       border-radius: var(--ar-radius-pill);
-      padding: 4px 12px;
+      padding: var(--ar-space-1) var(--ar-space-3);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700, #344054);
       cursor: pointer;
@@ -276,7 +276,7 @@ const FIELDS: {
     }
     .notice {
       margin: 0;
-      padding: 12px;
+      padding: var(--ar-space-3);
       background: var(--ar-bg-100);
       border-radius: var(--ar-radius-chip);
       font: 400 var(--ar-fs-sm)/1.55 var(--ar-font-mono, ui-monospace, monospace);
@@ -297,7 +297,7 @@ const FIELDS: {
     }
     @include bp.phone {
       .dp {
-        padding-inline: 12px;
+        padding-inline: var(--ar-space-3);
       }
     }
   `,

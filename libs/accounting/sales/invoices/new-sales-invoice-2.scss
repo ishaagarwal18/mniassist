@@ -1,7 +1,7 @@
 @use 'breakpoints' as bp;
 
 .nsi-summary-action {
-  margin-top: 4px;
+  margin-top: var(--ar-space-1);
 
   .nsi-btn-block {
     width: 100%;
@@ -18,8 +18,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  padding: 20px 0 0;
+  gap: var(--ar-space-4);
+  padding: var(--ar-space-5) 0 0;
   border-top: 1px solid var(--ar-line-200);
 
   &__left {
@@ -47,7 +47,7 @@
 
   .nsi-btn-submit {
     height: 38px;
-    padding: 0 20px;
+    padding: 0 var(--ar-space-5);
     font-size: var(--ar-fs-md);
     font-weight: 600;
   }
@@ -91,7 +91,7 @@
   &__buttons {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ar-space-2);
   }
 
   .nsi-mobile-btn-cancel {
@@ -133,7 +133,46 @@
 
 .ni-returned {
   display: flex;
-  gap: 8px;
+  gap: var(--ar-space-2);
   align-items: center;
   font-size: var(--ar-fs-sm);
+}
+
+.nsi-badge-igst {
+  font-size: var(--ar-fs-xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: var(--ar-green-100);
+  color: var(--ar-green-600);
+}
+
+.nsi-summary-pills {
+  display: flex;
+  align-items: center;
+  gap: var(--ar-space-2);
+  flex-wrap: wrap;
+}
+
+.nsi-summary-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--ar-space-1) 10px;
+  background: var(--ar-bg-100);
+  border-radius: var(--ar-radius-chip);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
+  color: var(--ar-ink-500);
+
+  &__dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--ar-ink-300);
+
+    &--green {
+      background: var(--ar-green-500);
+    }
+  }
 }

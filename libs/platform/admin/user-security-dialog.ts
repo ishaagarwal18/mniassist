@@ -148,7 +148,7 @@ const FOREVER_MS = 50 * 365 * 24 * 3_600_000;
       color: var(--ar-ink-500);
     }
     .us__h {
-      margin: 16px 0 8px;
+      margin: var(--ar-space-4) 0 var(--ar-space-2);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
       text-transform: uppercase;
@@ -167,7 +167,7 @@ const FOREVER_MS = 50 * 365 * 24 * 3_600_000;
     }
     .fld__k {
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: var(--ar-space-1);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
@@ -175,7 +175,7 @@ const FOREVER_MS = 50 * 365 * 24 * 3_600_000;
       display: flex;
       align-items: center;
       gap: 7px;
-      margin-top: 8px;
+      margin-top: var(--ar-space-2);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }

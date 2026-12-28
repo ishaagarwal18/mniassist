@@ -43,13 +43,13 @@ export const TEMPLATE_TABS = [
   styles: `
     .tt {
       display: flex;
-      gap: 4px;
-      padding: 0 24px;
+      gap: var(--ar-space-1);
+      padding: 0 var(--ar-space-6);
       border-bottom: 1px solid var(--ar-line-200);
       background: var(--ar-white);
     }
     .tt__tab {
-      padding: 10px 16px;
+      padding: 10px var(--ar-space-4);
       border-bottom: 2px solid transparent;
       color: var(--ar-ink-500);
       font-size: var(--ar-fs-sm);

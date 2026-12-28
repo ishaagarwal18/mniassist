@@ -1,7 +1,7 @@
 @use 'breakpoints' as bp;
 .mq {
   display: flex;
-  gap: 16px;
+  gap: var(--ar-space-4);
   align-items: flex-start;
 }
 .mq__code {
@@ -10,7 +10,7 @@
   flex: none;
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-chip);
-  background: #fff;
+  background: var(--ar-white);
 }
 .mq__body {
   flex: 1;
@@ -32,7 +32,7 @@
 .mq__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .mq__muted {
   margin: 0;
@@ -40,12 +40,12 @@
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .mq__error {
-  margin: 0 0 8px;
+  margin: 0 0 var(--ar-space-2);
   color: var(--ar-red-600);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .mq__scans {
-  margin: 12px 0 0;
+  margin: var(--ar-space-3) 0 0;
   padding: 0;
   list-style: none;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
@@ -53,8 +53,8 @@
 .mq__scans li {
   display: grid;
   grid-template-columns: 110px 160px 1fr;
-  gap: 8px;
-  padding: 4px 0;
+  gap: var(--ar-space-2);
+  padding: var(--ar-space-1) 0;
   border-top: 1px solid var(--ar-line-100);
 }
 @include bp.small {

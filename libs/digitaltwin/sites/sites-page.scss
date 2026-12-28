@@ -8,16 +8,16 @@
 .st {
   flex: 1;
   min-height: 0;
-  padding: 16px 24px 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .st__card {
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 14px 16px;
+  padding: 14px var(--ar-space-4);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -65,7 +65,7 @@
 }
 .st__table th {
   text-align: left;
-  padding: 5px 8px;
+  padding: 5px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -73,7 +73,7 @@
   letter-spacing: 0.03em;
 }
 .st__table td {
-  padding: 6px 8px;
+  padding: 6px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-100);
   color: var(--ar-ink-800);
 }
@@ -82,7 +82,7 @@
 }
 .st__btns {
   display: flex;
-  gap: 4px;
+  gap: var(--ar-space-1);
 }
 .st__btn {
   background: var(--ar-white);

@@ -17,7 +17,7 @@ import {
   VendorDebitNoteService,
   VendorDebitNoteStatus,
 } from '@autoreach/api/purchasing';
-import { ArButton, ArChip, ArIcon, ChipTone } from '@autoreach/ui';
+import { ArButton, ArChip, ArIcon, ChipTone, ArState } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '@autoreach/ui/grid';
 import { PURCHASE_FORM_STYLES } from '../purchase-form';
@@ -43,7 +43,7 @@ export function debitStatusChip(s: VendorDebitNoteStatus): { label: string; tone
  */
 @Component({
   selector: 'ar-debit-note-detail-page',
-  imports: [ArTopbar, ArButton, ArChip, ArIcon, DatePipe, RouterLink, ArGrid, GridModule],
+  imports: [ArState, ArTopbar, ArButton, ArChip, ArIcon, DatePipe, RouterLink, ArGrid, GridModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -54,7 +54,7 @@ export function debitStatusChip(s: VendorDebitNoteStatus): { label: string; tone
 
     <div class="pf ar-scroll ar-scroll--bare">
       @if (loading()) {
-        <p class="dd-muted">Loading the debit note…</p>
+        <ar-state [loading]="true" what="the debit note" />
       } @else if (problem(); as p) {
         <section class="pf__card pf__denied" role="alert">
           <ar-icon name="alert" [size]="20" />

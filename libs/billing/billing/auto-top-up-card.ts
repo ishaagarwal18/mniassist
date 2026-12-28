@@ -58,7 +58,7 @@ export function autoTopUpProblem(
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       margin: 10px 0;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
@@ -74,7 +74,7 @@ export function autoTopUpProblem(
     .atu__save {
       display: flex;
       align-items: flex-end;
-      gap: 8px;
+      gap: var(--ar-space-2);
       flex-wrap: wrap;
     }
     .atu__save .wp__field {

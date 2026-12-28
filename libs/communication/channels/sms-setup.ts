@@ -47,13 +47,13 @@ const PROVIDERS: { value: SmsProvider; label: string; note: string }[] = [
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 10px;
-      margin: 4px 0 14px;
+      margin: var(--ar-space-1) 0 14px;
     }
     .sms-provider {
       display: flex;
       gap: 10px;
       align-items: flex-start;
-      padding: 12px 14px;
+      padding: var(--ar-space-3) 14px;
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-card);
       background: var(--ar-white);

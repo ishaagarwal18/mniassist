@@ -108,16 +108,16 @@ import { ArLabelPrint, PrintLabel } from './label-print';
     .bins {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .bin-label pre {
       white-space: pre-wrap;
       overflow-wrap: anywhere;
-      margin: 4px 0;
+      margin: var(--ar-space-1) 0;
     }
     .bin-row {
       display: flex;
-      gap: 12px;
+      gap: var(--ar-space-3);
       align-items: center;
       justify-content: space-between;
     }
@@ -134,7 +134,7 @@ import { ArLabelPrint, PrintLabel } from './label-print';
     .bin-add {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: end;
     }
     .bin-err {

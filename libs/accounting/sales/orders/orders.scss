@@ -23,7 +23,7 @@
 .so-header-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   flex-wrap: wrap;
 
   .btn-new-order {
@@ -50,8 +50,8 @@
 .so-shell {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 8px 18px 12px;
+  gap: var(--ar-space-2);
+  padding: var(--ar-space-2) 18px var(--ar-space-3);
   flex: 1;
   min-height: 0;
   max-width: 100%;
@@ -62,8 +62,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px;
+  gap: var(--ar-space-3);
+  padding: 10px var(--ar-space-4);
   border: 1px solid var(--ar-blue-200);
   border-radius: var(--ar-radius-card);
   background: var(--ar-blue-100);
@@ -73,7 +73,7 @@
   &__content {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ar-space-2);
   }
 
   &__icon {
@@ -100,8 +100,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  padding: 10px 16px;
+  gap: var(--ar-space-3);
+  padding: 10px var(--ar-space-4);
   border: 1px solid var(--ar-red-200);
   border-radius: var(--ar-radius-card);
   background: var(--ar-red-100);
@@ -111,7 +111,7 @@
   &__content {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ar-space-2);
   }
 
   &__icon {
@@ -126,7 +126,7 @@
 .so-kpi-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--ar-space-2);
   flex: 0 0 auto;
 }
 
@@ -280,7 +280,7 @@
 .so-controls-card {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ar-space-2);
   padding: 7px 14px;
   flex: 0 0 auto;
   background: var(--ar-white);
@@ -291,7 +291,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: var(--ar-space-3);
     flex-wrap: wrap;
   }
 
@@ -319,7 +319,7 @@
   &__input {
     width: 100%;
     height: 32px;
-    padding: 0 32px 0 34px;
+    padding: 0 var(--ar-space-8) 0 34px;
     background: var(--ar-white);
     border: 1px solid var(--ar-line-300);
     border-radius: var(--ar-radius-control);

@@ -129,17 +129,17 @@ import { ArBanner, ArButton } from '@autoreach/ui';
     .cur {
       flex: 1;
       min-height: 0;
-      padding: 18px 24px 28px;
+      padding: 18px var(--ar-space-6) 28px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
       max-width: 900px;
     }
     .block {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 20px 22px;
+      padding: var(--ar-space-5) 22px;
     }
     .block__t {
       margin: 0 0 14px;
@@ -149,7 +149,7 @@ import { ArBanner, ArButton } from '@autoreach/ui';
     .fld {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--ar-space-1);
       max-width: 360px;
     }
     .fld__k {
@@ -167,13 +167,13 @@ import { ArBanner, ArButton } from '@autoreach/ui';
     .chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
+      padding: 6px var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-pill);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -188,13 +188,13 @@ import { ArBanner, ArButton } from '@autoreach/ui';
     .rates {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .rate {
       display: grid;
       grid-template-columns: 90px 160px 50px 1fr;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .rate__k,
     .rate__u {

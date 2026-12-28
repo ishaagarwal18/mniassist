@@ -218,25 +218,25 @@ export class PhoneNumberPurchaseService {
       color: var(--ar-bad-600);
     }
     .numbers {
-      padding: 16px;
+      padding: var(--ar-space-4);
       display: grid;
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
     .card {
       background: var(--ar-surface-100);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
-      padding: 12px 16px;
+      padding: var(--ar-space-3) var(--ar-space-4);
       min-width: 0;
     }
     .card h2 {
       font-size: 1.05em;
-      margin: 0 0 8px;
+      margin: 0 0 var(--ar-space-2);
     }
     .row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: flex-end;
     }
     .row .ar-field {
@@ -250,14 +250,14 @@ export class PhoneNumberPurchaseService {
     .list {
       list-style: none;
       padding: 0;
-      margin: 8px 0 0;
+      margin: var(--ar-space-2) 0 0;
       display: grid;
       gap: 6px;
     }
     .list li {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: var(--ar-space-3);
       align-items: center;
     }
   `,

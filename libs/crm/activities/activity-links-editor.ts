@@ -114,7 +114,7 @@ import {
       align-items: center;
       gap: 6px;
       max-width: 100%;
-      padding: 3px 4px 3px 8px;
+      padding: 3px var(--ar-space-1) 3px var(--ar-space-2);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-bg-50);
@@ -144,12 +144,12 @@ import {
       color: var(--ar-ink-400);
       font-size: var(--ar-fs-lg);
       line-height: 1;
-      padding: 0 4px;
+      padding: 0 var(--ar-space-1);
     }
     .al__add {
       display: grid;
       grid-template-columns: minmax(130px, 170px) 1fr;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .al__search {
       position: relative;
@@ -160,8 +160,8 @@ import {
       left: 0;
       right: 0;
       z-index: 5;
-      margin-top: 4px;
-      padding: 4px;
+      margin-top: var(--ar-space-1);
+      padding: var(--ar-space-1);
       max-height: 240px;
       overflow-y: auto;
       background: var(--ar-white);
@@ -172,7 +172,7 @@ import {
     .al__opt {
       display: block;
       width: 100%;
-      padding: 7px 8px;
+      padding: 7px var(--ar-space-2);
       text-align: left;
       background: none;
       border: 0;
@@ -188,7 +188,7 @@ import {
     }
     .al__note {
       margin: 0;
-      padding: 8px;
+      padding: var(--ar-space-2);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }

@@ -8,7 +8,7 @@
 .os {
   flex: 1;
   min-height: 0;
-  padding: 16px 24px 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -18,11 +18,11 @@
   width: 100%;
   border-collapse: collapse;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
-  margin-bottom: 12px;
+  margin-bottom: var(--ar-space-3);
 }
 .os__table th {
   text-align: left;
-  padding: 5px 8px;
+  padding: 5px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -30,7 +30,7 @@
   letter-spacing: 0.03em;
 }
 .os__table td {
-  padding: 4px 8px;
+  padding: var(--ar-space-1) var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-100);
   color: var(--ar-ink-800);
 }
@@ -41,7 +41,7 @@
 .os__n {
   width: 80px;
   text-align: right;
-  padding: 4px 8px;
+  padding: var(--ar-space-1) var(--ar-space-2);
 }
 .os__grid {
   display: grid;

@@ -290,21 +290,21 @@ const SCOPE_LABEL: Record<CycleCountScope, string> = {
     .cc {
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      padding: 16px 24px;
+      gap: var(--ar-space-3);
+      padding: var(--ar-space-4) var(--ar-space-6);
     }
     .count {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 16px;
+      padding: var(--ar-space-4);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .count header {
       display: flex;
-      gap: 12px;
+      gap: var(--ar-space-3);
       align-items: center;
       flex-wrap: wrap;
     }
@@ -321,7 +321,7 @@ const SCOPE_LABEL: Record<CycleCountScope, string> = {
     }
     th,
     td {
-      padding: 6px 8px;
+      padding: 6px var(--ar-space-2);
       text-align: left;
       border-bottom: 1px solid var(--ar-line-200);
     }
@@ -334,13 +334,13 @@ const SCOPE_LABEL: Record<CycleCountScope, string> = {
     }
     .acts {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .pickrow {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .pick {
       list-style: none;
@@ -350,7 +350,7 @@ const SCOPE_LABEL: Record<CycleCountScope, string> = {
     .act {
       background: none;
       border: 0;
-      padding: 4px 0;
+      padding: var(--ar-space-1) 0;
       cursor: pointer;
       text-align: left;
       font: inherit;

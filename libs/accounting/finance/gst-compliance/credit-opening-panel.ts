@@ -104,8 +104,8 @@ export function toPaise(text: string): number | null {
     .co {
       display: grid;
       gap: 10px;
-      margin-top: 16px;
-      padding: 14px 16px;
+      margin-top: var(--ar-space-4);
+      padding: 14px var(--ar-space-4);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card, 8px);
       min-width: 0;
@@ -122,7 +122,7 @@ export function toPaise(text: string): number | null {
     .co__grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
-      gap: 8px 12px;
+      gap: var(--ar-space-2) var(--ar-space-3);
     }
     .co__note {
       grid-column: 1 / -1;
@@ -130,7 +130,7 @@ export function toPaise(text: string): number | null {
     .co__actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
   `,
 })

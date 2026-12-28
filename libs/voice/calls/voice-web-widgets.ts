@@ -429,12 +429,12 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
   styles: `
     @use 'breakpoints' as bp;
     .ww {
-      padding: 24px 32px;
+      padding: var(--ar-space-6) var(--ar-space-8);
       display: grid;
       /* One column that may shrink: without this the implicit track grew to its widest child (360px) and the page
          scrolled sideways on a phone. */
       grid-template-columns: minmax(0, 1fr);
-      gap: 24px;
+      gap: var(--ar-space-6);
       max-width: 1440px;
       margin: 0 auto;
       width: 100%;
@@ -444,18 +444,18 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .ww__kpis {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
 
     .ww__alert {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       padding: 10px 14px;
-      background: #fef3f2;
-      border: 1px solid #fecdca;
+      background: var(--ar-red-100);
+      border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-chip);
-      color: #b42318;
+      color: var(--ar-red-600);
       font-size: 0.875rem;
     }
 
@@ -463,12 +463,12 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card, 10px);
-      padding: 24px;
+      padding: var(--ar-space-6);
       box-shadow: var(--ar-shadow-card, 0 1px 3px rgba(0, 0, 0, 0.05));
     }
 
     .form-card__head {
-      margin-bottom: 20px;
+      margin-bottom: var(--ar-space-5);
     }
 
     .form-card__title {
@@ -478,7 +478,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     }
 
     .form-card__subtitle {
-      margin: 4px 0 0;
+      margin: var(--ar-space-1) 0 0;
       color: var(--ar-ink-500);
       font-size: 0.875rem;
     }
@@ -499,7 +499,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .ww__form {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
+      gap: var(--ar-space-4);
       align-items: flex-end;
     }
 
@@ -538,7 +538,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .toggle-control {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       cursor: pointer;
     }
 
@@ -551,8 +551,8 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .ww__form-actions {
       grid-column: 1 / -1;
       display: flex;
-      gap: 8px;
-      margin-top: 8px;
+      gap: var(--ar-space-2);
+      margin-top: var(--ar-space-2);
     }
 
     /* Live Preview Mockup */
@@ -560,7 +560,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
-      padding: 16px;
+      padding: var(--ar-space-4);
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -575,7 +575,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     }
 
     .mock-browser {
-      background: #ffffff;
+      background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-chip);
       overflow: hidden;
@@ -586,44 +586,44 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 10px;
-      background: #f2f4f7;
-      border-bottom: 1px solid #e4e7ec;
+      padding: var(--ar-space-2) 10px;
+      background: var(--ar-bg-200);
+      border-bottom: 1px solid var(--ar-bg-100);
     }
 
     .mock-browser__bar .dot {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #d0d5dd;
+      background: var(--ar-line-300);
     }
 
     .mock-url-bar {
       flex: 1;
-      background: #ffffff;
-      padding: 2px 8px;
+      background: var(--ar-white);
+      padding: 2px var(--ar-space-2);
       border-radius: var(--ar-radius-xs);
       font-size: 0.72rem;
-      color: #667085;
+      color: var(--ar-ink-400);
       font-family: var(--ar-font-mono);
     }
 
     .mock-browser__canvas {
       height: 160px;
       position: relative;
-      padding: 16px;
+      padding: var(--ar-space-4);
       background: var(--ar-bg-50);
     }
 
     .mock-content-lines {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
 
     .mock-content-lines .line {
       height: 8px;
-      background: #eaecf0;
+      background: var(--ar-bg-100);
       border-radius: var(--ar-radius-xs);
     }
 
@@ -644,7 +644,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: var(--ar-space-2) 14px;
       border-radius: var(--ar-radius-pill);
       color: #ffffff;
       font-size: 0.8rem;
@@ -664,7 +664,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
 
     /* Directory and Cards */
     .directory__head {
-      margin-bottom: 16px;
+      margin-bottom: var(--ar-space-4);
     }
 
     .directory__title {
@@ -676,17 +676,17 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .ww__grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr));
-      gap: 20px;
+      gap: var(--ar-space-5);
     }
 
     .widget-card {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card, 10px);
-      padding: 20px;
+      padding: var(--ar-space-5);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
       box-shadow: var(--ar-shadow-card, 0 1px 3px rgba(0, 0, 0, 0.05));
       transition:
         transform 0.15s ease,
@@ -702,13 +702,13 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
 
     .widget-card__badge-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       margin-bottom: 6px;
     }
 
@@ -727,7 +727,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 12px;
+      padding: 5px var(--ar-space-3);
       border-radius: var(--ar-radius-pill);
       color: #ffffff;
       font-size: 0.78rem;
@@ -771,7 +771,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
 
     .meter-fill {
       height: 100%;
-      background: #027a48;
+      background: var(--ar-green-600);
       border-radius: var(--ar-radius-pill);
       transition: width 0.3s ease;
     }
@@ -805,7 +805,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-xs);
-      padding: 2px 8px;
+      padding: 2px var(--ar-space-2);
       font-size: 0.8rem;
       font-family: var(--ar-font-mono, monospace);
       color: var(--ar-ink-700);
@@ -816,7 +816,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-chip);
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -842,13 +842,13 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       white-space: pre-wrap;
       word-break: break-all;
       background: var(--ar-white);
-      padding: 8px;
+      padding: var(--ar-space-2);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-xs);
     }
 
     .copied {
-      color: #027a48 !important;
+      color: var(--ar-green-600) !important;
       font-weight: 600;
     }
 
@@ -860,7 +860,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .widget-card__actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
 
     .ww__empty-state {
@@ -873,7 +873,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
 
     .empty-icon {

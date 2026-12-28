@@ -572,7 +572,7 @@ type Tab = 'leads' | 'settings' | 'runs';
     .im {
       display: grid;
       gap: 14px;
-      padding: 16px 24px 32px;
+      padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
       align-content: start;
     }
     .im__tiles {
@@ -584,7 +584,7 @@ type Tab = 'leads' | 'settings' | 'runs';
       display: grid;
       gap: 2px;
       text-align: left;
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       cursor: pointer;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
@@ -598,11 +598,11 @@ type Tab = 'leads' | 'settings' | 'runs';
     }
     .im__tabs {
       display: flex;
-      gap: 4px;
+      gap: var(--ar-space-1);
       border-bottom: 1px solid var(--ar-line-200);
     }
     .im__tabs button {
-      padding: 8px 14px;
+      padding: var(--ar-space-2) 14px;
       border: 0;
       background: none;
       cursor: pointer;
@@ -614,7 +614,7 @@ type Tab = 'leads' | 'settings' | 'runs';
     }
     .im__filters {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       margin-bottom: 10px;
     }
     .im__filters input {
@@ -623,12 +623,12 @@ type Tab = 'leads' | 'settings' | 'runs';
     .im__form {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px 16px;
+      gap: 10px var(--ar-space-4);
       margin: 10px 0;
     }
     .im__form label {
       display: grid;
-      gap: 4px;
+      gap: var(--ar-space-1);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .im__form .im__check {
@@ -644,8 +644,8 @@ type Tab = 'leads' | 'settings' | 'runs';
       flex-wrap: wrap;
       align-items: center;
       justify-content: flex-end;
-      gap: 12px;
-      padding-top: 8px;
+      gap: var(--ar-space-3);
+      padding-top: var(--ar-space-2);
     }
     .im__muted {
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
@@ -665,13 +665,13 @@ type Tab = 'leads' | 'settings' | 'runs';
       width: 100%;
     }
     .im__reply pre {
-      margin: 4px 0;
+      margin: var(--ar-space-1) 0;
       white-space: pre-wrap;
       font: inherit;
     }
     @include bp.small {
       .im {
-        padding: 12px 16px 24px;
+        padding: var(--ar-space-3) var(--ar-space-4) var(--ar-space-6);
       }
     }
   `,

@@ -1,6 +1,6 @@
 .cam__frame {
   position: relative;
-  background: #0f172a;
+  background: var(--ar-ink-900);
   border-radius: var(--ar-radius-card);
   overflow: hidden;
   aspect-ratio: 16 / 9;
@@ -24,14 +24,14 @@
 .cam__hint {
   margin: 10px 0 0;
   font-size: var(--ar-fs-sm);
-  color: #64748b;
+  color: var(--ar-ink-400);
 }
 
 .cam__error {
   margin: 0;
   padding: 14px;
   border-radius: var(--ar-radius-inset);
-  background: #fef2f2;
+  background: var(--ar-red-100);
   color: #b91c1c;
   font-size: var(--ar-fs-sm);
 }

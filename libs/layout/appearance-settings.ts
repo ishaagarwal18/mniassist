@@ -67,7 +67,7 @@ import { ThemeService } from '@autoreach/core/services/theme.service';
       color: inherit;
     }
     summary {
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-control);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
@@ -84,11 +84,11 @@ import { ThemeService } from '@autoreach/core/services/theme.service';
       left: 0;
       z-index: 20;
       display: grid;
-      gap: 12px;
+      gap: var(--ar-space-3);
       width: 190px;
       max-width: calc(100vw - 32px);
       box-sizing: border-box;
-      padding: 12px;
+      padding: var(--ar-space-3);
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-control);
       background: var(--ar-white);
@@ -100,7 +100,7 @@ import { ThemeService } from '@autoreach/core/services/theme.service';
       gap: 2px;
     }
     .preferences__heading {
-      padding: 0 8px 4px;
+      padding: 0 var(--ar-space-2) var(--ar-space-1);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       letter-spacing: 0.04em;
       text-transform: uppercase;
@@ -112,7 +112,7 @@ import { ThemeService } from '@autoreach/core/services/theme.service';
       gap: 6px;
       width: 100%;
       min-height: 32px;
-      padding: 6px 8px;
+      padding: 6px var(--ar-space-2);
       border: 0;
       border-radius: var(--ar-radius-control);
       background: transparent;

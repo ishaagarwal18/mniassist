@@ -6,15 +6,15 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 14px 16px;
+  padding: 14px var(--ar-space-4);
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--ar-space-4);
 }
 .mo__top {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 20px;
+  gap: var(--ar-space-5);
   align-items: center;
   @include bp.tablet {
     grid-template-columns: 1fr;
@@ -42,7 +42,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 4px;
+  gap: var(--ar-space-1);
   strong {
     font: 700 var(--ar-fs-2xl, 28px) var(--ar-font-sans);
     color: var(--ar-ink-900);
@@ -54,7 +54,7 @@
   color: var(--ar-ink-900);
 }
 .mo__muted {
-  margin: 4px 0 0;
+  margin: var(--ar-space-1) 0 0;
   color: var(--ar-ink-400);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
@@ -64,11 +64,11 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--ar-space-1);
   li {
     display: flex;
     justify-content: space-between;
-    gap: 12px;
+    gap: var(--ar-space-3);
     font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     color: var(--ar-ink-800);
   }
@@ -89,7 +89,7 @@
 .mo__actions {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .mo__action {
   display: flex;
@@ -100,7 +100,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-control);
-  padding: 8px 12px;
+  padding: var(--ar-space-2) var(--ar-space-3);
   cursor: pointer;
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-900);
@@ -108,7 +108,7 @@
 .mo__dates {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 10px 20px;
+  gap: 10px var(--ar-space-5);
   margin: 0;
   dt {
     font: 600 var(--ar-fs-xs) var(--ar-font-sans);
@@ -130,7 +130,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px 14px;
   border-top: 1px solid var(--ar-line-200);
-  padding-top: 12px;
+  padding-top: var(--ar-space-3);
   @include bp.tablet {
     grid-template-columns: 1fr;
   }

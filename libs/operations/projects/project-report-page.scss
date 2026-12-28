@@ -8,10 +8,10 @@
 .pr {
   flex: 1;
   min-height: 0;
-  padding: 16px 24px 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--ar-space-4);
   max-width: 1280px;
   transition: opacity 0.15s;
 }
@@ -36,7 +36,7 @@
 .pr__period-btn {
   border: 0;
   background: transparent;
-  padding: 5px 12px;
+  padding: 5px var(--ar-space-3);
   border-radius: var(--ar-radius-chip);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
@@ -59,17 +59,17 @@
 .pr__kpis {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .pr__grid {
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 16px;
+  gap: var(--ar-space-4);
   align-items: start;
 }
 @include bp.tablet {
   .pr {
-    padding: 12px 16px 24px;
+    padding: var(--ar-space-3) var(--ar-space-4) var(--ar-space-6);
   }
   .pr__grid {
     grid-template-columns: minmax(0, 1fr);
@@ -118,7 +118,7 @@
   display: grid;
   grid-template-columns: minmax(120px, 1.1fr) 2fr 40px 72px;
   align-items: center;
-  gap: 12px;
+  gap: var(--ar-space-3);
   padding: 9px 0;
   border-bottom: 1px solid var(--ar-line-100);
 }
@@ -166,7 +166,7 @@
 .pr__compare {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--ar-space-4);
 }
 .pr__rate {
   display: flex;
@@ -197,8 +197,8 @@
   margin: 0 0 10px;
 }
 .pr__insight {
-  margin: 16px 0 0;
-  padding: 10px 12px;
+  margin: var(--ar-space-4) 0 0;
+  padding: 10px var(--ar-space-3);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
   border-left: 3px solid var(--ar-line-300);
@@ -222,7 +222,7 @@
 }
 .pr__table th {
   text-align: left;
-  padding: 6px 8px;
+  padding: 6px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -233,7 +233,7 @@
   text-align: right;
 }
 .pr__table td {
-  padding: 8px;
+  padding: var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-100);
   vertical-align: top;
 }
@@ -249,7 +249,7 @@
   place-items: center;
   width: 18px;
   height: 18px;
-  margin-right: 8px;
+  margin-right: var(--ar-space-2);
   border-radius: 50%;
   background: var(--ar-bg-100);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
@@ -291,7 +291,7 @@
 }
 .pr__empty {
   margin: 0;
-  padding: 20px 8px;
+  padding: var(--ar-space-5) var(--ar-space-2);
   text-align: center;
   color: var(--ar-ink-400);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);

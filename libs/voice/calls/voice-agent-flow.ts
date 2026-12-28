@@ -167,23 +167,23 @@ import { VoiceAgentFlow, VoiceFlowStage } from './voice-agent.service';
       padding: 0;
       margin: 0;
       display: grid;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .stage {
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
-      padding: 8px 12px;
+      padding: var(--ar-space-2) var(--ar-space-3);
       min-width: 0;
     }
     .stage__head {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: flex-end;
     }
     .stage__no {
       font-weight: 600;
       min-width: 1.5em;
-      padding-bottom: 8px;
+      padding-bottom: var(--ar-space-2);
     }
     .stage__name {
       flex: 1;
@@ -191,18 +191,18 @@ import { VoiceAgentFlow, VoiceFlowStage } from './voice-agent.service';
     }
     .stage__move {
       display: flex;
-      gap: 4px;
-      padding-bottom: 4px;
+      gap: var(--ar-space-1);
+      padding-bottom: var(--ar-space-1);
     }
     .transition {
       display: grid;
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: end;
-      margin-inline-start: 16px;
+      margin-inline-start: var(--ar-space-4);
     }
     .stage__then {
-      margin: 4px 0 0;
+      margin: var(--ar-space-1) 0 0;
       font-size: 0.85em;
       color: var(--ar-ink-500);
     }
@@ -215,8 +215,8 @@ import { VoiceAgentFlow, VoiceFlowStage } from './voice-agent.service';
       cursor: pointer;
     }
     .map {
-      margin: 12px 0 0;
-      padding: 8px 12px;
+      margin: var(--ar-space-3) 0 0;
+      padding: var(--ar-space-2) var(--ar-space-3);
       border-inline-start: 3px solid var(--ar-line-200);
       display: grid;
       gap: 6px;
@@ -228,7 +228,7 @@ import { VoiceAgentFlow, VoiceFlowStage } from './voice-agent.service';
     .map__stage {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px 12px;
+      gap: var(--ar-space-1) var(--ar-space-3);
       overflow-wrap: anywhere;
     }
     @include bp.phone {

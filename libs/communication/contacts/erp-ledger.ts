@@ -74,13 +74,13 @@ import { rupees } from '@autoreach/core/util/payment-logic';
       display: flex;
       flex-direction: column;
       gap: 10px;
-      margin-top: 12px;
-      padding-top: 12px;
+      margin-top: var(--ar-space-3);
+      padding-top: var(--ar-space-3);
       border-top: 1px solid var(--ar-line-200);
     }
     .led__sum {
       display: flex;
-      gap: 24px;
+      gap: var(--ar-space-6);
       flex-wrap: wrap;
     }
     .led__sum div {
@@ -110,11 +110,11 @@ import { rupees } from '@autoreach/core/util/payment-logic';
       text-align: left;
       font-weight: 500;
       color: var(--ar-ink-500);
-      padding: 4px 8px 4px 0;
+      padding: var(--ar-space-1) var(--ar-space-2) var(--ar-space-1) 0;
       border-bottom: 1px solid var(--ar-line-200);
     }
     .led__table td {
-      padding: 5px 8px 5px 0;
+      padding: 5px var(--ar-space-2) 5px 0;
       border-bottom: 1px solid var(--ar-line-100, var(--ar-line-200));
       white-space: nowrap;
     }

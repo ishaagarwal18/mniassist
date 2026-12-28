@@ -74,7 +74,7 @@ import { ArAuthShowcase } from './auth-showcase';
       align-items: center;
       justify-content: center;
       gap: 18px;
-      padding: 72px 24px 32px;
+      padding: 72px var(--ar-space-6) var(--ar-space-8);
     }
     ar-auth-shell .lg__top {
       position: absolute;
@@ -83,12 +83,12 @@ import { ArAuthShowcase } from './auth-showcase';
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     ar-auth-shell .lg__card {
       width: 380px;
       max-width: 100%;
-      padding: 32px 30px 26px;
+      padding: var(--ar-space-8) 30px 26px;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-modal);

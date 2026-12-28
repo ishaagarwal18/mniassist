@@ -187,16 +187,16 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
     .si {
       max-width: 440px;
       margin: 0 auto;
-      padding: 40px 16px;
+      padding: 40px var(--ar-space-4);
     }
     .si__card {
       background: var(--si-card);
       border: 1px solid var(--si-line);
       border-radius: var(--ar-radius-modal);
-      padding: 22px 20px;
+      padding: 22px var(--ar-space-5);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .si__eyebrow {
       margin: 0;
@@ -231,7 +231,7 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
     }
     .si__form input {
       font: inherit;
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       border: 1px solid var(--si-line);
       border-radius: var(--ar-radius-inset);
       background: var(--si-bg);
@@ -242,7 +242,7 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
       font:
         600 var(--ar-fs-lg) 'IBM Plex Sans',
         sans-serif;
-      padding: 12px;
+      padding: var(--ar-space-3);
       border: 0;
       border-radius: var(--ar-radius-inset);
       background: var(--si-accent);
@@ -261,11 +261,11 @@ type Step = 'loading' | 'unavailable' | 'sign-in' | 'code';
         500 var(--ar-fs-md) 'IBM Plex Sans',
         sans-serif;
       cursor: pointer;
-      padding: 4px 0;
+      padding: var(--ar-space-1) 0;
       text-align: left;
     }
     .si__bad {
-      margin: 4px 0 0;
+      margin: var(--ar-space-1) 0 0;
       color: var(--si-bad);
       font-weight: 500;
     }

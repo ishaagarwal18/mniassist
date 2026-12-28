@@ -18,7 +18,7 @@
 .quotations-topbar-actions {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 
 .topbar-btn {
@@ -26,7 +26,7 @@
   align-items: center;
   gap: 6px;
   height: 34px;
-  padding: 0 12px;
+  padding: 0 var(--ar-space-3);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
   border-radius: var(--ar-radius-control);
   transition: all 0.15s ease;
@@ -77,10 +77,10 @@
 .q-dashboard {
   flex: 1;
   min-height: 0;
-  padding: 10px 20px 24px;
+  padding: 10px var(--ar-space-5) var(--ar-space-6);
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ar-space-2);
   overflow: hidden;
   animation: qFadeUp 0.2s ease-out;
 }
@@ -103,7 +103,7 @@
 .kpi-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 8px;
+  gap: var(--ar-space-2);
   flex: 0 0 auto;
 
   @include bp.desktop {
@@ -235,7 +235,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;
-  padding: 8px 12px;
+  padding: var(--ar-space-2) var(--ar-space-3);
   box-shadow: var(--ar-shadow-card);
   flex: 0 0 auto;
 }
@@ -244,7 +244,7 @@
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 
 .search-wrap {
@@ -265,7 +265,7 @@
 .search-input {
   width: 100%;
   height: 32px;
-  padding: 0 30px 0 32px;
+  padding: 0 30px 0 var(--ar-space-8);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-ink-900);
   background: var(--ar-bg-50);
@@ -318,7 +318,7 @@
 
 .filter-select {
   height: 32px;
-  padding: 0 24px 0 9px;
+  padding: 0 var(--ar-space-6) 0 9px;
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-ink-900);
   background: var(--ar-bg-50)
@@ -353,9 +353,9 @@
 .clear-filters-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--ar-space-1);
   height: 30px;
-  padding: 0 8px;
+  padding: 0 var(--ar-space-2);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-red-600);
   background: var(--ar-red-100);
@@ -417,7 +417,7 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 8px 14px;
+  gap: var(--ar-space-2) 14px;
   padding: 9px 14px;
   border-bottom: 1px solid var(--ar-line-200);
   background: var(--ar-bg-50);
@@ -428,7 +428,7 @@
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 8px;
+    gap: var(--ar-space-2);
     color: var(--ar-ink-500);
   }
 
@@ -491,7 +491,7 @@
 /* Page layout only. The grid's own responsive layout lives in ui/grid.ts and styles.scss. */
 @container qpage (max-width: 1120px) {
   .q-dashboard {
-    padding: 12px 14px;
+    padding: var(--ar-space-3) 14px;
     gap: 10px;
     overflow-y: auto;
     overflow-x: hidden;
@@ -505,11 +505,11 @@
 
   .kpi-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    gap: var(--ar-space-2);
   }
 
   .toolbar-main {
-    gap: 8px;
+    gap: var(--ar-space-2);
   }
 
   .search-wrap {
@@ -567,7 +567,7 @@
 
 @include bp.tablet {
   .q-dashboard {
-    padding: 12px 14px;
+    padding: var(--ar-space-3) 14px;
     overflow-y: auto;
     overflow-x: hidden;
   }

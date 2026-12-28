@@ -127,32 +127,32 @@ import { ArState } from '@autoreach/ui/state';
   styles: `
     .setup-options {
       display: grid;
-      gap: 8px;
+      gap: var(--ar-space-2);
       margin: 0;
-      padding: 12px 0 0;
+      padding: var(--ar-space-3) 0 0;
       border: 0;
       border-top: 1px solid var(--ar-line-200);
     }
     .setup-check {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     section {
       display: grid;
-      gap: 12px;
-      padding: 16px;
+      gap: var(--ar-space-3);
+      padding: var(--ar-space-4);
       border: 1px solid var(--ar-border, #ddd);
       border-radius: var(--ar-radius-inset);
-      margin-bottom: 16px;
+      margin-bottom: var(--ar-space-4);
     }
     fieldset {
       border: 1px solid var(--ar-border, #ddd);
       border-radius: var(--ar-radius-chip);
       display: grid;
-      gap: 8px;
-      padding: 12px;
+      gap: var(--ar-space-2);
+      padding: var(--ar-space-3);
     }
     h3,
     p {

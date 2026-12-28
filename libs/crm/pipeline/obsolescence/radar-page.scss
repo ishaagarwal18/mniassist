@@ -7,10 +7,10 @@
 .rd {
   flex: 1;
   min-height: 0;
-  padding: 16px 24px 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .rd__tiles {
   display: grid;
@@ -20,7 +20,7 @@
 .rd__bar {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .rd__tabs {
   display: inline-flex;
@@ -48,12 +48,12 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .rd__filters .ar-field__input {
   width: auto;
   min-width: 110px;
-  padding: 5px 8px;
+  padding: 5px var(--ar-space-2);
 }
 .rd__filters .rd__search {
   min-width: 220px;
@@ -72,8 +72,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: var(--ar-space-2);
+  padding: var(--ar-space-2) var(--ar-space-3);
   background: var(--ar-white);
   border: 1px solid var(--ar-teal-500);
   border-radius: var(--ar-radius-control);
@@ -81,7 +81,7 @@
 }
 .rd__actions .ar-field__input {
   width: auto;
-  padding: 5px 8px;
+  padding: 5px var(--ar-space-2);
 }
 .rd__sep {
   width: 1px;
@@ -122,7 +122,7 @@
   color: var(--ar-ink-700);
 }
 .rd__site {
-  padding: 8px 14px 12px;
+  padding: var(--ar-space-2) 14px var(--ar-space-3);
 }
 .rd__site + .rd__site {
   border-top: 1px solid var(--ar-line-100);
@@ -142,7 +142,7 @@
 }
 .rd__table th {
   text-align: left;
-  padding: 5px 8px;
+  padding: 5px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -150,7 +150,7 @@
   letter-spacing: 0.03em;
 }
 .rd__table td {
-  padding: 6px 8px;
+  padding: 6px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-100);
   color: var(--ar-ink-800);
   vertical-align: top;
@@ -193,13 +193,13 @@
   padding-left: 18px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--ar-space-1);
 }
 .rd__opened-list li {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .rd__close {
   background: none;

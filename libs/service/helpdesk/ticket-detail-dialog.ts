@@ -280,7 +280,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       gap: 6px;
     }
     .td__star {
-      padding: 4px 8px;
+      padding: var(--ar-space-1) var(--ar-space-2);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
@@ -297,12 +297,12 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
     .td__thread {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
       max-height: 220px;
       overflow-y: auto;
     }
     .td__c {
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border-radius: var(--ar-radius-control);
       background: var(--ar-bg-100);
     }
@@ -312,7 +312,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
     .td__c-head {
       display: flex;
       justify-content: space-between;
-      gap: 8px;
+      gap: var(--ar-space-2);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
@@ -322,7 +322,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       white-space: nowrap;
     }
     .td__c-body {
-      margin: 4px 0 0;
+      margin: var(--ar-space-1) 0 0;
       font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-900);
       white-space: pre-wrap;
@@ -332,7 +332,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
     .td__compose {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .td__seg {
       display: inline-flex;
@@ -342,7 +342,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       overflow: hidden;
     }
     .td__seg button {
-      padding: 6px 12px;
+      padding: 6px var(--ar-space-3);
       background: var(--ar-white);
       border: 0;
       cursor: pointer;
@@ -363,7 +363,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
     }
     .td__err {
       margin: 0;
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);

@@ -1,7 +1,7 @@
 @use 'breakpoints' as bp;
 
 .sod-items-header {
-  padding: 20px 24px 14px;
+  padding: var(--ar-space-5) var(--ar-space-6) 14px;
   border-bottom: 1px solid var(--ar-line-200);
 }
 
@@ -13,7 +13,7 @@
 }
 
 .sod-items-sub {
-  margin: 4px 0 0;
+  margin: var(--ar-space-1) 0 0;
   font-size: var(--ar-fs-sm);
   color: var(--ar-ink-400);
 }
@@ -74,7 +74,7 @@
 // Financial Summary Box
 .sod-summary-section {
   display: flex;
-  padding: 20px 24px;
+  padding: var(--ar-space-5) var(--ar-space-6);
   background: var(--ar-bg-50);
   border-top: 1px solid var(--ar-line-200);
 }
@@ -88,8 +88,8 @@
   max-width: 380px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px 20px;
+  gap: var(--ar-space-3);
+  padding: var(--ar-space-4) var(--ar-space-5);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -108,7 +108,7 @@
 .sod-summary-rows {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 
 .sod-summary-row {
@@ -124,8 +124,8 @@
   }
 
   &--grand {
-    margin-top: 4px;
-    padding: 10px 12px;
+    margin-top: var(--ar-space-1);
+    padding: 10px var(--ar-space-3);
     background: var(--ar-blue-100);
     border: 1px solid var(--ar-blue-200);
     border-radius: var(--ar-radius-inset);
@@ -173,7 +173,7 @@
 .sod-management-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-  gap: 16px;
+  gap: var(--ar-space-4);
   align-items: start;
 }
 
@@ -188,7 +188,7 @@
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  padding: 12px 34px 12px 28px;
+  padding: var(--ar-space-3) 34px var(--ar-space-3) 28px;
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -203,13 +203,13 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px 12px;
+    gap: 10px var(--ar-space-3);
   }
 
   &__left {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ar-space-2);
     flex-wrap: wrap;
     min-width: 0;
     max-width: 100%;
@@ -218,7 +218,7 @@
   &__right {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ar-space-2);
     flex-wrap: wrap;
     min-width: 0;
     max-width: 100%;
@@ -233,6 +233,6 @@
   display: inline-flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--ar-space-2);
   max-width: 100%;
 }

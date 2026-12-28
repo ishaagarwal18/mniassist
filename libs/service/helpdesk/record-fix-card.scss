@@ -3,10 +3,10 @@
 }
 .ar-field {
   display: block;
-  margin-bottom: 8px;
+  margin-bottom: var(--ar-space-2);
 }
 .rf__muted {
-  margin: 0 0 8px;
+  margin: 0 0 var(--ar-space-2);
   color: var(--ar-ink-400);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }

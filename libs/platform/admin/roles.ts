@@ -334,10 +334,10 @@ export interface RoleTreeRow {
   `,
   styles: `
     .page {
-      padding: 20px;
+      padding: var(--ar-space-5);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
       min-width: 0;
       overflow-x: auto;
     }
@@ -359,7 +359,7 @@ export interface RoleTreeRow {
     }
     .row-role__chips {
       display: inline-flex;
-      gap: 4px;
+      gap: var(--ar-space-1);
     }
     .row-role__type {
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
@@ -369,7 +369,7 @@ export interface RoleTreeRow {
       display: inline-flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .perm {
       display: inline-flex;
@@ -398,7 +398,7 @@ export interface RoleTreeRow {
       border: 1px dashed var(--ar-ink-300);
       background: transparent;
       border-radius: var(--ar-radius-pill);
-      padding: 1px 8px;
+      padding: 1px var(--ar-space-2);
       cursor: pointer;
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
@@ -448,11 +448,11 @@ export interface RoleTreeRow {
     }
     .fld {
       display: block;
-      margin-bottom: 8px;
+      margin-bottom: var(--ar-space-2);
     }
     .fld__k {
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: var(--ar-space-1);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }

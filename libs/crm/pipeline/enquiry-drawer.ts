@@ -1339,7 +1339,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         flex-shrink: 0;
         background: var(--surface);
         border-bottom: 1px solid var(--border);
-        padding: 16px 24px 0;
+        padding: var(--ar-space-4) var(--ar-space-6) 0;
         box-shadow: 0 2px 8px rgba(16, 27, 48, 0.03);
         position: sticky;
         top: 0;
@@ -1350,14 +1350,14 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 12px;
+        gap: var(--ar-space-3);
+        margin-bottom: var(--ar-space-3);
       }
 
       .dh__badges {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: var(--ar-space-2);
         flex-wrap: wrap;
       }
 
@@ -1367,7 +1367,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         color: var(--primary);
         background: var(--soft-blue);
         border: 1px solid var(--ar-blue-200);
-        padding: 2.5px 8px;
+        padding: 2.5px var(--ar-space-2);
         border-radius: var(--ar-radius-chip);
         letter-spacing: 0.02em;
       }
@@ -1375,7 +1375,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       .stage-pill {
         font-size: var(--ar-fs-xs);
         font-weight: 600;
-        color: #334155;
+        color: var(--ar-ink-700);
         background: var(--ar-bg-100);
         border: 1px solid var(--ar-line-200);
         padding: 2.5px 8.5px;
@@ -1392,7 +1392,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         border-radius: var(--ar-radius-chip);
         background: var(--ar-bg-50);
         border: 1px solid var(--ar-line-200);
-        color: #475569;
+        color: var(--ar-ink-500);
       }
 
       .temp-pill__dot {
@@ -1403,21 +1403,21 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       }
 
       .temp-pill--hot {
-        background: #ecfdf5;
-        border-color: #a7f3d0;
-        color: #065f46;
+        background: var(--ar-green-100);
+        border-color: var(--ar-green-200);
+        color: var(--ar-green-600);
       }
 
       .temp-pill--warm {
-        background: #fffbeb;
-        border-color: #fde68a;
+        background: var(--ar-amber-100);
+        border-color: var(--ar-amber-200);
         color: #92400e;
       }
 
       .temp-pill--cold {
         background: var(--ar-blue-100);
         border-color: var(--ar-blue-200);
-        color: #1e40af;
+        color: var(--ar-blue-700);
       }
 
       .temp-pill__score {
@@ -1496,9 +1496,9 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       .dh__co {
         display: inline-flex;
         align-items: center;
-        gap: 4px;
+        gap: var(--ar-space-1);
         font-weight: 500;
-        color: #334155;
+        color: var(--ar-ink-700);
       }
 
       .dh__dot {
@@ -1520,7 +1520,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
 
       .renewal-tag {
         background: #ccfbf1;
-        color: #0f766e;
+        color: var(--ar-ai-700);
         font-weight: 600;
         font-size: var(--ar-fs-xs);
         padding: 1px 6px;
@@ -1531,7 +1531,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       .dh__actions {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: var(--ar-space-2);
         flex-wrap: wrap;
         margin-bottom: 14px;
       }
@@ -1546,7 +1546,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         padding: 0 10px;
         border: 1px solid var(--border);
         background: var(--surface);
-        color: #334155;
+        color: var(--ar-ink-700);
         border-radius: var(--ar-radius-control);
         transition: all 0.15s ease;
 
@@ -1565,14 +1565,14 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         font-size: var(--ar-fs-sm);
         color: #dc2626;
         border: 1px solid transparent;
-        padding: 4px 8px;
+        padding: var(--ar-space-1) var(--ar-space-2);
         border-radius: var(--ar-radius-chip);
         background: transparent;
         cursor: pointer;
 
         &:hover {
           background: #fee2e2;
-          border-color: #fecaca;
+          border-color: var(--ar-red-200);
         }
       }
 
@@ -1588,14 +1588,14 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         background: var(--ar-bg-50);
         border: 1px solid var(--border);
         border-radius: var(--ar-radius-card);
-        padding: 10px 12px;
+        padding: 10px var(--ar-space-3);
         display: flex;
         align-items: center;
         gap: 10px;
         transition: all 0.15s ease;
 
         &:hover {
-          background: #ffffff;
+          background: var(--ar-white);
           box-shadow: 0 2px 6px rgba(16, 27, 48, 0.05);
         }
       }
@@ -1604,7 +1604,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         width: 32px;
         height: 32px;
         border-radius: var(--ar-radius-inset);
-        background: #ffffff;
+        background: var(--ar-white);
         border: 1px solid var(--border);
         color: var(--primary);
         display: flex;
@@ -1646,10 +1646,10 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
 
       .summary-card__select {
         max-width: 100%;
-        padding: 2px 4px;
+        padding: 2px var(--ar-space-1);
         border: 1px solid var(--ar-line-300);
         border-radius: var(--ar-radius-chip);
-        background: #ffffff;
+        background: var(--ar-white);
         font-size: var(--ar-fs-sm);
         font-weight: 700;
         color: var(--navy);
@@ -1675,9 +1675,9 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         align-items: center;
         gap: 3px;
         background: var(--ar-bg-100);
-        padding: 4px;
+        padding: var(--ar-space-1);
         border-radius: 9px;
-        margin-bottom: 12px;
+        margin-bottom: var(--ar-space-3);
       }
 
       .tab-btn {
@@ -1686,7 +1686,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         align-items: center;
         justify-content: center;
         gap: 6px;
-        padding: 7px 12px;
+        padding: 7px var(--ar-space-3);
         border: none;
         background: transparent;
         border-radius: var(--ar-radius-control);
@@ -1703,7 +1703,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       }
 
       .tab-btn--active {
-        background: #ffffff;
+        background: var(--ar-white);
         color: var(--primary);
         font-weight: 600;
         box-shadow: var(--ar-shadow-card);
@@ -1715,7 +1715,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         padding: 1px 6px;
         border-radius: var(--ar-radius-pill);
         background: var(--ar-line-200);
-        color: #475569;
+        color: var(--ar-ink-500);
       }
 
       .tab-btn--active .tab-badge {
@@ -1728,10 +1728,10 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         flex: 1;
         min-height: 0;
         overflow-y: auto;
-        padding: 20px 24px 32px;
+        padding: var(--ar-space-5) var(--ar-space-6) var(--ar-space-8);
         display: flex;
         flex-direction: column;
-        gap: 16px;
+        gap: var(--ar-space-4);
       }
 
       /* Next Action Recommendation Card */
@@ -1740,21 +1740,21 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         border: 1px solid var(--ar-blue-200);
         border-left: 4px solid var(--primary);
         border-radius: var(--ar-radius-modal);
-        padding: 16px 18px;
+        padding: var(--ar-space-4) 18px;
         box-shadow: 0 2px 8px rgba(37, 99, 235, 0.06);
       }
 
       .next-action-card--lost {
-        background: #fef2f2;
-        border-color: #fecaca;
-        border-left: 4px solid #ef4444;
+        background: var(--ar-red-100);
+        border-color: var(--ar-red-200);
+        border-left: 4px solid var(--ar-red-500);
       }
 
       .next-action-card__badge-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 8px;
+        gap: var(--ar-space-2);
         margin-bottom: 6px;
       }
 
@@ -1780,7 +1780,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       .target-stage-pill {
         font-size: var(--ar-fs-xs);
         font-weight: 600;
-        color: #475569;
+        color: var(--ar-ink-500);
         background: var(--ar-blue-100);
         border: 1px solid var(--ar-blue-200);
         padding: 2px 7px;
@@ -1788,7 +1788,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       }
 
       .next-action-card__title {
-        margin: 0 0 4px;
+        margin: 0 0 var(--ar-space-1);
         font-size: var(--ar-fs-lg);
         font-weight: 700;
         color: var(--navy);
@@ -1798,7 +1798,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         margin: 0 0 14px;
         font-size: var(--ar-fs-sm);
         line-height: 1.5;
-        color: #475569;
+        color: var(--ar-ink-500);
       }
 
       .next-action-card__buttons {
@@ -1811,13 +1811,13 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       .btn-advance {
         font-weight: 600;
         font-size: var(--ar-fs-sm);
-        padding: 6px 16px;
+        padding: 6px var(--ar-space-4);
         box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
       }
 
       .btn-loss {
         font-size: var(--ar-fs-sm);
-        color: #64748b;
+        color: var(--ar-ink-400);
 
         &:hover {
           color: #dc2626;
@@ -1829,7 +1829,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         padding: 14px;
         border: 1px solid var(--ar-line-200);
         border-radius: var(--ar-radius-card);
-        background: #ffffff;
+        background: var(--ar-white);
         display: flex;
         flex-direction: column;
         gap: 10px;
@@ -1838,21 +1838,21 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       .lostbox__title {
         font-size: var(--ar-fs-sm);
         font-weight: 700;
-        color: #1e293b;
+        color: var(--ar-ink-900);
         display: block;
       }
 
       .lostbox__sub {
         font-size: var(--ar-fs-xs);
-        color: #64748b;
+        color: var(--ar-ink-400);
       }
 
       /* Pipeline Move Card */
       .pipeline-move-card {
-        background: #ffffff;
+        background: var(--ar-white);
         border: 1px solid var(--border);
         border-radius: var(--ar-radius-modal);
-        padding: 12px 16px;
+        padding: var(--ar-space-3) var(--ar-space-4);
         display: flex;
         align-items: center;
         justify-content: space-between;
@@ -1866,7 +1866,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         gap: 6px;
         font-size: var(--ar-fs-sm);
         font-weight: 600;
-        color: #334155;
+        color: var(--ar-ink-700);
       }
 
       .move-pipeline-ctrl {
@@ -1876,10 +1876,10 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
 
       /* Generic Modern Card Section */
       .sec-card {
-        background: #ffffff;
+        background: var(--ar-white);
         border: 1px solid var(--border);
         border-radius: var(--ar-radius-modal);
-        padding: 18px 20px;
+        padding: 18px var(--ar-space-5);
         box-shadow: var(--ar-shadow-card);
       }
 

@@ -310,7 +310,7 @@ const BLANK_LINE: VoucherLineVM = {
     .ar-field__label {
       font-size: 0.8rem;
       font-weight: 600;
-      color: #334155;
+      color: var(--ar-ink-700);
 
       .required {
         color: #ef4444;
@@ -319,15 +319,15 @@ const BLANK_LINE: VoucherLineVM = {
     .ar-field__opt {
       font-size: 0.75rem;
       font-weight: normal;
-      color: #64748b;
+      color: var(--ar-ink-400);
     }
     .ar-field__input {
       padding: 0.5rem 0.75rem;
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-chip);
       font-size: 0.875rem;
-      background: #ffffff;
-      color: #0f172a;
+      background: var(--ar-white);
+      color: var(--ar-ink-900);
       transition:
         border-color 0.15s ease,
         box-shadow 0.15s ease;
@@ -354,7 +354,7 @@ const BLANK_LINE: VoucherLineVM = {
         background: var(--ar-bg-50);
         padding: 0.6rem 0.75rem;
         text-align: left;
-        color: #475569;
+        color: var(--ar-ink-500);
         font-weight: 600;
         border-bottom: 2px solid var(--ar-line-200);
         white-space: nowrap;
@@ -417,20 +417,20 @@ const BLANK_LINE: VoucherLineVM = {
       align-items: center;
 
       &--valid {
-        background: #f0fdf4;
-        border: 1px solid #bbf7d0;
+        background: var(--ar-green-100);
+        border: 1px solid var(--ar-green-200);
         color: #166534;
       }
 
       &--invalid {
-        background: #fef2f2;
-        border: 1px solid #fecaca;
+        background: var(--ar-red-100);
+        border: 1px solid var(--ar-red-200);
         color: #991b1b;
       }
     }
     .error-msg {
-      background: #fef2f2;
-      border: 1px solid #fecaca;
+      background: var(--ar-red-100);
+      border: 1px solid var(--ar-red-200);
       color: #b91c1c;
       padding: 0.75rem 1rem;
       border-radius: var(--ar-radius-chip);

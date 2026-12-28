@@ -236,10 +236,10 @@ type Dialog = 'raise' | 'action' | 'close' | 'calibration' | null;
       display: flex;
       flex-direction: column;
       gap: 10px;
-      padding: 16px 24px;
+      padding: var(--ar-space-4) var(--ar-space-6);
     }
     h2 {
-      margin: 8px 0 0;
+      margin: var(--ar-space-2) 0 0;
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
     }
     .card {
@@ -269,7 +269,7 @@ type Dialog = 'raise' | 'action' | 'close' | 'calibration' | null;
     }
     .acts {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
   `,
 })

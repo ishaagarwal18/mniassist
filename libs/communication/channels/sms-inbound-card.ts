@@ -58,7 +58,7 @@ import { ArButton } from '@autoreach/ui';
   `,
   styles: `
     .sms {
-      padding: 16px 18px;
+      padding: var(--ar-space-4) 18px;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);

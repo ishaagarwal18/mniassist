@@ -97,7 +97,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
     .ae {
       flex: 1;
       min-height: 0;
-      padding: 18px 24px 32px;
+      padding: 18px var(--ar-space-6) var(--ar-space-8);
     }
     .ae__form {
       max-width: 760px;
@@ -111,7 +111,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
     .ae__context-banner {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       flex-wrap: wrap;
       padding: 10px 14px;
       background: var(--ar-blue-50, #eff6ff);
@@ -133,14 +133,14 @@ import { ArButton, ArCard } from '@autoreach/ui';
     .ae__grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 14px;
+      gap: var(--ar-space-3) 14px;
       align-items: start;
-      margin-top: 12px;
+      margin-top: var(--ar-space-3);
     }
     .ae__grid .ar-field {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--ar-space-1);
       min-width: 0;
     }
     .ae__wide {
@@ -158,11 +158,11 @@ import { ArButton, ArCard } from '@autoreach/ui';
     .ae__actions {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     @include bp.small {
       .ae {
-        padding: 14px 16px 24px;
+        padding: 14px var(--ar-space-4) var(--ar-space-6);
       }
       .ae__grid {
         grid-template-columns: minmax(0, 1fr);

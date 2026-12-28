@@ -616,7 +616,7 @@ export function recentReturnPeriods(
           border-left: 4px solid #0d9488;
         }
         &.amber {
-          border-left: 4px solid #f59e0b;
+          border-left: 4px solid var(--ar-amber-500);
         }
 
         .label {
@@ -657,7 +657,7 @@ export function recentReturnPeriods(
           border-radius: var(--ar-radius-chip);
           border: none;
           background: transparent;
-          color: #64748b;
+          color: var(--ar-ink-400);
           cursor: pointer;
           transition: all 0.15s ease;
 
@@ -699,12 +699,12 @@ export function recentReturnPeriods(
       }
 
       .itc-row td {
-        background: #f0fdf4;
+        background: var(--ar-green-100);
       }
 
       .cash-payable-row td {
-        background: #ecfdf5;
-        border-top: 2px solid #10b981;
+        background: var(--ar-green-100);
+        border-top: 2px solid var(--ar-green-500);
         font-size: 0.95rem;
       }
 
@@ -714,19 +714,19 @@ export function recentReturnPeriods(
 
         .client-name {
           font-weight: 600;
-          color: #0f172a;
+          color: var(--ar-ink-900);
         }
 
         .client-gstin {
           font-size: 0.75rem;
-          color: #64748b;
+          color: var(--ar-ink-400);
         }
       }
 
       .section-tag {
         font-size: 0.75rem;
         background: var(--ar-bg-100);
-        color: #334155;
+        color: var(--ar-ink-700);
         padding: 2px 6px;
         border-radius: var(--ar-radius-xs);
         font-weight: 600;
@@ -736,10 +736,10 @@ export function recentReturnPeriods(
       .register-actions {
         display: flex;
         justify-content: flex-end;
-        margin-bottom: 8px;
+        margin-bottom: var(--ar-space-2);
       }
       .register-note {
-        margin: 0 0 12px;
+        margin: 0 0 var(--ar-space-3);
         padding: 10px 14px;
         border-radius: var(--ar-radius-control);
         background: var(--ar-bg-50);
@@ -760,7 +760,7 @@ export function recentReturnPeriods(
         .irn-snippet,
         .ewb-num {
           font-size: 0.72rem;
-          color: #64748b;
+          color: var(--ar-ink-400);
         }
       }
 
@@ -792,7 +792,7 @@ export function recentReturnPeriods(
           h4 {
             margin: 0;
             font-size: 1.05rem;
-            color: #0f172a;
+            color: var(--ar-ink-900);
           }
 
           .card-metric {
@@ -802,7 +802,7 @@ export function recentReturnPeriods(
 
             .num {
               font-size: 0.85rem;
-              color: #64748b;
+              color: var(--ar-ink-400);
             }
 
             .amt {
@@ -815,14 +815,14 @@ export function recentReturnPeriods(
           .desc {
             margin: 0;
             font-size: 0.8rem;
-            color: #64748b;
+            color: var(--ar-ink-400);
           }
 
           .tax-breakdown-row {
             display: flex;
             justify-content: space-between;
             font-size: 0.85rem;
-            color: #475569;
+            color: var(--ar-ink-500);
           }
 
           .tax-breakdown-total {
@@ -859,7 +859,7 @@ export function recentReturnPeriods(
         label {
           font-size: 0.8rem;
           font-weight: 600;
-          color: #334155;
+          color: var(--ar-ink-700);
         }
 
         .form-control {
@@ -920,7 +920,7 @@ export function recentReturnPeriods(
       }
       .setoff-table th,
       .setoff-table td {
-        padding: 6px 8px;
+        padding: 6px var(--ar-space-2);
         border-bottom: 1px solid var(--ar-line-100);
         text-align: right;
         font-variant-numeric: tabular-nums;

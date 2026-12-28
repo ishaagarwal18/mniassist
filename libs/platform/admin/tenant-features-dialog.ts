@@ -119,15 +119,15 @@ import { ArBanner, ArButton, ArCard, ArDialog } from '@autoreach/ui';
     .hint {
       color: var(--ar-ink-400);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
-      padding: 16px 0;
+      padding: var(--ar-space-4) 0;
     }
     .feat-list {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
       max-height: 480px;
       overflow-y: auto;
-      padding-right: 4px;
+      padding-right: var(--ar-space-1);
     }
     .feat-group {
       display: flex;
@@ -138,7 +138,7 @@ import { ArBanner, ArButton, ArCard, ArDialog } from '@autoreach/ui';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: var(--ar-space-4);
       padding: 10px 0;
       border-bottom: 1px solid var(--ar-line-200);
     }
@@ -156,7 +156,7 @@ import { ArBanner, ArButton, ArCard, ArDialog } from '@autoreach/ui';
     .feat-title {
       display: flex;
       align-items: baseline;
-      gap: 8px;
+      gap: var(--ar-space-2);
       flex-wrap: wrap;
     }
     .feat-name {
@@ -194,7 +194,7 @@ import { ArBanner, ArButton, ArCard, ArDialog } from '@autoreach/ui';
     }
     .feat-actions__right {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
   `,
 })

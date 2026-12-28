@@ -182,20 +182,20 @@ function problem(e: unknown, fallback: string): string {
     .sh__rates {
       border: 1px solid var(--ar-line-200, #e5e7eb);
       border-radius: var(--ar-radius-inset);
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
       margin: 0;
     }
     .sh__rates legend {
       font: 600 var(--ar-fs-sm) var(--ar-font-sans);
-      padding: 0 4px;
+      padding: 0 var(--ar-space-1);
     }
     .sh__rate {
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }

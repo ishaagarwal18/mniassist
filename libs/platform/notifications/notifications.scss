@@ -14,7 +14,7 @@
 .notif__bar {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--ar-space-1);
   padding: 10px 22px;
   background: var(--ar-white);
   border-bottom: 1px solid var(--ar-line-200);
@@ -23,7 +23,7 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 12px;
+  padding: 6px var(--ar-space-3);
   border: 0;
   border-radius: var(--ar-radius-control);
   background: transparent;
@@ -53,7 +53,7 @@
 .notif__list {
   flex: 1;
   min-height: 0;
-  padding: 14px 22px 24px;
+  padding: 14px 22px var(--ar-space-6);
 }
 
 .row {
@@ -102,7 +102,7 @@
 .row__head {
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .row__title {
   flex: 1;
@@ -150,11 +150,11 @@
 .empty {
   text-align: center;
   color: var(--ar-ink-400);
-  padding: 42px 12px;
+  padding: 42px var(--ar-space-3);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 
 ar-alert-template-status {
   display: block;
-  margin: 12px 16px 0;
+  margin: var(--ar-space-3) var(--ar-space-4) 0;
 }

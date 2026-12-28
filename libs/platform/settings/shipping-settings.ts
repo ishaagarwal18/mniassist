@@ -126,18 +126,18 @@ function problem(e: unknown, fallback: string): string {
   `,
   styles: `
     .sh {
-      padding: 20px 24px;
+      padding: var(--ar-space-5) var(--ar-space-6);
       max-width: 760px;
     }
     .sh__body {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .sh__actions {
       display: flex;
       justify-content: flex-end;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .sh__ok {
       margin: 0;
@@ -151,12 +151,12 @@ function problem(e: unknown, fallback: string): string {
     }
     .sh__check {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: flex-start;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .sh__h {
-      margin: 8px 0 0;
+      margin: var(--ar-space-2) 0 0;
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
     }
     .sh__soft {

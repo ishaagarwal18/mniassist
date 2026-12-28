@@ -321,19 +321,19 @@ import { ArDialog } from '@autoreach/ui/dialog';
     .conversation,
     .turn {
       border-bottom: 1px solid var(--ar-line-200);
-      padding: 12px 0;
+      padding: var(--ar-space-3) 0;
       overflow-wrap: anywhere;
     }
     p {
       white-space: pre-wrap;
     }
     time {
-      margin-inline-start: 12px;
+      margin-inline-start: var(--ar-space-3);
     }
     .fields {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 8px 16px;
+      gap: var(--ar-space-2) var(--ar-space-4);
     }
     .fields dd {
       margin: 0;
@@ -341,19 +341,19 @@ import { ArDialog } from '@autoreach/ui/dialog';
     .feedback {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
     }
     .suggestion {
       background: var(--ar-surface-100);
-      padding: 12px;
+      padding: var(--ar-space-3);
       border-radius: var(--ar-radius-inset);
     }
     .pager {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
   `,
 })

@@ -294,10 +294,10 @@ import { ArGrid } from '@autoreach/ui/grid';
       height: 100%;
     }
     .wa {
-      padding: 16px 24px 32px;
+      padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
       max-width: 1360px;
       margin: 0 auto;
       width: 100%;
@@ -308,14 +308,14 @@ import { ArGrid } from '@autoreach/ui/grid';
     .wa__kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .wa__kpi-card {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
       box-shadow: var(--ar-shadow-card);
-      padding: 12px 16px;
+      padding: var(--ar-space-3) var(--ar-space-4);
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -376,7 +376,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       display: flex;
       gap: 10px;
       align-items: center;
-      padding: 8px 14px;
+      padding: var(--ar-space-2) 14px;
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
@@ -453,7 +453,7 @@ import { ArGrid } from '@autoreach/ui/grid';
     .wa__muted {
       color: var(--ar-ink-500);
       font-size: var(--ar-fs-xs);
-      margin-left: 4px;
+      margin-left: var(--ar-space-1);
     }
     .wa__hint {
       margin: 0;
@@ -465,7 +465,7 @@ import { ArGrid } from '@autoreach/ui/grid';
     }
     .wa__err {
       margin: 0;
-      padding: 8px 12px;
+      padding: var(--ar-space-2) var(--ar-space-3);
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       border: 1px solid var(--ar-red-200);
@@ -474,7 +474,7 @@ import { ArGrid } from '@autoreach/ui/grid';
     }
     @include bp.phone {
       .wa {
-        padding-inline: 12px;
+        padding-inline: var(--ar-space-3);
       }
     }
   `,

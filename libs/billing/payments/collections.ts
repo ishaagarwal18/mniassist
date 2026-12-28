@@ -167,7 +167,7 @@ const day = 86_400_000;
       height: 100%;
     }
     .cl {
-      padding: 16px 20px 32px;
+      padding: var(--ar-space-4) var(--ar-space-5) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -181,7 +181,7 @@ const day = 86_400_000;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 12px 14px;
+      padding: var(--ar-space-3) 14px;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -222,11 +222,11 @@ const day = 86_400_000;
       color: var(--ar-ink-500);
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       border-bottom: 1px solid var(--ar-line-200);
     }
     .tbl td {
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       border-bottom: 1px solid var(--ar-line-100, #eef0f2);
       color: var(--ar-ink-900);
     }
@@ -245,7 +245,7 @@ const day = 86_400_000;
       font-size: var(--ar-fs-xs);
     }
     .cl__assumed {
-      margin-left: 4px;
+      margin-left: var(--ar-space-1);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -272,7 +272,7 @@ const day = 86_400_000;
     }
     @include bp.phone {
       .cl {
-        padding-inline: 12px;
+        padding-inline: var(--ar-space-3);
       }
     }
   `,

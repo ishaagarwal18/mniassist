@@ -97,10 +97,10 @@
 .cn {
   position: absolute;
   box-sizing: border-box;
-  padding: 10px 12px 14px;
+  padding: 10px var(--ar-space-3) 14px;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--ar-space-1);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-left: 3px solid var(--ar-line-300);
@@ -251,17 +251,17 @@
   left: 10px;
   z-index: 2;
   width: 168px;
-  padding: 8px;
+  padding: var(--ar-space-2);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--ar-space-1);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
   box-shadow: var(--ar-shadow-pop);
 }
 .cv__palette-title {
-  padding: 0 4px 4px;
+  padding: 0 var(--ar-space-1) var(--ar-space-1);
   font: 600 var(--ar-fs-xs) var(--ar-font-mono);
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -271,7 +271,7 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  padding: 6px 8px;
+  padding: 6px var(--ar-space-2);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
@@ -294,8 +294,8 @@
   z-index: 2;
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px;
+  gap: var(--ar-space-1);
+  padding: var(--ar-space-1);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
@@ -304,7 +304,7 @@
 .cv__tool {
   min-width: 28px;
   height: 28px;
-  padding: 0 8px;
+  padding: 0 var(--ar-space-2);
   background: none;
   border: 0;
   border-radius: var(--ar-radius-chip);
@@ -336,7 +336,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 12px;
+  padding: var(--ar-space-2) var(--ar-space-3);
   background: var(--ar-white);
   border: 1px solid var(--ar-teal-600);
   border-radius: var(--ar-radius-card);

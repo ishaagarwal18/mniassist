@@ -60,12 +60,12 @@ import { ArIcon } from '@autoreach/ui';
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      padding: 20px 24px 0;
+      padding: var(--ar-space-5) var(--ar-space-6) 0;
     }
 
     .smp-nav {
       max-width: 960px;
-      margin: 0 auto 12px;
+      margin: 0 auto var(--ar-space-3);
     }
 
     .smp-back-link {
@@ -76,7 +76,7 @@ import { ArIcon } from '@autoreach/ui';
       font-weight: 600;
       color: var(--ar-ink-600, #475569);
       text-decoration: none;
-      padding: 4px 8px;
+      padding: var(--ar-space-1) var(--ar-space-2);
       border-radius: var(--ar-radius-chip);
       transition: all 0.15s ease;
 
@@ -97,14 +97,14 @@ import { ArIcon } from '@autoreach/ui';
 
     .smp-header {
       max-width: 960px;
-      margin: 0 auto 20px;
-      padding-bottom: 16px;
+      margin: 0 auto var(--ar-space-5);
+      padding-bottom: var(--ar-space-4);
       border-bottom: 1px solid var(--ar-line-200, #e2e8f0);
 
       &__left {
         display: flex;
         flex-direction: column;
-        gap: 4px;
+        gap: var(--ar-space-1);
       }
     }
 

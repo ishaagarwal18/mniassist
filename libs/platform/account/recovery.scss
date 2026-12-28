@@ -15,17 +15,17 @@
   align-items: center;
   justify-content: center;
   gap: 18px;
-  padding: 24px;
+  padding: var(--ar-space-6);
 }
 @include bp.phone {
   .rc {
-    padding: 16px;
+    padding: var(--ar-space-4);
   }
 }
 .rc__card {
   width: 360px;
   max-width: 100%;
-  padding: 28px 26px 24px;
+  padding: 28px 26px var(--ar-space-6);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -38,13 +38,13 @@
   color: var(--ar-ink-900);
 }
 .rc__lead {
-  margin: 0 0 16px;
+  margin: 0 0 var(--ar-space-4);
   font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .rc__hint {
   margin: 0 0 14px;
-  padding: 8px 10px;
+  padding: var(--ar-space-2) 10px;
   border-radius: var(--ar-radius-inset);
   background: var(--ar-amber-100, var(--ar-bg-100));
   color: var(--ar-ink-700);
@@ -52,8 +52,8 @@
   text-align: left;
 }
 .rc__error {
-  margin: 0 0 12px;
-  padding: 8px 10px;
+  margin: 0 0 var(--ar-space-3);
+  padding: var(--ar-space-2) 10px;
   border-radius: var(--ar-radius-inset);
   background: var(--ar-red-100);
   color: var(--ar-red-600);
@@ -62,7 +62,7 @@
 }
 .rc__ok {
   margin: 0 0 14px;
-  padding: 10px 12px;
+  padding: 10px var(--ar-space-3);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-100);
   color: var(--ar-ink-700);
@@ -72,11 +72,11 @@
 .rc__field {
   display: block;
   text-align: left;
-  margin-bottom: 12px;
+  margin-bottom: var(--ar-space-3);
 }
 .rc__field > span {
   display: block;
-  margin-bottom: 4px;
+  margin-bottom: var(--ar-space-1);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
@@ -91,7 +91,7 @@
 .rc__links {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--ar-space-3);
   margin-top: 14px;
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
 }

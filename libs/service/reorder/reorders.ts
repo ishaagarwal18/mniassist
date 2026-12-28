@@ -222,10 +222,10 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
       height: 100%;
     }
     .ro {
-      padding: 16px 20px 32px;
+      padding: var(--ar-space-4) var(--ar-space-5) var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .ro__h {
       margin: 6px 0 0;
@@ -244,7 +244,7 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
     }
     .ro__banner {
       margin: 0;
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       border-radius: var(--ar-radius-control);
       background: var(--ar-amber-100, #fef3c7);
       color: var(--ar-amber-800, #92400e);
@@ -268,7 +268,7 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
     }
     th,
     td {
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border-top: 1px solid var(--ar-line-100, #eef0f2);
       text-align: left;
       vertical-align: top;
@@ -296,13 +296,13 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
     .ro__acts {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: var(--ar-space-1);
       margin-top: 2px;
     }
     .ro__act {
       border: 0;
       background: none;
-      padding: 0 4px 0 0;
+      padding: 0 var(--ar-space-1) 0 0;
       color: var(--ar-teal-700, #0f766e);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       cursor: pointer;
@@ -313,7 +313,7 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
     }
     @include bp.phone {
       .ro {
-        padding-inline: 12px;
+        padding-inline: var(--ar-space-3);
       }
     }
   `,

@@ -260,13 +260,13 @@ const LOW_RECOVERY_CODES = 3;
       font-weight: 500;
     }
     .tf__muted {
-      margin: 8px 0 12px;
+      margin: var(--ar-space-2) 0 var(--ar-space-3);
       font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .tf__actions {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .tf__steps {
       margin: 0;
@@ -277,7 +277,7 @@ const LOW_RECOVERY_CODES = 3;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .tf__steps p {
-      margin: 0 0 8px;
+      margin: 0 0 var(--ar-space-2);
     }
     .tf__qr {
       display: flex;
@@ -297,9 +297,9 @@ const LOW_RECOVERY_CODES = 3;
     .tf__codes {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 6px 24px;
+      gap: 6px var(--ar-space-6);
       margin: 14px 0;
-      padding: 12px 16px;
+      padding: var(--ar-space-3) var(--ar-space-4);
       list-style: none;
       border-radius: var(--ar-radius-chip);
       background: var(--ar-ink-50);
@@ -307,14 +307,14 @@ const LOW_RECOVERY_CODES = 3;
     }
     .tf__code-tools {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .fld {
       display: block;
     }
     .fld__k {
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: var(--ar-space-1);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }

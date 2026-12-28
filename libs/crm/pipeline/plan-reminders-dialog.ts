@@ -92,7 +92,7 @@ export function parseLeadDays(text: string): number[] | null {
   styles: `
     .pr {
       display: grid;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .pr__note {
       margin: 0 0 10px;
@@ -100,7 +100,7 @@ export function parseLeadDays(text: string): number[] | null {
       color: var(--ar-ink-500);
     }
     .pr__err {
-      margin: 8px 0 0;
+      margin: var(--ar-space-2) 0 0;
       color: var(--ar-bad-600);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }

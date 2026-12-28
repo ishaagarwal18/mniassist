@@ -151,8 +151,8 @@ import { ArBanner, ArButton, ArCard, ArPasswordField } from '@autoreach/ui';
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 0;
+      gap: var(--ar-space-2);
+      padding: var(--ar-space-2) 0;
       border-top: 1px solid var(--ar-ink-100);
     }
     .la__row:first-child {
@@ -174,7 +174,7 @@ import { ArBanner, ArButton, ArCard, ArPasswordField } from '@autoreach/ui';
     }
     .la__act {
       display: flex;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .la__form {
       display: grid;
@@ -188,7 +188,7 @@ import { ArBanner, ArButton, ArCard, ArPasswordField } from '@autoreach/ui';
     }
     .fld__k {
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: var(--ar-space-1);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }

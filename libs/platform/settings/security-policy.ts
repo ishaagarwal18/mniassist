@@ -259,11 +259,11 @@ type Num = {
       flex: 1;
       min-height: 0;
       min-width: 0;
-      padding: 20px;
+      padding: var(--ar-space-5);
       max-width: 760px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
     /* Fields and checkboxes share the same two columns, so their edges line up (they used different
        auto-fill minimums and landed on different column edges). */
@@ -271,11 +271,11 @@ type Num = {
     .sp__checks {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 16px;
+      gap: var(--ar-space-3) var(--ar-space-4);
     }
     .sp__checks {
-      row-gap: 8px;
-      margin-top: 12px;
+      row-gap: var(--ar-space-2);
+      margin-top: var(--ar-space-3);
     }
     @include bp.phone {
       .sp__grid,
@@ -284,7 +284,7 @@ type Num = {
       }
     }
     .sp__gap {
-      margin-top: 12px;
+      margin-top: var(--ar-space-3);
     }
     .sp__inline {
       width: 80px;
@@ -301,7 +301,7 @@ type Num = {
     }
     .fld__k {
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: var(--ar-space-1);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }

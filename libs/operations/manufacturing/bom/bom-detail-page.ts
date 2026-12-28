@@ -12,7 +12,7 @@ import {
   BomStatus,
   RoutingStage,
 } from '@autoreach/api/manufacturing';
-import { ArBanner, ArButton, ArCard, ArChip, ChipTone } from '@autoreach/ui';
+import { ArBanner, ArButton, ArCard, ArChip, ChipTone, ArState } from '@autoreach/ui';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
@@ -20,6 +20,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
 @Component({
   selector: 'ar-bom-detail-page',
   imports: [
+    ArState,
     CommonModule,
     DecimalPipe,
     ArTopbar,
@@ -44,7 +45,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
 
     <div class="page-container ar-scroll">
       @if (loading()) {
-        <p class="loading-state">Loading Bill of Materials specifications…</p>
+        <ar-state [loading]="true" what="Bill of Materials specifications" />
       } @else if (bom(); as b) {
         <!-- Assembly Metadata Card -->
         <ar-card>

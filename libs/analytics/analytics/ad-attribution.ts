@@ -274,7 +274,7 @@ function when(utc: string | null | undefined): string {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 18px 24px 32px;
+      padding: 18px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -285,12 +285,12 @@ function when(utc: string | null | undefined): string {
     .aa__tiles {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .aa__account {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 8px 16px;
+      gap: var(--ar-space-2) var(--ar-space-4);
       align-items: center;
       padding: 10px 0;
       border-top: 1px solid var(--ar-line-200);
@@ -348,7 +348,7 @@ function when(utc: string | null | undefined): string {
     }
     @include bp.phone {
       .aa {
-        padding: 14px 16px 24px;
+        padding: 14px var(--ar-space-4) var(--ar-space-6);
       }
       .aa__account {
         grid-template-columns: minmax(0, 1fr);

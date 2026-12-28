@@ -81,12 +81,12 @@ export function toVariables(values: readonly string[]): Record<string, string> {
     .pv__vars {
       display: grid;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: var(--ar-space-3);
     }
     .pv__msg {
       background: var(--ar-surface-100, #f3f4f6);
       border-radius: var(--ar-radius-card);
-      padding: 12px;
+      padding: var(--ar-space-3);
       white-space: pre-wrap;
       font: 400 var(--ar-fs-md)/1.5 var(--ar-font-sans);
     }
@@ -104,14 +104,14 @@ export function toVariables(values: readonly string[]): Record<string, string> {
     }
     .pv__btn {
       display: inline-block;
-      margin: 8px 6px 0 0;
-      padding: 4px 10px;
+      margin: var(--ar-space-2) 6px 0 0;
+      padding: var(--ar-space-1) 10px;
       border: 1px solid var(--ar-line-200, #d1d5db);
       border-radius: var(--ar-radius-pill);
       font-size: var(--ar-fs-sm);
     }
     .pv__warn {
-      margin: 8px 0 0;
+      margin: var(--ar-space-2) 0 0;
       color: var(--ar-warn-600, #b45309);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }

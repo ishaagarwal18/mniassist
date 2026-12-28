@@ -8,21 +8,21 @@
 }
 .dp__photo {
   display: block;
-  margin: 8px 0;
+  margin: var(--ar-space-2) 0;
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .dp__photo input {
   display: block;
-  margin-top: 4px;
+  margin-top: var(--ar-space-1);
 }
 .dp__muted {
-  margin: 4px 0 0;
+  margin: var(--ar-space-1) 0 0;
   color: var(--ar-ink-400);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .dp__error {
-  margin: 4px 0;
+  margin: var(--ar-space-1) 0;
   color: var(--ar-red-600);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
@@ -36,7 +36,7 @@
 }
 .dp__answer {
   margin: 6px 0;
-  padding: 8px;
+  padding: var(--ar-space-2);
   white-space: pre-wrap;
   background: var(--ar-bg-100);
   border-radius: var(--ar-radius-chip);
@@ -56,7 +56,7 @@
 }
 .dp__safety {
   margin: 6px 0;
-  padding: 6px 8px;
+  padding: 6px var(--ar-space-2);
   border-left: 3px solid var(--ar-amber-500);
   background: var(--ar-amber-50);
 }
@@ -65,7 +65,7 @@
   padding-left: 18px;
 }
 .dp__h {
-  margin: 12px 0 4px;
+  margin: var(--ar-space-3) 0 var(--ar-space-1);
   font: 600 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .dp__plain {
@@ -75,6 +75,6 @@
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .dp__plain li {
-  padding: 4px 0;
+  padding: var(--ar-space-1) 0;
   border-top: 1px solid var(--ar-line-100);
 }

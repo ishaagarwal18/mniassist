@@ -316,10 +316,10 @@ const PREVIEW_DELAY_MS = 600;
       flex: 1;
       min-height: 0;
       min-width: 0;
-      padding: 20px;
+      padding: var(--ar-space-5);
       display: grid;
       grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-      gap: 16px;
+      gap: var(--ar-space-4);
       align-items: start;
       overflow-x: auto;
     }
@@ -337,8 +337,8 @@ const PREVIEW_DELAY_MS = 600;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 4px;
-      padding: 10px 12px;
+      gap: var(--ar-space-1);
+      padding: 10px var(--ar-space-3);
       text-align: left;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
@@ -360,22 +360,22 @@ const PREVIEW_DELAY_MS = 600;
     .et__main {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
       min-width: 0;
       overflow-x: auto;
     }
     .et__muted {
-      margin: 0 0 12px;
+      margin: 0 0 var(--ar-space-3);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .fld {
       display: block;
-      margin-bottom: 12px;
+      margin-bottom: var(--ar-space-3);
     }
     .fld__k {
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: var(--ar-space-1);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
@@ -391,7 +391,7 @@ const PREVIEW_DELAY_MS = 600;
       gap: 6px;
     }
     .et__var {
-      padding: 3px 8px;
+      padding: 3px var(--ar-space-2);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-bg-100);
@@ -404,8 +404,8 @@ const PREVIEW_DELAY_MS = 600;
     }
     .et__actions {
       display: flex;
-      gap: 8px;
-      margin-top: 16px;
+      gap: var(--ar-space-2);
+      margin-top: var(--ar-space-4);
     }
     .et__subject {
       margin: 0 0 10px;
@@ -421,7 +421,7 @@ const PREVIEW_DELAY_MS = 600;
       height: 360px;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-chip);
-      background: #ffffff;
+      background: var(--ar-white);
     }
   `,
 })

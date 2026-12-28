@@ -838,19 +838,19 @@ interface Loaded {
   styles: `
     .ds {
       display: grid;
-      gap: 16px;
-      padding: 16px;
+      gap: var(--ar-space-4);
+      padding: var(--ar-space-4);
       align-content: start;
     }
     .ds-row {
       display: grid;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .ds-head {
       display: flex;
       flex-wrap: wrap;
       align-items: end;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .ds-head input {
       width: 5rem;
@@ -859,7 +859,7 @@ interface Loaded {
       padding-bottom: 6px;
     }
     .ds-note {
-      margin: 0 0 8px;
+      margin: 0 0 var(--ar-space-2);
     }
     .ds-table {
       width: 100%;
@@ -867,18 +867,18 @@ interface Loaded {
     }
     .ds-table th,
     .ds-table td {
-      padding: 6px 8px;
+      padding: 6px var(--ar-space-2);
       text-align: left;
       border-bottom: 1px solid var(--ar-border, #e5e5e5);
     }
     .ds-actions {
       display: flex;
-      gap: 8px;
-      margin-top: 8px;
+      gap: var(--ar-space-2);
+      margin-top: var(--ar-space-2);
     }
     label {
       display: grid;
-      gap: 4px;
+      gap: var(--ar-space-1);
     }
   `,
 })

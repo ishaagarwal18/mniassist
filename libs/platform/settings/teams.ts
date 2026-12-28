@@ -286,7 +286,7 @@ const EMPTY: Draft = {
     .tm__grid-name {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .tm__row-actions {
       display: flex;
@@ -296,14 +296,14 @@ const EMPTY: Draft = {
     .tm__strategies {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin-top: 4px;
+      gap: var(--ar-space-2);
+      margin-top: var(--ar-space-1);
     }
     .tm__strat {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 8px 12px;
+      padding: var(--ar-space-2) var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       cursor: pointer;
@@ -324,14 +324,14 @@ const EMPTY: Draft = {
       gap: 6px;
       max-height: 160px;
       overflow-y: auto;
-      padding: 8px;
+      padding: var(--ar-space-2);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
     }
     .tm__pick {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       cursor: pointer;
     }

@@ -24,7 +24,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 14px 16px;
+  padding: 14px var(--ar-space-4);
   background: var(--ar-white, #ffffff);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -57,7 +57,7 @@
 .channel-usage-val {
   display: flex;
   align-items: baseline;
-  gap: 4px;
+  gap: var(--ar-space-1);
 }
 
 .channel-usage-numbers {
@@ -106,7 +106,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 4px;
+  padding-top: var(--ar-space-1);
 }
 
 .usage-stat-item {
@@ -135,7 +135,7 @@
   align-items: flex-start;
   gap: 6px;
   font-size: var(--ar-fs-xs);
-  color: #64748b;
+  color: var(--ar-ink-400);
   line-height: 1.4;
 
   &__icon {
@@ -154,7 +154,7 @@
   padding: 2px 7px;
   border-radius: var(--ar-radius-xs);
   background: var(--ar-bg-100);
-  color: #475569;
+  color: var(--ar-ink-500);
   font-size: var(--ar-fs-xs);
   font-weight: 600;
 }
@@ -162,7 +162,7 @@
 .message-mix-widget {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--ar-space-4);
 }
 
 .mix-stacked-bar {
@@ -186,14 +186,14 @@
 .mix-legend-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 8px 14px;
+  gap: var(--ar-space-2) 14px;
 }
 
 .mix-legend-item {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--ar-space-2);
   padding: 6px 10px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
@@ -230,8 +230,8 @@
 .mix-savings-panel {
   display: flex;
   align-items: flex-start;
-  gap: 12px;
-  padding: 14px 16px;
+  gap: var(--ar-space-3);
+  padding: 14px var(--ar-space-4);
   background: var(--ar-green-100, #f0fdf4);
   border: 1px solid var(--ar-green-200, #bbf7d0);
   border-radius: var(--ar-radius-card);
@@ -258,7 +258,7 @@
   &__title-row {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--ar-space-2);
     flex-wrap: wrap;
   }
 

@@ -136,17 +136,17 @@ const REFRESH_MS = 60_000;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: var(--ar-space-3);
       max-width: 760px;
       margin: 0 auto;
-      padding: 20px 16px;
+      padding: var(--ar-space-5) var(--ar-space-4);
     }
     .st__main {
       display: grid;
       gap: 14px;
       max-width: 760px;
       margin: 0 auto;
-      padding: 8px 16px 48px;
+      padding: var(--ar-space-2) var(--ar-space-4) 48px;
     }
     .st__h1 {
       margin: 0;
@@ -159,8 +159,8 @@ const REFRESH_MS = 60_000;
     }
     .st__banner {
       display: grid;
-      gap: 4px;
-      padding: 16px 18px;
+      gap: var(--ar-space-1);
+      padding: var(--ar-space-4) 18px;
       border-radius: var(--ar-radius-card, 10px);
       border: 1px solid var(--ar-line-200);
       background: var(--ar-white);
@@ -190,10 +190,10 @@ const REFRESH_MS = 60_000;
     .st__row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      padding: var(--ar-space-3) var(--ar-space-4);
       border-top: 1px solid var(--ar-line-200);
       font: 400 var(--ar-fs-md) var(--ar-font-sans);
     }
@@ -203,7 +203,7 @@ const REFRESH_MS = 60_000;
     .inc {
       display: grid;
       gap: 6px;
-      padding: 14px 16px;
+      padding: 14px var(--ar-space-4);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card, 10px);
       background: var(--ar-white);
@@ -214,7 +214,7 @@ const REFRESH_MS = 60_000;
     .inc__head {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       justify-content: space-between;
     }

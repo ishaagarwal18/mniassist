@@ -66,7 +66,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
   `,
   styles: `
     .bo {
-      padding: 16px 24px;
+      padding: var(--ar-space-4) var(--ar-space-6);
     }
     table {
       width: 100%;
@@ -75,7 +75,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
     }
     th,
     td {
-      padding: 6px 8px;
+      padding: 6px var(--ar-space-2);
       text-align: left;
       border-bottom: 1px solid var(--ar-line-200);
     }

@@ -6,7 +6,7 @@
 .cws__field {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--ar-space-1);
 }
 .cws__label {
   font-size: var(--ar-fs-xs);

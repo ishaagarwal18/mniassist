@@ -373,10 +373,10 @@
   width: 100%;
   max-width: 100%;
   margin: 0;
-  padding: 0 0 12px;
+  padding: 0 0 var(--ar-space-3);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
   box-sizing: border-box;
   animation: c360FadeIn 0.35s ease-out;
 }
@@ -409,7 +409,7 @@
 .c360-kpis {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+  gap: var(--ar-space-3);
   width: 100%;
   box-sizing: border-box;
 }
@@ -418,10 +418,10 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 14px;
-  padding: 12px 16px;
+  padding: var(--ar-space-3) var(--ar-space-4);
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--ar-space-3);
   box-shadow:
     0 1px 3px rgba(15, 23, 42, 0.04),
     0 4px 12px -2px rgba(15, 23, 42, 0.03);
@@ -505,13 +505,13 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 16px;
-  padding: 24px;
+  padding: var(--ar-space-6);
   box-shadow:
     0 1px 3px rgba(15, 23, 42, 0.04),
     0 8px 24px -4px rgba(15, 23, 42, 0.04);
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: var(--ar-space-5);
   width: 100%;
   box-sizing: border-box;
 }
@@ -520,7 +520,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--ar-space-4);
   flex-wrap: wrap;
   border-bottom: 1px solid var(--ar-line-200);
   padding-bottom: 18px;
@@ -530,17 +530,17 @@
 .c360-segmented-tabs {
   display: inline-flex;
   background: var(--ar-bg-100);
-  padding: 4px;
+  padding: var(--ar-space-1);
   border-radius: var(--ar-radius-modal);
-  gap: 4px;
+  gap: var(--ar-space-1);
   border: 1px solid var(--ar-line-200);
 }
 
 .c360-seg-tab {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 8px 20px;
+  gap: var(--ar-space-2);
+  padding: var(--ar-space-2) var(--ar-space-5);
   border-radius: 9px;
   border: 0;
   background: transparent;
@@ -573,7 +573,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 2px 8px;
+  padding: 2px var(--ar-space-2);
   border-radius: var(--ar-radius-pill);
   font-size: var(--ar-fs-xs);
   font-weight: 700;
@@ -591,7 +591,7 @@
 .c360-toolbar {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--ar-space-3);
   flex-wrap: wrap;
   width: 100%;
 }

@@ -79,7 +79,7 @@ import { campaignLinkGroups } from './campaign-links.logic';
       display: flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 6px;
+      padding: var(--ar-space-1) 6px;
       border-radius: var(--ar-radius-chip);
       text-decoration: none;
       color: var(--ar-ink-900);

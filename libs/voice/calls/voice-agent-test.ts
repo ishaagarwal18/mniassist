@@ -104,10 +104,10 @@ import { ArButton } from '@autoreach/ui/button';
   `,
   styles: `
     .test {
-      margin: 12px 0;
+      margin: var(--ar-space-3) 0;
     }
     .turn {
-      margin: 4px 0;
+      margin: var(--ar-space-1) 0;
       overflow-wrap: anywhere;
     }
     .tests {
@@ -116,7 +116,7 @@ import { ArButton } from '@autoreach/ui/button';
     }
     .rate {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       flex-wrap: wrap;
     }
   `,

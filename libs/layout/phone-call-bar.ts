@@ -64,7 +64,7 @@ import { ArButton, ArIcon } from '@autoreach/ui';
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
-      padding: 8px 10px 8px 14px;
+      padding: var(--ar-space-2) 10px var(--ar-space-2) 14px;
       border-radius: var(--ar-radius-card);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);

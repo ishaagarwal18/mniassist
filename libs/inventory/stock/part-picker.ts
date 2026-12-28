@@ -43,7 +43,7 @@ export interface PickedPart {
     .act {
       background: none;
       border: 0;
-      padding: 4px 0;
+      padding: var(--ar-space-1) 0;
       cursor: pointer;
       text-align: left;
       font: inherit;

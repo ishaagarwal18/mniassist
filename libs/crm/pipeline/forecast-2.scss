@@ -20,14 +20,14 @@
 .fc-alert-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 
 .fc-alert-item {
   display: flex;
   align-items: flex-start;
-  gap: 8px;
-  padding: 8px 12px;
+  gap: var(--ar-space-2);
+  padding: var(--ar-space-2) var(--ar-space-3);
   border-radius: var(--ar-radius-inset);
   border: 1px solid transparent;
 
@@ -104,7 +104,7 @@
     text-decoration: none;
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--ar-space-1);
     box-shadow: var(--ar-shadow-card);
     transition: all 0.12s ease;
 
@@ -196,9 +196,9 @@
 .head-action-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--ar-space-1);
   height: 26px;
-  padding: 0 8px;
+  padding: 0 var(--ar-space-2);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-ink-500);
   background: var(--ar-white);
@@ -235,7 +235,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 28px 16px;
+  padding: 28px var(--ar-space-4);
   text-align: center;
 
   .empty-icon {
@@ -271,7 +271,7 @@
 .cell-owner {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
 
   .owner-name {
     font-weight: 600;
@@ -287,7 +287,7 @@
     font-weight: 500;
     font-style: normal;
     background: var(--ar-bg-100);
-    padding: 2px 8px;
+    padding: 2px var(--ar-space-2);
     border-radius: var(--ar-radius-xs);
     font-size: var(--ar-fs-xs);
     border: 1px solid var(--ar-line-200);
@@ -329,7 +329,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--ar-space-2);
 
   .attain-chip {
     font-size: var(--ar-fs-xs);
@@ -438,7 +438,7 @@
 .deal-contact-sub {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--ar-space-1);
   font-size: var(--ar-fs-xs);
   color: var(--ar-ink-400);
   font-weight: 500;
@@ -453,7 +453,7 @@
 .stage-chip {
   font-size: var(--ar-fs-xs);
   font-weight: 600;
-  padding: 2px 8px;
+  padding: 2px var(--ar-space-2);
   border-radius: var(--ar-radius-xs);
 }
 
@@ -504,7 +504,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
+  gap: var(--ar-space-2);
 
   .chance-pct {
     font-weight: 600;

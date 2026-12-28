@@ -2,14 +2,14 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 14px 16px;
+  padding: 14px var(--ar-space-4);
 }
 
 .lt__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 
 .lt__title {
@@ -56,7 +56,7 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
-  padding: 8px 10px;
+  padding: var(--ar-space-2) 10px;
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-100);
   max-width: 80%;
@@ -79,7 +79,7 @@
 }
 
 .lt__note {
-  margin: 8px 0 0;
+  margin: var(--ar-space-2) 0 0;
   font-size: var(--ar-fs-sm);
   color: var(--ar-ink-500);
 }

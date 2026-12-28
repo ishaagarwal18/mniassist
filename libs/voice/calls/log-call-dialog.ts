@@ -116,8 +116,8 @@ import { OUTCOME_CHOICES, OUTCOME_LABEL } from './call-logic';
       color: var(--ar-ink-400);
     }
     .lc__err {
-      margin: 8px 0 0;
-      padding: 8px 10px;
+      margin: var(--ar-space-2) 0 0;
+      padding: var(--ar-space-2) 10px;
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);

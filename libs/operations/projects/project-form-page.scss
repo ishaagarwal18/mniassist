@@ -8,7 +8,7 @@
 .pf {
   flex: 1;
   min-height: 0;
-  padding: 16px 24px 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -16,7 +16,7 @@
 .pf__layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 300px;
-  gap: 20px;
+  gap: var(--ar-space-5);
   align-items: start;
   max-width: 1180px;
   width: 100%;
@@ -37,22 +37,22 @@
 }
 @include bp.phone {
   .pf {
-    padding: 12px 16px 24px;
+    padding: var(--ar-space-3) var(--ar-space-4) var(--ar-space-6);
   }
 }
 
 /* Sections */
 .pf__section {
-  padding: 18px 20px 20px;
+  padding: 18px var(--ar-space-5) var(--ar-space-5);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-modal);
   background: var(--ar-surface);
 }
 .pf__head {
   display: flex;
-  gap: 12px;
+  gap: var(--ar-space-3);
   align-items: flex-start;
-  margin-bottom: 16px;
+  margin-bottom: var(--ar-space-4);
 }
 .pf__head h2 {
   margin: 0;
@@ -80,7 +80,7 @@
 .pf__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px 16px;
+  gap: 14px var(--ar-space-4);
   align-items: start;
 }
 .pf__grid--3 {
@@ -112,7 +112,7 @@
   box-shadow: 0 0 0 1px var(--ar-red-500);
 }
 .pf__req {
-  margin-left: 4px;
+  margin-left: var(--ar-space-1);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
@@ -131,7 +131,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 10px;
+  padding: var(--ar-space-2) 10px;
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
@@ -173,7 +173,7 @@
   padding: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 14px 12px;
+  gap: 14px var(--ar-space-3);
 }
 .pf__date {
   position: relative;
@@ -219,13 +219,13 @@
 .pf__team {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .pf__person {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 4px 10px 4px 4px;
+  padding: var(--ar-space-1) 10px var(--ar-space-1) var(--ar-space-1);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-pill);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -272,7 +272,7 @@
   color: var(--ar-ink-400);
 }
 .pf__summary h3 {
-  margin: 4px 0 2px;
+  margin: var(--ar-space-1) 0 2px;
   font: 600 var(--ar-fs-lg)/1.35 var(--ar-font-sans);
   color: var(--ar-ink-900);
   overflow-wrap: anywhere;
@@ -290,7 +290,7 @@
   justify-content: space-between;
   align-items: baseline;
   margin: 14px 0 10px;
-  padding: 10px 12px;
+  padding: 10px var(--ar-space-3);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
@@ -303,7 +303,7 @@
 .pf__progress {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 4px;
+  gap: var(--ar-space-1);
   margin-bottom: 6px;
 }
 .pf__progress span {
@@ -327,7 +327,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--ar-space-1);
 }
 .pf__tl li {
   display: flex;
@@ -346,14 +346,14 @@
 }
 .pf__problem {
   margin: 14px 0 0;
-  padding: 8px 10px;
+  padding: var(--ar-space-2) 10px;
   border-radius: var(--ar-radius-chip);
   background: var(--ar-amber-50);
   color: var(--ar-amber-800);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .pf__save {
-  margin-top: 16px;
+  margin-top: var(--ar-space-4);
   width: 100%;
   justify-content: center;
 }

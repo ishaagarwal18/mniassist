@@ -9,7 +9,7 @@ import { readApiError } from '@autoreach/core/util/api-error';
 import { CockpitOriginService } from '@autoreach/layout/cockpit-origin.service';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { PurchasingService } from '@autoreach/api/inventory/purchasing.service';
-import { ArButton, ArIcon } from '@autoreach/ui';
+import { ArButton, ArIcon, ArState } from '@autoreach/ui';
 import { PURCHASE_FORM_STYLES } from '../purchase-form';
 import { PURCHASING_PERMISSIONS } from '../purchasing-permissions';
 import {
@@ -26,7 +26,7 @@ import {
  */
 @Component({
   selector: 'ar-supplier-form-page',
-  imports: [ArTopbar, ArButton, ArIcon, ArPhoneField],
+  imports: [ArState, ArTopbar, ArButton, ArIcon, ArPhoneField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -46,7 +46,7 @@ import {
           <button ar-button variant="ghost" type="button" (click)="cancel()">Go back</button>
         </section>
       } @else if (loading()) {
-        <p class="sf-muted">Loading supplier…</p>
+        <ar-state [loading]="true" what="supplier" />
       } @else if (notFound()) {
         <section class="pf__card pf__denied" role="alert">
           <ar-icon name="alert" [size]="20" />

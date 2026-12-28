@@ -7,17 +7,17 @@
 .sa {
   flex: 1;
   min-height: 0;
-  padding: 18px 24px 28px;
+  padding: 18px var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--ar-space-4);
 }
 
 .grant {
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 20px 22px;
+  padding: var(--ar-space-5) 22px;
 }
 .grant--live {
   border-left: 3px solid var(--ar-amber-500);
@@ -26,7 +26,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 24px;
+  gap: var(--ar-space-6);
 }
 .grant__badges {
   display: flex;
@@ -39,7 +39,7 @@
   color: var(--ar-ink-900);
 }
 .grant__who {
-  margin: 4px 0 0;
+  margin: var(--ar-space-1) 0 0;
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
@@ -68,7 +68,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 20px 22px;
+  padding: var(--ar-space-5) 22px;
 }
 .block__title {
   margin: 0;
@@ -93,7 +93,7 @@
 .empty {
   text-align: center;
   color: var(--ar-ink-400);
-  padding: 22px 12px;
+  padding: 22px var(--ar-space-3);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 

@@ -30,7 +30,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
   styleUrl: '../../ui/work-page.scss',
   styles: `
     .qa__h {
-      margin: 14px 0 4px;
+      margin: 14px 0 var(--ar-space-1);
       font-size: var(--ar-fs-sm);
       font-weight: 700;
     }
@@ -41,7 +41,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
     :host {
       display: block;
       height: auto;
-      margin-top: 16px;
+      margin-top: var(--ar-space-4);
     }
   `,
   template: `

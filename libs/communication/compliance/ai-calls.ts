@@ -122,10 +122,10 @@ export class VoiceComplianceService {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 16px 18px 18px;
+      padding: var(--ar-space-4) 18px 18px;
     }
     .card__h {
-      margin: 0 0 12px;
+      margin: 0 0 var(--ar-space-3);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
       letter-spacing: 0.03em;
@@ -134,12 +134,12 @@ export class VoiceComplianceService {
     .ac__notice {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 16px;
+      gap: var(--ar-space-2) var(--ar-space-4);
       align-items: flex-end;
     }
     .ac__check {
       display: inline-flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       padding-bottom: 6px;
@@ -158,7 +158,7 @@ export class VoiceComplianceService {
     }
     .ac__note,
     .ac__err {
-      margin: 8px 0 0;
+      margin: var(--ar-space-2) 0 0;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
     }
   `,

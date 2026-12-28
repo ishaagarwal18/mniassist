@@ -8,16 +8,16 @@
 .xr {
   flex: 1;
   min-height: 0;
-  padding: 16px 24px 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .xr__card {
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 14px 16px;
+  padding: 14px var(--ar-space-4);
   display: grid;
   grid-template-columns: 140px 1fr 1fr 140px 1.4fr auto;
   gap: 10px;
@@ -35,18 +35,18 @@
 .xr__bar {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--ar-space-3);
   flex-wrap: wrap;
 }
 .xr__tabs {
   display: flex;
-  gap: 4px;
+  gap: var(--ar-space-1);
 }
 .xr__tab {
   background: none;
   border: 0;
   border-bottom: 2px solid transparent;
-  padding: 8px 12px;
+  padding: var(--ar-space-2) var(--ar-space-3);
   cursor: pointer;
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500);
@@ -67,7 +67,7 @@
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .xr__empty {
-  padding: 32px 0;
+  padding: var(--ar-space-8) 0;
   text-align: center;
   font-size: var(--ar-fs-sm);
 }
@@ -79,7 +79,7 @@
 }
 .xr__btns {
   display: flex;
-  gap: 4px;
+  gap: var(--ar-space-1);
 }
 .xr__btn {
   background: var(--ar-white);

@@ -8,7 +8,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 2px 8px;
+  padding: 2px var(--ar-space-2);
   border-radius: 20px;
   font-size: var(--ar-fs-xs);
   font-weight: 600;
@@ -171,7 +171,7 @@
 .order-action-item {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   width: 100%;
   padding: 7px 10px;
   background: transparent;
@@ -210,7 +210,7 @@
 }
 
 .order-action-sep {
-  margin: 4px 0;
+  margin: var(--ar-space-1) 0;
   border: none;
   border-top: 1px solid var(--ar-line-200);
 }
@@ -226,20 +226,20 @@
 
   .e-toolbar {
     min-height: 40px !important;
-    padding: 4px 10px !important;
+    padding: var(--ar-space-1) 10px !important;
   }
 
   ejs-grid:not(.ar-grid--compact):not(.ar-grid--phone) .e-row:not(#_):not(#_) {
     height: 36px !important;
 
     td.e-rowcell {
-      padding: 4px 10px !important;
+      padding: var(--ar-space-1) 10px !important;
     }
   }
 
   .e-pager {
     min-height: 36px !important;
-    padding: 4px 12px !important;
+    padding: var(--ar-space-1) var(--ar-space-3) !important;
   }
 
   .e-dialog.e-cc-dialog {
@@ -269,7 +269,7 @@
 
 @include bp.tablet {
   .so-shell {
-    padding: 12px 14px 20px;
+    padding: var(--ar-space-3) 14px var(--ar-space-5);
     gap: 10px;
     overflow-y: auto !important;
     overflow-x: hidden !important;
@@ -301,7 +301,7 @@
 
 @container sopage (max-width: 1120px) {
   .so-shell {
-    padding: 10px 14px 20px;
+    padding: 10px 14px var(--ar-space-5);
     gap: 10px;
     overflow-y: auto;
     overflow-x: hidden;
@@ -344,7 +344,7 @@
 
 @include bp.small {
   .so-shell {
-    padding: 10px 10px 20px;
+    padding: 10px 10px var(--ar-space-5);
     overflow-y: auto !important;
   }
 

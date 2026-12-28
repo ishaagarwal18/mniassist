@@ -45,7 +45,7 @@ import { ensureSyncfusionTheme } from '@autoreach/core/ui/syncfusion-theme';
     .ar-card__head {
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: var(--ar-space-3);
       padding: var(--ar-pad-card) var(--ar-pad-card) 0;
       border-bottom: 0;
       min-height: 0;

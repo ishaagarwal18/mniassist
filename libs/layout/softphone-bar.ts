@@ -141,7 +141,7 @@ import { ArButton, ArIcon } from '@autoreach/ui';
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       box-shadow: 0 8px 24px rgba(16, 20, 26, 0.16);
     }
 
@@ -179,7 +179,7 @@ import { ArButton, ArIcon } from '@autoreach/ui';
       width: 160px;
     }
     .sp__err {
-      margin: 4px 0 0;
+      margin: var(--ar-space-1) 0 0;
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-red-600);
     }
@@ -200,10 +200,10 @@ import { ArButton, ArIcon } from '@autoreach/ui';
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      margin-top: 8px;
+      margin-top: var(--ar-space-2);
     }
     .sp__key {
-      padding: 8px 0;
+      padding: var(--ar-space-2) 0;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       background: var(--ar-white);

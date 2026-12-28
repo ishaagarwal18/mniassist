@@ -77,8 +77,8 @@ import { ArButton, ArCard } from '@autoreach/ui';
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 0;
+      gap: var(--ar-space-2);
+      padding: var(--ar-space-2) 0;
       border-top: 1px solid var(--ar-ink-100);
     }
     .xl__row:first-child {

@@ -127,14 +127,14 @@ import { DAY_NAMES, NO_REPEAT, RecurrenceDraft, WEEK_ORDER, recurrenceProblem } 
     .rp {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
       margin-bottom: 10px;
     }
     .rp__every,
     .rp__row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
@@ -144,11 +144,11 @@ import { DAY_NAMES, NO_REPEAT, RecurrenceDraft, WEEK_ORDER, recurrenceProblem } 
     .rp__days {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: var(--ar-space-1);
     }
     .rp__day {
       min-width: 40px;
-      padding: 5px 8px;
+      padding: 5px var(--ar-space-2);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-pill);
@@ -180,7 +180,7 @@ import { DAY_NAMES, NO_REPEAT, RecurrenceDraft, WEEK_ORDER, recurrenceProblem } 
     .rp__ends > label {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .rp__err {
       margin: 0;

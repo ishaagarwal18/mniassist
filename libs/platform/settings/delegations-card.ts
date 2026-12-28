@@ -109,8 +109,8 @@ import { MAX_DELEGATION_DAYS, delegationPeriod, indianToday } from './delegation
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      padding: 8px 0;
+      gap: var(--ar-space-2);
+      padding: var(--ar-space-2) 0;
       border-top: 1px solid var(--ar-ink-100);
     }
     .dg__row:first-child {
@@ -133,7 +133,7 @@ import { MAX_DELEGATION_DAYS, delegationPeriod, indianToday } from './delegation
     .dg__act {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .link {
       border: 0;

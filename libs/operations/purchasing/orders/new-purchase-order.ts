@@ -23,7 +23,7 @@ import {
   ReorderSuggestionDto,
 } from '@autoreach/api/inventory/purchasing.service';
 import { ProductService } from '@autoreach/api/library/product.service';
-import { ArButton, ArIcon, ArDateInput, ArSelect } from '@autoreach/ui';
+import { ArButton, ArIcon, ArDateInput, ArSelect, ArState } from '@autoreach/ui';
 import { DraftLine, draftTotal, readLines } from '../purchasing-logic';
 import {
   ArPfSupplier,
@@ -46,7 +46,7 @@ interface PartHit {
  */
 @Component({
   selector: 'ar-new-purchase-order-page',
-  imports: [ArTopbar, ArButton, ArIcon, ArPfSupplier, ArDateInput, ArSelect],
+  imports: [ArState, ArTopbar, ArButton, ArIcon, ArPfSupplier, ArDateInput, ArSelect],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -66,7 +66,7 @@ interface PartHit {
           <button ar-button variant="ghost" type="button" (click)="cancel()">Go back</button>
         </section>
       } @else if (loading()) {
-        <p class="po-none">Loading the order…</p>
+        <ar-state [loading]="true" what="the order" />
       } @else if (loadProblem(); as p) {
         <section class="pf__card pf__denied" role="alert">
           <ar-icon name="alert" [size]="20" />

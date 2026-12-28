@@ -70,7 +70,7 @@ import { ArSelect } from './select';
     .pp__preset {
       min-width: 128px;
       height: 32px;
-      padding: 0 8px;
+      padding: 0 var(--ar-space-2);
       font-size: var(--ar-fs-xs);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
@@ -80,7 +80,7 @@ import { ArSelect } from './select';
     .pp__dates {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: var(--ar-space-1);
       background: var(--ar-surface-100, #f8fafc);
       padding: 1px 6px;
       border-radius: var(--ar-radius-md, 6px);
@@ -91,7 +91,7 @@ import { ArSelect } from './select';
     .pp__date {
       width: 105px;
       height: 26px;
-      padding: 0 4px;
+      padding: 0 var(--ar-space-1);
       font-size: var(--ar-fs-xs);
       border: 1px solid transparent;
       background: transparent;
@@ -111,7 +111,7 @@ import { ArSelect } from './select';
     .pp__compare {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: var(--ar-space-1);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
       cursor: pointer;

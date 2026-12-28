@@ -296,23 +296,23 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
       max-width: 180px;
     }
     .qs__send {
-      margin: 12px 0 0;
-      padding: 10px 12px;
+      margin: var(--ar-space-3) 0 0;
+      padding: 10px var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .qs__chk {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .qs__res {
-      margin: 8px 0 0;
+      margin: var(--ar-space-2) 0 0;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-teal-600);
     }
@@ -320,8 +320,8 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
       color: var(--ar-red-600);
     }
     .qs__err {
-      margin: 8px 0;
-      padding: 8px 10px;
+      margin: var(--ar-space-2) 0;
+      padding: var(--ar-space-2) 10px;
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
@@ -330,9 +330,9 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
     .qs__link {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      margin: 12px 0;
-      padding: 12px;
+      gap: var(--ar-space-2);
+      margin: var(--ar-space-3) 0;
+      padding: var(--ar-space-3);
       background: var(--ar-bg-100);
       border-radius: var(--ar-radius-control);
     }
@@ -345,7 +345,7 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
       gap: 6px;
     }
     .qs__h {
-      margin: 16px 0 6px;
+      margin: var(--ar-space-4) 0 6px;
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
       text-transform: uppercase;
@@ -357,10 +357,10 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .qs__item {
-      padding: 10px 12px;
+      padding: 10px var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
     }
@@ -368,12 +368,12 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
     }
     .qs__sub {
-      margin: 4px 0 0;
+      margin: var(--ar-space-1) 0 0;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }

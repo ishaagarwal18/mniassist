@@ -214,7 +214,7 @@ import {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px 16px;
+      gap: 10px var(--ar-space-4);
     }
     .sd__search {
       flex: 1 1 320px;
@@ -238,7 +238,7 @@ import {
       border: 1px solid var(--ar-line-200, #e5e7eb);
       background: var(--ar-white);
       border-radius: var(--ar-radius-pill);
-      padding: 4px 10px;
+      padding: var(--ar-space-1) 10px;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
       cursor: pointer;
@@ -301,7 +301,7 @@ import {
     td {
       text-align: left;
       vertical-align: top;
-      padding: 8px 12px;
+      padding: var(--ar-space-2) var(--ar-space-3);
       border-top: 1px solid var(--ar-line-200, #e5e7eb);
     }
     thead th {

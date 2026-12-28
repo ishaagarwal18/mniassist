@@ -6,29 +6,29 @@
   margin: 0 0 10px;
   font-size: var(--ar-fs-md);
   font-weight: 700;
-  color: #1e293b;
+  color: var(--ar-ink-900);
 }
 
 .ch__count {
   margin-left: 6px;
-  padding: 1px 8px;
+  padding: 1px var(--ar-space-2);
   border-radius: var(--ar-radius-card);
   background: var(--ar-blue-100);
-  color: #2563eb;
+  color: var(--ar-blue-600);
   font-size: var(--ar-fs-xs);
 }
 
 .ch__muted {
   margin: 0;
   font-size: var(--ar-fs-sm);
-  color: #64748b;
+  color: var(--ar-ink-400);
 }
 
 .ch__item {
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;
-  margin-bottom: 8px;
-  background: #ffffff;
+  margin-bottom: var(--ar-space-2);
+  background: var(--ar-white);
 }
 
 .ch__head {
@@ -37,7 +37,7 @@
   gap: 10px;
   align-items: center;
   width: 100%;
-  padding: 10px 12px;
+  padding: 10px var(--ar-space-3);
   border: 0;
   background: none;
   text-align: left;
@@ -47,40 +47,40 @@
 
 .ch__ref {
   font-weight: 700;
-  color: #2563eb;
+  color: var(--ar-blue-600);
 }
 
 .ch__name {
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  color: #1e293b;
+  color: var(--ar-ink-900);
 }
 
 .ch__stage,
 .ch__when {
-  color: #64748b;
+  color: var(--ar-ink-400);
   font-size: var(--ar-fs-xs);
 }
 
 .ch__body {
-  padding: 0 12px 12px;
+  padding: 0 var(--ar-space-3) var(--ar-space-3);
   border-top: 1px solid var(--ar-line-200);
 }
 
 .ch__req {
   margin: 10px 0 0;
   font-size: var(--ar-fs-sm);
-  color: #334155;
+  color: var(--ar-ink-700);
 }
 
 .ch__sub {
-  margin: 12px 0 6px;
+  margin: var(--ar-space-3) 0 6px;
   font-size: var(--ar-fs-xs);
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: #64748b;
+  color: var(--ar-ink-400);
 }
 
 .ch__events {
@@ -98,5 +98,5 @@
 .ch__sum {
   margin: 2px 0 0;
   white-space: pre-wrap;
-  color: #334155;
+  color: var(--ar-ink-700);
 }

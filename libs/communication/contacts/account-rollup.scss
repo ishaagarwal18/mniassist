@@ -48,7 +48,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 16px;
+  padding: var(--ar-space-3) var(--ar-space-4);
   background: var(--ar-red-100);
   border: 1px solid var(--ar-red-200);
   border-radius: var(--ar-radius-modal);
@@ -121,7 +121,7 @@
   font: 600 0.6875rem/1 var(--ar-font-sans);
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 3px 8px;
+  padding: 3px var(--ar-space-2);
   border-radius: var(--ar-radius-chip);
   &--group {
     background: var(--ar-blue-100);
@@ -145,16 +145,16 @@
 .roll-hero-meta {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   flex-wrap: wrap;
-  margin-top: 4px;
+  margin-top: var(--ar-space-1);
 }
 
 .roll-meta-pill {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 10px;
+  padding: var(--ar-space-1) 10px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
@@ -240,7 +240,7 @@
 .roll-subs-header {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   flex-wrap: wrap;
 }
 
@@ -250,7 +250,7 @@
 }
 
 .roll-subs-pill {
-  padding: 2px 8px;
+  padding: 2px var(--ar-space-2);
   border-radius: var(--ar-radius-chip);
   background: var(--ar-bg-100);
   border: 1px solid var(--ar-line-200);
@@ -512,7 +512,7 @@
 .roll-pipeline-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 
 .roll-stage-item {
@@ -525,13 +525,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 
 .roll-stage-left {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 
 .roll-stage-dot {
@@ -549,7 +549,7 @@
 .roll-stage-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 
 .roll-stage-count {
@@ -587,18 +587,18 @@
   gap: 10px;
   max-height: 380px;
   overflow-y: auto;
-  padding-right: 4px;
+  padding-right: var(--ar-space-1);
 }
 
 .roll-contact-card {
-  padding: 12px 14px;
+  padding: var(--ar-space-3) 14px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-modal);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: var(--ar-space-3);
   transition: all 0.18s ease;
 
   &:hover {
@@ -611,7 +611,7 @@
 .roll-contact-head {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: var(--ar-space-3);
   min-width: 0;
   flex: 1;
 }
@@ -658,8 +658,8 @@
 .roll-contact-pill {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 3px 8px;
+  gap: var(--ar-space-1);
+  padding: 3px var(--ar-space-2);
   border-radius: var(--ar-radius-chip);
   background: var(--ar-bg-100);
   border: 1px solid var(--ar-line-200);
@@ -694,7 +694,7 @@
   display: flex;
   flex-direction: column;
   position: relative;
-  padding-left: 20px;
+  padding-left: var(--ar-space-5);
 
   &::before {
     content: '';
@@ -743,7 +743,7 @@
 }
 
 .roll-timeline-content {
-  margin-left: 12px;
+  margin-left: var(--ar-space-3);
   display: flex;
   flex-direction: column;
   gap: 3px;
@@ -755,7 +755,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 
 .roll-timeline-title {
@@ -778,7 +778,7 @@
 /* 8. ERP Ledger Section                                                      */
 /* -------------------------------------------------------------------------- */
 .roll-erp-wrapper {
-  margin-top: 4px;
+  margin-top: var(--ar-space-1);
 
   .led {
     margin-top: 0 !important;
@@ -805,7 +805,7 @@
 
   ar-icon {
     color: var(--ar-ink-400);
-    margin-bottom: 4px;
+    margin-bottom: var(--ar-space-1);
   }
 }
 

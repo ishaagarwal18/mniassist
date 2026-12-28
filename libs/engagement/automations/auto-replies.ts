@@ -355,16 +355,16 @@ import {
   `,
   styles: `
     .ar {
-      padding: 20px;
+      padding: var(--ar-space-5);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
       max-width: 820px;
     }
     .ar__now {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
       margin: 0;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
@@ -381,7 +381,7 @@ import {
     }
     .ar__narrow {
       max-width: 340px;
-      margin-top: 12px;
+      margin-top: var(--ar-space-3);
     }
     .ar__week[hidden] {
       display: none;
@@ -396,7 +396,7 @@ import {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .ar__dayname {
       width: 120px;
@@ -411,7 +411,7 @@ import {
     }
     .ar__hol {
       list-style: none;
-      margin: 8px 0 10px;
+      margin: var(--ar-space-2) 0 10px;
       padding: 0;
       display: flex;
       flex-direction: column;
@@ -421,7 +421,7 @@ import {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .ar__date {
       width: 160px;
@@ -429,11 +429,11 @@ import {
     .ar__range {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(180px, 220px));
-      gap: 12px;
-      margin-top: 12px;
+      gap: var(--ar-space-3);
+      margin-top: var(--ar-space-3);
     }
     .ar__muted {
-      margin: 8px 0 0;
+      margin: var(--ar-space-2) 0 0;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -442,7 +442,7 @@ import {
     }
     .fld__k {
       display: block;
-      margin-bottom: 4px;
+      margin-bottom: var(--ar-space-1);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }

@@ -5,7 +5,7 @@
 }
 .ap th {
   text-align: left;
-  padding: 6px 8px;
+  padding: 6px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -13,7 +13,7 @@
   letter-spacing: 0.03em;
 }
 .ap td {
-  padding: 7px 8px;
+  padding: 7px var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-100);
   vertical-align: top;
 }

@@ -8,10 +8,10 @@
 .pp {
   flex: 1;
   min-height: 0;
-  padding: 16px 24px 32px;
+  padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .pp__toggle {
   display: inline-flex;
@@ -22,7 +22,7 @@
 }
 .pp__err {
   margin: 0;
-  padding: 8px 10px;
+  padding: var(--ar-space-2) 10px;
   border-radius: var(--ar-radius-inset);
   background: var(--ar-red-100);
   color: var(--ar-red-600);
@@ -31,13 +31,13 @@
 .pp__grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .pp__card {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding: 14px 16px;
+  padding: 14px var(--ar-space-4);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -49,7 +49,7 @@
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--ar-space-2);
 }
 .pp__name {
   margin: 0;
@@ -60,7 +60,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: 4px;
+  gap: var(--ar-space-1);
 }
 .pp__price {
   margin: 0;
@@ -93,12 +93,12 @@
 .pf {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .pf__row {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
+  gap: var(--ar-space-3);
 }
 .pf__row--3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -107,7 +107,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 4px;
+  margin-top: var(--ar-space-1);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-600);
 }
@@ -124,11 +124,11 @@
 .pf__mods-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: 6px 12px;
+  gap: 6px var(--ar-space-3);
   margin-top: 6px;
   max-height: 220px;
   overflow: auto;
-  padding: 8px 10px;
+  padding: var(--ar-space-2) 10px;
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
 }
@@ -151,7 +151,7 @@
 }
 @include bp.small {
   .pp {
-    padding: 12px 16px 24px;
+    padding: var(--ar-space-3) var(--ar-space-4) var(--ar-space-6);
   }
   .pf__row,
   .pf__row--3 {

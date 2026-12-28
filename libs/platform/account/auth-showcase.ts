@@ -73,7 +73,7 @@ interface Highlight {
       height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 32px;
+      gap: var(--ar-space-8);
       padding: 40px 48px;
       max-width: 560px;
       margin-left: auto;
@@ -116,7 +116,7 @@ interface Highlight {
     }
     .sc__list li {
       display: flex;
-      gap: 12px;
+      gap: var(--ar-space-3);
       font-size: var(--ar-fs-md);
       line-height: 1.45;
     }
@@ -144,7 +144,7 @@ interface Highlight {
     }
     .sc__ai {
       margin: 6px 0 0;
-      padding: 12px 14px;
+      padding: var(--ar-space-3) 14px;
       border: 1px solid rgba(45, 212, 191, 0.3);
       border-left: 3px solid #2dd4bf;
       border-radius: var(--ar-radius-inset);

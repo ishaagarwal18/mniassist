@@ -33,8 +33,8 @@ let nextId = 0;
   `,
   styles: `
     .ar-qr {
-      padding: 8px;
-      background: #ffffff;
+      padding: var(--ar-space-2);
+      background: var(--ar-white);
       border-radius: var(--ar-radius-chip);
       box-sizing: content-box;
       display: inline-flex;

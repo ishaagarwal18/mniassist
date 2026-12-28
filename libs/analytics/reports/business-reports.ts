@@ -544,10 +544,10 @@ type Tab = (typeof TABS)[number];
     .br {
       flex: 1;
       min-height: 0;
-      padding: 14px 24px 32px;
+      padding: 14px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
     .br > * {
       flex-shrink: 0; /* the page scrolls; sections keep their height */
@@ -567,7 +567,7 @@ type Tab = (typeof TABS)[number];
     .br__two {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr));
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
     .br__note {
       margin: 6px 0 0;
@@ -595,7 +595,7 @@ type Tab = (typeof TABS)[number];
     .abc__row {
       display: grid;
       grid-template-columns: 30px 1fr;
-      gap: 4px 10px;
+      gap: var(--ar-space-1) 10px;
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);

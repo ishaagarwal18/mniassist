@@ -12,7 +12,7 @@
   // Header
   &__header {
     flex: 0 0 auto;
-    padding: 8px 10px 7px;
+    padding: var(--ar-space-2) 10px 7px;
     background: var(--ar-white);
     border-bottom: 1px solid var(--ar-line-200);
     display: flex;
@@ -57,7 +57,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 4px;
+    gap: var(--ar-space-1);
   }
 
   .stage-value {
@@ -131,12 +131,12 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 24px 12px;
+    padding: var(--ar-space-6) var(--ar-space-3);
     text-align: center;
     border: 1.5px dashed var(--ar-line-300);
     border-radius: var(--ar-radius-control);
     background: var(--ar-bg-50);
-    margin: 4px;
+    margin: var(--ar-space-1);
 
     .empty-icon-wrap {
       width: 32px;
@@ -171,11 +171,11 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
-  padding: 8px 10px;
+  padding: var(--ar-space-2) 10px;
   box-shadow: var(--ar-shadow-card);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--ar-space-1);
   cursor: grab;
   transition: all 0.15s ease;
 
@@ -189,7 +189,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 4px;
+    gap: var(--ar-space-1);
   }
 
   .project-ref {
@@ -242,7 +242,7 @@
   &__consultant {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--ar-space-1);
     font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
     color: var(--ar-ink-400);
     white-space: nowrap;
@@ -312,16 +312,16 @@
   .card-act-tools {
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: var(--ar-space-1);
   }
 
   .card-act-btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 4px;
+    gap: var(--ar-space-1);
     height: 24px;
-    padding: 0 8px;
+    padding: 0 var(--ar-space-2);
     font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
     line-height: 1;
     white-space: nowrap;
@@ -348,7 +348,7 @@
     &--advance {
       width: 100%;
       height: 25px;
-      padding: 0 8px;
+      padding: 0 var(--ar-space-2);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -478,7 +478,7 @@
     flex: 0 0 auto !important;
     border-top: 1px solid var(--ar-line-200) !important;
     background: var(--ar-bg-50) !important;
-    padding: 4px 12px !important;
+    padding: var(--ar-space-1) var(--ar-space-3) !important;
     min-height: 36px !important;
   }
 }
@@ -535,7 +535,7 @@
 .cell-stage {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--ar-space-1);
 }
 
 .stage-pill {
@@ -617,7 +617,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 4px;
+  gap: var(--ar-space-1);
 }
 
 .tbl-act-btn {
@@ -671,7 +671,7 @@
   }
 
   .stage-col__empty {
-    padding: 16px 10px;
+    padding: var(--ar-space-4) 10px;
   }
 
   .project-card {

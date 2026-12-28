@@ -794,13 +794,13 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       flex-direction: column;
       min-height: 0;
       flex: 1;
-      padding: 8px 20px 0;
+      padding: var(--ar-space-2) var(--ar-space-5) 0;
     }
     .nw__body {
-      padding: 14px 0 32px;
+      padding: 14px 0 var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: var(--ar-space-3);
       min-height: 0;
     }
     .nw__hint {
@@ -828,7 +828,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       border: 1px solid var(--ar-line-200);
       background: var(--ar-white);
       border-radius: var(--ar-radius-pill);
-      padding: 4px 10px;
+      padding: var(--ar-space-1) 10px;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700, #344054);
       cursor: pointer;
@@ -844,12 +844,12 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .lead {
       width: 100%;
       display: flex;
-      gap: 12px;
+      gap: var(--ar-space-3);
       align-items: flex-start;
       justify-content: space-between;
       flex-wrap: wrap;
@@ -922,7 +922,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
       max-height: 60vh;
       overflow: auto;
     }
@@ -949,7 +949,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     .dealer__head,
     .offer__head {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       flex-wrap: wrap;
     }
@@ -989,7 +989,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     }
     .join {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: flex-end;
       flex-wrap: wrap;
     }
@@ -1004,7 +1004,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     }
     .members__m {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       flex-wrap: wrap;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
@@ -1015,14 +1015,14 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       flex: 1;
     }
     .bigcode {
-      margin: 8px 0;
+      margin: var(--ar-space-2) 0;
       font-size: 26px;
       letter-spacing: 0.12em;
       text-align: center;
     }
     .check {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: flex-start;
       font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
     }
@@ -1041,7 +1041,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     .snap__facts {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 8px;
+      gap: var(--ar-space-2);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .snap__facts span {
@@ -1053,7 +1053,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
       font-size: var(--ar-fs-xs);
     }
     .quote h3 {
-      margin: 0 0 4px;
+      margin: 0 0 var(--ar-space-1);
       font: 600 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .quote h3 small {
@@ -1070,7 +1070,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     }
     .quote th,
     .quote td {
-      padding: 4px 6px;
+      padding: var(--ar-space-1) 6px;
       border-bottom: 1px solid var(--ar-line-100, #eef0f2);
       text-align: left;
       vertical-align: top;
@@ -1098,7 +1098,7 @@ const toDraft = (t?: TerritoryDto): TerritoryDraft => ({
     }
     @include bp.phone {
       .nw {
-        padding-inline: 12px;
+        padding-inline: var(--ar-space-3);
       }
       .lead__side {
         align-items: flex-start;

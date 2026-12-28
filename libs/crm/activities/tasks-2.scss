@@ -97,7 +97,7 @@
 .task-title-row {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--ar-space-2);
   flex-wrap: wrap;
 }
 
@@ -133,7 +133,7 @@
 .task-meta-tag {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--ar-space-1);
   min-height: 22px;
   line-height: 1.2;
   box-sizing: border-box;
@@ -194,18 +194,18 @@
 .task-actions-strip {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--ar-space-1);
   flex-shrink: 0;
 }
 
 .task-action-btn {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--ar-space-1);
   background: var(--ar-bg-50, #f8fafc);
   border: 1px solid var(--ar-line-300, #cbd5e1);
   border-radius: var(--ar-radius-chip);
-  padding: 4px 8px;
+  padding: var(--ar-space-1) var(--ar-space-2);
   font-size: var(--ar-fs-xs);
   font-weight: 500;
   color: var(--ar-ink-700, #475569);
@@ -223,14 +223,14 @@
 .tk-body {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 20px;
+  gap: var(--ar-space-5);
   align-items: start;
 }
 
 .tk-main {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--ar-space-4);
   min-width: 0;
 }
 
@@ -239,7 +239,7 @@
   top: 0;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--ar-space-4);
 }
 
 @media (max-width: 1180px) {
@@ -265,7 +265,7 @@
     display: grid;
     grid-template-columns: minmax(140px, 1fr) auto;
     grid-template-areas: 'title meta';
-    column-gap: 20px;
+    column-gap: var(--ar-space-5);
     row-gap: 3px;
     align-items: center;
 
@@ -294,7 +294,7 @@
   border: 1px solid var(--ar-line-200, #e2e8f0);
   border-radius: var(--ar-radius-modal);
   box-shadow: var(--ar-shadow-card);
-  padding: 16px 18px;
+  padding: var(--ar-space-4) 18px;
   display: flex;
   flex-direction: column;
   gap: 14px;
@@ -322,7 +322,7 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--ar-space-1);
 
   &__btn {
     width: 100%;
@@ -333,7 +333,7 @@
       'track track';
     row-gap: 6px;
     align-items: center;
-    padding: 8px 10px;
+    padding: var(--ar-space-2) 10px;
     border: 1px solid transparent;
     border-radius: var(--ar-radius-inset);
     background: transparent;
@@ -404,7 +404,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-top: 12px;
+  padding-top: var(--ar-space-3);
   border-top: 1px solid var(--ar-line-200, #e2e8f0);
 
   &__head {
@@ -543,11 +543,11 @@
 /* Large and extra-large monitors: scale type, gaps and the side panel up with the screen. */
 @media (min-width: 1600px) {
   .tk {
-    gap: 24px;
+    gap: var(--ar-space-6);
   }
   .tk-body {
     grid-template-columns: minmax(0, 1fr) 380px;
-    gap: 24px;
+    gap: var(--ar-space-6);
   }
   .tasks-kpi-card__num {
     font-size: 34px;
@@ -569,7 +569,7 @@
     grid-template-columns: minmax(0, 1fr) 440px;
   }
   .task-item-card {
-    padding: 18px 24px;
+    padding: 18px var(--ar-space-6);
   }
 }
 
@@ -591,14 +591,14 @@
 /* Phones: stack the row, keep the actions reachable, drop the button words and keep the icons. */
 @include bp.small {
   .tk {
-    padding: 16px 12px 32px;
+    padding: var(--ar-space-4) var(--ar-space-3) var(--ar-space-8);
     gap: 14px;
   }
   .tasks-page-header__title {
     font-size: 22px;
   }
   .tasks-kpi-card {
-    padding: 12px 14px;
+    padding: var(--ar-space-3) 14px;
   }
   .tasks-kpi-card__num {
     font-size: 24px;
@@ -611,13 +611,13 @@
     justify-content: center;
   }
   .btn-quick-add {
-    padding: 6px 12px;
+    padding: 6px var(--ar-space-3);
   }
   .task-item-card {
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: 8px 12px;
-    padding: 12px 14px;
+    gap: var(--ar-space-2) var(--ar-space-3);
+    padding: var(--ar-space-3) 14px;
   }
   .task-checkbox-wrap {
     margin-top: 2px;
@@ -626,12 +626,12 @@
     flex-basis: calc(100% - 36px);
   }
   .task-actions-strip {
-    margin-left: 32px;
+    margin-left: var(--ar-space-8);
     width: calc(100% - 32px);
   }
   .task-action-btn {
     min-height: 32px;
-    padding: 4px 10px;
+    padding: var(--ar-space-1) 10px;
   }
   .task-notes-snippet {
     white-space: normal;

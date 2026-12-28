@@ -745,7 +745,7 @@ type Tab = (typeof TABS)[number];
     .rm {
       flex: 1;
       min-height: 0;
-      padding: 18px 24px 32px;
+      padding: 18px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -783,7 +783,7 @@ type Tab = (typeof TABS)[number];
     .rm__tiles {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
 
     /* Session bar */
@@ -791,12 +791,12 @@ type Tab = (typeof TABS)[number];
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
-      gap: 12px 16px;
+      gap: var(--ar-space-3) var(--ar-space-4);
     }
     .rm__pick {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--ar-space-1);
       flex: 1 1 320px;
       min-width: 0;
     }
@@ -850,13 +850,13 @@ type Tab = (typeof TABS)[number];
       margin: 0;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .rm__facts > div {
       display: grid;
       grid-template-columns: 82px minmax(0, 1fr);
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .rm__facts dt {
       color: var(--ar-ink-500);
@@ -877,7 +877,7 @@ type Tab = (typeof TABS)[number];
       font: 600 var(--ar-fs-xs) var(--ar-font-mono);
     }
     .rm__sub {
-      margin: 16px 0 8px;
+      margin: var(--ar-space-4) 0 var(--ar-space-2);
       font: 700 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -900,13 +900,13 @@ type Tab = (typeof TABS)[number];
       padding: 0;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .rm__sensors li {
       display: flex;
       flex-direction: column;
       gap: 2px;
-      padding: 8px 10px;
+      padding: var(--ar-space-2) 10px;
       border: 1px solid var(--ar-line-100);
       border-radius: var(--ar-radius-control);
       background: var(--ar-bg-50);
@@ -928,7 +928,7 @@ type Tab = (typeof TABS)[number];
       display: flex;
       align-items: center;
       gap: 10px;
-      padding-bottom: 12px;
+      padding-bottom: var(--ar-space-3);
       border-bottom: 1px solid var(--ar-line-100);
     }
     .rm__chat-head h3 {
@@ -966,15 +966,15 @@ type Tab = (typeof TABS)[number];
     .rm__turn {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .rm__turns-empty {
-      padding: 24px 0;
+      padding: var(--ar-space-6) 0;
       text-align: center;
     }
     .rm__msg {
       max-width: 88%;
-      padding: 9px 12px;
+      padding: 9px var(--ar-space-3);
       border-radius: var(--ar-radius-modal);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       line-height: 1.5;
@@ -1001,7 +1001,7 @@ type Tab = (typeof TABS)[number];
     .rm__who {
       display: flex;
       align-items: center;
-      gap: 4px;
+      gap: var(--ar-space-1);
       margin-bottom: 3px;
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
@@ -1023,7 +1023,7 @@ type Tab = (typeof TABS)[number];
     .rm__action {
       display: inline-block;
       margin-top: 6px;
-      padding: 1px 8px;
+      padding: 1px var(--ar-space-2);
       border-radius: var(--ar-radius-chip);
       background: var(--ar-teal-50);
       color: var(--ar-teal-700);
@@ -1032,13 +1032,13 @@ type Tab = (typeof TABS)[number];
     .rm__compose {
       display: flex;
       flex-direction: column;
-      gap: 8px;
-      padding-top: 12px;
+      gap: var(--ar-space-2);
+      padding-top: var(--ar-space-3);
       border-top: 1px solid var(--ar-line-100);
     }
     .rm__compose-row {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .rm__compose-row input {
       flex: 1;
@@ -1050,7 +1050,7 @@ type Tab = (typeof TABS)[number];
       gap: 6px;
     }
     .rm__chip {
-      padding: 4px 10px;
+      padding: var(--ar-space-1) 10px;
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-white);
@@ -1065,14 +1065,14 @@ type Tab = (typeof TABS)[number];
     .rm__keypad {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .rm__key-btn {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px;
+      padding: var(--ar-space-2);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       background: var(--ar-white);
@@ -1106,7 +1106,7 @@ type Tab = (typeof TABS)[number];
     }
     .rm__steps {
       margin: 0;
-      padding-left: 20px;
+      padding-left: var(--ar-space-5);
       display: flex;
       flex-direction: column;
       gap: 6px;
@@ -1124,7 +1124,7 @@ type Tab = (typeof TABS)[number];
     }
     .rm__spares li {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: flex-start;
       padding: 7px 10px;
       border: 1px solid var(--ar-line-100);
@@ -1147,7 +1147,7 @@ type Tab = (typeof TABS)[number];
     }
     .rm__outcome {
       margin-top: 14px;
-      padding: 9px 12px;
+      padding: 9px var(--ar-space-3);
       border-radius: var(--ar-radius-control);
       background: var(--ar-good-50);
       color: var(--ar-good-700);
@@ -1161,8 +1161,8 @@ type Tab = (typeof TABS)[number];
     .rm__decide {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
+      gap: var(--ar-space-2);
+      margin-top: var(--ar-space-4);
       padding-top: 14px;
       border-top: 1px solid var(--ar-line-100);
     }
@@ -1172,8 +1172,8 @@ type Tab = (typeof TABS)[number];
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 8px;
-      padding: 36px 16px;
+      gap: var(--ar-space-2);
+      padding: 36px var(--ar-space-4);
       text-align: center;
     }
     .rm__empty-icon {
@@ -1186,7 +1186,7 @@ type Tab = (typeof TABS)[number];
       color: var(--ar-blue-700);
     }
     .rm__empty h2 {
-      margin: 4px 0 0;
+      margin: var(--ar-space-1) 0 0;
       font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
@@ -1202,18 +1202,18 @@ type Tab = (typeof TABS)[number];
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
-      gap: 12px;
-      margin-bottom: 12px;
+      gap: var(--ar-space-3);
+      margin-bottom: var(--ar-space-3);
     }
     .rm__filters .ar-field {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--ar-space-1);
       min-width: 180px;
     }
     .rm__count {
       margin-left: auto;
-      padding-bottom: 8px;
+      padding-bottom: var(--ar-space-2);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -1222,7 +1222,7 @@ type Tab = (typeof TABS)[number];
     .rm__form {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px 14px;
+      gap: var(--ar-space-3) 14px;
     }
     .rm__form--one {
       grid-template-columns: minmax(0, 1fr);
@@ -1230,7 +1230,7 @@ type Tab = (typeof TABS)[number];
     .rm__form .ar-field {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: var(--ar-space-1);
       min-width: 0;
     }
     .rm__wide {
@@ -1238,7 +1238,7 @@ type Tab = (typeof TABS)[number];
     }
     .rm__note {
       margin: 0;
-      padding: 9px 12px;
+      padding: 9px var(--ar-space-3);
       border-radius: var(--ar-radius-control);
       background: var(--ar-amber-50);
       border: 1px solid var(--ar-amber-200);
@@ -1248,7 +1248,7 @@ type Tab = (typeof TABS)[number];
     }
     .rm__form-error {
       margin: 0;
-      padding: 8px 12px;
+      padding: var(--ar-space-2) var(--ar-space-3);
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-bad-600);
@@ -1266,7 +1266,7 @@ type Tab = (typeof TABS)[number];
     }
     @include bp.small {
       .rm {
-        padding: 14px 16px 24px;
+        padding: 14px var(--ar-space-4) var(--ar-space-6);
       }
       .rm__console,
       .rm__form {

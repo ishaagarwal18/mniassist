@@ -507,12 +507,12 @@ export class AiProviderSettingsService {
     }
     .keyform {
       display: grid;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .keyrow {
       display: grid;
-      gap: 8px;
-      padding: 12px;
+      gap: var(--ar-space-2);
+      padding: var(--ar-space-3);
       border: 1px solid var(--ar-line, #d5dbe3);
       border-radius: var(--ar-radius-inset);
     }
@@ -525,56 +525,56 @@ export class AiProviderSettingsService {
     .keyfields {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
-      gap: 8px 12px;
+      gap: var(--ar-space-2) var(--ar-space-3);
     }
     .keyactions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
     }
     .muted {
       color: var(--ar-ink-500, #5b6675);
     }
     .providers {
-      padding: 16px;
+      padding: var(--ar-space-4);
       display: grid;
-      gap: 16px;
+      gap: var(--ar-space-4);
     }
     .card {
       background: var(--ar-surface-100);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
-      padding: 12px 16px;
+      padding: var(--ar-space-3) var(--ar-space-4);
       min-width: 0;
     }
     .card h2 {
       font-size: 1.05em;
-      margin: 0 0 8px;
+      margin: 0 0 var(--ar-space-2);
     }
     .row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: flex-end;
     }
     .check {
       display: inline-flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       min-width: 0;
     }
     .rates {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
-      gap: 8px 16px;
-      margin-bottom: 8px;
+      gap: var(--ar-space-2) var(--ar-space-4);
+      margin-bottom: var(--ar-space-2);
     }
     .act {
       white-space: nowrap;
     }
     .badge {
       display: inline-block;
-      padding: 2px 8px;
+      padding: 2px var(--ar-space-2);
       border-radius: var(--ar-radius-chip);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
     }
@@ -614,7 +614,7 @@ export class AiProviderSettingsService {
     .keys th,
     .keys td {
       border-bottom: 1px solid var(--ar-line-200);
-      padding: 6px 8px;
+      padding: 6px var(--ar-space-2);
       text-align: start;
       vertical-align: top;
     }

@@ -135,12 +135,12 @@ const ACTIONS: [keyof VoiceAgentTools, string][] = [
       font-size: 0.9em;
     }
     .pb h4 {
-      margin: 8px 0 4px;
+      margin: var(--ar-space-2) 0 var(--ar-space-1);
       font-size: 0.95em;
     }
     .pb__needs,
     .pb__tries {
-      margin: 0 0 8px;
+      margin: 0 0 var(--ar-space-2);
       padding-left: 18px;
       display: grid;
       gap: 2px;

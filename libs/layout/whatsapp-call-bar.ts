@@ -317,7 +317,7 @@ const POLL_MS = 4000;
       z-index: 60;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: flex-end;
       pointer-events: none;
     }
@@ -326,7 +326,7 @@ const POLL_MS = 4000;
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 8px 10px 8px 14px;
+      padding: var(--ar-space-2) 10px var(--ar-space-2) 14px;
       border-radius: var(--ar-radius-card);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
@@ -362,7 +362,7 @@ const POLL_MS = 4000;
     .wc__pick {
       flex-basis: 100%;
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
     }
     .wc__pick select {
@@ -373,8 +373,8 @@ const POLL_MS = 4000;
     .wc--setup {
       max-width: min(360px, calc(100vw - 32px));
       border-color: var(--ar-line-200);
-      gap: 8px;
-      padding: 6px 6px 6px 12px;
+      gap: var(--ar-space-2);
+      padding: 6px 6px 6px var(--ar-space-3);
       font: 400 var(--ar-fs-xs) / 1.35 var(--ar-font-sans);
     }
     .wc--setup [ar-button] {

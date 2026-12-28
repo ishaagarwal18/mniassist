@@ -512,7 +512,7 @@ interface ReceiveRow {
     .pu {
       flex: 1;
       min-height: 0;
-      padding: 18px 22px 32px;
+      padding: 18px 22px var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: 14px;
@@ -535,13 +535,13 @@ interface ReceiveRow {
     }
     .tabs {
       display: flex;
-      gap: 4px;
+      gap: var(--ar-space-1);
       border-bottom: 1px solid var(--ar-line-200, #e5e7eb);
     }
     .tab {
       border: 0;
       background: none;
-      padding: 8px 12px;
+      padding: var(--ar-space-2) var(--ar-space-3);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
       cursor: pointer;
@@ -552,7 +552,7 @@ interface ReceiveRow {
       border-bottom-color: var(--ar-teal-700, #0f766e);
     }
     .tab__n {
-      margin-left: 4px;
+      margin-left: var(--ar-space-1);
       font-size: var(--ar-fs-xs);
       padding: 0 6px;
       border-radius: var(--ar-radius-pill);
@@ -574,7 +574,7 @@ interface ReceiveRow {
     td {
       text-align: left;
       vertical-align: top;
-      padding: 8px 12px;
+      padding: var(--ar-space-2) var(--ar-space-3);
       border-top: 1px solid var(--ar-line-200, #e5e7eb);
     }
     thead th {
@@ -659,13 +659,13 @@ interface ReceiveRow {
     }
     .pu__check {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     @include bp.small {
       .pu {
-        padding-inline: 12px;
+        padding-inline: var(--ar-space-3);
       }
       .pu__line,
       .pu__recv {

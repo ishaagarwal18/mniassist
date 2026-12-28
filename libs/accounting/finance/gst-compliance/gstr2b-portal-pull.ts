@@ -141,14 +141,14 @@ export function otpProblem(otp: string): string | null {
   styles: `
     .pp {
       display: grid;
-      gap: 8px;
-      margin-top: 12px;
+      gap: var(--ar-space-2);
+      margin-top: var(--ar-space-3);
       min-width: 0;
     }
     .pp__row {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px 12px;
+      gap: var(--ar-space-2) var(--ar-space-3);
       align-items: flex-end;
     }
     .pp__muted {

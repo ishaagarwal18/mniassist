@@ -149,19 +149,19 @@ type AccountKey = Exclude<keyof DocumentPostingForm, 'postInvoices' | 'postBills
     .dp {
       display: flex;
       flex-direction: column;
-      gap: 16px;
-      padding: 16px 24px;
+      gap: var(--ar-space-4);
+      padding: var(--ar-space-4) var(--ar-space-6);
     }
     .dp__muted {
-      margin: 0 0 8px;
+      margin: 0 0 var(--ar-space-2);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .dp__check {
       display: flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: var(--ar-space-2);
     }
     .dp__grid {
       display: grid;

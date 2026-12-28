@@ -423,8 +423,8 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
         border: 1px solid var(--ar-line-200);
       }
       .thread-item--internal {
-        background: #fffbeb;
-        border-color: #fde68a;
+        background: var(--ar-amber-100);
+        border-color: var(--ar-amber-200);
       }
       .thread-item-head {
         display: flex;
@@ -535,7 +535,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       }
       .error-alert {
         margin: 0;
-        padding: 8px 12px;
+        padding: var(--ar-space-2) var(--ar-space-3);
         border-radius: var(--ar-radius-control);
         background: var(--ar-red-100);
         color: var(--ar-red-600);

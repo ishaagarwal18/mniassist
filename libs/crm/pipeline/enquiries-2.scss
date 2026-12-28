@@ -12,7 +12,7 @@
   padding: 13px 14px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--ar-space-2);
   min-width: 0;
   transition:
     transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
@@ -150,8 +150,8 @@
   justify-content: center;
   width: 100%;
   min-height: 36px;
-  margin-top: 4px;
-  padding: 8px 12px;
+  margin-top: var(--ar-space-1);
+  padding: var(--ar-space-2) var(--ar-space-3);
   border: 0;
   border-radius: var(--ar-radius-inset);
   background: var(--ar-blue-100);
@@ -200,7 +200,7 @@
 
   .enq-kanban-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: var(--ar-space-3);
     height: auto;
     overflow: visible;
   }
@@ -225,24 +225,24 @@
   .board-kpi-strip {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
-    padding: 12px 14px 4px;
+    padding: var(--ar-space-3) 14px var(--ar-space-1);
   }
 
   .kpi-card {
     padding: 10px 14px;
-    gap: 12px;
+    gap: var(--ar-space-3);
     border-radius: var(--ar-radius-card);
   }
 
   .board {
     flex: 0 0 auto;
     overflow: visible;
-    padding: 10px 14px 20px;
+    padding: 10px 14px var(--ar-space-5);
   }
 
   .enq-kanban-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: var(--ar-space-3);
     height: auto;
     overflow: visible;
   }
@@ -257,7 +257,7 @@
   }
 
   .stage-col__empty {
-    padding: 16px 10px;
+    padding: var(--ar-space-4) 10px;
   }
 }
 
@@ -270,11 +270,11 @@
 @container enqpage (max-width: 580px) {
   .board-kpi-strip {
     grid-template-columns: 1fr;
-    padding: 10px 12px 4px;
+    padding: 10px var(--ar-space-3) var(--ar-space-1);
   }
 
   .board {
-    padding: 10px 12px 20px;
+    padding: 10px var(--ar-space-3) var(--ar-space-5);
   }
 
   .enq-kanban-grid {
@@ -283,14 +283,14 @@
   }
 
   .enq-scope {
-    margin: 8px 12px 0;
+    margin: var(--ar-space-2) var(--ar-space-3) 0;
   }
 }
 
 @include bp.small {
   .board__top-actions {
     width: 100%;
-    gap: 8px;
+    gap: var(--ar-space-2);
   }
 
   .board__pipe-wrap {
@@ -314,10 +314,10 @@
 /* ========================================================================= */
 .board__dialog-err {
   margin: 10px 0 0;
-  padding: 8px 12px;
+  padding: var(--ar-space-2) var(--ar-space-3);
   border-radius: var(--ar-radius-inset);
-  background: #fef2f2;
-  border: 1px solid #fecaca;
+  background: var(--ar-red-100);
+  border: 1px solid var(--ar-red-200);
   color: #dc2626;
   font-size: var(--ar-fs-sm);
 }

@@ -292,7 +292,7 @@ const PROVIDER_LABELS: readonly string[] = [
   `,
   styles: `
     .cn__p {
-      margin: 0 0 12px;
+      margin: 0 0 var(--ar-space-3);
       font: 400 var(--ar-fs-sm)/1.6 var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
@@ -301,13 +301,13 @@ const PROVIDER_LABELS: readonly string[] = [
       text-decoration: underline;
     }
     .cn__steps {
-      margin: 0 0 12px;
-      padding-left: 20px;
+      margin: 0 0 var(--ar-space-3);
+      padding-left: var(--ar-space-5);
       font: 400 var(--ar-fs-sm)/1.7 var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
     ar-tabs {
-      margin-bottom: 12px;
+      margin-bottom: var(--ar-space-3);
     }
     .cn__status {
       margin: 0;
@@ -321,8 +321,8 @@ const PROVIDER_LABELS: readonly string[] = [
     }
     .cn__field {
       display: grid;
-      gap: 4px;
-      margin: 12px 0 0;
+      gap: var(--ar-space-1);
+      margin: var(--ar-space-3) 0 0;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }

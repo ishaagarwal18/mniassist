@@ -186,7 +186,7 @@ const rupees = (paise: number) =>
     .re {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: var(--ar-space-3);
     }
     .re__wide {
       grid-column: 1 / -1;
@@ -203,17 +203,17 @@ const rupees = (paise: number) =>
       color: var(--ar-ink-500);
     }
     .re__tax {
-      margin: 12px 0 0;
+      margin: var(--ar-space-3) 0 0;
       color: var(--ar-ink-700);
     }
     .re__check {
       display: inline-flex;
-      gap: 8px;
+      gap: var(--ar-space-2);
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .re__err {
-      margin: 8px 0 0;
+      margin: var(--ar-space-2) 0 0;
       color: var(--ar-bad-600);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }

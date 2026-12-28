@@ -143,16 +143,16 @@ export function fileSize(bytes: number): string {
   `,
   styles: `
     .me {
-      padding: 20px;
+      padding: var(--ar-space-5);
       max-width: var(--ar-page-form);
     }
     .me {
       display: grid;
-      gap: 16px;
+      gap: var(--ar-space-4);
       align-content: start;
     }
     .me__note {
-      margin: 0 0 8px;
+      margin: 0 0 var(--ar-space-2);
     }
     .me__list {
       margin: 0;
