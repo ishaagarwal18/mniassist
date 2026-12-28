@@ -11,6 +11,8 @@ import {
   FulfilmentService,
   PickListDto,
 } from '@autoreach/api/inventory/fulfilment.service';
+import { PartDetailsService } from '@autoreach/api/inventory/catalogue.service';
+import { ArScanBox } from '@autoreach/ui/scan-box';
 import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
 import { ArPartPicker, PickedPart } from './part-picker';
 
@@ -22,7 +24,7 @@ interface DraftLine extends PickedPart {
 /** Pick lists (what to take from which bin for an order) and assembly orders (components in, finished part out). */
 @Component({
   selector: 'ar-fulfilment',
-  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArPartPicker, RouterLink],
+  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArPartPicker, ArScanBox, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -43,6 +45,9 @@ interface DraftLine extends PickedPart {
       @if (error(); as e) {
         <p class="f__err" role="alert">{{ e }}</p>
       }
+      @if (notice(); as n) {
+        <p class="f__ok" role="status">{{ n }}</p>
+      }
       <h2>Pick lists</h2>
       @for (p of picks(); track p.id) {
         <section class="card">
@@ -54,6 +59,9 @@ interface DraftLine extends PickedPart {
             >
             <span>{{ p.reference }} · {{ p.locationName }}</span>
           </header>
+          @if (p.state === 'Open') {
+            <ar-scan-box label="Scan each part as you pick it" (code)="scan(p, $event)" />
+          }
           @for (l of p.lines; track l.id) {
             <p class="line">
               <b class="ar-mono">{{ l.partNumber }}</b> {{ l.description }} · {{ l.quantity }}
@@ -62,6 +70,9 @@ interface DraftLine extends PickedPart {
               }
               @if (l.short) {
                 <ar-chip tone="bad">Short</ar-chip>
+              }
+              @if (scanned().has(l.id)) {
+                <ar-chip tone="good">Scanned</ar-chip>
               }
               @if (l.setAsideQuantity) {
                 <ar-chip tone="neutral">{{ l.setAsideQuantity }} set aside</ar-chip>
@@ -155,9 +166,6 @@ interface DraftLine extends PickedPart {
         </section>
       } @empty {
         <p class="when">No assembly orders.</p>
-      }
-      @if (notice(); as n) {
-        <p class="f__ok" role="status">{{ n }}</p>
       }
     </div>
 
@@ -297,6 +305,7 @@ interface DraftLine extends PickedPart {
 })
 export class ArFulfilment {
   protected readonly api = inject(FulfilmentService);
+  private readonly partsApi = inject(PartDetailsService);
   private readonly stockApi = inject(InventoryService);
   private readonly permissions = inject(PermissionService);
   protected readonly canManage = grantedPolicy('AutoReach.Inventory.Manage', this.permissions);
@@ -308,6 +317,7 @@ export class ArFulfilment {
   protected readonly notice = signal<string | null>(null);
   protected readonly dialogError = signal<string | null>(null);
   protected readonly busy = signal(false);
+  protected readonly scanned = signal<ReadonlySet<string>>(new Set());
   protected readonly dialog = signal<Dialog>(null);
   protected readonly reference = signal('');
   protected readonly location = signal('');
@@ -331,6 +341,31 @@ export class ArFulfilment {
       this.locations.set(locations.filter((l) => l.isActive));
     } catch (e: unknown) {
       this.error.set(readApiError(e, 'Could not load the lists.'));
+    }
+  }
+
+  /** Ticks the pick line for the part that was scanned; a part that is not on the list is refused. */
+  protected async scan(p: PickListDto, code: string): Promise<void> {
+    this.error.set(null);
+    this.notice.set(null);
+    try {
+      const hit = await firstValueFrom(this.partsApi.getByBarcode(code));
+      const line = hit && p.lines.find((l) => l.partNumber === hit.partNumber);
+      if (!hit || !line) {
+        this.error.set(
+          hit
+            ? `${hit.partNumber} is not on pick list ${p.number}.`
+            : 'No part has that barcode or part number.',
+        );
+        return;
+      }
+      this.scanned.update((s) => new Set(s).add(line.id));
+      const left = p.lines.filter((l) => !this.scanned().has(l.id)).length;
+      this.notice.set(
+        left ? `${line.partNumber} scanned. ${left} to go.` : 'Every line is scanned.',
+      );
+    } catch (e: unknown) {
+      this.error.set(readApiError(e, 'The lookup failed.'));
     }
   }
 

@@ -14,13 +14,14 @@ import {
   PartLifecycle,
 } from '@autoreach/api/inventory/catalogue.service';
 import { ArButton } from '@autoreach/ui';
-import { ArBarcodeScanner } from './barcode-scanner';
+import { ArBarcodeScanner } from '@autoreach/ui/barcode-scanner';
+import { ArLabelPrint, PrintLabel } from './label-print';
 import { ArPartPicker, PickedPart } from './part-picker';
 
 /** One part's master record: life-cycle, barcode, unit conversions, alternates, documents and a label to print. */
 @Component({
   selector: 'ar-parts',
-  imports: [ArTopbar, ArButton, ArPartPicker, RouterLink, ArBarcodeScanner],
+  imports: [ArTopbar, ArButton, ArPartPicker, RouterLink, ArBarcodeScanner, ArLabelPrint],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -152,10 +153,16 @@ import { ArPartPicker, PickedPart } from './part-picker';
                 Save
               </button>
             }
+            <button ar-button type="button" variant="ghost" (click)="printing.set(true)">
+              Print label
+            </button>
             <button ar-button type="button" variant="ghost" (click)="label(p)">
               Part label (ZPL)
             </button>
           </div>
+          @if (printing()) {
+            <ar-label-print [labels]="[printLabel(p)]" (closed)="printing.set(false)" />
+          }
           @if (zpl(); as z) {
             <pre class="zpl">{{ z.zpl }}</pre>
             <button ar-button type="button" variant="ghost" (click)="download(z)">
@@ -357,6 +364,7 @@ export class ArParts {
   protected readonly lifecycle = signal<PartLifecycle>('Active');
   protected readonly barcode = signal('');
   protected readonly scanning = signal(false);
+  protected readonly printing = signal(false);
   protected readonly mpn = signal('');
   protected readonly variantOf = signal<PickedPart | null>(null);
   protected readonly variantLabel = signal('');
@@ -486,6 +494,11 @@ export class ArParts {
     this.docTitle.set('');
     this.docUrl.set('');
     return this.run(() => this.api.addDocument(p.productId, input));
+  }
+
+  /** What the printed label shows: the barcode when the part has one, else its part number. */
+  protected printLabel(p: PartDetailsDto): PrintLabel {
+    return { code: p.barcode || p.partNumber, title: p.name, line: p.partNumber };
   }
 
   protected async label(p: PartDetailsDto): Promise<void> {

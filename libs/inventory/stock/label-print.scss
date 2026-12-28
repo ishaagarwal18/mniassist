@@ -1,0 +1,46 @@
+.lp__opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.lp__copies input {
+  width: 64px;
+  margin-left: 6px;
+}
+
+.lp__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(220px, 100%), 1fr));
+  gap: 10px;
+  max-height: 50vh;
+  overflow: auto;
+}
+
+.lp__grid--small {
+  grid-template-columns: repeat(auto-fill, minmax(min(190px, 100%), 1fr));
+}
+
+.lp__label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px;
+  background: #fff;
+  border: 1px dashed var(--ar-line-200);
+  border-radius: 6px;
+  color: #000;
+}
+
+.lp__title {
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+.lp__line {
+  font-size: 0.75rem;
+  text-align: center;
+}

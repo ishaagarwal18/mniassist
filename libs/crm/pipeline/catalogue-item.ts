@@ -13,15 +13,32 @@ import {
 } from '@angular/core';
 import { firstValueFrom } from 'rxjs';
 import { inr } from '@autoreach/core/util/format';
+import { PartDetailsService } from '@autoreach/api/inventory/catalogue.service';
 import { ProductDto, ProductService } from '@autoreach/api/library/product.service';
+import { ArBarcodeScanner } from '@autoreach/ui/barcode-scanner';
+import { ArIcon } from '@autoreach/ui/icon';
 
 /** Searches the product catalogue for item lines; remembers when the role may not read it, so no line asks again. */
 @Injectable({ providedIn: 'root' })
 export class CatalogueSearch {
   private readonly api = inject(ProductService);
+  private readonly parts = inject(PartDetailsService);
 
   /** The catalogue answered 403: lines are typed by hand. */
   readonly blocked = signal(false);
+
+  /** The product whose barcode (or part number) is this code, or null when none or the role may not read part details. */
+  async byBarcode(code: string): Promise<ProductDto | null> {
+    const c = code.trim();
+    if (!c) return null;
+    try {
+      const hit = await firstValueFrom(this.parts.getByBarcode(c, { skipHandleError: true }));
+      if (!hit) return null;
+      return await firstValueFrom(this.api.get(hit.productId, { skipHandleError: true }));
+    } catch {
+      return null;
+    }
+  }
 
   async search(term: string): Promise<ProductDto[]> {
     if (this.blocked()) return [];
@@ -46,23 +63,41 @@ export class CatalogueSearch {
  */
 @Component({
   selector: 'ar-catalogue-item',
+  imports: [ArBarcodeScanner, ArIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:keydown.escape)': 'showing.set(false)',
   },
   template: `
-    <input
-      #box
-      class="ar-field__input"
-      type="search"
-      autocomplete="off"
-      [placeholder]="placeholder()"
-      aria-label="Item name"
-      [value]="value()"
-      (focus)="open()"
-      (blur)="closeSoon()"
-      (input)="onInput($any($event.target).value)"
-    />
+    <div class="ci__row">
+      <input
+        #box
+        class="ar-field__input"
+        type="search"
+        autocomplete="off"
+        [placeholder]="placeholder()"
+        aria-label="Item name"
+        [value]="value()"
+        (focus)="open()"
+        (blur)="closeSoon()"
+        (input)="onInput($any($event.target).value)"
+        (keydown.enter)="enter($any($event.target).value); $event.preventDefault()"
+      />
+      @if (scannable()) {
+        <button
+          type="button"
+          class="ci__scan"
+          aria-label="Scan a barcode with the camera"
+          title="Scan a barcode"
+          (click)="scanning.set(true)"
+        >
+          <ar-icon name="camera" [size]="16" />
+        </button>
+      }
+    </div>
+    @if (scanning()) {
+      <ar-barcode-scanner (scanned)="scanned($event)" (closed)="scanning.set(false)" />
+    }
     @if (showing()) {
       <div
         class="ci__menu"
@@ -70,6 +105,9 @@ export class CatalogueSearch {
         [style.left.px]="pos().left"
         [style.min-width.px]="pos().width"
       >
+        @if (miss(); as m) {
+          <p class="ci__note">{{ m }}</p>
+        }
         @if (searching() && !matches().length) {
           <p class="ci__note">Searching…</p>
         }
@@ -107,8 +145,22 @@ export class CatalogueSearch {
       display: block;
       min-width: 0;
     }
+    .ci__row {
+      display: flex;
+      gap: 4px;
+    }
     input {
       width: 100%;
+    }
+    .ci__scan {
+      flex: none;
+      padding: 0 8px;
+      background: none;
+      border: 1px solid var(--ar-line-200);
+      border-radius: var(--ar-radius-control);
+      color: var(--ar-ink-600);
+      font: 400 var(--ar-fs-xs) var(--ar-font-sans);
+      cursor: pointer;
     }
     /* Fixed to the page under the box, so a table cell or a scrolling card cannot cut it off. */
     .ci__menu {
@@ -176,6 +228,8 @@ export class ArCatalogueItem {
   readonly placeholder = input('Search the catalogue');
   /** Offer "Add … to the catalogue" under the matches. */
   readonly allowCreate = input(false);
+  /** Show the camera button. A handheld scanner needs no button: it types the code and presses Enter. */
+  readonly scannable = input(true);
   /** The person chose to add a new item; carries what they typed. */
   readonly createNew = output<string>();
   /** The name as typed. */
@@ -185,6 +239,8 @@ export class ArCatalogueItem {
 
   protected readonly money = (paise: number) => inr(paise);
   protected readonly showing = signal(false);
+  protected readonly scanning = signal(false);
+  protected readonly miss = signal<string | null>(null);
   protected readonly matches = signal<ProductDto[]>([]);
   protected readonly searching = signal(false);
   private readonly box = viewChild<ElementRef<HTMLInputElement>>('box');
@@ -234,7 +290,28 @@ export class ArCatalogueItem {
     this.timer = setTimeout(() => void this.search(value), 250);
   }
 
+  /** Enter, which is how a handheld scanner ends a code: a barcode or part number match is picked straight away. */
+  protected async enter(code: string): Promise<void> {
+    if (!code.trim() || this.catalogue.blocked()) return;
+    const hit = await this.catalogue.byBarcode(code);
+    if (hit) this.pick(hit);
+  }
+
+  protected async scanned(code: string): Promise<void> {
+    this.scanning.set(false);
+    const hit = await this.catalogue.byBarcode(code);
+    if (hit) {
+      this.miss.set(null);
+      this.pick(hit);
+      return;
+    }
+    this.miss.set('No item has the barcode ' + code + '.');
+    this.place();
+    this.showing.set(true);
+  }
+
   protected pick(p: ProductDto): void {
+    this.miss.set(null);
     this.showing.set(false);
     this.picked.emit(p);
   }
