@@ -10,7 +10,7 @@
   padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
   max-width: 1180px;
 }
 .oe__bar {
@@ -26,7 +26,7 @@
 .oe__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px 14px;
+  gap: var(--ar-space-2h) var(--ar-space-3h);
 }
 .oe .ar-field {
   display: block;
@@ -49,7 +49,7 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--ar-space-2);
-  margin-top: 10px;
+  margin-top: var(--ar-space-2h);
 }
 .oe__table {
   width: 100%;
@@ -85,7 +85,7 @@
 }
 .oe__check {
   display: inline-flex;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   align-items: center;
 }
 .oe__facts {

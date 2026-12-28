@@ -103,7 +103,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
       max-width: 760px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .ae__form ar-card {
       display: block;
@@ -113,7 +113,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
       align-items: center;
       gap: var(--ar-space-2);
       flex-wrap: wrap;
-      padding: 10px 14px;
+      padding: var(--ar-space-2h) var(--ar-space-3h);
       background: var(--ar-blue-50, #eff6ff);
       border: 1px solid var(--ar-blue-200, #bfdbfe);
       border-radius: var(--ar-radius-control, 6px);

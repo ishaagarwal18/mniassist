@@ -277,7 +277,7 @@ function when(utc: string | null | undefined): string {
       padding: 18px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .aa ar-card {
       display: block;
@@ -292,7 +292,7 @@ function when(utc: string | null | undefined): string {
       grid-template-columns: minmax(0, 1fr) auto;
       gap: var(--ar-space-2) var(--ar-space-4);
       align-items: center;
-      padding: 10px 0;
+      padding: var(--ar-space-2h) 0;
       border-top: 1px solid var(--ar-line-200);
     }
     .aa__account:first-of-type {
@@ -300,7 +300,7 @@ function when(utc: string | null | undefined): string {
     }
     .aa__who {
       display: grid;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       min-width: 0;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
@@ -318,7 +318,7 @@ function when(utc: string | null | undefined): string {
     }
     .aa__act {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .aa__link {
       color: var(--ar-primary);
@@ -335,11 +335,11 @@ function when(utc: string | null | undefined): string {
     }
     .aa__choices {
       display: grid;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .aa__choice {
       display: flex;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: flex-start;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }

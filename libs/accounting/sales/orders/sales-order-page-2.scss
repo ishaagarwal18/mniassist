@@ -6,7 +6,7 @@
 }
 
 .sod-items-title {
-  margin: 2px 0 0;
+  margin: var(--ar-space-0h) 0 0;
   font-size: var(--ar-fs-xl);
   font-weight: 700;
   color: var(--ar-ink-900);
@@ -30,7 +30,7 @@
 .sod-item-info {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
 }
 
 .sod-part-num {
@@ -158,7 +158,7 @@
 .sod-summary-divider {
   height: 1px;
   background: var(--ar-line-200);
-  margin: 2px 0;
+  margin: var(--ar-space-0h) 0;
 }
 
 // ---------------------------------------------------------------------------

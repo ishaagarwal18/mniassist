@@ -14,7 +14,7 @@
   justify-content: center;
   gap: var(--ar-space-1);
   height: 25px;
-  padding: 0 10px;
+  padding: 0 var(--ar-space-2h);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-300);
   border-radius: 5px;
@@ -37,7 +37,7 @@
 .fc-analytics-grid {
   display: grid;
   grid-template-columns: 3fr 2fr;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 
   @include bp.tablet {
     grid-template-columns: 1fr;
@@ -48,7 +48,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px 14px;
+  padding: var(--ar-space-1h) var(--ar-space-3h);
   background: var(--ar-bg-50);
   border-bottom: 1px solid var(--ar-line-200);
 
@@ -84,7 +84,7 @@
   display: flex;
   flex-direction: column;
   padding: 6px var(--ar-space-3);
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 .stage-prob-item {
@@ -155,7 +155,7 @@
 .stage-prob-metrics {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 .prob-tag {
@@ -251,7 +251,7 @@
       font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif) !important;
       text-transform: uppercase !important;
       letter-spacing: 0.04em !important;
-      padding: 0 14px !important;
+      padding: 0 var(--ar-space-3h) !important;
       border-color: var(--ar-line-200) !important;
       height: 38px !important;
       vertical-align: middle !important;
@@ -279,7 +279,7 @@
     }
 
     td.e-rowcell {
-      padding: 10px 14px !important;
+      padding: var(--ar-space-2h) var(--ar-space-3h) !important;
       border-color: var(--ar-line-200) !important;
       color: var(--ar-ink-900);
       font-size: var(--ar-fs-sm);
@@ -291,7 +291,7 @@
   .e-pager {
     border-top: 1px solid var(--ar-line-200) !important;
     background: var(--ar-bg-50) !important;
-    padding: 6px 14px !important;
+    padding: var(--ar-space-1h) var(--ar-space-3h) !important;
     min-height: 36px !important;
     font-size: var(--ar-fs-xs) !important;
     color: var(--ar-ink-400) !important;
@@ -313,7 +313,7 @@
       border: 1px solid var(--ar-line-200) !important;
       background: var(--ar-white) !important;
       color: var(--ar-ink-500) !important;
-      margin: 0 2px !important;
+      margin: 0 var(--ar-space-0h) !important;
 
       &:hover {
         background: var(--ar-bg-100) !important;
@@ -332,7 +332,7 @@
     .e-parentmsgbar {
       font-size: var(--ar-fs-xs) !important;
       color: var(--ar-ink-400) !important;
-      padding-top: 2px !important;
+      padding-top: var(--ar-space-0h) !important;
     }
   }
 }
@@ -388,7 +388,7 @@
   .team-quota-header {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--ar-space-2h);
     flex: 1;
     min-width: 0;
   }
@@ -418,7 +418,7 @@
   }
 
   .team-quota-sub {
-    margin: 2px 0 0;
+    margin: var(--ar-space-0h) 0 0;
     font-size: var(--ar-fs-xs);
     color: var(--ar-ink-400);
     line-height: 1.35;
@@ -475,7 +475,7 @@
     border: none !important;
     outline: none !important;
     box-shadow: none !important;
-    padding: 0 10px;
+    padding: 0 var(--ar-space-2h);
     font-size: var(--ar-fs-sm);
     font-weight: 600;
     text-align: right;

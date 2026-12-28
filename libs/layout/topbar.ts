@@ -204,7 +204,7 @@ import { pathOf } from './cockpit-origin.logic';
       display: flex;
       flex-wrap: wrap;
       align-items: baseline;
-      column-gap: 14px;
+      column-gap: var(--ar-space-3h);
     }
     /* Narrower screens: the action buttons join the bar's own rows, so a page can keep its main
        button on the title's line and put filters on the next one. */
@@ -395,7 +395,7 @@ import { pathOf } from './cockpit-origin.logic';
       z-index: var(--ar-z-modal);
       min-width: 210px;
       max-width: 300px;
-      padding: 6px;
+      padding: var(--ar-space-1h);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control, 8px);
@@ -446,7 +446,7 @@ import { pathOf } from './cockpit-origin.logic';
       display: flex;
       align-items: center;
       gap: var(--ar-space-2);
-      padding: 7px 10px;
+      padding: 7px var(--ar-space-2h);
       border-radius: var(--ar-radius-control, 6px);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
@@ -516,7 +516,7 @@ import { pathOf } from './cockpit-origin.logic';
       display: flex;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       flex-shrink: 0;
       max-width: 100%;
     }

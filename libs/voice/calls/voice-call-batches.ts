@@ -459,7 +459,7 @@ const toMinute = (clock: string) => {
       display: flex;
       align-items: center;
       gap: var(--ar-space-2);
-      padding: 10px 14px;
+      padding: var(--ar-space-2h) var(--ar-space-3h);
       background: var(--ar-red-100);
       border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-chip);
@@ -545,7 +545,7 @@ const toMinute = (clock: string) => {
       cursor: pointer;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       transition: all 0.15s ease;
     }
 
@@ -589,7 +589,7 @@ const toMinute = (clock: string) => {
       background: var(--ar-line-200);
       border-radius: 2px;
       overflow: hidden;
-      margin-top: 2px;
+      margin-top: var(--ar-space-0h);
     }
 
     .batch-item__fill {
@@ -630,7 +630,7 @@ const toMinute = (clock: string) => {
       display: flex;
       align-items: center;
       gap: var(--ar-space-2);
-      margin-bottom: 6px;
+      margin-bottom: var(--ar-space-1h);
     }
 
     .line-tag {
@@ -640,7 +640,7 @@ const toMinute = (clock: string) => {
       letter-spacing: 0.04em;
       color: var(--ar-ink-700);
       background: var(--ar-bg-100);
-      padding: 2px 6px;
+      padding: var(--ar-space-0h) var(--ar-space-1h);
       border-radius: var(--ar-radius-xs);
     }
 
@@ -674,7 +674,7 @@ const toMinute = (clock: string) => {
       font-size: 0.875rem;
       color: var(--ar-ink-700);
       background: var(--ar-bg-50);
-      padding: 10px 14px;
+      padding: var(--ar-space-2h) var(--ar-space-3h);
       border-radius: var(--ar-radius-chip);
       border-left: 3px solid var(--ar-blue-500);
     }
@@ -683,14 +683,14 @@ const toMinute = (clock: string) => {
     .detail-counts-strip {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
 
     .count-box {
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-chip);
-      padding: 10px;
+      padding: var(--ar-space-2h);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-1);
@@ -727,7 +727,7 @@ const toMinute = (clock: string) => {
     .add-contacts__chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       margin: 0;
       padding: 0;
       list-style: none;
@@ -779,7 +779,7 @@ const toMinute = (clock: string) => {
     }
 
     .upload-desc {
-      margin: 2px 0 0;
+      margin: var(--ar-space-0h) 0 0;
       font-size: 0.8rem;
       color: var(--ar-ink-500);
     }
@@ -813,7 +813,7 @@ const toMinute = (clock: string) => {
     }
 
     .import-notes {
-      padding: 10px 14px;
+      padding: var(--ar-space-2h) var(--ar-space-3h);
       background: var(--ar-info-100);
       border: 1px solid var(--ar-info-200);
       border-radius: var(--ar-radius-chip);
@@ -881,7 +881,7 @@ const toMinute = (clock: string) => {
     .dialog-body {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       padding: var(--ar-space-2) 0;
     }
 

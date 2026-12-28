@@ -82,7 +82,7 @@ type Mode = 'confirm' | 'unsubscribe';
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       padding: 40px var(--ar-space-8);
       border-radius: 24px;
       background: var(--ar-white);

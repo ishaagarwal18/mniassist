@@ -523,7 +523,7 @@
   gap: var(--ar-space-4);
   flex-wrap: wrap;
   border-bottom: 1px solid var(--ar-line-200);
-  padding-bottom: 18px;
+  padding-bottom: var(--ar-space-4h);
 }
 
 /* Segmented Tabs */

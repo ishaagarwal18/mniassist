@@ -439,23 +439,23 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
       color: var(--ar-ink-900);
     }
     .pm__sub {
-      margin: 14px 0 0;
+      margin: var(--ar-space-3h) 0 0;
       font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .pm__head {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .pm__mode {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .pm__mode-opt {
       display: flex;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: flex-start;
       padding: 10px var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
@@ -471,7 +471,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     .pm__mode-opt span {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
     }
     .pm__mode-opt small {
       font-size: var(--ar-fs-xs);
@@ -489,7 +489,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
       border-radius: var(--ar-radius-control);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       opacity: 0.75;
     }
     .pm__pair--active {
@@ -517,7 +517,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     .pm__hook {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .pm__hook-row {
       display: flex;
@@ -526,7 +526,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
       flex-wrap: wrap;
     }
     .pm__hook-row code {
-      padding: 3px 6px;
+      padding: 3px var(--ar-space-1h);
       border-radius: var(--ar-radius-xs);
       background: var(--ar-bg-100);
       font-size: var(--ar-fs-xs);
@@ -589,7 +589,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     .pm__link {
       background: none;
       border: 0;
-      padding: 0 6px;
+      padding: 0 var(--ar-space-1h);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-teal-600);
       cursor: pointer;

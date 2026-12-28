@@ -515,7 +515,7 @@ interface ReceiveRow {
       padding: 18px 22px var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .pu__hint {
       margin: 0;
@@ -554,7 +554,7 @@ interface ReceiveRow {
     .tab__n {
       margin-left: var(--ar-space-1);
       font-size: var(--ar-fs-xs);
-      padding: 0 6px;
+      padding: 0 var(--ar-space-1h);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-blue-100);
       color: var(--ar-amber-800, #92400e);
@@ -607,7 +607,7 @@ interface ReceiveRow {
       color: var(--ar-teal-700, #0f766e);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       cursor: pointer;
-      padding: 2px 6px;
+      padding: var(--ar-space-0h) var(--ar-space-1h);
     }
     .sr {
       position: absolute;
@@ -619,20 +619,20 @@ interface ReceiveRow {
     .pu__grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .pu__lines {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .pu__line,
     .pu__recv {
       display: grid;
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) auto;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: end;
-      padding-block: 6px;
+      padding-block: var(--ar-space-1h);
       border-top: 1px solid var(--ar-line-200, #e5e7eb);
     }
     .pu__recv {

@@ -6,7 +6,7 @@
   width: min(380px, calc(100vw - 32px));
   max-height: 420px;
   overflow-y: auto;
-  margin-top: 6px;
+  margin-top: var(--ar-space-1h);
   padding: var(--ar-space-3);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
@@ -30,7 +30,7 @@
 .mm__item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
   width: 100%;
   padding: var(--ar-space-2);
   border: 0;

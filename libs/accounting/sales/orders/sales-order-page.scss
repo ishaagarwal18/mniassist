@@ -202,7 +202,7 @@
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--ar-space-0h);
     padding-top: 3px;
   }
 
@@ -294,8 +294,8 @@
 .sod-next-banner {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 14px;
+  gap: var(--ar-space-2h);
+  padding: var(--ar-space-2h) var(--ar-space-3h);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
@@ -354,7 +354,7 @@
 .sod-customer-profile {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 
 .sod-customer-avatar {
@@ -374,7 +374,7 @@
 .sod-customer-details {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
 }
 
 .sod-customer-kicker {
@@ -501,7 +501,7 @@
   &__data {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--ar-space-0h);
   }
 
   &__label {
@@ -595,7 +595,7 @@
 
 .sod-po-badge {
   display: inline-block;
-  padding: 2px 7px;
+  padding: var(--ar-space-0h) 7px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-300);
   border-radius: 5px;
@@ -617,7 +617,7 @@
 .sod-notes-row {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 14px;
+  gap: var(--ar-space-3h);
   padding-top: var(--ar-space-1);
 }
 

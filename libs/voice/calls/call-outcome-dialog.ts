@@ -79,7 +79,7 @@ import { OUTCOME_CHOICES, OUTCOME_LABEL, callHeadline, outcomeToOffer } from './
       padding: 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     @include bp.small {
       .co__choices {
@@ -89,7 +89,7 @@ import { OUTCOME_CHOICES, OUTCOME_LABEL, callHeadline, outcomeToOffer } from './
     .co__choices legend {
       grid-column: 1 / -1;
       padding: 0;
-      margin-bottom: 2px;
+      margin-bottom: var(--ar-space-0h);
     }
     .co__choice {
       display: flex;

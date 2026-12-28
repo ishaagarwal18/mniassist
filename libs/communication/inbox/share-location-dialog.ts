@@ -103,7 +103,7 @@ function readLast(): { name: string; address: string; where: string } | null {
       color: var(--ar-ink-500);
     }
     .loc__warn {
-      margin: 6px 0 0;
+      margin: var(--ar-space-1h) 0 0;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-warn-700, #b54708);
     }

@@ -63,7 +63,7 @@ import { ArSelect } from './select';
     :host {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       flex-wrap: nowrap;
       white-space: nowrap;
     }
@@ -82,7 +82,7 @@ import { ArSelect } from './select';
       align-items: center;
       gap: var(--ar-space-1);
       background: var(--ar-surface-100, #f8fafc);
-      padding: 1px 6px;
+      padding: 1px var(--ar-space-1h);
       border-radius: var(--ar-radius-md, 6px);
       border: 1px solid var(--ar-line-200, #e2e8f0);
       height: 32px;
@@ -116,7 +116,7 @@ import { ArSelect } from './select';
       color: var(--ar-ink-700);
       cursor: pointer;
       white-space: nowrap;
-      margin-left: 2px;
+      margin-left: var(--ar-space-0h);
     }
   `,
 })

@@ -2,8 +2,7 @@
 
 /* Responsive pass (measured with a real conversation at 360 to 3840px; see the PR for the table).
 
-   Pane rules, by width:
-     <= 720px    one pane at a time (list, conversation, customer panel); the conversation has no page header above it
+   Pane rules, by width: <= 720px    one pane at a time (list, conversation, customer panel); the conversation has no page header above it
      721-1024    list 280px + conversation; the customer panel slides over the conversation
      1025-1365   list 300px + conversation; the customer panel slides over (it used to squeeze the conversation to 336px)
      1366-1535   list 300px + conversation + panel 280px side by side
@@ -141,7 +140,7 @@
     width: 100%;
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
+    gap: var(--ar-space-1h);
   }
   .thread__primary .thread__snooze {
     display: flex;
@@ -201,7 +200,7 @@
     display: none;
   }
   .thread__top {
-    padding-block: 6px;
+    padding-block: var(--ar-space-1h);
   }
   /* Opened, the header scrolls inside 45% of the screen so the composer is never pushed out. */
   .thread__head {

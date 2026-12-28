@@ -20,13 +20,13 @@
   padding: 14px var(--ar-space-4);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .lc__card-head {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .lc__h {
   margin: 0;
@@ -36,7 +36,7 @@
 .lc__form {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: var(--ar-space-2h);
   border-color: var(--ar-teal-500);
 }
 .lc__wide {
@@ -57,14 +57,14 @@
   gap: var(--ar-space-2);
 }
 .lc__problems {
-  margin: 6px 0 0;
-  padding-left: 18px;
+  margin: var(--ar-space-1h) 0 0;
+  padding-left: var(--ar-space-4h);
 }
 .lc__bar {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .lc__search {
   min-width: 280px;
@@ -75,7 +75,7 @@
 .lc__check {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
@@ -90,7 +90,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 2px;
+  gap: var(--ar-space-0h);
 }
 .lc__table {
   width: 100%;

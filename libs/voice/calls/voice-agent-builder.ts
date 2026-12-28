@@ -236,7 +236,7 @@ export interface VoiceAgentApply {
   styles: `
     .part {
       display: grid;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       margin-bottom: var(--ar-space-3);
     }
     .part h3 {

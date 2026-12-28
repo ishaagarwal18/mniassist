@@ -325,7 +325,7 @@ const POLL_MS = 4000;
       pointer-events: auto;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       padding: var(--ar-space-2) 10px var(--ar-space-2) 14px;
       border-radius: var(--ar-radius-card);
       background: var(--ar-white);
@@ -381,7 +381,7 @@ const POLL_MS = 4000;
       flex: none;
       height: 30px;
       min-height: 0;
-      padding: 0 10px;
+      padding: 0 var(--ar-space-2h);
       font-size: var(--ar-fs-xs);
     }
     .wc--setup ar-icon {

@@ -208,7 +208,7 @@ export const REPORT_GROUPS: readonly ReportGroup[] = [
       gap: 22px;
     }
     .rh__h {
-      margin: 0 0 10px;
+      margin: 0 0 var(--ar-space-2h);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       letter-spacing: 0.03em;
       text-transform: uppercase;

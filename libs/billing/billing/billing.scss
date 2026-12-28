@@ -20,7 +20,7 @@
 @include bp.small {
   .bl {
     padding: var(--ar-space-4) var(--ar-space-4) var(--ar-space-8);
-    gap: 18px;
+    gap: var(--ar-space-4h);
   }
 }
 
@@ -39,7 +39,7 @@
 .bl-header__left {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   max-width: 720px;
 }
 
@@ -82,7 +82,7 @@
 .bl-header__actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 
 .bl__req-actions {
@@ -181,7 +181,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: #3b82f6;
+    background: var(--ar-blue-500);
   }
 
   &:hover {
@@ -198,7 +198,7 @@
   }
 
   &--good::before {
-    background: #10b981;
+    background: var(--ar-green-500);
   }
 
   &--bad::before {
@@ -232,12 +232,12 @@
 
 .bl-kpi-card--indigo .bl-kpi-card__icon-box {
   background: var(--ar-blue-100);
-  color: #4338ca;
+  color: var(--ar-blue-700);
 }
 
 .bl-kpi-card--blue .bl-kpi-card__icon-box {
   background: var(--ar-blue-100);
-  color: #0369a1;
+  color: var(--ar-info-600);
 }
 
 .bl-kpi-card--good .bl-kpi-card__icon-box {
@@ -247,7 +247,7 @@
 
 .bl-kpi-card--bad .bl-kpi-card__icon-box {
   background: var(--ar-red-100);
-  color: #b91c1c;
+  color: var(--ar-red-600);
 }
 
 .bl-kpi-card__body {
@@ -271,11 +271,11 @@
 }
 
 .text-danger {
-  color: #dc2626 !important;
+  color: var(--ar-red-600) !important;
 }
 
 .text-good {
-  color: #059669 !important;
+  color: var(--ar-green-600) !important;
 }
 
 @include bp.tablet {
@@ -366,7 +366,7 @@
 .bl-status-pill {
   display: inline-flex;
   align-items: center;
-  padding: 3px 10px;
+  padding: 3px var(--ar-space-2h);
   border-radius: var(--ar-radius-pill);
   font-size: var(--ar-fs-xs);
   font-weight: 600;
@@ -376,7 +376,7 @@
 
   &--warn {
     background: var(--ar-red-100);
-    color: #dc2626;
+    color: var(--ar-red-600);
     border-color: var(--ar-red-200);
   }
 }
@@ -398,17 +398,17 @@
 .bl-balance-card__meter-wrap {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 .bl-balance-card__grace {
   margin: 0;
-  padding: 10px 14px;
+  padding: var(--ar-space-2h) var(--ar-space-3h);
   border-radius: var(--ar-radius-inset);
-  background: #fef3c7;
+  background: var(--ar-amber-100);
   border: 1px solid var(--ar-amber-200);
   font-size: var(--ar-fs-xs);
-  color: #92400e;
+  color: var(--ar-amber-600);
   line-height: 1.45;
 }
 
@@ -423,7 +423,7 @@
 }
 
 .bl-balance-card__cta {
-  margin-top: 6px;
+  margin-top: var(--ar-space-1h);
   width: 100%;
 }
 
@@ -433,7 +433,7 @@
 .pcmp-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
+  gap: var(--ar-space-4h);
 }
 
 @include bp.tablet {
@@ -467,7 +467,7 @@
   }
 
   &--current {
-    border-color: #3b82f6;
+    border-color: var(--ar-blue-500);
     box-shadow:
       0 0 0 1px #3b82f6,
       0 8px 24px rgba(59, 130, 246, 0.08);

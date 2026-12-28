@@ -95,7 +95,7 @@ import { customerLinkGroups } from './customer-360-links.logic';
     .cl__head-info {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
     }
     .cl__title {
       margin: 0;
@@ -111,7 +111,7 @@ import { customerLinkGroups } from './customer-360-links.logic';
     .cl__btn {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       background: var(--ar-white);
       cursor: pointer;
       border: 1px solid var(--ar-line-200);
@@ -196,7 +196,7 @@ import { customerLinkGroups } from './customer-360-links.logic';
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       padding: 6px var(--ar-space-2);
       border-radius: var(--ar-radius-control);
       text-decoration: none;
@@ -236,13 +236,13 @@ import { customerLinkGroups } from './customer-360-links.logic';
     .cl__link-meta {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       flex-shrink: 0;
     }
     .cl__count {
       min-width: 20px;
       height: 18px;
-      padding: 0 6px;
+      padding: 0 var(--ar-space-1h);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-300);

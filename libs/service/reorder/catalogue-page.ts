@@ -298,7 +298,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
     .cp__head {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .cp__eyebrow {
       margin: 0;
@@ -323,7 +323,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
       padding: var(--ar-space-4);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       min-width: 0;
     }
     .cp__card h2 {
@@ -366,8 +366,8 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
     .cp__item {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: 10px;
-      padding-block: 10px;
+      gap: var(--ar-space-2h);
+      padding-block: var(--ar-space-2h);
       border-top: 1px solid var(--cp-line);
     }
     .cp__main {
@@ -379,7 +379,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .cp__price {
       font-variant-numeric: tabular-nums;
@@ -403,12 +403,12 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
     }
     .cp__lines {
       margin: 0;
-      padding-left: 18px;
+      padding-left: var(--ar-space-4h);
     }
     .cp__form {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .cp__form label {
       font-weight: 600;
@@ -418,12 +418,12 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
     .cp__pair {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .cp__pair > div {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .cp__consent {
       display: flex;

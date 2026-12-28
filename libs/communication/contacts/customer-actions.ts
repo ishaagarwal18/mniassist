@@ -33,14 +33,14 @@ import { ArIcon } from '@autoreach/ui/icon';
     .customer-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       flex-wrap: wrap;
       margin: 0.25rem 0;
     }
     .ca-btn {
       display: inline-flex !important;
       align-items: center !important;
-      gap: 6px !important;
+      gap: var(--ar-space-1h) !important;
       height: 38px !important;
       padding: 0 var(--ar-space-4) !important;
       font: 500 0.8125rem var(--ar-font-sans) !important;
@@ -49,7 +49,7 @@ import { ArIcon } from '@autoreach/ui/icon';
       white-space: nowrap !important;
     }
     .ca-btn--primary {
-      background: #2563eb !important;
+      background: var(--ar-blue-500) !important;
       border-color: var(--ar-blue-600) !important;
       color: #ffffff !important;
       box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25) !important;
@@ -86,7 +86,7 @@ import { ArIcon } from '@autoreach/ui/icon';
     .ca-notice {
       margin: 0;
       font: 500 0.8125rem var(--ar-font-sans);
-      color: #0d9488;
+      color: var(--ar-ai-700);
     }
   `,
   template: `

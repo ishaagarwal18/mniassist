@@ -558,7 +558,7 @@ type Tab = (typeof TABS)[number];
     .br__tiles {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
       transition: opacity 0.15s;
     }
     .br__tiles--loading {
@@ -570,7 +570,7 @@ type Tab = (typeof TABS)[number];
       gap: var(--ar-space-4);
     }
     .br__note {
-      margin: 6px 0 0;
+      margin: var(--ar-space-1h) 0 0;
       font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
@@ -590,7 +590,7 @@ type Tab = (typeof TABS)[number];
     .age {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .abc__row {
       display: grid;
@@ -632,7 +632,7 @@ type Tab = (typeof TABS)[number];
     .age__row {
       display: grid;
       grid-template-columns: 110px 1fr 100px 60px;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);

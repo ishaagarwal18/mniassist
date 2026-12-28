@@ -6,7 +6,7 @@
   z-index: 20;
   left: 0;
   right: 0;
-  margin: 2px 0 0;
+  margin: var(--ar-space-0h) 0 0;
   padding: var(--ar-space-1) 0;
   list-style: none;
   background: var(--ar-white);
@@ -19,7 +19,7 @@
   justify-content: space-between;
   gap: var(--ar-space-2);
   width: 100%;
-  padding: 6px 10px;
+  padding: var(--ar-space-1h) var(--ar-space-2h);
   border: 0;
   background: none;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);

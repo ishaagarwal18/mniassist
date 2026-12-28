@@ -741,7 +741,7 @@ export function progressPercent(
       padding: 18px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     /* The page scrolls as a whole: sections keep their natural height instead of
        being squeezed to fit the viewport (which hid the list and spilled the detail). */
@@ -755,8 +755,8 @@ export function progressPercent(
     .wo__alert {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 10px 14px;
+      gap: var(--ar-space-2h);
+      padding: var(--ar-space-2h) var(--ar-space-3h);
       background: var(--ar-red-100);
       border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-control);
@@ -785,7 +785,7 @@ export function progressPercent(
     .wo__toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px 14px;
+      gap: var(--ar-space-2h) var(--ar-space-3h);
       align-items: center;
       margin-bottom: var(--ar-space-3);
     }
@@ -796,7 +796,7 @@ export function progressPercent(
     .wo__filters {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .wo__filter {
       padding: 5px var(--ar-space-3);
@@ -893,7 +893,7 @@ export function progressPercent(
       color: var(--ar-ink-900);
     }
     .wo__empty p {
-      margin: 0 0 6px;
+      margin: 0 0 var(--ar-space-1h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -920,7 +920,7 @@ export function progressPercent(
     .wo__title {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .wo__title h2 {
       margin: 0;
@@ -952,7 +952,7 @@ export function progressPercent(
       margin: var(--ar-space-4) 0 0;
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .wo__facts > div {
       padding: 10px var(--ar-space-3);
@@ -988,7 +988,7 @@ export function progressPercent(
 
     .wo__steps {
       list-style: none;
-      margin: 14px 0 0;
+      margin: var(--ar-space-3h) 0 0;
       padding: 0;
     }
     .wo__step {
@@ -997,7 +997,7 @@ export function progressPercent(
       grid-template-columns: 28px minmax(0, 1fr) auto;
       gap: var(--ar-space-3);
       align-items: start;
-      padding-bottom: 18px;
+      padding-bottom: var(--ar-space-4h);
     }
     .wo__dot {
       position: relative;
@@ -1075,7 +1075,7 @@ export function progressPercent(
       color: var(--ar-ink-700);
     }
     .wo__remarks strong {
-      margin-right: 6px;
+      margin-right: var(--ar-space-1h);
       color: var(--ar-ink-900);
     }
 

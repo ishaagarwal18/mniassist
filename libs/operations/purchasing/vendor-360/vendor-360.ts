@@ -668,7 +668,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     .v3-top {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .v3-card {
       background: var(--ar-white);
@@ -730,7 +730,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     .v3-profile__name {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       flex-wrap: wrap;
     }
     .v3-profile__name h2 {
@@ -742,11 +742,11 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       margin: 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .v3-ids > div {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-items: baseline;
       padding: 3px var(--ar-space-2);
       border-radius: var(--ar-radius-chip);
@@ -787,7 +787,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       flex: 0 1 280px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       padding: 0.8rem 1rem;
       border-radius: var(--ar-radius-inset);
       background: var(--ar-bg-50);
@@ -813,7 +813,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     }
     .v3-terms__edit {
       align-self: flex-start;
-      margin-top: 2px;
+      margin-top: var(--ar-space-0h);
     }
 
     /* Create row */
@@ -853,7 +853,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     .v3-black div {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
     }
 
     /* Warning */
@@ -871,7 +871,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       flex: 1;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .v3-warn__text strong {
@@ -923,7 +923,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     }
     .v3-tabs {
       display: flex;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       padding: 0 0.75rem;
       border-bottom: 1px solid var(--ar-line-200);
       overflow-x: auto;
@@ -954,7 +954,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     }
     .v3-tab__count {
       min-width: 20px;
-      padding: 1px 6px;
+      padding: 1px var(--ar-space-1h);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-bg-100);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
@@ -1004,7 +1004,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     .v3-cell {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
     }
     .v3-cell .v3-muted {
       font-size: var(--ar-fs-xs);
@@ -1025,7 +1025,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       color: var(--ar-ink-500);
     }
     .v3-empty__cta {
-      margin-left: 6px;
+      margin-left: var(--ar-space-1h);
       padding: 0;
       border: 0;
       background: none;
@@ -1074,7 +1074,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       padding: 1.25rem;
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .v3-skeleton__bar {
       height: 12px;

@@ -35,7 +35,7 @@
   }
 }
 .qf__side {
-  padding: 14px;
+  padding: var(--ar-space-3h);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
   background: var(--ar-white);
@@ -56,7 +56,7 @@
 .qf__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 14px;
+  gap: var(--ar-space-3h);
   align-items: end;
 }
 .qf__req {
@@ -66,13 +66,13 @@
 .qf__modes {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 14px;
+  gap: var(--ar-space-2h);
+  margin-bottom: var(--ar-space-3h);
 }
 .qf__mode {
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   flex: 1;
   min-width: 240px;
   padding: 10px var(--ar-space-3);
@@ -89,7 +89,7 @@
 .qf__mode span {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
 }
 .qf__mode small {
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
@@ -100,8 +100,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
+  gap: var(--ar-space-2h);
+  margin-bottom: var(--ar-space-1h);
 }
 .qf__ref {
   font-size: var(--ar-fs-md);
@@ -159,7 +159,7 @@
 .qe__bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 14px;
+  gap: var(--ar-space-3h);
   align-items: flex-end;
 }
 .qe__list {
@@ -205,7 +205,7 @@
 .qe__opt {
   display: grid;
   grid-template-columns: auto 1fr auto;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   align-items: baseline;
   width: 100%;
   padding: 7px var(--ar-space-2);
@@ -233,7 +233,7 @@
   color: var(--ar-ink-600);
 }
 .qe__opt-price em {
-  margin-left: 6px;
+  margin-left: var(--ar-space-1h);
   font-style: normal;
   font-size: var(--ar-fs-xs);
   color: var(--ar-teal-600);
@@ -249,7 +249,7 @@
 }
 .qe__tbl th {
   text-align: left;
-  padding: 6px 6px;
+  padding: var(--ar-space-1h) var(--ar-space-1h);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -257,7 +257,7 @@
   letter-spacing: 0.03em;
 }
 .qe__tbl td {
-  padding: 6px;
+  padding: var(--ar-space-1h);
   border-bottom: 1px solid var(--ar-line-200);
   vertical-align: top;
   color: var(--ar-ink-800);
@@ -306,13 +306,13 @@
 }
 .qe__warn {
   display: block;
-  margin-top: 2px;
+  margin-top: var(--ar-space-0h);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-red-600);
 }
 .qe__hint {
   display: block;
-  margin-top: 2px;
+  margin-top: var(--ar-space-0h);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500, var(--ar-ink-400));
 }
@@ -352,7 +352,7 @@
   font-variant-numeric: tabular-nums;
 }
 .qe__sum-total {
-  padding-top: 6px;
+  padding-top: var(--ar-space-1h);
   border-top: 1px solid var(--ar-line-200);
   font-weight: 600;
 }
@@ -371,7 +371,7 @@
   gap: var(--ar-space-4);
 }
 .qe__reprice h3 {
-  margin: 0 0 2px;
+  margin: 0 0 var(--ar-space-0h);
   font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
@@ -384,7 +384,7 @@
   overflow: hidden;
 }
 .qf__seg-btn {
-  padding: 6px 14px;
+  padding: var(--ar-space-1h) var(--ar-space-3h);
   border: 0;
   background: var(--ar-white);
   cursor: pointer;
@@ -402,7 +402,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   min-height: 38px;
   padding: 0 var(--ar-space-3);
   border: 1px solid var(--ar-line-200);
@@ -416,7 +416,7 @@
 .qf__acct-opt {
   display: flex;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   width: 100%;
   padding: 7px var(--ar-space-2);
   text-align: left;
@@ -442,7 +442,7 @@
 }
 .qf__people {
   list-style: none;
-  margin: 2px 0 0;
+  margin: var(--ar-space-0h) 0 0;
   padding: 0;
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
@@ -454,14 +454,14 @@
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: var(--ar-space-2) 10px;
   cursor: pointer;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
 .qf__person-name small {
-  margin-left: 6px;
+  margin-left: var(--ar-space-1h);
   font-size: var(--ar-fs-xs);
   color: var(--ar-teal-600);
 }
@@ -508,14 +508,14 @@
 }
 
 .qe__words {
-  margin: 10px 0 0;
+  margin: var(--ar-space-2h) 0 0;
 }
 
 .qe__billing {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px var(--ar-space-4);
-  margin-top: 14px;
+  margin-top: var(--ar-space-3h);
 }
 
 @media (max-width: 700px) {

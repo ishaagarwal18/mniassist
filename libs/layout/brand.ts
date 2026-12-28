@@ -59,7 +59,7 @@ export const PUBLIC_HOME_PATH = environment.production ? '/' : '/welcome';
     .br {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       min-width: 0;
       color: var(--ar-ink-900);
       text-decoration: none;
@@ -115,7 +115,7 @@ export const PUBLIC_HOME_PATH = environment.production ? '/' : '/welcome';
       color: var(--ar-ink-400);
     }
     :host(.br--dark) .br__tag {
-      color: #94a3b8;
+      color: var(--ar-ink-400);
     }
   `,
 })

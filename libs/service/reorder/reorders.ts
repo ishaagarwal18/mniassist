@@ -228,7 +228,7 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
       gap: var(--ar-space-3);
     }
     .ro__h {
-      margin: 6px 0 0;
+      margin: var(--ar-space-1h) 0 0;
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
@@ -297,7 +297,7 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
       display: flex;
       flex-wrap: wrap;
       gap: var(--ar-space-1);
-      margin-top: 2px;
+      margin-top: var(--ar-space-0h);
     }
     .ro__act {
       border: 0;

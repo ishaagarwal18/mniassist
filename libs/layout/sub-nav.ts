@@ -150,7 +150,7 @@ import { PageContextService } from './page-context.service';
     .sn__track {
       display: flex;
       flex-wrap: wrap;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       padding: 3px;
       max-width: 100%;
       border-radius: var(--ar-radius-card);
@@ -177,7 +177,7 @@ import { PageContextService } from './page-context.service';
       /* A tap target is at least 24px tall (WCAG 2.2). */
       min-height: 24px;
       min-width: 24px;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       color: inherit;
       text-decoration: none;
     }
@@ -230,8 +230,8 @@ import { PageContextService } from './page-context.service';
       justify-content: center;
       min-width: 24px; /* WCAG 2.2 minimum target size */
       min-height: 24px;
-      margin-left: 2px;
-      padding: 2px;
+      margin-left: var(--ar-space-0h);
+      padding: var(--ar-space-0h);
       border: 0;
       border-radius: var(--ar-radius-xs);
       background: transparent;
@@ -293,9 +293,9 @@ import { PageContextService } from './page-context.service';
         min-width: 0;
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: var(--ar-space-2h);
         height: 36px;
-        padding: 0 10px 0 6px;
+        padding: 0 var(--ar-space-2h) 0 var(--ar-space-1h);
         border: 1px solid var(--ar-line-200);
         border-radius: var(--ar-radius-modal);
         background: var(--ar-white);
@@ -332,7 +332,7 @@ import { PageContextService } from './page-context.service';
       .sn__pick-count {
         flex: none;
         min-width: 20px;
-        padding: 1px 6px;
+        padding: 1px var(--ar-space-1h);
         border-radius: 99px;
         background: var(--ar-bg-100);
         font: 600 var(--ar-fs-xs) var(--ar-font-sans);
@@ -360,8 +360,8 @@ import { PageContextService } from './page-context.service';
         display: flex;
         flex-direction: column;
         flex-wrap: nowrap;
-        gap: 2px;
-        padding: 6px;
+        gap: var(--ar-space-0h);
+        padding: var(--ar-space-1h);
         max-height: min(70vh, 480px);
         overflow-y: auto;
         border-radius: 14px;
@@ -396,7 +396,7 @@ import { PageContextService } from './page-context.service';
         padding: var(--ar-space-2) var(--ar-space-3);
       }
       .sn__item {
-        padding: 5px 10px 5px 6px;
+        padding: 5px var(--ar-space-2h) 5px var(--ar-space-1h);
         font-size: var(--ar-fs-sm);
       }
     }

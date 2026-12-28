@@ -21,12 +21,12 @@
 .ab--wide .ab__trigger-fields {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .ab__trigger-fields {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 
 .ab__seg {
@@ -52,10 +52,10 @@
 .ab__canvas {
   flex: 1;
   min-height: 520px;
-  margin-top: 14px;
+  margin-top: var(--ar-space-3h);
   display: grid;
   grid-template-columns: minmax(0, 1fr) 320px;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 .ab__board {
   min-height: 520px;
@@ -84,7 +84,7 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
 }
 .ab__panel-list .ab__link {
@@ -146,13 +146,13 @@
 
 .ab__buttons {
   display: grid;
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--ar-space-1h);
+  margin-top: var(--ar-space-2h);
   justify-items: start;
 }
 .ab__button-row {
   display: flex;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   align-items: center;
   width: 100%;
   max-width: 320px;
@@ -211,7 +211,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .node__head {
   display: flex;
@@ -235,7 +235,7 @@
   background: none;
   border: 0;
   cursor: pointer;
-  padding: 2px 6px;
+  padding: var(--ar-space-0h) var(--ar-space-1h);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500);
   line-height: 1;
@@ -263,8 +263,8 @@
 .add {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 6px 0;
+  gap: var(--ar-space-1h);
+  padding: var(--ar-space-1h) 0;
   justify-content: center;
 }
 
@@ -289,7 +289,7 @@
    reads as belonging to that step and not as the next step in the main chain. */
 .branch {
   margin-top: var(--ar-space-1);
-  padding: 10px 0 2px 14px;
+  padding: var(--ar-space-2h) 0 var(--ar-space-0h) var(--ar-space-3h);
   border-left: 2px dashed var(--ar-line-300);
   display: flex;
   flex-direction: column;
@@ -311,7 +311,7 @@
 .add__menu {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   justify-content: center;
 }
 .add {
@@ -354,7 +354,7 @@
   display: flex;
   align-items: center;
   gap: var(--ar-space-2);
-  margin: 10px 0 2px;
+  margin: var(--ar-space-2h) 0 var(--ar-space-0h);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
   cursor: pointer;

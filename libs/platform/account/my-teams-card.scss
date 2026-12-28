@@ -33,7 +33,7 @@
 
 .mt__tags {
   display: flex;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 .mt__link {

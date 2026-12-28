@@ -207,6 +207,12 @@
   --ar-space-5: 20px;
   --ar-space-6: 24px;
   --ar-space-8: 32px;
+  /* Half steps, for the 2, 6, 10, 14 and 18 px gaps that are not on the 4 px scale. */
+  --ar-space-0h: 2px;
+  --ar-space-1h: 6px;
+  --ar-space-2h: 10px;
+  --ar-space-3h: 14px;
+  --ar-space-4h: 18px;
 
   /* Density */
   --ar-control-h: 32px;

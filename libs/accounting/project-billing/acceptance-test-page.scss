@@ -11,7 +11,7 @@
   padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
   width: 100%;
   max-width: 1240px;
   box-sizing: border-box;
@@ -30,7 +30,7 @@
 .at__hero {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
   padding: var(--ar-space-4) var(--ar-space-5);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-modal);
@@ -61,7 +61,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-600);
 }
@@ -108,7 +108,7 @@
   color: var(--ar-ink-400);
 }
 .at__stats dd {
-  margin: 2px 0 0;
+  margin: var(--ar-space-0h) 0 0;
   font: 700 var(--ar-fs-xl) var(--ar-font-sans);
   color: var(--ar-ink-900);
   font-variant-numeric: tabular-nums;
@@ -170,7 +170,7 @@
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   margin-bottom: var(--ar-space-3);
 }
 .at__card-head h2 {
@@ -261,7 +261,7 @@
   color: var(--ar-ink-700);
 }
 .at__punch-tag {
-  padding: 2px 7px;
+  padding: var(--ar-space-0h) 7px;
   border-radius: var(--ar-radius-xs);
   background: var(--ar-red-500);
   color: #fff;
@@ -281,7 +281,7 @@
 .at__due {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   cursor: pointer;
 }
 .at__due .ar-field__input {
@@ -304,18 +304,18 @@
 .at__result {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 .at__seg {
   display: inline-flex;
-  padding: 2px;
+  padding: var(--ar-space-0h);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
 }
 .at__seg button {
   min-width: 46px;
-  padding: 5px 10px;
+  padding: 5px var(--ar-space-2h);
   border: 0;
   border-radius: var(--ar-radius-chip);
   background: transparent;
@@ -418,7 +418,7 @@
 }
 .at__ready {
   list-style: none;
-  margin: 0 0 14px;
+  margin: 0 0 var(--ar-space-3h);
   padding: 10px var(--ar-space-3);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
@@ -434,7 +434,7 @@
 .at__fields {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .at__fields .ar-field__input {
   width: 100%;
@@ -453,7 +453,7 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: var(--ar-space-2);
-  margin-top: 14px;
+  margin-top: var(--ar-space-3h);
 }
 .at__link-box {
   display: flex;

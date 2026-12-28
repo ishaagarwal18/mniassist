@@ -313,7 +313,7 @@ const BLANK_LINE: VoucherLineVM = {
       color: var(--ar-ink-700);
 
       .required {
-        color: #ef4444;
+        color: var(--ar-red-600);
       }
     }
     .ar-field__opt {
@@ -381,10 +381,10 @@ const BLANK_LINE: VoucherLineVM = {
         font-weight: 700;
       }
       .text-debit {
-        color: #0284c7;
+        color: var(--ar-info-600);
       }
       .text-credit {
-        color: #16a34a;
+        color: var(--ar-green-600);
       }
 
       .totals-row td {
@@ -396,14 +396,14 @@ const BLANK_LINE: VoucherLineVM = {
     .btn-remove {
       background: none;
       border: none;
-      color: #94a3b8;
+      color: var(--ar-ink-400);
       font-size: 0.85rem;
       cursor: pointer;
       padding: 0.35rem 0.5rem;
       border-radius: var(--ar-radius-xs);
       &:hover {
-        color: #ef4444;
-        background: #fee2e2;
+        color: var(--ar-red-600);
+        background: var(--ar-red-100);
       }
     }
     .btn-add-line {
@@ -419,19 +419,19 @@ const BLANK_LINE: VoucherLineVM = {
       &--valid {
         background: var(--ar-green-100);
         border: 1px solid var(--ar-green-200);
-        color: #166534;
+        color: var(--ar-green-600);
       }
 
       &--invalid {
         background: var(--ar-red-100);
         border: 1px solid var(--ar-red-200);
-        color: #991b1b;
+        color: var(--ar-red-600);
       }
     }
     .error-msg {
       background: var(--ar-red-100);
       border: 1px solid var(--ar-red-200);
-      color: #b91c1c;
+      color: var(--ar-red-600);
       padding: 0.75rem 1rem;
       border-radius: var(--ar-radius-chip);
       font-size: 0.85rem;

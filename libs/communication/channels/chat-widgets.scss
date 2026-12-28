@@ -91,7 +91,7 @@
 .ep__actions {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   flex: none;
 }
 
@@ -106,7 +106,7 @@
 .asset {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   padding-bottom: var(--ar-space-3);
   border-bottom: 1px solid var(--ar-line-200);
 }

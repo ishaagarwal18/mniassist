@@ -223,18 +223,18 @@ import { ServiceTicketGateway } from './ticket-gateway';
     .ts__grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .ts__toggle {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-800);
       cursor: pointer;
     }
     .ts__toggle input {
-      margin-top: 2px;
+      margin-top: var(--ar-space-0h);
       width: 16px;
       height: 16px;
       flex: none;

@@ -856,7 +856,7 @@ interface Loaded {
       width: 5rem;
     }
     .ds-after {
-      padding-bottom: 6px;
+      padding-bottom: var(--ar-space-1h);
     }
     .ds-note {
       margin: 0 0 var(--ar-space-2);

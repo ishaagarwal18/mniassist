@@ -97,7 +97,7 @@ import { ThemeService } from '@autoreach/core/services/theme.service';
     }
     .preferences__group {
       display: grid;
-      gap: 2px;
+      gap: var(--ar-space-0h);
     }
     .preferences__heading {
       padding: 0 var(--ar-space-2) var(--ar-space-1);
@@ -109,7 +109,7 @@ import { ThemeService } from '@autoreach/core/services/theme.service';
     .preferences__item {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       width: 100%;
       min-height: 32px;
       padding: 6px var(--ar-space-2);

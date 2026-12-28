@@ -81,7 +81,7 @@
   background: var(--ar-ai-100);
   padding: var(--ar-space-1) var(--ar-space-2);
   border-radius: var(--ar-radius-pill);
-  margin-bottom: 6px;
+  margin-bottom: var(--ar-space-1h);
 }
 
 .ff-sim-card__title {
@@ -107,13 +107,13 @@
 .ff-sim-card__body {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 
 .ff-sim-inputs {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 
 .ff-sim-result {
@@ -177,7 +177,7 @@
   font-size: var(--ar-fs-xs);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
-  padding: 2px 7px;
+  padding: var(--ar-space-0h) 7px;
   border-radius: var(--ar-radius-xs);
   color: var(--ar-ink-700);
 }
@@ -192,7 +192,7 @@
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
   border-top: 1px dashed rgba(0, 0, 0, 0.08);
-  padding-top: 6px;
+  padding-top: var(--ar-space-1h);
 }
 
 /* Toolbar */
@@ -218,7 +218,7 @@
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
   padding: 3px;
-  gap: 2px;
+  gap: var(--ar-space-0h);
 }
 
 .ff-pill-btn {
@@ -231,7 +231,7 @@
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   transition: all 0.15s ease;
 
   &:hover {
@@ -296,7 +296,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: 48px var(--ar-space-4);
   color: var(--ar-ink-400);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
@@ -340,7 +340,7 @@
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-blue-700);
   background: var(--ar-blue-100);
-  padding: 1px 6px;
+  padding: 1px var(--ar-space-1h);
   border-radius: var(--ar-radius-xs);
 }
 
@@ -355,7 +355,7 @@
   background: var(--ar-bg-100);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-xs);
-  padding: 2px 6px;
+  padding: var(--ar-space-0h) var(--ar-space-1h);
   font-size: var(--ar-fs-xs);
   display: inline-flex;
   align-items: center;
@@ -424,8 +424,8 @@
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-xs);
-  padding: 2px 6px;
-  margin-top: 2px;
+  padding: var(--ar-space-0h) var(--ar-space-1h);
+  margin-top: var(--ar-space-0h);
   max-width: 32ch;
   white-space: nowrap;
   overflow: hidden;
@@ -435,7 +435,7 @@
 .ff-cell-status {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 .ff-status-row {
@@ -464,7 +464,7 @@
 .ff-toggle-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   padding: var(--ar-space-1) 10px;
   background: var(--ar-bg-100);
   border: 1px solid var(--ar-line-300);
@@ -559,7 +559,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-4);
-  padding: 6px 0;
+  padding: var(--ar-space-1h) 0;
 }
 
 .ff-field-hint {
@@ -571,7 +571,7 @@
 .ff-scope-selector {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 
 .ff-scope-card {
@@ -582,7 +582,7 @@
   text-align: left;
   display: flex;
   align-items: flex-start;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   cursor: pointer;
   transition: all 0.15s ease;
 
@@ -606,7 +606,7 @@
 .ff-scope-card__text {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
 
   strong {
     font: 600 var(--ar-fs-sm) var(--ar-font-sans);
@@ -626,12 +626,12 @@
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
-  padding: 14px;
+  padding: var(--ar-space-3h);
 }
 
 .ff-id-row {
   display: flex;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 
 .ff-callout-tip {
@@ -640,7 +640,7 @@
   background: var(--ar-amber-100);
   border: 1px solid var(--ar-amber-200);
   border-radius: var(--ar-radius-xs);
-  padding: 6px 10px;
+  padding: var(--ar-space-1h) var(--ar-space-2h);
 }
 
 .ff-strategy-pills {
@@ -653,7 +653,7 @@
   border: 1px solid var(--ar-line-200);
   background: var(--ar-white);
   border-radius: var(--ar-radius-pill);
-  padding: 6px 14px;
+  padding: var(--ar-space-1h) var(--ar-space-3h);
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-2);
@@ -696,11 +696,11 @@
 .ff-canary-box {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
-  padding: 14px;
+  padding: var(--ar-space-3h);
 }
 
 .ff-canary-head {
@@ -723,7 +723,7 @@
 .ff-preset-chips {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   flex-wrap: wrap;
 }
 
@@ -767,13 +767,13 @@
   background: var(--ar-bg-50);
   border: 1px dashed var(--ar-line-300);
   border-radius: var(--ar-radius-control);
-  padding: 10px 14px;
+  padding: var(--ar-space-2h) var(--ar-space-3h);
 }
 
 .ff-rule-preview__title {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
   text-transform: uppercase;

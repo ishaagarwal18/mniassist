@@ -26,7 +26,7 @@
 }
 .ts__head {
   display: flex;
-  gap: 14px;
+  gap: var(--ar-space-3h);
   align-items: center;
 }
 .ts__head h1 {
@@ -38,7 +38,7 @@
   max-width: 140px;
 }
 .ts h2 {
-  margin: 0 0 6px;
+  margin: 0 0 var(--ar-space-1h);
   font-size: var(--ar-fs-lg);
 }
 .ts__soft {
@@ -73,7 +73,7 @@
   font-size: var(--ar-fs-sm);
 }
 .ts__field input {
-  padding: 10px;
+  padding: var(--ar-space-2h);
   font-size: var(--ar-fs-lg);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-chip);
@@ -100,7 +100,7 @@
   cursor: default;
 }
 .ts__done {
-  padding: 14px;
+  padding: var(--ar-space-3h);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-100);
 }

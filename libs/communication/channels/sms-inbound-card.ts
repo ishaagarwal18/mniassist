@@ -64,12 +64,12 @@ import { ArButton } from '@autoreach/ui';
       border-radius: var(--ar-radius-card);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .sms__head {
       display: flex;
       align-items: baseline;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .sms__title {
       margin: 0;
@@ -89,7 +89,7 @@ import { ArButton } from '@autoreach/ui';
     .sms__row {
       display: flex;
       align-items: flex-end;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       flex-wrap: wrap;
     }
     .sms__field {

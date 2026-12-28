@@ -44,7 +44,7 @@ export function responseFields(
       display: grid;
       grid-template-columns: max-content 1fr;
       gap: 2px var(--ar-space-3);
-      margin: 6px 0 0;
+      margin: var(--ar-space-1h) 0 0;
       font-size: var(--ar-fs-sm);
     }
     dt {

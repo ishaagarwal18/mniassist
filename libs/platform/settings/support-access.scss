@@ -31,10 +31,10 @@
 .grant__badges {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 .grant__reason {
-  margin: 10px 0 0;
+  margin: var(--ar-space-2h) 0 0;
   font: 600 var(--ar-fs-lg) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
@@ -56,7 +56,7 @@
   font-weight: 500;
 }
 .grant__note {
-  margin: 14px 0 0;
+  margin: var(--ar-space-3h) 0 0;
   padding-top: 13px;
   border-top: 1px solid var(--ar-line-200);
   max-width: 76ch;
@@ -104,11 +104,11 @@
 }
 .sa__write {
   display: flex;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   align-items: flex-start;
   font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
 .sa__write input {
-  margin-top: 2px;
+  margin-top: var(--ar-space-0h);
 }

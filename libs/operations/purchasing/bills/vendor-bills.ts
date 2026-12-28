@@ -311,7 +311,7 @@ import { ArGrid } from '@autoreach/ui/grid';
         border: 1px solid var(--ar-red-200);
         border-radius: var(--ar-radius-inset);
         background: var(--ar-red-100);
-        color: #991b1b;
+        color: var(--ar-red-600);
         font-size: 0.85rem;
       }
 
@@ -583,14 +583,14 @@ import { ArGrid } from '@autoreach/ui/grid';
         border-radius: var(--ar-radius-chip);
         span {
           font-size: 0.75rem;
-          color: #166534;
+          color: var(--ar-green-600);
           text-transform: uppercase;
         }
 
         h3,
         h4 {
           margin: 0.2rem 0 0 0;
-          color: #14532d;
+          color: var(--ar-green-600);
         }
       }
 
@@ -601,7 +601,7 @@ import { ArGrid } from '@autoreach/ui/grid';
         color: var(--ar-green-600);
       }
       .text-danger {
-        color: #b91c1c;
+        color: var(--ar-red-600);
       }
       .font-mono {
         font-family: var(--ar-font-mono);
@@ -652,7 +652,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       .empty-state {
         text-align: center;
         padding: 2.5rem;
-        color: #94a3b8;
+        color: var(--ar-ink-400);
       }
     `,
   ],

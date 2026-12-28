@@ -14,7 +14,7 @@
   padding: 18px var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 
 .wp__card {
@@ -74,7 +74,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ar-space-2) var(--ar-space-3);
-  padding: 10px 0;
+  padding: var(--ar-space-2h) 0;
   border-top: 1px solid var(--ar-line-200);
 }
 
@@ -114,7 +114,7 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--ar-space-2);
-  margin-top: 14px;
+  margin-top: var(--ar-space-3h);
 }
 
 .wp__table {

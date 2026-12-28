@@ -86,7 +86,7 @@
 .c360-filters {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   flex-wrap: wrap;
 }
 
@@ -97,7 +97,7 @@
 .c360-filter-select {
   height: 44px;
   min-width: 160px;
-  padding: 0 36px 0 14px;
+  padding: 0 36px 0 var(--ar-space-3h);
   background: var(--ar-bg-50)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
     no-repeat right 12px center;
@@ -125,7 +125,7 @@
 .c360-filter-reset-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   height: 44px;
   padding: 0 var(--ar-space-4);
   border-radius: var(--ar-radius-card);
@@ -214,7 +214,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--ar-space-5);
-  padding: 18px 22px;
+  padding: var(--ar-space-4h) 22px;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 14px;
@@ -279,7 +279,7 @@
 .c360-account-card__main {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   min-width: 0;
   flex: 1;
 }
@@ -315,7 +315,7 @@
 .c360-account-card__chips {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   flex-wrap: wrap;
 }
 
@@ -336,7 +336,7 @@
     color: var(--ar-ai-700);
     background: var(--ar-ai-100);
     border: 1px solid var(--ar-ai-200);
-    padding: 2px 9px;
+    padding: var(--ar-space-0h) 9px;
     border-radius: var(--ar-radius-pill);
     ar-icon {
       color: var(--ar-ai-700);
@@ -347,7 +347,7 @@
 .c360-account-card__action {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500);
   background: var(--ar-bg-50);
@@ -426,7 +426,7 @@
   justify-content: space-between;
   gap: var(--ar-space-4);
   flex-wrap: wrap;
-  padding-top: 18px;
+  padding-top: var(--ar-space-4h);
   border-top: 1px solid var(--ar-line-200);
 }
 
@@ -454,7 +454,7 @@
   align-items: center;
   gap: 0.375rem;
   height: 36px;
-  padding: 0 14px;
+  padding: 0 var(--ar-space-3h);
   border-radius: var(--ar-radius-inset);
   border: 1px solid var(--ar-line-300);
   background: var(--ar-white);
@@ -536,7 +536,7 @@
   }
 
   .c360-account-card {
-    padding: 14px;
+    padding: var(--ar-space-3h);
     flex-direction: column;
     align-items: flex-start;
     gap: var(--ar-space-3);
@@ -579,7 +579,7 @@
 
 .c360-escalated {
   margin: 0 0 var(--ar-space-3);
-  padding: 10px 14px;
+  padding: var(--ar-space-2h) var(--ar-space-3h);
   border: 1px solid var(--ar-red-600);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-red-100);
@@ -587,7 +587,7 @@
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .c360-escalated a {
-  margin-left: 6px;
+  margin-left: var(--ar-space-1h);
   color: var(--ar-red-600);
   font-weight: 600;
 }

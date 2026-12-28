@@ -179,7 +179,7 @@ export class CatalogueSearch {
     .ci__item {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto auto;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: baseline;
       width: 100%;
       padding: 7px var(--ar-space-2);
@@ -208,7 +208,7 @@ export class CatalogueSearch {
     }
     .ci__new {
       grid-template-columns: 1fr;
-      margin-top: 2px;
+      margin-top: var(--ar-space-0h);
       border-top: 1px solid var(--ar-line-200);
       border-radius: 0;
       color: var(--ar-blue-500);

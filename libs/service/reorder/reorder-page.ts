@@ -512,7 +512,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       padding: var(--ar-space-5) var(--ar-space-4) 56px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .rp__card,
     .rp__machine,
@@ -523,7 +523,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       padding: var(--ar-space-4);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .rp__card--done {
       background: var(--ar-green-100);
@@ -572,7 +572,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       gap: 6px var(--ar-space-3);
     }
     .rp__twin-status {
-      padding: 2px 10px;
+      padding: var(--ar-space-0h) var(--ar-space-2h);
       border-radius: var(--ar-radius-pill);
       border: 1px solid currentColor;
       font-size: var(--ar-fs-xs);
@@ -593,7 +593,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       padding: 0;
       display: flex;
       flex-wrap: wrap;
-      gap: 2px 14px;
+      gap: var(--ar-space-0h) var(--ar-space-3h);
       font-size: var(--ar-fs-sm);
     }
     .rp__twin-attn {
@@ -635,8 +635,8 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
     .rp__held {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      padding-block: 10px;
+      gap: var(--ar-space-1h);
+      padding-block: var(--ar-space-2h);
       border-top: 1px solid var(--rp-line);
     }
     .rp__held p {
@@ -652,7 +652,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       align-self: flex-start;
       border: 0;
       border-radius: var(--ar-radius-inset);
-      padding: 11px 18px;
+      padding: 11px var(--ar-space-4h);
       font: inherit;
       font-weight: 600;
       color: #fff;
@@ -688,7 +688,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       font: inherit;
       border: 1px solid var(--rp-line);
       border-radius: var(--ar-radius-inset);
-      padding: 9px 10px;
+      padding: 9px var(--ar-space-2h);
       background: var(--ar-white);
       color: var(--rp-ink);
       width: 100%;
@@ -714,19 +714,19 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       gap: var(--ar-space-3);
       justify-content: space-between;
       flex-wrap: wrap;
-      padding-top: 10px;
+      padding-top: var(--ar-space-2h);
       border-top: 1px solid var(--rp-line);
     }
     .rp__part-main {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       min-width: 0;
       flex: 1 1 200px;
     }
     .rp__meta {
       display: flex;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       flex-wrap: wrap;
       font-size: var(--ar-fs-sm);
       color: var(--rp-soft);
@@ -771,7 +771,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font-size: var(--ar-fs-md);
     }
     .rp__lines li {

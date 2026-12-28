@@ -131,7 +131,7 @@ import { ArTaskDialog } from './task-dialog';
     .ea__add {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       margin-top: var(--ar-space-2);
     }
     .ea__err {

@@ -82,7 +82,7 @@
 
   .fc-alert-title {
     font: 600 var(--ar-fs-xs)/1.3 var(--ar-font-sans, system-ui, sans-serif);
-    margin-bottom: 2px;
+    margin-bottom: var(--ar-space-0h);
   }
 
   .fc-alert-desc {
@@ -96,7 +96,7 @@
     flex-shrink: 0;
     align-self: center;
     height: 25px;
-    padding: 0 10px;
+    padding: 0 var(--ar-space-2h);
     font-size: var(--ar-fs-xs);
     font-weight: 600;
     background: var(--ar-white);
@@ -164,12 +164,12 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 14px;
+  padding: var(--ar-space-2h) var(--ar-space-3h);
   background: var(--ar-bg-50);
   border-bottom: 1px solid var(--ar-line-200);
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   flex-shrink: 0;
   min-height: 44px;
   box-sizing: border-box;
@@ -240,11 +240,11 @@
 
   .empty-icon {
     color: var(--ar-ink-400);
-    margin-bottom: 6px;
+    margin-bottom: var(--ar-space-1h);
   }
 
   .empty-title {
-    margin: 0 0 2px 0;
+    margin: 0 0 var(--ar-space-0h) 0;
     font: 600 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
     color: var(--ar-ink-500);
   }
@@ -258,7 +258,7 @@
   }
 
   .empty-action-btn {
-    margin-top: 6px;
+    margin-top: var(--ar-space-1h);
     height: 28px;
     font-size: var(--ar-fs-xs);
     font-weight: 600;
@@ -334,7 +334,7 @@
   .attain-chip {
     font-size: var(--ar-fs-xs);
     font-weight: 600;
-    padding: 2px 7px;
+    padding: var(--ar-space-0h) 7px;
     border-radius: var(--ar-radius-xs);
   }
 }
@@ -381,7 +381,7 @@
   justify-content: center;
   min-width: 24px;
   height: 22px;
-  padding: 0 6px;
+  padding: 0 var(--ar-space-1h);
   background: var(--ar-bg-100);
   color: var(--ar-ink-700);
   border: 1px solid var(--ar-line-200);
@@ -394,7 +394,7 @@
   display: flex;
   flex-direction: column;
   gap: 3px;
-  padding: 2px 0;
+  padding: var(--ar-space-0h) 0;
 }
 
 .deal-ref-row {
@@ -410,7 +410,7 @@
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
   border-radius: var(--ar-radius-xs);
-  padding: 1.5px 6px;
+  padding: 1.5px var(--ar-space-1h);
   font-family: var(--ar-font-mono, monospace);
   font-weight: 600;
   font-size: var(--ar-fs-xs);
@@ -470,8 +470,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 2px;
-  padding: 2px 0;
+  gap: var(--ar-space-0h);
+  padding: var(--ar-space-0h) 0;
 
   .val-amount {
     font-weight: 700;
@@ -490,7 +490,7 @@
   color: var(--ar-ink-500);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
-  padding: 1px 6px;
+  padding: 1px var(--ar-space-1h);
   border-radius: 3px;
 
   &--none {

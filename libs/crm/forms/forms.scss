@@ -48,7 +48,7 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .wf__card,
 .wf__panel {
@@ -60,14 +60,14 @@
 .wf__panel {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   max-width: 900px;
 }
 .wf__head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .wf__name {
   font: 600 var(--ar-fs-lg) var(--ar-font-sans);
@@ -81,7 +81,7 @@
   display: flex;
   gap: var(--ar-space-2);
   align-items: center;
-  margin-top: 10px;
+  margin-top: var(--ar-space-2h);
 }
 .wf__url input {
   flex: 1;
@@ -90,12 +90,12 @@
 .wf__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   margin-top: var(--ar-space-2);
 }
 
 .wf__h {
-  margin: 10px 0 0;
+  margin: var(--ar-space-2h) 0 0;
   font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -128,7 +128,7 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .wf__q {
   padding: var(--ar-space-3);
@@ -139,7 +139,7 @@
 .wf__qrow {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .wf__qrow .ar-field {
   min-width: 150px;
@@ -149,7 +149,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ar-space-3);
-  margin-top: 6px;
+  margin-top: var(--ar-space-1h);
 }
 .wf__key {
   font-size: var(--ar-fs-xs);
@@ -175,7 +175,7 @@
 .wf__save {
   display: flex;
   gap: var(--ar-space-2);
-  margin-top: 6px;
+  margin-top: var(--ar-space-1h);
 }
 .wf__code {
   font-size: var(--ar-fs-xs);
@@ -189,7 +189,7 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .wf__sub {
   padding: var(--ar-space-3);
@@ -200,7 +200,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .wf__ref {

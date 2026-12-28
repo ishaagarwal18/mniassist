@@ -79,7 +79,7 @@ import { vendorLinkGroups, visibleVendorLinkGroups } from './vendor-360-links.lo
       margin: 0 0 0.4rem;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font: 700 0.72rem var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -91,12 +91,12 @@ import { vendorLinkGroups, visibleVendorLinkGroups } from './vendor-360-links.lo
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
     }
     .vl__link {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       padding: var(--ar-space-1) 6px;
       border-radius: var(--ar-radius-chip);
       text-decoration: none;
@@ -115,7 +115,7 @@ import { vendorLinkGroups, visibleVendorLinkGroups } from './vendor-360-links.lo
     }
     .vl__count {
       min-width: 20px;
-      padding: 0 6px;
+      padding: 0 var(--ar-space-1h);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
@@ -127,7 +127,7 @@ import { vendorLinkGroups, visibleVendorLinkGroups } from './vendor-360-links.lo
     }
     .vl__hint {
       display: block;
-      padding: 0 6px 2px;
+      padding: 0 var(--ar-space-1h) var(--ar-space-0h);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }

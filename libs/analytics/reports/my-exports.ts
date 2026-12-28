@@ -164,8 +164,8 @@ export function fileSize(bytes: number): string {
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 0;
+      gap: var(--ar-space-2h);
+      padding: var(--ar-space-2h) 0;
       border-top: 1px solid var(--ar-ink-100);
     }
     .me__row:first-child {
@@ -185,7 +185,7 @@ export function fileSize(bytes: number): string {
     .me__act {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
   `,
 })

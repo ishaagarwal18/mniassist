@@ -129,7 +129,7 @@ import { place, title } from './network-logic';
       padding: 6px 10px var(--ar-space-2);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .rl__list legend {
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);

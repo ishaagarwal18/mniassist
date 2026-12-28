@@ -519,7 +519,7 @@ const blankForm = (): FunctionForm => ({
   styles: `
     .fns {
       display: grid;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       min-width: 0;
     }
     .fns__head {
@@ -585,13 +585,13 @@ const blankForm = (): FunctionForm => ({
       gap: var(--ar-space-2);
       align-items: center;
       min-width: 0;
-      padding-bottom: 6px;
+      padding-bottom: var(--ar-space-1h);
     }
     .fns__actions,
     .fns__rowact {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .fns__scroll {
       overflow-x: auto;

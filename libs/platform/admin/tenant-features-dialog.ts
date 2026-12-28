@@ -139,7 +139,7 @@ import { ArBanner, ArButton, ArCard, ArDialog } from '@autoreach/ui';
       align-items: center;
       justify-content: space-between;
       gap: var(--ar-space-4);
-      padding: 10px 0;
+      padding: var(--ar-space-2h) 0;
       border-bottom: 1px solid var(--ar-line-200);
     }
     .feat-row:last-child {
@@ -168,7 +168,7 @@ import { ArBanner, ArButton, ArCard, ArDialog } from '@autoreach/ui';
       color: var(--ar-ink-400);
     }
     .feat-desc {
-      margin: 2px 0 0;
+      margin: var(--ar-space-0h) 0 0;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }

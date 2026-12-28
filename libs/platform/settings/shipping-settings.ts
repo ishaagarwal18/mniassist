@@ -147,7 +147,7 @@ function problem(e: unknown, fallback: string): string {
     .sh__grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .sh__check {
       display: flex;

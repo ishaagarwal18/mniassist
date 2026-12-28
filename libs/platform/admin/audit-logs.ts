@@ -729,7 +729,7 @@ const numberOrUndefined = (s: string) => {
       align-items: center;
       justify-content: flex-end;
       gap: var(--ar-space-2);
-      margin-top: 10px;
+      margin-top: var(--ar-space-2h);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -759,8 +759,8 @@ const numberOrUndefined = (s: string) => {
       letter-spacing: 0.04em;
     }
     .al__pre {
-      margin: 6px 0 0;
-      padding: 10px;
+      margin: var(--ar-space-1h) 0 0;
+      padding: var(--ar-space-2h);
       max-height: 260px;
       overflow: auto;
       border-radius: var(--ar-radius-chip);
@@ -787,7 +787,7 @@ const numberOrUndefined = (s: string) => {
     }
     .al__props {
       width: 100%;
-      margin-top: 6px;
+      margin-top: var(--ar-space-1h);
       border-collapse: collapse;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
     }

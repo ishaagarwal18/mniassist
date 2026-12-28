@@ -487,7 +487,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       display: flex;
       align-items: center;
       gap: var(--ar-space-2);
-      padding: 10px 14px;
+      padding: var(--ar-space-2h) var(--ar-space-3h);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-red-100);
       border: 1px solid var(--ar-red-200);
@@ -499,7 +499,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg__group {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .msg__seg {
       display: inline-flex;
@@ -575,7 +575,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg__tpl {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .msg__preview {
       white-space: pre-wrap;
@@ -609,7 +609,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg__recipient {
       flex-direction: row;
       align-items: center;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       padding: var(--ar-space-4) var(--ar-space-5);
     }
     .msg__recipient-text {
@@ -634,7 +634,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     }
     .msg__badge {
       flex: none;
-      padding: 3px 10px;
+      padding: 3px var(--ar-space-2h);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-blue-100);
       border: 1px solid var(--ar-blue-200);
@@ -670,7 +670,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
     .msg__bubble-doc {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-self: flex-start;
       padding: 3px 9px;
       border-radius: var(--ar-radius-chip);
@@ -726,7 +726,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       overflow: auto;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-bg-50);
@@ -795,7 +795,7 @@ type MessageTemplate = { id: string; name: string; text: string; variables: stri
       .msg__seg-btn {
         flex: 1;
         justify-content: center;
-        padding: 0 10px;
+        padding: 0 var(--ar-space-2h);
       }
       .msg__grid,
       .msg__vars {

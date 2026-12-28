@@ -312,7 +312,7 @@ import { readApiError } from '@autoreach/core/util/api-error';
       .row-actions {
         display: flex;
         justify-content: flex-end;
-        gap: 6px;
+        gap: var(--ar-space-1h);
       }
       .btn-sm {
         padding: 0.25rem 0.625rem;

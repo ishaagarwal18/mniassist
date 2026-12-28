@@ -481,13 +481,13 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
     }
     .ivr__list {
       margin: var(--ar-space-1) 0 0;
-      padding-left: 18px;
+      padding-left: var(--ar-space-4h);
     }
     .ivr__section {
       margin-top: var(--ar-space-4);
     }
     .ivr__h {
-      margin: 0 0 6px;
+      margin: 0 0 var(--ar-space-1h);
       font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
@@ -516,11 +516,11 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
     }
     .ivr__row--more {
       grid-template-columns: 1fr 1fr;
-      margin-top: 6px;
+      margin-top: var(--ar-space-1h);
     }
     .ivr__say {
       display: block;
-      margin-top: 6px;
+      margin-top: var(--ar-space-1h);
     }
     .ivr__add {
       margin-top: var(--ar-space-1);
@@ -535,7 +535,7 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
     }
     .ivr__toggle {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-items: center;
       margin-top: var(--ar-space-4);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);

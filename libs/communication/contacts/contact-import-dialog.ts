@@ -417,7 +417,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
     @use 'breakpoints' as bp;
     .im__steps {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       margin: 0;
       padding: 0;
       list-style: none;
@@ -428,7 +428,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
       flex: 1;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       padding-bottom: var(--ar-space-2);
       border-bottom: 2px solid var(--ar-line-200);
     }
@@ -458,7 +458,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       padding: 28px var(--ar-space-5);
       text-align: center;
       border: 1.5px dashed var(--ar-line-300);
@@ -511,9 +511,9 @@ const MAX_BYTES = 8 * 1024 * 1024;
     .im__map-row {
       display: grid;
       grid-template-columns: 1.1fr 1.2fr 1.4fr;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: center;
-      padding: 7px 10px;
+      padding: 7px var(--ar-space-2h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
@@ -521,7 +521,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
       .im__map-head,
       .im__map-row {
         grid-template-columns: minmax(0, 1fr);
-        gap: 6px;
+        gap: var(--ar-space-1h);
       }
       .im__map-head {
         display: none;
@@ -566,7 +566,7 @@ const MAX_BYTES = 8 * 1024 * 1024;
     .im__tiles div {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       padding: 10px var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
@@ -585,8 +585,8 @@ const MAX_BYTES = 8 * 1024 * 1024;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 6px;
-      padding: 10px 0;
+      gap: var(--ar-space-1h);
+      padding: var(--ar-space-2h) 0;
       text-align: center;
       color: var(--ar-green-500);
     }
@@ -601,8 +601,8 @@ const MAX_BYTES = 8 * 1024 * 1024;
     .im__running {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      padding: 6px 0;
+      gap: var(--ar-space-2h);
+      padding: var(--ar-space-1h) 0;
     }
     .im__bar {
       height: 8px;

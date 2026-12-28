@@ -33,7 +33,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-2);
-  padding-bottom: 10px;
+  padding-bottom: var(--ar-space-2h);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }

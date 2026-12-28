@@ -340,7 +340,7 @@ type Decision = { requisition: RequisitionDto; approve: boolean };
     }
     .rq__radio {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }

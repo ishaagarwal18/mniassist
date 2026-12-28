@@ -20,12 +20,12 @@
   padding: 14px var(--ar-space-4);
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .st__form {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px 14px;
+  gap: var(--ar-space-2h) var(--ar-space-3h);
   @include bp.tablet {
     grid-template-columns: 1fr;
   }
@@ -37,7 +37,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .st__h {
   margin: 0;
@@ -46,7 +46,7 @@
 }
 .st__bar {
   display: flex;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .st__search {
   min-width: 280px;

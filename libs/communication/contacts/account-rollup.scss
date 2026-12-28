@@ -47,7 +47,7 @@
 .roll-error-alert {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: var(--ar-space-3) var(--ar-space-4);
   background: var(--ar-red-100);
   border: 1px solid var(--ar-red-200);
@@ -98,7 +98,7 @@
 .roll-hero-details {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   min-width: 0;
   flex: 1;
 }
@@ -106,7 +106,7 @@
 .roll-hero-title-row {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   flex-wrap: wrap;
 }
 
@@ -394,7 +394,7 @@
 .roll-kpi-content {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
   min-width: 0;
 }
 
@@ -453,7 +453,7 @@
 .roll-card-title-group {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 
 .roll-card-icon {
@@ -518,7 +518,7 @@
 .roll-stage-item {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 .roll-stage-meta {
@@ -584,7 +584,7 @@
 .roll-contacts-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   max-height: 380px;
   overflow-y: auto;
   padding-right: var(--ar-space-1);
@@ -619,7 +619,7 @@
 .roll-contact-who {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
   min-width: 0;
 }
 
@@ -651,7 +651,7 @@
 .roll-contact-tags {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   flex-shrink: 0;
 }
 
@@ -711,8 +711,8 @@
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding: 10px 0;
+  gap: var(--ar-space-3h);
+  padding: var(--ar-space-2h) 0;
 }
 
 .roll-timeline-marker {
@@ -801,7 +801,7 @@
   border: 1px dashed var(--ar-line-300);
   border-radius: var(--ar-radius-modal);
   color: var(--ar-ink-400);
-  gap: 6px;
+  gap: var(--ar-space-1h);
 
   ar-icon {
     color: var(--ar-ink-400);

@@ -73,7 +73,7 @@ import { ArAuthShowcase } from './auth-showcase';
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 18px;
+      gap: var(--ar-space-4h);
       padding: 72px var(--ar-space-6) var(--ar-space-8);
     }
     ar-auth-shell .lg__top {
@@ -107,12 +107,12 @@ import { ArAuthShowcase } from './auth-showcase';
       color: var(--ar-ink-900);
     }
     ar-auth-shell .lg__sub {
-      margin: 6px 0 22px;
+      margin: var(--ar-space-1h) 0 22px;
       font: 400 var(--ar-fs-md)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     ar-auth-shell .lg__error {
-      margin: 0 0 14px;
+      margin: 0 0 var(--ar-space-3h);
       padding: 9px 11px;
       border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-inset);
@@ -122,7 +122,7 @@ import { ArAuthShowcase } from './auth-showcase';
     }
     ar-auth-shell .lg__field {
       display: block;
-      margin-bottom: 14px;
+      margin-bottom: var(--ar-space-3h);
     }
     ar-auth-shell .lg__field > span,
     ar-auth-shell .lg__field > label {
@@ -151,7 +151,7 @@ import { ArAuthShowcase } from './auth-showcase';
       font-size: var(--ar-fs-md);
     }
     ar-auth-shell .lg__hint {
-      margin: 14px 0 0;
+      margin: var(--ar-space-3h) 0 0;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);
       text-align: center;
@@ -162,7 +162,7 @@ import { ArAuthShowcase } from './auth-showcase';
     }
     ar-auth-shell .lg__link--btn {
       display: block;
-      margin: 10px auto 0;
+      margin: var(--ar-space-2h) auto 0;
       border: 0;
       background: none;
       cursor: pointer;
@@ -173,7 +173,7 @@ import { ArAuthShowcase } from './auth-showcase';
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 6px 18px;
+      gap: var(--ar-space-1h) var(--ar-space-4h);
       margin: 0;
       padding: 0;
       list-style: none;

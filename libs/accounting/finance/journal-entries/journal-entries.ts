@@ -491,7 +491,7 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
         font-size: 0.75rem;
         background: var(--ar-bg-100);
         color: var(--ar-ink-700);
-        padding: 2px 6px;
+        padding: var(--ar-space-0h) var(--ar-space-1h);
         border-radius: var(--ar-radius-xs);
         font-weight: 500;
       }
@@ -509,7 +509,7 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
       .empty-cell {
         text-align: center;
         padding: 2.5rem 1rem;
-        color: #94a3b8;
+        color: var(--ar-ink-400);
       }
 
       .detail-cockpit {
@@ -720,18 +720,18 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
         font-family: var(--ar-font-mono);
       }
       .text-debit {
-        color: #0284c7;
+        color: var(--ar-info-600);
         font-weight: 600;
       }
       .text-credit {
-        color: #16a34a;
+        color: var(--ar-green-600);
         font-weight: 600;
       }
       .text-success {
-        color: #16a34a;
+        color: var(--ar-green-600);
       }
       .text-danger {
-        color: #dc2626;
+        color: var(--ar-red-600);
       }
       .text-muted {
         color: var(--ar-ink-400);

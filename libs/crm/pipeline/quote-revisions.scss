@@ -14,7 +14,7 @@
 }
 .rv__table th {
   text-align: left;
-  padding: 6px 10px;
+  padding: var(--ar-space-1h) var(--ar-space-2h);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -22,7 +22,7 @@
   letter-spacing: 0.03em;
 }
 .rv__table td {
-  padding: 7px 10px;
+  padding: 7px var(--ar-space-2h);
   border-bottom: 1px solid var(--ar-line-100);
   color: var(--ar-ink-800);
 }

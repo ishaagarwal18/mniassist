@@ -46,12 +46,12 @@ const PROVIDERS: { value: SmsProvider; label: string; note: string }[] = [
     .sms-providers {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
       margin: var(--ar-space-1) 0 14px;
     }
     .sms-provider {
       display: flex;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: flex-start;
       padding: var(--ar-space-3) 14px;
       border: 1px solid var(--ar-line-300);
@@ -65,15 +65,15 @@ const PROVIDERS: { value: SmsProvider; label: string; note: string }[] = [
     }
     .sms-provider > span {
       display: grid;
-      gap: 2px;
+      gap: var(--ar-space-0h);
     }
     .sms-provider--on {
       border-color: var(--ar-blue-500);
       background: var(--ar-blue-100);
     }
     .sms-provider__tag {
-      margin-left: 6px;
-      padding: 1px 6px;
+      margin-left: var(--ar-space-1h);
+      padding: 1px var(--ar-space-1h);
       border-radius: var(--ar-radius-chip);
       background: var(--ar-bg-50);
       color: var(--ar-ink-500);

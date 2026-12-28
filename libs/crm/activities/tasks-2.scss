@@ -3,8 +3,8 @@
 .task-item-card {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 18px;
+  gap: var(--ar-space-3h);
+  padding: var(--ar-space-3h) var(--ar-space-4h);
   background: var(--ar-white, #ffffff);
   border: 1px solid var(--ar-line-200, #e2e8f0);
   border-radius: var(--ar-radius-card);
@@ -112,7 +112,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  padding: 1.5px 6px;
+  padding: 1.5px var(--ar-space-1h);
   border-radius: var(--ar-radius-xs);
   &--high {
     background: var(--ar-red-50, #fef2f2);
@@ -124,7 +124,7 @@
 .task-meta-row {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   flex-wrap: wrap;
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500, #64748b);
@@ -139,7 +139,7 @@
   box-sizing: border-box;
   background: var(--ar-bg-50, #f8fafc);
   border: 1px solid var(--ar-line-200, #e2e8f0);
-  padding: 2px 7px;
+  padding: var(--ar-space-0h) 7px;
   border-radius: 5px;
   font-size: var(--ar-fs-xs);
   font-weight: 500;
@@ -297,7 +297,7 @@
   padding: var(--ar-space-4) 18px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 
   &__title {
     margin: 0;
@@ -331,7 +331,7 @@
     grid-template-areas:
       'lbl num'
       'track track';
-    row-gap: 6px;
+    row-gap: var(--ar-space-1h);
     align-items: center;
     padding: var(--ar-space-2) 10px;
     border: 1px solid transparent;
@@ -403,7 +403,7 @@
 .tk-rate {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   padding-top: var(--ar-space-3);
   border-top: 1px solid var(--ar-line-200, #e2e8f0);
 
@@ -448,13 +448,13 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 
   &__item {
     width: 100%;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: var(--ar-space-0h);
     padding: 9px 11px;
     border: 1px solid var(--ar-line-200, #e2e8f0);
     border-radius: var(--ar-radius-inset);
@@ -560,7 +560,7 @@
   }
   .task-meta-tag {
     font-size: var(--ar-fs-sm);
-    padding: 2px 9px;
+    padding: var(--ar-space-0h) 9px;
   }
 }
 
@@ -576,7 +576,7 @@
 /* Tablets and small laptops */
 @include bp.tablet {
   .tasks-toolbar {
-    gap: 10px;
+    gap: var(--ar-space-2h);
   }
   .tasks-search-wrap {
     max-width: none;
@@ -592,7 +592,7 @@
 @include bp.small {
   .tk {
     padding: var(--ar-space-4) var(--ar-space-3) var(--ar-space-8);
-    gap: 14px;
+    gap: var(--ar-space-3h);
   }
   .tasks-page-header__title {
     font-size: 22px;
@@ -620,7 +620,7 @@
     padding: var(--ar-space-3) 14px;
   }
   .task-checkbox-wrap {
-    margin-top: 2px;
+    margin-top: var(--ar-space-0h);
   }
   .task-main-btn {
     flex-basis: calc(100% - 36px);

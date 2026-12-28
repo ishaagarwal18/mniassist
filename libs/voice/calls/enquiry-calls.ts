@@ -122,7 +122,7 @@ import { ArLogCallDialog } from './log-call-dialog';
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       padding: 5px 0;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
@@ -159,7 +159,7 @@ import { ArLogCallDialog } from './log-call-dialog';
     .ec__add {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       margin-top: var(--ar-space-2);
     }
     .ec__err {

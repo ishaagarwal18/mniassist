@@ -47,7 +47,7 @@
 .si-shell {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: var(--ar-space-3) var(--ar-space-5) var(--ar-space-6);
   flex: 1;
   min-height: 0;
@@ -125,7 +125,7 @@
 .si-kpi-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
+  gap: var(--ar-space-2h);
   flex: 0 0 auto;
   width: 100%;
   box-sizing: border-box;
@@ -263,7 +263,7 @@
 .si-controls-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: 10px var(--ar-space-4);
   flex: 0 0 auto;
   background: var(--ar-white);
@@ -353,14 +353,14 @@
 .si-status-filters {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   flex-wrap: wrap;
 }
 
 .si-filter-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   padding: 5px var(--ar-space-3);
   border-radius: var(--ar-radius-pill);
   border: 1px solid var(--ar-line-200);
@@ -486,7 +486,7 @@
 .si-cust-cell {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
   overflow: hidden;
 }
 
@@ -512,14 +512,14 @@
 .si-due-date-cell {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font-size: var(--ar-fs-sm);
   color: var(--ar-ink-700);
 }
 
 .si-overdue-pill {
   display: inline-block;
-  padding: 1px 6px;
+  padding: 1px var(--ar-space-1h);
   font-size: var(--ar-fs-xs);
   font-weight: 600;
   text-transform: uppercase;
@@ -551,7 +551,7 @@
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 
 .si-action-btn {

@@ -25,7 +25,7 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: var(--ar-space-1h);
   }
 
   &__ref {
@@ -40,7 +40,7 @@
   }
 
   &__score {
-    padding: 1px 6px;
+    padding: 1px var(--ar-space-1h);
     border-radius: var(--ar-radius-card);
     font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
     background: var(--ar-bg-100);

@@ -17,11 +17,11 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .mq__link {
   display: flex;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 .mq__link input {
   flex: 1;

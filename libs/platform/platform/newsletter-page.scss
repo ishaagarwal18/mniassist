@@ -11,7 +11,7 @@
   padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 .nlp__stats {
   display: grid;
@@ -21,7 +21,7 @@
 .nlp__stat {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
   padding: 14px var(--ar-space-4);
   border-radius: var(--ar-radius-card);
   background: var(--ar-white);
@@ -72,7 +72,7 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .nlp__issue {
   display: flex;
@@ -124,7 +124,7 @@
 .nlp__issue-actions {
   flex: none;
   display: flex;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 .nlp__empty {
   display: flex;
@@ -242,7 +242,7 @@
 .nle__preview {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   min-height: 0;
 }
 .nle__preview-k {

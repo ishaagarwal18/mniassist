@@ -23,7 +23,7 @@
 .channel-usage-card {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: 14px var(--ar-space-4);
   background: var(--ar-white, #ffffff);
   border: 1px solid var(--ar-line-200);
@@ -34,7 +34,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   flex-wrap: wrap;
 }
 
@@ -133,7 +133,7 @@
 .channel-footnote {
   display: flex;
   align-items: flex-start;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font-size: var(--ar-fs-xs);
   color: var(--ar-ink-400);
   line-height: 1.4;
@@ -141,7 +141,7 @@
   &__icon {
     flex-shrink: 0;
     margin-top: 1px;
-    color: #94a3b8;
+    color: var(--ar-ink-400);
   }
 }
 
@@ -151,7 +151,7 @@
 .mix-window-badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 7px;
+  padding: var(--ar-space-0h) 7px;
   border-radius: var(--ar-radius-xs);
   background: var(--ar-bg-100);
   color: var(--ar-ink-500);
@@ -194,7 +194,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--ar-space-2);
-  padding: 6px 10px;
+  padding: var(--ar-space-1h) var(--ar-space-2h);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-chip);
@@ -279,7 +279,7 @@
 .savings-tag {
   display: inline-flex;
   align-items: center;
-  padding: 1px 6px;
+  padding: 1px var(--ar-space-1h);
   border-radius: var(--ar-radius-xs);
   background: var(--ar-green-200, #dcfce7);
   color: var(--ar-green-600, #166534);

@@ -78,7 +78,7 @@ import { clearProblem, showProblem } from './form-validation';
     }
     .pf__row {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .pf__country {
       flex: 0 0 42%;

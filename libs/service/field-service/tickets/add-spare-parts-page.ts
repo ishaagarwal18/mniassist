@@ -185,14 +185,14 @@ interface SpareLineItem {
       padding: 18px var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .sp__context-banner {
       display: flex;
       align-items: center;
       gap: var(--ar-space-2);
       flex-wrap: wrap;
-      padding: 10px 14px;
+      padding: var(--ar-space-2h) var(--ar-space-3h);
       background: var(--ar-blue-50, #eff6ff);
       border: 1px solid var(--ar-blue-200, #bfdbfe);
       border-radius: var(--ar-radius-control, 6px);
@@ -212,7 +212,7 @@ interface SpareLineItem {
     .sp__layout {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       align-items: start;
     }
     .sp__catalogue-card,
@@ -220,7 +220,7 @@ interface SpareLineItem {
       display: block;
     }
     .sp__search-row {
-      margin-bottom: 10px;
+      margin-bottom: var(--ar-space-2h);
     }
     .sp__search {
       width: 100%;
@@ -238,7 +238,7 @@ interface SpareLineItem {
     .sp__product-list {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       max-height: 460px;
       overflow-y: auto;
     }
@@ -292,7 +292,7 @@ interface SpareLineItem {
     .sp__basket-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       margin-bottom: var(--ar-space-3);
     }
     .sp__basket-row {
@@ -316,14 +316,14 @@ interface SpareLineItem {
     .sp__basket-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       flex-wrap: wrap;
     }
     .sp__qty-field,
     .sp__price-field {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       min-width: 0;
     }
     .sp__qty-input {
@@ -346,7 +346,7 @@ interface SpareLineItem {
     }
     .sp__remove {
       font-size: 0.75rem;
-      padding: 2px 6px !important;
+      padding: var(--ar-space-0h) var(--ar-space-1h) !important;
     }
     .sp__basket-total {
       display: flex;

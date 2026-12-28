@@ -585,7 +585,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
 
         .client-phone {
           font-size: 0.75rem;
-          color: #0369a1;
+          color: var(--ar-info-600);
         }
       }
 
@@ -609,7 +609,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
         .serial-badge {
           font-size: 0.72rem;
           background: var(--ar-blue-100);
-          color: #0369a1;
+          color: var(--ar-info-600);
           padding: 1px 5px;
           border-radius: 3px;
           width: fit-content;
@@ -634,7 +634,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       .empty-cell {
         text-align: center;
         padding: 2.5rem 1rem;
-        color: #94a3b8;
+        color: var(--ar-ink-400);
       }
 
       .detail-cockpit {
@@ -741,7 +741,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
             .spares-total {
               font-size: 0.85rem;
               font-weight: 700;
-              color: #16a34a;
+              color: var(--ar-green-600);
             }
           }
         }
@@ -770,10 +770,10 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
 
       .billable-pill {
         font-size: 0.72rem;
-        padding: 2px 6px;
+        padding: var(--ar-space-0h) var(--ar-space-1h);
         border-radius: 3px;
-        background: #fee2e2;
-        color: #b91c1c;
+        background: var(--ar-red-100);
+        color: var(--ar-red-600);
         font-weight: 500;
 
         &.warranty {
@@ -797,12 +797,12 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
           .lbl {
             font-size: 0.72rem;
             text-transform: uppercase;
-            color: #166534;
+            color: var(--ar-green-600);
             font-weight: 600;
           }
 
           .stars {
-            color: #f59e0b;
+            color: var(--ar-amber-600);
             font-weight: 700;
           }
         }
@@ -811,7 +811,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       .resolve-fields,
       .resolve-signoff {
         display: grid;
-        gap: 14px;
+        gap: var(--ar-space-3h);
       }
       .resolve-signoff {
         grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
@@ -850,7 +850,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
         font-weight: 600;
       }
       .text-muted {
-        color: #94a3b8;
+        color: var(--ar-ink-400);
       }
       .text-center {
         text-align: center;

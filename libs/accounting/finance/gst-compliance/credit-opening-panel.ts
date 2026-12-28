@@ -103,7 +103,7 @@ export function toPaise(text: string): number | null {
   styles: `
     .co {
       display: grid;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       margin-top: var(--ar-space-4);
       padding: 14px var(--ar-space-4);
       border: 1px solid var(--ar-line-200);

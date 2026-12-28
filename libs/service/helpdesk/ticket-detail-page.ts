@@ -467,7 +467,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
         align-self: flex-start;
       }
       .composer-tabs button {
-        padding: 6px 14px;
+        padding: var(--ar-space-1h) var(--ar-space-3h);
         background: var(--ar-white);
         border: 0;
         cursor: pointer;
@@ -519,7 +519,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
         gap: 0.5rem;
       }
       .star-btn {
-        padding: 5px 10px;
+        padding: 5px var(--ar-space-2h);
         background: var(--ar-white);
         border: 1px solid var(--ar-line-200);
         border-radius: var(--ar-radius-control);

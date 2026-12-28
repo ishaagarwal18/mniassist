@@ -71,7 +71,7 @@ const HEIGHT = 200;
         sans-serif;
     }
     .pad__clear {
-      margin-top: 6px;
+      margin-top: var(--ar-space-1h);
       padding: 0;
       background: none;
       border: 0;

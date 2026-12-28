@@ -71,7 +71,7 @@ import { ArIcon } from '@autoreach/ui';
     .smp-back-link {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font-size: var(--ar-fs-sm);
       font-weight: 600;
       color: var(--ar-ink-600, #475569);

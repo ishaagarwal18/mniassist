@@ -56,7 +56,7 @@ export function labelProblem(
     .lbl__swatches {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .lbl__swatch {
       width: 26px;

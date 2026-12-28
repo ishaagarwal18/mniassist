@@ -166,7 +166,7 @@ type AccountKey = Exclude<keyof DocumentPostingForm, 'postInvoices' | 'postBills
     .dp__grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
   `,
 })

@@ -92,7 +92,7 @@ import { ArButton, ArDialog } from '@autoreach/ui';
     .wc {
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       max-width: 460px;
     }
     .wc__kinds {

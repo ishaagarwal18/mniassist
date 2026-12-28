@@ -1,26 +1,26 @@
 {
  "libs/accounting/finance/chart-of-accounts/chart-of-accounts.ts": {
-  "hex": 8,
+  "hex": 3,
   "radius": 0,
   "shadow": 0
  },
  "libs/accounting/finance/gst-compliance/gst-compliance.ts": {
-  "hex": 8,
+  "hex": 3,
   "radius": 0,
   "shadow": 0
  },
  "libs/accounting/finance/journal-entries/journal-entries.ts": {
-  "hex": 8,
+  "hex": 3,
   "radius": 0,
   "shadow": 0
  },
  "libs/accounting/finance/journal-entries/new-journal-voucher-page.ts": {
-  "hex": 10,
+  "hex": 1,
   "radius": 0,
   "shadow": 0
  },
  "libs/accounting/finance/statements/financial-statements.ts": {
-  "hex": 12,
+  "hex": 7,
   "radius": 0,
   "shadow": 0
  },
@@ -30,7 +30,7 @@
   "shadow": 0
  },
  "libs/accounting/project-billing/milestones-due-page.scss": {
-  "hex": 24,
+  "hex": 7,
   "radius": 0,
   "shadow": 1
  },
@@ -75,12 +75,12 @@
   "shadow": 0
  },
  "libs/analytics/dashboard/dashboard-2.scss": {
-  "hex": 10,
+  "hex": 9,
   "radius": 0,
   "shadow": 0
  },
  "libs/analytics/dashboard/dashboard.scss": {
-  "hex": 36,
+  "hex": 7,
   "radius": 0,
   "shadow": 1
  },
@@ -90,17 +90,17 @@
   "shadow": 0
  },
  "libs/billing/billing/billing-2.scss": {
-  "hex": 16,
+  "hex": 2,
   "radius": 0,
   "shadow": 0
  },
  "libs/billing/billing/billing-3.scss": {
-  "hex": 10,
+  "hex": 1,
   "radius": 0,
   "shadow": 0
  },
  "libs/billing/billing/billing.scss": {
-  "hex": 17,
+  "hex": 6,
   "radius": 0,
   "shadow": 0
  },
@@ -110,7 +110,7 @@
   "shadow": 0
  },
  "libs/communication/channels/telecom.scss": {
-  "hex": 12,
+  "hex": 3,
   "radius": 0,
   "shadow": 0
  },
@@ -125,22 +125,17 @@
   "shadow": 0
  },
  "libs/communication/contacts/card-camera.scss": {
-  "hex": 2,
-  "radius": 0,
-  "shadow": 0
- },
- "libs/communication/contacts/card-review.scss": {
-  "hex": 2,
+  "hex": 1,
   "radius": 0,
   "shadow": 0
  },
  "libs/communication/contacts/contact-dialog.scss": {
-  "hex": 14,
+  "hex": 4,
   "radius": 0,
   "shadow": 0
  },
  "libs/communication/contacts/contact-form.scss": {
-  "hex": 13,
+  "hex": 4,
   "radius": 0,
   "shadow": 2
  },
@@ -150,7 +145,7 @@
   "shadow": 0
  },
  "libs/communication/contacts/contact-picker.ts": {
-  "hex": 6,
+  "hex": 2,
   "radius": 0,
   "shadow": 1
  },
@@ -180,12 +175,12 @@
   "shadow": 0
  },
  "libs/communication/contacts/customer-actions.ts": {
-  "hex": 3,
+  "hex": 1,
   "radius": 0,
   "shadow": 2
  },
  "libs/communication/contacts/customer-insights.ts": {
-  "hex": 6,
+  "hex": 4,
   "radius": 0,
   "shadow": 0
  },
@@ -225,7 +220,7 @@
   "shadow": 0
  },
  "libs/crm/activities/meetings.scss": {
-  "hex": 9,
+  "hex": 8,
   "radius": 0,
   "shadow": 2
  },
@@ -240,22 +235,17 @@
   "shadow": 1
  },
  "libs/crm/pipeline/enquiries-2.scss": {
-  "hex": 2,
+  "hex": 1,
   "radius": 0,
   "shadow": 0
  },
  "libs/crm/pipeline/enquiries.scss": {
-  "hex": 7,
+  "hex": 2,
   "radius": 0,
   "shadow": 1
  },
  "libs/crm/pipeline/enquiry-drawer.ts": {
-  "hex": 78,
-  "radius": 0,
-  "shadow": 0
- },
- "libs/crm/pipeline/enquiry-form.scss": {
-  "hex": 4,
+  "hex": 69,
   "radius": 0,
   "shadow": 0
  },
@@ -335,7 +325,7 @@
   "shadow": 0
  },
  "libs/layout/brand.ts": {
-  "hex": 2,
+  "hex": 1,
   "radius": 0,
   "shadow": 0
  },
@@ -455,12 +445,12 @@
   "shadow": 0
  },
  "libs/operations/manufacturing/bom/bill-of-materials.ts": {
-  "hex": 3,
+  "hex": 1,
   "radius": 0,
   "shadow": 0
  },
  "libs/operations/manufacturing/work-orders/new-work-order-page.ts": {
-  "hex": 7,
+  "hex": 2,
   "radius": 0,
   "shadow": 0
  },
@@ -475,22 +465,22 @@
   "shadow": 1
  },
  "libs/operations/purchasing/bills/vendor-bills.ts": {
-  "hex": 7,
+  "hex": 2,
   "radius": 0,
   "shadow": 0
  },
  "libs/operations/purchasing/debit-notes/vendor-debit-notes.ts": {
-  "hex": 5,
+  "hex": 2,
   "radius": 0,
   "shadow": 0
  },
  "libs/operations/purchasing/grn/goods-receipt-notes.ts": {
-  "hex": 7,
+  "hex": 2,
   "radius": 0,
   "shadow": 0
  },
  "libs/platform/account/auth-showcase.ts": {
-  "hex": 11,
+  "hex": 5,
   "radius": 0,
   "shadow": 0
  },
@@ -550,12 +540,12 @@
   "shadow": 0
  },
  "libs/service/field-service/amc/amc-contracts.ts": {
-  "hex": 16,
+  "hex": 5,
   "radius": 0,
   "shadow": 0
  },
  "libs/service/field-service/tickets/field-service-tickets.ts": {
-  "hex": 11,
+  "hex": 2,
   "radius": 0,
   "shadow": 0
  },
@@ -575,7 +565,7 @@
   "shadow": 0
  },
  "libs/service/reorder/reorder-buyers.ts": {
-  "hex": 13,
+  "hex": 5,
   "radius": 0,
   "shadow": 1
  },
@@ -625,7 +615,7 @@
   "shadow": 0
  },
  "libs/voice/calls/voice-web-widgets.ts": {
-  "hex": 5,
+  "hex": 4,
   "radius": 0,
   "shadow": 0
  }

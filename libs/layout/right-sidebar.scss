@@ -7,7 +7,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 0;
+  padding: var(--ar-space-3h) 0;
   /* Same language as the section tab strip: a light surface, items grouped in soft tracks. */
   background: linear-gradient(90deg, var(--ar-bg-50, var(--ar-white)), var(--ar-white));
   backdrop-filter: blur(10px);
@@ -140,7 +140,7 @@
   align-items: center;
   gap: var(--ar-space-2);
   width: 100%;
-  padding: 7px 10px;
+  padding: 7px var(--ar-space-2h);
   border: 0;
   border-radius: var(--ar-radius-control, 6px);
   background: transparent;
@@ -186,7 +186,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--ar-space-2);
-  padding-bottom: 10px;
+  padding-bottom: var(--ar-space-2h);
   border-bottom: 1px solid var(--ar-line-200);
   margin-bottom: var(--ar-space-3);
 }
@@ -234,7 +234,7 @@
 .rsb__help-list,
 .rsb__help-steps {
   margin: 0;
-  padding-left: 18px;
+  padding-left: var(--ar-space-4h);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-1);
@@ -306,12 +306,12 @@
 .rsb__help-dialogs {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }
 .rsb__help-dialog {
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
-  padding: 0 10px;
+  padding: 0 var(--ar-space-2h);
   font: 400 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
 }
 .rsb__help-dialog > summary {
@@ -321,7 +321,7 @@
   color: var(--ar-ink-800);
 }
 .rsb__help-dialog[open] {
-  padding-bottom: 10px;
+  padding-bottom: var(--ar-space-2h);
 }
 .rsb__help-opens {
   margin: 0 0 var(--ar-space-1);

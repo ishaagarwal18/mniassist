@@ -272,7 +272,7 @@ interface DraftLine extends PickedPart {
     .f {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       padding: var(--ar-space-4) var(--ar-space-6);
     }
     h2 {
@@ -283,21 +283,21 @@ interface DraftLine extends PickedPart {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 14px;
+      padding: var(--ar-space-3h);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .card header {
       display: flex;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: center;
       flex-wrap: wrap;
     }
     .line {
       margin: 0;
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-items: center;
       flex-wrap: wrap;
     }

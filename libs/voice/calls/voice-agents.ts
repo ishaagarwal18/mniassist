@@ -411,7 +411,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       display: flex;
       align-items: center;
       gap: var(--ar-space-2);
-      padding: 10px 14px;
+      padding: var(--ar-space-2h) var(--ar-space-3h);
       background: var(--ar-red-100);
       border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-chip);
@@ -433,7 +433,7 @@ import { ArGrid } from '@autoreach/ui/grid';
     }
 
     .create-form__actions {
-      padding-bottom: 2px;
+      padding-bottom: var(--ar-space-0h);
     }
 
     .directory__head {
@@ -495,8 +495,8 @@ import { ArGrid } from '@autoreach/ui/grid';
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 6px;
+      gap: var(--ar-space-1h);
+      margin-bottom: var(--ar-space-1h);
     }
 
     .agent-card__type {
@@ -506,7 +506,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       letter-spacing: 0.04em;
       color: var(--ar-ink-500);
       background: var(--ar-bg-100);
-      padding: 2px 6px;
+      padding: var(--ar-space-0h) var(--ar-space-1h);
       border-radius: var(--ar-radius-xs);
     }
 
@@ -520,14 +520,14 @@ import { ArGrid } from '@autoreach/ui/grid';
     .agent-card__body {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       flex: 1;
     }
 
     .agent-card__section-label {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--ar-ink-500);
@@ -547,7 +547,7 @@ import { ArGrid } from '@autoreach/ui/grid';
     .number-tag {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-chip);
@@ -571,7 +571,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       border: none;
       font-size: 1rem;
       line-height: 1;
-      padding: 0 2px;
+      padding: 0 var(--ar-space-0h);
       color: var(--ar-ink-400);
       cursor: pointer;
       display: inline-flex;
@@ -606,7 +606,7 @@ import { ArGrid } from '@autoreach/ui/grid';
 
     .agent-card__footer {
       border-top: 1px solid var(--ar-line-200);
-      padding-top: 14px;
+      padding-top: var(--ar-space-3h);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-3);
@@ -648,7 +648,7 @@ import { ArGrid } from '@autoreach/ui/grid';
 
     .confirm-actions {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
 
     .agent-card__history-pane {
@@ -674,14 +674,14 @@ import { ArGrid } from '@autoreach/ui/grid';
         color: var(--ar-ink-700);
         font-weight: 600;
         text-align: start;
-        padding: 6px 10px;
+        padding: var(--ar-space-1h) var(--ar-space-2h);
         border-bottom: 1px solid var(--ar-line-200);
         white-space: nowrap;
         z-index: 1;
       }
 
       tbody td {
-        padding: 6px 10px;
+        padding: var(--ar-space-1h) var(--ar-space-2h);
         border-bottom: 1px solid var(--ar-line-200);
         color: var(--ar-ink-900);
       }

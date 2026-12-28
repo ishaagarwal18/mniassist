@@ -92,7 +92,7 @@ export function stateOf(
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       min-height: 160px;
       padding: 28px var(--ar-space-4);
       text-align: center;
@@ -101,7 +101,7 @@ export function stateOf(
     }
     .st--loading {
       flex-direction: row;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .st__spin {
       width: 18px;
@@ -142,7 +142,7 @@ export function stateOf(
     .st__retry {
       margin-top: var(--ar-space-2);
       height: var(--ar-control-h);
-      padding: 0 14px;
+      padding: 0 var(--ar-space-3h);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       background: var(--ar-white);

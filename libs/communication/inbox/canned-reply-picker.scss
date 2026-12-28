@@ -1,6 +1,6 @@
 .cr {
-  margin-top: 6px;
-  padding: 10px;
+  margin-top: var(--ar-space-1h);
+  padding: var(--ar-space-2h);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -27,7 +27,7 @@
 .cr__item {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
   width: 100%;
   padding: var(--ar-space-2);
   border: 0;
@@ -50,7 +50,7 @@
 }
 
 .cr__short {
-  margin-left: 6px;
+  margin-left: var(--ar-space-1h);
   font-weight: 400;
   color: var(--ar-ink-500);
 }

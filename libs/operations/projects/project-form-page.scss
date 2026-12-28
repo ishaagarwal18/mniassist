@@ -11,7 +11,7 @@
   padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 .pf__layout {
   display: grid;
@@ -24,7 +24,7 @@
 .pf__main {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
   min-width: 0;
 }
 @include bp.tablet {
@@ -60,7 +60,7 @@
   color: var(--ar-ink-900);
 }
 .pf__head p {
-  margin: 2px 0 0;
+  margin: var(--ar-space-0h) 0 0;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
@@ -130,7 +130,7 @@
 .pf__picked {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: var(--ar-space-2) 10px;
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
@@ -177,7 +177,7 @@
 }
 .pf__date {
   position: relative;
-  padding-top: 14px;
+  padding-top: var(--ar-space-3h);
 }
 .pf__date::before {
   content: '';
@@ -210,11 +210,11 @@
 /* Owner & team */
 .pf__owner {
   max-width: 320px;
-  margin-bottom: 14px;
+  margin-bottom: var(--ar-space-3h);
 }
 .pf__team-label {
   display: block;
-  margin-bottom: 6px;
+  margin-bottom: var(--ar-space-1h);
 }
 .pf__team {
   display: flex;
@@ -224,7 +224,7 @@
 .pf__person {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   padding: var(--ar-space-1) 10px var(--ar-space-1) var(--ar-space-1);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-pill);
@@ -260,7 +260,7 @@
 .pf__summary {
   display: flex;
   flex-direction: column;
-  padding: 18px;
+  padding: var(--ar-space-4h);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-modal);
   background: var(--ar-surface);
@@ -289,7 +289,7 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin: 14px 0 10px;
+  margin: var(--ar-space-3h) 0 var(--ar-space-2h);
   padding: 10px var(--ar-space-3);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
@@ -304,7 +304,7 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: var(--ar-space-1);
-  margin-bottom: 6px;
+  margin-bottom: var(--ar-space-1h);
 }
 .pf__progress span {
   height: 4px;
@@ -315,7 +315,7 @@
   background: var(--ar-green-500);
 }
 .pf__summary h4 {
-  margin: 14px 0 6px;
+  margin: var(--ar-space-3h) 0 var(--ar-space-1h);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -345,7 +345,7 @@
   color: var(--ar-ink-600);
 }
 .pf__problem {
-  margin: 14px 0 0;
+  margin: var(--ar-space-3h) 0 0;
   padding: var(--ar-space-2) 10px;
   border-radius: var(--ar-radius-chip);
   background: var(--ar-amber-50);

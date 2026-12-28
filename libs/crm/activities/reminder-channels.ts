@@ -36,12 +36,12 @@ import { CHANNELS, hasChannel, toggleChannel } from './activity-links.logic';
   `,
   styles: `
     .rc {
-      margin: 0 0 10px;
+      margin: 0 0 var(--ar-space-2h);
       padding: 0;
       border: 0;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .rc__row {
       display: flex;
@@ -55,7 +55,7 @@ import { CHANNELS, hasChannel, toggleChannel } from './activity-links.logic';
     }
     .rc__check {
       display: inline-flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-items: center;
       cursor: pointer;
     }

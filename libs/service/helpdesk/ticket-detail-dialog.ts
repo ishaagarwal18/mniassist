@@ -237,7 +237,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
     .td__head {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .td__subject {
       font: 600 var(--ar-fs-lg) var(--ar-font-sans);
@@ -248,7 +248,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .td__due {
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
@@ -273,11 +273,11 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
     .td__rate {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .td__stars {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .td__star {
       padding: var(--ar-space-1) var(--ar-space-2);

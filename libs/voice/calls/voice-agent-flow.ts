@@ -219,7 +219,7 @@ import { VoiceAgentFlow, VoiceFlowStage } from './voice-agent.service';
       padding: var(--ar-space-2) var(--ar-space-3);
       border-inline-start: 3px solid var(--ar-line-200);
       display: grid;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .map figcaption {
       font-size: 0.85em;

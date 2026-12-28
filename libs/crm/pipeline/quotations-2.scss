@@ -32,7 +32,7 @@
       font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif) !important;
       text-transform: uppercase !important;
       letter-spacing: 0.04em !important;
-      padding: 7px 10px !important;
+      padding: 7px var(--ar-space-2h) !important;
       border-color: var(--ar-line-200) !important;
       height: 32px !important;
     }
@@ -75,7 +75,7 @@
     }
 
     td.e-rowcell {
-      padding: 5px 10px !important;
+      padding: 5px var(--ar-space-2h) !important;
       border-color: var(--ar-line-200) !important;
       color: var(--ar-ink-900);
       font-size: var(--ar-fs-xs);
@@ -267,7 +267,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-1);
-  padding: 2px 6px;
+  padding: var(--ar-space-0h) var(--ar-space-1h);
   background: var(--ar-blue-100);
   color: var(--ar-blue-700);
   border: 1px solid var(--ar-blue-200);
@@ -285,7 +285,7 @@
 .manual-badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px 6px;
+  padding: var(--ar-space-0h) var(--ar-space-1h);
   background: var(--ar-bg-100);
   color: var(--ar-ink-400);
   border-radius: 5px;
@@ -304,7 +304,7 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 2px 7px;
+  padding: var(--ar-space-0h) 7px;
   border-radius: var(--ar-radius-modal);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   letter-spacing: 0.02em;
@@ -452,14 +452,14 @@
 .cell-followup {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--ar-space-0h);
 }
 
 .fu-badge {
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-1);
-  padding: 1px 6px;
+  padding: 1px var(--ar-space-1h);
   border-radius: var(--ar-radius-xs);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   width: fit-content;
@@ -512,7 +512,7 @@
   align-items: center;
   gap: 3px;
   height: 24px;
-  padding: 0 6px;
+  padding: 0 var(--ar-space-1h);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-ink-500);
   background: var(--ar-bg-50);

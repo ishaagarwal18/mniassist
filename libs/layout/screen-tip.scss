@@ -60,7 +60,7 @@
   font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
 }
 .st__label {
-  margin: 2px 0 0;
+  margin: var(--ar-space-0h) 0 0;
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -70,7 +70,7 @@
   display: grid;
   gap: var(--ar-space-1);
   margin: 0;
-  padding-left: 18px;
+  padding-left: var(--ar-space-4h);
   font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
 }
 .st__actions {
@@ -99,7 +99,7 @@
   text-underline-offset: 2px;
 }
 .st__more {
-  padding: 6px 10px;
+  padding: var(--ar-space-1h) var(--ar-space-2h);
   background: var(--ar-line-100);
   color: var(--ar-ink-800);
 }
@@ -123,7 +123,7 @@
   font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   cursor: pointer;
   min-height: 32px;
-  padding: 0 6px;
+  padding: 0 var(--ar-space-1h);
 }
 .st--compact {
   padding: 6px var(--ar-space-2) 6px 14px;

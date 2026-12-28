@@ -80,7 +80,7 @@ export function toVariables(values: readonly string[]): Record<string, string> {
   styles: `
     .pv__vars {
       display: grid;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       margin-bottom: var(--ar-space-3);
     }
     .pv__msg {
@@ -92,13 +92,13 @@ export function toVariables(values: readonly string[]): Record<string, string> {
     }
     .pv__h {
       font-weight: 600;
-      margin: 0 0 6px;
+      margin: 0 0 var(--ar-space-1h);
     }
     .pv__b {
       margin: 0;
     }
     .pv__f {
-      margin: 6px 0 0;
+      margin: var(--ar-space-1h) 0 0;
       color: var(--ar-ink-500);
       font-size: var(--ar-fs-xs);
     }

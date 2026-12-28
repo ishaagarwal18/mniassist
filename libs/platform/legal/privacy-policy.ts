@@ -303,12 +303,12 @@ import { ArBrand } from '@autoreach/layout/brand';
     .pp__doc h1 {
       font: 700 24px var(--ar-font-sans);
       color: var(--ar-ink-900);
-      margin: 0 0 6px;
+      margin: 0 0 var(--ar-space-1h);
     }
     .pp__doc h2 {
       font: 600 var(--ar-fs-lg) var(--ar-font-sans);
       color: var(--ar-ink-900);
-      margin: 30px 0 10px;
+      margin: 30px 0 var(--ar-space-2h);
     }
     .pp__meta {
       color: var(--ar-ink-400);
@@ -320,7 +320,7 @@ import { ArBrand } from '@autoreach/layout/brand';
       padding-left: var(--ar-space-5);
     }
     .pp__doc li {
-      margin-bottom: 6px;
+      margin-bottom: var(--ar-space-1h);
     }
     .pp__table {
       width: 100%;
@@ -349,7 +349,7 @@ import { ArBrand } from '@autoreach/layout/brand';
         display: none;
       }
       .pp__table tr {
-        margin-bottom: 10px;
+        margin-bottom: var(--ar-space-2h);
         border: 1px solid var(--ar-line-200);
         border-radius: var(--ar-radius-control);
         overflow: hidden;
@@ -363,7 +363,7 @@ import { ArBrand } from '@autoreach/layout/brand';
       }
       .pp__table td::before {
         display: block;
-        margin-bottom: 2px;
+        margin-bottom: var(--ar-space-0h);
         font-size: var(--ar-fs-xs);
         font-weight: 600;
         text-transform: uppercase;

@@ -154,7 +154,7 @@ interface TreeRow {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 10px;
+      margin-bottom: var(--ar-space-2h);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
@@ -172,7 +172,7 @@ interface TreeRow {
     .perm {
       display: inline-flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       cursor: pointer;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);

@@ -31,19 +31,19 @@
   h1 {
     font: 700 24px var(--ar-font-sans);
     color: var(--ar-ink-900);
-    margin: 0 0 6px;
+    margin: 0 0 var(--ar-space-1h);
   }
   h2 {
     font: 600 var(--ar-fs-lg) var(--ar-font-sans);
     color: var(--ar-ink-900);
-    margin: 30px 0 10px;
+    margin: 30px 0 var(--ar-space-2h);
   }
   ul {
     margin: 0 0 var(--ar-space-3);
     padding-left: var(--ar-space-5);
   }
   li {
-    margin-bottom: 6px;
+    margin-bottom: var(--ar-space-1h);
   }
   a {
     color: var(--ar-teal-600);

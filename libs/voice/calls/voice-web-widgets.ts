@@ -451,7 +451,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       display: flex;
       align-items: center;
       gap: var(--ar-space-2);
-      padding: 10px 14px;
+      padding: var(--ar-space-2h) var(--ar-space-3h);
       background: var(--ar-red-100);
       border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-chip);
@@ -510,14 +510,14 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .color-picker-wrapper {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       height: 38px;
     }
 
     .color-picker-input {
       width: 44px;
       height: 38px;
-      padding: 2px;
+      padding: var(--ar-space-0h);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-chip);
       cursor: pointer;
@@ -532,7 +532,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
 
     .ww__toggle-row {
       grid-column: 1 / -1;
-      padding: 6px 0;
+      padding: var(--ar-space-1h) 0;
     }
 
     .toggle-control {
@@ -563,7 +563,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       padding: var(--ar-space-4);
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
 
     .preview-label {
@@ -585,7 +585,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .mock-browser__bar {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       padding: var(--ar-space-2) 10px;
       background: var(--ar-bg-200);
       border-bottom: 1px solid var(--ar-bg-100);
@@ -643,7 +643,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       right: 16px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       padding: var(--ar-space-2) 14px;
       border-radius: var(--ar-radius-pill);
       color: #ffffff;
@@ -709,7 +709,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       display: flex;
       align-items: center;
       gap: var(--ar-space-2);
-      margin-bottom: 6px;
+      margin-bottom: var(--ar-space-1h);
     }
 
     .widget-card__channel {
@@ -744,7 +744,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .widget-card__meter-section {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
 
     .meter-head {
@@ -777,14 +777,14 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     }
 
     .meter-fill--full {
-      background: #b42318;
+      background: var(--ar-red-600);
     }
 
     /* Domains */
     .widget-card__domains {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
 
     .domains-label {
@@ -798,7 +798,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .domains-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
 
     .domain-pill {
@@ -819,7 +819,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       padding: 10px var(--ar-space-3);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
 
     .code-head {
@@ -854,7 +854,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
 
     .widget-card__footer {
       border-top: 1px solid var(--ar-line-200);
-      padding-top: 14px;
+      padding-top: var(--ar-space-3h);
     }
 
     .widget-card__actions {

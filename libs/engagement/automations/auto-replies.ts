@@ -373,11 +373,11 @@ import {
       display: block;
       width: 100%;
       min-height: 72px;
-      margin-top: 10px;
+      margin-top: var(--ar-space-2h);
       resize: vertical;
     }
     .ar__gap {
-      margin-top: 10px;
+      margin-top: var(--ar-space-2h);
     }
     .ar__narrow {
       max-width: 340px;
@@ -389,8 +389,8 @@ import {
     .ar__week {
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      margin-top: 14px;
+      gap: var(--ar-space-1h);
+      margin-top: var(--ar-space-3h);
     }
     .ar__day {
       display: flex;
@@ -415,7 +415,7 @@ import {
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .ar__hol li {
       display: flex;

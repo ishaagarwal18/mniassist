@@ -158,7 +158,7 @@ interface AccountOption {
       padding: 3px;
       border-radius: var(--ar-radius-inset);
       border: 1px solid var(--ar-line-300);
-      gap: 2px;
+      gap: var(--ar-space-0h);
     }
     .sc__seg-btn {
       padding: 6px var(--ar-space-4);
@@ -195,7 +195,7 @@ interface AccountOption {
     .sc__chosen {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       min-height: 36px;
       font: 600 var(--ar-fs-sm) var(--ar-font-sans);
     }
@@ -232,7 +232,7 @@ interface AccountOption {
     }
     .sc__opt {
       display: flex;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: baseline;
       width: 100%;
       padding: 7px var(--ar-space-2);

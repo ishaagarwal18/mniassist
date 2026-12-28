@@ -134,7 +134,7 @@ import { ArSelect } from '@autoreach/ui/select';
   styles: `
     .cf {
       display: flex;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       align-items: flex-start;
     }
     .cf__icon {
@@ -153,7 +153,7 @@ import { ArSelect } from '@autoreach/ui/select';
     }
     .cf__text {
       min-width: 0;
-      padding-top: 2px;
+      padding-top: var(--ar-space-0h);
     }
     .cf__msg {
       margin: 0;
@@ -162,7 +162,7 @@ import { ArSelect } from '@autoreach/ui/select';
       overflow-wrap: anywhere;
     }
     .cf__details {
-      margin: 10px 0 0;
+      margin: var(--ar-space-2h) 0 0;
       padding: 10px var(--ar-space-3) 10px 28px;
       border-radius: var(--ar-radius-inset);
       background: var(--ar-bg-50);

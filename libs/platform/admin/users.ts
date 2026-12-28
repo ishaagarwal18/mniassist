@@ -318,7 +318,7 @@ interface Row extends IdentityUserDto {
     .u-contact {
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       min-width: 0;
     }
     .u-email {
@@ -334,17 +334,17 @@ interface Row extends IdentityUserDto {
       display: inline-flex;
       align-items: center;
       justify-content: flex-end;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       text-align: right;
       white-space: nowrap;
     }
     .ta-actions button {
       min-width: 32px;
-      padding: 0 6px;
+      padding: 0 var(--ar-space-1h);
     }
     .ta-empty {
       color: var(--ar-ink-400);
-      padding: 14px 0;
+      padding: var(--ar-space-3h) 0;
     }
     .link {
       border: 0;

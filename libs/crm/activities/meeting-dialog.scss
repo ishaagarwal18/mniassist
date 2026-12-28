@@ -46,7 +46,7 @@
   &__header-left {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--ar-space-2h);
   }
 
   &__icon {
@@ -96,7 +96,7 @@
 .mt-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 
 @include bp.small {
@@ -141,7 +141,7 @@
   &__btn {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--ar-space-1h);
     font-size: var(--ar-fs-xs);
     font-weight: 500;
     background: var(--ar-white, #ffffff);
@@ -177,14 +177,14 @@
 .mt-selected-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   padding: var(--ar-space-1) 0;
 }
 
 .mt-user-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   background: var(--ar-blue-50, #eff6ff);
   border: 1px solid var(--ar-blue-200, #bfdbfe);
   color: var(--ar-primary, #1e40af);
@@ -219,7 +219,7 @@
     cursor: pointer;
     font-size: var(--ar-fs-md);
     line-height: 1;
-    padding: 0 2px;
+    padding: 0 var(--ar-space-0h);
     font-weight: 700;
     border-radius: 50%;
 
@@ -268,7 +268,7 @@
   &__left {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--ar-space-2h);
   }
 
   &__checkbox {
@@ -343,7 +343,7 @@
   align-self: flex-start;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   background: transparent;
   border: none;
   font-size: var(--ar-fs-sm);
@@ -373,7 +373,7 @@
 
   ul {
     margin: var(--ar-space-1) 0 0;
-    padding-left: 18px;
+    padding-left: var(--ar-space-4h);
     font-size: var(--ar-fs-sm);
   }
 }
@@ -428,7 +428,7 @@
 
 .mt-err {
   margin: 0;
-  padding: 10px 14px;
+  padding: var(--ar-space-2h) var(--ar-space-3h);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-red-100, #fee2e2);
   border: 1px solid var(--ar-red-200, #fca5a5);
@@ -470,5 +470,5 @@
 .mt-slot-opt {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
 }

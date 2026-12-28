@@ -74,7 +74,7 @@ import { ArButton, ArCard } from '@autoreach/ui';
     .tl {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
   `,
 })

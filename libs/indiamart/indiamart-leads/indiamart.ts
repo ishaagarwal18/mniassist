@@ -571,18 +571,18 @@ type Tab = 'leads' | 'settings' | 'runs';
     @use 'breakpoints' as bp;
     .im {
       display: grid;
-      gap: 14px;
+      gap: var(--ar-space-3h);
       padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-8);
       align-content: start;
     }
     .im__tiles {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 10px;
+      gap: var(--ar-space-2h);
     }
     .im__tile {
       display: grid;
-      gap: 2px;
+      gap: var(--ar-space-0h);
       text-align: left;
       padding: 10px var(--ar-space-3);
       cursor: pointer;
@@ -615,7 +615,7 @@ type Tab = 'leads' | 'settings' | 'runs';
     .im__filters {
       display: flex;
       gap: var(--ar-space-2);
-      margin-bottom: 10px;
+      margin-bottom: var(--ar-space-2h);
     }
     .im__filters input {
       flex: 1;
@@ -624,7 +624,7 @@ type Tab = 'leads' | 'settings' | 'runs';
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 10px var(--ar-space-4);
-      margin: 10px 0;
+      margin: var(--ar-space-2h) 0;
     }
     .im__form label {
       display: grid;
@@ -633,7 +633,7 @@ type Tab = 'leads' | 'settings' | 'runs';
     }
     .im__form .im__check {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-items: center;
     }
     .im__wide {
@@ -657,7 +657,7 @@ type Tab = 'leads' | 'settings' | 'runs';
     }
     .im__detail {
       display: grid;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .im__detail textarea,

@@ -11,6 +11,8 @@ import { firstValueFrom } from 'rxjs';
 
 import { CannedReplyService } from '@autoreach/api/messaging/canned-reply.service';
 import type { CannedReplyDto } from '@autoreach/api/messaging/models';
+import { errorMessage } from '@autoreach/core/util/error-message';
+import { ArState } from '@autoreach/ui';
 
 /**
  * Saved replies for the composer, filtered by folder and search. Picking one renders it for this conversation
@@ -18,6 +20,7 @@ import type { CannedReplyDto } from '@autoreach/api/messaging/models';
  */
 @Component({
   selector: 'ar-canned-reply-picker',
+  imports: [ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './canned-reply-picker.scss',
   template: `
@@ -56,7 +59,15 @@ import type { CannedReplyDto } from '@autoreach/api/messaging/models';
             </button>
           </li>
         } @empty {
-          <li class="cr__empty">{{ loading() ? 'Loading…' : 'No saved replies match.' }}</li>
+          <li class="cr__empty">
+            @if (loadError(); as e) {
+              <ar-state [error]="true" [errorTitle]="e" what="saved replies" (retry)="search()" />
+            } @else if (loading()) {
+              <ar-state [loading]="true" what="saved replies" />
+            } @else {
+              <ar-state [empty]="true" emptyTitle="No saved replies match." />
+            }
+          </li>
         }
       </ul>
     </div>
@@ -73,6 +84,7 @@ export class ArCannedReplyPicker implements OnInit {
   protected readonly query = signal('');
   protected readonly folder = signal('');
   protected readonly loading = signal(true);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly busy = signal(false);
   private generation = 0;
 
@@ -87,13 +99,17 @@ export class ArCannedReplyPicker implements OnInit {
   protected async search(): Promise<void> {
     const gen = ++this.generation;
     this.loading.set(true);
+    this.loadError.set(null);
     try {
       const list = await firstValueFrom(
         this.api.search(this.query().trim(), this.folder(), { skipHandleError: true }),
       );
       if (gen === this.generation) this.replies.set(list.items ?? []);
-    } catch {
-      if (gen === this.generation) this.replies.set([]);
+    } catch (e: unknown) {
+      if (gen === this.generation) {
+        this.replies.set([]);
+        this.loadError.set(errorMessage(e, 'The saved replies could not be loaded.'));
+      }
     } finally {
       if (gen === this.generation) this.loading.set(false);
     }

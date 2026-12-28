@@ -11,7 +11,7 @@
   padding: var(--ar-space-4) var(--ar-space-6) 28px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
   max-width: 1150px;
 }
 /* Let the editor and library flow at their full height inside the scroll area. */
@@ -41,9 +41,9 @@
 .fc__grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 10px;
+  gap: var(--ar-space-2h);
   align-items: end;
-  margin-bottom: 10px;
+  margin-bottom: var(--ar-space-2h);
 }
 .fc__wide {
   grid-column: span 2;
@@ -65,7 +65,7 @@
   display: flex;
   gap: var(--ar-space-2);
   align-items: center;
-  margin-bottom: 6px;
+  margin-bottom: var(--ar-space-1h);
 }
 .fc__row input {
   flex: 1 1 160px;
@@ -153,7 +153,7 @@
   gap: var(--ar-space-3);
   justify-content: space-between;
   align-items: flex-start;
-  padding: 10px 0;
+  padding: var(--ar-space-2h) 0;
   border-top: 1px solid var(--ar-line-100);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
@@ -167,12 +167,12 @@
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
 .fc__runs li {
-  padding: 6px 0;
+  padding: var(--ar-space-1h) 0;
   border-top: 1px solid var(--ar-line-100);
 }
 .fc__problems {
-  margin: 10px 0;
-  padding-left: 18px;
+  margin: var(--ar-space-2h) 0;
+  padding-left: var(--ar-space-4h);
   color: var(--ar-amber-700);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }

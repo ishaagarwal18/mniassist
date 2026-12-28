@@ -1,6 +1,6 @@
 .bs {
   display: grid;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 
 .bs__frame {

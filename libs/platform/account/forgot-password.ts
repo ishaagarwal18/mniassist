@@ -108,7 +108,7 @@ import { ArAuthShell } from './auth-shell';
   `,
   styles: `
     .lg__ok {
-      margin: 0 0 14px;
+      margin: 0 0 var(--ar-space-3h);
       padding: 10px var(--ar-space-3);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-bg-100);

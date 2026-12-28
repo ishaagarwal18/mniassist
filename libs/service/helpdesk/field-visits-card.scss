@@ -3,8 +3,8 @@
 }
 
 .fv + .fv {
-  margin-top: 14px;
-  padding-top: 14px;
+  margin-top: var(--ar-space-3h);
+  padding-top: var(--ar-space-3h);
   border-top: 1px solid var(--ar-line-200);
 }
 
@@ -29,7 +29,7 @@
 }
 
 .fv__meta {
-  margin: 6px 0 0;
+  margin: var(--ar-space-1h) 0 0;
 }
 
 .fv__notes {
@@ -54,8 +54,8 @@
 .fv__photos {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
-  gap: 6px;
-  margin-top: 10px;
+  gap: var(--ar-space-1h);
+  margin-top: var(--ar-space-2h);
 }
 
 .fv__photo {

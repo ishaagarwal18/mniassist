@@ -293,7 +293,7 @@ const EMPTY: Draft = {
     .tm__row-actions {
       display: flex;
       justify-content: flex-end;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .tm__strategies {
       display: flex;
@@ -304,7 +304,7 @@ const EMPTY: Draft = {
     .tm__strat {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       padding: var(--ar-space-2) var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
@@ -323,7 +323,7 @@ const EMPTY: Draft = {
     .tm__people-picker {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       max-height: 160px;
       overflow-y: auto;
       padding: var(--ar-space-2);

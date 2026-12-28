@@ -327,7 +327,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
       padding: var(--ar-space-4) var(--ar-space-5) var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: var(--ar-space-3h);
     }
     .grp {
       background: var(--ar-white);
@@ -340,7 +340,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
     }
     .grp__h {
       display: flex;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: center;
       flex-wrap: wrap;
       font: 500 var(--ar-fs-md) var(--ar-font-sans);
@@ -359,7 +359,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
     }
     .row {
       display: flex;
-      gap: 10px;
+      gap: var(--ar-space-2h);
       align-items: center;
       flex-wrap: wrap;
       padding: var(--ar-space-2) 0;
@@ -432,7 +432,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
     }
     .sp__empty {
       display: grid;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       padding: var(--ar-space-6) var(--ar-space-5);
       border: 1px dashed var(--ar-line-300);
       border-radius: var(--ar-radius-card);
@@ -460,7 +460,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
       color: var(--ar-good-600, #067647);
     }
     .sp__ok a {
-      margin-left: 6px;
+      margin-left: var(--ar-space-1h);
       color: var(--ar-teal-700, #0f766e);
     }
     @include bp.phone {

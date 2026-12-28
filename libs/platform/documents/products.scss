@@ -8,7 +8,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   padding: 14px var(--ar-space-6) 0;
 }
 .pd__bar ar-search-box {
@@ -23,7 +23,7 @@
 .pd__chk {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
@@ -39,7 +39,7 @@
   color: var(--ar-ink-400);
 }
 .pd__note {
-  margin: 0 0 10px;
+  margin: 0 0 var(--ar-space-2h);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-600);
 }
@@ -49,8 +49,8 @@
   resize: vertical;
 }
 .pd__skipped {
-  margin: 0 0 10px;
-  padding-left: 18px;
+  margin: 0 0 var(--ar-space-2h);
+  padding-left: var(--ar-space-4h);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-600);
 }

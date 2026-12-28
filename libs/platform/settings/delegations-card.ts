@@ -95,12 +95,12 @@ import { MAX_DELEGATION_DAYS, delegationPeriod, indianToday } from './delegation
   `,
   styles: `
     .dg {
-      margin: 0 0 10px;
+      margin: 0 0 var(--ar-space-2h);
       padding: 0;
       list-style: none;
     }
     .dg__h {
-      margin: 14px 0 6px;
+      margin: var(--ar-space-3h) 0 var(--ar-space-1h);
       font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
@@ -123,7 +123,7 @@ import { MAX_DELEGATION_DAYS, delegationPeriod, indianToday } from './delegation
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .dg__muted {
-      margin: 0 0 10px;
+      margin: 0 0 var(--ar-space-2h);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }

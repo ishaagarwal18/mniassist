@@ -61,7 +61,7 @@ import { campaignLinkGroups } from './campaign-links.logic';
       margin: 0 0 0.4rem;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       font: 700 0.72rem var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.06em;
@@ -73,12 +73,12 @@ import { campaignLinkGroups } from './campaign-links.logic';
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 2px;
+      gap: var(--ar-space-0h);
     }
     .cl__link {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       padding: var(--ar-space-1) 6px;
       border-radius: var(--ar-radius-chip);
       text-decoration: none;
@@ -100,7 +100,7 @@ import { campaignLinkGroups } from './campaign-links.logic';
     }
     .cl__hint {
       display: block;
-      padding: 0 6px 2px;
+      padding: 0 var(--ar-space-1h) var(--ar-space-0h);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }

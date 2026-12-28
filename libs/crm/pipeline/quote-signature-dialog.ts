@@ -288,7 +288,7 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
   `,
   styles: `
     .qs__note {
-      margin: 0 0 10px;
+      margin: 0 0 var(--ar-space-2h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
@@ -342,7 +342,7 @@ const TONE: Record<SignatureRequestStatus, ChipTone> = {
     .qs__row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .qs__h {
       margin: var(--ar-space-4) 0 6px;

@@ -193,7 +193,7 @@ type Decision = { adjustment: StockAdjustmentDto; approve: boolean };
     }
     .ad__radio {
       display: flex;
-      gap: 6px;
+      gap: var(--ar-space-1h);
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
@@ -204,7 +204,7 @@ type Decision = { adjustment: StockAdjustmentDto; approve: boolean };
       padding: var(--ar-space-4);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: var(--ar-space-1h);
     }
     .adj header {
       display: flex;

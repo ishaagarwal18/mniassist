@@ -6,7 +6,7 @@
   padding: 1.1rem 1.25rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: var(--ar-space-3h);
 }
 .bp__head {
   display: flex;
@@ -20,14 +20,14 @@
   color: var(--ar-ink-900);
 }
 .bp__head p {
-  margin: 2px 0 0;
+  margin: var(--ar-space-0h) 0 0;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
 .bp__totals {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-  gap: 10px;
+  gap: var(--ar-space-2h);
   margin: 0;
 }
 .bp__totals dt {
@@ -35,7 +35,7 @@
   color: var(--ar-ink-400);
 }
 .bp__totals dd {
-  margin: 2px 0 0;
+  margin: var(--ar-space-0h) 0 0;
   font: 600 var(--ar-fs-md) var(--ar-font-sans);
   font-variant-numeric: tabular-nums;
 }
@@ -69,7 +69,7 @@
 .bp__bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 .bp__muted {
   margin: 0;

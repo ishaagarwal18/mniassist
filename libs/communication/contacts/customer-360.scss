@@ -147,7 +147,7 @@
 .btn-inline-copy {
   background: transparent;
   border: none;
-  padding: 2px;
+  padding: var(--ar-space-0h);
   color: var(--ar-ink-400);
   cursor: pointer;
   border-radius: 3px;

@@ -21,7 +21,7 @@
   padding: var(--ar-space-5) 22px;
 }
 .block__t {
-  margin: 0 0 14px;
+  margin: 0 0 var(--ar-space-3h);
   font: 600 var(--ar-fs-md) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
@@ -32,14 +32,14 @@
 }
 .block__actions {
   display: flex;
-  gap: 10px;
+  gap: var(--ar-space-2h);
   margin-top: var(--ar-space-4);
 }
 
 .logo-row {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: var(--ar-space-4h);
 }
 .logo-preview {
   width: 64px;
@@ -64,7 +64,7 @@
 }
 .logo-actions {
   display: flex;
-  gap: 10px;
+  gap: var(--ar-space-2h);
 }
 
 .color-grid {
@@ -99,7 +99,7 @@
   width: 36px;
   height: 36px;
   flex: none;
-  padding: 2px;
+  padding: var(--ar-space-0h);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-control);
   background: var(--ar-white);

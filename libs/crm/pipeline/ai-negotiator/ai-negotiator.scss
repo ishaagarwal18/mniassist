@@ -77,7 +77,7 @@
 .ng__kpis {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
+  gap: var(--ar-space-2h);
   width: 100%;
   box-sizing: border-box;
 
@@ -93,8 +93,8 @@
 .ng-kpi-card {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding: 10px 14px;
+  gap: var(--ar-space-0h);
+  padding: var(--ar-space-2h) var(--ar-space-3h);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
@@ -132,7 +132,7 @@
   .kpi-top {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--ar-space-1h);
     min-height: 20px;
   }
 
@@ -177,7 +177,7 @@
     margin-left: auto;
     font-size: var(--ar-fs-xs);
     font-weight: 600;
-    padding: 1px 6px;
+    padding: 1px var(--ar-space-1h);
     border-radius: var(--ar-radius-pill);
     background: var(--ar-amber-100);
     color: var(--ar-amber-600);
@@ -234,7 +234,7 @@
 .ng__tab-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--ar-space-1h);
   padding: 5px var(--ar-space-3);
   border: 0;
   border-radius: var(--ar-radius-chip);
@@ -304,7 +304,7 @@
 
   .ng__empty-illustration {
     position: relative;
-    margin-bottom: 14px;
+    margin-bottom: var(--ar-space-3h);
   }
 
   .ng__empty-icon-wrap {
@@ -321,7 +321,7 @@
   }
 
   .ng__empty-title {
-    margin: 0 0 6px;
+    margin: 0 0 var(--ar-space-1h);
     font: 600 var(--ar-fs-lg) var(--ar-font-sans, system-ui, sans-serif);
     color: var(--ar-ink-900);
     letter-spacing: -0.01em;
@@ -337,7 +337,7 @@
   .ng__empty-actions {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: var(--ar-space-2h);
     flex-wrap: wrap;
     justify-content: center;
   }
@@ -349,7 +349,7 @@
 .ng__split {
   display: grid;
   grid-template-columns: minmax(290px, 340px) minmax(0, 1fr);
-  gap: 14px;
+  gap: var(--ar-space-3h);
   align-items: start;
 
   @include bp.tablet {
@@ -502,7 +502,7 @@
   .ng__status-chip {
     font-size: var(--ar-fs-xs);
     font-weight: 600;
-    padding: 1px 6px;
+    padding: 1px var(--ar-space-1h);
     border-radius: var(--ar-radius-xs);
     flex-shrink: 0;
   }
@@ -510,7 +510,7 @@
   .ng__item-mid {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: var(--ar-space-1h);
     font-size: var(--ar-fs-xs);
     color: var(--ar-ink-500);
   }
@@ -554,13 +554,13 @@
     gap: var(--ar-space-2);
     font-size: var(--ar-fs-xs);
     color: var(--ar-ink-400);
-    margin-top: 2px;
+    margin-top: var(--ar-space-0h);
   }
 
   .ng__round-badge {
     background: var(--ar-bg-100);
     border: 1px solid var(--ar-line-200);
-    padding: 1px 6px;
+    padding: 1px var(--ar-space-1h);
     border-radius: var(--ar-radius-xs);
     font-weight: 600;
     font-size: var(--ar-fs-xs);
@@ -614,7 +614,7 @@
   justify-content: center;
   text-align: center;
   padding: 48px var(--ar-space-6);
-  gap: 10px;
+  gap: var(--ar-space-2h);
   color: var(--ar-ink-400);
 
   .empty-icon-muted {
