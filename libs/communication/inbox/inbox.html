@@ -249,7 +249,7 @@
     </ul>
   </section>
 
-  <section class="thread" aria-label="Conversation">
+  <section class="thread" [class.thread--details]="headOpen()" aria-label="Conversation">
     <p class="ar-sr-only" aria-live="polite" aria-atomic="true">{{ liveAnnouncement() }}</p>
     @if (selected(); as thread) {
       <header class="thread__head">
@@ -305,6 +305,16 @@
             </span>
           </div>
 
+          <button
+            type="button"
+            class="thread__details-toggle"
+            aria-label="Conversation details"
+            title="Status, labels, call and notes"
+            [attr.aria-expanded]="headOpen()"
+            (click)="headOpen.set(!headOpen())"
+          >
+            <ar-icon name="chevdown" [size]="18" />
+          </button>
           <div class="thread__primary">
             @if (canAssign()) {
               <span class="thread__snooze">

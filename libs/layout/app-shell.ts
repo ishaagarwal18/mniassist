@@ -126,6 +126,9 @@ import { ArSubNav } from './sub-nav';
     :host {
       display: flex;
       height: 100vh;
+      /* The visible height: on a phone 100vh counts the area under the address bar and the keyboard, which pushed the
+         bottom of a full-height page (an inbox composer) out of view. Browsers without dvh keep the line above. */
+      height: 100dvh;
       overflow: hidden;
       background: var(--ar-bg-100);
     }
