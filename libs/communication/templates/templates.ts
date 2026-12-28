@@ -17,7 +17,7 @@ import {
 } from '@autoreach/core/models/template.model';
 import { ArTemplateTabs } from '@autoreach/layout/template-tabs';
 import { ArTopbar } from '@autoreach/layout/topbar';
-import { ArButton, ArChip, ArSearchBox, ArStatTile } from '@autoreach/ui';
+import { ArButton, ArChip, ArSearchBox, ArStatTile, ArState } from '@autoreach/ui';
 import { ChipTone } from '@autoreach/ui/chip';
 import { HostTemplateLibraryDto } from '@autoreach/api/messaging/models';
 import { TemplateComponentKind } from '@autoreach/api/messaging/template-component-kind.enum';
@@ -57,6 +57,7 @@ const QUALITY_TONE: Record<TemplateQuality, ChipTone> = {
     ArChip,
     ArSearchBox,
     ArStatTile,
+    ArState,
     ArTemplateLanguages,
     ArTemplateTabs,
   ],

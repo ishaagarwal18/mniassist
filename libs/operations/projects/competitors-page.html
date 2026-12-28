@@ -7,12 +7,13 @@
 </ar-topbar>
 
 <div class="cb ar-scroll">
-  @if (loading()) {
-    <p class="cb__muted" role="status">Loading competitor brands…</p>
-  } @else if (error(); as message) {
-    <ar-banner tone="bad">{{ message }}</ar-banner>
-    <div><button ar-button type="button" variant="ghost" (click)="load()">Retry</button></div>
-  } @else {
+  <ar-state
+    [loading]="loading()"
+    [error]="!!error()"
+    [errorTitle]="error()"
+    what="competitor brands"
+    (retry)="load()"
+  >
     <div class="cb__layout">
       <ar-card heading="Competitor directory">
         <div class="cb__toolbar">
@@ -164,5 +165,5 @@
         </ar-card>
       </div>
     </div>
-  }
+  </ar-state>
 </div>

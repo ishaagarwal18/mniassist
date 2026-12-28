@@ -20,7 +20,7 @@ import {
   WhatsAppCallDto,
   WhatsAppCallService,
 } from '@autoreach/api/messaging/whats-app-call.service';
-import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
 import type { ChipTone } from '@autoreach/ui/chip';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '@autoreach/ui/grid';
@@ -36,6 +36,7 @@ import { ArGrid } from '@autoreach/ui/grid';
     ArButton,
     ArChip,
     ArDialog,
+    ArState,
     LocalizationPipe,
     ArGrid,
     GridModule,
@@ -161,8 +162,13 @@ import { ArGrid } from '@autoreach/ui/grid';
         </div>
       </section>
 
-      @if (rows().length === 0 && !loading()) {
-        <p class="wa__hint">No WhatsApp calls yet.</p>
+      @if (rows().length === 0) {
+        <ar-state
+          [loading]="loading()"
+          [empty]="true"
+          what="calls"
+          emptyTitle="No WhatsApp calls yet."
+        />
       } @else {
         @if (canRecordings() && selected().size > 0) {
           <div class="wa__bulk" role="region" aria-label="Selected calls">
