@@ -383,7 +383,7 @@ ar-password-field > input {
 
 /* Common responsive grid system (ui/grid.ts):
    - <= 1100px container (.ar-grid--medium): keeps original table layout, unwraps into full-page scroll so more rows show cleanly.
-   - <= 900px container (.ar-grid--compact): 2-column Quotation-style card grid on tablets / narrow windows.
+   - screens < 1024px wide (.ar-grid--compact): 2-column card grid on tablets; from 1024px up a grid is a table.
    - <= 640px container (.ar-grid--phone): 1-column stacked cards on phones, with zero horizontal scroll. */
 .shell__content > :not(router-outlet):has(ejs-grid.ar-grid--medium, ejs-grid.ar-grid--compact, ejs-grid.ar-grid--phone):not(#_):not(#_) {
   overflow-y: auto !important;
