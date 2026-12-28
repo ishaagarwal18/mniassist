@@ -20,7 +20,7 @@ import {
   VoiceCallMode,
   VoiceCallStatus,
 } from '@autoreach/api/voice';
-import { ArButton, ArChip, ArIcon, ArSearchBox } from '@autoreach/ui';
+import { ArButton, ArChip, ArIcon, ArSearchBox, ArState } from '@autoreach/ui';
 import { ChipTone } from '@autoreach/ui/chip';
 import { errorMessage } from '@autoreach/core/util/error-message';
 import { ArCallOutcomeDialog } from './call-outcome-dialog';
@@ -51,7 +51,7 @@ const STATUS_TONE: Record<VoiceCallStatus, ChipTone> = {
 /** The call log: who was called, how it ended, and what the rep said came of it. Calls waiting for an outcome can be listed on their own. */
 @Component({
   selector: 'ar-calls',
-  imports: [ArTopbar, ArButton, ArChip, ArIcon, ArSearchBox, ArCallOutcomeDialog],
+  imports: [ArTopbar, ArButton, ArChip, ArIcon, ArSearchBox, ArState, ArCallOutcomeDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './calls.html',
   styleUrl: './calls.scss',
@@ -123,6 +123,11 @@ export class ArCalls {
       if (this.anyLive()) this.tick.update((n) => n + 1);
     }, 8000);
     inject(DestroyRef).onDestroy(() => clearInterval(timer));
+  }
+
+  protected reload(): void {
+    this.loading.set(true);
+    void this.load();
   }
 
   private async load(): Promise<void> {

@@ -5,7 +5,8 @@ import { firstValueFrom } from 'rxjs';
 
 import { FlowService } from '@autoreach/api/flows/flow.service';
 import type { FlowResponseDto } from '@autoreach/api/flows/models';
-import { ArButton } from '@autoreach/ui';
+import { ArButton, ArState } from '@autoreach/ui';
+import { errorMessage } from '@autoreach/core/util/error-message';
 
 /** A submitted Flow's answers as label/value pairs; anything that isn't a flat JSON object is shown raw. */
 export function responseFields(
@@ -31,7 +32,7 @@ export function responseFields(
 /** The answers customers submitted through one Flow, newest first, with a link to any enquiry it created. */
 @Component({
   selector: 'ar-flow-responses',
-  imports: [ArButton, DatePipe, RouterLink],
+  imports: [ArButton, ArState, DatePipe, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
@@ -56,6 +57,13 @@ export function responseFields(
     }
   `,
   template: `
+    @if (loadError(); as e) {
+      <ar-state [error]="true" [errorTitle]="e" what="responses" (retry)="retry()" />
+    } @else if (loading() && !responses().length) {
+      <ar-state [loading]="true" what="responses" />
+    } @else if (!responses().length) {
+      <ar-state [empty]="true" emptyTitle="Nobody has submitted this Flow yet." />
+    }
     <ul class="wp__list">
       @for (r of responses(); track r.id) {
         <li class="wp__item">
@@ -72,10 +80,6 @@ export function responseFields(
           @if (r.createdEnquiryId) {
             <a routerLink="/enquiries" [queryParams]="{ open: r.createdEnquiryId }">Open enquiry</a>
           }
-        </li>
-      } @empty {
-        <li class="wp__empty">
-          {{ loading() ? 'Loading…' : 'Nobody has submitted this Flow yet.' }}
         </li>
       }
     </ul>
@@ -96,6 +100,7 @@ export class ArFlowResponses implements OnInit {
   protected readonly responses = signal<FlowResponseDto[]>([]);
   protected readonly total = signal(0);
   protected readonly loading = signal(true);
+  protected readonly loadError = signal<string | null>(null);
 
   async ngOnInit(): Promise<void> {
     await this.load(0);
@@ -119,8 +124,17 @@ export class ArFlowResponses implements OnInit {
       this.responses.update((list) =>
         skip === 0 ? (page.items ?? []) : [...list, ...(page.items ?? [])],
       );
-    } catch {
-      /* keep what is shown */
+      this.loadError.set(null);
+    } catch (e: unknown) {
+      // A failed first page is an error, not "nobody has submitted"; a failed "Show more" keeps what is shown.
+      if (skip === 0) this.loadError.set(errorMessage(e, 'The responses could not be loaded.'));
     }
+  }
+
+  protected async retry(): Promise<void> {
+    this.loading.set(true);
+    this.loadError.set(null);
+    await this.load(0);
+    this.loading.set(false);
   }
 }
