@@ -14,6 +14,8 @@ import {
   StockLocationDto,
 } from '@autoreach/api/inventory/inventory.service';
 import { ProductService } from '@autoreach/api/library/product.service';
+import { PartDetailsService } from '@autoreach/api/inventory/catalogue.service';
+import { ArScanBox } from '@autoreach/ui/scan-box';
 import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
 import { qty } from './stock-logic';
 
@@ -32,7 +34,7 @@ const SCOPE_LABEL: Record<CycleCountScope, string> = {
  */
 @Component({
   selector: 'ar-cycle-counts',
-  imports: [ArTopbar, ArButton, ArChip, ArDialog, RouterLink],
+  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArScanBox, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -115,6 +117,9 @@ const SCOPE_LABEL: Record<CycleCountScope, string> = {
             </button>
           </header>
           @if (openId() === c.id) {
+            @if (c.state === 'Counting' && canManage()) {
+              <ar-scan-box label="Scan a part to count one" (code)="scan(c, $event)" />
+            }
             <table [attr.aria-label]="'Lines of ' + c.number">
               <thead>
                 <tr>
@@ -358,6 +363,7 @@ const SCOPE_LABEL: Record<CycleCountScope, string> = {
 export class ArCycleCounts {
   private readonly api = inject(InventoryService);
   private readonly productsApi = inject(ProductService);
+  private readonly partsApi = inject(PartDetailsService);
   private readonly permissions = inject(PermissionService);
   protected readonly canManage = grantedPolicy('AutoReach.Inventory.Manage', this.permissions);
 
@@ -440,6 +446,29 @@ export class ArCycleCounts {
       ),
     );
     this.openId.set(c.id);
+  }
+
+  /** A scanned part adds one to its line's counted quantity. */
+  protected async scan(c: CycleCountDto, code: string): Promise<void> {
+    this.error.set(null);
+    this.notice.set(null);
+    try {
+      const hit = await firstValueFrom(this.partsApi.getByBarcode(code));
+      const line = hit && c.lines.find((l) => l.partNumber === hit.partNumber);
+      if (!hit || !line) {
+        this.error.set(
+          hit
+            ? `${hit.partNumber} is not on this count.`
+            : 'No part has that barcode or part number.',
+        );
+        return;
+      }
+      const now = (Number((this.entered()[line.id] ?? '').replace(/,/g, '')) || 0) + 1;
+      this.enter(line.id, String(now));
+      this.notice.set(`${line.partNumber}: counted ${now}.`);
+    } catch (e: unknown) {
+      this.error.set(readApiError(e, 'The lookup failed.'));
+    }
   }
 
   protected enter(lineId: string, value: string): void {

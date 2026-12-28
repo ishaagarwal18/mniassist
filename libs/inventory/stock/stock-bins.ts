@@ -8,6 +8,7 @@ import {
 } from '@autoreach/api/inventory/inventory.service';
 import { LabelDto, PartDetailsService } from '@autoreach/api/inventory/catalogue.service';
 import { ArButton } from '@autoreach/ui';
+import { ArLabelPrint, PrintLabel } from './label-print';
 
 /**
  * Bins inside the stock locations: a shelf, a rack, a zone. A part has a usual bin at each location, and every movement names the
@@ -15,7 +16,7 @@ import { ArButton } from '@autoreach/ui';
  */
 @Component({
   selector: 'ar-stock-bins',
-  imports: [ArButton],
+  imports: [ArButton, ArLabelPrint],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="bins">
@@ -27,13 +28,22 @@ import { ArButton } from '@autoreach/ui';
             >{{ b.locationName }}{{ b.zone ? ' · zone ' + b.zone : ''
             }}{{ b.maxCapacity ? ' · holds ' + b.maxCapacity : '' }}</span
           >
-          <button ar-button type="button" variant="ghost" (click)="label(b)">Label</button>
+          <button ar-button type="button" variant="ghost" (click)="printOne(b)">Print</button>
+          <button ar-button type="button" variant="ghost" (click)="label(b)">ZPL</button>
           <button ar-button type="button" variant="ghost" [disabled]="busy()" (click)="toggle(b)">
             {{ b.isActive ? 'Stop using' : 'Use again' }}
           </button>
         </div>
       } @empty {
         <p class="bin-hint">No bins yet. Add one for each shelf or rack you want a part kept on.</p>
+      }
+      @if (bins().length) {
+        <button ar-button type="button" variant="ghost" (click)="printAll()">
+          Print all bin labels
+        </button>
+      }
+      @if (toPrint().length) {
+        <ar-label-print [labels]="toPrint()" (closed)="toPrint.set([])" />
       }
       @if (zpl(); as z) {
         <div class="bin-label">
@@ -147,6 +157,7 @@ export class ArStockBins {
   protected readonly capacity = signal('');
   protected readonly busy = signal(false);
   protected readonly zpl = signal<LabelDto | null>(null);
+  protected readonly toPrint = signal<PrintLabel[]>([]);
   protected readonly error = signal<string | null>(null);
 
   constructor() {
@@ -188,6 +199,22 @@ export class ArStockBins {
     } finally {
       this.busy.set(false);
     }
+  }
+
+  private binLabel(b: StockBinDto): PrintLabel {
+    return { code: b.code, title: b.code, line: b.locationName };
+  }
+
+  protected printOne(b: StockBinDto): void {
+    this.toPrint.set([this.binLabel(b)]);
+  }
+
+  protected printAll(): void {
+    this.toPrint.set(
+      this.bins()
+        .filter((b) => b.isActive)
+        .map((b) => this.binLabel(b)),
+    );
   }
 
   protected async label(b: StockBinDto): Promise<void> {
