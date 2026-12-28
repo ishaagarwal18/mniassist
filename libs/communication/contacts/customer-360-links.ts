@@ -72,7 +72,7 @@ import { customerLinkGroups } from './customer-360-links.logic';
   styles: `
     @use 'breakpoints' as bp;
     .cl {
-      background: #ffffff;
+      background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: 16px;
       box-shadow:
@@ -100,37 +100,37 @@ import { customerLinkGroups } from './customer-360-links.logic';
     .cl__title {
       margin: 0;
       font: 700 1.0625rem/1.3 var(--ar-font-sans);
-      color: #0f172a;
+      color: var(--ar-ink-900);
       letter-spacing: -0.01em;
     }
     .cl__sub {
       margin: 0;
       font: 400 0.8125rem/1.3 var(--ar-font-sans);
-      color: #64748b;
+      color: var(--ar-ink-400);
     }
     .cl__btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: #ffffff;
+      background: var(--ar-white);
       cursor: pointer;
       border: 1px solid var(--ar-line-200);
       border-radius: 8px;
       padding: 6px 12px;
       font: 500 0.8125rem var(--ar-font-sans);
-      color: #334155;
+      color: var(--ar-ink-700);
       text-decoration: none;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
       transition: all 0.16s ease;
 
       ar-icon {
-        color: #64748b;
+        color: var(--ar-ink-400);
       }
 
       &:hover {
         background: var(--ar-bg-50);
         border-color: var(--ar-line-300);
-        color: #0f172a;
+        color: var(--ar-ink-900);
         transform: translateY(-1px);
       }
     }
@@ -150,7 +150,7 @@ import { customerLinkGroups } from './customer-360-links.logic';
       transition: all 0.18s ease;
 
       &:hover {
-        background: #ffffff;
+        background: var(--ar-white);
         border-color: var(--ar-line-300);
         box-shadow: 0 4px 12px -2px rgba(15, 23, 42, 0.05);
       }
@@ -168,7 +168,7 @@ import { customerLinkGroups } from './customer-360-links.logic';
       border-radius: 7px;
       background: var(--ar-blue-100);
       border: 1px solid var(--ar-blue-200);
-      color: #2563eb;
+      color: var(--ar-blue-600);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -179,7 +179,7 @@ import { customerLinkGroups } from './customer-360-links.logic';
       font: 700 0.75rem/1.2 var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      color: #0f172a;
+      color: var(--ar-ink-900);
     }
     .cl__list {
       list-style: none;
@@ -200,16 +200,16 @@ import { customerLinkGroups } from './customer-360-links.logic';
       padding: 6px 8px;
       border-radius: 7px;
       text-decoration: none;
-      color: #334155;
+      color: var(--ar-ink-700);
       transition: all 0.14s ease;
 
       &:hover {
         background: var(--ar-blue-100);
-        color: #1d4ed8;
+        color: var(--ar-blue-700);
 
         .cl__go {
           transform: translateX(2px);
-          color: #2563eb;
+          color: var(--ar-blue-600);
         }
       }
     }
@@ -228,7 +228,7 @@ import { customerLinkGroups } from './customer-360-links.logic';
     }
     .cl__hint {
       font: 400 0.6875rem/1.2 var(--ar-font-sans);
-      color: #94a3b8;
+      color: var(--ar-ink-400);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -244,15 +244,15 @@ import { customerLinkGroups } from './customer-360-links.logic';
       height: 18px;
       padding: 0 6px;
       border-radius: 999px;
-      background: #ffffff;
+      background: var(--ar-white);
       border: 1px solid var(--ar-line-300);
       font: 600 0.6875rem/18px var(--ar-font-sans);
-      color: #0f172a;
+      color: var(--ar-ink-900);
       text-align: center;
     }
     .cl__go {
       font-size: 0.75rem;
-      color: #94a3b8;
+      color: var(--ar-ink-400);
       transition:
         transform 0.14s ease,
         color 0.14s ease;

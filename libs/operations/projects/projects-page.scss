@@ -38,18 +38,18 @@
     border: none;
     background: transparent;
     font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-    color: #64748b;
+    color: var(--ar-ink-400);
     border-radius: 5px;
     cursor: pointer;
     transition: all 0.15s ease;
 
     &:hover {
-      color: #1e293b;
+      color: var(--ar-ink-900);
     }
 
     &.on {
-      background: #ffffff;
-      color: #0f172a;
+      background: var(--ar-white);
+      color: var(--ar-ink-900);
       font-weight: 600;
       box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
     }
@@ -67,7 +67,7 @@
   transition: all 0.15s ease;
 
   &--primary {
-    background: #2563eb !important;
+    background: var(--ar-primary) !important;
     color: #ffffff !important;
     font-weight: 600;
     box-shadow: 0 1px 3px rgba(37, 99, 235, 0.25);
@@ -79,7 +79,7 @@
     }
 
     &:hover {
-      background: #1d4ed8 !important;
+      background: var(--ar-primary-hover) !important;
       box-shadow: 0 2px 6px rgba(37, 99, 235, 0.35);
     }
   }
@@ -133,7 +133,7 @@
 
 .kpi-card {
   min-width: 0;
-  background: #ffffff;
+  background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 8px;
   padding: 7px 11px;
@@ -152,10 +152,10 @@
   }
 
   &--active {
-    border-color: #3b82f6 !important;
+    border-color: var(--ar-blue-500) !important;
     background: var(--ar-blue-100);
     box-shadow:
-      0 0 0 1px #3b82f6,
+      0 0 0 1px var(--ar-blue-500),
       0 3px 8px rgba(59, 130, 246, 0.12) !important;
   }
 
@@ -177,34 +177,34 @@
 
     &--blue {
       background: var(--ar-blue-100);
-      color: #2563eb;
+      color: var(--ar-blue-600);
     }
     &--slate {
       background: var(--ar-bg-100);
-      color: #64748b;
+      color: var(--ar-ink-400);
     }
     &--indigo {
       background: var(--ar-blue-100);
-      color: #4f46e5;
+      color: color-mix(in srgb, var(--ar-chart-service) 70%, var(--ar-ink-900));
     }
     &--amber {
-      background: #fffbeb;
-      color: #d97706;
+      background: var(--ar-amber-100);
+      color: var(--ar-amber-600);
     }
     &--emerald {
-      background: #f0fdf4;
-      color: #16a34a;
+      background: var(--ar-green-100);
+      color: var(--ar-green-600);
     }
     &--teal {
-      background: #f0fdfa;
-      color: #0d9488;
+      background: var(--ar-ai-100);
+      color: var(--ar-ai-700);
     }
   }
 
   &__label {
     font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
     letter-spacing: 0.04em;
-    color: #64748b;
+    color: var(--ar-ink-400);
     text-transform: uppercase;
     white-space: nowrap;
     overflow: hidden;
@@ -213,7 +213,7 @@
 
   &__num {
     font: 700 var(--ar-fs-xl)/1.2 var(--ar-font-sans, system-ui, sans-serif);
-    color: #0f172a;
+    color: var(--ar-ink-900);
     letter-spacing: -0.02em;
     margin-bottom: 1px;
 
@@ -226,7 +226,7 @@
 
   &__sub {
     font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-    color: #64748b;
+    color: var(--ar-ink-400);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -237,7 +237,7 @@
 // 2. Search & Filter Toolbar
 // ---------------------------------------------------------------------------
 .toolbar-card {
-  background: #ffffff;
+  background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 8px;
   padding: 7px 11px;
@@ -262,7 +262,7 @@
   &__icon {
     position: absolute;
     left: 9px;
-    color: #94a3b8;
+    color: var(--ar-ink-400);
     pointer-events: none;
   }
 
@@ -271,20 +271,20 @@
     height: 31px;
     padding: 0 28px 0 29px;
     font: 400 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
-    color: #0f172a;
+    color: var(--ar-ink-900);
     background: var(--ar-bg-50);
     border: 1px solid var(--ar-line-300);
     border-radius: 6px;
     transition: all 0.15s ease;
 
     &::placeholder {
-      color: #94a3b8;
+      color: var(--ar-ink-400);
     }
 
     &:focus {
       outline: none;
-      background: #ffffff;
-      border-color: #3b82f6;
+      background: var(--ar-white);
+      border-color: var(--ar-blue-500);
       box-shadow: 0 0 0 2.5px rgba(59, 130, 246, 0.12);
     }
   }
@@ -299,12 +299,12 @@
     justify-content: center;
     border: none;
     background: transparent;
-    color: #94a3b8;
+    color: var(--ar-ink-400);
     border-radius: 4px;
     cursor: pointer;
 
     &:hover {
-      color: #475569;
+      color: var(--ar-ink-500);
       background: var(--ar-line-200);
     }
   }
@@ -325,8 +325,8 @@
   height: 31px;
   padding: 0 22px 0 8px;
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-  color: #1e293b;
-  background: #f8fafc
+  color: var(--ar-ink-900);
+  background: var(--ar-bg-50)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
     no-repeat right 6px center;
   border: 1px solid var(--ar-line-300);
@@ -336,14 +336,14 @@
   transition: all 0.15s ease;
 
   &:hover {
-    border-color: #94a3b8;
-    background-color: #ffffff;
+    border-color: var(--ar-line-300);
+    background-color: var(--ar-white);
   }
 
   &:focus {
     outline: none;
-    background-color: #ffffff;
-    border-color: #3b82f6;
+    background-color: var(--ar-white);
+    border-color: var(--ar-blue-500);
     box-shadow: 0 0 0 2.5px rgba(59, 130, 246, 0.12);
   }
 }
@@ -358,19 +358,19 @@
   border: 1px solid var(--ar-line-300);
   border-radius: 6px;
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-  color: #334155;
+  color: var(--ar-ink-700);
   cursor: pointer;
   user-select: none;
   transition: all 0.15s ease;
 
   input[type='checkbox'] {
-    accent-color: #2563eb;
+    accent-color: var(--ar-primary);
     margin: 0;
   }
 
   &:hover {
-    background: #ffffff;
-    border-color: #94a3b8;
+    background: var(--ar-white);
+    border-color: var(--ar-line-300);
   }
 }
 
@@ -388,14 +388,14 @@
   height: 29px;
   padding: 0 8px;
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-  color: #dc2626;
-  background: #fef2f2;
-  border: 1px solid #fecaca;
+  color: var(--ar-red-600);
+  background: var(--ar-red-100);
+  border: 1px solid var(--ar-red-200);
   border-radius: 5px;
   cursor: pointer;
 
   &:hover {
-    background: #fee2e2;
+    background: var(--ar-red-100);
   }
 }
 
@@ -406,7 +406,7 @@
   height: 29px;
   padding: 0 10px;
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-  color: #1e293b;
+  color: var(--ar-ink-900);
   background: var(--ar-bg-100);
   border: 1px solid var(--ar-line-300);
   border-radius: 5px;
@@ -414,7 +414,7 @@
 
   &:hover {
     background: var(--ar-line-200);
-    color: #0f172a;
+    color: var(--ar-ink-900);
   }
 }
 
@@ -422,8 +422,8 @@
 // 3. Collapsible Tender Alerts Strip
 // ---------------------------------------------------------------------------
 .tender-strip {
-  background: #f0fdfa;
-  border: 1px solid #99f6e4;
+  background: var(--ar-ai-100);
+  border: 1px solid var(--ar-ai-200);
   border-radius: 8px;
   padding: 6px 12px;
   flex: 0 0 auto;
@@ -440,21 +440,21 @@
     align-items: center;
     gap: 8px;
     font: 500 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
-    color: #0f766e;
+    color: var(--ar-ai-700);
 
     strong {
-      color: #115e59;
+      color: var(--ar-ai-700);
     }
   }
 
   .sparkle-icon {
-    color: #0d9488;
+    color: var(--ar-ai-700);
     display: inline-flex;
   }
 
   &__hint {
     font-size: var(--ar-fs-xs);
-    color: #14b8a6;
+    color: var(--ar-ai-700);
     display: inline-block;
 
     @include bp.tablet {
@@ -467,7 +467,7 @@
     align-items: center;
     gap: 4px;
     font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-    color: #0f766e;
+    color: var(--ar-ai-700);
   }
 
   &__cards-scroll {
@@ -480,8 +480,8 @@
 
 .tender-card {
   flex: 0 0 280px;
-  background: #ffffff;
-  border: 1px solid #ccfbf1;
+  background: var(--ar-white);
+  border: 1px solid var(--ar-ai-200);
   border-radius: 8px;
   padding: 10px;
   display: flex;
@@ -490,7 +490,7 @@
 
   &__title {
     font: 600 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
-    color: #0f172a;
+    color: var(--ar-ink-900);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -498,7 +498,7 @@
 
   &__buyer {
     font-size: var(--ar-fs-xs);
-    color: #64748b;
+    color: var(--ar-ink-400);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -512,11 +512,11 @@
 
   .tender-val {
     font-weight: 700;
-    color: #0f766e;
+    color: var(--ar-ai-700);
   }
 
   .tender-closing {
-    color: #94a3b8;
+    color: var(--ar-ink-400);
   }
 
   &__chips {
@@ -530,7 +530,7 @@
     align-items: center;
     gap: 4px;
     font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-    color: #2563eb;
+    color: var(--ar-blue-600);
     text-decoration: none;
 
     &:hover {

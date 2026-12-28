@@ -288,19 +288,19 @@
 }
 
 .kpi-card--credit::before {
-  background: #2563eb;
+  background: var(--ar-primary);
 }
 
 .kpi-card--owed::before {
-  background: #d97706;
+  background: var(--ar-amber-500);
 }
 
 .kpi-card--order::before {
-  background: #0d9488;
+  background: var(--ar-ai-fill);
 }
 
 .kpi-card--ltv::before {
-  background: #8b5cf6;
+  background: var(--ar-chart-service);
 }
 
 .kpi-card.on-hold {
@@ -336,19 +336,19 @@
 
   &--credit {
     background: var(--ar-blue-100);
-    color: #2563eb;
+    color: var(--ar-blue-600);
   }
   &--owed {
-    background: #fef3c7;
-    color: #d97706;
+    background: var(--ar-amber-100);
+    color: var(--ar-amber-600);
   }
   &--order {
-    background: #f0fdfa;
-    color: #0d9488;
+    background: var(--ar-ai-100);
+    color: var(--ar-ai-700);
   }
   &--ltv {
-    background: #f5f3ff;
-    color: #8b5cf6;
+    background: color-mix(in srgb, var(--ar-chart-service) 12%, var(--ar-white));
+    color: color-mix(in srgb, var(--ar-chart-service) 70%, var(--ar-ink-900));
   }
 }
 

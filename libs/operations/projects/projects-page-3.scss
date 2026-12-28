@@ -38,9 +38,9 @@
 }
 
 .pj-list-card {
-  background: #ffffff;
+  background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
-  border-left: 3px solid #94a3b8;
+  border-left: 3px solid var(--ar-line-300);
   border-radius: 10px;
   padding: 12px 14px;
   display: flex;
@@ -50,22 +50,22 @@
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
 
   &--0 {
-    border-left-color: #64748b;
+    border-left-color: var(--ar-ink-400);
   }
   &--1 {
-    border-left-color: #0284c7;
+    border-left-color: var(--ar-info-500);
   }
   &--2 {
-    border-left-color: #6366f1;
+    border-left-color: var(--ar-chart-service);
   }
   &--3 {
-    border-left-color: #d97706;
+    border-left-color: var(--ar-amber-500);
   }
   &--4 {
-    border-left-color: #16a34a;
+    border-left-color: var(--ar-green-500);
   }
   &--5 {
-    border-left-color: #71717a;
+    border-left-color: var(--ar-ink-400);
   }
 }
 
@@ -86,12 +86,12 @@
 
 .pj-list-card__name {
   font: 700 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
-  color: #0f172a;
+  color: var(--ar-ink-900);
   text-decoration: none;
   line-height: 1.35;
 
   &:hover {
-    color: #2563eb;
+    color: var(--ar-blue-600);
     text-decoration: underline;
   }
 }
@@ -115,18 +115,18 @@
 
 .pj-list-card__k {
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-  color: #64748b;
+  color: var(--ar-ink-400);
 }
 
 .pj-list-card__v {
   font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-  color: #0f172a;
+  color: var(--ar-ink-900);
   overflow-wrap: anywhere;
 }
 
 .pj-list-card__sub {
   font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-  color: #64748b;
+  color: var(--ar-ink-400);
 }
 
 .pj-list-card__flags {
@@ -151,7 +151,7 @@
 }
 
 .pj-cards-state {
-  background: #ffffff;
+  background: var(--ar-white);
   border: 1px dashed var(--ar-line-300);
   border-radius: 10px;
   padding: 24px 16px;
@@ -160,12 +160,12 @@
   align-items: center;
   text-align: center;
   gap: 6px;
-  color: #64748b;
+  color: var(--ar-ink-400);
 
   &__title {
     margin: 0;
     font: 600 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
-    color: #0f172a;
+    color: var(--ar-ink-900);
   }
 
   &__btn {
@@ -173,22 +173,22 @@
     padding: 0 12px;
     border: 1px solid var(--ar-line-300);
     border-radius: 6px;
-    background: #ffffff;
-    color: #1e293b;
+    background: var(--ar-white);
+    color: var(--ar-ink-900);
     font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
     cursor: pointer;
   }
 
   &--error {
-    border-color: #fecaca;
-    background: #fef2f2;
-    color: #dc2626;
+    border-color: var(--ar-red-200);
+    background: var(--ar-red-100);
+    color: var(--ar-red-600);
   }
 }
 
 /* Reuse core badges inside projects-page-3.scss encapsulation */
 .pj-list-card .grid-link {
-  color: #2563eb;
+  color: var(--ar-blue-600);
   font-weight: 700;
   font-size: var(--ar-fs-xs);
   text-decoration: none;
@@ -202,7 +202,7 @@
   display: inline-flex;
   padding: 1px 6px;
   background: var(--ar-bg-100);
-  color: #475569;
+  color: var(--ar-ink-500);
   border-radius: 4px;
   font-size: var(--ar-fs-xs);
 }
@@ -215,27 +215,27 @@
 
   &--0 {
     background: var(--ar-bg-100);
-    color: #475569;
+    color: var(--ar-ink-500);
   }
   &--1 {
-    background: #e0f2fe;
-    color: #0369a1;
+    background: var(--ar-info-100);
+    color: var(--ar-info-600);
   }
   &--2 {
     background: var(--ar-blue-100);
-    color: #4338ca;
+    color: color-mix(in srgb, var(--ar-chart-service) 70%, var(--ar-ink-900));
   }
   &--3 {
-    background: #fef3c7;
-    color: #b45309;
+    background: var(--ar-amber-100);
+    color: var(--ar-amber-600);
   }
   &--4 {
-    background: #dcfce7;
-    color: #15803d;
+    background: var(--ar-green-100);
+    color: var(--ar-green-600);
   }
   &--5 {
-    background: #f4f4f5;
-    color: #71717a;
+    background: var(--ar-bg-100);
+    color: var(--ar-ink-400);
   }
 }
 
@@ -246,7 +246,7 @@
   height: 24px;
   padding: 0 7px;
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-  color: #475569;
+  color: var(--ar-ink-500);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: 4px;
@@ -254,7 +254,7 @@
 
   &:hover {
     background: var(--ar-bg-100);
-    color: #0f172a;
+    color: var(--ar-ink-900);
   }
 }
 
@@ -263,7 +263,7 @@
   align-items: center;
   height: 24px;
   padding: 0 8px;
-  color: #1d4ed8;
+  color: var(--ar-blue-700);
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
   border-radius: 4px;
