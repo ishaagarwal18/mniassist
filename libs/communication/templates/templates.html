@@ -171,9 +171,13 @@
   </div>
 
   @if (loading()) {
-    <p class="tpl__empty">Loading templates…</p>
+    <ar-state [loading]="true" what="templates" />
   } @else if (templates().length === 0) {
-    <p class="tpl__empty">No templates yet. Create one and submit it to Meta for approval.</p>
+    <ar-state
+      [empty]="true"
+      emptyTitle="No templates yet."
+      emptyHint="Create one and submit it to Meta for approval."
+    />
   }
 
   @for (t of templates(); track t.id) {

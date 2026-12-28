@@ -11,7 +11,7 @@ import {
   CompetitorBrandService,
   ProjectSettingsDto,
 } from '@autoreach/api/projects/competitor-brand.service';
-import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
+import { ArButton, ArCard, ArChip, ArState } from '@autoreach/ui';
 
 /** "a; b , c" → ["a", "b", "c"]. */
 function list(text: string): string[] {
@@ -27,7 +27,7 @@ function list(text: string): string[] {
  */
 @Component({
   selector: 'ar-competitors-page',
-  imports: [ArTopbar, ArButton, ArBanner, ArCard, ArChip, RouterLink],
+  imports: [ArTopbar, ArButton, ArCard, ArChip, ArState, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './competitors-page.html',
   styleUrl: './competitors-page.scss',

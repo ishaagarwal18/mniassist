@@ -15,7 +15,7 @@ import { TeamService } from '@autoreach/api/identity/team.service';
 import { WorkspaceMemberService } from '@autoreach/api/identity/workspace-member.service';
 import { TeamAssignmentStrategy } from '@autoreach/api/identity/team-assignment-strategy.enum';
 import type { TeamDto, WorkspaceMemberDto } from '@autoreach/api/identity/models';
-import { ArBanner, ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArBanner, ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
 import { ArGrid } from '@autoreach/ui/grid';
 
 const STRATEGIES: readonly { value: TeamAssignmentStrategy; label: string; hint: string }[] = [
@@ -61,6 +61,7 @@ const EMPTY: Draft = {
     ArTopbar,
     ArButton,
     ArBanner,
+    ArState,
     ArChip,
     ArDialog,
     ArGrid,
@@ -91,12 +92,13 @@ const EMPTY: Draft = {
       </ar-topbar>
 
       <div class="tm ar-scroll">
-        @if (error(); as e) {
-          <ar-banner tone="bad">{{ e }}</ar-banner>
-        }
-        @if (loading()) {
-          <p class="tm__note">Loading teams…</p>
-        } @else {
+        <ar-state
+          [loading]="loading()"
+          [error]="!!error()"
+          [errorTitle]="error()"
+          what="teams"
+          (retry)="load()"
+        >
           <ejs-grid arGrid="teams-grid" [dataSource]="teams()" aria-label="Teams">
             <e-columns>
               <e-column field="name" headerText="Team" width="220">
@@ -155,7 +157,7 @@ const EMPTY: Draft = {
           @if (canManage()) {
             <ar-routing-rules-card style="margin-top: 16px" />
           }
-        }
+        </ar-state>
       </div>
     }
 
@@ -380,7 +382,9 @@ export class ArTeams {
     void this.load();
   }
 
-  private async load(): Promise<void> {
+  protected async load(): Promise<void> {
+    this.loading.set(true);
+    this.error.set(null);
     try {
       const [teamsRes, membersRes] = await Promise.all([
         firstValueFrom(this.api.getList({ maxResultCount: 200, skipCount: 0 })),
