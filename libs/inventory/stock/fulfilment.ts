@@ -13,7 +13,7 @@ import {
 } from '@autoreach/api/inventory/fulfilment.service';
 import { PartDetailsService } from '@autoreach/api/inventory/catalogue.service';
 import { ArScanBox } from '@autoreach/ui/scan-box';
-import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArButton, ArChip, ArDialog, ArBanner, ArState } from '@autoreach/ui';
 import { ArPartPicker, PickedPart } from './part-picker';
 
 type Dialog = 'pick' | 'assembly' | null;
@@ -24,7 +24,17 @@ interface DraftLine extends PickedPart {
 /** Pick lists (what to take from which bin for an order) and assembly orders (components in, finished part out). */
 @Component({
   selector: 'ar-fulfilment',
-  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArPartPicker, ArScanBox, RouterLink],
+  imports: [
+    ArBanner,
+    ArState,
+    ArTopbar,
+    ArButton,
+    ArChip,
+    ArDialog,
+    ArPartPicker,
+    ArScanBox,
+    RouterLink,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -43,130 +53,145 @@ interface DraftLine extends PickedPart {
 
     <div class="f ar-scroll">
       @if (error(); as e) {
-        <p class="f__err" role="alert">{{ e }}</p>
+        <ar-banner tone="bad">{{ e }}</ar-banner>
       }
       @if (notice(); as n) {
         <p class="f__ok" role="status">{{ n }}</p>
       }
       <h2>Pick lists</h2>
-      @for (p of picks(); track p.id) {
-        <section class="card">
-          <header>
-            <b class="ar-mono">{{ p.number }}</b>
-            <ar-chip
-              [tone]="p.state === 'Open' ? 'warn' : p.state === 'Picked' ? 'good' : 'neutral'"
-              >{{ p.state }}</ar-chip
-            >
-            <span>{{ p.reference }} · {{ p.locationName }}</span>
-          </header>
-          @if (p.state === 'Open') {
-            <ar-scan-box label="Scan each part as you pick it" (code)="scan(p, $event)" />
-          }
-          @for (l of p.lines; track l.id) {
-            <p class="line">
-              <b class="ar-mono">{{ l.partNumber }}</b> {{ l.description }} · {{ l.quantity }}
-              @if (l.binCode) {
-                from bin {{ l.binCode }}
-              }
-              @if (l.short) {
-                <ar-chip tone="bad">Short</ar-chip>
-              }
-              @if (scanned().has(l.id)) {
-                <ar-chip tone="good">Scanned</ar-chip>
-              }
-              @if (l.setAsideQuantity) {
-                <ar-chip tone="neutral">{{ l.setAsideQuantity }} set aside</ar-chip>
-              }
-            </p>
-          }
-          @if (p.state === 'Picked') {
-            <p class="when">
-              Picked stock is set aside until the delivery or invoice with reference
-              {{ p.reference }} is dispatched, or you cancel this list.
-            </p>
-          }
-          @if ((p.state === 'Open' || p.state === 'Picked') && canManage()) {
-            <div class="acts">
-              @if (p.state === 'Open') {
+      <ar-state
+        [loading]="loading()"
+        [error]="!!loadError()"
+        [errorTitle]="loadError()"
+        what="pick lists"
+        [empty]="!picks().length"
+        emptyTitle="No pick lists."
+        (retry)="reload()"
+      >
+        @for (p of picks(); track p.id) {
+          <section class="card">
+            <header>
+              <b class="ar-mono">{{ p.number }}</b>
+              <ar-chip
+                [tone]="p.state === 'Open' ? 'warn' : p.state === 'Picked' ? 'good' : 'neutral'"
+                >{{ p.state }}</ar-chip
+              >
+              <span>{{ p.reference }} · {{ p.locationName }}</span>
+            </header>
+            @if (p.state === 'Open') {
+              <ar-scan-box label="Scan each part as you pick it" (code)="scan(p, $event)" />
+            }
+            @for (l of p.lines; track l.id) {
+              <p class="line">
+                <b class="ar-mono">{{ l.partNumber }}</b> {{ l.description }} · {{ l.quantity }}
+                @if (l.binCode) {
+                  from bin {{ l.binCode }}
+                }
+                @if (l.short) {
+                  <ar-chip tone="bad">Short</ar-chip>
+                }
+                @if (scanned().has(l.id)) {
+                  <ar-chip tone="good">Scanned</ar-chip>
+                }
+                @if (l.setAsideQuantity) {
+                  <ar-chip tone="neutral">{{ l.setAsideQuantity }} set aside</ar-chip>
+                }
+              </p>
+            }
+            @if (p.state === 'Picked') {
+              <p class="when">
+                Picked stock is set aside until the delivery or invoice with reference
+                {{ p.reference }} is dispatched, or you cancel this list.
+              </p>
+            }
+            @if ((p.state === 'Open' || p.state === 'Picked') && canManage()) {
+              <div class="acts">
+                @if (p.state === 'Open') {
+                  <button
+                    ar-button
+                    type="button"
+                    variant="primary"
+                    [disabled]="busy()"
+                    (click)="act(() => api.completePickList(p.id, null), 'Pick list done.')"
+                  >
+                    Mark all picked
+                  </button>
+                }
+                <button
+                  ar-button
+                  type="button"
+                  variant="ghost"
+                  [disabled]="busy()"
+                  (click)="act(() => api.cancelPickList(p.id), 'Pick list cancelled.')"
+                >
+                  Cancel
+                </button>
+              </div>
+            }
+          </section>
+        }
+      </ar-state>
+
+      <h2>Assembly orders</h2>
+      <ar-state
+        [loading]="loading()"
+        [error]="false"
+        what="assembly orders"
+        [empty]="!assemblies().length && !loadError()"
+        emptyTitle="No assembly orders."
+        (retry)="reload()"
+      >
+        @for (a of assemblies(); track a.id) {
+          <section class="card">
+            <header>
+              <b class="ar-mono">{{ a.number }}</b>
+              <ar-chip
+                [tone]="a.state === 'Open' ? 'warn' : a.state === 'Completed' ? 'good' : 'neutral'"
+                >{{ a.state }}</ar-chip
+              >
+              <span
+                >{{ a.quantity }} × <b class="ar-mono">{{ a.partNumber }}</b> at
+                {{ a.locationName }}</span
+              >
+            </header>
+            @for (c of a.components; track c.id) {
+              <p class="line">
+                <b class="ar-mono">{{ c.partNumber }}</b> {{ c.description }} · needs {{ c.needed }}
+                @if (c.usedLots) {
+                  · took {{ c.usedLots }}
+                }
+              </p>
+            }
+            @if (a.state === 'Open' && canManage()) {
+              <div class="acts">
                 <button
                   ar-button
                   type="button"
                   variant="primary"
                   [disabled]="busy()"
-                  (click)="act(() => api.completePickList(p.id, null), 'Pick list done.')"
+                  (click)="
+                    act(
+                      () => api.completeAssembly(a.id),
+                      'Assembled: components are out, the finished part is in.'
+                    )
+                  "
                 >
-                  Mark all picked
+                  Complete
                 </button>
-              }
-              <button
-                ar-button
-                type="button"
-                variant="ghost"
-                [disabled]="busy()"
-                (click)="act(() => api.cancelPickList(p.id), 'Pick list cancelled.')"
-              >
-                Cancel
-              </button>
-            </div>
-          }
-        </section>
-      } @empty {
-        <p class="when">No pick lists.</p>
-      }
-
-      <h2>Assembly orders</h2>
-      @for (a of assemblies(); track a.id) {
-        <section class="card">
-          <header>
-            <b class="ar-mono">{{ a.number }}</b>
-            <ar-chip
-              [tone]="a.state === 'Open' ? 'warn' : a.state === 'Completed' ? 'good' : 'neutral'"
-              >{{ a.state }}</ar-chip
-            >
-            <span
-              >{{ a.quantity }} × <b class="ar-mono">{{ a.partNumber }}</b> at
-              {{ a.locationName }}</span
-            >
-          </header>
-          @for (c of a.components; track c.id) {
-            <p class="line">
-              <b class="ar-mono">{{ c.partNumber }}</b> {{ c.description }} · needs {{ c.needed }}
-              @if (c.usedLots) {
-                · took {{ c.usedLots }}
-              }
-            </p>
-          }
-          @if (a.state === 'Open' && canManage()) {
-            <div class="acts">
-              <button
-                ar-button
-                type="button"
-                variant="primary"
-                [disabled]="busy()"
-                (click)="
-                  act(
-                    () => api.completeAssembly(a.id),
-                    'Assembled: components are out, the finished part is in.'
-                  )
-                "
-              >
-                Complete
-              </button>
-              <button
-                ar-button
-                type="button"
-                variant="ghost"
-                [disabled]="busy()"
-                (click)="act(() => api.cancelAssembly(a.id), 'Assembly cancelled.')"
-              >
-                Cancel
-              </button>
-            </div>
-          }
-        </section>
-      } @empty {
-        <p class="when">No assembly orders.</p>
-      }
+                <button
+                  ar-button
+                  type="button"
+                  variant="ghost"
+                  [disabled]="busy()"
+                  (click)="act(() => api.cancelAssembly(a.id), 'Assembly cancelled.')"
+                >
+                  Cancel
+                </button>
+              </div>
+            }
+          </section>
+        }
+      </ar-state>
     </div>
 
     @if (dialog(); as d) {
@@ -232,7 +257,7 @@ interface DraftLine extends PickedPart {
         }
         <ar-part-picker label="Add a part" (picked)="addLine($event)" />
         @if (dialogError(); as e) {
-          <p class="f__err" role="alert">{{ e }}</p>
+          <ar-banner tone="bad">{{ e }}</ar-banner>
         }
         <div dialogActions>
           <button ar-button type="button" variant="ghost" (click)="dialog.set(null)">Cancel</button>
@@ -291,11 +316,6 @@ interface DraftLine extends PickedPart {
       gap: 8px;
       align-items: center;
     }
-    .f__err {
-      margin: 0;
-      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
-      color: var(--ar-bad-600, #b42318);
-    }
     .f__ok {
       margin: 0;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -314,6 +334,8 @@ export class ArFulfilment {
   protected readonly assemblies = signal<AssemblyOrderDto[]>([]);
   protected readonly locations = signal<StockLocationDto[]>([]);
   protected readonly error = signal<string | null>(null);
+  protected readonly loading = signal(true);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly notice = signal<string | null>(null);
   protected readonly dialogError = signal<string | null>(null);
   protected readonly busy = signal(false);
@@ -329,7 +351,13 @@ export class ArFulfilment {
     void this.load();
   }
 
+  protected reload(): void {
+    this.loading.set(true);
+    void this.load();
+  }
+
   private async load(): Promise<void> {
+    this.loadError.set(null);
     try {
       const [picks, assemblies, locations] = await Promise.all([
         firstValueFrom(this.api.getPickLists()),
@@ -340,7 +368,9 @@ export class ArFulfilment {
       this.assemblies.set(assemblies);
       this.locations.set(locations.filter((l) => l.isActive));
     } catch (e: unknown) {
-      this.error.set(readApiError(e, 'Could not load the lists.'));
+      this.loadError.set(readApiError(e, 'Could not load the lists.'));
+    } finally {
+      this.loading.set(false);
     }
   }
 

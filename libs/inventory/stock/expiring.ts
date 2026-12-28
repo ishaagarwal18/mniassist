@@ -4,12 +4,12 @@ import { firstValueFrom } from 'rxjs';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { InventoryService, StockLotDto } from '@autoreach/api/inventory/inventory.service';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
 
 /** Batches that expire within the alert window and serial units out of warranty, soonest first. */
 @Component({
   selector: 'ar-expiring-lots',
-  imports: [ArTopbar, ArButton, ArChip, RouterLink],
+  imports: [ArState, ArTopbar, ArButton, ArChip, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -20,13 +20,15 @@ import { ArButton, ArChip } from '@autoreach/ui';
       <a ar-button variant="ghost" routerLink="/stock">Back to stock</a>
     </ar-topbar>
     <div class="ex ar-scroll">
-      @if (error(); as e) {
-        <p class="ex__err" role="alert">{{ e }}</p>
-      }
-      @if (loaded() && !rows().length && !error()) {
-        <p class="ex__hint">Nothing is close to expiry.</p>
-      }
-      @if (rows().length) {
+      <ar-state
+        [loading]="!loaded()"
+        [error]="!!error()"
+        [errorTitle]="error()"
+        what="expiring stock"
+        [empty]="!rows().length"
+        emptyTitle="Nothing is close to expiry."
+        (retry)="reload()"
+      >
         <table aria-label="Expiring lots">
           <thead>
             <tr>
@@ -63,7 +65,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
             }
           </tbody>
         </table>
-      }
+      </ar-state>
     </div>
   `,
   styles: `
@@ -84,16 +86,6 @@ import { ArButton, ArChip } from '@autoreach/ui';
     .num {
       text-align: right;
     }
-    .ex__hint {
-      margin: 0;
-      font: 400 var(--ar-fs-sm) var(--ar-font-sans);
-      color: var(--ar-ink-500);
-    }
-    .ex__err {
-      margin: 0;
-      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
-      color: var(--ar-bad-600, #b42318);
-    }
   `,
 })
 export class ArExpiringLots {
@@ -112,6 +104,12 @@ export class ArExpiringLots {
       month: 'short',
       year: 'numeric',
     });
+  }
+
+  protected reload(): void {
+    this.error.set(null);
+    this.loaded.set(false);
+    void this.load();
   }
 
   private async load(): Promise<void> {

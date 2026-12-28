@@ -12,7 +12,7 @@ import {
   TransferOrderState,
 } from '@autoreach/api/inventory/inventory.service';
 import { ProductService } from '@autoreach/api/library/product.service';
-import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArButton, ArChip, ArDialog, ArBanner, ArState } from '@autoreach/ui';
 import { qty } from './stock-logic';
 
 interface DraftLine {
@@ -36,7 +36,7 @@ const STATE_LABEL: Record<TransferOrderState, string> = {
  */
 @Component({
   selector: 'ar-stock-transfers',
-  imports: [ArTopbar, ArButton, ArChip, ArDialog, RouterLink],
+  imports: [ArBanner, ArState, ArTopbar, ArButton, ArChip, ArDialog, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -54,95 +54,101 @@ const STATE_LABEL: Record<TransferOrderState, string> = {
 
     <div class="tr ar-scroll">
       @if (error(); as e) {
-        <p class="tr__err" role="alert">{{ e }}</p>
+        <ar-banner tone="bad">{{ e }}</ar-banner>
       }
       @if (notice(); as n) {
         <p class="tr__ok" role="status">{{ n }}</p>
       }
-      @for (o of orders(); track o.id) {
-        <section class="order">
-          <header>
-            <b class="ar-mono">{{ o.number }}</b>
-            <ar-chip [tone]="tone(o.state)">{{ label(o.state) }}</ar-chip>
-            <span class="route">{{ o.fromLocationName }} → {{ o.toLocationName }}</span>
-            <span class="when"
-              >{{ day(o.createdAtUtc)
-              }}{{ o.expectedOn ? ' · expected ' + day(o.expectedOn) : '' }}</span
-            >
-          </header>
-          @if (o.note) {
-            <p class="note">{{ o.note }}</p>
-          }
-          <table aria-label="Lines of {{ o.number }}">
-            <thead>
-              <tr>
-                <th>Part</th>
-                <th class="num">Quantity</th>
-                <th class="num">Received</th>
-                <th>Numbers sent</th>
-              </tr>
-            </thead>
-            <tbody>
-              @for (l of o.lines; track l.id) {
+      <ar-state
+        [loading]="loading()"
+        [error]="!!loadError()"
+        [errorTitle]="loadError()"
+        what="transfers"
+        [empty]="!orders().length"
+        emptyTitle="No transfers yet."
+        emptyHint="Use New transfer to move stock between locations with a dispatch and a receipt."
+        (retry)="reload()"
+      >
+        @for (o of orders(); track o.id) {
+          <section class="order">
+            <header>
+              <b class="ar-mono">{{ o.number }}</b>
+              <ar-chip [tone]="tone(o.state)">{{ label(o.state) }}</ar-chip>
+              <span class="route">{{ o.fromLocationName }} → {{ o.toLocationName }}</span>
+              <span class="when"
+                >{{ day(o.createdAtUtc)
+                }}{{ o.expectedOn ? ' · expected ' + day(o.expectedOn) : '' }}</span
+              >
+            </header>
+            @if (o.note) {
+              <p class="note">{{ o.note }}</p>
+            }
+            <table aria-label="Lines of {{ o.number }}">
+              <thead>
                 <tr>
-                  <td>
-                    <b class="ar-mono">{{ l.partNumber }}</b> {{ l.description }}
-                  </td>
-                  <td class="num">{{ n(l.quantity) }}</td>
-                  <td class="num">
-                    @if (o.state === 'Received') {
-                      {{ n(l.receivedQuantity) }}
-                    } @else {
-                      —
-                    }
-                  </td>
-                  <td>{{ l.lots.join(', ') }}</td>
+                  <th>Part</th>
+                  <th class="num">Quantity</th>
+                  <th class="num">Received</th>
+                  <th>Numbers sent</th>
                 </tr>
-              }
-            </tbody>
-          </table>
-          @if (canManage()) {
-            <div class="acts">
-              @if (o.state === 'Requested') {
-                <button
-                  ar-button
-                  type="button"
-                  variant="primary"
-                  [disabled]="busy()"
-                  (click)="dispatch(o)"
-                >
-                  Dispatch
-                </button>
-                <button
-                  ar-button
-                  type="button"
-                  variant="ghost"
-                  [disabled]="busy()"
-                  (click)="cancel(o)"
-                >
-                  Cancel
-                </button>
-              }
-              @if (o.state === 'InTransit') {
-                <button
-                  ar-button
-                  type="button"
-                  variant="primary"
-                  [disabled]="busy()"
-                  (click)="openReceive(o)"
-                >
-                  Receive
-                </button>
-              }
-            </div>
-          }
-        </section>
-      } @empty {
-        <p class="tr__hint">
-          No transfers yet. Use New transfer to move stock between locations with a dispatch and a
-          receipt.
-        </p>
-      }
+              </thead>
+              <tbody>
+                @for (l of o.lines; track l.id) {
+                  <tr>
+                    <td>
+                      <b class="ar-mono">{{ l.partNumber }}</b> {{ l.description }}
+                    </td>
+                    <td class="num">{{ n(l.quantity) }}</td>
+                    <td class="num">
+                      @if (o.state === 'Received') {
+                        {{ n(l.receivedQuantity) }}
+                      } @else {
+                        —
+                      }
+                    </td>
+                    <td>{{ l.lots.join(', ') }}</td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+            @if (canManage()) {
+              <div class="acts">
+                @if (o.state === 'Requested') {
+                  <button
+                    ar-button
+                    type="button"
+                    variant="primary"
+                    [disabled]="busy()"
+                    (click)="dispatch(o)"
+                  >
+                    Dispatch
+                  </button>
+                  <button
+                    ar-button
+                    type="button"
+                    variant="ghost"
+                    [disabled]="busy()"
+                    (click)="cancel(o)"
+                  >
+                    Cancel
+                  </button>
+                }
+                @if (o.state === 'InTransit') {
+                  <button
+                    ar-button
+                    type="button"
+                    variant="primary"
+                    [disabled]="busy()"
+                    (click)="openReceive(o)"
+                  >
+                    Receive
+                  </button>
+                }
+              </div>
+            }
+          </section>
+        }
+      </ar-state>
     </div>
 
     @if (creating()) {
@@ -233,7 +239,7 @@ const STATE_LABEL: Record<TransferOrderState, string> = {
           </ul>
         }
         @if (dialogError(); as e) {
-          <p class="tr__err" role="alert">{{ e }}</p>
+          <ar-banner tone="bad">{{ e }}</ar-banner>
         }
         <div dialogActions>
           <button ar-button type="button" variant="ghost" (click)="creating.set(false)">
@@ -267,7 +273,7 @@ const STATE_LABEL: Record<TransferOrderState, string> = {
           </div>
         }
         @if (dialogError(); as e) {
-          <p class="tr__err" role="alert">{{ e }}</p>
+          <ar-banner tone="bad">{{ e }}</ar-banner>
         }
         <div dialogActions>
           <button ar-button type="button" variant="ghost" (click)="receiving.set(null)">
@@ -354,11 +360,6 @@ const STATE_LABEL: Record<TransferOrderState, string> = {
       text-align: left;
       font: inherit;
     }
-    .tr__err {
-      margin: 0;
-      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
-      color: var(--ar-bad-600, #b42318);
-    }
     .tr__ok {
       margin: 0;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -375,6 +376,8 @@ export class ArStockTransfers {
   protected readonly orders = signal<TransferOrderDto[]>([]);
   protected readonly locations = signal<StockLocationDto[]>([]);
   protected readonly error = signal<string | null>(null);
+  protected readonly loading = signal(true);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly notice = signal<string | null>(null);
   protected readonly dialogError = signal<string | null>(null);
   protected readonly busy = signal(false);
@@ -426,7 +429,13 @@ export class ArStockTransfers {
     });
   }
 
+  protected reload(): void {
+    this.loading.set(true);
+    void this.load();
+  }
+
   private async load(): Promise<void> {
+    this.loadError.set(null);
     try {
       const [orders, locations] = await Promise.all([
         firstValueFrom(this.api.getTransferOrders(false)),
@@ -435,7 +444,9 @@ export class ArStockTransfers {
       this.orders.set(orders);
       this.locations.set(locations.filter((l) => l.isActive));
     } catch (e: unknown) {
-      this.error.set(readApiError(e, 'Could not load the transfers.'));
+      this.loadError.set(readApiError(e, 'Could not load the transfers.'));
+    } finally {
+      this.loading.set(false);
     }
   }
 

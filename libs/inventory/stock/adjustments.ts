@@ -11,7 +11,7 @@ import {
   InventoryService,
   StockAdjustmentDto,
 } from '@autoreach/api/inventory/inventory.service';
-import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArButton, ArChip, ArDialog, ArBanner, ArState } from '@autoreach/ui';
 import { qty } from './stock-logic';
 
 type Decision = { adjustment: StockAdjustmentDto; approve: boolean };
@@ -22,7 +22,7 @@ type Decision = { adjustment: StockAdjustmentDto; approve: boolean };
  */
 @Component({
   selector: 'ar-stock-adjustments',
-  imports: [ArTopbar, ArButton, ArChip, ArDialog, RouterLink],
+  imports: [ArBanner, ArState, ArTopbar, ArButton, ArChip, ArDialog, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -35,7 +35,7 @@ type Decision = { adjustment: StockAdjustmentDto; approve: boolean };
 
     <div class="ad ar-scroll">
       @if (error(); as e) {
-        <p class="ad__err" role="alert">{{ e }}</p>
+        <ar-banner tone="bad">{{ e }}</ar-banner>
       }
       @if (notice(); as n) {
         <p class="ad__ok" role="status">{{ n }}</p>
@@ -62,72 +62,83 @@ type Decision = { adjustment: StockAdjustmentDto; approve: boolean };
           All
         </label>
       </div>
-      @for (a of items(); track a.id) {
-        <section class="adj">
-          <header>
-            <b class="ar-mono">{{ a.number }}</b>
-            <ar-chip [tone]="tone(a.state)">{{ a.state }}</ar-chip>
-            <span>{{ a.isCount ? 'Count' : 'Adjustment' }}</span>
-            <span class="when">{{ day(a.createdAtUtc) }}</span>
-          </header>
-          <p class="line">
-            <b class="ar-mono">{{ a.partNumber }}</b> {{ a.productName }} at {{ a.locationName
-            }}{{ a.binCode ? ' (bin ' + a.binCode + ')' : ''
-            }}{{ a.lotNumber ? ', ' + a.lotNumber : '' }}
-          </p>
-          <p class="line">
-            <b>{{ a.quantity > 0 ? '+' : '' }}{{ n(a.quantity) }}</b> worth
-            {{ money(a.valueImpactInPaise) }}: {{ a.reason
-            }}{{ a.projectRef ? ' · for ' + a.projectRef : '' }}
-          </p>
-          @if (a.decisionNote) {
-            <p class="when">Decision note: {{ a.decisionNote }}</p>
-          }
-          @if (a.state === 'Pending') {
-            <div class="acts">
-              @if (canApprove()) {
-                <button
-                  ar-button
-                  type="button"
-                  variant="primary"
-                  [disabled]="busy()"
-                  (click)="decide(a, true)"
-                >
-                  Approve
-                </button>
-                <button
-                  ar-button
-                  type="button"
-                  variant="ghost"
-                  [disabled]="busy()"
-                  (click)="decide(a, false)"
-                >
-                  Reject
-                </button>
-              }
-              @if (canManage()) {
-                <button
-                  ar-button
-                  type="button"
-                  variant="ghost"
-                  [disabled]="busy()"
-                  (click)="withdraw(a)"
-                >
-                  Withdraw
-                </button>
-              }
-            </div>
-          }
-        </section>
-      } @empty {
-        <p class="ad__hint">
-          {{
-            showing() === 'Pending'
-              ? 'Nothing is waiting. Adjustments and counts above the approval limit appear here.'
-              : 'No adjustments have waited for approval yet.'
-          }}
-        </p>
-      }
+      <ar-state
+        [loading]="loading()"
+        [error]="!!loadError()"
+        [errorTitle]="loadError()"
+        what="adjustments"
+        [empty]="!items().length"
+        [emptyTitle]="
+          showing() === 'Pending'
+            ? 'Nothing is waiting.'
+            : 'No adjustments have waited for approval yet.'
+        "
+        [emptyHint]="
+          showing() === 'Pending'
+            ? 'Adjustments and counts above the approval limit appear here.'
+            : null
+        "
+        (retry)="reload()"
+      >
+        @for (a of items(); track a.id) {
+          <section class="adj">
+            <header>
+              <b class="ar-mono">{{ a.number }}</b>
+              <ar-chip [tone]="tone(a.state)">{{ a.state }}</ar-chip>
+              <span>{{ a.isCount ? 'Count' : 'Adjustment' }}</span>
+              <span class="when">{{ day(a.createdAtUtc) }}</span>
+            </header>
+            <p class="line">
+              <b class="ar-mono">{{ a.partNumber }}</b> {{ a.productName }} at {{ a.locationName
+              }}{{ a.binCode ? ' (bin ' + a.binCode + ')' : ''
+              }}{{ a.lotNumber ? ', ' + a.lotNumber : '' }}
+            </p>
+            <p class="line">
+              <b>{{ a.quantity > 0 ? '+' : '' }}{{ n(a.quantity) }}</b> worth
+              {{ money(a.valueImpactInPaise) }}: {{ a.reason
+              }}{{ a.projectRef ? ' · for ' + a.projectRef : '' }}
+            </p>
+            @if (a.decisionNote) {
+              <p class="when">Decision note: {{ a.decisionNote }}</p>
+            }
+            @if (a.state === 'Pending') {
+              <div class="acts">
+                @if (canApprove()) {
+                  <button
+                    ar-button
+                    type="button"
+                    variant="primary"
+                    [disabled]="busy()"
+                    (click)="decide(a, true)"
+                  >
+                    Approve
+                  </button>
+                  <button
+                    ar-button
+                    type="button"
+                    variant="ghost"
+                    [disabled]="busy()"
+                    (click)="decide(a, false)"
+                  >
+                    Reject
+                  </button>
+                }
+                @if (canManage()) {
+                  <button
+                    ar-button
+                    type="button"
+                    variant="ghost"
+                    [disabled]="busy()"
+                    (click)="withdraw(a)"
+                  >
+                    Withdraw
+                  </button>
+                }
+              </div>
+            }
+          </section>
+        }
+      </ar-state>
     </div>
 
     @if (deciding(); as d) {
@@ -156,7 +167,7 @@ type Decision = { adjustment: StockAdjustmentDto; approve: boolean };
           />
         </label>
         @if (dialogError(); as e) {
-          <p class="ad__err" role="alert">{{ e }}</p>
+          <ar-banner tone="bad">{{ e }}</ar-banner>
         }
         <div dialogActions>
           <button ar-button type="button" variant="ghost" (click)="deciding.set(null)">
@@ -215,11 +226,6 @@ type Decision = { adjustment: StockAdjustmentDto; approve: boolean };
       display: flex;
       gap: 8px;
     }
-    .ad__err {
-      margin: 0;
-      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
-      color: var(--ar-bad-600, #b42318);
-    }
     .ad__ok {
       margin: 0;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
@@ -239,6 +245,8 @@ export class ArStockAdjustments {
     this.all().filter((a) => !this.showing() || a.state === this.showing()),
   );
   protected readonly error = signal<string | null>(null);
+  protected readonly loading = signal(true);
+  protected readonly loadError = signal<string | null>(null);
   protected readonly notice = signal<string | null>(null);
   protected readonly dialogError = signal<string | null>(null);
   protected readonly busy = signal(false);
@@ -279,11 +287,19 @@ export class ArStockAdjustments {
     this.showing.set(state);
   }
 
+  protected reload(): void {
+    this.loading.set(true);
+    void this.load();
+  }
+
   private async load(): Promise<void> {
+    this.loadError.set(null);
     try {
       this.all.set(await firstValueFrom(this.api.getAdjustments()));
     } catch (e: unknown) {
-      this.error.set(readApiError(e, 'Could not load the adjustments.'));
+      this.loadError.set(readApiError(e, 'Could not load the adjustments.'));
+    } finally {
+      this.loading.set(false);
     }
   }
 
