@@ -242,7 +242,7 @@
           </dl>
         </div>
       } @else {
-        <p class="empty">No invoices yet.</p>
+        <ar-state [empty]="true" emptyTitle="No invoices yet." />
       }
 
       @if (latestRuns().length > 0) {

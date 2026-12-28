@@ -104,7 +104,7 @@ import { supplierMatchDetail } from './supplier-finder.logic';
       display: flex;
       flex-direction: column;
       gap: 1px;
-      padding: 7px var(--ar-space-2);
+      padding: var(--ar-space-2) var(--ar-space-2);
       border-radius: var(--ar-radius-control);
       cursor: pointer;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);

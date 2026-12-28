@@ -114,7 +114,7 @@ export function textToEmailHtml(text: string): string {
     }
     .ec__error {
       margin: 0;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-red-100);
       color: var(--ar-red-600);

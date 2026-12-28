@@ -333,7 +333,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: var(--ar-space-3) 14px;
+      padding: var(--ar-space-3) var(--ar-space-3h);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-2);
@@ -408,7 +408,7 @@ const EMPTY_RULE: SaveConsumableRuleInput = {
     .rule-form {
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       margin: 0;
       display: flex;
       flex-direction: column;

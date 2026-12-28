@@ -39,8 +39,8 @@
     <ar-card [heading]="editingId() ? 'Edit ' + f.code : 'New code'">
       @if (editing(); as e) {
         <p class="fc__muted">
-          {{ STATE_TEXT[e.state] }}{{ e.version ? ' · version ' + e.version : '' }} ·
-          {{ SOURCE_TEXT[e.sourceKind] }}
+          {{ $any(STATE_TEXT)[e.state] }}{{ e.version ? ' · version ' + e.version : '' }} ·
+          {{ $any(SOURCE_TEXT)[e.sourceKind] }}
           @if (e.libraryDocumentTitle) {
             · <span translate="no">{{ e.libraryDocumentTitle }}</span
             >{{ e.sourcePage ? ', page ' + e.sourcePage : '' }}
@@ -287,71 +287,67 @@
           </button>
         }
       </div>
-      <table class="fc__table">
-        <thead>
-          <tr>
-            @if (canManage()) {
-              <th scope="col" aria-label="Select"></th>
-            }
-            <th scope="col">Code</th>
-            <th scope="col">Make / series</th>
-            <th scope="col">Title</th>
-            <th scope="col">Source</th>
-            <th scope="col">State</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (e of entries(); track e.id) {
-            <tr>
-              @if (canManage()) {
-                <td>
-                  @if (e.state === State.Draft) {
-                    <input
-                      type="checkbox"
-                      [attr.aria-label]="'Select ' + e.code"
-                      [checked]="selected().has(e.id)"
-                      (change)="toggle(e.id, $any($event.target).checked)"
-                    />
-                  }
-                </td>
+      <ejs-grid
+        arGrid="fault-codes"
+        [arGridSearch]="false"
+        [arGridTools]="false"
+        arGridEmpty="No codes yet. Add one, import a CSV, or read an OEM manual from the Library."
+        [dataSource]="entries()"
+      >
+        <e-columns>
+          <e-column headerText="" width="50" [visible]="canManage()" [allowSorting]="false">
+            <ng-template #template let-e>
+              @if (e.state === State.Draft) {
+                <input
+                  type="checkbox"
+                  [attr.aria-label]="'Select ' + e.code"
+                  [checked]="selected().has(e.id)"
+                  (change)="toggle(e.id, $any($event.target).checked)"
+                />
               }
-              <td>
-                <button type="button" class="fc__link" translate="no" (click)="openEdit(e)">
-                  {{ e.code }}
-                </button>
-                @if (e.aliases.length) {
-                  <span class="fc__muted" translate="no">{{ e.aliases.join(', ') }}</span>
-                }
-              </td>
-              <td translate="no">{{ e.make }} {{ e.series }}</td>
-              <td>
-                {{ e.title }}
-                @if (e.approvalProblem && e.state === State.Draft) {
-                  <span class="fc__muted">{{ e.approvalProblem }}</span>
-                }
-              </td>
-              <td>
-                {{ SOURCE_TEXT[e.sourceKind] }}
-                @if (e.sourcePage) {
-                  <span class="fc__muted">page {{ e.sourcePage }}</span>
-                }
-              </td>
-              <td>
-                <ar-chip [tone]="STATE_TONE[e.state]">{{ STATE_TEXT[e.state] }}</ar-chip>
-                @if (e.version) {
-                  <span class="fc__muted">v{{ e.version }}</span>
-                }
-              </td>
-            </tr>
-          } @empty {
-            <tr>
-              <td colspan="6" class="fc__empty">
-                No codes yet. Add one, import a CSV, or read an OEM manual from the Library.
-              </td>
-            </tr>
-          }
-        </tbody>
-      </table>
+            </ng-template>
+          </e-column>
+          <e-column field="code" headerText="Code" width="170">
+            <ng-template #template let-e>
+              <button type="button" class="fc__link" translate="no" (click)="openEdit(e)">
+                {{ e.code }}
+              </button>
+              @if (e.aliases.length) {
+                <span class="fc__muted" translate="no">{{ e.aliases.join(', ') }}</span>
+              }
+            </ng-template>
+          </e-column>
+          <e-column field="make" headerText="Make / series" width="170">
+            <ng-template #template let-e>
+              <span translate="no">{{ e.make }} {{ e.series }}</span>
+            </ng-template>
+          </e-column>
+          <e-column field="title" headerText="Title" width="300">
+            <ng-template #template let-e>
+              {{ e.title }}
+              @if (e.approvalProblem && e.state === State.Draft) {
+                <span class="fc__muted">{{ e.approvalProblem }}</span>
+              }
+            </ng-template>
+          </e-column>
+          <e-column field="sourceKind" headerText="Source" width="170">
+            <ng-template #template let-e>
+              {{ $any(SOURCE_TEXT)[e.sourceKind] }}
+              @if (e.sourcePage) {
+                <span class="fc__muted">page {{ e.sourcePage }}</span>
+              }
+            </ng-template>
+          </e-column>
+          <e-column field="state" headerText="State" width="150">
+            <ng-template #template let-e>
+              <ar-chip [tone]="$any(STATE_TONE)[e.state]">{{ $any(STATE_TEXT)[e.state] }}</ar-chip>
+              @if (e.version) {
+                <span class="fc__muted">v{{ e.version }}</span>
+              }
+            </ng-template>
+          </e-column>
+        </e-columns>
+      </ejs-grid>
     }
     @case ('proposals') {
       <ar-card heading="Learned from closed tickets">

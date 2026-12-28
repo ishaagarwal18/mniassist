@@ -7,7 +7,7 @@ import { QuotationService } from '@autoreach/api/pipeline/quotation.service';
 import type { QuotationLineDto } from '@autoreach/api/pipeline/models';
 import { PipelineStore, Quotation } from '@autoreach/core/services/pipeline.service';
 import { formatMoney } from '@autoreach/core/util/money';
-import { ArChip } from '@autoreach/ui';
+import { ArChip, ArState } from '@autoreach/ui';
 import type { ChipTone } from '@autoreach/ui/chip';
 import { customerQuotes, historySummary } from './customer-quotes.logic';
 
@@ -26,7 +26,7 @@ const TONE: Record<Quotation['state'], ChipTone> = {
  */
 @Component({
   selector: 'ar-customer-quotes',
-  imports: [ArChip, DatePipe, RouterLink],
+  imports: [ArState, ArChip, DatePipe, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h3 class="cq__title">
@@ -64,7 +64,7 @@ const TONE: Record<Quotation['state'], ChipTone> = {
             @if (openId() === q.id) {
               <div class="cq__body">
                 @if (loading()) {
-                  <p class="cq__muted">Loading…</p>
+                  <ar-state [loading]="true" what="" />
                 } @else if (failed()) {
                   <p class="cq__muted">The lines could not be loaded.</p>
                 } @else {
@@ -135,9 +135,9 @@ const TONE: Record<Quotation['state'], ChipTone> = {
     .cq__head {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 2px var(--ar-space-2);
+      gap: var(--ar-space-0h) var(--ar-space-2);
       width: 100%;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border: 0;
       background: none;
       text-align: left;
@@ -166,7 +166,7 @@ const TONE: Record<Quotation['state'], ChipTone> = {
     }
     .cq__lines th,
     .cq__lines td {
-      padding: 3px var(--ar-space-1);
+      padding: var(--ar-space-1) var(--ar-space-1);
       border-bottom: 1px solid var(--ar-line-200);
       text-align: left;
     }

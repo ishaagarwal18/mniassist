@@ -574,7 +574,7 @@ export class AiProviderSettingsService {
     }
     .badge {
       display: inline-block;
-      padding: 2px var(--ar-space-2);
+      padding: var(--ar-space-0h) var(--ar-space-2);
       border-radius: var(--ar-radius-chip);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
     }
@@ -589,7 +589,7 @@ export class AiProviderSettingsService {
       cursor: pointer;
     }
     .badge--on {
-      background: var(--ar-good-100, #dcfae6);
+      background: var(--ar-green-100);
       color: var(--ar-good-700, #067647);
     }
     .link {
@@ -614,7 +614,7 @@ export class AiProviderSettingsService {
     .keys th,
     .keys td {
       border-bottom: 1px solid var(--ar-line-200);
-      padding: 6px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       text-align: start;
       vertical-align: top;
     }

@@ -627,7 +627,7 @@ import { ArGrid } from '@autoreach/ui/grid';
 
     .assign-select__input {
       font-size: 0.82rem;
-      padding: 5px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       height: 32px;
       border-radius: var(--ar-radius-chip);
     }

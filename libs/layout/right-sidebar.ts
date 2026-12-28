@@ -224,8 +224,7 @@ import { ScreenTipStore } from './screen-tip.store';
 
       @if (themeOpen()) {
         <div
-          class="rsb__pop rsb__pop--menu"
-          style="bottom: 110px;"
+          class="rsb__pop rsb__pop--menu rsb__pop--theme"
           role="menu"
           [attr.aria-label]="i18n.t('Theme')"
           (click)="$event.stopPropagation()"
@@ -266,8 +265,7 @@ import { ScreenTipStore } from './screen-tip.store';
 
       @if (langOpen()) {
         <div
-          class="rsb__pop rsb__pop--menu"
-          style="bottom: 60px;"
+          class="rsb__pop rsb__pop--menu rsb__pop--lang"
           role="menu"
           [attr.aria-label]="i18n.t('Language')"
           (click)="$event.stopPropagation()"

@@ -13,7 +13,7 @@ import type {
   CreateUpdateCustomFieldDto,
   CustomFieldDefinitionDto,
 } from '@autoreach/api/contacts/models';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
 import { ArDialog } from '@autoreach/ui/dialog';
 
 const TYPE: Record<CustomFieldType, string> = {
@@ -101,7 +101,7 @@ export function draftToInput(d: FieldDraft): CreateUpdateCustomFieldDto {
 /** The workspace's extra contact and enquiry fields: add, edit, remove, or install the industrial pack. */
 @Component({
   selector: 'ar-custom-fields-card',
-  imports: [ArButton, ArChip, ArDialog],
+  imports: [ArState, ArButton, ArChip, ArDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../../ui/work-page.scss', './custom-fields-card.scss'],
   templateUrl: './custom-fields-card.html',

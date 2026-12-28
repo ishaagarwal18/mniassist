@@ -64,7 +64,7 @@
 }
 
 .chart-wrapper {
-  padding: 10px 14px var(--ar-space-1);
+  padding: var(--ar-space-2h) var(--ar-space-3h) var(--ar-space-1);
   width: 100%;
   box-sizing: border-box;
 }
@@ -83,7 +83,7 @@
 .stage-probability-list {
   display: flex;
   flex-direction: column;
-  padding: 6px var(--ar-space-3);
+  padding: var(--ar-space-1h) var(--ar-space-3);
   gap: var(--ar-space-1h);
 }
 
@@ -91,7 +91,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-1);
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-chip);
@@ -111,7 +111,7 @@
 .stage-prob-name-group {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--ar-space-1h);
 
   .stage-name {
     font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
@@ -160,7 +160,7 @@
 
 .prob-tag {
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
-  padding: 1px 5px;
+  padding: 1px var(--ar-space-1h);
   border-radius: 3px;
 
   &--cfg {
@@ -346,7 +346,7 @@
   max-height: min(65vh, 580px);
   overflow-y: auto;
   overflow-x: hidden;
-  padding: var(--ar-space-1) 2px;
+  padding: var(--ar-space-1) var(--ar-space-0h);
 
   &::-webkit-scrollbar {
     width: 6px;
@@ -379,7 +379,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--ar-space-4);
-  padding: var(--ar-space-3) 14px;
+  padding: var(--ar-space-3) var(--ar-space-3h);
   background: var(--ar-blue-100);
   border: 1.5px solid var(--ar-blue-200);
   border-radius: var(--ar-radius-inset);
@@ -456,7 +456,7 @@
   }
 
   .currency-addon {
-    padding: 0 9px;
+    padding: 0 var(--ar-space-2);
     font-size: var(--ar-fs-sm);
     font-weight: 600;
     color: var(--ar-ink-400);

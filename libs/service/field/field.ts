@@ -442,7 +442,7 @@ async function shrink(file: File): Promise<Blob> {
     .app {
       max-width: 680px;
       margin: 0 auto;
-      padding: 0 var(--ar-space-4) 48px;
+      padding: 0 var(--ar-space-4) var(--ar-space-12);
       box-sizing: border-box;
     }
     h1 {
@@ -514,7 +514,7 @@ async function shrink(file: File): Promise<Blob> {
       color: var(--ar-ink-800);
     }
     .fhelp__label {
-      margin: var(--ar-space-2) 0 2px;
+      margin: var(--ar-space-2) 0 var(--ar-space-0h);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       text-transform: uppercase;
       letter-spacing: 0.04em;
@@ -533,7 +533,7 @@ async function shrink(file: File): Promise<Blob> {
       display: inline-flex;
       align-items: center;
       gap: var(--ar-space-1h);
-      padding: var(--ar-space-1) 10px;
+      padding: var(--ar-space-1) var(--ar-space-2h);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-amber-100, var(--ar-bg-50));
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
@@ -551,7 +551,7 @@ async function shrink(file: File): Promise<Blob> {
     }
     .offline {
       margin: 0 0 var(--ar-space-2h);
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       border-radius: var(--ar-radius-card);
       background: var(--ar-amber-100, var(--ar-bg-50));
       color: var(--ar-ink-700);
@@ -563,7 +563,7 @@ async function shrink(file: File): Promise<Blob> {
 
     /* Today */
     .today {
-      margin: 6px 0 var(--ar-space-3);
+      margin: var(--ar-space-1h) 0 var(--ar-space-3);
     }
     .tiles {
       display: grid;
@@ -574,7 +574,7 @@ async function shrink(file: File): Promise<Blob> {
     .tile {
       display: flex;
       flex-direction: column;
-      padding: var(--ar-space-3) 14px;
+      padding: var(--ar-space-3) var(--ar-space-3h);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
@@ -600,7 +600,7 @@ async function shrink(file: File): Promise<Blob> {
       display: flex;
       align-items: center;
       gap: var(--ar-space-2h);
-      padding: 14px 14px 14px var(--ar-space-4);
+      padding: var(--ar-space-3h) var(--ar-space-3h) var(--ar-space-3h) var(--ar-space-4);
       text-align: left;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
@@ -637,7 +637,7 @@ async function shrink(file: File): Promise<Blob> {
       min-width: 0;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: var(--ar-space-1);
     }
     .jobrow__chips {
       display: flex;
@@ -708,7 +708,7 @@ async function shrink(file: File): Promise<Blob> {
       gap: var(--ar-space-1h);
     }
     .hero__t {
-      margin: 10px 0 var(--ar-space-1);
+      margin: var(--ar-space-2h) 0 var(--ar-space-1);
       font: 600 var(--ar-fs-xl)/1.3 var(--ar-font-sans);
     }
     .hero__d {
@@ -720,7 +720,7 @@ async function shrink(file: File): Promise<Blob> {
       flex-direction: column;
       gap: var(--ar-space-2);
       margin-top: var(--ar-space-3);
-      padding: 14px var(--ar-space-4);
+      padding: var(--ar-space-3h) var(--ar-space-4);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
@@ -744,7 +744,7 @@ async function shrink(file: File): Promise<Blob> {
     .facts {
       display: grid;
       grid-template-columns: auto 1fr;
-      gap: var(--ar-space-1) 14px;
+      gap: var(--ar-space-1) var(--ar-space-3h);
       margin: 0;
       font-size: var(--ar-fs-md);
     }

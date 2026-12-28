@@ -110,7 +110,7 @@
   <section class="list" [class.list--collapsed]="listCollapsed()" aria-label="Conversations">
     <div class="list__search">
       @if (!listCollapsed()) {
-        <ar-search-box style="flex: 1" placeholder="Search conversations" [(query)]="listQuery" />
+        <ar-search-box class="u-flex-1" placeholder="Search conversations" [(query)]="listQuery" />
       }
       <button
         type="button"
@@ -260,7 +260,7 @@
             aria-label="Back to conversations"
             (click)="backToList()"
           >
-            <ar-icon name="chevron" [size]="18" style="transform: rotate(180deg)" />
+            <ar-icon name="chevron" [size]="18" class="u-flip-x" />
           </button>
           <ar-avatar [name]="thread.contactName" [size]="40" />
           <div class="thread__who">
@@ -854,7 +854,9 @@
             }
           </li>
         } @empty {
-          <li class="thread__empty">No messages in this conversation yet.</li>
+          <li class="thread__empty">
+            <ar-state [empty]="true" emptyTitle="No messages in this conversation yet." />
+          </li>
         }
       </ol>
 

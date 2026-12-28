@@ -19,7 +19,7 @@ import { readApiError } from '@autoreach/core/util/api-error';
 import { FeatureFlagDto, FeatureFlagService, SetFeatureFlagInput } from '@autoreach/api/platform';
 import { PlatformAdminService } from '@autoreach/api/administration';
 import { ArTopbar } from '@autoreach/layout/topbar';
-import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
 import { ArIcon } from '@autoreach/ui/icon';
 import { ArStatTile } from '@autoreach/ui/stat-tile';
 import { ArSearchBox } from '@autoreach/ui/search-box';
@@ -176,6 +176,7 @@ export function evaluateFeatureFlag(
 @Component({
   selector: 'ar-feature-flags',
   imports: [
+    ArState,
     CommonModule,
     FormsModule,
     NgTemplateOutlet,

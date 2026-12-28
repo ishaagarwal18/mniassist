@@ -108,7 +108,7 @@ export function rupeeTextToPaise(text: string): number | null {
         </button>
       </div>
       @if (result(); as r) {
-        <div class="wp__row" style="margin-top: 12px">
+        <div class="wp__row u-mt-3">
           <ar-chip [tone]="action(r.recommendedAction).tone" [dot]="true">{{
             action(r.recommendedAction).label
           }}</ar-chip>
@@ -121,8 +121,8 @@ export function rupeeTextToPaise(text: string): number | null {
             <ar-chip tone="warn">Needs approval</ar-chip>
           }
         </div>
-        <p class="wp__sub" style="margin-top: 6px">{{ r.internalRationale }}</p>
-        <p class="wp__muted" translate="no" style="white-space: pre-wrap">
+        <p class="wp__sub u-mt-1h">{{ r.internalRationale }}</p>
+        <p class="wp__muted u-prewrap" translate="no">
           {{ r.whatsAppMessageDraft }}
         </p>
       }

@@ -534,7 +534,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
                 </div>
               }
             } @else {
-              <p class="wm__p">Loading…</p>
+              <ar-state [loading]="true" what="" />
             }
           }
 
@@ -555,7 +555,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
                   </e-column>
                   <e-column headerText="Status" width="180">
                     <ng-template #template let-u>
-                      <div style="display: flex; flex-wrap: wrap; gap: 4px;">
+                      <div class="u-chips">
                         @if (!u.isActive) {
                           <ar-chip tone="neutral">Inactive</ar-chip>
                         } @else if (u.isLockedOut) {
@@ -603,7 +603,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
               @if (pwFor(); as u) {
                 <div class="wm__pw-card">
                   <div class="wm__pw-head">
-                    <h4 style="margin: 0; font-size: var(--ar-fs-md);">
+                    <h4 class="u-h4-md">
                       Set new password for <strong>{{ u.name || u.userName }}</strong>
                     </h4>
                     <button ar-button type="button" variant="ghost" (click)="pwFor.set(null)">
@@ -661,7 +661,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
                 </div>
               }
             } @else {
-              <p class="wm__p">Loading users…</p>
+              <ar-state [loading]="true" what="users" />
             }
           }
 
@@ -803,7 +803,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
                 </e-columns>
               </ejs-grid>
             } @else {
-              <p class="wm__p">Loading invoices…</p>
+              <ar-state [loading]="true" what="invoices" />
             }
           }
 
@@ -1157,7 +1157,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     .wm__table th,
     .wm__table td {
       text-align: left;
-      padding: 6px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       border-top: 1px solid var(--ar-ink-100);
       vertical-align: middle;
     }
@@ -1226,7 +1226,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     }
     .wm__db-intro {
       max-width: 560px;
-      margin: 5px 0 0;
+      margin: var(--ar-space-1h) 0 0;
     }
     .wm__db-steps {
       display: grid;
@@ -1241,10 +1241,10 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       align-items: flex-start;
       gap: var(--ar-space-2);
       min-width: 0;
-      padding: 10px var(--ar-space-2);
+      padding: var(--ar-space-2h) var(--ar-space-2);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
-      background: var(--ar-surface-0, #fff);
+      background: var(--ar-white);
       color: var(--ar-ink-500);
     }
     .wm__db-steps li.is-current {
@@ -1253,7 +1253,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     }
     .wm__db-steps li.is-done .wm__db-stepno {
       background: var(--ar-green-100, var(--ar-surface-100));
-      color: var(--ar-green-800, var(--ar-ink-700));
+      color: var(--ar-green-600);
     }
     .wm__db-stepno {
       display: grid;
@@ -1274,7 +1274,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       color: var(--ar-ink-800);
     }
     .wm__db-steps small {
-      margin-top: 3px;
+      margin-top: var(--ar-space-1);
       font: 400 var(--ar-fs-xs)/1.35 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -1291,7 +1291,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       color: var(--ar-ink-700);
     }
     .wm__db-check.is-good {
-      color: var(--ar-green-800, var(--ar-ink-700));
+      color: var(--ar-green-600);
     }
     .wm__db-check.is-bad {
       color: var(--ar-red-700, var(--ar-ink-700));
@@ -1314,7 +1314,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       padding: var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
-      background: var(--ar-surface-0, #fff);
+      background: var(--ar-white);
     }
     .wm__db-connection code {
       display: block;
@@ -1334,7 +1334,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     }
     .fld__h {
       display: block;
-      margin-top: 3px;
+      margin-top: var(--ar-space-1);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }

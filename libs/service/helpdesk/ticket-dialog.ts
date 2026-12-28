@@ -92,7 +92,7 @@ import { ServiceTicketGateway } from './ticket-gateway';
   styles: `
     .tk__err {
       margin: var(--ar-space-2) 0 0;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);

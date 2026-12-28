@@ -174,7 +174,7 @@ const FOREVER_MS = 50 * 365 * 24 * 3_600_000;
     .chk {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: var(--ar-space-2);
       margin-top: var(--ar-space-2);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);

@@ -340,11 +340,11 @@ import {
     .ewb {
       flex: 1;
       min-height: 0;
-      padding: 18px var(--ar-space-6) var(--ar-space-8);
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-3h);
-      max-width: 920px;
+      max-width: var(--ar-page-form);
     }
     .ewb ar-card {
       display: block;
@@ -387,7 +387,7 @@ import {
     .ewb__form {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--ar-space-3) 14px;
+      gap: var(--ar-space-3) var(--ar-space-3h);
     }
     .ewb__form .ar-field {
       display: flex;
@@ -425,7 +425,7 @@ import {
     }
     @include bp.small {
       .ewb {
-        padding: 14px var(--ar-space-4) var(--ar-space-6);
+        padding: var(--ar-space-3h) var(--ar-space-4) var(--ar-space-6);
       }
       .ewb__form {
         grid-template-columns: minmax(0, 1fr);

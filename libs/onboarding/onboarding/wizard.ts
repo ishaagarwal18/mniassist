@@ -1,3 +1,4 @@
+import { ArState } from '@autoreach/ui';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -44,6 +45,7 @@ import { ArOnboardingInviteTeam } from './invite-team';
 @Component({
   selector: 'ar-onboarding-wizard',
   imports: [
+    ArState,
     RouterLink,
     ArTopbar,
     ArButton,
@@ -103,7 +105,7 @@ import { ArOnboardingInviteTeam } from './invite-team';
       </nav>
 
       @if (store.loading()) {
-        <p role="status">Loading your setup checklist…</p>
+        <ar-state [loading]="true" what="your setup checklist" />
       } @else if (summary()) {
         <section class="done">
           <h2 class="done__t">You’re set up.</h2>

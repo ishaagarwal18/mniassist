@@ -114,7 +114,7 @@
 
   .thread__top {
     flex-wrap: wrap;
-    gap: var(--ar-space-2) 10px;
+    gap: var(--ar-space-2) var(--ar-space-2h);
     padding: var(--ar-space-2) var(--ar-space-3);
   }
   .thread__details-toggle {
@@ -174,7 +174,7 @@
   }
   .composer__tools {
     flex-wrap: wrap;
-    gap: var(--ar-space-1) 6px;
+    gap: var(--ar-space-1) var(--ar-space-1h);
   }
   .composer__free,
   .composer__divider {

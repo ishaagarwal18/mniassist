@@ -26,7 +26,7 @@ import {
   IntegrationService,
 } from '@autoreach/api/integrations';
 import { ArTopbar } from '@autoreach/layout/topbar';
-import { ArBanner, ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArBanner, ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
 import { ArTabs } from '@autoreach/ui/tabs';
 import { ArGrid } from '@autoreach/ui/grid';
 import { ChipTone } from '@autoreach/ui/chip';
@@ -129,6 +129,7 @@ const DELIVERY_TONE: Record<string, ChipTone> = {
 @Component({
   selector: 'ar-integrations',
   imports: [
+    ArState,
     ArApiKeysCard,
     ArTopbar,
     ArBanner,

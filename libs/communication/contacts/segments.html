@@ -261,7 +261,11 @@
                 </li>
               } @empty {
                 <li class="rows__empty">
-                  No conditions yet. Every contact will match until you add one.
+                  <ar-state
+                    [empty]="true"
+                    emptyTitle="No conditions yet."
+                    emptyHint="Every contact will match until you add one."
+                  />
                 </li>
               }
             </ol>

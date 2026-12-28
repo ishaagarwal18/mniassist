@@ -45,7 +45,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-2);
-  padding: 3px var(--ar-space-1) 3px var(--ar-space-3);
+  padding: var(--ar-space-1) var(--ar-space-1) var(--ar-space-1) var(--ar-space-3);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 9px;
@@ -79,7 +79,7 @@
   font-size: var(--ar-fs-sm);
   font-weight: 600;
   color: var(--navy);
-  padding: 5px 28px 5px var(--ar-space-2h);
+  padding: var(--ar-space-1h) var(--ar-space-7) var(--ar-space-1h) var(--ar-space-2h);
   min-width: 190px;
   height: 32px;
   cursor: pointer;
@@ -158,8 +158,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-2);
-  margin: 10px var(--ar-space-5) 0;
-  padding: var(--ar-space-2) 14px;
+  margin: var(--ar-space-2h) var(--ar-space-5) 0;
+  padding: var(--ar-space-2) var(--ar-space-3h);
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
   border-radius: var(--ar-radius-inset);
@@ -402,10 +402,10 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: nowrap;
-  gap: 6px var(--ar-space-2);
+  gap: var(--ar-space-1h) var(--ar-space-2);
   width: 100%;
   min-height: 40px;
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   border-radius: var(--ar-radius-card);
   background: var(--surface);
   border: 1px solid var(--border);
@@ -460,7 +460,7 @@
   font-weight: 700;
   color: var(--ar-ink-400);
   background: var(--ar-bg-50);
-  padding: var(--ar-space-0h) 7px;
+  padding: var(--ar-space-0h) var(--ar-space-2);
   border-radius: var(--ar-radius-chip);
   border: 1px solid var(--ar-line-200);
 }
@@ -561,7 +561,7 @@
     background: color-mix(in srgb, var(--ar-white, #ffffff) 65%, transparent);
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 10px var(--ar-space-2);
+    padding: var(--ar-space-2h) var(--ar-space-2);
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -576,7 +576,7 @@
   &--dropping .stage-col__body {
     background: var(--ar-blue-100);
     border: 2px dashed var(--primary);
-    padding: 9px 7px;
+    padding: var(--ar-space-2) var(--ar-space-2);
   }
 
   &__empty {
@@ -585,7 +585,7 @@
     align-items: center;
     justify-content: center;
     gap: var(--ar-space-1h);
-    padding: var(--ar-space-6) 10px;
+    padding: var(--ar-space-6) var(--ar-space-2h);
     text-align: center;
     color: var(--ar-ink-500, #64748b);
     font-size: var(--ar-fs-sm);
@@ -594,7 +594,7 @@
     border: 1.5px dashed var(--ar-line-300);
     border-radius: var(--ar-radius-modal);
     background: color-mix(in srgb, var(--ar-white, #ffffff) 45%, transparent);
-    margin: var(--ar-space-1) 2px;
+    margin: var(--ar-space-1) var(--ar-space-0h);
     pointer-events: none;
     transition:
       border-color 0.2s ease,

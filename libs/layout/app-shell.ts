@@ -193,7 +193,7 @@ import { ArSubNav } from './sub-nav';
       background: transparent;
       color: var(--ar-on-attention);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
-      padding: 3px var(--ar-space-2h);
+      padding: var(--ar-space-1) var(--ar-space-2h);
       min-height: 24px;
       cursor: pointer;
     }
@@ -202,7 +202,7 @@ import { ArSubNav } from './sub-nav';
       display: flex;
       align-items: center;
       gap: var(--ar-space-3);
-      padding: 7px var(--ar-space-4);
+      padding: var(--ar-space-2) var(--ar-space-4);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .shell__banner--offline {
@@ -221,7 +221,7 @@ import { ArSubNav } from './sub-nav';
       background: transparent;
       color: #ffffff;
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
-      padding: 3px var(--ar-space-2h);
+      padding: var(--ar-space-1) var(--ar-space-2h);
       min-height: 24px;
       cursor: pointer;
     }

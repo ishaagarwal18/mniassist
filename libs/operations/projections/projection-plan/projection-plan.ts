@@ -24,7 +24,7 @@ import {
   ProjectionScenario,
   ScenarioAnalysisResultDto,
 } from '@autoreach/api/projections';
-import { ArBanner, ArButton, ArChip, ArDialog, ArIcon, ChipTone } from '@autoreach/ui';
+import { ArBanner, ArButton, ArChip, ArDialog, ArIcon, ChipTone, ArState } from '@autoreach/ui';
 import {
   PlanRow,
   fiscalYearOf,
@@ -69,7 +69,7 @@ const ITEM_STATUS: Record<ProjectionItemStatus, { label: string; tone: ChipTone 
  */
 @Component({
   selector: 'ar-projection-plan',
-  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArBanner, ArIcon],
+  imports: [ArState, ArTopbar, ArButton, ArChip, ArDialog, ArBanner, ArIcon],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './projection-plan.html',
   // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.

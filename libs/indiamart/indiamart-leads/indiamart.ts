@@ -584,7 +584,7 @@ type Tab = 'leads' | 'settings' | 'runs';
       display: grid;
       gap: var(--ar-space-0h);
       text-align: left;
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       cursor: pointer;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
@@ -602,7 +602,7 @@ type Tab = 'leads' | 'settings' | 'runs';
       border-bottom: 1px solid var(--ar-line-200);
     }
     .im__tabs button {
-      padding: var(--ar-space-2) 14px;
+      padding: var(--ar-space-2) var(--ar-space-3h);
       border: 0;
       background: none;
       cursor: pointer;
@@ -623,7 +623,7 @@ type Tab = 'leads' | 'settings' | 'runs';
     .im__form {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px var(--ar-space-4);
+      gap: var(--ar-space-2h) var(--ar-space-4);
       margin: var(--ar-space-2h) 0;
     }
     .im__form label {

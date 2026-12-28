@@ -16,7 +16,7 @@ import {
   TestItemResult,
   TestSigningLinkDto,
 } from '@autoreach/api/project-billing/acceptance-test.service';
-import { ArBanner, ArButton, ArChip } from '@autoreach/ui';
+import { ArBanner, ArButton, ArChip, ArState } from '@autoreach/ui';
 import { ActivityDirectory } from '@autoreach/core/services/activity-directory';
 import {
   ResultRow,
@@ -33,7 +33,7 @@ import {
  */
 @Component({
   selector: 'ar-acceptance-test-page',
-  imports: [ArTopbar, ArBanner, ArButton, ArChip, RouterLink, DatePipe],
+  imports: [ArState, ArTopbar, ArBanner, ArButton, ArChip, RouterLink, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './acceptance-test-page.html',
   styleUrl: './acceptance-test-page.scss',

@@ -352,11 +352,11 @@ const BAND_LABEL: Record<HealthBand, string> = {
       height: 100%;
     }
     .ah {
-      padding: 18px var(--ar-space-6) 36px;
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-9);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-4);
-      max-width: 1200px;
+      max-width: var(--ar-page-default);
       margin: 0 auto;
       width: 100%;
     }
@@ -397,7 +397,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-0h);
-      padding: 6px var(--ar-space-3);
+      padding: var(--ar-space-1h) var(--ar-space-3);
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-chip);
@@ -616,7 +616,7 @@ const BAND_LABEL: Record<HealthBand, string> = {
     }
     .reason-pill {
       font-size: var(--ar-fs-xs);
-      padding: 2px var(--ar-space-2);
+      padding: var(--ar-space-0h) var(--ar-space-2);
       border-radius: var(--ar-radius-xs);
       background: var(--ar-green-100);
       color: var(--ar-green-600);

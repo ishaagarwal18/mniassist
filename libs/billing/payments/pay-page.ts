@@ -108,7 +108,7 @@ import { ArState } from '@autoreach/ui/state';
       background: var(--ar-bg-100);
     }
     .pay {
-      padding: var(--ar-space-8) var(--ar-space-4) 48px;
+      padding: var(--ar-space-8) var(--ar-space-4) var(--ar-space-12);
       font:
         400 var(--ar-fs-lg)/1.5 system-ui,
         -apple-system,
@@ -120,7 +120,7 @@ import { ArState } from '@autoreach/ui/state';
     .pay__card {
       max-width: 440px;
       margin: 0 auto;
-      padding: 28px var(--ar-space-6);
+      padding: var(--ar-space-7) var(--ar-space-6);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-modal);
@@ -140,7 +140,7 @@ import { ArState } from '@autoreach/ui/state';
     }
     .pay__test {
       margin: 0;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-amber-100);
       color: var(--ar-amber-700);
@@ -166,7 +166,7 @@ import { ArState } from '@autoreach/ui/state';
     }
     .pay__btn {
       margin-top: var(--ar-space-2);
-      padding: 13px 22px;
+      padding: 13px var(--ar-space-6);
       font: 600 var(--ar-fs-lg) inherit;
       color: #fff;
       background: var(--ar-blue-600);
@@ -211,7 +211,7 @@ import { ArState } from '@autoreach/ui/state';
     }
     .pay__fail {
       margin: var(--ar-space-1) 0 0;
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-red-100);
       color: var(--ar-red-600);

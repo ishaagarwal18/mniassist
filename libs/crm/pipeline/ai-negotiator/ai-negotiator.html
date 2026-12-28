@@ -19,7 +19,7 @@
   @if (loading()) {
     <div class="ng__loading-state">
       <div class="ng__loading-spinner"></div>
-      <p class="ng__note">Loading negotiations…</p>
+      <ar-state [loading]="true" what="negotiations" />
     </div>
   } @else if (loadError(); as e) {
     <ar-banner tone="bad">{{ e }}</ar-banner>

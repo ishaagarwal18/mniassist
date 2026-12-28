@@ -129,17 +129,17 @@ import { ArBanner, ArButton } from '@autoreach/ui';
     .cur {
       flex: 1;
       min-height: 0;
-      padding: 18px var(--ar-space-6) 28px;
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-7);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-4);
-      max-width: 900px;
+      max-width: var(--ar-page-form);
     }
     .block {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: var(--ar-space-5) 22px;
+      padding: var(--ar-space-5) var(--ar-space-6);
     }
     .block__t {
       margin: 0 0 var(--ar-space-3h);
@@ -173,7 +173,7 @@ import { ArBanner, ArButton } from '@autoreach/ui';
       display: inline-flex;
       align-items: center;
       gap: var(--ar-space-1h);
-      padding: 6px var(--ar-space-3);
+      padding: var(--ar-space-1h) var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-pill);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);

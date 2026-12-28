@@ -108,7 +108,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-1h);
-  padding: 2px var(--ar-space-2) 2px 10px;
+  padding: var(--ar-space-0h) var(--ar-space-2) var(--ar-space-0h) var(--ar-space-2h);
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
   border-radius: var(--ar-radius-modal);
@@ -191,7 +191,7 @@
       font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif) !important;
       text-transform: uppercase !important;
       letter-spacing: 0.04em !important;
-      padding: 10px var(--ar-space-3) !important;
+      padding: var(--ar-space-2h) var(--ar-space-3) !important;
       border-color: var(--ar-line-200) !important;
       height: 40px !important;
       vertical-align: middle !important;
@@ -272,7 +272,7 @@
     flex: 0 0 auto !important;
     border-top: 1px solid var(--ar-line-200) !important;
     background: var(--ar-bg-50) !important;
-    padding: 6px var(--ar-space-4) !important;
+    padding: var(--ar-space-1h) var(--ar-space-4) !important;
     min-height: 42px !important;
     display: flex !important;
     align-items: center !important;
@@ -305,7 +305,7 @@
 
 .table-pane__foot {
   flex: none;
-  margin: var(--ar-space-1) var(--ar-space-6) 14px;
+  margin: var(--ar-space-1) var(--ar-space-6) var(--ar-space-3h);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
@@ -402,7 +402,7 @@
 .role-pill {
   display: inline-flex;
   align-items: center;
-  padding: 2px var(--ar-space-2);
+  padding: var(--ar-space-0h) var(--ar-space-2);
   border-radius: var(--ar-radius-chip);
   font-size: var(--ar-fs-xs);
   font-weight: 600;
@@ -436,7 +436,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-1h);
-  padding: 3px var(--ar-space-2);
+  padding: var(--ar-space-1) var(--ar-space-2);
   border-radius: var(--ar-radius-inset);
   font-size: var(--ar-fs-xs);
   font-weight: 600;
@@ -533,7 +533,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 48px var(--ar-space-4);
+  padding: var(--ar-space-12) var(--ar-space-4);
   text-align: center;
 
   .empty-icon {

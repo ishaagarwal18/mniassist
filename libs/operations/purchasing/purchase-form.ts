@@ -83,7 +83,7 @@ export class SupplierOptionsService {
     :host {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: var(--ar-space-1h);
     }
     .pf-req,
     .pf-err {
@@ -98,7 +98,7 @@ export class SupplierOptionsService {
       align-items: center;
       justify-content: space-between;
       gap: var(--ar-space-2);
-      padding: 0 11px;
+      padding: 0 var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       background: var(--ar-bg-50);

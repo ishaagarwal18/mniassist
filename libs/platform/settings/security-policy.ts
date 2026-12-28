@@ -320,7 +320,7 @@ type Num = {
     .chk {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: var(--ar-space-2);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }

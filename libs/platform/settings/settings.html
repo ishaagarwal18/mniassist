@@ -405,7 +405,9 @@
                   }
                 </li>
               } @empty {
-                <li class="session__none">No other active sessions.</li>
+                <li class="session__none">
+                  <ar-state [empty]="true" emptyTitle="No other active sessions." />
+                </li>
               }
             </ul>
           </ar-card>

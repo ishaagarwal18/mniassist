@@ -105,7 +105,7 @@
 }
 
 .qf-enq-dropdown__empty {
-  padding: var(--ar-space-3) 10px;
+  padding: var(--ar-space-3) var(--ar-space-2h);
 }
 
 .qf-enq-opt {
@@ -113,7 +113,7 @@
   flex-direction: column;
   gap: var(--ar-space-0h);
   width: 100%;
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   border: 1px solid transparent;
   border-radius: var(--ar-radius-control);
   background: transparent;
@@ -171,7 +171,7 @@
 }
 
 .qf-enq-preview {
-  padding: var(--ar-space-3) 14px;
+  padding: var(--ar-space-3) var(--ar-space-3h);
   background: var(--ar-bg-50);
   display: flex;
   flex-direction: column;
@@ -198,8 +198,8 @@
 .qf-enq-preview__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--ar-space-2) 10px;
-  padding: var(--ar-space-2) 10px;
+  gap: var(--ar-space-2) var(--ar-space-2h);
+  padding: var(--ar-space-2) var(--ar-space-2h);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
@@ -209,10 +209,10 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--ar-space-1h);
 }
 
 .qf-enq-preview__req {
@@ -242,7 +242,7 @@
     font: 400 var(--ar-fs-xs) var(--ar-font-sans);
     color: var(--ar-ink-800);
     border-top: 1px solid var(--ar-line-200);
-    padding-top: 5px;
+    padding-top: var(--ar-space-1h);
 
     &:first-child {
       border-top: 0;
@@ -268,11 +268,11 @@
 .qf-enq-preview__pq-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: var(--ar-space-1h);
 }
 
 .qf-enq-preview__pq-pill {
-  padding: var(--ar-space-0h) 7px;
+  padding: var(--ar-space-0h) var(--ar-space-2);
   border-radius: 5px;
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
@@ -283,7 +283,7 @@
 /* Enquiry Details & History Panel (shown when quoting against an enquiry) */
 .qf-enq {
   margin-top: var(--ar-space-3h);
-  padding: 14px var(--ar-space-4);
+  padding: var(--ar-space-3h) var(--ar-space-4);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -292,7 +292,7 @@
   gap: var(--ar-space-3);
 
   &--loading {
-    padding: var(--ar-space-3) 14px;
+    padding: var(--ar-space-3) var(--ar-space-3h);
   }
 }
 
@@ -316,7 +316,7 @@
   font: 700 var(--ar-fs-xs) var(--ar-font-mono, ui-monospace, monospace);
   color: var(--ar-blue-600);
   background: var(--ar-blue-100);
-  padding: var(--ar-space-0h) 7px;
+  padding: var(--ar-space-0h) var(--ar-space-2);
   border-radius: 5px;
 }
 
@@ -342,7 +342,7 @@
   align-items: center;
   gap: var(--ar-space-1);
   height: 26px;
-  padding: 0 9px;
+  padding: 0 var(--ar-space-2);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-chip);
   background: var(--ar-white);
@@ -368,7 +368,7 @@
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--ar-space-2h) var(--ar-space-3h);
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
@@ -398,13 +398,13 @@
 }
 
 .qf-enq__req {
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--ar-space-1);
 }
 
 .qf-enq__req-text {
@@ -425,7 +425,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-2);
@@ -473,7 +473,7 @@
   height: 7px;
   border-radius: 50%;
   background: var(--ar-blue-600);
-  margin-top: 5px;
+  margin-top: var(--ar-space-1h);
 }
 
 .qf-enq__ev-body {
@@ -485,7 +485,7 @@
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: var(--ar-space-1) 6px;
+  gap: var(--ar-space-1) var(--ar-space-1h);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-900);
 }
@@ -523,7 +523,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--ar-space-2);
-  padding: 7px 9px;
+  padding: var(--ar-space-2) var(--ar-space-2);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-chip);

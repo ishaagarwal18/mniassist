@@ -48,7 +48,7 @@ const SF_CLASSES: Record<ButtonVariant, string> = {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: var(--ar-space-2);
       height: var(--ar-control-h);
       padding: 0 13px;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);

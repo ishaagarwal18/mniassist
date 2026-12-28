@@ -104,8 +104,8 @@ export function toVariables(values: readonly string[]): Record<string, string> {
     }
     .pv__btn {
       display: inline-block;
-      margin: var(--ar-space-2) 6px 0 0;
-      padding: var(--ar-space-1) 10px;
+      margin: var(--ar-space-2) var(--ar-space-1h) 0 0;
+      padding: var(--ar-space-1) var(--ar-space-2h);
       border: 1px solid var(--ar-line-200, #d1d5db);
       border-radius: var(--ar-radius-pill);
       font-size: var(--ar-fs-sm);

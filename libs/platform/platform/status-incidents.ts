@@ -228,8 +228,8 @@ function localInput(utc?: string | null): string {
     .si__row {
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
-      gap: var(--ar-space-2) 14px;
-      padding: 14px var(--ar-space-4);
+      gap: var(--ar-space-2) var(--ar-space-3h);
+      padding: var(--ar-space-3h) var(--ar-space-4);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card, 10px);
       background: var(--ar-white);

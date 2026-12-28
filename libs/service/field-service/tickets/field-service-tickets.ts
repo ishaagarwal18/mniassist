@@ -610,7 +610,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
           font-size: 0.72rem;
           background: var(--ar-blue-100);
           color: var(--ar-info-600);
-          padding: 1px 5px;
+          padding: 1px var(--ar-space-1h);
           border-radius: 3px;
           width: fit-content;
         }

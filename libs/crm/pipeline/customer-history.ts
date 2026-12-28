@@ -56,7 +56,7 @@ import { CRM_SLOT } from '../crm.slot';
           @if (openId() === e.id) {
             <div class="ch__body">
               @if (detailLoading()) {
-                <p class="ch__muted">Loading…</p>
+                <ar-state [loading]="true" what="" />
               } @else if (detail(); as d) {
                 @if (d.requirement) {
                   <p class="ch__req">{{ d.requirement }}</p>

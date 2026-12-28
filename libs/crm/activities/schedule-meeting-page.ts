@@ -64,7 +64,7 @@ import { ArIcon } from '@autoreach/ui';
     }
 
     .smp-nav {
-      max-width: 960px;
+      max-width: var(--ar-page-form);
       margin: 0 auto var(--ar-space-3);
     }
 
@@ -96,7 +96,7 @@ import { ArIcon } from '@autoreach/ui';
     }
 
     .smp-header {
-      max-width: 960px;
+      max-width: var(--ar-page-form);
       margin: 0 auto var(--ar-space-5);
       padding-bottom: var(--ar-space-4);
       border-bottom: 1px solid var(--ar-line-200, #e2e8f0);
@@ -128,7 +128,7 @@ import { ArIcon } from '@autoreach/ui';
       flex: 1 1 auto;
       flex-direction: column;
       min-height: 0;
-      max-width: 960px;
+      max-width: var(--ar-page-form);
       width: 100%;
       margin: 0 auto;
     }

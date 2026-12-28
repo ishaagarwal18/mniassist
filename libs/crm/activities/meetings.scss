@@ -10,11 +10,11 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--ar-space-5) var(--ar-space-6) 36px;
+  padding: var(--ar-space-5) var(--ar-space-6) var(--ar-space-9);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-4);
-  max-width: 1400px;
+  max-width: var(--ar-page-wide);
   margin: 0 auto;
   width: 100%;
 }
@@ -93,7 +93,7 @@
   border: 1px solid var(--ar-line-200, #e2e8f0);
   border-radius: var(--ar-radius-modal);
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
-  padding: var(--ar-space-3) 14px;
+  padding: var(--ar-space-3) var(--ar-space-3h);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-2);
@@ -170,10 +170,10 @@
   &--indigo {
     .meetings-kpi-card__icon-box {
       background: var(--ar-bg-100);
-      color: #6d28d9;
+      color: var(--ar-blue-700);
     }
     .meetings-kpi-card__num {
-      color: #6d28d9;
+      color: var(--ar-blue-700);
     }
   }
 
@@ -204,7 +204,7 @@
 .scope-segmented-control {
   display: inline-flex;
   background: var(--ar-bg-100, #f1f5f9);
-  padding: 3px;
+  padding: var(--ar-space-1);
   border-radius: var(--ar-radius-inset);
   gap: var(--ar-space-0h);
 }
@@ -217,7 +217,7 @@
   border: none;
   background: transparent;
   color: var(--ar-ink-500, #64748b);
-  padding: 5px var(--ar-space-3);
+  padding: var(--ar-space-1h) var(--ar-space-3);
   border-radius: var(--ar-radius-chip);
   cursor: pointer;
   transition: all 0.15s ease;
@@ -237,7 +237,7 @@
 .wk__chk {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--ar-space-2);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700, #334155);
   cursor: pointer;
@@ -302,7 +302,7 @@
   box-shadow:
     0 10px 15px -3px rgba(0, 0, 0, 0.08),
     0 4px 6px -4px rgba(0, 0, 0, 0.03);
-  padding: var(--ar-space-3) 18px;
+  padding: var(--ar-space-3) var(--ar-space-4h);
   border-radius: var(--ar-radius-card);
   max-width: 90%;
 
@@ -345,7 +345,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-0h);
-  padding: var(--ar-space-1) 6px;
+  padding: var(--ar-space-1) var(--ar-space-1h);
   font-family: var(--ar-font-sans);
   overflow: hidden;
   height: 100%;
@@ -380,7 +380,7 @@
 .mc__kind-badge {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: var(--ar-space-1);
   background: rgba(255, 255, 255, 0.22);
   padding: 1px var(--ar-space-1);
   border-radius: 3px;
@@ -435,7 +435,7 @@
         background: var(--ar-white, #ffffff);
         border: 1px solid var(--ar-line-300, #cbd5e1);
         border-radius: var(--ar-radius-chip);
-        padding: 5px var(--ar-space-3h);
+        padding: var(--ar-space-1h) var(--ar-space-3h);
         font-size: var(--ar-fs-sm);
         font-weight: 600;
         color: var(--ar-ink-800, #1e293b);
@@ -485,7 +485,7 @@
       align-items: center;
       background: var(--ar-bg-100, #f1f5f9);
       border-radius: var(--ar-radius-inset);
-      padding: 3px;
+      padding: var(--ar-space-1);
       gap: var(--ar-space-0h);
       border: 1px solid var(--ar-line-200, #e2e8f0);
 

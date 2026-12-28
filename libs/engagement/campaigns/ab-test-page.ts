@@ -96,7 +96,7 @@ export function abTestProblem(variants: readonly VariantRow[], testPercent: numb
             </label>
           </div>
 
-          <table class="wp__table" style="margin-top: 14px">
+          <table class="wp__table u-mt-3h">
             <thead>
               <tr>
                 <th>Label</th>
@@ -132,7 +132,7 @@ export function abTestProblem(variants: readonly VariantRow[], testPercent: numb
                       }
                     </select>
                   </td>
-                  <td style="width: 110px">
+                  <td class="u-w-110">
                     <input
                       [attr.aria-label]="'Weight, line ' + ($index + 1)"
                       class="ar-field__input"

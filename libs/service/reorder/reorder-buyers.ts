@@ -199,7 +199,7 @@ interface CreditForm {
       font-weight: 600;
       background: var(--ar-blue-100);
       color: var(--ar-info-600);
-      padding: 2px var(--ar-space-2);
+      padding: var(--ar-space-0h) var(--ar-space-2);
       border-radius: var(--ar-radius-modal);
     }
 
@@ -290,7 +290,7 @@ interface CreditForm {
       padding: 0;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: var(--ar-space-1);
     }
 
     .bc-btn-remove-pwd:hover {
@@ -530,7 +530,7 @@ interface CreditForm {
       align-items: center;
       gap: 0.35rem;
       background: var(--ar-green-100);
-      padding: var(--ar-space-1) 10px;
+      padding: var(--ar-space-1) var(--ar-space-2h);
       border-radius: var(--ar-radius-modal);
     }
 

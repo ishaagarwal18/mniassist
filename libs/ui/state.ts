@@ -94,7 +94,7 @@ export function stateOf(
       justify-content: center;
       gap: var(--ar-space-1h);
       min-height: 160px;
-      padding: 28px var(--ar-space-4);
+      padding: var(--ar-space-7) var(--ar-space-4);
       text-align: center;
       font: 400 var(--ar-fs-md)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);

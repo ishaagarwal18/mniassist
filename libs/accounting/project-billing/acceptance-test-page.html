@@ -119,7 +119,11 @@
         </header>
 
         @if (rows().length === 0) {
-          <p class="at__empty">No checks yet. Add the first one below.</p>
+          <ar-state
+            [empty]="true"
+            emptyTitle="No checks yet."
+            emptyHint="Add the first one below."
+          />
         }
 
         <ol class="at__items">

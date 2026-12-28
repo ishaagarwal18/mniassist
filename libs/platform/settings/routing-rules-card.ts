@@ -17,7 +17,7 @@ import type {
 } from '@autoreach/api/identity/models';
 import { TeamService } from '@autoreach/api/identity/team.service';
 import { WorkspaceMemberService } from '@autoreach/api/identity/workspace-member.service';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
 import { ArDialog } from '@autoreach/ui/dialog';
 
 /** The rule being added or edited in the dialog. Empty strings mean "not set". */
@@ -119,7 +119,7 @@ export function ruleSummary(r: AssignmentRuleDto): string {
  */
 @Component({
   selector: 'ar-routing-rules-card',
-  imports: [ArButton, ArChip, ArDialog],
+  imports: [ArState, ArButton, ArChip, ArDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrls: ['../../ui/work-page.scss', './routing-rules-card.scss'],
   template: `
@@ -184,7 +184,11 @@ export function ruleSummary(r: AssignmentRuleDto): string {
           </li>
         } @empty {
           <li class="wp__empty">
-            No routing rules. New conversations go to whoever picks them up.
+            <ar-state
+              [empty]="true"
+              emptyTitle="No routing rules."
+              emptyHint="New conversations go to whoever picks them up."
+            />
           </li>
         }
       </ol>

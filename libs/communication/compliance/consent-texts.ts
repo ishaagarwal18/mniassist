@@ -18,7 +18,7 @@ import { readApiError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ConsentTextService } from '@autoreach/api/compliance/consent-text.service';
 import type { ConsentTextVersionDto } from '@autoreach/api/compliance/models';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
 import { ChipTone } from '@autoreach/ui/chip';
 
 /** The notices most workspaces need; any other key can be typed. */
@@ -75,7 +75,7 @@ const EMPTY: Draft = {
  */
 @Component({
   selector: 'ar-consent-texts',
-  imports: [ArTopbar, ArButton, ArChip, DatePipe, RouterLink],
+  imports: [ArState, ArTopbar, ArButton, ArChip, DatePipe, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   template: `
@@ -116,7 +116,7 @@ const EMPTY: Draft = {
 
       @if (canManage()) {
         <!-- Readable line length on wide screens: the notice text field otherwise ran ~2200px wide at 2560. -->
-        <section class="wp__card" style="max-width: 960px">
+        <section class="wp__card u-max-form">
           <h2 class="wp__title">{{ editingId() ? 'Edit draft' : 'Write a new version' }}</h2>
           <div class="wp__grid">
             <label class="wp__field">
@@ -243,7 +243,9 @@ const EMPTY: Draft = {
               }
             </li>
           } @empty {
-            <li class="wp__empty">No wording for this notice yet.</li>
+            <li class="wp__empty">
+              <ar-state [empty]="true" emptyTitle="No wording for this notice yet." />
+            </li>
           }
         </ul>
       </section>

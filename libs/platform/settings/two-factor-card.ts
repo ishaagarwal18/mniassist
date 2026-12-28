@@ -297,7 +297,7 @@ const LOW_RECOVERY_CODES = 3;
     .tf__codes {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 6px var(--ar-space-6);
+      gap: var(--ar-space-1h) var(--ar-space-6);
       margin: var(--ar-space-3h) 0;
       padding: var(--ar-space-3) var(--ar-space-4);
       list-style: none;

@@ -104,7 +104,7 @@
   color: var(--ar-ink-800);
 }
 .st__ok {
-  padding: 6px var(--ar-space-3);
+  padding: var(--ar-space-1h) var(--ar-space-3);
   background: var(--ar-blue-500);
   color: #fff;
   font-weight: 600;
@@ -126,7 +126,7 @@
   padding: 0 var(--ar-space-1h);
 }
 .st--compact {
-  padding: 6px var(--ar-space-2) 6px 14px;
+  padding: var(--ar-space-1h) var(--ar-space-2) var(--ar-space-1h) var(--ar-space-3h);
 }
 .st--compact .st__expand {
   display: block;

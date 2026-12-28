@@ -8,7 +8,7 @@
   @if (loading()) {
     <div class="sod-loading-state">
       <div class="sod-spinner"></div>
-      <p class="sod-loading-text">Loading the sales order…</p>
+      <ar-state [loading]="true" what="the sales order" />
     </div>
   } @else if (problem(); as p) {
     <section class="sod-error-card" role="alert">

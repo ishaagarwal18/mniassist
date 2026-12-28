@@ -114,7 +114,7 @@ import { rupees } from '@autoreach/core/util/payment-logic';
       border-bottom: 1px solid var(--ar-line-200);
     }
     .led__table td {
-      padding: 5px var(--ar-space-2) 5px 0;
+      padding: var(--ar-space-1h) var(--ar-space-2) var(--ar-space-1h) 0;
       border-bottom: 1px solid var(--ar-line-100, var(--ar-line-200));
       white-space: nowrap;
     }

@@ -17,7 +17,7 @@
 
 .ag__block {
   max-width: 720px;
-  padding: var(--ar-space-5) 22px;
+  padding: var(--ar-space-5) var(--ar-space-6);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -46,7 +46,7 @@
 
 .ag__code {
   margin: var(--ar-space-3) 0 0;
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-blue-100);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);

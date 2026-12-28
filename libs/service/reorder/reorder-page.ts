@@ -569,7 +569,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 6px var(--ar-space-3);
+      gap: var(--ar-space-1h) var(--ar-space-3);
     }
     .rp__twin-status {
       padding: var(--ar-space-0h) var(--ar-space-2h);
@@ -611,7 +611,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
     .rp__note {
       text-align: center;
       color: var(--rp-soft);
-      margin-top: 48px;
+      margin-top: var(--ar-space-12);
     }
     .rp__bad {
       color: var(--rp-bad);
@@ -627,7 +627,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
     }
     .rp__notice {
       margin: var(--ar-space-1) 0 0;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-left: 3px solid var(--rp-warn);
       color: var(--rp-warn);
       font-weight: 500;
@@ -652,7 +652,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       align-self: flex-start;
       border: 0;
       border-radius: var(--ar-radius-inset);
-      padding: 11px var(--ar-space-4h);
+      padding: var(--ar-space-3) var(--ar-space-4h);
       font: inherit;
       font-weight: 600;
       color: #fff;
@@ -688,7 +688,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
       font: inherit;
       border: 1px solid var(--rp-line);
       border-radius: var(--ar-radius-inset);
-      padding: 9px var(--ar-space-2h);
+      padding: var(--ar-space-2) var(--ar-space-2h);
       background: var(--ar-white);
       color: var(--rp-ink);
       width: 100%;
@@ -787,7 +787,7 @@ type Step = 'loading' | 'unavailable' | 'code' | 'portal' | 'done';
     .rp__totals {
       display: grid;
       grid-template-columns: 1fr auto;
-      gap: 2px var(--ar-space-4);
+      gap: var(--ar-space-0h) var(--ar-space-4);
       margin: var(--ar-space-1) 0;
       font-size: var(--ar-fs-md);
     }

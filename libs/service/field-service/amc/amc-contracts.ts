@@ -632,7 +632,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
         font-size: 0.72rem;
         background: var(--ar-bg-100);
         color: var(--ar-ink-700);
-        padding: var(--ar-space-0h) 7px;
+        padding: var(--ar-space-0h) var(--ar-space-2);
         border-radius: var(--ar-radius-xs);
         font-weight: 600;
         white-space: nowrap;
@@ -848,7 +848,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
             .badge-count {
               font-size: 0.72rem;
               background: var(--ar-line-200);
-              padding: 2px var(--ar-space-2);
+              padding: var(--ar-space-0h) var(--ar-space-2);
               border-radius: var(--ar-radius-card);
               color: var(--ar-ink-500);
               font-weight: 600;
@@ -979,7 +979,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
 
         .btn-record-visit {
           font-size: 0.74rem;
-          padding: 3px var(--ar-space-2) !important;
+          padding: var(--ar-space-1) var(--ar-space-2) !important;
           white-space: nowrap;
         }
 

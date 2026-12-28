@@ -16,7 +16,7 @@ import {
   GetPermissionListResultDto,
   PermissionsService,
 } from '@autoreach/api/permission-management';
-import { ArBanner, ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArBanner, ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
 import { ensureSyncfusionTheme } from '@autoreach/core/ui/syncfusion-theme';
 import { registerSyncfusionLicense } from '@autoreach/core/ui/syncfusion-license';
 import { describeGroup, describePermission } from './permission-text';
@@ -41,7 +41,7 @@ interface TreeRow {
 @Component({
   selector: 'ar-permission-dialog',
   standalone: true,
-  imports: [ArDialog, ArButton, ArBanner, ArChip, TreeGridModule],
+  imports: [ArState, ArDialog, ArButton, ArBanner, ArChip, TreeGridModule],
   providers: [ToolbarService, FilterService],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -58,7 +58,7 @@ interface TreeRow {
       }
 
       @if (permsLoading()) {
-        <div class="hint">Loading permissions…</div>
+        <ar-state [loading]="true" what="permissions" />
       } @else {
         <div class="perm-toolbar">
           <div class="perm-toolbar__counts">

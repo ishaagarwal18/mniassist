@@ -37,7 +37,7 @@
   gap: var(--ar-space-2h);
   align-items: center;
   width: 100%;
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   border: 0;
   background: none;
   text-align: left;
@@ -75,7 +75,7 @@
 }
 
 .ch__sub {
-  margin: var(--ar-space-3) 0 6px;
+  margin: var(--ar-space-3) 0 var(--ar-space-1h);
   font-size: var(--ar-fs-xs);
   font-weight: 700;
   text-transform: uppercase;

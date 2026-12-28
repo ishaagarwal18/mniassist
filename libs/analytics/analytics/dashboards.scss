@@ -29,7 +29,7 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ar-space-1h);
-  padding: 9px var(--ar-space-2h);
+  padding: var(--ar-space-2) var(--ar-space-2h);
   border: 1px solid transparent;
   border-radius: var(--ar-radius-inset);
   background: transparent;
@@ -75,7 +75,7 @@
 }
 
 .cd__empty {
-  padding: 40px var(--ar-space-3);
+  padding: var(--ar-space-10) var(--ar-space-3);
   text-align: center;
   color: var(--ar-ink-400);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
@@ -186,7 +186,7 @@
 }
 
 .cd__wh {
-  margin: var(--ar-space-4) 0 6px;
+  margin: var(--ar-space-4) 0 var(--ar-space-1h);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   letter-spacing: 0.04em;
   text-transform: uppercase;

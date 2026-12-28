@@ -10,7 +10,7 @@ import type { ReminderDto } from '@autoreach/api/pipeline/models';
 import { ReminderKind } from '@autoreach/api/pipeline/reminder-kind.enum';
 import { ReminderService } from '@autoreach/api/pipeline/reminder.service';
 import { ReminderState } from '@autoreach/api/pipeline/reminder-state.enum';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
 import { ChipTone } from '@autoreach/ui/chip';
 import { ArPlanRemindersDialog } from './plan-reminders-dialog';
 
@@ -42,7 +42,7 @@ export function futureUtc(local: string, now: Date = new Date()): string | null 
  */
 @Component({
   selector: 'ar-follow-up-reminders',
-  imports: [ArTopbar, ArButton, ArChip, DatePipe, ArPlanRemindersDialog],
+  imports: [ArState, ArTopbar, ArButton, ArChip, DatePipe, ArPlanRemindersDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   template: `
@@ -144,7 +144,7 @@ export function futureUtc(local: string, now: Date = new Date()): string | null 
               }
             </li>
           } @empty {
-            <li class="wp__empty">No reminders here.</li>
+            <li class="wp__empty"><ar-state [empty]="true" emptyTitle="No reminders here." /></li>
           }
         </ul>
         @if (reminders().length < total()) {

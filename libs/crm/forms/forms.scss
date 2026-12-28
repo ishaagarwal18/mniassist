@@ -17,7 +17,7 @@
 
 .wf__err {
   margin: 0;
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   border-radius: var(--ar-radius-control);
   background: var(--ar-red-100);
   color: var(--ar-red-600);
@@ -25,7 +25,7 @@
 }
 .wf__ok {
   margin: 0;
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   border-radius: var(--ar-radius-control);
   background: var(--ar-bg-100);
   color: var(--ar-ink-800);
@@ -55,13 +55,13 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: var(--ar-space-4) 18px;
+  padding: var(--ar-space-4) var(--ar-space-4h);
 }
 .wf__panel {
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-2h);
-  max-width: 900px;
+  max-width: var(--ar-page-form);
 }
 .wf__head {
   display: flex;
@@ -156,7 +156,7 @@
   color: var(--ar-ink-400);
 }
 .wf__mini {
-  padding: var(--ar-space-1) 9px;
+  padding: var(--ar-space-1) var(--ar-space-2);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);

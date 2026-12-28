@@ -8,11 +8,11 @@
 .ep {
   flex: 1;
   min-height: 0;
-  padding: var(--ar-space-4) var(--ar-space-6) 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-7);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-3h);
-  max-width: 1100px;
+  max-width: var(--ar-page-default);
 }
 .ep > * {
   flex-shrink: 0;
@@ -42,7 +42,7 @@
 .ep__hours {
   min-inline-size: 0;
   margin: var(--ar-space-3h) 0 0;
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
   display: flex;
@@ -77,7 +77,7 @@
 }
 .ep__steps th {
   text-align: left;
-  padding: 5px var(--ar-space-2);
+  padding: var(--ar-space-1h) var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -85,7 +85,7 @@
   letter-spacing: 0.03em;
 }
 .ep__steps td {
-  padding: 6px var(--ar-space-2);
+  padding: var(--ar-space-1h) var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-100);
   vertical-align: top;
 }

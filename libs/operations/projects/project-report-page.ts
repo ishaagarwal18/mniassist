@@ -10,7 +10,7 @@ import {
   ProjectReportService,
   ProjectWinRateDto,
 } from '@autoreach/api/projects/project-report.service';
-import { ArBanner, ArButton, ArCard, ArStatTile } from '@autoreach/ui';
+import { ArBanner, ArButton, ArCard, ArStatTile, ArState } from '@autoreach/ui';
 import { STAGE_DECIDER, STAGE_TEXT, percent, rupeesShort } from './project.logic';
 
 /** The period choices, in months back from today. */
@@ -42,7 +42,7 @@ export function specLift(a: ProjectWinRateDto, b: ProjectWinRateDto): number | n
  */
 @Component({
   selector: 'ar-project-report-page',
-  imports: [ArTopbar, ArBanner, ArButton, ArCard, ArStatTile, RouterLink],
+  imports: [ArState, ArTopbar, ArBanner, ArButton, ArCard, ArStatTile, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './project-report-page.html',
   styleUrl: './project-report-page.scss',

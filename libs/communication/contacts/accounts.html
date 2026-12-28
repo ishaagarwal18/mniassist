@@ -581,7 +581,7 @@
       }
 
       @if (peopleLoading()) {
-        <p class="pp__note">Loading contacts…</p>
+        <ar-state [loading]="true" what="contacts" />
       } @else if (peopleError(); as e) {
         <p class="pp__note pp__note--bad" role="alert">{{ e }}</p>
       } @else if (people().length === 0) {

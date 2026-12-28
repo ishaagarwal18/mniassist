@@ -127,12 +127,12 @@ const BLANK_LINE: VoucherLineVM = {
             <table class="lines-table">
               <thead>
                 <tr>
-                  <th style="width: 32%;">General Ledger Account</th>
-                  <th style="width: 26%;">Line Narration</th>
-                  <th style="width: 14%;">Cost Centre</th>
-                  <th style="width: 13%; text-align: right;">Debit (₹)</th>
-                  <th style="width: 13%; text-align: right;">Credit (₹)</th>
-                  <th style="width: 2%;"></th>
+                  <th class="u-w-32p">General Ledger Account</th>
+                  <th class="u-w-26p">Line Narration</th>
+                  <th class="u-w-14p">Cost Centre</th>
+                  <th class="u-w-13p u-right">Debit (₹)</th>
+                  <th class="u-w-13p u-right">Credit (₹)</th>
+                  <th class="u-w-2p"></th>
                 </tr>
               </thead>
               <tbody>

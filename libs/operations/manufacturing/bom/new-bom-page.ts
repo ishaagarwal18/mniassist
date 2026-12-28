@@ -165,16 +165,16 @@ import { ArButton, ArCard } from '@autoreach/ui';
               <table class="bom-table">
                 <thead>
                   <tr>
-                    <th style="width: 50px;">Seq</th>
-                    <th style="width: 160px;">Part Number <span class="required">*</span></th>
+                    <th class="u-w-50">Seq</th>
+                    <th class="u-w-160">Part Number <span class="required">*</span></th>
                     <th>Description <span class="required">*</span></th>
-                    <th style="width: 90px;">Qty/Unit</th>
-                    <th style="width: 70px;">UOM</th>
-                    <th style="width: 80px;">Scrap %</th>
-                    <th style="width: 150px;">Routing Stage</th>
-                    <th style="width: 120px;">Unit Rate (₹)</th>
-                    <th style="width: 110px;">Sub-Assy</th>
-                    <th style="width: 60px;"></th>
+                    <th class="u-w-90">Qty/Unit</th>
+                    <th class="u-w-70">UOM</th>
+                    <th class="u-w-80">Scrap %</th>
+                    <th class="u-w-150">Routing Stage</th>
+                    <th class="u-w-120">Unit Rate (₹)</th>
+                    <th class="u-w-110">Sub-Assy</th>
+                    <th class="u-w-60"></th>
                   </tr>
                 </thead>
                 <tbody>

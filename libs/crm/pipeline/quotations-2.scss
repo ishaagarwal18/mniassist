@@ -32,7 +32,7 @@
       font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif) !important;
       text-transform: uppercase !important;
       letter-spacing: 0.04em !important;
-      padding: 7px var(--ar-space-2h) !important;
+      padding: var(--ar-space-2) var(--ar-space-2h) !important;
       border-color: var(--ar-line-200) !important;
       height: 32px !important;
     }
@@ -75,7 +75,7 @@
     }
 
     td.e-rowcell {
-      padding: 5px var(--ar-space-2h) !important;
+      padding: var(--ar-space-1h) var(--ar-space-2h) !important;
       border-color: var(--ar-line-200) !important;
       color: var(--ar-ink-900);
       font-size: var(--ar-fs-xs);
@@ -93,7 +93,7 @@
     z-index: 3 !important;
     border-top: 1px solid var(--ar-line-200) !important;
     background: var(--ar-bg-50) !important;
-    padding: 6px var(--ar-space-4) !important;
+    padding: var(--ar-space-1h) var(--ar-space-4) !important;
     min-height: 38px !important;
     display: flex !important;
     align-items: center !important;
@@ -210,7 +210,7 @@
 .cell-ref {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--ar-space-1h);
 }
 
 .ref-link {
@@ -297,14 +297,14 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 3px;
+  gap: var(--ar-space-1);
 }
 
 .status-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: var(--ar-space-0h) 7px;
+  gap: var(--ar-space-1h);
+  padding: var(--ar-space-0h) var(--ar-space-2);
   border-radius: var(--ar-radius-modal);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   letter-spacing: 0.02em;
@@ -430,8 +430,8 @@
 .val-badge {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
-  padding: 1px 5px;
+  gap: var(--ar-space-1);
+  padding: 1px var(--ar-space-1h);
   border-radius: var(--ar-radius-xs);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
 
@@ -504,13 +504,13 @@
   align-items: center;
   justify-content: flex-end;
   flex-wrap: wrap;
-  gap: 3px;
+  gap: var(--ar-space-1);
 }
 
 .action-btn {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: var(--ar-space-1);
   height: 24px;
   padding: 0 var(--ar-space-1h);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);

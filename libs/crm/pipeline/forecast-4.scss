@@ -56,7 +56,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--ar-space-3);
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-chip);
@@ -144,7 +144,7 @@
 .modal-field-block {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--ar-space-1h);
   width: 100%;
 
   .modal-field-label {
@@ -153,7 +153,7 @@
     color: var(--ar-ink-700);
     display: flex;
     align-items: center;
-    gap: 3px;
+    gap: var(--ar-space-1);
 
     .required-star {
       color: var(--ar-red-600);
@@ -209,7 +209,7 @@
   align-items: flex-start;
   gap: var(--ar-space-2h);
   margin-top: var(--ar-space-2h);
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-chip);
@@ -284,7 +284,7 @@
     background: var(--ar-white);
     border: 1px solid var(--ar-amber-200);
     border-radius: var(--ar-radius-xs);
-    padding: 3px var(--ar-space-2);
+    padding: var(--ar-space-1) var(--ar-space-2);
     font-size: var(--ar-fs-xs);
     font-weight: 600;
     color: var(--ar-amber-600);
@@ -309,7 +309,7 @@
   display: flex;
   align-items: center;
   gap: var(--ar-space-3);
-  padding: 7px var(--ar-space-2h);
+  padding: var(--ar-space-2) var(--ar-space-2h);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-chip);

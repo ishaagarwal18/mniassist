@@ -58,7 +58,7 @@ export function autoTopUpProblem(
       align-items: center;
       gap: var(--ar-space-2h);
       flex-wrap: wrap;
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       margin: var(--ar-space-2h) 0;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
@@ -184,7 +184,7 @@ export function autoTopUpProblem(
           />
         </label>
       </div>
-      <label class="wp__row" style="margin-top: 10px">
+      <label class="wp__row u-mt-2h">
         <input
           type="checkbox"
           [checked]="enabled()"

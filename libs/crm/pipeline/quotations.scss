@@ -77,7 +77,7 @@
 .q-dashboard {
   flex: 1;
   min-height: 0;
-  padding: 10px var(--ar-space-5) var(--ar-space-6);
+  padding: var(--ar-space-2h) var(--ar-space-5) var(--ar-space-6);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-2);
@@ -120,7 +120,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;
-  padding: 7px 11px;
+  padding: var(--ar-space-2) var(--ar-space-3);
   cursor: pointer;
   transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: var(--ar-shadow-card);
@@ -318,7 +318,7 @@
 
 .filter-select {
   height: 32px;
-  padding: 0 var(--ar-space-6) 0 9px;
+  padding: 0 var(--ar-space-6) 0 var(--ar-space-2);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-ink-900);
   background: var(--ar-bg-50)
@@ -373,9 +373,9 @@
 .tool-btn {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--ar-space-1h);
   height: 30px;
-  padding: 0 9px;
+  padding: 0 var(--ar-space-2);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
   color: var(--ar-ink-700);
   background: var(--ar-white);
@@ -417,8 +417,8 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: var(--ar-space-2) 14px;
-  padding: 9px var(--ar-space-3h);
+  gap: var(--ar-space-2) var(--ar-space-3h);
+  padding: var(--ar-space-2) var(--ar-space-3h);
   border-bottom: 1px solid var(--ar-line-200);
   background: var(--ar-bg-50);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
@@ -491,7 +491,7 @@
 /* Page layout only. The grid's own responsive layout lives in ui/grid.ts and styles.scss. */
 @container qpage (max-width: 1120px) {
   .q-dashboard {
-    padding: var(--ar-space-3) 14px;
+    padding: var(--ar-space-3) var(--ar-space-3h);
     gap: var(--ar-space-2h);
     overflow-y: auto;
     overflow-x: hidden;
@@ -567,7 +567,7 @@
 
 @include bp.tablet {
   .q-dashboard {
-    padding: var(--ar-space-3) 14px;
+    padding: var(--ar-space-3) var(--ar-space-3h);
     overflow-y: auto;
     overflow-x: hidden;
   }

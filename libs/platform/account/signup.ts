@@ -243,7 +243,7 @@ import { ArCaptcha } from '@autoreach/ui/captcha';
     .lg__rules {
       display: flex;
       flex-wrap: wrap;
-      gap: 2px var(--ar-space-3);
+      gap: var(--ar-space-0h) var(--ar-space-3);
     }
     .lg__plan {
       display: flex;
@@ -251,7 +251,7 @@ import { ArCaptcha } from '@autoreach/ui/captcha';
       justify-content: space-between;
       gap: var(--ar-space-2h);
       margin: 0 0 var(--ar-space-4);
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       border: 1px solid var(--ar-blue-200);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-blue-100);
@@ -268,7 +268,7 @@ import { ArCaptcha } from '@autoreach/ui/captcha';
     }
     .lg__note {
       display: block;
-      margin-top: 3px;
+      margin-top: var(--ar-space-1);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       font-style: normal;
       color: var(--ar-ink-400);

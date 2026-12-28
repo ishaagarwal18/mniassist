@@ -10,13 +10,13 @@
 .qf {
   flex: 1;
   min-height: 0;
-  padding: var(--ar-space-5) var(--ar-space-6) 28px;
+  padding: var(--ar-space-5) var(--ar-space-6) var(--ar-space-7);
 }
 .qf__layout {
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-4);
-  max-width: 1120px;
+  max-width: var(--ar-page-default);
   margin: 0 auto;
 }
 // Wide screens: the customer's quotation history sits beside the form.
@@ -75,7 +75,7 @@
   gap: var(--ar-space-2h);
   flex: 1;
   min-width: 240px;
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
   cursor: pointer;
@@ -149,7 +149,7 @@
 }
 .qe__err {
   margin: 0;
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   border-radius: var(--ar-radius-control);
   background: var(--ar-red-100);
   color: var(--ar-red-600);
@@ -208,7 +208,7 @@
   gap: var(--ar-space-2h);
   align-items: baseline;
   width: 100%;
-  padding: 7px var(--ar-space-2);
+  padding: var(--ar-space-2) var(--ar-space-2);
   text-align: left;
   background: none;
   border: 0;
@@ -297,7 +297,7 @@
 }
 .qe__src {
   display: block;
-  margin-top: 3px;
+  margin-top: var(--ar-space-1);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
@@ -418,7 +418,7 @@
   justify-content: space-between;
   gap: var(--ar-space-2h);
   width: 100%;
-  padding: 7px var(--ar-space-2);
+  padding: var(--ar-space-2) var(--ar-space-2);
   text-align: left;
   background: none;
   border: 0;
@@ -438,7 +438,7 @@
 .qf__checks {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ar-space-1) 18px;
+  gap: var(--ar-space-1) var(--ar-space-4h);
 }
 .qf__people {
   list-style: none;
@@ -455,7 +455,7 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: var(--ar-space-2h);
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   cursor: pointer;
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-900);
@@ -469,7 +469,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
-  gap: var(--ar-space-1) 14px;
+  gap: var(--ar-space-1) var(--ar-space-3h);
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-600);
 }
@@ -489,9 +489,9 @@
 .qe__spa-pick {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ar-space-1) 10px;
+  gap: var(--ar-space-1) var(--ar-space-2h);
   width: 100%;
-  padding: 6px var(--ar-space-2);
+  padding: var(--ar-space-1h) var(--ar-space-2);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-chip);
   background: var(--ar-surface, var(--ar-white));
@@ -514,7 +514,7 @@
 .qe__billing {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px var(--ar-space-4);
+  gap: var(--ar-space-3h) var(--ar-space-4);
   margin-top: var(--ar-space-3h);
 }
 

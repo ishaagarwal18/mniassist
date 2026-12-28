@@ -76,14 +76,14 @@ type Mode = 'confirm' | 'unsubscribe';
     .nlp__head {
       display: flex;
       justify-content: center;
-      margin-bottom: 40px;
+      margin-bottom: var(--ar-space-10);
     }
     .nlp__card {
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: var(--ar-space-3h);
-      padding: 40px var(--ar-space-8);
+      padding: var(--ar-space-10) var(--ar-space-8);
       border-radius: 24px;
       background: var(--ar-white);
       border: 1px solid rgba(15, 23, 42, 0.08);
@@ -137,7 +137,7 @@ type Mode = 'confirm' | 'unsubscribe';
       display: inline-flex;
       align-items: center;
       height: 46px;
-      padding: 0 22px;
+      padding: 0 var(--ar-space-6);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-blue-500);
       color: #fff;

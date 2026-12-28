@@ -9,7 +9,7 @@
   flex: 1;
   min-height: 0;
   overflow: auto;
-  padding: 14px var(--ar-space-6) 28px;
+  padding: var(--ar-space-3h) var(--ar-space-6) var(--ar-space-7);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-3h);
@@ -34,7 +34,7 @@
   overflow: hidden;
 }
 .hd__seg button {
-  padding: 6px var(--ar-space-3);
+  padding: var(--ar-space-1h) var(--ar-space-3);
   background: var(--ar-white);
   border: 0;
   cursor: pointer;
@@ -63,7 +63,7 @@
 }
 .hd__err {
   margin: 0;
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   border-radius: var(--ar-radius-control);
   background: var(--ar-red-100);
   color: var(--ar-red-600);
@@ -129,7 +129,7 @@
 }
 
 .btn-sm {
-  padding: var(--ar-space-1) 10px;
+  padding: var(--ar-space-1) var(--ar-space-2h);
   font-size: var(--ar-fs-xs);
 }
 

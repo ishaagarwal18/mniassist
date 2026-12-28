@@ -129,7 +129,7 @@ import { ArButton, ArDialog } from '@autoreach/ui';
       margin-bottom: var(--ar-space-2);
     }
     .si__h {
-      margin: var(--ar-space-3) 0 6px;
+      margin: var(--ar-space-3) 0 var(--ar-space-1h);
       font-size: var(--ar-fs-sm);
       font-weight: 700;
     }

@@ -13,7 +13,7 @@ import {
 } from '@autoreach/api/agencies';
 import { AgencyActingStore } from '@autoreach/core/services/agency-acting.store';
 import { ArTopbar } from '@autoreach/layout/topbar';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { HostAccessConfiguration, isHostContext } from '@autoreach/core/auth/host-access';
 import { readApiError, readError } from '@autoreach/core/util/api-error';
@@ -34,7 +34,7 @@ export function visitState(
  */
 @Component({
   selector: 'ar-agency',
-  imports: [ArTopbar, ArButton, ArChip],
+  imports: [ArState, ArTopbar, ArButton, ArChip],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './agency.html',
   styleUrl: './agency.scss',

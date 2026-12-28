@@ -11,7 +11,7 @@ import type {
   SupportSessionDto,
 } from '@autoreach/api/platform/models';
 import { SupportImpersonationService } from '@autoreach/api/platform/support-impersonation.service';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
 
 /**
  * Platform staff: the access customers have granted to support, starting and ending a support session in a
@@ -19,7 +19,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
  */
 @Component({
   selector: 'ar-support-sign-in',
-  imports: [ArTopbar, ArButton, ArChip, DatePipe],
+  imports: [ArState, ArTopbar, ArButton, ArChip, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   template: `
@@ -101,7 +101,12 @@ import { ArButton, ArChip } from '@autoreach/ui';
               }
             </li>
           } @empty {
-            <li class="wp__empty">No customer has granted support access right now.</li>
+            <li class="wp__empty">
+              <ar-state
+                [empty]="true"
+                emptyTitle="No customer has granted support access right now."
+              />
+            </li>
           }
         </ul>
       </section>

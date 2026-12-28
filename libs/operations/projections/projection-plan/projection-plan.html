@@ -31,7 +31,7 @@
   @if (loading()) {
     <div class="pp__loading-state" role="status">
       <div class="pp__loading-spinner"></div>
-      <p class="pp__note">Loading projection plans…</p>
+      <ar-state [loading]="true" what="projection plans" />
     </div>
   } @else if (loadError(); as e) {
     <ar-banner tone="bad">{{ e }}</ar-banner>

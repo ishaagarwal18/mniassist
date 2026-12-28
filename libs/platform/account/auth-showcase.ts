@@ -74,7 +74,7 @@ interface Highlight {
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-8);
-      padding: 40px 48px;
+      padding: var(--ar-space-10) var(--ar-space-12);
       max-width: 560px;
       margin-left: auto;
     }
@@ -144,7 +144,7 @@ interface Highlight {
     }
     .sc__ai {
       margin: var(--ar-space-1h) 0 0;
-      padding: var(--ar-space-3) 14px;
+      padding: var(--ar-space-3) var(--ar-space-3h);
       border: 1px solid rgba(45, 212, 191, 0.3);
       border-left: 3px solid var(--ar-ai-500);
       border-radius: var(--ar-radius-inset);
@@ -153,7 +153,7 @@ interface Highlight {
     .sc__ai figcaption {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: var(--ar-space-1h);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ai-700);
     }

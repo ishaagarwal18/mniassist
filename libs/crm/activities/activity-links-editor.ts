@@ -114,7 +114,7 @@ import {
       align-items: center;
       gap: var(--ar-space-1h);
       max-width: 100%;
-      padding: 3px var(--ar-space-1) 3px var(--ar-space-2);
+      padding: var(--ar-space-1) var(--ar-space-1) var(--ar-space-1) var(--ar-space-2);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-bg-50);
@@ -172,7 +172,7 @@ import {
     .al__opt {
       display: block;
       width: 100%;
-      padding: 7px var(--ar-space-2);
+      padding: var(--ar-space-2) var(--ar-space-2);
       text-align: left;
       background: none;
       border: 0;

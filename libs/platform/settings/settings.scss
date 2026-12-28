@@ -11,7 +11,7 @@
   flex: 1;
   min-height: 0;
   min-width: 0;
-  padding: var(--ar-space-5) var(--ar-space-6) 40px;
+  padding: var(--ar-space-5) var(--ar-space-6) var(--ar-space-10);
 }
 
 /* Tab pane shared styles */
@@ -77,7 +77,7 @@
 }
 
 .tab-pane__full {
-  max-width: 920px;
+  max-width: var(--ar-page-form);
 }
 
 .tab-muted {
@@ -116,7 +116,7 @@
 .kv {
   display: grid;
   grid-template-columns: 140px 1fr;
-  gap: var(--ar-space-2) 14px;
+  gap: var(--ar-space-2) var(--ar-space-3h);
   margin: var(--ar-space-3h) 0;
   font-size: var(--ar-fs-sm);
 }
@@ -166,7 +166,7 @@
 
 .field input,
 .field select {
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-chip);
   font: inherit;
@@ -215,7 +215,7 @@
   display: flex;
   align-items: center;
   gap: var(--ar-space-3);
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-surface-alt, rgba(0, 0, 0, 0.015));
@@ -291,7 +291,7 @@
   grid-template-columns: 256px minmax(0, 1fr);
   gap: var(--ar-space-6);
   align-items: start;
-  max-width: 1180px;
+  max-width: var(--ar-page-default);
 }
 .sx-rail {
   position: sticky;
@@ -308,7 +308,7 @@
   display: flex;
   align-items: center;
   gap: var(--ar-space-2h);
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   border: 0;
   border-radius: var(--ar-radius-inset);
   background: transparent;
@@ -373,7 +373,7 @@
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: var(--ar-space-6);
 }
 .sx-search {
   position: relative;
@@ -389,7 +389,7 @@
 .sx-search__input {
   width: 100%;
   height: 42px;
-  padding: 0 40px;
+  padding: 0 var(--ar-space-10);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
   background: var(--ar-white);
@@ -419,7 +419,7 @@
   background: var(--ar-bg-100);
 }
 .sx-group__title {
-  margin: 0 0 var(--ar-space-2) 2px;
+  margin: 0 0 var(--ar-space-2) var(--ar-space-0h);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -510,7 +510,7 @@
   flex-direction: column;
   align-items: center;
   gap: var(--ar-space-1h);
-  padding: 48px var(--ar-space-4);
+  padding: var(--ar-space-12) var(--ar-space-4);
   border: 1px dashed var(--ar-line-200);
   border-radius: var(--ar-radius-card);
   background: var(--ar-white);
@@ -558,7 +558,7 @@
 }
 @include bp.phone {
   .settings-page {
-    padding: 14px var(--ar-space-3) var(--ar-space-8);
+    padding: var(--ar-space-3h) var(--ar-space-3) var(--ar-space-8);
   }
   .sx-row {
     padding: var(--ar-space-3);

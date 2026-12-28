@@ -17,7 +17,7 @@ import { SpaLineCheckDto, SpaService } from '@autoreach/api/oem/oem-pricing.serv
 import { SalesOrderService } from '@autoreach/api/sales/sales-order.service';
 import type { QuotationLineDto } from '@autoreach/api/pipeline/models';
 import { LinePick, acceptedLinesOf, defaultPicks } from './quotation-accept.logic';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
 
 /**
  * Actions on an issued quotation: turn it into a sales order (with the customer's PO), and check its lines against
@@ -25,12 +25,12 @@ import { ArButton, ArChip } from '@autoreach/ui';
  */
 @Component({
   selector: 'ar-quotation-actions',
-  imports: [ArButton, ArChip],
+  imports: [ArState, ArButton, ArChip],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
     .qa__h {
-      margin: 14px 0 var(--ar-space-1);
+      margin: var(--ar-space-3h) 0 var(--ar-space-1);
       font-size: var(--ar-fs-sm);
       font-weight: 700;
     }
@@ -132,7 +132,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
       </div>
 
       @if (spa(); as lines) {
-        <ul class="wp__list" style="margin-top: 12px" aria-label="SPA check">
+        <ul class="wp__list u-mt-3" aria-label="SPA check">
           @for (l of lines; track l.quotationLineId + l.spaLineId) {
             <li class="wp__item">
               <span class="wp__grow">
@@ -146,7 +146,12 @@ import { ArButton, ArChip } from '@autoreach/ui';
               }}</ar-chip>
             </li>
           } @empty {
-            <li class="wp__empty">No line on this quotation matches an SPA deal.</li>
+            <li class="wp__empty">
+              <ar-state
+                [empty]="true"
+                emptyTitle="No line on this quotation matches an SPA deal."
+              />
+            </li>
           }
         </ul>
       }

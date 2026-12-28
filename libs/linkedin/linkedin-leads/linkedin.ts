@@ -23,6 +23,8 @@ import {
   type LinkedInWebhookEventDto,
 } from '@autoreach/api/linkedin/linkedin.service';
 import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
+import { GridModule } from '@syncfusion/ej2-angular-grids';
 import {
   barPercent,
   canRetry,
@@ -58,7 +60,18 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
  */
 @Component({
   selector: 'ar-linkedin',
-  imports: [ArTopbar, ArButton, ArCard, ArChip, ArBanner, ArDialog, RouterLink, FormsModule],
+  imports: [
+    ArTopbar,
+    ArButton,
+    ArCard,
+    ArChip,
+    ArBanner,
+    ArDialog,
+    ArGrid,
+    GridModule,
+    RouterLink,
+    FormsModule,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -189,78 +202,78 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
             </select>
             <button ar-button variant="ghost" (click)="loadLeads(true)">Search</button>
           </div>
-          <div class="li__scroll">
-            <table class="li__table">
-              <thead>
-                <tr>
-                  <th>Received</th>
-                  <th>Lead</th>
-                  <th>Contact</th>
-                  <th>Campaign</th>
-                  <th>Status</th>
-                  <th>Answer</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (l of leads(); track l.id) {
-                  <tr>
-                    <td>{{ when(l.creationTime) }}</td>
-                    <td>
-                      {{ l.name || '—' }}
-                      @if (l.company) {
-                        <div class="li__muted">
-                          {{ l.company }}{{ l.jobTitle ? ', ' + l.jobTitle : '' }}
-                        </div>
-                      }
-                    </td>
-                    <td>
-                      {{ l.email || '' }}
-                      @if (l.phone) {
-                        <div class="li__muted">{{ l.phone }}</div>
-                      }
-                    </td>
-                    <td>
-                      {{ l.campaignName || l.campaignId || '—' }}
-                      @if (l.formName) {
-                        <div class="li__muted">{{ l.formName }}</div>
-                      }
-                    </td>
-                    <td>
-                      <ar-chip [tone]="statusTone(l.status, l.isTest)">{{
-                        statusLabel(l.status, l.isTest)
-                      }}</ar-chip>
-                      @if (l.error) {
-                        <div class="li__error">{{ l.error }}</div>
-                      }
-                    </td>
-                    <td>
-                      @if (!l.isTest) {
-                        <ar-chip [tone]="responseTone(l.responseStatus)">{{
-                          responseLabel(l.responseStatus)
-                        }}</ar-chip>
-                      }
-                    </td>
-                    <td class="li__actions">
-                      <button ar-button variant="ghost" (click)="show(l)">Details</button>
-                      @if (l.enquiryId) {
-                        <a [routerLink]="['/enquiries', l.enquiryId]">Open enquiry</a>
-                      }
-                      @if (canRetry(l.status, l.isTest)) {
-                        <button ar-button variant="ghost" [disabled]="busy()" (click)="retry(l)">
-                          Try again
-                        </button>
-                      }
-                    </td>
-                  </tr>
-                } @empty {
-                  <tr>
-                    <td colspan="7" class="li__muted">No LinkedIn leads yet.</td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
+          <ejs-grid
+            arGrid="linkedin-leads"
+            [arGridTools]="false"
+            arGridEmpty="No LinkedIn leads yet."
+            [dataSource]="leads()"
+          >
+            <e-columns>
+              <e-column field="creationTime" headerText="Received" width="150">
+                <ng-template #template let-l>{{ when(l.creationTime) }}</ng-template>
+              </e-column>
+              <e-column field="name" headerText="Lead" width="200">
+                <ng-template #template let-l>
+                  {{ l.name || '—' }}
+                  @if (l.company) {
+                    <div class="li__muted">
+                      {{ l.company }}{{ l.jobTitle ? ', ' + l.jobTitle : '' }}
+                    </div>
+                  }
+                </ng-template>
+              </e-column>
+              <e-column field="email" headerText="Contact" width="200">
+                <ng-template #template let-l>
+                  {{ l.email || '' }}
+                  @if (l.phone) {
+                    <div class="li__muted">{{ l.phone }}</div>
+                  }
+                </ng-template>
+              </e-column>
+              <e-column field="campaignName" headerText="Campaign" width="200">
+                <ng-template #template let-l>
+                  {{ l.campaignName || l.campaignId || '—' }}
+                  @if (l.formName) {
+                    <div class="li__muted">{{ l.formName }}</div>
+                  }
+                </ng-template>
+              </e-column>
+              <e-column field="status" headerText="Status" width="170">
+                <ng-template #template let-l>
+                  <ar-chip [tone]="statusTone(l.status, l.isTest)">{{
+                    statusLabel(l.status, l.isTest)
+                  }}</ar-chip>
+                  @if (l.error) {
+                    <div class="li__error">{{ l.error }}</div>
+                  }
+                </ng-template>
+              </e-column>
+              <e-column field="responseStatus" headerText="Answer" width="130">
+                <ng-template #template let-l>
+                  @if (!l.isTest) {
+                    <ar-chip [tone]="responseTone(l.responseStatus)">{{
+                      responseLabel(l.responseStatus)
+                    }}</ar-chip>
+                  }
+                </ng-template>
+              </e-column>
+              <e-column headerText="" width="240" [allowSorting]="false">
+                <ng-template #template let-l>
+                  <span class="li__actions">
+                    <button ar-button variant="ghost" (click)="show(l)">Details</button>
+                    @if (l.enquiryId) {
+                      <a [routerLink]="['/enquiries', l.enquiryId]">Open enquiry</a>
+                    }
+                    @if (canRetry(l.status, l.isTest)) {
+                      <button ar-button variant="ghost" [disabled]="busy()" (click)="retry(l)">
+                        Try again
+                      </button>
+                    }
+                  </span>
+                </ng-template>
+              </e-column>
+            </e-columns>
+          </ejs-grid>
           <div class="li__pager">
             <span class="li__muted">{{ total() }} leads</span>
             <button ar-button variant="ghost" [disabled]="page() === 0" (click)="turn(-1)">
@@ -615,7 +628,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
       border-bottom: 1px solid var(--ar-line-200);
     }
     .li__tabs button {
-      padding: var(--ar-space-2) 14px;
+      padding: var(--ar-space-2) var(--ar-space-3h);
       border: 0;
       background: none;
       cursor: pointer;
@@ -694,7 +707,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     .li__table th,
     .li__table td {
       text-align: left;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-bottom: 1px solid var(--ar-line-200);
       vertical-align: top;
     }
@@ -704,7 +717,7 @@ type Tab = 'overview' | 'leads' | 'sync' | 'settings';
     .li__form {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px var(--ar-space-4);
+      gap: var(--ar-space-2h) var(--ar-space-4);
       margin: var(--ar-space-2h) 0;
     }
     .li__form label {

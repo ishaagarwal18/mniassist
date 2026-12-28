@@ -486,7 +486,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .form-layout {
       display: grid;
       grid-template-columns: 1fr 340px;
-      gap: 28px;
+      gap: var(--ar-space-7);
       align-items: flex-start;
     }
 
@@ -586,7 +586,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       display: flex;
       align-items: center;
       gap: var(--ar-space-1h);
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       background: var(--ar-bg-200);
       border-bottom: 1px solid var(--ar-bg-100);
     }
@@ -601,7 +601,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .mock-url-bar {
       flex: 1;
       background: var(--ar-white);
-      padding: 2px var(--ar-space-2);
+      padding: var(--ar-space-0h) var(--ar-space-2);
       border-radius: var(--ar-radius-xs);
       font-size: 0.72rem;
       color: var(--ar-ink-400);
@@ -644,7 +644,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       display: inline-flex;
       align-items: center;
       gap: var(--ar-space-1h);
-      padding: var(--ar-space-2) 14px;
+      padding: var(--ar-space-2) var(--ar-space-3h);
       border-radius: var(--ar-radius-pill);
       color: #ffffff;
       font-size: 0.8rem;
@@ -726,8 +726,8 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
     .widget-card__preview-badge {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 5px var(--ar-space-3);
+      gap: var(--ar-space-1h);
+      padding: var(--ar-space-1h) var(--ar-space-3);
       border-radius: var(--ar-radius-pill);
       color: #ffffff;
       font-size: 0.78rem;
@@ -805,7 +805,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-xs);
-      padding: 2px var(--ar-space-2);
+      padding: var(--ar-space-0h) var(--ar-space-2);
       font-size: 0.8rem;
       font-family: var(--ar-font-mono, monospace);
       color: var(--ar-ink-700);
@@ -816,7 +816,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-chip);
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-1h);
@@ -865,7 +865,7 @@ interface WidgetForm extends Omit<VoiceWebWidgetInput, 'allowedOrigins'> {
 
     .ww__empty-state {
       grid-column: 1 / -1;
-      padding: 40px;
+      padding: var(--ar-space-10);
       text-align: center;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);

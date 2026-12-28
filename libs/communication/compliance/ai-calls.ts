@@ -122,7 +122,7 @@ export class VoiceComplianceService {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: var(--ar-space-4) 18px 18px;
+      padding: var(--ar-space-4) var(--ar-space-4h) var(--ar-space-4h);
     }
     .card__h {
       margin: 0 0 var(--ar-space-3);

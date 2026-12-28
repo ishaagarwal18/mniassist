@@ -49,7 +49,7 @@ export const TEMPLATE_TABS = [
       background: var(--ar-white);
     }
     .tt__tab {
-      padding: 10px var(--ar-space-4);
+      padding: var(--ar-space-2h) var(--ar-space-4);
       border-bottom: 2px solid transparent;
       color: var(--ar-ink-500);
       font-size: var(--ar-fs-sm);

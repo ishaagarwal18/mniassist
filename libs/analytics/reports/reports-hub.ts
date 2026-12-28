@@ -202,10 +202,10 @@ export const REPORT_GROUPS: readonly ReportGroup[] = [
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 18px var(--ar-space-6) var(--ar-space-8);
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: var(--ar-space-6);
     }
     .rh__h {
       margin: 0 0 var(--ar-space-2h);
@@ -222,7 +222,7 @@ export const REPORT_GROUPS: readonly ReportGroup[] = [
     .rh__card {
       display: flex;
       gap: var(--ar-space-3);
-      padding: 14px var(--ar-space-4);
+      padding: var(--ar-space-3h) var(--ar-space-4);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
@@ -248,7 +248,7 @@ export const REPORT_GROUPS: readonly ReportGroup[] = [
     .rh__body {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: var(--ar-space-1);
       min-width: 0;
     }
     .rh__title {
@@ -265,7 +265,7 @@ export const REPORT_GROUPS: readonly ReportGroup[] = [
     }
     @include bp.phone {
       .rh {
-        padding: 14px var(--ar-space-4) var(--ar-space-6);
+        padding: var(--ar-space-3h) var(--ar-space-4) var(--ar-space-6);
       }
     }
   `,

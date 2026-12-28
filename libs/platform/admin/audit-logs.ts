@@ -683,7 +683,7 @@ const numberOrUndefined = (s: string) => {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
-      gap: 10px var(--ar-space-3);
+      gap: var(--ar-space-2h) var(--ar-space-3);
       margin-bottom: var(--ar-space-3);
     }
     .fld {
@@ -707,7 +707,7 @@ const numberOrUndefined = (s: string) => {
     .chk {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: var(--ar-space-2);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
       padding-bottom: var(--ar-space-2);
@@ -739,7 +739,7 @@ const numberOrUndefined = (s: string) => {
     .al__facts {
       display: grid;
       grid-template-columns: 110px 1fr;
-      gap: 6px var(--ar-space-3);
+      gap: var(--ar-space-1h) var(--ar-space-3);
       margin: 0 0 var(--ar-space-3);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
@@ -752,7 +752,7 @@ const numberOrUndefined = (s: string) => {
       word-break: break-all;
     }
     .al__h {
-      margin: var(--ar-space-4) 0 6px;
+      margin: var(--ar-space-4) 0 var(--ar-space-1h);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
       text-transform: uppercase;
@@ -795,10 +795,10 @@ const numberOrUndefined = (s: string) => {
       text-align: left;
       font-weight: 500;
       color: var(--ar-ink-500);
-      padding: var(--ar-space-1) 6px;
+      padding: var(--ar-space-1) var(--ar-space-1h);
     }
     .al__props td {
-      padding: var(--ar-space-1) 6px;
+      padding: var(--ar-space-1) var(--ar-space-1h);
       border-top: 1px solid var(--ar-ink-100);
       vertical-align: top;
       word-break: break-word;

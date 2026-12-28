@@ -15,9 +15,11 @@
   @if (loading()) {
     <ar-state [loading]="true" />
   } @else if (!rows().length && !error()) {
-    <p class="bl__muted bl__empty">
-      No imports yet. Use Quote from a file, or Review line by line on a file in the Inbox.
-    </p>
+    <ar-state
+      [empty]="true"
+      emptyTitle="No imports yet."
+      emptyHint="Use Quote from a file, or Review line by line on a file in the Inbox."
+    />
   } @else {
     <ejs-grid arGrid="boq-imports" [dataSource]="rows()" aria-label="File imports">
       <e-columns>

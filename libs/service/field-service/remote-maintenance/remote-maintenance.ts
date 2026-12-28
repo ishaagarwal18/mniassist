@@ -42,6 +42,7 @@ import {
   ArTabs,
   ChipTone,
   MeterTone,
+  ArState,
 } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '@autoreach/ui/grid';
@@ -156,6 +157,7 @@ type Tab = (typeof TABS)[number];
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    ArState,
     FormsModule,
     ArTopbar,
     ArButton,
@@ -399,7 +401,9 @@ type Tab = (typeof TABS)[number];
                     }
                   </li>
                 } @empty {
-                  <li class="rm__muted rm__turns-empty">No messages yet.</li>
+                  <li class="rm__muted rm__turns-empty">
+                    <ar-state [empty]="true" emptyTitle="No messages yet." />
+                  </li>
                 }
               </ol>
 
@@ -745,7 +749,7 @@ type Tab = (typeof TABS)[number];
     .rm {
       flex: 1;
       min-height: 0;
-      padding: 18px var(--ar-space-6) var(--ar-space-8);
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-3h);
@@ -816,7 +820,7 @@ type Tab = (typeof TABS)[number];
       display: inline-flex;
       align-items: center;
       gap: var(--ar-space-1h);
-      padding: 7px var(--ar-space-3h);
+      padding: var(--ar-space-2) var(--ar-space-3h);
       background: var(--ar-white);
       border: 0;
       cursor: pointer;
@@ -869,7 +873,7 @@ type Tab = (typeof TABS)[number];
     }
     .rm__code {
       display: inline-block;
-      padding: 1px 7px;
+      padding: 1px var(--ar-space-2);
       border-radius: var(--ar-radius-chip);
       background: var(--ar-amber-50);
       border: 1px solid var(--ar-amber-200);
@@ -906,7 +910,7 @@ type Tab = (typeof TABS)[number];
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-0h);
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border: 1px solid var(--ar-line-100);
       border-radius: var(--ar-radius-control);
       background: var(--ar-bg-50);
@@ -974,7 +978,7 @@ type Tab = (typeof TABS)[number];
     }
     .rm__msg {
       max-width: 88%;
-      padding: 9px var(--ar-space-3);
+      padding: var(--ar-space-2) var(--ar-space-3);
       border-radius: var(--ar-radius-modal);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       line-height: 1.5;
@@ -1002,7 +1006,7 @@ type Tab = (typeof TABS)[number];
       display: flex;
       align-items: center;
       gap: var(--ar-space-1);
-      margin-bottom: 3px;
+      margin-bottom: var(--ar-space-1);
       font: 600 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -1012,7 +1016,7 @@ type Tab = (typeof TABS)[number];
       place-items: center;
       min-width: 22px;
       height: 22px;
-      padding: 0 5px;
+      padding: 0 var(--ar-space-1h);
       border: 1px solid var(--ar-line-300);
       border-bottom-width: 2px;
       border-radius: 5px;
@@ -1050,7 +1054,7 @@ type Tab = (typeof TABS)[number];
       gap: var(--ar-space-1h);
     }
     .rm__chip {
-      padding: var(--ar-space-1) 10px;
+      padding: var(--ar-space-1) var(--ar-space-2h);
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-white);
@@ -1126,7 +1130,7 @@ type Tab = (typeof TABS)[number];
       display: flex;
       gap: var(--ar-space-2);
       align-items: flex-start;
-      padding: 7px var(--ar-space-2h);
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border: 1px solid var(--ar-line-100);
       border-radius: var(--ar-radius-control);
       background: var(--ar-bg-50);
@@ -1147,7 +1151,7 @@ type Tab = (typeof TABS)[number];
     }
     .rm__outcome {
       margin-top: var(--ar-space-3h);
-      padding: 9px var(--ar-space-3);
+      padding: var(--ar-space-2) var(--ar-space-3);
       border-radius: var(--ar-radius-control);
       background: var(--ar-good-50);
       color: var(--ar-good-700);
@@ -1173,7 +1177,7 @@ type Tab = (typeof TABS)[number];
       flex-direction: column;
       align-items: center;
       gap: var(--ar-space-2);
-      padding: 36px var(--ar-space-4);
+      padding: var(--ar-space-9) var(--ar-space-4);
       text-align: center;
     }
     .rm__empty-icon {
@@ -1222,7 +1226,7 @@ type Tab = (typeof TABS)[number];
     .rm__form {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--ar-space-3) 14px;
+      gap: var(--ar-space-3) var(--ar-space-3h);
     }
     .rm__form--one {
       grid-template-columns: minmax(0, 1fr);
@@ -1238,7 +1242,7 @@ type Tab = (typeof TABS)[number];
     }
     .rm__note {
       margin: 0;
-      padding: 9px var(--ar-space-3);
+      padding: var(--ar-space-2) var(--ar-space-3);
       border-radius: var(--ar-radius-control);
       background: var(--ar-amber-50);
       border: 1px solid var(--ar-amber-200);
@@ -1266,7 +1270,7 @@ type Tab = (typeof TABS)[number];
     }
     @include bp.small {
       .rm {
-        padding: 14px var(--ar-space-4) var(--ar-space-6);
+        padding: var(--ar-space-3h) var(--ar-space-4) var(--ar-space-6);
       }
       .rm__console,
       .rm__form {

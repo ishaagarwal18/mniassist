@@ -359,7 +359,7 @@ import {
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-4);
-      max-width: 820px;
+      max-width: var(--ar-page-form);
     }
     .ar__now {
       display: flex;
@@ -411,7 +411,7 @@ import {
     }
     .ar__hol {
       list-style: none;
-      margin: var(--ar-space-2) 0 10px;
+      margin: var(--ar-space-2) 0 var(--ar-space-2h);
       padding: 0;
       display: flex;
       flex-direction: column;
@@ -449,7 +449,7 @@ import {
     .chk {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: var(--ar-space-2);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }

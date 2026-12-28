@@ -33,7 +33,7 @@ import { Conversation } from '@autoreach/core/models/conversation.model';
 import { untilLabel } from '@autoreach/core/util/format';
 import { tickingNow } from '@autoreach/core/util/now';
 import { ArTopbar } from '@autoreach/layout/topbar';
-import { ArAvatar, ArButton, ArChip, ArDialog, ArIcon, ArSearchBox } from '@autoreach/ui';
+import { ArAvatar, ArButton, ArChip, ArDialog, ArIcon, ArSearchBox, ArState } from '@autoreach/ui';
 import { ArSelect } from '@autoreach/ui/select';
 import { ChannelService } from '@autoreach/core/services/channel.service';
 import { ArChannelHealthStrip } from '@autoreach/ui/channel-health-strip';
@@ -66,6 +66,7 @@ import { channelBadge, clockTime, dayHeading, statusTicks } from './thread-displ
 @Component({
   selector: 'ar-inbox',
   imports: [
+    ArState,
     ArConversationWorkStatus,
     ArMyMentions,
     ArConversationLabelPicker,

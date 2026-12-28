@@ -64,9 +64,11 @@ interface ItemRow {
         @if (loading()) {
           <ar-state [loading]="true" />
         } @else if (lists().length === 0) {
-          <p class="pl__empty">
-            No price lists yet. Add one scoped to a region and a distributor tier.
-          </p>
+          <ar-state
+            [empty]="true"
+            emptyTitle="No price lists yet."
+            emptyHint="Add one scoped to a region and a distributor tier."
+          />
         }
 
         @for (l of lists(); track l.id) {
@@ -211,7 +213,7 @@ interface ItemRow {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 18px var(--ar-space-6) var(--ar-space-8);
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-2h);
@@ -224,7 +226,7 @@ interface ItemRow {
     }
     .pl__err {
       margin: 0;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);

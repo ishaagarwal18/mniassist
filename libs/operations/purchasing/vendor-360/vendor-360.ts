@@ -748,7 +748,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       display: flex;
       gap: var(--ar-space-1h);
       align-items: baseline;
-      padding: 3px var(--ar-space-2);
+      padding: var(--ar-space-1) var(--ar-space-2);
       border-radius: var(--ar-radius-chip);
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-100);
@@ -767,14 +767,14 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     .v3-contact {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px var(--ar-space-4);
+      gap: var(--ar-space-1h) var(--ar-space-4);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
     .v3-contact > * {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: var(--ar-space-1h);
     }
     .v3-contact a {
       color: var(--ar-blue-600);
@@ -822,7 +822,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px var(--ar-space-4);
+      gap: var(--ar-space-2h) var(--ar-space-4);
       padding: 0.75rem 1.1rem;
     }
     .v3-create__label {
@@ -887,7 +887,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     .v3-kpi {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: var(--ar-space-1);
       padding: 0.9rem 1.1rem;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
@@ -931,7 +931,7 @@ const TABS: readonly VendorTab[] = ['bills', 'grn', 'po', 'debit'];
     .v3-tab {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: var(--ar-space-2);
       padding: 0.8rem 0.75rem 0.7rem;
       border: 0;
       border-bottom: 2px solid transparent;

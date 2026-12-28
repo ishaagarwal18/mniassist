@@ -9,7 +9,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: 22px var(--ar-space-6) var(--ar-space-8);
+  padding: var(--ar-space-6) var(--ar-space-6) var(--ar-space-8);
 }
 
 .pf__col {
@@ -20,7 +20,7 @@
 }
 
 .pf__empty {
-  padding: 40px var(--ar-space-3);
+  padding: var(--ar-space-10) var(--ar-space-3);
   color: var(--ar-ink-400);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
@@ -28,7 +28,7 @@
 .pf__field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--ar-space-1h);
   margin-top: var(--ar-space-3);
 }
 .pf__field:first-of-type {

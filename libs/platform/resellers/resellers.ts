@@ -33,7 +33,16 @@ import type {
   ResellerWhiteLabelProfileDto,
 } from '@autoreach/api/resellers/reseller.models';
 import { ResellerService } from '@autoreach/api/resellers/reseller.service';
-import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArStatTile, ArTabs } from '@autoreach/ui';
+import {
+  ArBanner,
+  ArButton,
+  ArCard,
+  ArChip,
+  ArDialog,
+  ArStatTile,
+  ArTabs,
+  ArState,
+} from '@autoreach/ui';
 import { ArGrid } from '@autoreach/ui/grid';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import {
@@ -107,6 +116,7 @@ export function bankDetailsJson(v: {
   selector: 'ar-resellers',
   standalone: true,
   imports: [
+    ArState,
     ArTopbar,
     ArCard,
     ArButton,
@@ -155,10 +165,12 @@ export function bankDetailsJson(v: {
           @if (hostView()) {
             <ar-card heading="Partners">
               @if (partners().length === 0) {
-                <p class="empty">
-                  No partners yet. Workspaces register from their own Reseller programme page, or
-                  add one here.
-                </p>
+                <ar-state
+                  [empty]="true"
+                  emptyTitle="No partners yet."
+                  emptyHint="Workspaces register from their own Reseller programme page, or
+                  add one here."
+                />
               } @else {
                 <ejs-grid
                   arGrid="reseller-partners"
@@ -399,9 +411,10 @@ export function bankDetailsJson(v: {
                         </p>
                       }
                     } @else {
-                      <p class="empty">
-                        No custom domain yet; clients use the standard AutoReach address.
-                      </p>
+                      <ar-state
+                        [empty]="true"
+                        emptyTitle="No custom domain yet; clients use the standard AutoReach address."
+                      />
                     }
                     <div class="row-actions">
                       @if (canBrand()) {
@@ -438,7 +451,7 @@ export function bankDetailsJson(v: {
                     </div>
                   }
                   @if (clients().length === 0) {
-                    <p class="empty">No client workspaces yet.</p>
+                    <ar-state [empty]="true" emptyTitle="No client workspaces yet." />
                   } @else {
                     <ejs-grid
                       arGrid="reseller-clients"
@@ -527,7 +540,7 @@ export function bankDetailsJson(v: {
                     </div>
                   }
                   @if (commissions().length === 0) {
-                    <p class="empty">No commission earned yet.</p>
+                    <ar-state [empty]="true" emptyTitle="No commission earned yet." />
                   } @else {
                     <ejs-grid
                       arGrid="reseller-commissions"
@@ -612,7 +625,7 @@ export function bankDetailsJson(v: {
                     </div>
                   }
                   @if (payouts().length === 0) {
-                    <p class="empty">No payouts yet.</p>
+                    <ar-state [empty]="true" emptyTitle="No payouts yet." />
                   } @else {
                     <ejs-grid
                       arGrid="reseller-payouts"
@@ -1105,7 +1118,7 @@ export function bankDetailsJson(v: {
     .facts {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px var(--ar-space-5);
+      gap: var(--ar-space-2h) var(--ar-space-5);
       margin: var(--ar-space-3h) 0;
     }
     .facts dt {
@@ -1140,7 +1153,7 @@ export function bankDetailsJson(v: {
     }
     .h3 {
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
-      margin: var(--ar-space-5) 0 6px;
+      margin: var(--ar-space-5) 0 var(--ar-space-1h);
     }
   `,
 })

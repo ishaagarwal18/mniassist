@@ -183,7 +183,7 @@ const SEARCH_DEBOUNCE_MS = 300;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .ca__caller {
-      padding: 6px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       border-radius: var(--ar-radius-chip);
       background: var(--ar-bg-100);
     }
@@ -208,7 +208,7 @@ const SEARCH_DEBOUNCE_MS = 300;
       padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: var(--ar-space-1);
     }
     .ca__hit {
       display: flex;
@@ -255,7 +255,7 @@ const SEARCH_DEBOUNCE_MS = 300;
       align-items: center;
     }
     .ca__answer {
-      padding: 6px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       border-radius: var(--ar-radius-chip);
       border: 1px solid var(--ar-line-200);
     }

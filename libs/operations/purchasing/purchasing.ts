@@ -512,7 +512,7 @@ interface ReceiveRow {
     .pu {
       flex: 1;
       min-height: 0;
-      padding: 18px 22px var(--ar-space-8);
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-3h);

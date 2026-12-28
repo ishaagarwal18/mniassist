@@ -105,7 +105,7 @@ export function toPaise(text: string): number | null {
       display: grid;
       gap: var(--ar-space-2h);
       margin-top: var(--ar-space-4);
-      padding: 14px var(--ar-space-4);
+      padding: var(--ar-space-3h) var(--ar-space-4);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card, 8px);
       min-width: 0;

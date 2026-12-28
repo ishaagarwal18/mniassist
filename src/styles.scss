@@ -385,7 +385,12 @@ ar-password-field > input {
    - <= 1100px container (.ar-grid--medium): keeps original table layout, unwraps into full-page scroll so more rows show cleanly.
    - screens < 1024px wide (.ar-grid--compact): 2-column card grid on tablets; from 1024px up a grid is a table.
    - <= 640px container (.ar-grid--phone): 1-column stacked cards on phones, with zero horizontal scroll. */
-.shell__content > :not(router-outlet):has(ejs-grid.ar-grid--medium, ejs-grid.ar-grid--compact, ejs-grid.ar-grid--phone):not(#_):not(#_) {
+.shell__content
+  > :not(router-outlet):has(
+    ejs-grid.ar-grid--medium,
+    ejs-grid.ar-grid--compact,
+    ejs-grid.ar-grid--phone
+  ):not(#_):not(#_) {
   overflow-y: auto !important;
   overflow-x: hidden !important;
 
@@ -393,7 +398,9 @@ ar-password-field > input {
     flex-shrink: 0 !important;
   }
 
-  *:has(ejs-grid.ar-grid--medium, ejs-grid.ar-grid--compact, ejs-grid.ar-grid--phone):not(#_):not(#_) {
+  *:has(ejs-grid.ar-grid--medium, ejs-grid.ar-grid--compact, ejs-grid.ar-grid--phone):not(#_):not(
+      #_
+    ) {
     flex: 0 0 auto !important;
     height: auto !important;
     max-height: none !important;
@@ -1552,4 +1559,110 @@ label:has(> :is(input, select, textarea):required):not(:has([class*='req']))
     width: auto !important;
     max-width: calc(100vw - 24px) !important;
   }
+}
+
+/* Small layout helpers, so templates do not need inline style attributes. */
+.u-mt-1h {
+  margin-top: var(--ar-space-1h);
+}
+.u-mt-2h {
+  margin-top: var(--ar-space-2h);
+}
+.u-mt-3 {
+  margin-top: var(--ar-space-3);
+}
+.u-mt-3h {
+  margin-top: var(--ar-space-3h);
+}
+.u-mt-4 {
+  margin-top: var(--ar-space-4);
+}
+.u-pb-2 {
+  padding-bottom: var(--ar-space-2);
+}
+.u-pad-6 {
+  padding: var(--ar-space-6);
+}
+.u-flex-1 {
+  flex: 1;
+}
+.u-flip-x {
+  transform: rotate(180deg);
+}
+.u-minh-240 {
+  min-height: 240px;
+}
+.u-minh-260 {
+  min-height: 260px;
+}
+.u-wrap-anywhere {
+  overflow-wrap: anywhere;
+}
+.u-prewrap {
+  white-space: pre-wrap;
+}
+.u-max-form {
+  max-width: var(--ar-page-form);
+}
+.u-mb-0 {
+  margin-bottom: 0;
+}
+.u-right {
+  text-align: right;
+}
+.u-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ar-space-1);
+}
+.u-h4-md {
+  margin: 0;
+  font-size: var(--ar-fs-md);
+}
+.u-tabs-strip {
+  padding: 0 var(--ar-space-5);
+  border-bottom: 1px solid var(--ar-line-200);
+  background: var(--ar-card-bg);
+}
+.u-w-50 {
+  width: 50px;
+}
+.u-w-60 {
+  width: 60px;
+}
+.u-w-70 {
+  width: 70px;
+}
+.u-w-80 {
+  width: 80px;
+}
+.u-w-90 {
+  width: 90px;
+}
+.u-w-110 {
+  width: 110px;
+}
+.u-w-120 {
+  width: 120px;
+}
+.u-w-150 {
+  width: 150px;
+}
+.u-w-160 {
+  width: 160px;
+}
+.u-w-2p {
+  width: 2%;
+}
+.u-w-13p {
+  width: 13%;
+}
+.u-w-14p {
+  width: 14%;
+}
+.u-w-26p {
+  width: 26%;
+}
+.u-w-32p {
+  width: 32%;
 }

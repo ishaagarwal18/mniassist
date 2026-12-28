@@ -150,7 +150,7 @@
           Manage dashboards →
         </a>
       </div>
-      <div class="dashboard-kpi-grid" style="margin-top: 6px; margin-bottom: 0">
+      <div class="dashboard-kpi-grid u-mt-1h u-mb-0">
         @for (w of cd.widgets; track w.id || w.metricKey) {
           <ar-stat-tile
             [label]="w.title || w.metricKey"

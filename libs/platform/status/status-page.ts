@@ -146,7 +146,7 @@ const REFRESH_MS = 60_000;
       gap: var(--ar-space-3h);
       max-width: 760px;
       margin: 0 auto;
-      padding: var(--ar-space-2) var(--ar-space-4) 48px;
+      padding: var(--ar-space-2) var(--ar-space-4) var(--ar-space-12);
     }
     .st__h1 {
       margin: 0;
@@ -160,7 +160,7 @@ const REFRESH_MS = 60_000;
     .st__banner {
       display: grid;
       gap: var(--ar-space-1);
-      padding: var(--ar-space-4) 18px;
+      padding: var(--ar-space-4) var(--ar-space-4h);
       border-radius: var(--ar-radius-card, 10px);
       border: 1px solid var(--ar-line-200);
       background: var(--ar-white);
@@ -203,7 +203,7 @@ const REFRESH_MS = 60_000;
     .inc {
       display: grid;
       gap: var(--ar-space-1h);
-      padding: 14px var(--ar-space-4);
+      padding: var(--ar-space-3h) var(--ar-space-4);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card, 10px);
       background: var(--ar-white);

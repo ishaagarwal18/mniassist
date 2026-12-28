@@ -274,7 +274,7 @@ function when(utc: string | null | undefined): string {
       flex: 1;
       min-height: 0;
       overflow-y: auto;
-      padding: 18px var(--ar-space-6) var(--ar-space-8);
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-3h);
@@ -348,7 +348,7 @@ function when(utc: string | null | undefined): string {
     }
     @include bp.phone {
       .aa {
-        padding: 14px var(--ar-space-4) var(--ar-space-6);
+        padding: var(--ar-space-3h) var(--ar-space-4) var(--ar-space-6);
       }
       .aa__account {
         grid-template-columns: minmax(0, 1fr);

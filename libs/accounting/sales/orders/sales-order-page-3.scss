@@ -45,7 +45,7 @@
   .e-toolbar {
     background: var(--ar-bg-50) !important;
     border-bottom: 1px solid var(--ar-line-200) !important;
-    padding: 6px var(--ar-space-3) !important;
+    padding: var(--ar-space-1h) var(--ar-space-3) !important;
     min-height: 42px !important;
 
     .e-toolbar-items {
@@ -56,7 +56,7 @@
       background: var(--ar-white) !important;
       border: 1px solid var(--ar-line-300) !important;
       border-radius: 6px !important;
-      padding: 3px var(--ar-space-2h) !important;
+      padding: var(--ar-space-1) var(--ar-space-2h) !important;
       margin: 0 var(--ar-space-1) !important;
 
       &:hover {

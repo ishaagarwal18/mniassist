@@ -126,7 +126,7 @@ import { ArAlertTemplateStatus } from '../notifications/alert-template-status';
     .bn__scope label {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: var(--ar-space-2);
     }
   `,
 })

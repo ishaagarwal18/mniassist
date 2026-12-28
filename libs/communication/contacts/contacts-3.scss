@@ -93,7 +93,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--ar-space-4h) 22px;
+  padding: var(--ar-space-4h) var(--ar-space-6);
   border-bottom: 1px solid var(--ar-line-200);
   background: var(--ar-white);
 }
@@ -161,7 +161,7 @@
 
 .drawer-role-badge {
   display: inline-block;
-  padding: 2px var(--ar-space-2);
+  padding: var(--ar-space-0h) var(--ar-space-2);
   border-radius: 5px;
   font-size: var(--ar-fs-xs);
   font-weight: 600;
@@ -197,7 +197,7 @@
   display: flex;
   align-items: center;
   gap: var(--ar-space-2);
-  padding: var(--ar-space-3) 22px;
+  padding: var(--ar-space-3) var(--ar-space-6);
   background: var(--ar-white);
   border-bottom: 1px solid var(--ar-line-200);
 
@@ -241,7 +241,7 @@
 .drawer-body {
   flex: 1;
   overflow-y: auto;
-  padding: var(--ar-space-4h) 22px;
+  padding: var(--ar-space-4h) var(--ar-space-6);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-3h);
@@ -321,7 +321,7 @@
 .drawer-rows {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: var(--ar-space-2);
 }
 
 .drawer-row {
@@ -472,7 +472,7 @@
 .filter-badge {
   display: inline-flex;
   align-items: center;
-  padding: 2px var(--ar-space-2);
+  padding: var(--ar-space-0h) var(--ar-space-2);
   border-radius: var(--ar-radius-modal);
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
@@ -496,7 +496,7 @@
 .f-group {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: var(--ar-space-2);
 
   .f-select-wrapper {
     position: relative;
@@ -506,7 +506,7 @@
   .contacts-select {
     width: 100%;
     height: 42px;
-    padding: 0 36px 0 var(--ar-space-3h);
+    padding: 0 var(--ar-space-9) 0 var(--ar-space-3h);
     border: 1px solid var(--ar-line-300);
     border-radius: var(--ar-radius-inset);
     background: var(--ar-white);

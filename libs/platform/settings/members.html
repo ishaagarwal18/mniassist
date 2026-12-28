@@ -246,7 +246,7 @@
   <section class="block">
     <h2 class="block__t">Outstanding invitations</h2>
     @if (pendingInvites().length === 0) {
-      <p class="block__empty">No invitations waiting to be accepted.</p>
+      <ar-state [empty]="true" emptyTitle="No invitations waiting to be accepted." />
     } @else {
       <ejs-grid
         arGrid="pending-invitations"
@@ -370,10 +370,12 @@
           }
         </ul>
       } @else {
-        <p class="dv__none">
-          No signed-in devices. Someone signed in before device tracking started appears after their
-          next token refresh.
-        </p>
+        <ar-state
+          [empty]="true"
+          emptyTitle="No signed-in devices."
+          emptyHint="Someone signed in before device tracking started appears after their
+          next token refresh."
+        />
       }
     } @else if (!devicesError()) {
       <ar-state [loading]="true" />

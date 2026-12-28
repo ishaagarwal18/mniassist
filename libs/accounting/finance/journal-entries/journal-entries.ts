@@ -320,7 +320,7 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
         align-items: center;
         justify-content: space-between;
         gap: var(--ar-space-3);
-        padding: 10px var(--ar-space-3);
+        padding: var(--ar-space-2h) var(--ar-space-3);
         color: var(--ar-text-muted, #5b6b7c);
         font-size: var(--ar-fs-sm);
       }
@@ -602,7 +602,7 @@ import { ReportPeriodStore } from '@autoreach/core/util/report-period.store';
             background: var(--ar-ai-100);
             color: var(--ar-green-600);
             font-weight: 600;
-            padding: 2px var(--ar-space-2);
+            padding: var(--ar-space-0h) var(--ar-space-2);
             border-radius: var(--ar-radius-card);
           }
         }

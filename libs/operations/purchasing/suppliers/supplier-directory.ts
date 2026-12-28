@@ -1,3 +1,4 @@
+import { ArState } from '@autoreach/ui';
 import { PermissionService } from '@abp/ng.core';
 import {
   ChangeDetectionStrategy,
@@ -42,7 +43,7 @@ import {
  */
 @Component({
   selector: 'ar-supplier-directory',
-  imports: [RouterLink, ArSearchBox, ArGrid, GridModule],
+  imports: [ArState, RouterLink, ArSearchBox, ArGrid, GridModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="sd__bar">
@@ -199,7 +200,7 @@ import {
         </nav>
       }
     } @else if (!error()) {
-      <p class="sd__hint" role="status">Loading suppliers…</p>
+      <ar-state [loading]="true" what="suppliers" />
     }
   `,
   styles: `
@@ -214,7 +215,7 @@ import {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px var(--ar-space-4);
+      gap: var(--ar-space-2h) var(--ar-space-4);
     }
     .sd__search {
       flex: 1 1 320px;
@@ -238,7 +239,7 @@ import {
       border: 1px solid var(--ar-line-200, #e5e7eb);
       background: var(--ar-white);
       border-radius: var(--ar-radius-pill);
-      padding: var(--ar-space-1) 10px;
+      padding: var(--ar-space-1) var(--ar-space-2h);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
       cursor: pointer;

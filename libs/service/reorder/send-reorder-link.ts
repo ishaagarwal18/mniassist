@@ -69,7 +69,7 @@ import { ArButton, ArDialog } from '@autoreach/ui';
     .sl__ok,
     .sl__warn {
       margin: 0;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-radius: var(--ar-radius-control);
       font: 500 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
     }

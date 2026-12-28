@@ -738,7 +738,7 @@ export function progressPercent(
     .wo {
       flex: 1;
       min-height: 0;
-      padding: 18px var(--ar-space-6) var(--ar-space-8);
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-3h);
@@ -799,7 +799,7 @@ export function progressPercent(
       gap: var(--ar-space-1h);
     }
     .wo__filter {
-      padding: 5px var(--ar-space-3);
+      padding: var(--ar-space-1h) var(--ar-space-3);
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-white);
@@ -875,7 +875,7 @@ export function progressPercent(
       flex-direction: column;
       align-items: center;
       gap: var(--ar-space-2);
-      padding: 36px var(--ar-space-4);
+      padding: var(--ar-space-9) var(--ar-space-4);
       text-align: center;
     }
     .wo__empty-icon {
@@ -955,7 +955,7 @@ export function progressPercent(
       gap: var(--ar-space-2h);
     }
     .wo__facts > div {
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       border: 1px solid var(--ar-line-100);
       border-radius: var(--ar-radius-control);
       background: var(--ar-bg-50);
@@ -965,7 +965,7 @@ export function progressPercent(
       color: var(--ar-ink-500);
     }
     .wo__facts dd {
-      margin: 3px 0 0;
+      margin: var(--ar-space-1) 0 0;
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
       color: var(--ar-ink-900);
       font-variant-numeric: tabular-nums;
@@ -981,7 +981,7 @@ export function progressPercent(
       grid-template-columns: minmax(0, 1fr) auto;
       gap: var(--ar-space-3);
       align-items: center;
-      margin: 14px 0 var(--ar-space-4);
+      margin: var(--ar-space-3h) 0 var(--ar-space-4);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-600);
     }
@@ -1043,7 +1043,7 @@ export function progressPercent(
     .wo__step-top {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--ar-space-1) 10px;
+      gap: var(--ar-space-1) var(--ar-space-2h);
       align-items: baseline;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
@@ -1054,7 +1054,7 @@ export function progressPercent(
     .wo__step-meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px var(--ar-space-3);
+      gap: var(--ar-space-1h) var(--ar-space-3);
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
@@ -1065,7 +1065,7 @@ export function progressPercent(
       justify-content: space-between;
       align-items: center;
       gap: var(--ar-space-3);
-      margin: var(--ar-space-3) 0 10px;
+      margin: var(--ar-space-3) 0 var(--ar-space-2h);
     }
     .wo__remarks {
       margin: var(--ar-space-4) 0 0;
@@ -1083,7 +1083,7 @@ export function progressPercent(
     .wo__form {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--ar-space-3) 14px;
+      gap: var(--ar-space-3) var(--ar-space-3h);
     }
     .wo__form .ar-field {
       display: flex;
@@ -1121,7 +1121,7 @@ export function progressPercent(
 
     @include bp.small {
       .wo {
-        padding: 14px var(--ar-space-4) var(--ar-space-6);
+        padding: var(--ar-space-3h) var(--ar-space-4) var(--ar-space-6);
       }
       .wo__form {
         grid-template-columns: minmax(0, 1fr);
