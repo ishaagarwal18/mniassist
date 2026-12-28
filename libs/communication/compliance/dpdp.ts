@@ -189,7 +189,7 @@ const FIELDS: {
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-3h);
-      max-width: 980px;
+      max-width: var(--ar-page-form);
     }
     .dp__sum {
       margin: 0;
@@ -215,7 +215,7 @@ const FIELDS: {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .check p {
@@ -228,7 +228,7 @@ const FIELDS: {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 14px var(--ar-space-4);
+      padding: var(--ar-space-3h) var(--ar-space-4);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-2h);

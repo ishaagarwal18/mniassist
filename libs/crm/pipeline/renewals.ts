@@ -319,7 +319,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: var(--ar-space-3) 14px;
+      padding: var(--ar-space-3) var(--ar-space-3h);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-0h);
@@ -361,7 +361,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       border-right: 1px solid var(--ar-line-200);
       background: var(--ar-white);
       color: var(--ar-ink-900);
-      padding: 6px var(--ar-space-3);
+      padding: var(--ar-space-1h) var(--ar-space-3);
       cursor: pointer;
     }
     .seg button:last-child {
@@ -406,7 +406,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
       margin: 0;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-400);
-      padding: var(--ar-space-2) 2px;
+      padding: var(--ar-space-2) var(--ar-space-0h);
     }
     .card {
       background: var(--ar-white);
@@ -454,7 +454,7 @@ import { initialSearch } from '@autoreach/core/util/customer-scope';
     .card__link {
       font: 600 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-teal-700, #0f766e);
-      padding: 6px var(--ar-space-1);
+      padding: var(--ar-space-1h) var(--ar-space-1);
     }
     .rn__empty {
       margin: 0;

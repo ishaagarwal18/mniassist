@@ -126,7 +126,7 @@ import { place, title } from './network-logic';
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
       margin: 0;
-      padding: 6px 10px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2h) var(--ar-space-2);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-1h);
@@ -151,7 +151,7 @@ import { place, title } from './network-logic';
     }
     .rl__opt input,
     .rl__consent input {
-      margin-top: 3px;
+      margin-top: var(--ar-space-1);
     }
     .rl__err {
       margin: 0;

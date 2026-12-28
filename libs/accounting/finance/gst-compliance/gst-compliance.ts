@@ -920,7 +920,7 @@ export function recentReturnPeriods(
       }
       .setoff-table th,
       .setoff-table td {
-        padding: 6px var(--ar-space-2);
+        padding: var(--ar-space-1h) var(--ar-space-2);
         border-bottom: 1px solid var(--ar-line-100);
         text-align: right;
         font-variant-numeric: tabular-nums;

@@ -19,7 +19,7 @@ import { ConsentScope } from '@autoreach/api/contacts/consent-scope.enum';
 import { ConsentSource } from '@autoreach/api/contacts/consent-source.enum';
 import { ContactService } from '@autoreach/api/contacts/contact.service';
 import type { ConsentRecordDto } from '@autoreach/api/contacts/models';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
 
 const SOURCE_LABEL: Record<ConsentSource, string> = {
   [ConsentSource.Website]: 'Website form',
@@ -58,7 +58,7 @@ export function sourceLabel(s: ConsentSource | undefined): string {
  */
 @Component({
   selector: 'ar-contact-consent',
-  imports: [ArButton, ArChip, DatePipe],
+  imports: [ArState, ArButton, ArChip, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
@@ -129,7 +129,7 @@ export function sourceLabel(s: ConsentSource | undefined): string {
       </section>
     }
 
-    <section class="wp__card" style="margin-top: 14px">
+    <section class="wp__card u-mt-3h">
       <h2 class="wp__title">Consent history</h2>
       <ul class="wp__list">
         @for (r of history(); track r.id) {
@@ -153,7 +153,9 @@ export function sourceLabel(s: ConsentSource | undefined): string {
             }}</ar-chip>
           </li>
         } @empty {
-          <li class="wp__empty">No consent recorded for this contact.</li>
+          <li class="wp__empty">
+            <ar-state [empty]="true" emptyTitle="No consent recorded for this contact." />
+          </li>
         }
       </ul>
     </section>

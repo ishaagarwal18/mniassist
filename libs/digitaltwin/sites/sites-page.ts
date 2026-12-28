@@ -12,6 +12,8 @@ import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArBanner, ArButton, ArChip, ArState } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
+import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { type SiteProposal, type SiteRow, toProposal, toSiteRow } from './sites.logic';
 
 interface SiteForm {
@@ -29,7 +31,7 @@ const BLANK: SiteForm = { name: '', city: '', address: '', accountId: '' };
  */
 @Component({
   selector: 'ar-sites-page',
-  imports: [ArTopbar, ArButton, ArBanner, ArChip, ArState, RouterLink],
+  imports: [ArGrid, GridModule, ArTopbar, ArButton, ArBanner, ArChip, ArState, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './sites-page.html',
   styleUrl: './sites-page.scss',

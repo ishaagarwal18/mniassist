@@ -8,12 +8,12 @@
 .at {
   flex: 1;
   min-height: 0;
-  padding: var(--ar-space-4) var(--ar-space-6) 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-7);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-3h);
   width: 100%;
-  max-width: 1240px;
+  max-width: var(--ar-page-default);
   box-sizing: border-box;
 }
 @include bp.phone {
@@ -41,7 +41,7 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px var(--ar-space-5);
+  gap: var(--ar-space-2h) var(--ar-space-5);
 }
 .at__hero-id {
   display: flex;
@@ -50,7 +50,7 @@
   gap: var(--ar-space-2);
 }
 .at__kind {
-  padding: 3px 9px;
+  padding: var(--ar-space-1) var(--ar-space-2);
   border-radius: var(--ar-radius-chip);
   background: var(--ar-ink-800);
   color: #fff;
@@ -91,7 +91,7 @@
 .at__stats {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--ar-space-2) 28px;
+  gap: var(--ar-space-2) var(--ar-space-7);
   margin: 0;
 }
 .at__stats > div {
@@ -101,7 +101,7 @@
 .at__stats dt {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--ar-space-1h);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   text-transform: uppercase;
   letter-spacing: 0.03em;
@@ -151,7 +151,7 @@
   }
 }
 .at__card {
-  padding: var(--ar-space-4) 18px;
+  padding: var(--ar-space-4) var(--ar-space-4h);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-modal);
   background: var(--ar-surface);
@@ -236,7 +236,7 @@
   min-width: 0;
 }
 .at__text {
-  margin: 3px 0 0;
+  margin: var(--ar-space-1) 0 0;
   font: 500 var(--ar-fs-md)/1.45 var(--ar-font-sans);
   color: var(--ar-ink-900);
   overflow-wrap: anywhere;
@@ -256,12 +256,12 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--ar-space-2) 14px;
+  gap: var(--ar-space-2) var(--ar-space-3h);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700);
 }
 .at__punch-tag {
-  padding: var(--ar-space-0h) 7px;
+  padding: var(--ar-space-0h) var(--ar-space-2);
   border-radius: var(--ar-radius-xs);
   background: var(--ar-red-500);
   color: #fff;
@@ -315,7 +315,7 @@
 }
 .at__seg button {
   min-width: 46px;
-  padding: 5px var(--ar-space-2h);
+  padding: var(--ar-space-1h) var(--ar-space-2h);
   border: 0;
   border-radius: var(--ar-radius-chip);
   background: transparent;
@@ -358,7 +358,7 @@
   color: var(--ar-red-600);
 }
 .at__badge {
-  padding: var(--ar-space-1) 10px;
+  padding: var(--ar-space-1) var(--ar-space-2h);
   border-radius: var(--ar-radius-chip);
   font: 700 var(--ar-fs-xs) var(--ar-font-sans);
   background: var(--ar-bg-100);
@@ -402,7 +402,7 @@
   justify-content: space-between;
   gap: var(--ar-space-3);
   margin: 14px -18px -16px;
-  padding: var(--ar-space-3) 18px;
+  padding: var(--ar-space-3) var(--ar-space-4h);
   border-top: 1px solid var(--ar-amber-200);
   border-radius: 0 0 12px 12px;
   background: var(--ar-amber-50);
@@ -419,7 +419,7 @@
 .at__ready {
   list-style: none;
   margin: 0 0 var(--ar-space-3h);
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-bg-50);
   display: flex;
@@ -442,7 +442,7 @@
 }
 .at__problem {
   margin: var(--ar-space-3) 0 0;
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   border-radius: var(--ar-radius-chip);
   background: var(--ar-amber-50);
   color: var(--ar-amber-800);
@@ -465,7 +465,7 @@
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
-  padding: 6px var(--ar-space-2);
+  padding: var(--ar-space-1h) var(--ar-space-2);
   border-radius: var(--ar-radius-chip);
   border: 1px solid var(--ar-line-100);
   background: var(--ar-bg-50);

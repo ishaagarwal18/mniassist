@@ -185,7 +185,7 @@ function totals(items: readonly CampaignResultDto[]): Totals {
       min-height: 0;
       overflow-y: auto;
       overflow-x: auto;
-      padding: 18px var(--ar-space-6) var(--ar-space-8);
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-3h);
@@ -261,7 +261,7 @@ function totals(items: readonly CampaignResultDto[]): Totals {
     }
     @include bp.phone {
       .cr {
-        padding: 14px var(--ar-space-4) var(--ar-space-6);
+        padding: var(--ar-space-3h) var(--ar-space-4) var(--ar-space-6);
       }
       .funnel__row {
         grid-template-columns: 84px 1fr 70px 44px;

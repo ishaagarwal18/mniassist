@@ -181,7 +181,7 @@ const day = 86_400_000;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: var(--ar-space-3) 14px;
+      padding: var(--ar-space-3) var(--ar-space-3h);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-0h);
@@ -222,11 +222,11 @@ const day = 86_400_000;
       color: var(--ar-ink-500);
       text-transform: uppercase;
       letter-spacing: 0.04em;
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       border-bottom: 1px solid var(--ar-line-200);
     }
     .tbl td {
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       border-bottom: 1px solid var(--ar-line-100, #eef0f2);
       color: var(--ar-ink-900);
     }

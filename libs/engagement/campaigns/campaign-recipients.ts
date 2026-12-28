@@ -46,7 +46,7 @@ const PAGE = 50;
     .cr__table th,
     .cr__table td {
       text-align: left;
-      padding: 6px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       border-bottom: 1px solid var(--ar-line-200, #e5e7eb);
     }
     .cr__wrap {

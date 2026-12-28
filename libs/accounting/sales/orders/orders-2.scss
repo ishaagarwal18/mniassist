@@ -8,7 +8,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-1h);
-  padding: 2px var(--ar-space-2);
+  padding: var(--ar-space-0h) var(--ar-space-2);
   border-radius: 20px;
   font-size: var(--ar-fs-xs);
   font-weight: 600;
@@ -95,7 +95,7 @@
 }
 
 .row-btn-view {
-  padding: 3px 9px;
+  padding: var(--ar-space-1) var(--ar-space-2);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-chip);
@@ -147,7 +147,7 @@
   right: 0;
   z-index: var(--ar-z-popover);
   min-width: 190px;
-  padding: 5px;
+  padding: var(--ar-space-1h);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -173,7 +173,7 @@
   align-items: center;
   gap: var(--ar-space-2);
   width: 100%;
-  padding: 7px var(--ar-space-2h);
+  padding: var(--ar-space-2) var(--ar-space-2h);
   background: transparent;
   border: none;
   border-radius: var(--ar-radius-chip);
@@ -226,14 +226,14 @@
 
   .e-toolbar {
     min-height: 40px !important;
-    padding: var(--ar-space-1) 10px !important;
+    padding: var(--ar-space-1) var(--ar-space-2h) !important;
   }
 
   ejs-grid:not(.ar-grid--compact):not(.ar-grid--phone) .e-row:not(#_):not(#_) {
     height: 36px !important;
 
     td.e-rowcell {
-      padding: var(--ar-space-1) 10px !important;
+      padding: var(--ar-space-1) var(--ar-space-2h) !important;
     }
   }
 
@@ -269,7 +269,7 @@
 
 @include bp.tablet {
   .so-shell {
-    padding: var(--ar-space-3) 14px var(--ar-space-5);
+    padding: var(--ar-space-3) var(--ar-space-3h) var(--ar-space-5);
     gap: var(--ar-space-2h);
     overflow-y: auto !important;
     overflow-x: hidden !important;
@@ -301,7 +301,7 @@
 
 @container sopage (max-width: 1120px) {
   .so-shell {
-    padding: 10px 14px var(--ar-space-5);
+    padding: var(--ar-space-2h) var(--ar-space-3h) var(--ar-space-5);
     gap: var(--ar-space-2h);
     overflow-y: auto;
     overflow-x: hidden;
@@ -344,7 +344,7 @@
 
 @include bp.small {
   .so-shell {
-    padding: 10px 10px var(--ar-space-5);
+    padding: var(--ar-space-2h) var(--ar-space-2h) var(--ar-space-5);
     overflow-y: auto !important;
   }
 

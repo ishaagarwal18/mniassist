@@ -24,7 +24,7 @@ import {
   MessengerChannelService,
   SocialChannelState,
 } from '@autoreach/api/social/social-channels.service';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
 import { ChipTone } from '@autoreach/ui/chip';
 
 type Kind = 'messenger' | 'instagram';
@@ -43,7 +43,7 @@ const STATE: Record<SocialChannelState, { tone: ChipTone; label: string }> = {
  */
 @Component({
   selector: 'ar-social-channels',
-  imports: [ArTopbar, ArButton, ArChip, DatePipe, RouterLink],
+  imports: [ArState, ArTopbar, ArButton, ArChip, DatePipe, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   template: `
@@ -144,7 +144,9 @@ const STATE: Record<SocialChannelState, { tone: ChipTone; label: string }> = {
                 }}</ar-chip>
               </li>
             } @empty {
-              <li class="wp__empty">No Page connected yet.</li>
+              <li class="wp__empty">
+                <ar-state [empty]="true" emptyTitle="No Page connected yet." />
+              </li>
             }
           </ul>
         </section>
@@ -185,7 +187,9 @@ const STATE: Record<SocialChannelState, { tone: ChipTone; label: string }> = {
                 }}</ar-chip>
               </li>
             } @empty {
-              <li class="wp__empty">No Instagram account connected yet.</li>
+              <li class="wp__empty">
+                <ar-state [empty]="true" emptyTitle="No Instagram account connected yet." />
+              </li>
             }
           </ul>
         </section>

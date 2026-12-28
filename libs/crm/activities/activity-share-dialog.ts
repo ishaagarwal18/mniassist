@@ -126,12 +126,12 @@ import { ArReminderChannels } from './reminder-channels';
       display: flex;
       gap: var(--ar-space-2);
       align-items: center;
-      padding: 7px var(--ar-space-2h);
+      padding: var(--ar-space-2) var(--ar-space-2h);
       cursor: pointer;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }
     .sd__note {
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-400);
     }
@@ -149,7 +149,7 @@ import { ArReminderChannels } from './reminder-channels';
     }
     .sd__err {
       margin: var(--ar-space-2) 0 0;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);

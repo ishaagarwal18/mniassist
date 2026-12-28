@@ -11,7 +11,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  padding: 14px var(--ar-space-4);
+  padding: var(--ar-space-3h) var(--ar-space-4);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-2h);
@@ -21,7 +21,7 @@
   flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: var(--ar-space-2) 14px;
+  gap: var(--ar-space-2) var(--ar-space-3h);
 }
 .ml__h {
   margin: 0;
@@ -46,14 +46,14 @@
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-1h);
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-control);
   background: var(--ar-line-100);
 }
 .ml__pre {
   margin: 0;
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   overflow-x: auto;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
@@ -75,8 +75,8 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px var(--ar-space-3);
-  padding: 7px 0;
+  gap: var(--ar-space-1h) var(--ar-space-3);
+  padding: var(--ar-space-2) 0;
   border-bottom: 1px solid var(--ar-line-100);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-800);
@@ -90,7 +90,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-control);
-  padding: 3px 9px;
+  padding: var(--ar-space-1) var(--ar-space-2);
   cursor: pointer;
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
@@ -112,7 +112,7 @@
 }
 .ml__table th {
   text-align: left;
-  padding: 5px var(--ar-space-2);
+  padding: var(--ar-space-1h) var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -120,7 +120,7 @@
   letter-spacing: 0.03em;
 }
 .ml__table td {
-  padding: 6px var(--ar-space-2);
+  padding: var(--ar-space-1h) var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-100);
   color: var(--ar-ink-800);
 }
@@ -157,7 +157,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-pill);
-  padding: 3px 11px;
+  padding: var(--ar-space-1) var(--ar-space-3);
   cursor: pointer;
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);

@@ -22,7 +22,7 @@
   letter-spacing: 0.03em;
 }
 .rv__table td {
-  padding: 7px var(--ar-space-2h);
+  padding: var(--ar-space-2) var(--ar-space-2h);
   border-bottom: 1px solid var(--ar-line-100);
   color: var(--ar-ink-800);
 }
@@ -45,7 +45,7 @@
   align-items: center;
   gap: var(--ar-space-2);
   flex-wrap: wrap;
-  margin: var(--ar-space-1) 0 10px;
+  margin: var(--ar-space-1) 0 var(--ar-space-2h);
 }
 .rv__label {
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);

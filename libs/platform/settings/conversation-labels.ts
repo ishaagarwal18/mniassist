@@ -9,7 +9,7 @@ import { readApiError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ConversationLabelService } from '@autoreach/api/messaging/conversation-label.service';
 import type { ConversationLabelDto } from '@autoreach/api/messaging/models';
-import { ArButton } from '@autoreach/ui';
+import { ArButton, ArState } from '@autoreach/ui';
 
 /** The colours a label can take: distinct from each other and readable as a dot on white or dark. */
 export const LABEL_COLOURS = [
@@ -42,7 +42,7 @@ export function labelProblem(
 /** Settings → Conversation labels: the tags agents put on inbox conversations (Hot lead, Warranty, Spares…). */
 @Component({
   selector: 'ar-conversation-labels',
-  imports: [ArTopbar, ArButton],
+  imports: [ArState, ArTopbar, ArButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
@@ -152,7 +152,7 @@ export function labelProblem(
               }
             </li>
           } @empty {
-            <li class="wp__empty">No labels yet.</li>
+            <li class="wp__empty"><ar-state [empty]="true" emptyTitle="No labels yet." /></li>
           }
         </ul>
       </section>

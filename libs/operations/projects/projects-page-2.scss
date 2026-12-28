@@ -12,7 +12,7 @@
   // Header
   &__header {
     flex: 0 0 auto;
-    padding: var(--ar-space-2) 10px 7px;
+    padding: var(--ar-space-2) var(--ar-space-2h) var(--ar-space-2);
     background: var(--ar-white);
     border-bottom: 1px solid var(--ar-line-200);
     display: flex;
@@ -29,7 +29,7 @@
   &__title {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: var(--ar-space-1h);
   }
 
   .stage-name {
@@ -119,10 +119,10 @@
     flex: 1 1 auto;
     min-height: 0;
     overflow-y: auto;
-    padding: 7px;
+    padding: var(--ar-space-2);
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: var(--ar-space-2);
   }
 
   // Empty State
@@ -171,7 +171,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   box-shadow: var(--ar-shadow-card);
   display: flex;
   flex-direction: column;
@@ -202,7 +202,7 @@
   .stage-age {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
+    gap: var(--ar-space-1);
     font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
     color: var(--ar-ink-400);
   }
@@ -280,8 +280,8 @@
   .key-date-chip {
     display: inline-flex;
     align-items: center;
-    gap: 3px;
-    padding: var(--ar-space-0h) 5px;
+    gap: var(--ar-space-1);
+    padding: var(--ar-space-0h) var(--ar-space-1h);
     background: var(--ar-blue-100);
     color: var(--ar-blue-700);
     border-radius: var(--ar-radius-xs);
@@ -291,20 +291,20 @@
   &__chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 3px;
+    gap: var(--ar-space-1);
     padding-top: var(--ar-space-0h);
 
     .card-chip {
       font-size: var(--ar-fs-xs);
-      padding: 1px 5px;
+      padding: 1px var(--ar-space-1h);
     }
   }
 
   &__actions {
     display: flex;
     flex-direction: column;
-    gap: 5px;
-    padding-top: 5px;
+    gap: var(--ar-space-1h);
+    padding-top: var(--ar-space-1h);
     margin-top: var(--ar-space-0h);
     border-top: 1px solid var(--ar-line-200);
   }
@@ -426,7 +426,7 @@
       font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif) !important;
       text-transform: uppercase !important;
       letter-spacing: 0.04em !important;
-      padding: 7px var(--ar-space-2h) !important;
+      padding: var(--ar-space-2) var(--ar-space-2h) !important;
       border-color: var(--ar-line-200) !important;
       height: 32px !important;
     }
@@ -466,7 +466,7 @@
     }
 
     td.e-rowcell {
-      padding: 5px var(--ar-space-2h) !important;
+      padding: var(--ar-space-1h) var(--ar-space-2h) !important;
       border-color: var(--ar-line-200) !important;
       color: var(--ar-ink-900);
       font-size: var(--ar-fs-xs);
@@ -540,7 +540,7 @@
 
 .stage-pill {
   display: inline-flex;
-  padding: var(--ar-space-0h) 7px;
+  padding: var(--ar-space-0h) var(--ar-space-2);
   border-radius: var(--ar-radius-card);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
 
@@ -606,7 +606,7 @@
 .cell-flags {
   display: flex;
   flex-wrap: wrap;
-  gap: 3px;
+  gap: var(--ar-space-1);
 
   .grid-chip {
     font-size: var(--ar-fs-xs);
@@ -623,7 +623,7 @@
 .tbl-act-btn {
   display: inline-flex;
   align-items: center;
-  gap: 3px;
+  gap: var(--ar-space-1);
   height: 24px;
   padding: 0 var(--ar-space-1h);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
@@ -671,7 +671,7 @@
   }
 
   .stage-col__empty {
-    padding: var(--ar-space-4) 10px;
+    padding: var(--ar-space-4) var(--ar-space-2h);
   }
 
   .project-card {

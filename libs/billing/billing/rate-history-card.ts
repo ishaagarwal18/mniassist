@@ -37,7 +37,7 @@ export function categoryLabel(c: PricingCategory | undefined): string {
       <h2 class="wp__title">Message rates over time</h2>
       <p class="wp__muted">Per message, for customers in India.</p>
       @for (h of history(); track h.category) {
-        <h3 class="wp__name" style="margin-top: 12px">
+        <h3 class="wp__name u-mt-3">
           {{ label(h.category) }} · now ₹{{ (h.currentRateInPaise ?? 0) / 100 | number: '1.2-4' }}
           @if (h.nextChangeFromUtc) {
             <span class="wp__sub">

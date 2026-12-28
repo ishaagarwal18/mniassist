@@ -141,15 +141,15 @@ import { ArButton, ArIcon } from '@autoreach/ui';
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       box-shadow: 0 8px 24px rgba(16, 20, 26, 0.16);
     }
 
     .sp__pill {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 7px var(--ar-space-3h);
+      gap: var(--ar-space-2);
+      padding: var(--ar-space-2) var(--ar-space-3h);
       border-radius: var(--ar-radius-pill);
       border: 1px solid var(--ar-line-200);
       background: var(--ar-white);

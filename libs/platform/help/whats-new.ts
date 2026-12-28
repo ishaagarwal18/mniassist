@@ -716,7 +716,7 @@ export const RELEASES: Release[] = [
     .wn__release {
       min-width: 0;
       overflow-wrap: anywhere;
-      padding: var(--ar-space-4) 18px;
+      padding: var(--ar-space-4) var(--ar-space-4h);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
@@ -727,7 +727,7 @@ export const RELEASES: Release[] = [
       font-size: var(--ar-fs-xs);
     }
     h2 {
-      margin: var(--ar-space-1) 0 10px;
+      margin: var(--ar-space-1) 0 var(--ar-space-2h);
       font: 600 var(--ar-fs-lg) var(--ar-font-sans);
     }
     ul {
@@ -750,7 +750,7 @@ export const RELEASES: Release[] = [
         padding: var(--ar-space-3) var(--ar-space-3) var(--ar-space-6);
       }
       .wn__release {
-        padding: var(--ar-space-3) 14px;
+        padding: var(--ar-space-3) var(--ar-space-3h);
       }
       h2 {
         font-size: var(--ar-fs-lg);

@@ -67,7 +67,7 @@ import { ThemeService } from '@autoreach/core/services/theme.service';
       color: inherit;
     }
     summary {
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-control);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
@@ -112,7 +112,7 @@ import { ThemeService } from '@autoreach/core/services/theme.service';
       gap: var(--ar-space-1h);
       width: 100%;
       min-height: 32px;
-      padding: 6px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       border: 0;
       border-radius: var(--ar-radius-control);
       background: transparent;

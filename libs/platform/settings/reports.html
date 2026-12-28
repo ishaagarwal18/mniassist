@@ -23,7 +23,11 @@
     @if (loading()) {
       <ar-state [loading]="true" />
     } @else if (reports().length === 0) {
-      <p class="rep__empty">No scheduled reports. Add one to have a summary sent to you.</p>
+      <ar-state
+        [empty]="true"
+        emptyTitle="No scheduled reports."
+        emptyHint="Add one to have a summary sent to you."
+      />
     }
 
     @for (r of reports(); track r.id) {

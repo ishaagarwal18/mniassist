@@ -34,7 +34,7 @@ import {
   SalesInvoiceStatus,
   SalesOrderStatus,
 } from '@autoreach/api/sales/sales-enums';
-import { ArButton, ArChip, ArIcon, ArSearchBox, ArTabs, ChipTone } from '@autoreach/ui';
+import { ArButton, ArChip, ArIcon, ArSearchBox, ArTabs, ChipTone, ArState } from '@autoreach/ui';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { ArGrid } from '@autoreach/ui/grid';
 import { ArCustomerActions } from './customer-actions';
@@ -69,6 +69,7 @@ export type Customer360Tab =
   selector: 'ar-customer-360',
   standalone: true,
   imports: [
+    ArState,
     ArEmailContactDialog,
     ArContactConsent,
     ArContactPhoneNumbers,

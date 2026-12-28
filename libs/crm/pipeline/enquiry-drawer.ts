@@ -23,7 +23,7 @@ import { readApiError } from '@autoreach/core/util/api-error';
 import { EnquiryStage, LeadSource, LostReasonCategory } from '@autoreach/api/pipeline';
 import { EnquiryDetail, PipelineStore } from '@autoreach/core/services/pipeline.service';
 import { inrCompact } from '@autoreach/core/util/format';
-import { ArButton, ArChip, ArDialog, ArSelect, ChipTone } from '@autoreach/ui';
+import { ArButton, ArChip, ArDialog, ArSelect, ChipTone, ArState } from '@autoreach/ui';
 import { ArEnquiryActivities } from '../activities/enquiry-activities';
 import { ArSlot } from '@autoreach/ui/slot';
 import { CRM_SLOT } from '../crm.slot';
@@ -56,6 +56,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
 @Component({
   selector: 'ar-enquiry-drawer',
   imports: [
+    ArState,
     ArButton,
     ArChip,
     ArDialog,
@@ -1253,7 +1254,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       } @else {
         <div class="drawer-loading">
           <div class="loading-spinner"></div>
-          <p>Loading enquiry details…</p>
+          <ar-state [loading]="true" what="enquiry details" />
         </div>
       }
     </aside>
@@ -1263,18 +1264,18 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
     `
       @use 'breakpoints' as bp;
       :host {
-        --primary: #2563eb;
-        --primary-dark: #1d4ed8;
-        --navy: #101b30;
-        --background: #f5f7fc;
-        --surface: #ffffff;
-        --soft-blue: #eff6ff;
-        --lavender: #f5f3ff;
-        --teal: #0d9488;
-        --orange: #f59e0b;
-        --text-primary: #172033;
-        --text-secondary: #64748b;
-        --border: #e6eaf2;
+        --primary: var(--ar-blue-600);
+        --primary-dark: var(--ar-blue-700);
+        --navy: var(--ar-ink-900);
+        --background: var(--ar-bg-100);
+        --surface: var(--ar-white);
+        --soft-blue: var(--ar-blue-100);
+        --lavender: var(--ar-bg-50);
+        --teal: var(--ar-ai-700);
+        --orange: var(--ar-amber-600);
+        --text-primary: var(--ar-ink-900);
+        --text-secondary: var(--ar-ink-400);
+        --border: var(--ar-line-200);
 
         position: fixed;
         inset: 0;
@@ -1385,7 +1386,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       .temp-pill {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        gap: var(--ar-space-1h);
         font-size: var(--ar-fs-xs);
         font-weight: 600;
         padding: 2.5px 8.5px;
@@ -1458,7 +1459,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         width: 44px;
         height: 44px;
         border-radius: var(--ar-radius-modal);
-        background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+        background: linear-gradient(135deg, var(--ar-blue-500) 0%, var(--ar-primary) 100%);
         color: #ffffff;
         font-size: var(--ar-fs-lg);
         font-weight: 700;
@@ -1475,7 +1476,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       }
 
       .dh__title {
-        margin: 0 0 5px;
+        margin: 0 0 var(--ar-space-1h);
         font-size: var(--ar-fs-xl);
         font-weight: 700;
         color: var(--navy);
@@ -1508,7 +1509,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       .dh__renewal {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        gap: var(--ar-space-1h);
         text-decoration: none;
         color: var(--text-secondary);
         font-size: var(--ar-fs-xs);
@@ -1561,7 +1562,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         margin-left: auto;
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        gap: var(--ar-space-1h);
         font-size: var(--ar-fs-sm);
         color: var(--ar-red-600);
         border: 1px solid transparent;
@@ -1588,7 +1589,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         background: var(--ar-bg-50);
         border: 1px solid var(--border);
         border-radius: var(--ar-radius-card);
-        padding: 10px var(--ar-space-3);
+        padding: var(--ar-space-2h) var(--ar-space-3);
         display: flex;
         align-items: center;
         gap: var(--ar-space-2h);
@@ -1646,7 +1647,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
 
       .summary-card__select {
         max-width: 100%;
-        padding: 2px var(--ar-space-1);
+        padding: var(--ar-space-0h) var(--ar-space-1);
         border: 1px solid var(--ar-line-300);
         border-radius: var(--ar-radius-chip);
         background: var(--ar-white);
@@ -1673,7 +1674,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       .tabs-nav {
         display: flex;
         align-items: center;
-        gap: 3px;
+        gap: var(--ar-space-1);
         background: var(--ar-bg-100);
         padding: var(--ar-space-1);
         border-radius: 9px;
@@ -1686,7 +1687,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         align-items: center;
         justify-content: center;
         gap: var(--ar-space-1h);
-        padding: 7px var(--ar-space-3);
+        padding: var(--ar-space-2) var(--ar-space-3);
         border: none;
         background: transparent;
         border-radius: var(--ar-radius-control);
@@ -1736,11 +1737,11 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
 
       /* Next Action Recommendation Card */
       .next-action-card {
-        background: linear-gradient(180deg, #ffffff 0%, var(--ar-bg-50) 100%);
+        background: linear-gradient(180deg, var(--ar-white) 0%, var(--ar-bg-50) 100%);
         border: 1px solid var(--ar-blue-200);
         border-left: 4px solid var(--primary);
         border-radius: var(--ar-radius-modal);
-        padding: var(--ar-space-4) 18px;
+        padding: var(--ar-space-4) var(--ar-space-4h);
         box-shadow: 0 2px 8px rgba(37, 99, 235, 0.06);
       }
 
@@ -1761,7 +1762,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       .rec-badge {
         display: inline-flex;
         align-items: center;
-        gap: 5px;
+        gap: var(--ar-space-1h);
         font-size: var(--ar-fs-xs);
         font-weight: 700;
         letter-spacing: 0.04em;
@@ -1783,7 +1784,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         color: var(--ar-ink-500);
         background: var(--ar-blue-100);
         border: 1px solid var(--ar-blue-200);
-        padding: var(--ar-space-0h) 7px;
+        padding: var(--ar-space-0h) var(--ar-space-2);
         border-radius: 5px;
       }
 
@@ -1811,7 +1812,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       .btn-advance {
         font-weight: 600;
         font-size: var(--ar-fs-sm);
-        padding: 6px var(--ar-space-4);
+        padding: var(--ar-space-1h) var(--ar-space-4);
         box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
       }
 
@@ -1879,7 +1880,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
         background: var(--ar-white);
         border: 1px solid var(--border);
         border-radius: var(--ar-radius-modal);
-        padding: 18px var(--ar-space-5);
+        padding: var(--ar-space-4h) var(--ar-space-5);
         box-shadow: var(--ar-shadow-card);
       }
 
@@ -1993,7 +1994,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       /* Win Probability & Scoring Panel */
       .score-panel {
         border-color: #d1fae5;
-        background: linear-gradient(180deg, #ffffff 0%, #f9fdfb 100%);
+        background: linear-gradient(180deg, var(--ar-white) 0%, var(--ar-green-100) 100%);
       }
 
       .score-status-badge {
@@ -2203,7 +2204,7 @@ import { AccountMasterDataService } from '@autoreach/core/services/account-maste
       .rfq-progress-fill {
         display: block;
         height: 100%;
-        background: linear-gradient(90deg, #0d9488 0%, #10b981 100%);
+        background: linear-gradient(90deg, var(--ar-ai-700) 0%, var(--ar-green-500) 100%);
         border-radius: var(--ar-radius-pill);
         transition: width 0.3s ease;
       }

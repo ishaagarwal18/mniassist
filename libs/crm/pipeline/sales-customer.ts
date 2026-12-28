@@ -155,13 +155,13 @@ interface AccountOption {
       display: inline-flex;
       align-self: flex-start;
       background: var(--ar-bg-100);
-      padding: 3px;
+      padding: var(--ar-space-1);
       border-radius: var(--ar-radius-inset);
       border: 1px solid var(--ar-line-300);
       gap: var(--ar-space-0h);
     }
     .sc__seg-btn {
-      padding: 6px var(--ar-space-4);
+      padding: var(--ar-space-1h) var(--ar-space-4);
       background: transparent;
       border: 0;
       cursor: pointer;
@@ -183,7 +183,7 @@ interface AccountOption {
     .sc__grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--ar-space-3) 14px;
+      gap: var(--ar-space-3) var(--ar-space-3h);
       align-items: start;
     }
     .sc__wide {
@@ -235,7 +235,7 @@ interface AccountOption {
       gap: var(--ar-space-2h);
       align-items: baseline;
       width: 100%;
-      padding: 7px var(--ar-space-2);
+      padding: var(--ar-space-2) var(--ar-space-2);
       text-align: left;
       background: none;
       border: 0;

@@ -216,7 +216,7 @@ import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '@autore
     .na {
       flex: 1;
       min-height: 0;
-      padding: 18px var(--ar-space-6) var(--ar-space-8);
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-8);
     }
     .na__form {
       max-width: var(--ar-page-form);
@@ -230,7 +230,7 @@ import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '@autore
     .na__grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--ar-space-3) 14px;
+      gap: var(--ar-space-3) var(--ar-space-3h);
       align-items: start;
     }
     ar-sales-customer + .na__grid {
@@ -287,7 +287,7 @@ import { EMPTY_PARTY, ShipToOption, defaultShipIndex, shipToText } from '@autore
     }
     @include bp.phone {
       .na {
-        padding: 14px var(--ar-space-4) var(--ar-space-6);
+        padding: var(--ar-space-3h) var(--ar-space-4) var(--ar-space-6);
       }
       .na__grid,
       .na__grid--3 {

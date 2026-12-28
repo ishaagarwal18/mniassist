@@ -89,7 +89,7 @@ export const PUBLIC_HOME_PATH = environment.production ? '/' : '/welcome';
     }
     :host(.br--dark) .br__mark,
     :host-context([data-theme='dark']) .br__mark {
-      padding: 3px 5px;
+      padding: var(--ar-space-1) var(--ar-space-1h);
       border-radius: var(--ar-radius-control);
       background: var(--ar-white);
     }
@@ -109,7 +109,7 @@ export const PUBLIC_HOME_PATH = environment.production ? '/' : '/welcome';
       white-space: nowrap;
     }
     .br__tag {
-      margin-top: 3px;
+      margin-top: var(--ar-space-1);
       max-width: 34ch;
       font: 500 var(--ar-fs-xs)/1.35 var(--ar-font-sans);
       color: var(--ar-ink-400);

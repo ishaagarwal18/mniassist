@@ -18,12 +18,12 @@ import {
   FeaturesService,
   GetFeatureListResultDto,
 } from '@autoreach/api/feature-management';
-import { ArBanner, ArButton, ArCard, ArDialog } from '@autoreach/ui';
+import { ArBanner, ArButton, ArCard, ArDialog, ArState } from '@autoreach/ui';
 
 @Component({
   selector: 'ar-tenant-features-dialog',
   standalone: true,
-  imports: [ArDialog, ArButton, ArBanner, ArCard],
+  imports: [ArState, ArDialog, ArButton, ArBanner, ArCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-dialog
@@ -39,7 +39,7 @@ import { ArBanner, ArButton, ArCard, ArDialog } from '@autoreach/ui';
       }
 
       @if (loading()) {
-        <div class="hint">Loading features…</div>
+        <ar-state [loading]="true" what="features" />
       } @else if (groups().length === 0) {
         <div class="hint">No features configured on this platform instance.</div>
       } @else {
@@ -181,7 +181,7 @@ import { ArBanner, ArButton, ArCard, ArDialog } from '@autoreach/ui';
     .toggle-chk {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: var(--ar-space-2);
       font: 500 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
       cursor: pointer;

@@ -10,7 +10,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { SettingsStore } from '@autoreach/core/services/settings.service';
 import { SessionStore } from '@autoreach/core/services/session.store';
 import { ArTopbar } from '@autoreach/layout/topbar';
-import { ArBanner, ArButton, ArCard, ArChip, ArIcon } from '@autoreach/ui';
+import { ArBanner, ArButton, ArCard, ArChip, ArIcon, ArState } from '@autoreach/ui';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { PermissionService } from '@abp/ng.core';
 import { showsInMenu } from '@autoreach/layout/nav-access.guard';
@@ -69,6 +69,7 @@ export interface SettingDirectoryItem {
 @Component({
   selector: 'ar-settings',
   imports: [
+    ArState,
     FormsModule,
     RouterLink,
     ArTopbar,

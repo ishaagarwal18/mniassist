@@ -109,7 +109,7 @@ import { ArAuthShell } from './auth-shell';
   styles: `
     .lg__ok {
       margin: 0 0 var(--ar-space-3h);
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-bg-100);
       color: var(--ar-ink-700);

@@ -418,14 +418,14 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
   `,
   styles: `
     .pm {
-      padding: var(--ar-space-5) var(--ar-space-6) 40px;
+      padding: var(--ar-space-5) var(--ar-space-6) var(--ar-space-10);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-4);
-      max-width: 980px;
+      max-width: var(--ar-page-form);
     }
     .pm__card {
-      padding: var(--ar-space-4) 18px;
+      padding: var(--ar-space-4) var(--ar-space-4h);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
@@ -457,7 +457,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
       display: flex;
       gap: var(--ar-space-2h);
       align-items: flex-start;
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       cursor: pointer;
@@ -484,7 +484,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     }
     .pm__pair {
       margin: 0;
-      padding: 10px var(--ar-space-3) var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3) var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       display: flex;
@@ -526,7 +526,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
       flex-wrap: wrap;
     }
     .pm__hook-row code {
-      padding: 3px var(--ar-space-1h);
+      padding: var(--ar-space-1) var(--ar-space-1h);
       border-radius: var(--ar-radius-xs);
       background: var(--ar-bg-100);
       font-size: var(--ar-fs-xs);
@@ -558,7 +558,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     }
     .pm__table th {
       text-align: left;
-      padding: 6px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       font-weight: 600;
       color: var(--ar-ink-500);
       border-bottom: 1px solid var(--ar-line-200);
@@ -579,7 +579,7 @@ const STATUS_TONE: Record<PaymentRequestStatus, ChipTone> = {
     }
     .pm__why {
       display: block;
-      margin-top: 3px;
+      margin-top: var(--ar-space-1);
       font-size: var(--ar-fs-xs);
       color: var(--ar-warn-600);
     }

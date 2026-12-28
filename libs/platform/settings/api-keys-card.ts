@@ -7,7 +7,7 @@ import { ToastService } from '@autoreach/core/ui/toast.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import type { ApiKeyDto } from '@autoreach/api/integrations/models';
 import { IntegrationService } from '@autoreach/api/integrations/integration.service';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
 
 /**
  * API keys for apps and customers to call the public API. A key's secret is shown once, when it is made;
@@ -15,7 +15,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
  */
 @Component({
   selector: 'ar-api-keys-card',
-  imports: [ArButton, ArChip, DatePipe, DecimalPipe],
+  imports: [ArState, ArButton, ArChip, DatePipe, DecimalPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
@@ -52,12 +52,10 @@ import { ArButton, ArChip } from '@autoreach/ui';
       </div>
 
       @if (created(); as c) {
-        <div class="wp__card" role="status" style="margin-top: 12px">
+        <div class="wp__card u-mt-3" role="status">
           <p class="ar-label">New key for {{ c.name }} (shown once; copy it now)</p>
           <div class="wp__row">
-            <code class="ar-mono wp__grow" translate="no" style="overflow-wrap: anywhere">{{
-              c.secret
-            }}</code>
+            <code class="ar-mono wp__grow u-wrap-anywhere" translate="no">{{ c.secret }}</code>
             <button ar-button type="button" variant="ghost" (click)="copy(c.secret)">Copy</button>
             <button ar-button type="button" variant="ghost" (click)="created.set(null)">
               Done
@@ -66,7 +64,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
         </div>
       }
 
-      <ul class="wp__list" style="margin-top: 12px">
+      <ul class="wp__list u-mt-3">
         @for (k of keys(); track k.id) {
           <li class="wp__item">
             <span class="wp__grow">
@@ -102,7 +100,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
             }
           </li>
         } @empty {
-          <li class="wp__empty">No API keys yet.</li>
+          <li class="wp__empty"><ar-state [empty]="true" emptyTitle="No API keys yet." /></li>
         }
       </ul>
     </section>

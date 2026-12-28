@@ -115,17 +115,17 @@ const EMPTY: Record<Field, string> = {
     .bd {
       flex: 1;
       min-height: 0;
-      padding: 18px var(--ar-space-6) 28px;
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-7);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-4);
-      max-width: 900px;
+      max-width: var(--ar-page-form);
     }
     .block {
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: var(--ar-space-5) 22px;
+      padding: var(--ar-space-5) var(--ar-space-6);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-3h);
@@ -138,7 +138,7 @@ const EMPTY: Record<Field, string> = {
     .grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px var(--ar-space-4);
+      gap: var(--ar-space-3h) var(--ar-space-4);
     }
     .fld {
       display: flex;

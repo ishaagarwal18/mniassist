@@ -293,10 +293,12 @@
   @if (loading()) {
     <ar-state [loading]="true" />
   } @else if (!rows().length) {
-    <p class="lc__muted lc__empty">
-      No lifecycle rules yet. Import a maker's phase-out list (download the CSV template), or add a
-      rule for a series such as Siemens S7-300.
-    </p>
+    <ar-state
+      [empty]="true"
+      emptyTitle="No lifecycle rules yet."
+      emptyHint="Import a maker's phase-out list (download the CSV template), or add a
+      rule for a series such as Siemens S7-300."
+    />
   } @else {
     <ejs-grid arGrid="lifecycle-rules" [dataSource]="rows()" aria-label="Discontinuation rules">
       <e-columns>

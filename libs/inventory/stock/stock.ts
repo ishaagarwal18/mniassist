@@ -1653,7 +1653,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
     }
     .st__table th,
     .st__table td {
-      padding: 6px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       text-align: left;
       border-bottom: 1px solid var(--ar-line-200);
     }
@@ -1712,7 +1712,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
     }
     th,
     td {
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-top: 1px solid var(--ar-line-100, #eef0f2);
       text-align: left;
       vertical-align: top;
@@ -1745,7 +1745,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
     }
     .loc {
       display: inline-block;
-      margin: 0 var(--ar-space-2) 2px 0;
+      margin: 0 var(--ar-space-2) var(--ar-space-0h) 0;
       font-size: var(--ar-fs-xs);
       color: var(--ar-ink-600, #475467);
     }
@@ -1759,7 +1759,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
     .act {
       border: 0;
       background: none;
-      padding: 2px var(--ar-space-1);
+      padding: var(--ar-space-0h) var(--ar-space-1);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-teal-700, #0f766e);
       cursor: pointer;
@@ -1807,7 +1807,7 @@ const NUMBERING_LABEL: Record<StockTracking, string> = {
     }
     .warn {
       margin: 0;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-radius: var(--ar-radius-control);
       background: var(--ar-amber-100, #fef3c7);
       color: var(--ar-amber-800, #92400e);

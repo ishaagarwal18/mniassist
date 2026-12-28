@@ -61,7 +61,7 @@ import { ensureSyncfusionTheme } from '@autoreach/core/ui/syncfusion-theme';
       color: var(--ar-ink-900) !important;
     }
     .ar-card__body {
-      padding: 14px var(--ar-pad-card) var(--ar-pad-card);
+      padding: var(--ar-space-3h) var(--ar-pad-card) var(--ar-pad-card);
       font: inherit;
       line-height: normal;
     }

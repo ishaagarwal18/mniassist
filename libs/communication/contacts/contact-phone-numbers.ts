@@ -22,7 +22,7 @@ import { ConsentSource } from '@autoreach/api/contacts/consent-source.enum';
 import { ContactPhoneNumberService } from '@autoreach/api/contacts/contact-phone-number.service';
 import { ContactPhoneRole } from '@autoreach/api/contacts/contact-phone-role.enum';
 import type { ContactPhoneNumberDto } from '@autoreach/api/contacts/models';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
 
 import { numberState, ROLE_LABEL, ROLES, type NumberState } from './contact-phone-numbers.logic';
 
@@ -33,7 +33,7 @@ import { numberState, ROLE_LABEL, ROLES, type NumberState } from './contact-phon
  */
 @Component({
   selector: 'ar-contact-phone-numbers',
-  imports: [ArButton, ArChip, ArPhoneField],
+  imports: [ArState, ArButton, ArChip, ArPhoneField],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
@@ -43,7 +43,7 @@ import { numberState, ROLE_LABEL, ROLES, type NumberState } from './contact-phon
     }
   `,
   template: `
-    <section class="wp__card" style="margin-top: 14px">
+    <section class="wp__card u-mt-3h">
       <h2 class="wp__title">Extra phone numbers</h2>
       <p class="wp__muted">
         Numbers to call when the customer's own number is not answered. A number is only ever called
@@ -120,12 +120,12 @@ import { numberState, ROLE_LABEL, ROLES, type NumberState } from './contact-phon
             }
           </li>
         } @empty {
-          <li class="wp__empty">No extra numbers.</li>
+          <li class="wp__empty"><ar-state [empty]="true" emptyTitle="No extra numbers." /></li>
         }
       </ul>
 
       @if (canUpdate()) {
-        <div class="wp__grid" style="margin-top: 14px">
+        <div class="wp__grid u-mt-3h">
           <div class="wp__field">
             <span>Phone number</span>
             <ar-phone-field format="plus" ariaLabel="Phone number" [(value)]="number" />

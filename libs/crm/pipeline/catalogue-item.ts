@@ -182,7 +182,7 @@ export class CatalogueSearch {
       gap: var(--ar-space-2h);
       align-items: baseline;
       width: 100%;
-      padding: 7px var(--ar-space-2);
+      padding: var(--ar-space-2) var(--ar-space-2);
       text-align: left;
       background: none;
       border: 0;

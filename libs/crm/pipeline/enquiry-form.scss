@@ -19,7 +19,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--ar-space-6) var(--ar-space-5) 48px;
+  padding: var(--ar-space-6) var(--ar-space-5) var(--ar-space-12);
 }
 
 .enquiry-form-container {
@@ -66,7 +66,7 @@
 }
 
 :host ::ng-deep .ar-card__head {
-  padding: 18px var(--ar-space-6) 0 !important;
+  padding: var(--ar-space-4h) var(--ar-space-6) 0 !important;
   border-bottom: none !important;
 }
 
@@ -98,7 +98,7 @@
 .form-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 18px var(--ar-space-5);
+  gap: var(--ar-space-4h) var(--ar-space-5);
 
   @media (min-width: 680px) {
     grid-template-columns: 1fr 1fr;
@@ -115,7 +115,7 @@
 .ar-field {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: var(--ar-space-1h);
   position: relative;
 }
 
@@ -163,7 +163,7 @@
     font-family: var(--ar-font-mono, monospace);
     background: var(--ar-bg-50, #f1f5f9);
     color: var(--ar-ink-700, #334155);
-    padding: 1px 5px;
+    padding: 1px var(--ar-space-1h);
     border-radius: var(--ar-radius-xs);
     font-size: var(--ar-fs-xs);
     color: var(--ar-ink-700);
@@ -217,7 +217,7 @@
 .inline-error {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--ar-space-1h);
   margin-top: var(--ar-space-1);
   font-size: var(--ar-fs-xs);
   font-weight: 600;
@@ -239,7 +239,7 @@
 .ar-field__textarea {
   height: auto;
   min-height: 96px;
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   line-height: 1.5;
   resize: vertical;
 }
@@ -298,7 +298,7 @@
 }
 
 .ar-field__input--prefixed {
-  padding-left: 28px !important;
+  padding-left: var(--ar-space-7) !important;
 }
 
 .value-preview-badge {
@@ -306,7 +306,7 @@
   align-items: center;
   gap: var(--ar-space-1h);
   margin-top: var(--ar-space-1);
-  padding: 3px var(--ar-space-2);
+  padding: var(--ar-space-1) var(--ar-space-2);
   background: var(--ar-green-100);
   border: 1px solid var(--ar-green-200);
   border-radius: var(--ar-radius-chip);
@@ -343,7 +343,7 @@
 /* Responsive adjustments */
 @include bp.small {
   .enquiry-form-page {
-    padding: var(--ar-space-4) var(--ar-space-3) 36px;
+    padding: var(--ar-space-4) var(--ar-space-3) var(--ar-space-9);
   }
 
   :host ::ng-deep .ar-card__head {

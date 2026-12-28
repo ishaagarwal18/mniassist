@@ -326,7 +326,7 @@ const POLL_MS = 4000;
       display: flex;
       align-items: center;
       gap: var(--ar-space-2h);
-      padding: var(--ar-space-2) 10px var(--ar-space-2) 14px;
+      padding: var(--ar-space-2) var(--ar-space-2h) var(--ar-space-2) var(--ar-space-3h);
       border-radius: var(--ar-radius-card);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
@@ -374,7 +374,7 @@ const POLL_MS = 4000;
       max-width: min(360px, calc(100vw - 32px));
       border-color: var(--ar-line-200);
       gap: var(--ar-space-2);
-      padding: 6px 6px 6px var(--ar-space-3);
+      padding: var(--ar-space-1h) var(--ar-space-1h) var(--ar-space-1h) var(--ar-space-3);
       font: 400 var(--ar-fs-xs) / 1.35 var(--ar-font-sans);
     }
     .wc--setup [ar-button] {

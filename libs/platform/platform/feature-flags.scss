@@ -11,7 +11,7 @@
   min-height: 0;
   box-sizing: border-box;
   overflow-y: auto;
-  padding: var(--ar-space-5) 28px 36px;
+  padding: var(--ar-space-5) var(--ar-space-7) var(--ar-space-9);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-4);
@@ -43,7 +43,7 @@
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-card);
   box-shadow: var(--ar-shadow-card);
-  padding: 18px var(--ar-space-5) var(--ar-space-5);
+  padding: var(--ar-space-4h) var(--ar-space-5) var(--ar-space-5);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-4);
@@ -73,7 +73,7 @@
 .ff-sim-card__badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--ar-space-1h);
   font: 600 var(--ar-fs-xs)/1 var(--ar-font-sans);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -118,7 +118,7 @@
 
 .ff-sim-result {
   border-radius: var(--ar-radius-control);
-  padding: 14px var(--ar-space-4);
+  padding: var(--ar-space-3h) var(--ar-space-4);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-2);
@@ -177,7 +177,7 @@
   font-size: var(--ar-fs-xs);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
-  padding: var(--ar-space-0h) 7px;
+  padding: var(--ar-space-0h) var(--ar-space-2);
   border-radius: var(--ar-radius-xs);
   color: var(--ar-ink-700);
 }
@@ -217,14 +217,14 @@
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-control);
-  padding: 3px;
+  padding: var(--ar-space-1);
   gap: var(--ar-space-0h);
 }
 
 .ff-pill-btn {
   border: none;
   background: transparent;
-  padding: 5px 11px;
+  padding: var(--ar-space-1h) var(--ar-space-3);
   border-radius: var(--ar-radius-pill);
   font: 500 var(--ar-fs-xs)/1 var(--ar-font-sans);
   color: var(--ar-ink-500);
@@ -248,7 +248,7 @@
 
 .ff-pill-count {
   font-size: var(--ar-fs-xs);
-  padding: 1px 5px;
+  padding: 1px var(--ar-space-1h);
   background: var(--ar-bg-100);
   border-radius: var(--ar-radius-pill);
   color: var(--ar-ink-500);
@@ -297,7 +297,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--ar-space-2h);
-  padding: 48px var(--ar-space-4);
+  padding: var(--ar-space-12) var(--ar-space-4);
   color: var(--ar-ink-400);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
 }
@@ -347,7 +347,7 @@
 .ff-cell-feature__sub {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--ar-space-1);
 }
 
 .ff-key-pill {
@@ -359,7 +359,7 @@
   font-size: var(--ar-fs-xs);
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--ar-space-1h);
   color: var(--ar-ink-700);
   cursor: pointer;
   align-self: flex-start;
@@ -396,7 +396,7 @@
 .ff-scope-target {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--ar-space-1);
   align-items: flex-start;
 }
 
@@ -465,7 +465,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-1h);
-  padding: var(--ar-space-1) 10px;
+  padding: var(--ar-space-1) var(--ar-space-2h);
   background: var(--ar-bg-100);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-pill);
@@ -532,7 +532,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--ar-space-2);
-  padding: 40px var(--ar-space-4);
+  padding: var(--ar-space-10) var(--ar-space-4);
   text-align: center;
 
   h4 {
@@ -565,7 +565,7 @@
 .ff-field-hint {
   font: 400 var(--ar-fs-xs)/1.4 var(--ar-font-sans);
   color: var(--ar-ink-400);
-  margin-top: 3px;
+  margin-top: var(--ar-space-1);
 }
 
 .ff-scope-selector {
@@ -736,7 +736,7 @@
   border: 1px solid var(--ar-line-200);
   background: var(--ar-white);
   border-radius: var(--ar-radius-pill);
-  padding: 2px var(--ar-space-2);
+  padding: var(--ar-space-0h) var(--ar-space-2);
   font: 500 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-700);
   cursor: pointer;
@@ -788,7 +788,7 @@
 
 .ff__err {
   margin: 0;
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   border-radius: var(--ar-radius-control);
   background: var(--ar-red-100);
   color: var(--ar-red-600);

@@ -390,7 +390,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       .badge-stage {
         font-size: 0.75rem;
         background: var(--ar-bg-100);
-        padding: 2px var(--ar-space-2);
+        padding: var(--ar-space-0h) var(--ar-space-2);
         border-radius: var(--ar-radius-xs);
         font-weight: 500;
         color: var(--ar-ink-700);
@@ -418,7 +418,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
       }
 
       .assembly-name {
-        margin: var(--ar-space-1) 0 2px;
+        margin: var(--ar-space-1) 0 var(--ar-space-0h);
         font: 600 1.15rem var(--ar-font-sans);
         color: var(--ar-ink-900);
       }
@@ -428,7 +428,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
         justify-content: space-between;
         background: var(--ar-green-100);
         border: 1px solid var(--ar-green-200);
-        padding: 14px var(--ar-space-5);
+        padding: var(--ar-space-3h) var(--ar-space-5);
         border-radius: var(--ar-radius-inset);
       }
 
@@ -500,7 +500,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
 
       .empty-state {
         text-align: center;
-        padding: 40px;
+        padding: var(--ar-space-10);
         color: var(--ar-ink-400);
       }
 

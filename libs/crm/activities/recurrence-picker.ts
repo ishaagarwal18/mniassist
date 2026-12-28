@@ -148,7 +148,7 @@ import { DAY_NAMES, NO_REPEAT, RecurrenceDraft, WEEK_ORDER, recurrenceProblem } 
     }
     .rp__day {
       min-width: 40px;
-      padding: 5px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-pill);

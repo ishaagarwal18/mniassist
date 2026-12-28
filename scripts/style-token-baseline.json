@@ -20,7 +20,7 @@
   "shadow": 0
  },
  "libs/accounting/finance/statements/financial-statements.ts": {
-  "hex": 7,
+  "hex": 5,
   "radius": 0,
   "shadow": 0
  },
@@ -30,7 +30,7 @@
   "shadow": 0
  },
  "libs/accounting/project-billing/milestones-due-page.scss": {
-  "hex": 7,
+  "hex": 5,
   "radius": 0,
   "shadow": 1
  },
@@ -74,13 +74,8 @@
   "radius": 0,
   "shadow": 0
  },
- "libs/analytics/dashboard/dashboard-2.scss": {
-  "hex": 9,
-  "radius": 0,
-  "shadow": 0
- },
  "libs/analytics/dashboard/dashboard.scss": {
-  "hex": 7,
+  "hex": 1,
   "radius": 0,
   "shadow": 1
  },
@@ -90,27 +85,12 @@
   "shadow": 0
  },
  "libs/billing/billing/billing-2.scss": {
-  "hex": 2,
-  "radius": 0,
-  "shadow": 0
- },
- "libs/billing/billing/billing-3.scss": {
   "hex": 1,
-  "radius": 0,
-  "shadow": 0
- },
- "libs/billing/billing/billing.scss": {
-  "hex": 6,
   "radius": 0,
   "shadow": 0
  },
  "libs/billing/payments/pay-page.ts": {
   "hex": 1,
-  "radius": 0,
-  "shadow": 0
- },
- "libs/communication/channels/telecom.scss": {
-  "hex": 3,
   "radius": 0,
   "shadow": 0
  },
@@ -129,13 +109,8 @@
   "radius": 0,
   "shadow": 0
  },
- "libs/communication/contacts/contact-dialog.scss": {
-  "hex": 4,
-  "radius": 0,
-  "shadow": 0
- },
  "libs/communication/contacts/contact-form.scss": {
-  "hex": 4,
+  "hex": 2,
   "radius": 0,
   "shadow": 2
  },
@@ -165,7 +140,7 @@
   "shadow": 1
  },
  "libs/communication/contacts/customer-360-3.scss": {
-  "hex": 3,
+  "hex": 1,
   "radius": 0,
   "shadow": 0
  },
@@ -200,7 +175,7 @@
   "shadow": 0
  },
  "libs/communication/templates/template-composer.scss": {
-  "hex": 4,
+  "hex": 8,
   "radius": 0,
   "shadow": 0
  },
@@ -220,7 +195,7 @@
   "shadow": 0
  },
  "libs/crm/activities/meetings.scss": {
-  "hex": 8,
+  "hex": 6,
   "radius": 0,
   "shadow": 2
  },
@@ -245,7 +220,7 @@
   "shadow": 1
  },
  "libs/crm/pipeline/enquiry-drawer.ts": {
-  "hex": 69,
+  "hex": 50,
   "radius": 0,
   "shadow": 0
  },

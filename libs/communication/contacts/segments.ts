@@ -23,7 +23,7 @@ import {
   isGroup,
 } from '@autoreach/core/models/segment.model';
 import { ArTopbar } from '@autoreach/layout/topbar';
-import { ArBanner, ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArBanner, ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ArContactImport } from './contact-import-dialog';
 import { ArContactPicker } from './contact-picker';
@@ -47,6 +47,7 @@ import { ArSelect } from '@autoreach/ui/select';
 @Component({
   selector: 'ar-segments',
   imports: [
+    ArState,
     NgTemplateOutlet,
     ArTopbar,
     ArBanner,

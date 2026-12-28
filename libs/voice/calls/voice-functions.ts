@@ -564,7 +564,7 @@ const blankForm = (): FunctionForm => ({
       gap: var(--ar-space-2);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-chip);
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       min-width: 0;
     }
     .fns__param {
@@ -604,7 +604,7 @@ const blankForm = (): FunctionForm => ({
     .fns__table th,
     .fns__table td {
       border-bottom: 1px solid var(--ar-line-200);
-      padding: 6px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       text-align: start;
       vertical-align: top;
     }

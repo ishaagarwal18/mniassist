@@ -433,7 +433,7 @@ export function looksLikeEmail(value: string): boolean {
     }
     .lg__note {
       margin: 0 0 var(--ar-space-3);
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       border-radius: var(--ar-radius-chip);
       background: var(--ar-bg-100);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
@@ -451,8 +451,8 @@ export function looksLikeEmail(value: string): boolean {
     .lg__brand {
       display: flex;
       align-items: center;
-      gap: 9px;
-      margin-bottom: 22px;
+      gap: var(--ar-space-2);
+      margin-bottom: var(--ar-space-6);
     }
     .lg__title {
       margin: 0;
@@ -461,13 +461,13 @@ export function looksLikeEmail(value: string): boolean {
       color: var(--ar-ink-900);
     }
     .lg__sub {
-      margin: var(--ar-space-1h) 0 22px;
+      margin: var(--ar-space-1h) 0 var(--ar-space-6);
       font: 400 var(--ar-fs-md)/1.5 var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
     .lg__error {
       margin: 0 0 var(--ar-space-3h);
-      padding: 9px 11px;
+      padding: var(--ar-space-2) var(--ar-space-3);
       border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-red-100);
@@ -481,7 +481,7 @@ export function looksLikeEmail(value: string): boolean {
     .lg__field > span,
     .lg__field > label {
       display: block;
-      margin-bottom: 5px;
+      margin-bottom: var(--ar-space-1h);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
@@ -489,7 +489,7 @@ export function looksLikeEmail(value: string): boolean {
       border-color: var(--ar-red-600);
     }
     .lg__field-error {
-      margin: 5px 0 0;
+      margin: var(--ar-space-1h) 0 0;
       color: var(--ar-red-600);
       font-size: var(--ar-fs-sm);
     }
@@ -501,7 +501,7 @@ export function looksLikeEmail(value: string): boolean {
     .lg__remember {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: var(--ar-space-2);
       margin-bottom: var(--ar-space-4h);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-500);
@@ -529,8 +529,8 @@ export function looksLikeEmail(value: string): boolean {
     .lg__sso {
       display: grid;
       gap: var(--ar-space-2);
-      padding: 10px var(--ar-space-3);
-      border: 1px solid var(--ar-teal-200, var(--ar-line-200));
+      padding: var(--ar-space-2h) var(--ar-space-3);
+      border: 1px solid var(--ar-ai-200);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-teal-50, var(--ar-bg-100));
     }
@@ -580,7 +580,7 @@ export function looksLikeEmail(value: string): boolean {
     .lg__trust li {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: var(--ar-space-1h);
     }
     .lg__trust ar-icon {
       color: var(--ar-green-600);

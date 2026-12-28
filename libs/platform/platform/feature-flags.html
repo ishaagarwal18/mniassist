@@ -4,7 +4,7 @@
     [title]="editingId() ? 'Edit feature flag rule' : 'New feature flag rule'"
   >
     <button ar-button type="button" variant="ghost" (click)="close()">
-      <ar-icon name="chevron" [size]="14" style="transform: rotate(180deg)" />
+      <ar-icon name="chevron" [size]="14" class="u-flip-x" />
       Back to feature flags
     </button>
   </ar-topbar>
@@ -273,7 +273,7 @@
       @if (loading()) {
         <div class="ff-empty-state">
           <span class="ff-empty-spinner"></span>
-          <p>Loading feature flag rules…</p>
+          <ar-state [loading]="true" what="feature flag rules" />
         </div>
       } @else {
         <ejs-grid
@@ -517,7 +517,7 @@
             </label>
 
             <div class="ff-id-row">
-              <label class="ar-field" style="flex: 1">
+              <label class="ar-field u-flex-1">
                 <span class="ar-field__label">Workspace ID</span>
                 <input
                   required
@@ -528,7 +528,7 @@
                 />
               </label>
 
-              <label class="ar-field" style="flex: 1">
+              <label class="ar-field u-flex-1">
                 <span class="ar-field__label"
                   >Workspace Name <span class="ar-field__opt">optional</span></span
                 >

@@ -310,7 +310,7 @@
     </article>
   }
   @if (campaigns().length === 0 && !loading()) {
-    <p class="cm__empty">No campaigns yet.</p>
+    <ar-state [empty]="true" emptyTitle="No campaigns yet." />
   }
 </div>
 

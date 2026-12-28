@@ -39,7 +39,7 @@ import { ArIcon } from './icon';
       align-items: center;
       justify-content: space-between;
       gap: var(--ar-space-2);
-      padding: 0 11px;
+      padding: 0 var(--ar-space-3);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-control);

@@ -136,55 +136,68 @@
   @if (loading()) {
     <ar-state [loading]="true" />
   } @else if (!sites().length) {
-    <p class="st__muted st__empty">
-      No sites yet. Add the first plant, or confirm the sites found on your machines above.
-    </p>
+    <ar-state
+      [empty]="true"
+      emptyTitle="No sites yet."
+      emptyHint="Add the first plant, or confirm the sites found on your machines above."
+    />
   } @else {
-    <table class="st__table" aria-label="Plant sites">
-      <thead>
-        <tr>
-          <th>Site</th>
-          <th>Customer</th>
-          <th class="st__num">Nodes</th>
-          <th class="st__num">Machines</th>
-          <th>Health</th>
-          <th></th>
-        </tr>
-      </thead>
-      <tbody>
-        @for (s of sites(); track s.id) {
-          <tr>
-            <td translate="no">
+    <ejs-grid
+      arGrid="plant-sites"
+      [arGridSearch]="false"
+      [dataSource]="sites()"
+      aria-label="Plant sites"
+    >
+      <e-columns>
+        <e-column field="name" headerText="Site" width="240">
+          <ng-template #template let-s>
+            <span translate="no">
               <a [routerLink]="['/installed-base/sites', s.id]">{{ s.name }}</a>
               @if (s.city) {
                 <span class="st__muted"> · {{ s.city }}</span>
               }
-            </td>
-            <td translate="no">{{ s.accountName || '—' }}</td>
-            <td class="st__num">{{ s.nodeCount }}</td>
-            <td class="st__num">{{ s.machineCount }}</td>
-            <td>
-              @if (s.averageHealth !== null) {
-                <ar-chip [tone]="s.atRiskMachines ? 'bad' : s.averageHealth >= 80 ? 'good' : 'warn'"
-                  >{{ s.averageHealth }} average</ar-chip
-                >
-                @if (s.atRiskMachines) {
-                  <span class="st__muted"> {{ s.atRiskMachines }} at risk</span>
-                }
-              } @else {
-                <span class="st__muted">Not scored yet</span>
+            </span>
+          </ng-template>
+        </e-column>
+        <e-column field="accountName" headerText="Customer" width="200">
+          <ng-template #template let-s>
+            <span translate="no">{{ s.accountName || '—' }}</span>
+          </ng-template>
+        </e-column>
+        <e-column field="nodeCount" headerText="Nodes" type="number" textAlign="Right" width="90" />
+        <e-column
+          field="machineCount"
+          headerText="Machines"
+          type="number"
+          textAlign="Right"
+          width="110"
+        />
+        <e-column field="averageHealth" headerText="Health" width="220">
+          <ng-template #template let-s>
+            @if (s.averageHealth !== null) {
+              <ar-chip [tone]="s.atRiskMachines ? 'bad' : s.averageHealth >= 80 ? 'good' : 'warn'"
+                >{{ s.averageHealth }} average</ar-chip
+              >
+              @if (s.atRiskMachines) {
+                <span class="st__muted"> {{ s.atRiskMachines }} at risk</span>
               }
-            </td>
-            <td class="st__btns">
+            } @else {
+              <span class="st__muted">Not scored yet</span>
+            }
+          </ng-template>
+        </e-column>
+        <e-column headerText="" width="200" [allowSorting]="false">
+          <ng-template #template let-s>
+            <span class="st__btns">
               <a class="st__btn" [routerLink]="['/installed-base/sites', s.id]">Open</a>
               @if (canManage()) {
                 <button type="button" class="st__btn" (click)="openEdit(s)">Edit</button>
                 <button type="button" class="st__btn" (click)="remove(s)">Delete</button>
               }
-            </td>
-          </tr>
-        }
-      </tbody>
-    </table>
+            </span>
+          </ng-template>
+        </e-column>
+      </e-columns>
+    </ejs-grid>
   }
 </div>

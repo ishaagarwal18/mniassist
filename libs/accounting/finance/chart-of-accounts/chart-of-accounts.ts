@@ -507,7 +507,7 @@ import { ArGrid } from '@autoreach/ui/grid';
       .nature-tag {
         font-size: 0.72rem;
         font-weight: 600;
-        padding: var(--ar-space-0h) 5px;
+        padding: var(--ar-space-0h) var(--ar-space-1h);
         border-radius: 3px;
         background: var(--ar-amber-100);
         color: var(--ar-amber-600);

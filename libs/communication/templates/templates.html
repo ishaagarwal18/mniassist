@@ -102,7 +102,7 @@
         Search
       </button>
       @if (hostLibraryBusy()) {
-        <p role="status">Loading host templates…</p>
+        <ar-state [loading]="true" what="host templates" />
       } @else {
         @for (template of hostTemplates(); track template.id) {
           <article class="tp">

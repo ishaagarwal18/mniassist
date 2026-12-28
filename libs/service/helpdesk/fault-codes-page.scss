@@ -8,11 +8,11 @@
 .fc {
   flex: 1;
   min-height: 0;
-  padding: var(--ar-space-4) var(--ar-space-6) 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-7);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-3h);
-  max-width: 1150px;
+  max-width: var(--ar-page-default);
 }
 /* Let the editor and library flow at their full height inside the scroll area. */
 .fc > * {
@@ -26,7 +26,7 @@
   border-bottom: 1px solid var(--ar-line-200);
 }
 .fc__tabs button {
-  padding: var(--ar-space-2) 14px;
+  padding: var(--ar-space-2) var(--ar-space-3h);
   border: 0;
   border-bottom: 2px solid transparent;
   background: none;
@@ -57,7 +57,7 @@
   }
 }
 .fc__h {
-  margin: var(--ar-space-3) 0 6px;
+  margin: var(--ar-space-3) 0 var(--ar-space-1h);
   font: 600 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-800);
 }
@@ -123,7 +123,7 @@
 }
 .fc__table th {
   text-align: left;
-  padding: 6px var(--ar-space-2);
+  padding: var(--ar-space-1h) var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
@@ -131,7 +131,7 @@
   letter-spacing: 0.03em;
 }
 .fc__table td {
-  padding: 7px var(--ar-space-2);
+  padding: var(--ar-space-2) var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-100);
   vertical-align: top;
 }
@@ -144,7 +144,7 @@
   cursor: pointer;
 }
 .fc__empty {
-  padding: 18px var(--ar-space-2);
+  padding: var(--ar-space-4h) var(--ar-space-2);
   color: var(--ar-ink-400);
   text-align: center;
 }

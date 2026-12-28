@@ -26,7 +26,7 @@ import {
   Gstr2bService,
   Gstr2bStatementDto,
 } from '@autoreach/api/finance';
-import { ArBanner, ArButton, ArCard, ArChip, ChipTone } from '@autoreach/ui';
+import { ArBanner, ArButton, ArCard, ArChip, ChipTone, ArState } from '@autoreach/ui';
 
 /**
  * A GSTR-2B JSON for a busy month runs to a few megabytes. It travels as an escaped string, about 15% larger, and the
@@ -78,6 +78,7 @@ export function lineTax(l: Gstr2bLineDto): number {
   selector: 'ar-gstr2b-panel',
   standalone: true,
   imports: [
+    ArState,
     DatePipe,
     DecimalPipe,
     FormsModule,
@@ -93,7 +94,7 @@ export function lineTax(l: Gstr2bLineDto): number {
     <div class="g2b">
       <ar-card heading="GSTR-2B">
         @if (loading()) {
-          <p class="g2b__muted">Loading GSTR-2B…</p>
+          <ar-state [loading]="true" what="GSTR-2B" />
         } @else if (statement(); as s) {
           <div class="g2b__head">
             <div>
@@ -368,7 +369,7 @@ export function lineTax(l: Gstr2bLineDto): number {
       display: inline-flex;
       align-items: center;
       gap: var(--ar-space-1h);
-      padding: var(--ar-space-1) 10px;
+      padding: var(--ar-space-1) var(--ar-space-2h);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-pill);
       background: transparent;
@@ -391,14 +392,14 @@ export function lineTax(l: Gstr2bLineDto): number {
     }
     .g2b__table th {
       text-align: left;
-      padding: 6px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       border-bottom: 1px solid var(--ar-line-200);
       font-weight: 600;
       color: var(--ar-ink-500);
       white-space: nowrap;
     }
     .g2b__table td {
-      padding: 6px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       border-bottom: 1px solid var(--ar-line-100);
       vertical-align: top;
       color: var(--ar-ink-900);

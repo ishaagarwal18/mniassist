@@ -867,7 +867,7 @@ interface Loaded {
     }
     .ds-table th,
     .ds-table td {
-      padding: 6px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       text-align: left;
       border-bottom: 1px solid var(--ar-border, #e5e5e5);
     }

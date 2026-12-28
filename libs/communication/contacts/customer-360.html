@@ -1084,7 +1084,7 @@
     }
   } @else if (loading()) {
     <div class="state-box" role="status">
-      <p>Loading enterprise customer dossier…</p>
+      <ar-state [loading]="true" what="enterprise customer dossier" />
     </div>
   } @else {
     <!-- CRM Customer 360 Directory View -->

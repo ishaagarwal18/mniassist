@@ -9,7 +9,7 @@
 .bl {
   flex: 1;
   min-height: 0;
-  padding: var(--ar-space-6) var(--ar-space-8) 48px;
+  padding: var(--ar-space-6) var(--ar-space-8) var(--ar-space-12);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-6);
@@ -61,7 +61,7 @@
 .bl-plan-badge {
   display: inline-flex;
   align-items: center;
-  padding: var(--ar-space-1) 10px;
+  padding: var(--ar-space-1) var(--ar-space-2h);
   border-radius: var(--ar-radius-pill);
   font-size: var(--ar-fs-xs);
   font-weight: 600;
@@ -129,7 +129,7 @@
 .how-step__content {
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: var(--ar-space-1);
 }
 
 .how-step__title {
@@ -165,7 +165,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200, #e2e8f0);
   border-radius: 14px;
-  padding: 18px var(--ar-space-5);
+  padding: var(--ar-space-4h) var(--ar-space-5);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-3);
@@ -190,11 +190,11 @@
   }
 
   &--indigo::before {
-    background: #6366f1;
+    background: var(--ar-info-600);
   }
 
   &--blue::before {
-    background: #0284c7;
+    background: var(--ar-info-600);
   }
 
   &--good::before {
@@ -315,7 +315,7 @@
 }
 
 .bl-section__desc {
-  margin: 3px 0 0;
+  margin: var(--ar-space-1) 0 0;
   font-size: var(--ar-fs-sm);
   color: var(--ar-ink-500, #64748b);
 }
@@ -366,7 +366,7 @@
 .bl-status-pill {
   display: inline-flex;
   align-items: center;
-  padding: 3px var(--ar-space-2h);
+  padding: var(--ar-space-1) var(--ar-space-2h);
   border-radius: var(--ar-radius-pill);
   font-size: var(--ar-fs-xs);
   font-weight: 600;
@@ -452,7 +452,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200, #e2e8f0);
   border-radius: 14px;
-  padding: 22px var(--ar-space-5);
+  padding: var(--ar-space-6) var(--ar-space-5);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-4);
@@ -469,13 +469,13 @@
   &--current {
     border-color: var(--ar-blue-500);
     box-shadow:
-      0 0 0 1px #3b82f6,
+      0 0 0 1px var(--ar-blue-500),
       0 8px 24px rgba(59, 130, 246, 0.08);
-    background: linear-gradient(180deg, var(--ar-blue-100) 0%, #ffffff 100%);
+    background: linear-gradient(180deg, var(--ar-blue-100) 0%, var(--ar-white) 100%);
   }
 
   &--chosen {
-    border-color: #6366f1;
-    box-shadow: 0 0 0 1px #6366f1;
+    border-color: var(--ar-info-600);
+    box-shadow: 0 0 0 1px var(--ar-info-600);
   }
 }

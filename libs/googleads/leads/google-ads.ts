@@ -21,6 +21,8 @@ import {
   type GoogleAdsSettingsDto,
 } from '@autoreach/api/google-ads/google-ads.service';
 import { ArBanner, ArButton, ArCard, ArChip, ArDialog } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
+import { GridModule } from '@syncfusion/ej2-angular-grids';
 import {
   canRetry,
   minuteToTime,
@@ -79,7 +81,18 @@ const EMPTY_FORM: ConnectionForm = {
  */
 @Component({
   selector: 'ar-google-ads',
-  imports: [ArTopbar, ArButton, ArCard, ArChip, ArBanner, ArDialog, RouterLink, FormsModule],
+  imports: [
+    ArTopbar,
+    ArButton,
+    ArCard,
+    ArChip,
+    ArBanner,
+    ArDialog,
+    ArGrid,
+    GridModule,
+    RouterLink,
+    FormsModule,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -142,90 +155,89 @@ const EMPTY_FORM: ConnectionForm = {
             </select>
             <button ar-button variant="ghost" (click)="loadLeads(true)">Search</button>
           </div>
-          <div class="ga__scroll">
-            <table class="ga__table">
-              <thead>
-                <tr>
-                  <th>Received</th>
-                  <th>Lead</th>
-                  <th>Contact</th>
-                  <th>City</th>
-                  <th>Source</th>
-                  <th>Status</th>
-                  <th>Qualified</th>
-                  <th>Response</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                @for (l of leads(); track l.id) {
-                  <tr>
-                    <td>{{ when(l.creationTime) }}</td>
-                    <td>
-                      {{ l.name || '—' }}
-                      @if (l.company) {
-                        <div class="ga__muted">{{ l.company }}</div>
-                      }
-                    </td>
-                    <td>
-                      {{ l.phone || '' }}
-                      @if (l.email) {
-                        <div class="ga__muted">{{ l.email }}</div>
-                      }
-                    </td>
-                    <td>{{ l.city || '—' }}</td>
-                    <td>
-                      {{ sourceLabel(l.source) }}
-                      @if (l.campaignId) {
-                        <div class="ga__muted">Campaign {{ l.campaignId }}</div>
-                      }
-                    </td>
-                    <td>
-                      <ar-chip [tone]="statusTone(l.status, l.isTest)">{{
-                        statusLabel(l.status, l.isTest)
+          <ejs-grid
+            arGrid="google-ads-leads"
+            [arGridTools]="false"
+            arGridEmpty="No leads yet. Make a connection, paste its address into Google Ads, then use Send test data."
+            [dataSource]="leads()"
+          >
+            <e-columns>
+              <e-column field="creationTime" headerText="Received" width="150">
+                <ng-template #template let-l>{{ when(l.creationTime) }}</ng-template>
+              </e-column>
+              <e-column field="name" headerText="Lead" width="180">
+                <ng-template #template let-l>
+                  {{ l.name || '—' }}
+                  @if (l.company) {
+                    <div class="ga__muted">{{ l.company }}</div>
+                  }
+                </ng-template>
+              </e-column>
+              <e-column field="phone" headerText="Contact" width="190">
+                <ng-template #template let-l>
+                  {{ l.phone || '' }}
+                  @if (l.email) {
+                    <div class="ga__muted">{{ l.email }}</div>
+                  }
+                </ng-template>
+              </e-column>
+              <e-column field="city" headerText="City" width="120">
+                <ng-template #template let-l>{{ l.city || '—' }}</ng-template>
+              </e-column>
+              <e-column field="source" headerText="Source" width="170">
+                <ng-template #template let-l>
+                  {{ sourceLabel(l.source) }}
+                  @if (l.campaignId) {
+                    <div class="ga__muted">Campaign {{ l.campaignId }}</div>
+                  }
+                </ng-template>
+              </e-column>
+              <e-column field="status" headerText="Status" width="170">
+                <ng-template #template let-l>
+                  <ar-chip [tone]="statusTone(l.status, l.isTest)">{{
+                    statusLabel(l.status, l.isTest)
+                  }}</ar-chip>
+                  @if (l.error) {
+                    <div class="ga__error">{{ l.error }}</div>
+                  }
+                </ng-template>
+              </e-column>
+              <e-column field="qualification" headerText="Qualified" width="140">
+                <ng-template #template let-l>
+                  @if (!l.isTest) {
+                    <span [title]="l.qualificationReasons ?? ''">
+                      <ar-chip [tone]="qualificationTone(l.qualification)">{{
+                        qualificationLabel(l.qualification)
                       }}</ar-chip>
-                      @if (l.error) {
-                        <div class="ga__error">{{ l.error }}</div>
-                      }
-                    </td>
-                    <td>
-                      @if (!l.isTest) {
-                        <span [title]="l.qualificationReasons ?? ''">
-                          <ar-chip [tone]="qualificationTone(l.qualification)">{{
-                            qualificationLabel(l.qualification)
-                          }}</ar-chip>
-                        </span>
-                      }
-                    </td>
-                    <td>
-                      @if (!l.isTest) {
-                        <ar-chip [tone]="responseTone(l.responseStatus)">{{
-                          responseLabel(l.responseStatus)
-                        }}</ar-chip>
-                      }
-                    </td>
-                    <td class="ga__actions">
-                      @if (l.enquiryId) {
-                        <a [routerLink]="['/enquiries', l.enquiryId]">Open enquiry</a>
-                      }
-                      @if (canRetry(l.status, l.isTest)) {
-                        <button ar-button variant="ghost" [disabled]="busy()" (click)="retry(l)">
-                          Try again
-                        </button>
-                      }
-                    </td>
-                  </tr>
-                } @empty {
-                  <tr>
-                    <td colspan="9" class="ga__muted">
-                      No leads yet. Make a connection, paste its address into Google Ads, then use
-                      "Send test data".
-                    </td>
-                  </tr>
-                }
-              </tbody>
-            </table>
-          </div>
+                    </span>
+                  }
+                </ng-template>
+              </e-column>
+              <e-column field="responseStatus" headerText="Response" width="130">
+                <ng-template #template let-l>
+                  @if (!l.isTest) {
+                    <ar-chip [tone]="responseTone(l.responseStatus)">{{
+                      responseLabel(l.responseStatus)
+                    }}</ar-chip>
+                  }
+                </ng-template>
+              </e-column>
+              <e-column headerText="" width="200" [allowSorting]="false">
+                <ng-template #template let-l>
+                  <span class="ga__actions">
+                    @if (l.enquiryId) {
+                      <a [routerLink]="['/enquiries', l.enquiryId]">Open enquiry</a>
+                    }
+                    @if (canRetry(l.status, l.isTest)) {
+                      <button ar-button variant="ghost" [disabled]="busy()" (click)="retry(l)">
+                        Try again
+                      </button>
+                    }
+                  </span>
+                </ng-template>
+              </e-column>
+            </e-columns>
+          </ejs-grid>
           <div class="ga__pager">
             <span class="ga__muted">{{ pageRange() }}</span>
             <button ar-button variant="ghost" [disabled]="page() === 0" (click)="turn(-1)">
@@ -601,7 +613,7 @@ const EMPTY_FORM: ConnectionForm = {
       border-bottom: 1px solid var(--ar-line-200);
     }
     .ga__tabs button {
-      padding: var(--ar-space-2) 14px;
+      padding: var(--ar-space-2) var(--ar-space-3h);
       border: 0;
       background: none;
       cursor: pointer;
@@ -630,7 +642,7 @@ const EMPTY_FORM: ConnectionForm = {
     .ga__table th,
     .ga__table td {
       text-align: left;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-bottom: 1px solid var(--ar-line-200);
       vertical-align: top;
     }
@@ -640,7 +652,7 @@ const EMPTY_FORM: ConnectionForm = {
     .ga__form {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 10px var(--ar-space-4);
+      gap: var(--ar-space-2h) var(--ar-space-4);
       margin: var(--ar-space-2h) 0;
     }
     .ga__form label {

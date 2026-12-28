@@ -123,7 +123,7 @@ import { ArLogCallDialog } from './log-call-dialog';
       align-items: flex-start;
       justify-content: space-between;
       gap: var(--ar-space-2h);
-      padding: 5px 0;
+      padding: var(--ar-space-1h) 0;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
     }
@@ -164,7 +164,7 @@ import { ArLogCallDialog } from './log-call-dialog';
     }
     .ec__err {
       margin: 0 0 var(--ar-space-2);
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);

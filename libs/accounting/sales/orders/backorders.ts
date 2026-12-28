@@ -75,7 +75,7 @@ import { ArButton, ArChip } from '@autoreach/ui';
     }
     th,
     td {
-      padding: 6px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       text-align: left;
       border-bottom: 1px solid var(--ar-line-200);
     }

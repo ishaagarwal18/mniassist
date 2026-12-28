@@ -155,7 +155,7 @@ const EMPTY: Draft = {
             <ng-template #emptyRecordTemplate>No teams configured.</ng-template>
           </ejs-grid>
           @if (canManage()) {
-            <ar-routing-rules-card style="margin-top: 16px" />
+            <ar-routing-rules-card class="u-mt-4" />
           }
         </ar-state>
       </div>

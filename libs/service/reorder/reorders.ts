@@ -244,7 +244,7 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
     }
     .ro__banner {
       margin: 0;
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       border-radius: var(--ar-radius-control);
       background: var(--ar-amber-100, #fef3c7);
       color: var(--ar-amber-800, #92400e);
@@ -268,7 +268,7 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
     }
     th,
     td {
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-top: 1px solid var(--ar-line-100, #eef0f2);
       text-align: left;
       vertical-align: top;

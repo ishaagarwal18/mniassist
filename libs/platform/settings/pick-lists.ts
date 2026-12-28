@@ -15,7 +15,7 @@ import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { PickListDto, PickListKind, PickListValueType } from '@autoreach/api/pick-lists';
-import { ArBanner, ArButton, ArChip } from '@autoreach/ui';
+import { ArBanner, ArButton, ArChip, ArState } from '@autoreach/ui';
 
 /** One option as it is being edited. */
 interface Row {
@@ -35,7 +35,7 @@ let nextKey = 1;
  */
 @Component({
   selector: 'ar-pick-lists',
-  imports: [ArTopbar, ArBanner, ArButton, ArChip, ArCustomFieldsCard],
+  imports: [ArState, ArTopbar, ArBanner, ArButton, ArChip, ArCustomFieldsCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './pick-lists.scss',
   template: `
@@ -49,7 +49,7 @@ let nextKey = 1;
       @if (store.failed() && !store.lists().length) {
         <ar-banner tone="bad">The pick lists could not be loaded. Try again in a moment.</ar-banner>
       } @else if (store.loading() && !store.lists().length) {
-        <p class="pl__note">Loading pick lists…</p>
+        <ar-state [loading]="true" what="pick lists" />
       } @else {
         @if (!canManage()) {
           <ar-banner tone="teal">
@@ -208,7 +208,7 @@ let nextKey = 1;
           }
         </div>
       }
-      <ar-custom-fields-card style="margin-top: 16px" />
+      <ar-custom-fields-card class="u-mt-4" />
     </div>
   `,
 })

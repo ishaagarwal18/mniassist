@@ -20,7 +20,7 @@ import {
   GstPortalSettingsService,
   GstPortalTestResultDto,
 } from '@autoreach/api/finance';
-import { ArBanner, ArButton, ArCard, ArChip, ArPasswordField } from '@autoreach/ui';
+import { ArBanner, ArButton, ArCard, ArChip, ArPasswordField, ArState } from '@autoreach/ui';
 import { PORTAL_MODES } from './gst-portal.logic';
 
 /**
@@ -30,7 +30,17 @@ import { PORTAL_MODES } from './gst-portal.logic';
 @Component({
   selector: 'ar-gst-portal-connection',
   standalone: true,
-  imports: [FormsModule, RouterLink, ArTopbar, ArCard, ArButton, ArChip, ArBanner, ArPasswordField],
+  imports: [
+    ArState,
+    FormsModule,
+    RouterLink,
+    ArTopbar,
+    ArCard,
+    ArButton,
+    ArChip,
+    ArBanner,
+    ArPasswordField,
+  ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -43,7 +53,7 @@ import { PORTAL_MODES } from './gst-portal.logic';
 
     <div class="gpc ar-scroll">
       @if (loading()) {
-        <p class="gpc__muted">Loading the connection…</p>
+        <ar-state [loading]="true" what="the connection" />
       } @else if (loadError(); as e) {
         <ar-banner tone="bad">{{ e }}</ar-banner>
       } @else {
@@ -183,11 +193,11 @@ import { PORTAL_MODES } from './gst-portal.logic';
     .gpc {
       flex: 1;
       min-height: 0;
-      padding: 18px var(--ar-space-6) var(--ar-space-8);
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-3h);
-      max-width: 820px;
+      max-width: var(--ar-page-form);
     }
     .gpc ar-card {
       display: block;
@@ -221,7 +231,7 @@ import { PORTAL_MODES } from './gst-portal.logic';
       display: flex;
       gap: var(--ar-space-2h);
       align-items: flex-start;
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       cursor: pointer;
@@ -242,7 +252,7 @@ import { PORTAL_MODES } from './gst-portal.logic';
     .gpc__form {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--ar-space-3) 14px;
+      gap: var(--ar-space-3) var(--ar-space-3h);
     }
     .gpc__form .ar-field {
       display: flex;
@@ -265,7 +275,7 @@ import { PORTAL_MODES } from './gst-portal.logic';
     }
     @include bp.small {
       .gpc {
-        padding: 14px var(--ar-space-4) var(--ar-space-6);
+        padding: var(--ar-space-3h) var(--ar-space-4) var(--ar-space-6);
       }
       .gpc__modes,
       .gpc__form {

@@ -19,7 +19,7 @@ import { OpsService } from '@autoreach/core/services/ops.service';
 import { Invoice, InvoiceState, ReconciliationRun } from '@autoreach/core/models/ops.model';
 import { count, inr } from '@autoreach/core/util/format';
 import { ArTopbar } from '@autoreach/layout/topbar';
-import { ArButton, ArChip, ArDialog } from '@autoreach/ui';
+import { ArButton, ArChip, ArDialog, ArState } from '@autoreach/ui';
 import { ArDateInput } from '@autoreach/ui/date-input';
 import { ArGrid } from '@autoreach/ui/grid';
 import { ArSelect } from '@autoreach/ui/select';
@@ -61,6 +61,7 @@ const STATE_TONE: Record<InvoiceState, ChipTone> = {
 @Component({
   selector: 'ar-invoices',
   imports: [
+    ArState,
     ArTopbar,
     ArButton,
     ArChip,

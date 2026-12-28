@@ -154,7 +154,7 @@ type Tab = (typeof TABS)[number];
                   />
                 </ar-chart>
               } @placeholder {
-                <div style="min-height:240px" aria-busy="true"></div>
+                <div class="u-minh-240" aria-busy="true"></div>
               }
             </ar-card>
 
@@ -402,7 +402,7 @@ type Tab = (typeof TABS)[number];
                 />
               </ar-chart>
             } @placeholder {
-              <div style="min-height:240px" aria-busy="true"></div>
+              <div class="u-minh-240" aria-busy="true"></div>
             }
           </ar-card>
 
@@ -544,7 +544,7 @@ type Tab = (typeof TABS)[number];
     .br {
       flex: 1;
       min-height: 0;
-      padding: 14px var(--ar-space-6) var(--ar-space-8);
+      padding: var(--ar-space-3h) var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-4);
@@ -595,7 +595,7 @@ type Tab = (typeof TABS)[number];
     .abc__row {
       display: grid;
       grid-template-columns: 30px 1fr;
-      gap: var(--ar-space-1) 10px;
+      gap: var(--ar-space-1) var(--ar-space-2h);
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-700);

@@ -15,15 +15,15 @@
   display: flex;
   align-items: center;
   gap: var(--ar-space-1);
-  padding: var(--ar-space-2h) 22px;
+  padding: var(--ar-space-2h) var(--ar-space-6);
   background: var(--ar-white);
   border-bottom: 1px solid var(--ar-line-200);
 }
 .tab {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  padding: 6px var(--ar-space-3);
+  gap: var(--ar-space-2);
+  padding: var(--ar-space-1h) var(--ar-space-3);
   border: 0;
   border-radius: var(--ar-radius-control);
   background: transparent;
@@ -53,7 +53,7 @@
 .notif__list {
   flex: 1;
   min-height: 0;
-  padding: 14px 22px var(--ar-space-6);
+  padding: var(--ar-space-3h) var(--ar-space-6) var(--ar-space-6);
 }
 
 .row {
@@ -63,7 +63,7 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
-  margin-bottom: 9px;
+  margin-bottom: var(--ar-space-2);
 }
 /* Unread is carried by a left rail rather than a background tint — a tinted row
    fights the severity colour on the chip beside it. */
@@ -117,7 +117,7 @@
   color: var(--ar-ink-400);
 }
 .row__text {
-  margin: 5px 0 0;
+  margin: var(--ar-space-1h) 0 0;
   max-width: 74ch;
   font: 400 var(--ar-fs-sm)/1.55 var(--ar-font-sans);
   color: var(--ar-ink-500);
@@ -125,8 +125,8 @@
 .row__meta {
   display: flex;
   align-items: center;
-  gap: 9px;
-  margin-top: 11px;
+  gap: var(--ar-space-2);
+  margin-top: var(--ar-space-3);
   flex-wrap: wrap;
 }
 .row__link,

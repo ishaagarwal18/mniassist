@@ -47,20 +47,20 @@ const PROVIDERS: { value: SmsProvider; label: string; note: string }[] = [
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: var(--ar-space-2h);
-      margin: var(--ar-space-1) 0 14px;
+      margin: var(--ar-space-1) 0 var(--ar-space-3h);
     }
     .sms-provider {
       display: flex;
       gap: var(--ar-space-2h);
       align-items: flex-start;
-      padding: var(--ar-space-3) 14px;
+      padding: var(--ar-space-3) var(--ar-space-3h);
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-card);
       background: var(--ar-white);
       cursor: pointer;
     }
     .sms-provider input {
-      margin-top: 3px;
+      margin-top: var(--ar-space-1);
       accent-color: var(--ar-primary);
     }
     .sms-provider > span {

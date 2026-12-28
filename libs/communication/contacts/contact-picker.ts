@@ -312,7 +312,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
       gap: var(--ar-space-1);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-300);
-      padding: 5px var(--ar-space-2h);
+      padding: var(--ar-space-1h) var(--ar-space-2h);
       border-radius: var(--ar-radius-chip);
       cursor: pointer;
       font-size: var(--ar-fs-xs);
@@ -341,8 +341,8 @@ import { CardFields, cardLines, parseCardText } from './card-text';
     }
 
     .cp__search-input {
-      padding-left: 36px !important;
-      padding-right: 36px !important;
+      padding-left: var(--ar-space-9) !important;
+      padding-right: var(--ar-space-9) !important;
     }
 
     .cp__spinner {
@@ -391,7 +391,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
       gap: var(--ar-space-2h);
       width: 100%;
       text-align: left;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border: 0;
       border-radius: var(--ar-radius-control);
       background: none;
@@ -447,7 +447,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
       font-weight: 600;
       color: var(--ar-blue-600);
       background: var(--ar-blue-100);
-      padding: 2px var(--ar-space-2);
+      padding: var(--ar-space-0h) var(--ar-space-2);
       border-radius: 5px;
       opacity: 0;
       transition: opacity 0.12s ease;
@@ -466,7 +466,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
 
     /* Empty and Add States */
     .cp__empty {
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       background: var(--ar-bg-50);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
@@ -582,7 +582,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
     }
 
     .cp__scan-btn {
-      padding: 6px var(--ar-space-3);
+      padding: var(--ar-space-1h) var(--ar-space-3);
       border: 1px dashed var(--ar-blue-200);
       border-radius: var(--ar-radius-control);
       background: var(--ar-blue-100);
@@ -599,7 +599,7 @@ import { CardFields, cardLines, parseCardText } from './card-text';
     }
 
     .cp__scan-lang {
-      padding: 5px var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2);
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-control);
       font-size: var(--ar-fs-sm);

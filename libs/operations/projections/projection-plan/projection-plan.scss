@@ -141,7 +141,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 48px var(--ar-space-6);
+  padding: var(--ar-space-12) var(--ar-space-6);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -181,7 +181,7 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 300px));
     gap: var(--ar-space-3);
-    margin-bottom: 22px;
+    margin-bottom: var(--ar-space-6);
     text-align: left;
 
     @include bp.small {
@@ -190,7 +190,7 @@
   }
 
   .feat-box {
-    padding: var(--ar-space-3) 14px;
+    padding: var(--ar-space-3) var(--ar-space-3h);
     background: var(--ar-bg-50);
     border: 1px solid var(--ar-line-200);
     border-radius: var(--ar-radius-inset);
@@ -217,7 +217,7 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 14px var(--ar-space-5);
+  gap: var(--ar-space-3h) var(--ar-space-5);
   padding: var(--ar-space-3h) var(--ar-space-4h);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
@@ -241,7 +241,7 @@
   .plan-fy-pill {
     display: inline-flex;
     align-items: center;
-    padding: var(--ar-space-0h) 7px;
+    padding: var(--ar-space-0h) var(--ar-space-2);
     border-radius: var(--ar-radius-xs);
     background: var(--ar-blue-100);
     border: 1px solid var(--ar-blue-200);
@@ -301,7 +301,7 @@
 
   .plan-select {
     height: 34px;
-    padding: 0 28px 0 28px;
+    padding: 0 var(--ar-space-7) 0 var(--ar-space-7);
     border: 1px solid var(--ar-line-300);
     border-radius: var(--ar-radius-chip);
     background: var(--ar-white);
@@ -354,7 +354,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-1h);
-  padding: 3px var(--ar-space-2);
+  padding: var(--ar-space-1) var(--ar-space-2);
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
   border-radius: var(--ar-radius-xs);
@@ -388,7 +388,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-1h);
-  padding: var(--ar-space-3) 14px;
+  padding: var(--ar-space-3) var(--ar-space-3h);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;
@@ -527,7 +527,7 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 10px var(--ar-space-4);
+  gap: var(--ar-space-2h) var(--ar-space-4);
   padding: var(--ar-space-2h) var(--ar-space-3h);
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
@@ -538,7 +538,7 @@
   .banner-left {
     display: flex;
     align-items: center;
-    gap: 9px;
+    gap: var(--ar-space-2);
   }
 
   .banner-icon {
@@ -565,8 +565,8 @@
   .banner-sync-btn {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
-    padding: var(--ar-space-1) 10px;
+    gap: var(--ar-space-1h);
+    padding: var(--ar-space-1) var(--ar-space-2h);
     border: 1px solid var(--ar-blue-200);
     border-radius: var(--ar-radius-chip);
     background: var(--ar-white);

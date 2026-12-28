@@ -93,7 +93,7 @@ function grantError(e: unknown): string {
     }
     .xl__error {
       margin: 0;
-      padding: 9px 11px;
+      padding: var(--ar-space-2) var(--ar-space-3);
       border: 1px solid var(--ar-red-200);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-red-100);

@@ -439,7 +439,7 @@ export function shareOf(part: number, whole: number): number {
     .vi {
       flex: 1;
       min-height: 0;
-      padding: 18px var(--ar-space-6) var(--ar-space-8);
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-3h);
@@ -685,7 +685,7 @@ export function shareOf(part: number, whole: number): number {
       grid-template-rows: auto auto;
       column-gap: var(--ar-space-2h);
       align-items: center;
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       border: 1px solid var(--ar-line-100);
       border-radius: var(--ar-radius-control);
       background: var(--ar-bg-50);
@@ -758,7 +758,7 @@ export function shareOf(part: number, whole: number): number {
     }
     @include bp.small {
       .vi {
-        padding: 14px var(--ar-space-4) var(--ar-space-6);
+        padding: var(--ar-space-3h) var(--ar-space-4) var(--ar-space-6);
       }
       .vi__bar {
         grid-template-columns: 100px minmax(0, 1fr) 40px 36px;

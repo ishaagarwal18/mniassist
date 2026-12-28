@@ -290,7 +290,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
     .cp {
       max-width: 760px;
       margin: 0 auto;
-      padding: 28px var(--ar-space-4) 48px;
+      padding: var(--ar-space-7) var(--ar-space-4) var(--ar-space-12);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-4);
@@ -356,7 +356,7 @@ type Step = 'loading' | 'unavailable' | 'browse' | 'done';
     select,
     textarea {
       font: inherit;
-      padding: 9px 11px;
+      padding: var(--ar-space-2) var(--ar-space-3);
       border: 1px solid var(--cp-line);
       border-radius: var(--ar-radius-inset);
       background: var(--cp-bg);

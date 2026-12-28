@@ -93,7 +93,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  padding: 2px var(--ar-space-2);
+  padding: var(--ar-space-0h) var(--ar-space-2);
   border-radius: var(--ar-radius-modal);
   background: var(--ar-bg-100);
   color: var(--ar-ink-600, var(--ar-ink-500));
@@ -479,7 +479,7 @@
 .tab-badge {
   font-size: 0.7rem;
   font-weight: 600;
-  padding: 1px 5px;
+  padding: 1px var(--ar-space-1h);
   border-radius: var(--ar-radius-card);
   background: var(--ar-bg-100);
   color: var(--ar-ink-700);

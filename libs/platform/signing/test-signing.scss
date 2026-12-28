@@ -54,7 +54,7 @@
 .ts__table th,
 .ts__table td {
   text-align: left;
-  padding: 6px var(--ar-space-2);
+  padding: var(--ar-space-1h) var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   vertical-align: top;
 }
@@ -86,7 +86,7 @@
 }
 .ts__button {
   align-self: flex-start;
-  padding: var(--ar-space-3) 22px;
+  padding: var(--ar-space-3) var(--ar-space-6);
   border: 0;
   border-radius: var(--ar-radius-inset);
   background: var(--ar-blue-600, #1258e0);

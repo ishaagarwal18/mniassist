@@ -67,7 +67,7 @@
           }
         </article>
       } @empty {
-        <p class="ag__empty">No agency invites yet.</p>
+        <ar-state [empty]="true" emptyTitle="No agency invites yet." />
       }
     </section>
 
@@ -97,7 +97,7 @@
             </div>
           </article>
         } @empty {
-          <p class="ag__empty">No agency has opened a session here yet.</p>
+          <ar-state [empty]="true" emptyTitle="No agency has opened a session here yet." />
         }
       }
     </section>

@@ -262,7 +262,7 @@ function when(utc: string | null | undefined): string {
     td {
       text-align: left;
       vertical-align: top;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-bottom: 1px solid var(--ar-line-200);
     }
     th {

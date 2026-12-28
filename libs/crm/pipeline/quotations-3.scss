@@ -8,13 +8,13 @@
   background: var(--ar-white);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-card);
-  padding: var(--ar-space-3) 14px;
+  padding: var(--ar-space-3) var(--ar-space-3h);
   box-shadow:
     0 14px 32px rgba(15, 23, 42, 0.14),
     0 4px 10px rgba(15, 23, 42, 0.06);
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: var(--ar-space-2);
 
   &--above {
     transform: translateY(-100%);
@@ -36,7 +36,7 @@
   &__badges {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: var(--ar-space-1h);
   }
 
   &__score {
@@ -63,7 +63,7 @@
   }
 
   &__stage {
-    padding: 1px 7px;
+    padding: 1px var(--ar-space-2);
     border-radius: var(--ar-radius-card);
     background: var(--ar-blue-100);
     color: var(--ar-blue-700);
@@ -90,7 +90,7 @@
   &__grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--ar-space-2) 10px;
+    gap: var(--ar-space-2) var(--ar-space-2h);
     padding-top: var(--ar-space-2);
     border-top: 1px solid var(--ar-line-200);
   }
@@ -122,7 +122,7 @@
   }
 
   &__foot {
-    padding-top: 7px;
+    padding-top: var(--ar-space-2);
     border-top: 1px solid var(--ar-line-200);
     display: flex;
     align-items: center;

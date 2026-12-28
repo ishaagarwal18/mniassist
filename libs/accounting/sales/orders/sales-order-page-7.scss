@@ -27,7 +27,7 @@
   }
 
   .sod-sticky-bar {
-    padding: 10px 22px 10px var(--ar-space-4);
+    padding: var(--ar-space-2h) var(--ar-space-6) var(--ar-space-2h) var(--ar-space-4);
 
     &__inner {
       flex-direction: column;
@@ -44,7 +44,7 @@
 
 @include bp.small {
   .sod-sticky-bar {
-    padding: 10px var(--ar-space-4);
+    padding: var(--ar-space-2h) var(--ar-space-4);
   }
 
   .sod-metrics-bar {

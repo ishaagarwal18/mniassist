@@ -17,7 +17,7 @@ import {
   TicketPriority,
   TicketStatus,
 } from '@autoreach/api/support';
-import { ArButton, ArCard, ArChip } from '@autoreach/ui';
+import { ArButton, ArCard, ArChip, ArState } from '@autoreach/ui';
 import { ChipTone } from '@autoreach/ui/chip';
 import { ActivityDirectory } from '@autoreach/core/services/activity-directory';
 import { errorMessage } from '@autoreach/core/util/error-message';
@@ -53,6 +53,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
   selector: 'ar-ticket-detail-page',
   standalone: true,
   imports: [
+    ArState,
     ArTicketDetailsEditor,
     CommonModule,
     ArTopbar,
@@ -86,7 +87,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
     <div class="page-container ar-scroll">
       @if (loading()) {
         <div class="loading-state">
-          <p>Loading ticket details…</p>
+          <ar-state [loading]="true" what="ticket details" />
         </div>
       } @else if (loaded(); as t) {
         <div class="ticket-layout">
@@ -519,7 +520,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
         gap: 0.5rem;
       }
       .star-btn {
-        padding: 5px var(--ar-space-2h);
+        padding: var(--ar-space-1h) var(--ar-space-2h);
         background: var(--ar-white);
         border: 1px solid var(--ar-line-200);
         border-radius: var(--ar-radius-control);

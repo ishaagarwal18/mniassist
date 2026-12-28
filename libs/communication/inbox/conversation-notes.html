@@ -37,7 +37,7 @@
               <p class="cn__body" translate="no">{{ n.body }}</p>
             </li>
           } @empty {
-            <li class="cn__empty">No notes yet.</li>
+            <li class="cn__empty"><ar-state [empty]="true" emptyTitle="No notes yet." /></li>
           }
         </ol>
       }

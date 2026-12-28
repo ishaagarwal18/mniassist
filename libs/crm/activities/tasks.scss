@@ -10,7 +10,7 @@
   flex: 1;
   min-height: 0;
   overflow-y: auto;
-  padding: var(--ar-space-6) clamp(var(--ar-space-4), 2.2vw, 40px) 48px;
+  padding: var(--ar-space-6) clamp(var(--ar-space-4), 2.2vw, var(--ar-space-10)) var(--ar-space-12);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-5);
@@ -103,7 +103,7 @@
   border: 1px solid var(--ar-line-200, #e2e8f0);
   border-radius: var(--ar-radius-modal);
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
-  padding: var(--ar-space-4) 18px;
+  padding: var(--ar-space-4) var(--ar-space-4h);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-2h);
@@ -254,7 +254,7 @@
   background: var(--ar-white, #ffffff);
   border: 1px solid var(--ar-line-300, #cbd5e1);
   border-radius: var(--ar-radius-card);
-  padding: var(--ar-space-2) 10px var(--ar-space-2) var(--ar-space-4);
+  padding: var(--ar-space-2) var(--ar-space-2h) var(--ar-space-2) var(--ar-space-4);
   box-shadow: var(--ar-shadow-card);
   transition: all 0.15s ease;
 
@@ -288,7 +288,7 @@
 
 .btn-quick-add {
   flex-shrink: 0;
-  padding: 5px var(--ar-space-3h);
+  padding: var(--ar-space-1h) var(--ar-space-3h);
   font-size: var(--ar-fs-sm);
 }
 
@@ -307,7 +307,7 @@
 .scope-segmented-control {
   display: inline-flex;
   background: var(--ar-bg-100, #f1f5f9);
-  padding: 3px;
+  padding: var(--ar-space-1);
   border-radius: var(--ar-radius-inset);
   gap: var(--ar-space-0h);
 }
@@ -320,7 +320,7 @@
   border: none;
   background: transparent;
   color: var(--ar-ink-500, #64748b);
-  padding: 5px var(--ar-space-3);
+  padding: var(--ar-space-1h) var(--ar-space-3);
   border-radius: var(--ar-radius-chip);
   cursor: pointer;
   transition: all 0.15s ease;
@@ -346,7 +346,7 @@
 .tasks-checkbox-label {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: var(--ar-space-2);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-700, #334155);
   cursor: pointer;
@@ -367,7 +367,7 @@
   align-items: center;
   gap: var(--ar-space-2);
   flex-wrap: wrap;
-  padding: 2px var(--ar-space-1);
+  padding: var(--ar-space-0h) var(--ar-space-1);
   font-size: var(--ar-fs-xs);
 
   &__label {
@@ -382,7 +382,7 @@
     background: var(--ar-blue-50, #eff6ff);
     color: var(--ar-primary, #1e40af);
     border: 1px solid var(--ar-blue-200, #bfdbfe);
-    padding: 2px var(--ar-space-2);
+    padding: var(--ar-space-0h) var(--ar-space-2);
     border-radius: var(--ar-radius-chip);
     font-size: var(--ar-fs-xs);
 
@@ -442,7 +442,7 @@
     display: flex;
     align-items: center;
     gap: var(--ar-space-3);
-    padding: 14px var(--ar-space-4);
+    padding: var(--ar-space-3h) var(--ar-space-4);
     background: var(--ar-white, #ffffff);
     border: 1px solid var(--ar-line-200, #e2e8f0);
     border-radius: var(--ar-radius-card);
@@ -491,7 +491,7 @@
 }
 
 .tasks-empty-state {
-  padding: 48px var(--ar-space-6);
+  padding: var(--ar-space-12) var(--ar-space-6);
   text-align: center;
   background: var(--ar-white, #ffffff);
   border: 1px dashed var(--ar-line-300, #cbd5e1);
@@ -548,7 +548,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 6px var(--ar-space-1) var(--ar-space-1);
+  padding: var(--ar-space-1h) var(--ar-space-1) var(--ar-space-1);
   user-select: none;
 
   &::-webkit-details-marker {
@@ -601,7 +601,7 @@
   color: var(--ar-ink-700, #334155);
   background: var(--ar-bg-200, #e2e8f0);
   border: 1px solid var(--ar-line-300, #cbd5e1);
-  padding: 1px 7px;
+  padding: 1px var(--ar-space-2);
   border-radius: var(--ar-radius-card);
 }
 

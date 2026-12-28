@@ -477,7 +477,7 @@ const toMinute = (clock: string) => {
     }
 
     .batches__empty-state {
-      padding: 48px var(--ar-space-6);
+      padding: var(--ar-space-12) var(--ar-space-6);
       text-align: center;
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
@@ -736,7 +736,7 @@ const toMinute = (clock: string) => {
       display: inline-flex;
       align-items: center;
       gap: var(--ar-space-1);
-      padding: 2px var(--ar-space-2);
+      padding: var(--ar-space-0h) var(--ar-space-2);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-bg-100);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);

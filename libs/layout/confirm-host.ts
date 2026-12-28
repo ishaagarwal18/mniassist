@@ -163,7 +163,7 @@ import { ArSelect } from '@autoreach/ui/select';
     }
     .cf__details {
       margin: var(--ar-space-2h) 0 0;
-      padding: 10px var(--ar-space-3) 10px 28px;
+      padding: var(--ar-space-2h) var(--ar-space-3) var(--ar-space-2h) var(--ar-space-7);
       border-radius: var(--ar-radius-inset);
       background: var(--ar-bg-50);
       font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);

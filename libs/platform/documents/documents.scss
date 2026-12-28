@@ -7,7 +7,7 @@
 .dl {
   flex: 1;
   min-height: 0;
-  padding: var(--ar-space-4) var(--ar-space-6) 28px;
+  padding: var(--ar-space-4) var(--ar-space-6) var(--ar-space-7);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-2h);
@@ -36,7 +36,7 @@
   color: var(--ar-ink-900);
 }
 .doc__meta {
-  margin: 5px 0 0;
+  margin: var(--ar-space-1h) 0 0;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -48,7 +48,7 @@
   margin: var(--ar-space-1h) 0 0;
   display: flex;
   flex-wrap: wrap;
-  gap: 5px;
+  gap: var(--ar-space-1h);
 }
 .doc__part {
   padding: var(--ar-space-0h) var(--ar-space-1h);
@@ -76,7 +76,7 @@
   th,
   td {
     text-align: left;
-    padding: 6px var(--ar-space-2);
+    padding: var(--ar-space-1h) var(--ar-space-2);
     border-top: 1px solid var(--ar-ink-100);
   }
 

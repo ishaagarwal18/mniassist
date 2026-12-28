@@ -116,10 +116,12 @@ import { IntegrationState } from '@autoreach/api/integrations/integration-state.
           </div>
         </article>
       } @empty {
-        <p class="erp__empty">
-          No Tally or SAP Business One connection. Use Add connection, then choose what to sync
-          here.
-        </p>
+        <ar-state
+          [empty]="true"
+          emptyTitle="No Tally or SAP Business One connection."
+          emptyHint="Use Add connection, then choose what to sync
+          here."
+        />
       }
     </section>
 
@@ -403,7 +405,7 @@ import { IntegrationState } from '@autoreach/api/integrations/integration-state.
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-2);
-      padding: 14px var(--ar-space-4);
+      padding: var(--ar-space-3h) var(--ar-space-4);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
@@ -435,7 +437,7 @@ import { IntegrationState } from '@autoreach/api/integrations/integration-state.
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-0h);
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-radius: var(--ar-radius-chip);
       background: var(--ar-warn-50, #fff7e6);
     }
@@ -481,7 +483,7 @@ import { IntegrationState } from '@autoreach/api/integrations/integration-state.
       color: var(--ar-ink-800, var(--ar-ink-900));
     }
     .erp__check input {
-      margin-top: 3px;
+      margin-top: var(--ar-space-1);
     }
   `,
 })

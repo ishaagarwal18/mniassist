@@ -23,7 +23,7 @@ import { SalesExportFormat, SalesOrderStatus } from '@autoreach/api/sales/sales-
 import { SalesInvoiceService } from '@autoreach/api/sales/sales-invoice.service';
 import { SalesOrderDto } from '@autoreach/api/sales/sales-order.models';
 import { SalesOrderService } from '@autoreach/api/sales/sales-order.service';
-import { ArButton, ArIcon } from '@autoreach/ui';
+import { ArButton, ArIcon, ArState } from '@autoreach/ui';
 import { ArGrid } from '@autoreach/ui/grid';
 import { ArAcceptanceTestsPanel } from '../../project-billing/acceptance-tests-panel';
 import { ArBillingPlanPanel } from '../../project-billing/billing-plan-panel';
@@ -60,6 +60,7 @@ const STATE_TEXT: Record<ChainState, string> = {
 @Component({
   selector: 'ar-sales-order-page',
   imports: [
+    ArState,
     CommonModule,
     DatePipe,
     RouterLink,

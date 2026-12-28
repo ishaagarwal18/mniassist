@@ -27,6 +27,7 @@
   --ar-bg-50: #f9fafb; /* raised-but-quiet surfaces */
   --ar-white: #ffffff; /* cards */
   --ar-surface-dark: #101828;
+  --ar-surface-dark-2: #1e293b; /* second stop of always-dark hero gradients */
 
   /* Brand navy — shell, dark sections, the mark */
   --ar-navy: #0b1f33;
@@ -213,6 +214,10 @@
   --ar-space-2h: 10px;
   --ar-space-3h: 14px;
   --ar-space-4h: 18px;
+  --ar-space-7: 28px;
+  --ar-space-9: 36px;
+  --ar-space-10: 40px;
+  --ar-space-12: 48px;
 
   /* Density */
   --ar-control-h: 32px;
@@ -258,6 +263,7 @@
   --ar-bg-50: #16233a; /* raised: table heads, hovers, chips */
   --ar-white: #111b2e; /* cards and surfaces */
   --ar-surface-dark: #04080f;
+  --ar-surface-dark-2: #101a2c;
   --ar-input-bg: #0c1524;
 
   --ar-blue-700: #a5c8ff;

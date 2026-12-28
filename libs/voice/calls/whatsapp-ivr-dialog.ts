@@ -450,7 +450,7 @@ const LOOKUPS: { value: WhatsAppIvrLookup; label: string }[] = [
     @use 'breakpoints' as bp;
     .ivr__script {
       margin: 0 0 var(--ar-space-2);
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       white-space: pre-line;
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);

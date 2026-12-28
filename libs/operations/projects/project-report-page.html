@@ -177,7 +177,7 @@
       <ar-card heading="Lost by specification category">
         <p class="pr__note pr__lead">Categories where the specification named a competitor.</p>
         @if (categories().length === 0) {
-          <p class="pr__empty">No lost project named a competitor.</p>
+          <ar-state [empty]="true" emptyTitle="No lost project named a competitor." />
         } @else {
           <ul class="pr__cats">
             @for (c of categories(); track c.category) {

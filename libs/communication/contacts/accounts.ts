@@ -43,7 +43,7 @@ import { ContactService } from '@autoreach/core/services/contact.service';
 import { ArContactDialog } from './contact-dialog';
 import { readApiError, readError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
-import { ArAvatar, ArButton, ArDialog, ArIcon } from '@autoreach/ui';
+import { ArAvatar, ArButton, ArDialog, ArIcon, ArState } from '@autoreach/ui';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
@@ -95,6 +95,7 @@ const BLANK: Draft = {
 @Component({
   selector: 'ar-accounts',
   imports: [
+    ArState,
     ArTopbar,
     ArButton,
     ArDialog,

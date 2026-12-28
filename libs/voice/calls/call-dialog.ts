@@ -164,7 +164,7 @@ import { displayNumber, looksLikeNumber, toE164Digits } from './call-logic';
     }
     .cd__ok {
       margin: 0;
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       border-radius: var(--ar-radius-control);
       background: var(--ar-bg-100);
       font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
@@ -172,7 +172,7 @@ import { displayNumber, looksLikeNumber, toE164Digits } from './call-logic';
     }
     .cd__err {
       margin: var(--ar-space-2) 0 0;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);
@@ -194,7 +194,7 @@ import { displayNumber, looksLikeNumber, toE164Digits } from './call-logic';
       overflow: hidden;
     }
     .cd__seg button {
-      padding: 6px var(--ar-space-3);
+      padding: var(--ar-space-1h) var(--ar-space-3);
       background: var(--ar-white);
       border: 0;
       cursor: pointer;

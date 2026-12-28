@@ -95,7 +95,7 @@ import { OUTCOME_CHOICES, OUTCOME_LABEL, callHeadline, outcomeToOffer } from './
       display: flex;
       align-items: center;
       gap: var(--ar-space-2);
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-control);
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
@@ -108,7 +108,7 @@ import { OUTCOME_CHOICES, OUTCOME_LABEL, callHeadline, outcomeToOffer } from './
     }
     .co__err {
       margin: var(--ar-space-2) 0 0;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);

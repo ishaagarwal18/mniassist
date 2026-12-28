@@ -1,6 +1,6 @@
 .cws {
   display: inline-flex;
-  gap: var(--space-2, 8px);
+  gap: var(--space-2, var(--ar-space-2));
   flex-wrap: wrap;
 }
 .cws__field {

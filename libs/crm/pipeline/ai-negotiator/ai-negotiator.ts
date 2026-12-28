@@ -31,7 +31,7 @@ import {
   NegotiationStrategy,
   OfferSender,
 } from '@autoreach/api/pipeline/negotiation-enums';
-import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArIcon } from '@autoreach/ui';
+import { ArBanner, ArButton, ArCard, ArChip, ArDialog, ArIcon, ArState } from '@autoreach/ui';
 import {
   ACTION_LABEL,
   PERSONAS,
@@ -81,6 +81,7 @@ const DEFAULT_RULES = {
 @Component({
   selector: 'ar-ai-negotiator',
   imports: [
+    ArState,
     ArTopbar,
     ArButton,
     ArCard,

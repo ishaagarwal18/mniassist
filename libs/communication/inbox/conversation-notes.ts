@@ -20,7 +20,7 @@ import { readApiError } from '@autoreach/core/util/api-error';
 import { ActivityDirectory } from '@autoreach/core/services/activity-directory';
 import { ConversationNoteService } from '@autoreach/api/messaging/conversation-note.service';
 import type { ConversationNoteDto } from '@autoreach/api/messaging/models';
-import { ArButton } from '@autoreach/ui';
+import { ArButton, ArState } from '@autoreach/ui';
 import {
   MentionPerson,
   insertMention,
@@ -35,7 +35,7 @@ import {
  */
 @Component({
   selector: 'ar-conversation-notes',
-  imports: [ArButton],
+  imports: [ArState, ArButton],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './conversation-notes.html',
   styleUrl: './conversation-notes.scss',

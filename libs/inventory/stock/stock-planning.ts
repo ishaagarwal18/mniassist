@@ -357,7 +357,7 @@ const STATUS: Record<Status, { label: string; tone: ChipTone }> = {
                 />
               </ar-chart>
             } @placeholder {
-              <div style="min-height:260px" aria-busy="true"></div>
+              <div class="u-minh-260" aria-busy="true"></div>
             }
           </ar-card>
         } @else if ((p.lines ?? []).length > 0) {
@@ -376,7 +376,7 @@ const STATUS: Record<Status, { label: string; tone: ChipTone }> = {
     .sp {
       flex: 1;
       min-height: 0;
-      padding: 18px var(--ar-space-6) var(--ar-space-8);
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-4);
@@ -391,7 +391,7 @@ const STATUS: Record<Status, { label: string; tone: ChipTone }> = {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
       gap: var(--ar-space-3);
-      padding: 14px var(--ar-space-4);
+      padding: var(--ar-space-3h) var(--ar-space-4);
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
@@ -414,7 +414,7 @@ const STATUS: Record<Status, { label: string; tone: ChipTone }> = {
       display: inline-flex;
       align-items: center;
       gap: var(--ar-space-1h);
-      padding: 5px 11px;
+      padding: var(--ar-space-1h) var(--ar-space-3);
       border: 1px solid var(--ar-line-300);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-white);

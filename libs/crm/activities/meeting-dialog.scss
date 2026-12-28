@@ -24,7 +24,7 @@
   border: 1px solid var(--ar-line-200, #e2e8f0);
   border-radius: var(--ar-radius-modal);
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.03);
-  padding: var(--ar-space-5) 22px;
+  padding: var(--ar-space-5) var(--ar-space-6);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-4);
@@ -87,7 +87,7 @@
     color: var(--ar-primary, #2563eb);
     background: var(--ar-blue-50, #eff6ff);
     border: 1px solid var(--ar-blue-200, #bfdbfe);
-    padding: 2px var(--ar-space-2);
+    padding: var(--ar-space-0h) var(--ar-space-2);
     border-radius: var(--ar-radius-modal);
   }
 }
@@ -110,7 +110,7 @@
   background: var(--ar-bg-50, #f8fafc);
   border: 1px solid var(--ar-line-200, #e2e8f0);
   border-radius: var(--ar-radius-card);
-  padding: var(--ar-space-3) 14px;
+  padding: var(--ar-space-3) var(--ar-space-3h);
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-2);
@@ -147,7 +147,7 @@
     background: var(--ar-white, #ffffff);
     border: 1px solid var(--ar-line-300, #cbd5e1);
     color: var(--ar-ink-800, #1e293b);
-    padding: 5px var(--ar-space-3);
+    padding: var(--ar-space-1h) var(--ar-space-3);
     border-radius: var(--ar-radius-chip);
     cursor: pointer;
     transition: all 0.15s ease;
@@ -188,7 +188,7 @@
   background: var(--ar-blue-50, #eff6ff);
   border: 1px solid var(--ar-blue-200, #bfdbfe);
   color: var(--ar-primary, #1e40af);
-  padding: 3px var(--ar-space-2) 3px 6px;
+  padding: var(--ar-space-1) var(--ar-space-2) var(--ar-space-1) var(--ar-space-1h);
   border-radius: 20px;
   font-size: var(--ar-fs-xs);
   font-weight: 500;
@@ -350,7 +350,7 @@
   font-weight: 600;
   color: var(--ar-primary, #2563eb);
   cursor: pointer;
-  padding: var(--ar-space-1) 6px;
+  padding: var(--ar-space-1) var(--ar-space-1h);
   border-radius: var(--ar-radius-xs);
   transition: all 0.15s ease;
 
@@ -361,7 +361,7 @@
 
 /* Availability & Free Slots */
 .mt-warn {
-  padding: var(--ar-space-3) 14px;
+  padding: var(--ar-space-3) var(--ar-space-3h);
   border-radius: var(--ar-radius-inset);
   background: var(--ar-amber-50, #fffbeb);
   border: 1px solid var(--ar-amber-200, #fef3c7);
@@ -392,7 +392,7 @@
 }
 
 .mt-slot-pill {
-  padding: 5px var(--ar-space-3);
+  padding: var(--ar-space-1h) var(--ar-space-3);
   background: var(--ar-white, #ffffff);
   border: 1px solid var(--ar-line-200, #e2e8f0);
   border-radius: 20px;
@@ -444,7 +444,7 @@
   background: rgba(255, 255, 255, 0.94);
   backdrop-filter: blur(8px);
   border-top: 1px solid var(--ar-line-200, #e2e8f0);
-  padding: 14px var(--ar-space-6);
+  padding: var(--ar-space-3h) var(--ar-space-6);
   margin: 16px -24px 0;
   box-shadow: 0 -4px 6px -1px rgba(0, 0, 0, 0.03);
 

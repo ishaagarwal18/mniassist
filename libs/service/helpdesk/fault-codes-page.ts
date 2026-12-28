@@ -22,6 +22,8 @@ import {
   SaveFaultCodeInput,
 } from '@autoreach/api/support/fault-code.service';
 import { ArBanner, ArButton, ArCard, ArChip } from '@autoreach/ui';
+import { ArGrid } from '@autoreach/ui/grid';
+import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { savePdf } from '@autoreach/crm';
 import {
   CSV_TEMPLATE,
@@ -54,7 +56,7 @@ interface ExtractForm {
  */
 @Component({
   selector: 'ar-fault-codes-page',
-  imports: [ArTopbar, ArButton, ArBanner, ArCard, ArChip, DatePipe],
+  imports: [ArTopbar, ArButton, ArBanner, ArCard, ArChip, ArGrid, GridModule, DatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './fault-codes-page.html',
   styleUrl: './fault-codes-page.scss',

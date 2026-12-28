@@ -25,13 +25,13 @@
 }
 .spa__table th {
   text-align: left;
-  padding: 6px var(--ar-space-2);
+  padding: var(--ar-space-1h) var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-400);
 }
 .spa__table td {
-  padding: 6px var(--ar-space-2);
+  padding: var(--ar-space-1h) var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-100);
   vertical-align: top;
 }

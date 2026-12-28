@@ -47,8 +47,8 @@ const SF_SEVERITY: Record<BannerTone, string> = {
       flex: none;
       display: flex;
       align-items: center;
-      gap: 9px;
-      padding: 11px var(--ar-space-3h);
+      gap: var(--ar-space-2);
+      padding: var(--ar-space-3) var(--ar-space-3h);
       border-radius: var(--ar-radius-card);
       font: 400 var(--ar-fs-sm)/1.5 var(--ar-font-sans);
     }

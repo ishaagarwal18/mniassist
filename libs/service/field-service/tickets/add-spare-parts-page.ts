@@ -11,7 +11,7 @@ import {
   RecordSpareConsumedDto,
 } from '@autoreach/api/field-service';
 import { InventoryService, StockItemDto } from '@autoreach/api/inventory/inventory.service';
-import { ArButton, ArCard } from '@autoreach/ui';
+import { ArButton, ArCard, ArState } from '@autoreach/ui';
 
 interface SpareLineItem {
   product: StockItemDto;
@@ -28,7 +28,7 @@ interface SpareLineItem {
 @Component({
   selector: 'ar-add-spare-parts-page',
   standalone: true,
-  imports: [DecimalPipe, FormsModule, ArTopbar, ArButton, ArCard],
+  imports: [ArState, DecimalPipe, FormsModule, ArTopbar, ArButton, ArCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -62,9 +62,9 @@ interface SpareLineItem {
           </div>
 
           @if (loadingProducts()) {
-            <p class="sp__loading">Loading inventory…</p>
+            <ar-state [loading]="true" what="inventory" />
           } @else if (filteredProducts().length === 0) {
-            <p class="sp__empty">No parts match your search.</p>
+            <ar-state [empty]="true" emptyTitle="No parts match your search." />
           } @else {
             <div class="sp__product-list">
               @for (item of filteredProducts(); track item.productId) {
@@ -182,7 +182,7 @@ interface SpareLineItem {
     .sp {
       flex: 1;
       min-height: 0;
-      padding: 18px var(--ar-space-6) var(--ar-space-8);
+      padding: var(--ar-space-4h) var(--ar-space-6) var(--ar-space-8);
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-3h);
@@ -228,7 +228,7 @@ interface SpareLineItem {
     .sp__loading,
     .sp__empty {
       font-size: 0.85rem;
-      color: var(--ar-slate-400, #94a3b8);
+      color: var(--ar-ink-400);
       padding: var(--ar-space-3) 0;
     }
     .sp__empty--basket {
@@ -247,7 +247,7 @@ interface SpareLineItem {
       grid-template-columns: 20px 110px 1fr 90px 90px;
       align-items: center;
       gap: var(--ar-space-2);
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-radius: 5px;
       cursor: pointer;
       font-size: 0.82rem;
@@ -255,7 +255,7 @@ interface SpareLineItem {
       border: 1px solid transparent;
     }
     .sp__product-row:hover {
-      background: var(--ar-slate-50, #f8fafc);
+      background: var(--ar-bg-50);
     }
     .sp__product-row--selected {
       background: var(--ar-blue-50, #eff6ff);
@@ -268,10 +268,10 @@ interface SpareLineItem {
     .sp__part-no {
       font-size: 0.78rem;
       font-weight: 600;
-      color: var(--ar-slate-700, #334155);
+      color: var(--ar-ink-700);
     }
     .sp__part-name {
-      color: var(--ar-slate-700, #334155);
+      color: var(--ar-ink-700);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -287,7 +287,7 @@ interface SpareLineItem {
     .sp__price {
       text-align: right;
       font-weight: 600;
-      color: var(--ar-slate-700, #334155);
+      color: var(--ar-ink-700);
     }
     .sp__basket-list {
       display: flex;
@@ -296,9 +296,9 @@ interface SpareLineItem {
       margin-bottom: var(--ar-space-3);
     }
     .sp__basket-row {
-      padding: 10px var(--ar-space-3);
-      background: var(--ar-slate-50, #f8fafc);
-      border: 1px solid var(--ar-slate-200, #e2e8f0);
+      padding: var(--ar-space-2h) var(--ar-space-3);
+      background: var(--ar-bg-50);
+      border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-chip);
       display: flex;
       flex-direction: column;
@@ -311,7 +311,7 @@ interface SpareLineItem {
     }
     .sp__basket-name {
       font-size: 0.82rem;
-      color: var(--ar-slate-700, #334155);
+      color: var(--ar-ink-700);
     }
     .sp__basket-controls {
       display: flex;
@@ -354,9 +354,9 @@ interface SpareLineItem {
       align-items: center;
       gap: var(--ar-space-2);
       padding: var(--ar-space-2) 0;
-      border-top: 1px solid var(--ar-slate-200, #e2e8f0);
+      border-top: 1px solid var(--ar-line-200);
       font-size: 0.88rem;
-      color: var(--ar-slate-600, #475569);
+      color: var(--ar-ink-500);
     }
     .sp__basket-total strong {
       font-size: 1rem;

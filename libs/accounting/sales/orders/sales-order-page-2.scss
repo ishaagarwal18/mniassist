@@ -1,7 +1,7 @@
 @use 'breakpoints' as bp;
 
 .sod-items-header {
-  padding: var(--ar-space-5) var(--ar-space-6) 14px;
+  padding: var(--ar-space-5) var(--ar-space-6) var(--ar-space-3h);
   border-bottom: 1px solid var(--ar-line-200);
 }
 
@@ -125,7 +125,7 @@
 
   &--grand {
     margin-top: var(--ar-space-1);
-    padding: 10px var(--ar-space-3);
+    padding: var(--ar-space-2h) var(--ar-space-3);
     background: var(--ar-blue-100);
     border: 1px solid var(--ar-blue-200);
     border-radius: var(--ar-radius-inset);
@@ -188,7 +188,7 @@
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
-  padding: var(--ar-space-3) 34px var(--ar-space-3) 28px;
+  padding: var(--ar-space-3) 34px var(--ar-space-3) var(--ar-space-7);
   background: rgba(255, 255, 255, 0.96);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
@@ -203,7 +203,7 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px var(--ar-space-3);
+    gap: var(--ar-space-2h) var(--ar-space-3);
   }
 
   &__left {

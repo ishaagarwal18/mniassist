@@ -153,7 +153,7 @@ const STATUS_TONE: Record<TicketStatus, ChipTone> = {
     }
     .et__err {
       margin: 0 0 var(--ar-space-2);
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);

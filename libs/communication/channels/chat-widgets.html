@@ -24,9 +24,11 @@
   @if (loading()) {
     <ar-state [loading]="true" />
   } @else if (entryPoints().length === 0) {
-    <p class="cw__empty">
-      No chat links yet. Create one to get a wa.me link, a widget snippet and a QR code.
-    </p>
+    <ar-state
+      [empty]="true"
+      emptyTitle="No chat links yet."
+      emptyHint="Create one to get a wa.me link, a widget snippet and a QR code."
+    />
   }
 
   @for (e of entryPoints(); track e.id) {

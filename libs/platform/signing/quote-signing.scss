@@ -67,7 +67,7 @@
 }
 
 .sg__card {
-  padding: var(--ar-space-4) 18px;
+  padding: var(--ar-space-4) var(--ar-space-4h);
   border: 1px solid var(--sg-line);
   border-radius: var(--ar-radius-inset);
 }
@@ -105,7 +105,7 @@
   color: var(--sg-soft);
 }
 .sg__tbl td {
-  padding: 9px var(--ar-space-2);
+  padding: var(--ar-space-2) var(--ar-space-2);
   border-bottom: 1px solid var(--ar-line-200);
   vertical-align: top;
 }
@@ -175,7 +175,7 @@
   color: var(--sg-soft);
 }
 .sg__input {
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   font:
     400 var(--ar-fs-lg) system-ui,
     sans-serif;
@@ -202,7 +202,7 @@
   cursor: pointer;
 }
 .sg__consent input {
-  margin-top: 3px;
+  margin-top: var(--ar-space-1);
   width: 18px;
   height: 18px;
   flex: none;
@@ -211,7 +211,7 @@
 
 .sg__err {
   margin: 0;
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   border-radius: var(--ar-radius-chip);
   background: var(--ar-red-100);
   color: var(--ar-red-600);
@@ -226,7 +226,7 @@
 }
 .sg__btn {
   display: inline-block;
-  padding: 11px var(--ar-space-5);
+  padding: var(--ar-space-3) var(--ar-space-5);
   font:
     600 var(--ar-fs-lg) system-ui,
     sans-serif;
@@ -260,10 +260,10 @@
 
 @include bp.phone {
   .sg {
-    padding: var(--ar-space-3) var(--ar-space-2) 48px;
+    padding: var(--ar-space-3) var(--ar-space-2) var(--ar-space-12);
   }
   .sg__doc {
-    padding: var(--ar-space-4) 14px;
+    padding: var(--ar-space-4) var(--ar-space-3h);
   }
   .sg__head {
     flex-direction: column;

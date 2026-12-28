@@ -20,7 +20,7 @@ import {
   SmsTemplateStatus,
   SmsChannelService,
 } from '@autoreach/api/sms/sms-channel.service';
-import { ArButton, ArChip } from '@autoreach/ui';
+import { ArButton, ArChip, ArState } from '@autoreach/ui';
 import { ChipTone } from '@autoreach/ui/chip';
 import { countDltVariables } from './sms-templates.logic';
 
@@ -43,7 +43,7 @@ const STATUS: Record<SmsTemplateStatus, { tone: ChipTone; label: string }> = {
  */
 @Component({
   selector: 'ar-sms-templates',
-  imports: [ArTopbar, ArTemplateTabs, ArButton, ArChip],
+  imports: [ArState, ArTopbar, ArTemplateTabs, ArButton, ArChip],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   template: `
@@ -178,7 +178,13 @@ const STATUS: Record<SmsTemplateStatus, { tone: ChipTone; label: string }> = {
               }
             </li>
           } @empty {
-            <li class="wp__empty">No templates yet. SMS can only be sent with an approved one.</li>
+            <li class="wp__empty">
+              <ar-state
+                [empty]="true"
+                emptyTitle="No templates yet."
+                emptyHint="SMS can only be sent with an approved one."
+              />
+            </li>
           }
         </ul>
       </section>

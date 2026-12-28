@@ -528,7 +528,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
       flex-direction: column;
       gap: 1.5rem;
       padding: 1.5rem;
-      max-width: 960px;
+      max-width: var(--ar-page-form);
     }
     .gateways:has(.card--full) {
       max-width: 100%;
@@ -585,7 +585,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
     }
     .hook code {
       background: var(--ar-surface-100);
-      padding: 3px var(--ar-space-1h);
+      padding: var(--ar-space-1) var(--ar-space-1h);
       border-radius: var(--ar-radius-xs);
       font-size: var(--ar-fs-xs);
     }
@@ -648,7 +648,7 @@ const SECRET_LABEL: Record<SecretField, string> = {
     .test--ok {
       background: var(--ar-teal-50, #f0fdfa);
       color: var(--ar-teal-700, #0f766e);
-      border: 1px solid var(--ar-teal-200, #99f6e4);
+      border: 1px solid var(--ar-ai-200);
     }
     .test--bad {
       background: var(--ar-warn-50, #fef2f2);

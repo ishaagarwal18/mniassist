@@ -23,7 +23,7 @@ import { ContactService } from '@autoreach/api/contacts/contact.service';
 import { ContactTimelineKind } from '@autoreach/api/contacts/contact-timeline-kind.enum';
 import type { ContactTimelineEntryDto } from '@autoreach/api/contacts/models';
 import { PriceListDto, PriceListService } from '@autoreach/api/library/price-list.service';
-import { ArButton, ArChip, ArIcon } from '@autoreach/ui';
+import { ArButton, ArChip, ArIcon, ArState } from '@autoreach/ui';
 import { ChipTone } from '@autoreach/ui/chip';
 
 const BAND: Record<HealthBand, { tone: ChipTone; label: string }> = {
@@ -56,7 +56,7 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
  */
 @Component({
   selector: 'ar-customer-insights',
-  imports: [ArButton, ArChip, ArIcon, DatePipe, RouterLink],
+  imports: [ArState, ArButton, ArChip, ArIcon, DatePipe, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: '../../ui/work-page.scss',
   styles: `
@@ -421,7 +421,7 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
                   }
                 </div>
               } @else {
-                <p class="ah-factors__empty">No specific scoring factors recorded.</p>
+                <ar-state [empty]="true" emptyTitle="No specific scoring factors recorded." />
               }
             </div>
           </div>
@@ -492,7 +492,7 @@ export function timelineKindLabel(k: ContactTimelineKind | undefined): string {
     </div>
 
     @if (contactId()) {
-      <section class="fh-card" style="margin-top: 14px">
+      <section class="fh-card u-mt-3h">
         <div class="fh-card__header">
           <div>
             <h2 class="ah-card__title">Customer Activity History</h2>

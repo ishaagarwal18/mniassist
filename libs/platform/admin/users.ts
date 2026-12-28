@@ -387,14 +387,14 @@ interface Row extends IdentityUserDto {
     .chk {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: var(--ar-space-2);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
     .roles {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px var(--ar-space-4);
+      gap: var(--ar-space-1h) var(--ar-space-4);
       margin-top: var(--ar-space-1);
     }
   `,

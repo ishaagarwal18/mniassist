@@ -21,15 +21,7 @@
     }
   </ar-topbar>
 
-  <ar-tabs
-    [tabs]="tabs"
-    [(active)]="activeTab"
-    style="
-      padding: 0 20px;
-      border-bottom: 1px solid var(--ar-line-200);
-      background: var(--ar-card-bg);
-    "
-  />
+  <ar-tabs [tabs]="tabs" [(active)]="activeTab" class="u-tabs-strip" />
 
   @if (activeTab() === 'Webhooks') {
     <div class="intg">
@@ -240,7 +232,7 @@
             </ejs-grid>
           </section>
         } @else {
-          <p class="empty">No endpoints configured.</p>
+          <ar-state [empty]="true" emptyTitle="No endpoints configured." />
         }
       </section>
     </div>
@@ -361,10 +353,12 @@
           </div>
         </article>
       } @empty {
-        <p class="empty">
-          No CRM with two-way sync is connected. Use Connect above for Zoho CRM, HubSpot or
-          Salesforce.
-        </p>
+        <ar-state
+          [empty]="true"
+          emptyTitle="No CRM with two-way sync is connected."
+          emptyHint="Use Connect above for Zoho CRM, HubSpot or
+          Salesforce."
+        />
       }
     </section>
   } @else if (activeTab() === 'ERP (Tally / SAP)') {
@@ -448,7 +442,7 @@
   @if (mappingConnection(); as mc) {
     <ar-dialog title="{{ mc.name }} — field mapping" (dismiss)="close()">
       @if (mappingLoading()) {
-        <p class="empty">Loading current configuration…</p>
+        <ar-state [loading]="true" what="current configuration" />
       } @else {
         <p class="crm__mapping-lead">
           Leave a field blank to keep {{ crmKindLabel(mc.kind) }}'s own default (shown as the

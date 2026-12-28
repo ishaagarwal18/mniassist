@@ -109,7 +109,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-2);
-  padding: var(--ar-space-3) 14px;
+  padding: var(--ar-space-3) var(--ar-space-3h);
   background: var(--ar-amber-100);
   border: 1.5px solid var(--ar-amber-200);
   border-radius: var(--ar-radius-inset);
@@ -124,7 +124,7 @@
     display: inline-flex;
     align-items: center;
     gap: var(--ar-space-1);
-    padding: var(--ar-space-0h) 7px;
+    padding: var(--ar-space-0h) var(--ar-space-2);
     border-radius: var(--ar-radius-pill);
     background: var(--ar-amber-100);
     color: var(--ar-amber-600);
@@ -176,7 +176,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--ar-space-1h);
-  padding: 5px 9px;
+  padding: var(--ar-space-1h) var(--ar-space-2);
   background: var(--ar-blue-100);
   border: 1px solid var(--ar-blue-200);
   border-radius: var(--ar-radius-chip);
@@ -227,7 +227,7 @@
     display: flex;
     align-items: flex-start;
     gap: var(--ar-space-2h);
-    padding: 10px var(--ar-space-3);
+    padding: var(--ar-space-2h) var(--ar-space-3);
     background: var(--ar-white);
     border: 1px solid var(--ar-line-200);
     border-radius: var(--ar-radius-chip);
@@ -251,7 +251,7 @@
     .tradeoff-content {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: var(--ar-space-1);
       flex: 1;
       min-width: 0;
     }
@@ -298,7 +298,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-2);
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-chip);
@@ -335,7 +335,7 @@
   .saved-time {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: var(--ar-space-1h);
     font-size: var(--ar-fs-xs);
     color: var(--ar-green-600);
     font-weight: 500;
@@ -402,7 +402,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-1);
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
@@ -462,7 +462,7 @@
 .compliance-badge {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--ar-space-1h);
   padding: var(--ar-space-1) var(--ar-space-2);
   border-radius: var(--ar-radius-chip);
   font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
@@ -546,7 +546,7 @@
 .modal-textarea {
   width: 100%;
   box-sizing: border-box;
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   border: 1px solid var(--ar-line-300);
   border-radius: var(--ar-radius-chip);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
@@ -599,7 +599,7 @@
   display: flex;
   align-items: center;
   gap: var(--ar-space-2);
-  padding: 10px var(--ar-space-3);
+  padding: var(--ar-space-2h) var(--ar-space-3);
   background: var(--ar-amber-100);
   border: 1px solid var(--ar-amber-200);
   border-radius: var(--ar-radius-chip);

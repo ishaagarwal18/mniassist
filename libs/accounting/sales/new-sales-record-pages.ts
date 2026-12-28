@@ -67,7 +67,7 @@ export class ArNewSalesOrderPage extends NewSalesRecordPage {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (problem(); as p) {
-      <p role="alert" style="padding: 24px;">{{ p }}</p>
+      <p role="alert" class="u-pad-6">{{ p }}</p>
     } @else if (order(); as o) {
       <ar-new-sales-order [editing]="o" (closed)="done($event)" />
     } @else {

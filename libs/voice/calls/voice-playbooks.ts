@@ -147,7 +147,7 @@ const ACTIONS: [keyof VoiceAgentTools, string][] = [
       font-size: 0.9em;
     }
     .pb__missing {
-      color: var(--ar-attention-700, #b54708);
+      color: var(--ar-amber-600);
     }
     .pb__hint {
       color: var(--ar-ink-500);

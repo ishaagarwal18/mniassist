@@ -46,7 +46,7 @@ import { CHANNELS, hasChannel, toggleChannel } from './activity-links.logic';
     .rc__row {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px var(--ar-space-4);
+      gap: var(--ar-space-1h) var(--ar-space-4);
       align-items: center;
       font: 400 var(--ar-fs-sm) var(--ar-font-sans);
     }

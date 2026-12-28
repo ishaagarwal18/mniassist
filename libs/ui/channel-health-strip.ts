@@ -49,7 +49,7 @@ import { ArMeter } from './meter';
     .chs__group {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
+      gap: var(--ar-space-2);
     }
     .chs__rule {
       width: 1px;

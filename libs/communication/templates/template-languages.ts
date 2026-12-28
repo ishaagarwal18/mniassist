@@ -84,7 +84,7 @@ const STATUS: Partial<Record<TemplateStatus, ChipTone>> = {
             </select>
           </li>
           @if (resolved()?.name === g.name) {
-            <li class="wp__sub" role="status" style="padding-bottom: 8px">
+            <li class="wp__sub u-pb-2" role="status">
               {{ resolved()!.text }}
             </li>
           }

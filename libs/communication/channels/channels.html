@@ -126,7 +126,11 @@
       </article>
     }
     @if (channels().length === 0 && !loading()) {
-      <p class="ch__empty">No numbers connected. Run Embedded Signup to add one.</p>
+      <ar-state
+        [empty]="true"
+        emptyTitle="No numbers connected."
+        emptyHint="Run Embedded Signup to add one."
+      />
     }
 
     <ar-sms-inbound-card />

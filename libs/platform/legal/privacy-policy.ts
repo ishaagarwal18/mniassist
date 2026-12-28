@@ -296,7 +296,7 @@ import { ArBrand } from '@autoreach/layout/brand';
       background: var(--ar-white);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-card);
-      padding: var(--ar-space-8) 36px 40px;
+      padding: var(--ar-space-8) var(--ar-space-9) var(--ar-space-10);
       font: 400 var(--ar-fs-md)/1.65 var(--ar-font-sans);
       color: var(--ar-ink-700);
     }
@@ -383,7 +383,7 @@ import { ArBrand } from '@autoreach/layout/brand';
     .pp__table th,
     .pp__table td {
       text-align: left;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border: 1px solid var(--ar-line-200);
       vertical-align: top;
     }

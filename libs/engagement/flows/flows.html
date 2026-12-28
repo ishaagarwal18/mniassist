@@ -113,7 +113,7 @@
     </article>
   }
   @if (flows().length === 0 && !loading()) {
-    <p class="fl__empty">No flows yet.</p>
+    <ar-state [empty]="true" emptyTitle="No flows yet." />
   }
 </div>
 

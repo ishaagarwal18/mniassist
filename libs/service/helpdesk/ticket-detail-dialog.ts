@@ -302,7 +302,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       overflow-y: auto;
     }
     .td__c {
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-radius: var(--ar-radius-control);
       background: var(--ar-bg-100);
     }
@@ -342,7 +342,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
       overflow: hidden;
     }
     .td__seg button {
-      padding: 6px var(--ar-space-3);
+      padding: var(--ar-space-1h) var(--ar-space-3);
       background: var(--ar-white);
       border: 0;
       cursor: pointer;
@@ -363,7 +363,7 @@ const PRIORITY_TONE: Record<TicketPriority, ChipTone> = {
     }
     .td__err {
       margin: 0;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border-radius: var(--ar-radius-control);
       background: var(--ar-red-100);
       color: var(--ar-red-600);

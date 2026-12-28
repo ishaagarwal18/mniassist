@@ -507,7 +507,7 @@ const EMPTY_BALANCE_SHEET: BalanceSheetResultDto = {
         font-family: var(--ar-font-mono);
         font-weight: 600;
         background: var(--ar-bg-100);
-        padding: 1px 5px;
+        padding: 1px var(--ar-space-1h);
         border-radius: 3px;
       }
 
@@ -866,11 +866,11 @@ export class FinancialStatementsComponent {
           const isSubtotal = r.type === 'subtotal';
           const isHighlight = r.type === 'highlight' || r.type === 'net-profit';
           const bg = isHeader
-            ? 'background:var(--ar-line-200); font-weight:bold;'
+            ? 'background: var(--ar-line-200); font-weight: bold;'
             : isHighlight
-              ? 'background:#f0fdf4; font-weight:bold; color:#15803d;'
+              ? 'background: var(--ar-green-100); font-weight: bold; color: var(--ar-green-600);'
               : isSubtotal
-                ? 'background:var(--ar-bg-50); font-weight:bold;'
+                ? 'background: var(--ar-bg-50); font-weight: bold;'
                 : '';
           return `
           <tr style="${bg} border-bottom:1px solid var(--ar-line-200);">

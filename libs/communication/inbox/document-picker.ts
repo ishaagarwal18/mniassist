@@ -110,7 +110,7 @@ interface Row {
       display: flex;
       align-items: center;
       gap: var(--ar-space-2);
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       border-bottom: 1px solid var(--ar-line-200);
     }
     .dp__search {
@@ -145,7 +145,7 @@ interface Row {
       gap: var(--ar-space-2h);
       width: 100%;
       text-align: left;
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       border: 0;
       border-radius: var(--ar-radius-control);
       background: none;
@@ -171,7 +171,7 @@ interface Row {
       color: var(--ar-ink-400);
     }
     .dp__none {
-      padding: 18px var(--ar-space-3);
+      padding: var(--ar-space-4h) var(--ar-space-3);
       text-align: center;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-400);

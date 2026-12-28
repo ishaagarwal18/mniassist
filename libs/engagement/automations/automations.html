@@ -212,7 +212,7 @@
     </article>
   }
   @if (automations().length === 0 && !loading()) {
-    <p class="au__empty">No automations yet.</p>
+    <ar-state [empty]="true" emptyTitle="No automations yet." />
   }
 </div>
 

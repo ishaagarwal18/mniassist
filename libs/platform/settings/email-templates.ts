@@ -338,7 +338,7 @@ const PREVIEW_DELAY_MS = 600;
       flex-direction: column;
       align-items: flex-start;
       gap: var(--ar-space-1);
-      padding: 10px var(--ar-space-3);
+      padding: var(--ar-space-2h) var(--ar-space-3);
       text-align: left;
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-inset);
@@ -391,7 +391,7 @@ const PREVIEW_DELAY_MS = 600;
       gap: var(--ar-space-1h);
     }
     .et__var {
-      padding: 3px var(--ar-space-2);
+      padding: var(--ar-space-1) var(--ar-space-2);
       border: 1px solid var(--ar-line-200);
       border-radius: var(--ar-radius-pill);
       background: var(--ar-bg-100);

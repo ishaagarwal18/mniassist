@@ -37,10 +37,10 @@ const SF_TONE: Record<ChipTone, string> = {
     :host {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: var(--ar-space-1h);
       height: auto;
       margin: 0;
-      padding: 2px var(--ar-space-2);
+      padding: var(--ar-space-0h) var(--ar-space-2);
       border-radius: var(--ar-radius-pill);
       font: 500 var(--ar-fs-xs)/1.5 var(--ar-font-sans);
       letter-spacing: 0.02em;

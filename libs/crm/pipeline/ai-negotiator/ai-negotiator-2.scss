@@ -64,7 +64,7 @@
     color: var(--ar-green-600);
     border: 1px solid var(--ar-green-200);
     border-radius: 3px;
-    padding: 0 5px;
+    padding: 0 var(--ar-space-1h);
     font-size: var(--ar-fs-xs);
     font-weight: 600;
   }
@@ -119,7 +119,7 @@
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
 
   @include bp.small {
     grid-template-columns: repeat(2, 1fr);
@@ -129,7 +129,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--ar-space-0h);
-    padding: var(--ar-space-1) 6px;
+    padding: var(--ar-space-1) var(--ar-space-1h);
 
     &--highlight {
       background: var(--ar-blue-100);
@@ -257,7 +257,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-2h);
-  padding: var(--ar-space-3) 14px;
+  padding: var(--ar-space-3) var(--ar-space-3h);
   background: var(--ar-green-100);
   border: 1.5px solid var(--ar-green-200);
   border-radius: var(--ar-radius-inset);
@@ -276,7 +276,7 @@
   .outcome-title-wrap {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: var(--ar-space-2);
     font: 600 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
     color: var(--ar-ink-900);
   }
@@ -321,7 +321,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--ar-space-1h);
-    padding: 10px var(--ar-space-3);
+    padding: var(--ar-space-2h) var(--ar-space-3);
     background: var(--ar-white);
     border: 1px solid var(--ar-green-200);
     border-radius: var(--ar-radius-chip);
@@ -341,7 +341,7 @@
   .reply-label {
     display: inline-flex;
     align-items: center;
-    gap: 5px;
+    gap: var(--ar-space-1h);
     font: 600 var(--ar-fs-xs) var(--ar-font-sans, system-ui, sans-serif);
     text-transform: uppercase;
     letter-spacing: 0.04em;
@@ -360,7 +360,7 @@
     color: var(--ar-ink-900);
     white-space: pre-wrap;
     background: var(--ar-bg-50);
-    padding: var(--ar-space-2) 10px;
+    padding: var(--ar-space-2) var(--ar-space-2h);
     border-radius: 5px;
     border: 1px solid var(--ar-line-200);
   }
@@ -486,7 +486,7 @@
 
   .round-indicator {
     background: rgba(0, 0, 0, 0.06);
-    padding: 0 5px;
+    padding: 0 var(--ar-space-1h);
     border-radius: 3px;
     font-size: var(--ar-fs-xs);
     font-weight: 600;
@@ -517,7 +517,7 @@
     font-size: var(--ar-fs-xs);
     color: var(--ar-ink-500);
     background: rgba(255, 255, 255, 0.7);
-    padding: var(--ar-space-0h) 7px;
+    padding: var(--ar-space-0h) var(--ar-space-2);
     border-radius: var(--ar-radius-xs);
     border: 1px solid rgba(0, 0, 0, 0.06);
     align-self: flex-start;
@@ -546,7 +546,7 @@
   .ng__msg-reasoning {
     margin-top: var(--ar-space-1);
     border-top: 1px solid rgba(0, 0, 0, 0.06);
-    padding-top: 5px;
+    padding-top: var(--ar-space-1h);
 
     summary {
       display: inline-flex;
@@ -563,7 +563,7 @@
 
     .reasoning-body {
       margin-top: var(--ar-space-1);
-      padding: var(--ar-space-2) 10px;
+      padding: var(--ar-space-2) var(--ar-space-2h);
       background: rgba(255, 255, 255, 0.8);
       border-radius: var(--ar-radius-chip);
       border: 1px solid rgba(0, 0, 0, 0.06);
@@ -589,7 +589,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-2);
-  padding: var(--ar-space-3) 14px;
+  padding: var(--ar-space-3) var(--ar-space-3h);
   background: var(--ar-bg-50);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-inset);
@@ -612,7 +612,7 @@
   .next-textarea {
     width: 100%;
     box-sizing: border-box;
-    padding: var(--ar-space-2) 10px;
+    padding: var(--ar-space-2) var(--ar-space-2h);
     border: 1px solid var(--ar-line-300);
     border-radius: var(--ar-radius-chip);
     font: 400 var(--ar-fs-sm) var(--ar-font-sans, system-ui, sans-serif);
@@ -662,7 +662,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--ar-space-3h);
-  padding: 18px var(--ar-space-5);
+  padding: var(--ar-space-4h) var(--ar-space-5);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: 9px;

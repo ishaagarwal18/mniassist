@@ -54,7 +54,7 @@
   margin: 0;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: var(--ar-space-1h);
   font: 500 var(--ar-fs-sm) var(--ar-font-sans);
   color: var(--ar-ink-500, #64748b);
 }
@@ -96,7 +96,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--ar-space-3);
-  padding: var(--ar-space-3) 14px;
+  padding: var(--ar-space-3) var(--ar-space-3h);
   background: var(--ar-blue-50, #eff6ff);
   border: 1px solid var(--ar-blue-200, #bfdbfe);
   border-radius: var(--ar-radius-card);
@@ -135,7 +135,7 @@
   flex-direction: column;
   gap: var(--ar-space-2);
   background: var(--ar-bg-50, #f8fafc);
-  padding: var(--ar-space-3) 14px;
+  padding: var(--ar-space-3) var(--ar-space-3h);
   border-radius: var(--ar-radius-inset);
   border: 1px solid var(--ar-line-200, #e2e8f0);
 }
@@ -218,7 +218,7 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--ar-space-2h);
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   background: var(--ar-white, #ffffff);
   border: 1px solid var(--ar-line-200, #e2e8f0);
   border-radius: var(--ar-radius-inset);
@@ -275,7 +275,7 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: var(--ar-space-2h);
-  padding: var(--ar-space-3) 14px;
+  padding: var(--ar-space-3) var(--ar-space-3h);
   background: var(--ar-amber-50, #fffbeb);
   border: 1px solid var(--ar-amber-200, #fef3c7);
   border-radius: var(--ar-radius-inset);
@@ -334,7 +334,7 @@
 
 .dt__err {
   margin: 0;
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   border-radius: var(--ar-radius-chip);
   background: var(--ar-red-100, #fee2e2);
   color: var(--ar-red-600, #dc2626);
@@ -365,7 +365,7 @@
 
     code {
       background: var(--ar-bg-100, #f1f5f9);
-      padding: 1px 5px;
+      padding: 1px var(--ar-space-1h);
       border-radius: var(--ar-radius-xs);
       font-size: var(--ar-fs-xs);
       color: var(--ar-primary, #2563eb);
@@ -376,7 +376,7 @@
 .ical-dropzone {
   border: 2px dashed var(--ar-line-300, #cbd5e1);
   border-radius: var(--ar-radius-modal);
-  padding: 28px var(--ar-space-5);
+  padding: var(--ar-space-7) var(--ar-space-5);
   text-align: center;
   background: var(--ar-bg-50, #f8fafc);
   display: flex;
@@ -407,7 +407,7 @@
   &__body {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: var(--ar-space-1);
   }
 
   &__title {

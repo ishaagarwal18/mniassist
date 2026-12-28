@@ -42,7 +42,7 @@
 }
 
 .pl__area {
-  margin: 10px var(--ar-space-2) var(--ar-space-1);
+  margin: var(--ar-space-2h) var(--ar-space-2) var(--ar-space-1);
   font-size: var(--ar-fs-xs);
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -60,7 +60,7 @@
   justify-content: space-between;
   gap: var(--ar-space-2);
   width: 100%;
-  padding: var(--ar-space-2) 10px;
+  padding: var(--ar-space-2) var(--ar-space-2h);
   border: 0;
   border-radius: var(--ar-radius-control);
   background: transparent;
