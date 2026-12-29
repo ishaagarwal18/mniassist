@@ -16,7 +16,6 @@ import { ArIcon } from '@autoreach/ui/icon';
 import { ArBrand } from './brand';
 import { BrandingStore } from '@autoreach/core/services/branding.store';
 import { NavDrawer } from './nav-drawer';
-import { SubNavService } from './sub-nav.service';
 import { LanguageService } from '@autoreach/core/i18n/language.service';
 import { PageContextService } from './page-context.service';
 import { resolveNavTrail } from './nav-trail.logic';
@@ -41,7 +40,6 @@ import { pathOf } from './cockpit-origin.logic';
   selector: 'ar-topbar',
   imports: [ArIcon, RouterLink, ArBrand],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { '[class.tb--under-strip]': 'underStrip()' },
   template: `
     <button
       type="button"
@@ -90,7 +88,7 @@ import { pathOf } from './cockpit-origin.logic';
           } @else if (groupHeading(); as g) {
             @if (g.toLowerCase() !== title().toLowerCase()) {
               <div class="tb__crumb-group-wrap">
-                @if ((sidebarCollapsed() && !underStrip()) || groupLinkLeadsNowhere()) {
+                @if (sidebarCollapsed() || groupLinkLeadsNowhere()) {
                   <!-- COLLAPSED SIDEBAR, no tab strip, or a group link that would go nowhere new:
                        Interactive Dropdown Switcher -->
                   <button
@@ -316,18 +314,10 @@ import { pathOf } from './cockpit-origin.logic';
       .tb__menu {
         order: -4;
       }
-      :host(.tb--under-strip) .tb__brand {
-        display: none;
-      }
       .tb__util-btn {
         display: grid;
         /* On the title's line, right after it (the title's auto margin pushes it right). */
         order: -2;
-      }
-      /* The section's tab strip above carries these two buttons instead. */
-      :host(.tb--under-strip) .tb__menu,
-      :host(.tb--under-strip) .tb__util-btn {
-        display: none;
       }
       .tb__actions {
         order: 3;
@@ -657,8 +647,6 @@ import { pathOf } from './cockpit-origin.logic';
 })
 export class ArTopbar {
   protected readonly drawer = inject(NavDrawer);
-  private readonly subNav = inject(SubNavService);
-  protected readonly underStrip = computed(() => (this.subNav.group()?.items.length ?? 0) > 0);
   protected readonly pageContext = inject(PageContextService);
   protected readonly branding = inject(BrandingStore);
   protected readonly i18n = inject(LanguageService);

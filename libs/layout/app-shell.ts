@@ -29,7 +29,6 @@ import { ToastService } from '@autoreach/core/ui/toast.service';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { checkOnLeave } from '@autoreach/ui/form-validation';
 import { ArScreenTip } from './screen-tip';
-import { ArSubNav } from './sub-nav';
 
 @Component({
   selector: 'ar-app-shell',
@@ -38,7 +37,6 @@ import { ArSubNav } from './sub-nav';
     ArScreenTip,
     ArSidebar,
     ArCommandPalette,
-    ArSubNav,
     ArRightSidebar,
     ArSoftphoneBar,
     ArPhoneCallBar,
@@ -96,7 +94,6 @@ import { ArSubNav } from './sub-nav';
           <button type="button" (click)="exit()">Exit client view</button>
         </div>
       }
-      <ar-sub-nav />
       @defer (on idle) {
         <ar-screen-tip />
       }
