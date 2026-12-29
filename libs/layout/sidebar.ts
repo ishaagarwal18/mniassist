@@ -251,7 +251,8 @@ function readCollapsed(): boolean {
           [routerLink]="item.route"
           (click)="clearSearch(); drawer.close()"
         >
-          {{ i18n.t(item.label) }}
+          <ar-icon [name]="item.icon" [size]="14" />
+          <span class="sb__sublabel">{{ i18n.t(item.label) }}</span>
         </a>
         @if (item.route !== '/getting-started') {
           <button

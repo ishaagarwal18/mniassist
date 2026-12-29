@@ -42,7 +42,9 @@
   border-left: 1px solid var(--ar-nav-line);
 }
 .sb__sublink {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--ar-space-2);
   padding: var(--ar-space-1) var(--ar-space-2h);
   border-radius: var(--ar-radius-control);
   color: var(--ar-nav-dim);
@@ -70,6 +72,15 @@
 }
 .sb__row:has(.sb__star--on) .sb__sublink {
   padding-right: var(--ar-space-8);
+}
+.sb__sublink ar-icon {
+  flex: none;
+  opacity: 0.85;
+}
+.sb__sublabel {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 /* Settings and Platform sit at the bottom of the list, set apart. */
 .sb__group--bottom {
