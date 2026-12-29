@@ -12,7 +12,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
-import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { filter, map } from 'rxjs';
 import { PermissionService } from '@abp/ng.core';
@@ -20,7 +20,6 @@ import { HUB_ROUTE, NAV, NavGroup, NavItem, visibleForSetup } from './nav.model'
 import { OnboardingStore } from '@autoreach/core/services/onboarding.store';
 import { ArAvatar } from '@autoreach/ui/avatar';
 import { ArIcon } from '@autoreach/ui/icon';
-import { SubNavService } from './sub-nav.service';
 import { NAV_SECTIONS, NavSection } from './nav-sections';
 import { RecentsStore } from './recents.store';
 import { ArBrand } from './brand';
@@ -456,12 +455,6 @@ export class ArSidebar {
 
   protected readonly menuOpen = signal(false);
 
-  /** Whether this group contains the currently active route item. */
-  protected hasActiveItem(group: NavGroup): boolean {
-    const current = this.active();
-    return Boolean(current && group.items.some((i) => i.route === current));
-  }
-
   constructor() {
     // The user id arrives after sign-in config loads; read that person's stars when it does.
     effect(() => {
@@ -474,19 +467,6 @@ export class ArSidebar {
       if (id) untracked(() => this.picture.ensureLoaded());
     });
 
-    // A group picked by hand stays picked only while the page is one of its pages.
-    this.router.events
-      .pipe(
-        filter((e): e is NavigationEnd => e instanceof NavigationEnd),
-        takeUntilDestroyed(),
-      )
-      .subscribe(() => {
-        const picked = this.pickedHeading();
-        if (!picked) return;
-        const group = this.nav().find((g) => g.heading === picked);
-        if (!group || !this.hasActiveItem(group)) this.pickedHeading.set(null);
-      });
-
     // Moving into another section opens it and folds the rest, so the current page is always in view.
     effect(() => {
       const open = this.sections().find((sec) => this.sectionHasActive(sec));
@@ -494,45 +474,7 @@ export class ArSidebar {
         untracked(() => this.setOpen(new Set([open.title])));
       }
     });
-
-    // The horizontal menu above the screen shows the pages of the current group.
-    this.subNav.toggleFavourite = (route) => {
-      const item = this.allowed()
-        .flatMap((g) => g.items)
-        .find((i) => i.route === route);
-      if (item) this.toggleFavourite(item);
-    };
-    effect(() => {
-      const group = this.currentGroup();
-      const active = this.active();
-      const favourites = this.favouriteRoutes();
-      untracked(() => {
-        this.subNav.group.set(group);
-        this.subNav.active.set(active);
-        this.subNav.favourites.set(favourites);
-      });
-    });
   }
-
-  private readonly subNav = inject(SubNavService);
-
-  /** The group last clicked in the sidebar, while its page is open. */
-  private readonly pickedHeading = signal<string | null>(null);
-
-  /**
-   * The group whose pages the horizontal menu shows: the one picked, else the department holding
-   * this page (a starred page still shows its own department, not Favourites).
-   */
-  protected readonly currentGroup = computed<NavGroup | null>(() => {
-    const groups = this.nav().filter((g) => g.heading);
-    const picked = this.pickedHeading();
-    if (picked) {
-      const g = groups.find((x) => x.heading === picked);
-      if (g) return g;
-    }
-    const holding = groups.filter((g) => this.hasActiveItem(g));
-    return holding.find((g) => g.heading !== FAVOURITES) ?? holding[0] ?? null;
-  });
 
   /** A section as the sidebar draws it: the pages of the groups it gathers that this person may open. */
   protected readonly sections = computed<readonly SidebarSection[]>(() => {
