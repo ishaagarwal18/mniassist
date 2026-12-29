@@ -5,6 +5,7 @@ import { of } from 'rxjs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CurrentUserService } from '@autoreach/core/services/current-user.service';
 import { ArWhatsNew, RELEASES } from '@autoreach/platform';
+import { editionContact } from './edition-page';
 import { ArIndustryPage, INDUSTRY_PAGES } from './industry-page';
 import { ArRoiCalculator } from './roi-calculator';
 
@@ -23,6 +24,11 @@ function setUp(segment: string | null = null) {
 
 describe('Public pages', () => {
   afterEach(() => TestBed.resetTestingModule());
+
+  it('an edition with no plans offers WhatsApp, or email where no number is set', () => {
+    expect(editionContact('https://wa.me/910000000000').label).toBe('Talk to us on WhatsApp');
+    expect(editionContact(null).url).toBe('mailto:admin@mniassist.com');
+  });
 
   it('the ROI calculator waits for the AI rate, then estimates with the Pro plan', async () => {
     setUp();
