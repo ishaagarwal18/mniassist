@@ -1,22 +1,77 @@
+@use 'breakpoints' as bp;
+/* A status card: the state sets the colour of its left edge; the name and chip lead, the explanation sits under. */
 .ats {
+  --ats-tone: var(--ar-ink-400);
+  display: flex;
+  align-items: center;
+  gap: var(--ar-space-3);
+  padding: var(--ar-space-3h) var(--ar-space-4);
+  border: 1px solid var(--ar-line-200);
+  border-left: 3px solid var(--ats-tone);
+  border-radius: var(--ar-radius-card);
+  background: var(--ar-white);
+  font-size: var(--ar-fs-sm);
+}
+.ats__icon {
+  width: 28px;
+  height: 28px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--ar-radius-control);
+  background: var(--ar-bg-100);
+  color: var(--ar-ink-500);
+}
+.ats__body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ar-space-1);
+}
+.ats--approved {
+  --ats-tone: var(--ar-green-500);
+}
+.ats--pending {
+  --ats-tone: var(--ar-amber-500);
+}
+.ats--blocked {
+  --ats-tone: var(--ar-red-500);
+}
+.ats__head {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--ar-space-2) var(--ar-space-2h);
-  padding: var(--ar-space-2h) var(--ar-space-3);
-  border: 1px solid var(--ar-line-200);
-  border-radius: var(--ar-radius-inset);
-  font-size: var(--ar-fs-sm);
 }
 .ats__label {
+  color: var(--ar-ink-900);
   font-weight: 600;
 }
 .ats__text {
-  color: var(--ar-ink-400);
-  flex: 1 1 260px;
+  color: var(--ar-ink-500);
 }
-
 .ats__link {
-  display: inline-block;
-  padding-block: var(--ar-space-1);
+  flex: none;
+  padding: var(--ar-space-1h) var(--ar-space-3);
+  border: 1px solid var(--ar-line-300);
+  border-radius: var(--ar-radius-control);
+  color: var(--ar-primary);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.ats__link:hover {
+  background: var(--ar-bg-100);
+}
+@include bp.small {
+  .ats {
+    flex-wrap: wrap;
+  }
+  .ats__body {
+    flex-basis: calc(100% - 44px);
+  }
+  .ats__link {
+    margin-left: 40px;
+  }
 }

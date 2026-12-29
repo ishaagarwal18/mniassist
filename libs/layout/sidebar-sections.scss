@@ -20,6 +20,7 @@
   font: 600 var(--ar-fs-xs) var(--ar-font-sans);
 }
 .sb__chev {
+  display: flex;
   flex: none;
   color: var(--ar-nav-dim);
   transition: transform var(--ar-ease);

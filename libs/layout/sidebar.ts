@@ -22,9 +22,9 @@ import { ArAvatar } from '@autoreach/ui/avatar';
 import { ArIcon } from '@autoreach/ui/icon';
 import { NAV_SECTIONS, NavSection } from './nav-sections';
 import { RecentsStore } from './recents.store';
+import { FavouritesStore } from './favourites.store';
 import { ArBrand } from './brand';
 import { NavDrawer, readSidebarCollapsed } from './nav-drawer';
-import { CommandPalette, shortcutLabel } from './command-palette.service';
 import { ArAppearanceSettings } from './appearance-settings';
 import { LanguageService } from '@autoreach/core/i18n/language.service';
 import { OpsService } from '@autoreach/core/services/ops.service';
@@ -34,7 +34,6 @@ import { BrandingStore } from '@autoreach/core/services/branding.store';
 import { PwaService } from '@autoreach/core/services/pwa.service';
 import { PlanService } from '@autoreach/core/services/plan.service';
 import { canAccessNavItem } from '@autoreach/core/auth/permission';
-import { OPTIONAL_AREAS, filterByWorkAreas, readWorkAreas, writeWorkAreas } from './work-areas';
 
 const COLLAPSED_KEY = 'ar.sidebar.collapsed';
 /** The group of starred pages; not in NAV. */
@@ -60,21 +59,6 @@ function readOpenSections(): ReadonlySet<string> {
     );
   } catch {
     return new Set();
-  }
-}
-
-/** Favourites are per person: two people sharing a browser keep their own. */
-function favouritesKey(userId: string | null): string {
-  return `ar.sidebar.favourites.${userId ?? 'me'}`;
-}
-
-function readFavourites(userId: string | null): readonly string[] {
-  try {
-    const raw = localStorage.getItem(favouritesKey(userId));
-    const list: unknown = raw ? JSON.parse(raw) : [];
-    return Array.isArray(list) ? list.filter((r): r is string => typeof r === 'string') : [];
-  } catch {
-    return [];
   }
 }
 
@@ -111,49 +95,6 @@ function readCollapsed(): boolean {
           <ar-icon name="chevron" [size]="14" />
         </button>
       </div>
-      <!-- The workspace a tenant user works in. A host (platform) user is in no
-           workspace, so there is nothing to name. -->
-      @if (account.tenantName(); as name) {
-        <div class="sb__tenant" [title]="name">
-          <span class="sb__tenant-name">{{ name }}</span>
-        </div>
-      }
-      <div class="sb__search" role="search">
-        @if (collapsed()) {
-          <button
-            class="sb__search-btn"
-            type="button"
-            [attr.aria-label]="i18n.t('Search menu')"
-            [title]="i18n.t('Search menu')"
-            (click)="openSearch()"
-          >
-            <ar-icon name="search" [size]="15" />
-          </button>
-        } @else {
-          <ar-icon class="sb__search-icon" name="search" [size]="14" />
-          <input
-            #menuSearch
-            class="sb__search-input"
-            type="search"
-            [placeholder]="i18n.t('Search menu')"
-            [attr.aria-label]="i18n.t('Search menu')"
-            autocomplete="off"
-            [value]="menuQuery()"
-            (input)="menuQuery.set($any($event.target).value)"
-            (keydown.enter)="openFirstMatch()"
-            (keydown.escape)="clearSearch()"
-          />
-          <button
-            class="sb__kbd"
-            type="button"
-            [attr.aria-label]="i18n.t('Open the command palette')"
-            [title]="i18n.t('Open the command palette')"
-            (click)="palette.toggle()"
-          >
-            {{ shortcut }}
-          </button>
-        }
-      </div>
     </div>
 
     <ng-template #itemRow let-item let-tag="tag">
@@ -173,7 +114,7 @@ function readCollapsed(): boolean {
           (focus)="showMenuTooltip($event, item.label)"
           (blur)="hideMenuTooltip()"
           (keydown.escape)="hideMenuTooltip()"
-          (click)="hideMenuTooltip(); clearSearch(); drawer.close()"
+          (click)="hideMenuTooltip(); drawer.close()"
         >
           <span class="sb__bar" aria-hidden="true"></span>
           <ar-icon [name]="item.icon" [size]="16" />
@@ -225,12 +166,10 @@ function readCollapsed(): boolean {
           <ar-icon [name]="section.icon" [size]="16" />
           <span class="sb__label">{{ i18n.t(section.title) }}</span>
           <span class="sb__count">{{ section.items.length }}</span>
-          <ar-icon
-            class="sb__chev"
-            [class.sb__chev--open]="isOpen(section)"
-            name="chevdown"
-            [size]="13"
-          />
+          <!-- A wrapper: the icon sets its own display, so only a wrapper can be hidden in the icons-only sidebar. -->
+          <span class="sb__chev" [class.sb__chev--open]="isOpen(section)" aria-hidden="true">
+            <ar-icon name="chevdown" [size]="13" />
+          </span>
         </button>
         @if (!collapsed() && isOpen(section)) {
           <div class="sb__sub" [id]="'sb-sec-' + section.title">
@@ -249,7 +188,7 @@ function readCollapsed(): boolean {
           [class.sb__sublink--on]="item.route === active()"
           [attr.aria-current]="item.route === active() ? 'page' : null"
           [routerLink]="item.route"
-          (click)="clearSearch(); drawer.close()"
+          (click)="drawer.close()"
         >
           <ar-icon [name]="item.icon" [size]="14" />
           <span class="sb__sublabel">{{ i18n.t(item.label) }}</span>
@@ -276,124 +215,63 @@ function readCollapsed(): boolean {
     </ng-template>
 
     <nav class="sb__nav" aria-label="Main" (scroll)="hideMenuTooltip()">
-      @if (searching()) {
-        @for (group of shown(); track group.heading) {
-          <div class="sb__group">
-            @if (group.heading) {
-              <p class="sb__heading sb__heading--static">
-                <span class="sb__heading-text">{{ i18n.t(group.heading) }}</span>
-              </p>
-            }
-            <div class="sb__group-items">
-              @for (item of group.items; track item.route) {
-                <ng-container *ngTemplateOutlet="itemRow; context: { $implicit: item }" />
-              }
-            </div>
-          </div>
-        } @empty {
-          <p class="sb__none">{{ i18n.t('No menu items match “{0}”.', menuQuery().trim()) }}</p>
-        }
-      } @else {
-        @if (workItems().length > 0) {
-          <div class="sb__group">
-            @if (!collapsed()) {
-              <p class="sb__heading sb__heading--static">
-                <span class="sb__heading-text">{{ i18n.t('Work') }}</span>
-              </p>
-            }
-            <div class="sb__group-items">
-              @for (item of workItems(); track item.route) {
-                <ng-container *ngTemplateOutlet="itemRow; context: { $implicit: item }" />
-              }
-            </div>
-          </div>
-        }
-        @if (!collapsed() && pinned().length > 0) {
-          <div class="sb__group">
+      @if (workItems().length > 0) {
+        <div class="sb__group">
+          @if (!collapsed()) {
             <p class="sb__heading sb__heading--static">
-              <span class="sb__heading-text">{{ i18n.t('Pinned & recent') }}</span>
+              <span class="sb__heading-text">{{ i18n.t('Work') }}</span>
             </p>
-            <div class="sb__group-items">
-              @for (p of pinned(); track p.item.route) {
-                <ng-container
-                  *ngTemplateOutlet="itemRow; context: { $implicit: p.item, tag: p.kind }"
-                />
-              }
-            </div>
-          </div>
-        }
-        @if (workflowSections().length > 0) {
-          <div class="sb__group">
-            @if (!collapsed()) {
-              <p class="sb__heading sb__heading--static">
-                <span class="sb__heading-text">{{ i18n.t('Workflows') }}</span>
-              </p>
-            }
-            @for (section of workflowSections(); track section.title) {
-              @if (section.items.length === 1) {
-                <ng-container
-                  *ngTemplateOutlet="itemRow; context: { $implicit: section.items[0] }"
-                />
-              } @else {
-                <ng-container *ngTemplateOutlet="sectionRow; context: { $implicit: section }" />
-              }
+          }
+          <div class="sb__group-items">
+            @for (item of workItems(); track item.route) {
+              <ng-container *ngTemplateOutlet="itemRow; context: { $implicit: item }" />
             }
           </div>
-        }
-        @if (bottomSections().length > 0) {
-          <div class="sb__group sb__group--bottom">
-            @for (section of bottomSections(); track section.title) {
-              @if (section.items.length === 1) {
-                <ng-container
-                  *ngTemplateOutlet="itemRow; context: { $implicit: section.items[0] }"
-                />
-              } @else {
-                <ng-container *ngTemplateOutlet="sectionRow; context: { $implicit: section }" />
-              }
+        </div>
+      }
+      @if (!collapsed() && pinned().length > 0) {
+        <div class="sb__group">
+          <p class="sb__heading sb__heading--static">
+            <span class="sb__heading-text">{{ i18n.t('Pinned & recent') }}</span>
+          </p>
+          <div class="sb__group-items">
+            @for (p of pinned(); track p.item.route) {
+              <ng-container
+                *ngTemplateOutlet="itemRow; context: { $implicit: p.item, tag: p.kind }"
+              />
             }
           </div>
-        }
+        </div>
+      }
+      @if (workflowSections().length > 0) {
+        <div class="sb__group">
+          @if (!collapsed()) {
+            <p class="sb__heading sb__heading--static">
+              <span class="sb__heading-text">{{ i18n.t('Workflows') }}</span>
+            </p>
+          }
+          @for (section of workflowSections(); track section.title) {
+            @if (section.items.length === 1) {
+              <ng-container *ngTemplateOutlet="itemRow; context: { $implicit: section.items[0] }" />
+            } @else {
+              <ng-container *ngTemplateOutlet="sectionRow; context: { $implicit: section }" />
+            }
+          }
+        </div>
+      }
+      @if (bottomSections().length > 0) {
+        <div class="sb__group sb__group--bottom">
+          @for (section of bottomSections(); track section.title) {
+            @if (section.items.length === 1) {
+              <ng-container *ngTemplateOutlet="itemRow; context: { $implicit: section.items[0] }" />
+            } @else {
+              <ng-container *ngTemplateOutlet="sectionRow; context: { $implicit: section }" />
+            }
+          }
+        </div>
       }
     </nav>
 
-    <!-- Work areas: a person hides the departments they never use, so the menu shows their day. -->
-    @if (!collapsed() && !searching() && areaChoices().length > 1) {
-      <div class="sb__areas">
-        @if (areasOpen()) {
-          <fieldset class="sb__areas-panel">
-            <legend class="sb__areas-title">{{ i18n.t('Show these areas in the menu') }}</legend>
-            @for (area of areaChoices(); track area) {
-              <label class="sb__areas-option">
-                <input
-                  type="checkbox"
-                  [id]="'sb-area-' + $index"
-                  [checked]="isAreaOn(area)"
-                  (change)="toggleArea(area)"
-                />
-                {{ i18n.t(area) }}
-              </label>
-            }
-            <div class="sb__areas-actions">
-              <button type="button" class="sb__areas-link" (click)="showAllAreas()">
-                {{ i18n.t('Show everything') }}
-              </button>
-              <button type="button" class="sb__areas-done" (click)="areasOpen.set(false)">
-                {{ i18n.t('Done') }}
-              </button>
-            </div>
-          </fieldset>
-        } @else {
-          <button type="button" class="sb__areas-open" (click)="areasOpen.set(true)">
-            <ar-icon name="settings-menu" [size]="13" />
-            @if (hiddenAreaCount() > 0) {
-              {{ i18n.t('{0} areas hidden · Change', hiddenAreaCount()) }}
-            } @else {
-              {{ i18n.t('Too much here? Choose your work areas') }}
-            }
-          </button>
-        }
-      </div>
-    }
     <div #menuTooltip class="sb__tooltip" popover="manual" aria-hidden="true"></div>
 
     <div class="sb__foot">
@@ -440,8 +318,6 @@ function readCollapsed(): boolean {
 })
 export class ArSidebar {
   protected readonly drawer = inject(NavDrawer);
-  protected readonly palette = inject(CommandPalette);
-  protected readonly shortcut = shortcutLabel();
   protected readonly i18n = inject(LanguageService);
   private readonly inbox = inject(InboxService);
   private readonly ops = inject(OpsService);
@@ -461,8 +337,7 @@ export class ArSidebar {
     effect(() => {
       const id = this.account.id();
       untracked(() => {
-        this.favouriteRoutes.set(readFavourites(id));
-        this.workAreas.set(readWorkAreas(id));
+        this.favs.load(id);
       });
       // The picture is per person too: load it once someone is signed in.
       if (id) untracked(() => this.picture.ensureLoaded());
@@ -604,7 +479,6 @@ export class ArSidebar {
   @HostListener('document:keydown.escape')
   protected onEscape(): void {
     if (this.menuOpen()) this.menuOpen.set(false);
-    if (this.areasOpen()) this.areasOpen.set(false);
   }
 
   /**
@@ -631,54 +505,14 @@ export class ArSidebar {
   });
 
   /** Starred pages, in the order they were starred; per user and per browser. */
-  private readonly favouriteRoutes = signal<readonly string[]>([]);
-
-  /** The work areas this person chose to see; null until they choose (everything shows). */
-  private readonly workAreas = signal<ReadonlySet<string> | null>(null);
-  protected readonly areasOpen = signal(false);
-
-  /** The optional areas this person may open at all, in menu order. */
-  protected readonly areaChoices = computed(() =>
-    this.allowed()
-      .map((g) => g.heading)
-      .filter((h): h is string => !!h && OPTIONAL_AREAS.includes(h)),
-  );
-
-  protected readonly hiddenAreaCount = computed(() => {
-    const chosen = this.workAreas();
-    return chosen === null ? 0 : this.areaChoices().filter((a) => !chosen.has(a)).length;
-  });
-
-  protected isAreaOn(area: string): boolean {
-    const chosen = this.workAreas();
-    return chosen === null || chosen.has(area);
-  }
-
-  protected toggleArea(area: string): void {
-    const next = new Set(this.workAreas() ?? this.areaChoices());
-    if (next.has(area)) next.delete(area);
-    else next.add(area);
-    this.saveAreas(next);
-  }
-
-  protected showAllAreas(): void {
-    this.saveAreas(null);
-    this.areasOpen.set(false);
-  }
-
-  private saveAreas(areas: ReadonlySet<string> | null): void {
-    this.workAreas.set(areas);
-    writeWorkAreas(this.account.id(), areas);
-  }
+  private readonly favs = inject(FavouritesStore);
+  private readonly favouriteRoutes = this.favs.routes;
 
   /** The sidebar: favourites first, then day-to-day work in the chosen areas. */
-  protected readonly nav = computed(() => this.buildNav(true));
-
-  /** Search looks through every area, including hidden ones, so nothing is lost by hiding it. */
-  private readonly navForSearch = computed(() => this.buildNav(false));
+  protected readonly nav = computed(() => this.buildNav());
 
   /** Set-up and report pages live on their hubs, not here. */
-  private buildNav(byArea: boolean): readonly NavGroup[] {
+  private buildNav(): readonly NavGroup[] {
     const allowed = this.allowed();
     const byRoute = new Map(allowed.flatMap((g) => g.items).map((i) => [i.route, i] as const));
     const favourites = this.favouriteRoutes()
@@ -687,7 +521,7 @@ export class ArSidebar {
     const all = allowed
       .map((group) => ({ ...group, items: group.items.filter((i) => !this.offSidebar(i)) }))
       .filter((group) => group.items.length > 0);
-    const daily = byArea ? filterByWorkAreas(all, this.workAreas()) : all;
+    const daily = all;
     if (favourites.length === 0) return daily;
     const fav: NavGroup = { heading: FAVOURITES, items: favourites };
     // After the heading-less top (Home, Tasks…), before the departments.
@@ -704,61 +538,7 @@ export class ArSidebar {
   }
 
   protected toggleFavourite(item: NavItem): void {
-    const now = this.favouriteRoutes();
-    const next = now.includes(item.route)
-      ? now.filter((r) => r !== item.route)
-      : [...now, item.route];
-    this.favouriteRoutes.set(next);
-    try {
-      localStorage.setItem(favouritesKey(this.account.id()), JSON.stringify(next));
-    } catch {
-      /* storage blocked: the star just won't be remembered */
-    }
-  }
-
-  /** Filters the menu by item label, or by group heading to show a whole group. */
-  protected readonly menuQuery = signal('');
-  protected readonly searching = computed(() => this.menuQuery().trim().length > 0);
-  private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('menuSearch');
-
-  protected readonly shown = computed<readonly NavGroup[]>(() => {
-    const terms = this.menuQuery().trim().toLowerCase().split(/\s+/).filter(Boolean);
-    if (terms.length === 0) return this.nav();
-    const groups = this.navForSearch();
-    const hits = (text: string) => terms.every((t) => text.includes(t));
-    return groups
-      .map((group) => {
-        // The English and the shown language both match, so either can be typed.
-        const heading = `${group.heading ?? ''} ${group.heading ? this.i18n.t(group.heading) : ''}`
-          .trim()
-          .toLowerCase();
-        if (heading && hits(heading)) return group;
-        return {
-          ...group,
-          items: group.items.filter((i) =>
-            hits(`${i.label} ${this.i18n.t(i.label)} ${heading}`.toLowerCase()),
-          ),
-        };
-      })
-      .filter((group) => group.items.length > 0);
-  });
-
-  /** From icons-only mode: open the bar and put the cursor in the search. */
-  protected openSearch(): void {
-    if (this.collapsed()) this.toggleCollapsed();
-    setTimeout(() => this.searchInput()?.nativeElement.focus());
-  }
-
-  protected openFirstMatch(): void {
-    if (!this.searching()) return;
-    const first = this.shown()[0]?.items[0];
-    if (!first) return;
-    this.clearSearch();
-    void this.router.navigateByUrl(first.route);
-  }
-
-  protected clearSearch(): void {
-    this.menuQuery.set('');
+    this.favs.toggle(item.route);
   }
 
   private readonly url = toSignal(

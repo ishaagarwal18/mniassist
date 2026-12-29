@@ -1,16 +1,15 @@
 @use 'breakpoints' as bp;
 :host {
-  width: 60px;
+  width: var(--ar-rail-width, 48px);
   flex: none;
   height: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   padding: var(--ar-space-3h) 0;
-  /* Same language as the section tab strip: a light surface, items grouped in soft tracks. */
-  background: linear-gradient(90deg, var(--ar-bg-50, var(--ar-white)), var(--ar-white));
-  backdrop-filter: blur(10px);
+  /* The same surface as the header, so the two read as one frame around the page. */
+  background: var(--ar-header-bg);
   border-left: 1px solid var(--ar-line-200);
   z-index: 920;
   box-sizing: border-box;
@@ -18,33 +17,28 @@
   user-select: none;
 }
 
-.rsb__section {
+/* Plain stack of icons, no track; the items start at the top. */
+.rsb__stack {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--ar-space-1);
-  padding: var(--ar-space-1);
-  border-radius: 14px;
-  background: var(--ar-bg-100);
-  box-shadow: inset 0 0 0 1px var(--ar-line-200);
+  gap: var(--ar-space-1h);
 }
-
-/* The two tracks already separate the groups. */
-.rsb__divider {
-  display: none;
+.rsb__anchor {
+  position: relative;
 }
 
 .rsb__item {
   position: relative;
-  width: 38px;
-  height: 38px;
+  width: 34px;
+  height: 34px;
   display: grid;
   place-items: center;
   padding: 0;
   border: 0;
   border-radius: var(--ar-radius-card);
   background: transparent;
-  color: var(--ar-ink-500);
+  color: var(--ar-ink-700);
   cursor: pointer;
   text-decoration: none;
   transition:
@@ -127,12 +121,9 @@
   gap: var(--ar-space-2);
 }
 
-.rsb__pop--theme {
-  bottom: 110px;
-}
-
+.rsb__pop--theme,
 .rsb__pop--lang {
-  bottom: 60px;
+  top: 0;
 }
 
 .rsb__pop-title {
@@ -182,7 +173,7 @@
 
 /* Help Guide Flyout */
 .rsb__pop--help {
-  top: 14px;
+  top: 50px;
   width: min(380px, calc(100vw - 80px));
   max-height: calc(100vh - 40px);
   overflow-y: auto;
@@ -274,7 +265,7 @@
     position: fixed;
     inset: 0 0 0 auto;
     z-index: var(--ar-z-toast);
-    width: 68px;
+    width: 56px;
     padding: var(--ar-space-4) 0;
     transform: translateX(100%);
     transition: transform var(--ar-ease);

@@ -9,8 +9,6 @@
 </ar-topbar>
 
 <div class="notif">
-  <ar-alert-template-status />
-
   <div class="notif__bar" role="tablist" aria-label="Filter notifications">
     <button
       class="tab"
@@ -51,6 +49,9 @@
   </div>
 
   <div class="notif__list ar-scroll">
+    <!-- One of the messages: the first, so it is read with the alerts it affects. -->
+    <ar-alert-template-status class="notif__status" />
+
     @for (n of visible(); track n.id) {
       <article
         class="row"

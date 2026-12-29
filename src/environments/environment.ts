@@ -13,13 +13,13 @@ export const environment = {
   /** Full profile URLs for the public footer's social icons; a blank one is not shown. */
   social: {
     linkedin: 'https://www.linkedin.com/company/mni-assist',
-    youtube: 'https://www.youtube.com/channel/UCPc8Xm5J1v5v5v5v5v5v5v5',
-    x: 'https://twitter.com/mni_assist',
-    instagram: 'https://www.instagram.com/mni_assist/',
-    facebook: 'https://www.facebook.com/mniassists',
+    youtube: '',
+    x: '',
+    instagram: '',
+    facebook: '',
   },
   /** The registered office and Corporate Identity Number shown in the public footer; blank hides each. */
-  company: { address: 'H-123, Sector-4, Noida', cin: 'U72900DL1985FTC062345' },
+  company: { address: '922/923 Shilp Epitome,B/H Rajpath Club,Off S.G. Highway,Ahmedabad - 380054,Gujarat, India', cin: 'U62099GJ2024PTC151251' },
 
   /** Set false once the API is running to bind the UI to live data. */
   /** Syncfusion licence key (paste yours here). Empty shows Syncfusion's licence notice. */

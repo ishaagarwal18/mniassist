@@ -11,6 +11,11 @@
   flex-direction: column;
 }
 
+.notif__status {
+  display: block;
+  margin-bottom: var(--ar-space-2);
+}
+
 .notif__bar {
   display: flex;
   align-items: center;
@@ -152,9 +157,4 @@
   color: var(--ar-ink-400);
   padding: 42px var(--ar-space-3);
   font: 400 var(--ar-fs-sm) var(--ar-font-sans);
-}
-
-ar-alert-template-status {
-  display: block;
-  margin: var(--ar-space-3) var(--ar-space-4) 0;
 }
