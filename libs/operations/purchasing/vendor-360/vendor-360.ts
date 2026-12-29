@@ -1,4 +1,5 @@
 import { PermissionService } from '@abp/ng.core';
+import { initials } from '@autoreach/core/util/format';
 import { CommonModule } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -1344,8 +1345,7 @@ export class Vendor360Component {
   }
 
   protected initials(name: string): string {
-    const words = name.split(/\s+/).filter((w) => /^[A-Za-z0-9]/.test(w));
-    return ((words[0]?.[0] ?? '') + (words[1]?.[0] ?? '')).toUpperCase() || '?';
+    return initials(name) || '?';
   }
 
   /** The last four digits only: the full number is on the supplier record. */

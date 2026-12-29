@@ -1,4 +1,5 @@
 import { readError } from '@autoreach/core/util/api-error';
+import { ArInitial } from '@autoreach/ui/initial.pipe';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -58,7 +59,7 @@ const STATE_LABEL: Record<CatalogueSyncState, string> = {
  */
 @Component({
   selector: 'ar-catalogue',
-  imports: [NgTemplateOutlet, ArTopbar, ArButton, ArChip, ArDialog, ArState],
+  imports: [ArInitial, NgTemplateOutlet, ArTopbar, ArButton, ArChip, ArDialog, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './catalogue.html',
   styleUrl: './catalogue.scss',

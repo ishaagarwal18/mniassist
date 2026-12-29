@@ -71,7 +71,7 @@
           @for (c of [p.first, p.second]; track c?.id; let idx = $index) {
             <div class="who">
               <div class="who__header">
-                <div class="who__avatar">{{ display(c).charAt(0) }}</div>
+                <div class="who__avatar">{{ display(c) | arInitial }}</div>
                 <div class="who__id">
                   <span class="who__tag-side">Record {{ idx + 1 }}</span>
                   <h3 class="who__name">{{ display(c) }}</h3>

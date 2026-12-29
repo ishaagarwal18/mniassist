@@ -30,7 +30,7 @@
             @if (c.isAccountView) {
               <ar-icon name="accounts" [size]="28" />
             } @else {
-              {{ c.customerName.charAt(0).toUpperCase() }}
+              {{ c.customerName | arInitial }}
             }
           </div>
           <div class="c360-info">

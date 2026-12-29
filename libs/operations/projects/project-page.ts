@@ -1,4 +1,5 @@
 import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { initial } from '@autoreach/core/util/format';
 import { PermissionService } from '@abp/ng.core';
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
@@ -271,7 +272,7 @@ export class ArProjectPage {
   protected readonly nextStepState = computed(() => dateState(this.project()?.nextStepDueOn));
 
   protected initial(name: string | null | undefined): string {
-    return (name ?? '?').trim().charAt(0).toUpperCase() || '?';
+    return initial(name) || '?';
   }
 
   protected site(p: ProjectDetailDto): string {
