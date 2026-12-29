@@ -13,7 +13,7 @@ import {
   ReorderPortalService,
   ReorderPortalSettingsDto,
 } from '@autoreach/api/reorder/reorder-portal.service';
-import { AR_DIALOG_INLINE, ArButton, ArDialog, ArState } from '@autoreach/ui';
+import { ArButton, ArState } from '@autoreach/ui';
 import { ArSelect } from '@autoreach/ui/select';
 import { REORDER_PAGE_STYLES, problem } from './reorder-pages';
 
@@ -24,8 +24,7 @@ import { REORDER_PAGE_STYLES, problem } from './reorder-pages';
  */
 @Component({
   selector: 'ar-reorder-settings-page',
-  imports: [ArTopbar, ArDialog, ArButton, ArSelect, ArState],
-  providers: [{ provide: AR_DIALOG_INLINE, useValue: true }],
+  imports: [ArTopbar, ArButton, ArSelect, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -39,7 +38,9 @@ import { REORDER_PAGE_STYLES, problem } from './reorder-pages';
       } @else if (loading()) {
         <ar-state [loading]="true" />
       } @else {
-        <ar-dialog title="How the portal works" (dismiss)="back()">
+        <div class="layout">
+          <section class="card card--wide">
+            <header><h2>How the portal works</h2><p>Turn it on and choose what a request becomes.</p></header>
           <label class="check" for="ro-on">
             <input
               id="ro-on"
@@ -91,6 +92,9 @@ import { REORDER_PAGE_STYLES, problem } from './reorder-pages';
               </span></label
             >
           </fieldset>
+          </section>
+          <section class="card ">
+            <header><h2>Page content</h2><p>What customers read at the top.</p></header>
           <label class="ar-field" for="ro-heading">
             <span class="ar-field__label">Heading on the page</span>
             <input
@@ -116,6 +120,9 @@ import { REORDER_PAGE_STYLES, problem } from './reorder-pages';
               (input)="patch({ intro: $any($event.target).value })"
             ></textarea>
           </label>
+          </section>
+          <section class="card ">
+            <header><h2>Orders and stock</h2><p>Link life, minimum order and stock display.</p></header>
           <div class="grid">
             <label class="ar-field" for="ro-days">
               <span class="ar-field__label">Links work for (days)</span>
@@ -162,6 +169,9 @@ import { REORDER_PAGE_STYLES, problem } from './reorder-pages';
             />
             Show customers exact quantities (“12 in stock”) instead of in stock, limited or on order
           </label>
+          </section>
+          <section class="card ">
+            <header><h2>Access and catalogue</h2><p>Who can sign in and browse.</p></header>
           <label class="check" for="ro-signin">
             <input
               id="ro-signin"
@@ -205,6 +215,9 @@ import { REORDER_PAGE_STYLES, problem } from './reorder-pages';
               re-order page.
             </p>
           }
+          </section>
+          <section class="card ">
+            <header><h2>WhatsApp templates</h2><p>Used to send links and codes.</p></header>
           <label class="ar-field" for="ro-linktpl">
             <span class="ar-field__label"
               >Link template
@@ -244,63 +257,53 @@ import { REORDER_PAGE_STYLES, problem } from './reorder-pages';
               }
             </select>
           </label>
+          </section>
+        </div>
+        <footer class="actions">
           @if (error(); as e) {
             <p class="ro__err" role="alert">{{ e }}</p>
           }
-          <div dialogActions>
-            <button ar-button type="button" variant="ghost" (click)="back()">Cancel</button>
-            <button
-              ar-button
-              type="button"
-              variant="primary"
-              [disabled]="busy()"
-              (click)="saveSettings()"
-            >
-              Save
-            </button>
-          </div>
-        </ar-dialog>
+          <button ar-button type="button" variant="ghost" (click)="back()">Cancel</button>
+          <button ar-button type="button" variant="primary" [disabled]="busy()" (click)="saveSettings()">
+            Save
+          </button>
+        </footer>
       }
     </div>
   `,
   styles: [
     REORDER_PAGE_STYLES,
     `
-      .check {
-        display: flex;
-        gap: 8px;
-        align-items: center;
-        font: 500 var(--ar-fs-sm) var(--ar-font-sans);
-      }
-      .mode {
-        border: 0;
-        margin: 0;
-        padding: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 6px;
-        font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans);
-      }
-      .mode legend {
-        font: 600 var(--ar-fs-sm) var(--ar-font-sans);
-        margin-bottom: 4px;
-      }
-      .mode label {
-        display: flex;
-        gap: 8px;
-        align-items: flex-start;
-      }
-      .mode small {
-        display: block;
-        color: var(--ar-ink-500);
-      }
-      .mode .mode__off {
-        color: var(--ar-amber-700, #b54708);
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 8px;
+      @use 'breakpoints' as bp;
+      .rp { display: block; width: 100%; max-width: none; box-sizing: border-box; padding: clamp(10px, 2vw, 24px); }
+      .layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .card { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: clamp(14px, 2vw, 22px);
+        background: var(--ar-white); border: 1px solid var(--ar-line-200); border-radius: 14px; }
+      .card--wide { grid-column: 1 / -1; }
+      .card header h2 { margin: 0; font: 700 1.05rem var(--ar-font-sans); }
+      .card header p { margin: 2px 0 0; color: var(--ar-ink-500); font: 400 var(--ar-fs-sm) var(--ar-font-sans); }
+      .card .ar-field, .card .ar-field__input { min-width: 0; max-width: 100%; box-sizing: border-box; }
+      .card .ar-field__input { width: 100%; }
+      .card .ro__hint { margin: 0; overflow-wrap: anywhere; }
+      .check { display: flex; gap: 10px; align-items: flex-start; font: 500 var(--ar-fs-sm)/1.45 var(--ar-font-sans); }
+      .check input, .mode input { flex: none; }
+      .mode { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 12px;
+        grid-template-columns: repeat(2, minmax(0, 1fr)); font: 400 var(--ar-fs-sm)/1.45 var(--ar-font-sans); }
+      .mode legend { font: 600 var(--ar-fs-sm) var(--ar-font-sans); margin-bottom: 8px; }
+      .mode label { display: flex; gap: 10px; align-items: flex-start; padding: 14px; cursor: pointer;
+        border: 1px solid var(--ar-line-200); border-radius: 12px; }
+      .mode label:has(input:checked) { border-color: var(--ar-blue-500); background: var(--ar-blue-100); }
+      .mode small { display: block; color: var(--ar-ink-500); }
+      .mode .mode__off { color: var(--ar-amber-700, #b54708); }
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(170px, 100%), 1fr)); gap: 12px; align-items: end; }
+      .actions { position: sticky; bottom: 0; display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center;
+        gap: 10px; margin-top: 16px; padding: 12px 16px; background: var(--ar-white);
+        border: 1px solid var(--ar-line-200); border-radius: 14px; }
+      .actions .ro__err { flex: 1 1 240px; margin: 0; }
+      @include bp.tablet { .layout { grid-template-columns: minmax(0, 1fr); } }
+      @include bp.small {
+        .mode { grid-template-columns: minmax(0, 1fr); }
+        .actions button { flex: 1; min-height: 44px; justify-content: center; }
       }
     `,
   ],
