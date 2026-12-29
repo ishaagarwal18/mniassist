@@ -91,6 +91,7 @@ import { channelBadge, clockTime, dayHeading, statusTicks } from './thread-displ
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(document:keydown.escape)': 'closeMenus()',
+    '(document:click)': 'onOutsideClick($event)',
     // Phones: with a conversation open the page header above it is hidden (inbox-3.scss).
     '[class.ar-inbox--thread]': "phonePane() === 'thread'",
   },
@@ -255,6 +256,18 @@ export class ArInbox {
     this.filtersOpen.set(false);
     // Escape left the "My @mentions" panel open, over the header buttons.
     this.mentionsOpen.set(false);
+  }
+
+  /** A click anywhere outside a header menu (or its button) closes it. */
+  protected onOutsideClick(event: Event): void {
+    const inMenu = event
+      .composedPath()
+      .some((el) => el instanceof HTMLElement && el.classList.contains('thread__snooze'));
+    if (inMenu) return;
+    this.callMenuOpen.set(false);
+    this.moreOpen.set(false);
+    this.snoozeOpen.set(false);
+    this.assignOpen.set(false);
   }
 
   /** Opens one header menu and closes the others. */

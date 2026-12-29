@@ -215,3 +215,8 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+
+/* One calm toolbar: details on the left, actions on the right, wrapping when narrow. */
+.thread__bar { flex-wrap:wrap; row-gap:var(--ar-space-2); align-items:center; }
+.ai-call { display:grid; gap:var(--ar-space-3); }
+.ai-call button { justify-self:end; }

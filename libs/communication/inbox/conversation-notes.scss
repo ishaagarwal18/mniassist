@@ -164,3 +164,11 @@
   font: 400 var(--ar-fs-xs) var(--ar-font-sans);
   color: var(--ar-ink-500);
 }
+
+/* Toolbar button; the notes themselves open in a dialog. */
+:host { display:inline-flex; flex:none; }
+.cn { display:contents; }
+.cn__toggle { width:auto; display:inline-flex; align-items:center; gap:6px; min-height:36px; padding:0 12px;
+  border:1px solid var(--ar-line-200); border-radius:8px; background:var(--ar-white); cursor:pointer; }
+.cn__panel { max-height:none; border:0; padding:0; }
+.cn__list { max-height:40vh; overflow:auto; }

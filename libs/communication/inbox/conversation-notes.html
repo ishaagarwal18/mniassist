@@ -1,19 +1,13 @@
 <aside class="cn" aria-label="Team notes">
-  <button
-    type="button"
-    class="cn__toggle"
-    [attr.aria-expanded]="open()"
-    aria-controls="cn-panel"
-    (click)="toggle()"
-  >
-    <span class="cn__title">Team notes</span>
+  <button type="button" class="cn__toggle" aria-haspopup="dialog" (click)="toggle()">
+    <span class="cn__title">Notes</span>
     <span class="cn__count">{{ notes().length }}</span>
-    <span class="cn__hint">Only your team sees these</span>
-    <span class="cn__chev" aria-hidden="true">{{ open() ? '▴' : '▾' }}</span>
   </button>
 
   @if (open()) {
-    <div class="cn__panel" id="cn-panel">
+    <ar-dialog title="Team notes" (dismiss)="toggle()">
+    <div class="cn__panel">
+      <p class="cn__hint">Only your team sees these.</p>
       @if (failed()) {
         <p class="cn__empty">The notes could not be loaded.</p>
       } @else {
@@ -94,5 +88,6 @@
         </div>
       }
     </div>
+    </ar-dialog>
   }
 </aside>
