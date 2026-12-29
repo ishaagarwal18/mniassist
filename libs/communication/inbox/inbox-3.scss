@@ -13,6 +13,7 @@
 .inbox {
   overflow: hidden;
 }
+
 .list,
 .thread {
   min-height: 0;
@@ -23,6 +24,7 @@
     width: 300px;
   }
 }
+
 @media (min-width: 1366px) and (max-width: 1535px) {
   .info-panel {
     width: 280px;
@@ -36,33 +38,40 @@
 .composer {
   padding-inline: max(18px, calc((100% - 72rem) / 2));
 }
+
 .thread__messages {
   padding-inline: max(22px, calc((100% - 72rem) / 2));
 }
 
 /* Finger input: 44px targets for the controls that were 34 to 36px. */
 @include bp.touch {
+
   .thread__back,
   .thread__details-toggle {
     width: 44px;
     height: 44px;
   }
+
   .thread__primary button,
   .thread__bar button,
   .composer__tool {
     min-height: 44px;
   }
+
   .composer__tool {
     min-width: 44px;
     justify-content: center;
   }
+
   /* The four quick tabs above the list were 27px high, "More actions" 39px wide, "+ Label" 24px high. */
   .list__tabs button {
     min-height: 44px;
   }
+
   .thread__bar button[aria-label='More actions'] {
     min-width: 44px;
   }
+
   :host ::ng-deep ar-conversation-label-picker .clp__add {
     min-height: 44px;
   }
@@ -84,6 +93,7 @@
 /* Tablets: Filters and My @mentions sit at the left of the page header, and their panels (anchored right: 0) opened
    49 to 247px past the left edge of the screen. */
 @media (min-width: 721px) and (max-width: bp.$tablet) {
+
   .fp,
   :host ::ng-deep ar-my-mentions .mm {
     @include sheet(420px);
@@ -95,12 +105,15 @@
 }
 
 /* Phones, and a phone turned sideways. */
-@media (max-width: bp.$small), (max-height: 500px) and (max-width: bp.$tablet) {
+@media (max-width: bp.$small),
+(max-height: 500px) and (max-width: bp.$tablet) {
+
   /* A conversation is its own screen: the hamburger, breadcrumb and filters belong to the list. They took ~300px of
      an 844px screen, which is what pushed the composer out of view. */
   :host(.ar-inbox--thread) ar-topbar {
     display: none;
   }
+
   /* The list screen: drop the breadcrumb and subtitle (the page title says where you are). */
   :host ::ng-deep ar-topbar .tb__breadcrumb,
   :host ::ng-deep ar-topbar .tb__sub {
@@ -117,6 +130,7 @@
     gap: var(--ar-space-2) var(--ar-space-2h);
     padding: var(--ar-space-2) var(--ar-space-3);
   }
+
   .thread__details-toggle {
     display: grid;
     place-items: center;
@@ -130,6 +144,7 @@
     color: var(--ar-ink-700);
     cursor: pointer;
   }
+
   .thread--details .thread__details-toggle ar-icon {
     transform: rotate(180deg);
   }
@@ -142,9 +157,11 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--ar-space-1h);
   }
+
   .thread__primary .thread__snooze {
     display: flex;
   }
+
   .thread__primary button {
     width: 100%;
     min-height: 44px;
@@ -156,6 +173,7 @@
   .thread:not(.thread--details) ar-conversation-notes {
     display: none;
   }
+
   .thread__bar {
     padding: var(--ar-space-2) var(--ar-space-3);
   }
@@ -163,6 +181,7 @@
   .thread__messages {
     padding: var(--ar-space-3);
   }
+
   .bubble {
     max-width: 88%;
   }
@@ -172,10 +191,12 @@
   .composer {
     padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px));
   }
+
   .composer__tools {
     flex-wrap: wrap;
     gap: var(--ar-space-1) var(--ar-space-1h);
   }
+
   .composer__free,
   .composer__divider {
     display: none;
@@ -195,13 +216,15 @@
 /* A short screen (a phone sideways, or with the keyboard open): the actions row folds behind the chevron too, so
    the header is one 60px row and the composer stays on screen. */
 @media (max-width: bp.$small) and (max-height: 560px),
-  (max-height: 500px) and (max-width: bp.$tablet) {
+(max-height: 500px) and (max-width: bp.$tablet) {
   .thread:not(.thread--details) .thread__primary {
     display: none;
   }
+
   .thread__top {
     padding-block: var(--ar-space-1h);
   }
+
   /* Opened, the header scrolls inside 45% of the screen so the composer is never pushed out. */
   .thread__head {
     max-height: 45dvh;
@@ -217,22 +240,93 @@
 }
 
 /* One calm toolbar: details on the left, actions on the right, wrapping when narrow. */
-.thread__bar { flex-wrap:wrap; row-gap:var(--ar-space-2); align-items:center; }
-.ai-call { display:grid; gap:var(--ar-space-3); }
-.ai-call button { justify-self:end; }
+.thread__bar {
+  flex-wrap: wrap;
+  row-gap: var(--ar-space-2);
+  align-items: center;
+}
+
+.ai-call {
+  display: grid;
+  gap: var(--ar-space-3);
+}
+
+.ai-call button {
+  justify-self: end;
+}
 
 /* Calmer, more compact layout */
-.summary-box p { margin:0; line-height:1.6; }
-.list__toggle { flex:none; display:inline-grid; place-items:center; width:36px; height:36px; padding:0; border:0;
-  border-radius:var(--ar-radius-control); background:transparent; color:var(--ar-ink-500); cursor:pointer; transition:background .2s, color .2s; }
-.list__toggle:hover { background:var(--ar-line-200); color:var(--ar-ink-900); }
-.list__toggle svg { transform:none; }
-.thread__top { padding-block:8px; }
-.thread__bar { padding-block:6px; gap:8px; }
-.thread__primary button[ar-button], .thread__bar button[ar-button] { min-height:32px; padding-inline:10px; font-size:var(--ar-fs-sm); }
-.conv { padding-block:10px; }
-.conv__chips { margin-top:var(--ar-space-1); }
-.composer__locked { padding-block:10px; }
-.composer__locked-title { font-size:var(--ar-fs-sm); }
-.composer__locked-text { margin:2px 0 0; font-size:var(--ar-fs-xs); }
-@media (pointer:coarse) { .thread__primary button[ar-button], .thread__bar button[ar-button], .list__toggle { min-height:44px; } }
+.summary-box p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.list__toggle {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ar-radius-control);
+  background: transparent;
+  color: var(--ar-ink-500);
+  cursor: pointer;
+  transition: background .2s, color .2s;
+}
+
+.list__toggle:hover {
+  background: var(--ar-line-200);
+  color: var(--ar-ink-900);
+}
+
+.list__toggle svg {
+  transform: none;
+}
+
+.thread__top {
+  padding-block: 8px;
+}
+
+.thread__bar {
+  padding-block: 6px;
+  gap: 8px;
+}
+
+.thread__primary button[ar-button],
+.thread__bar button[ar-button] {
+  min-height: 32px;
+  padding-inline: 10px;
+  font-size: var(--ar-fs-sm);
+}
+
+.conv {
+  padding-block: 10px;
+}
+
+.conv__chips {
+  margin-top: var(--ar-space-1);
+}
+
+.composer__locked {
+  padding-block: 10px;
+}
+
+.composer__locked-title {
+  font-size: var(--ar-fs-sm);
+}
+
+.composer__locked-text {
+  margin: 2px 0 0;
+  font-size: var(--ar-fs-xs);
+}
+
+@media (pointer:coarse) {
+
+  .thread__primary button[ar-button],
+  .thread__bar button[ar-button],
+  .list__toggle {
+    min-height: 44px;
+  }
+}
