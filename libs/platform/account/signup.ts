@@ -9,6 +9,7 @@ import {
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { readApiError } from '@autoreach/core/util/api-error';
+import { trackSignup } from '@autoreach/core/util/analytics';
 import { clearAttribution, readAttribution } from '@autoreach/core/util/attribution';
 import { workspaceNameProblem, workspaceSlug } from '@autoreach/core/util/workspace-slug';
 import { CurrentUserService } from '@autoreach/core/services/current-user.service';
@@ -493,6 +494,7 @@ export class ArSignup {
         }),
       );
       clearAttribution();
+      trackSignup();
       this.done.set(true);
       // ABP seeds the first user as "admin"; sign in scoped to the new workspace, and start
       // on Get started — a new workspace's dashboard has nothing on it yet. Not Billing, even

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
+import { trackEvent } from '@autoreach/core/util/analytics';
 import { readApiError } from '@autoreach/core/util/api-error';
 import {
   ApiCustomerOnboardingService,
@@ -300,6 +301,7 @@ export class ArApiCustomerOnboarding {
           }),
         ),
       );
+      trackEvent('generate_lead', { method: 'api_onboarding' });
     } catch (e: unknown) {
       this.error.set(readApiError(e, 'Your request could not be submitted. Please try again.'));
       if (this.captchaRequired()) this.captcha()?.reset();

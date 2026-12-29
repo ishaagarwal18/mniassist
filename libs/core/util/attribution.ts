@@ -36,7 +36,7 @@ const TAGS = [
 ] as const;
 
 /** Our marketing pages only: a customer's pay or signing link is not our campaign, and its path holds a token. */
-const PUBLIC_PAGE =
+export const PUBLIC_PAGE =
   /^\/(welcome|signup|roi|api-onboarding|(industries|editions)(\/[a-z0-9-]+)?)?\/?$/i;
 
 /** Called once at start-up, before the router can change the address. */
