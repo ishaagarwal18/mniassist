@@ -81,3 +81,17 @@ a:focus-visible {
     grid-template-columns: 1fr;
   }
 }
+
+/* Stacking cards: each one sticks, and the next slides over it. */
+.industry-grid { display:flex; flex-direction:column; gap:12vh; }
+.industry-card { position:sticky; top:calc(96px + var(--n) * 22px); min-height:300px; background:#fff; /* style-tokens: allow */
+  border:1px solid #bae6fd; box-shadow:0 -12px 34px -18px rgba(12,74,110,.35); } /* style-tokens: allow */
+.industry-card:nth-child(2) { background:#ecfeff; } /* style-tokens: allow */
+.industry-card:nth-child(3) { background:#eef2ff; } /* style-tokens: allow */
+.industry-card__icon { color:#0369a1; background:#e0f2fe; border-color:#bae6fd; } /* style-tokens: allow */
+.industry-card a { color:#0369a1; } /* style-tokens: allow */
+.flow { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 18px; padding:0; list-style:none; }
+.flow li { padding:8px 14px; border-radius:99px; border:1px solid #7dd3fc; color:#0c4a6e; animation:pass 3s infinite; } /* style-tokens: allow */
+@keyframes pass { 0%,30% { background:#0891b2; color:#fff; translate:0 -4px; } 40%,100% { translate:0; } } /* style-tokens: allow */
+@media (max-height:600px) { .industry-card { position:static; } }
+@media (prefers-reduced-motion: reduce) { .industry-card { position:static; } .flow li { animation:none; } }

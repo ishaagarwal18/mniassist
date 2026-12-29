@@ -8,8 +8,8 @@ import { ArIcon } from '@autoreach/ui';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="industry-grid">
-      @for (industry of industries; track industry.slug) {
-        <article class="industry-card">
+      @for (industry of industries; track industry.slug; let n = $index) {
+        <article class="industry-card" [style.--n]="n">
           <span class="industry-card__icon" aria-hidden="true">
             @switch (industry.slug) {
               @case ('system-integrators') {
@@ -25,6 +25,11 @@ import { ArIcon } from '@autoreach/ui';
           </span>
           <h3>{{ industry.title }}</h3>
           <p>{{ industry.text }}</p>
+          <ul class="flow" aria-hidden="true">
+            @for (step of industry.steps; track step) {
+              <li [style.animation-delay.s]="$index">{{ step }}</li>
+            }
+          </ul>
           <a [routerLink]="['/industries', industry.slug]">Explore {{ industry.title }} →</a>
         </article>
       }
@@ -36,16 +41,19 @@ export class ArLandingIndustries {
   protected readonly industries = [
     {
       slug: 'system-integrators',
+      steps: ['Project enquiry', 'Quotation', 'Follow-up'],
       title: 'System integrators',
       text: 'Track project enquiries, quotations and follow-ups alongside the equipment you install.',
     },
     {
       slug: 'oems',
+      steps: ['Machine installed', 'AMC date', 'Reminder'],
       title: 'Machine OEMs',
       text: 'Manage installed machines, dealer enquiries and AMC renewal reminders.',
     },
     {
       slug: 'distributors',
+      steps: ['Catalogue enquiry', 'Order', 'Payment'],
       title: 'Distributors and dealers',
       text: 'Handle catalogue enquiries, repeat orders and payment follow-ups.',
     },
