@@ -3,6 +3,7 @@ import { MyPictureStore } from '@autoreach/core/services/my-picture.store';
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   HostListener,
   computed,
@@ -38,6 +39,8 @@ import { canAccessNavItem } from '@autoreach/core/auth/permission';
 const COLLAPSED_KEY = 'ar.sidebar.collapsed';
 /** The group of starred pages; not in NAV. */
 const FAVOURITES = 'Favourites';
+/** The shell-drawer breakpoint in src/styles/_breakpoints.scss: keep the two in step. */
+const DRAWER_QUERY = '(max-width: 959px), (max-height: 500px) and (max-width: 1024px)';
 const OPEN_KEY = 'ar.sidebar.sections';
 /** How many recent, un-starred pages the Pinned & recent block adds. */
 const RECENT_SHOWN = 3;
@@ -428,7 +431,23 @@ export class ArSidebar {
   }
 
   /** Icons-only mode, remembered per browser and shared with topbar breadcrumbs. */
-  protected readonly collapsed = this.drawer.collapsed;
+  protected readonly collapsed = computed(() => this.drawer.collapsed() && !this.drawerMode());
+
+  /**
+   * True while the sidebar is the off-canvas drawer (same query as the shell-drawer breakpoint). A drawer is always full
+   * width, so the icons-only setting (also on by default for tablets) must not apply: sections need their counts and to open.
+   */
+  private readonly drawerMode = (() => {
+    const mq =
+      typeof window !== 'undefined' && window.matchMedia ? window.matchMedia(DRAWER_QUERY) : null;
+    const state = signal(mq?.matches ?? false);
+    if (mq) {
+      const onChange = (e: MediaQueryListEvent) => state.set(e.matches);
+      mq.addEventListener('change', onChange);
+      inject(DestroyRef).onDestroy(() => mq.removeEventListener('change', onChange));
+    }
+    return state;
+  })();
   private readonly menuTooltip = viewChild<ElementRef<HTMLElement>>('menuTooltip');
 
   protected showMenuTooltip(event: Event, label: string): void {
