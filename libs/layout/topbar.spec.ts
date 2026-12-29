@@ -122,69 +122,16 @@ describe('ArTopbar responsive breadcrumbs with sidebar collapsed state', () => {
     });
   });
 
-  describe('when left sidebar is COLLAPSED (interactive dropdown switcher)', () => {
-    it('renders interactive dropdown button instead of basic text link', async () => {
+  describe('when left sidebar is COLLAPSED', () => {
+    it('still shows the plain breadcrumb link: the page list is beside the header search', async () => {
       mockDrawer.collapsed.set(true);
       await router.navigateByUrl('/contacts');
       fixture.componentRef.setInput('title', 'Contacts');
       fixture.detectChanges();
 
       const el = fixture.nativeElement as HTMLElement;
-
-      // Dropdown button IS displayed
-      const dropdownBtn = el.querySelector<HTMLButtonElement>('.tb__crumb-dropdown-btn');
-      expect(dropdownBtn).not.toBeNull();
-      expect(dropdownBtn?.textContent).toContain('Customers');
-
-      // Basic group text link is NOT rendered
-      const basicGroupLink = el.querySelector('.tb__crumb-link');
-      expect(basicGroupLink).toBeNull();
-    });
-
-    it('toggles dropdown menu on click showing sibling pages and current page indicator', async () => {
-      mockDrawer.collapsed.set(true);
-      await router.navigateByUrl('/contacts');
-      fixture.componentRef.setInput('title', 'Contacts');
-      fixture.detectChanges();
-
-      const el = fixture.nativeElement as HTMLElement;
-      const dropdownBtn = el.querySelector<HTMLButtonElement>('.tb__crumb-dropdown-btn');
-
-      // Initially closed
-      expect(el.querySelector('.tb__group-dropdown')).toBeNull();
-
-      // Click to open
-      dropdownBtn?.click();
-      fixture.detectChanges();
-
-      const dropdown = el.querySelector('.tb__group-dropdown');
-      expect(dropdown).not.toBeNull();
-
-      // Header shows title and page count
-      expect(dropdown?.querySelector('.tb__group-dropdown-title')?.textContent?.trim()).toBe(
-        'Customers',
-      );
-
-      // Lists sibling items
-      const items = dropdown?.querySelectorAll('.tb__group-dropdown-item');
-      expect(items && items.length).toBeGreaterThan(1);
-
-      const itemLabels = Array.from(items || []).map((i) =>
-        i.querySelector('.tb__group-dropdown-label')?.textContent?.trim(),
-      );
-      expect(itemLabels).toContain('Contacts');
-      expect(itemLabels).toContain('Customer overview');
-      expect(itemLabels).toContain('Accounts');
-
-      // Active item has current badge
-      const activeItem = dropdown?.querySelector('.tb__group-dropdown-item--active');
-      expect(activeItem?.textContent).toContain('Contacts');
-      expect(activeItem?.querySelector('.tb__group-dropdown-current')).not.toBeNull();
-
-      // Outside click closes menu
-      document.dispatchEvent(new MouseEvent('click'));
-      fixture.detectChanges();
-      expect(el.querySelector('.tb__group-dropdown')).toBeNull();
+      expect(el.querySelector('.tb__crumb-link')?.textContent?.trim()).toBe('Customers');
+      expect(el.querySelector('button.tb__crumb-dropdown-btn')).toBeNull();
     });
   });
 

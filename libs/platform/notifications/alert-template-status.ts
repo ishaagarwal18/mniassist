@@ -6,6 +6,7 @@ import { TemplateService } from '@autoreach/api/messaging/template.service';
 import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
 import type { TemplateDto } from '@autoreach/api/messaging/models';
 import { ArChip } from '@autoreach/ui';
+import { ArIcon } from '@autoreach/ui/icon';
 import { ChipTone } from '@autoreach/ui/chip';
 
 /** The library template WhatsApp alerts go out on (NotificationDeliveryWorker / AlertTemplateWorker). */
@@ -52,16 +53,21 @@ const VIEW: Record<AlertTemplateState, { tone: ChipTone; label: string; text: st
  */
 @Component({
   selector: 'ar-alert-template-status',
-  imports: [ArChip, RouterLink],
+  imports: [ArChip, ArIcon, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (state(); as s) {
-      <div class="ats" role="status">
-        <span class="ats__label"
-          >WhatsApp alert template <code translate="no">{{ name }}</code></span
-        >
-        <ar-chip [tone]="view[s].tone" [dot]="true">{{ view[s].label }}</ar-chip>
-        <span class="ats__text">{{ view[s].text }}</span>
+      <div class="ats" [class]="'ats ats--' + s" role="status">
+        <div class="ats__icon" aria-hidden="true"><ar-icon name="send" [size]="15" /></div>
+        <div class="ats__body">
+          <div class="ats__head">
+            <span class="ats__label"
+              >WhatsApp alert template <code translate="no">{{ name }}</code></span
+            >
+            <ar-chip [tone]="view[s].tone" [dot]="true">{{ view[s].label }}</ar-chip>
+          </div>
+          <span class="ats__text">{{ view[s].text }}</span>
+        </div>
         @if (s !== 'approved') {
           <a class="ats__link" routerLink="/templates">Open Templates</a>
         }

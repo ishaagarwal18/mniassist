@@ -4,7 +4,6 @@ import { Injectable, signal } from '@angular/core';
 @Injectable({ providedIn: 'root' })
 export class CommandPalette {
   readonly isOpen = signal(false);
-
   open(): void {
     this.isOpen.set(true);
   }
@@ -14,7 +13,8 @@ export class CommandPalette {
   }
 
   toggle(): void {
-    this.isOpen.update((v) => !v);
+    if (this.isOpen()) this.close();
+    else this.open();
   }
 }
 

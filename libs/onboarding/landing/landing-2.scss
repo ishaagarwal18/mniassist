@@ -393,9 +393,9 @@ h3 {
     gap: 12px;
   }
 
+  // No room beside the brand on a phone; both links are in the menu.
   .nav__cta .btn--ghost {
-    padding: 0 10px;
-    font-size: var(--ar-fs-sm);
+    display: none;
   }
 
   h1 {

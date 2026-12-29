@@ -22,9 +22,16 @@ import { CommandPalette } from './command-palette.service';
 import { NavDrawer } from './nav-drawer';
 import { NAV, visibleForSetup } from './nav.model';
 import { RecentsStore } from './recents.store';
+import { FavouritesStore } from './favourites.store';
+import { NAV_SECTIONS, WORK_CARD, sectionOfHeading } from './nav-sections';
 
 interface Section {
   readonly title: string | null;
+  /** More than one group in it: each group's pages are headed by the group's name. */
+  readonly grouped?: boolean;
+  /** One line under the title, and the colour of its icons (mega menu only). */
+  readonly blurb?: string;
+  readonly tone?: string;
   readonly entries: readonly PaletteEntry[];
   /** Index of its first entry in the one list the arrow keys walk. */
   readonly start: number;
@@ -46,6 +53,7 @@ interface Section {
       <div class="cp__backdrop" (mousedown)="palette.close()"></div>
       <div
         class="cp"
+        [class.cp--mega]="!query().trim()"
         role="dialog"
         aria-modal="true"
         [attr.aria-label]="i18n.t('Command palette')"
@@ -72,29 +80,68 @@ interface Section {
           />
           <kbd class="cp__kbd">Esc</kbd>
         </div>
-        <div class="cp__list" id="cp-list" role="listbox" [attr.aria-label]="i18n.t('Results')">
+        <div
+          class="cp__list"
+          [class.cp__list--mega]="!query().trim()"
+          id="cp-list"
+          role="listbox"
+          [attr.aria-label]="i18n.t('Results')"
+        >
           @for (section of view().sections; track section.title ?? 'results') {
-            @if (section.title) {
-              <div class="cp__heading" role="presentation">{{ i18n.t(section.title) }}</div>
-            }
-            @for (entry of section.entries; track entry.id; let i = $index) {
-              <button
-                type="button"
-                role="option"
-                class="cp__opt"
-                [id]="'cp-opt-' + (section.start + i)"
-                [class.cp__opt--active]="section.start + i === active()"
-                [attr.aria-selected]="section.start + i === active()"
-                (mouseenter)="active.set(section.start + i)"
-                (click)="go(entry)"
-              >
-                <ar-icon [name]="entry.icon" [size]="15" />
-                <span class="cp__label" translate="no">{{ i18n.t(entry.label) }}</span>
-                @if (entry.kind !== 'create') {
-                  <span class="cp__where">{{ i18n.t(entry.heading) }}</span>
-                }
-              </button>
-            }
+            <div class="cp__block" [attr.data-tone]="section.tone">
+              @if (section.title) {
+                <div class="cp__heading" role="presentation">
+                  {{ i18n.t(section.title) }}
+                  @if (section.blurb && !query().trim()) {
+                    <span class="cp__blurb">{{ i18n.t(section.blurb) }}</span>
+                  }
+                </div>
+              }
+              @for (entry of section.entries; track entry.id; let i = $index) {
+                <div class="cp__row">
+                  <button
+                    type="button"
+                    role="option"
+                    class="cp__opt"
+                    [id]="'cp-opt-' + (section.start + i)"
+                    [class.cp__opt--active]="section.start + i === active()"
+                    [attr.aria-selected]="section.start + i === active()"
+                    (mouseenter)="active.set(section.start + i)"
+                    (click)="go(entry)"
+                  >
+                    <span class="cp__tile"><ar-icon [name]="entry.icon" [size]="16" /></span>
+                    <span class="cp__text">
+                      <span class="cp__label" translate="no">{{ i18n.t(entry.label) }}</span>
+                      @if (section.grouped && !query().trim()) {
+                        <span class="cp__hint">{{ i18n.t(entry.heading) }}</span>
+                      }
+                    </span>
+                    @if (entry.kind !== 'create' && query().trim()) {
+                      <span class="cp__where">{{ i18n.t(entry.heading) }}</span>
+                    }
+                  </button>
+                  @if (entry.kind === 'page' && entry.route !== '/getting-started') {
+                    <button
+                      type="button"
+                      class="cp__star"
+                      [class.cp__star--on]="favs.has(entry.route)"
+                      [attr.aria-pressed]="favs.has(entry.route)"
+                      [attr.aria-label]="
+                        i18n.t(
+                          favs.has(entry.route)
+                            ? 'Remove {0} from favourites'
+                            : 'Add {0} to favourites',
+                          i18n.t(entry.label)
+                        )
+                      "
+                      (click)="favs.toggle(entry.route)"
+                    >
+                      <ar-icon name="star" [size]="13" />
+                    </button>
+                  }
+                </div>
+              }
+            </div>
           } @empty {
             <div class="cp__empty">{{ i18n.t('Nothing matches') }} “{{ query().trim() }}”</div>
           }
@@ -117,6 +164,7 @@ export class ArCommandPalette {
   private readonly plan = inject(PlanService);
   private readonly onboarding = inject(OnboardingStore);
   private readonly recents = inject(RecentsStore);
+  protected readonly favs = inject(FavouritesStore);
   private readonly drawer = inject(NavDrawer);
 
   private readonly box = viewChild<ElementRef<HTMLInputElement>>('box');
@@ -172,7 +220,7 @@ export class ArCommandPalette {
     const actions = this.actions();
     const terms = this.query();
     const translate = (t: string) => this.i18n.t(t);
-    let sections: { title: string | null; entries: readonly PaletteEntry[] }[];
+    let sections: Omit<Section, 'start'>[];
     if (terms.trim()) {
       const found = rankEntries([...actions, ...pages], terms, translate, this.recents.routes());
       sections = found.length ? [{ title: null, entries: found.slice(0, 40) }] : [];
@@ -183,11 +231,24 @@ export class ArCommandPalette {
         .map((r) => byRoute.get(r))
         .filter((p): p is PaletteEntry => !!p)
         .slice(0, 6);
-      sections = [
-        { title: 'Recent', entries: recent },
-        { title: 'Create', entries: actions },
-        { title: 'Pages', entries: pages },
-      ].filter((s) => s.entries.length > 0);
+      const blocks: Omit<Section, 'start'>[] = [];
+      blocks.push(
+        { title: 'Recent', blurb: 'Pages you opened lately', tone: 'ink', entries: recent },
+        { title: 'Create', blurb: 'Start something new', tone: 'primary', entries: actions },
+      );
+      for (const card of [WORK_CARD, ...NAV_SECTIONS]) {
+        const entries = pages.filter(
+          (p) => (sectionOfHeading(p.heading)?.title ?? 'Work') === card.title,
+        );
+        blocks.push({
+          title: card.title,
+          blurb: card.blurb,
+          tone: card.tone,
+          grouped: new Set(entries.map((e) => e.heading)).size > 1,
+          entries,
+        });
+      }
+      sections = blocks.filter((b) => b.entries.length > 0);
     }
     let start = 0;
     const out: Section[] = sections.map((s) => {

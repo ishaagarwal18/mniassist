@@ -86,14 +86,6 @@ describe('ArRightSidebar', () => {
     fixture.detectChanges();
   });
 
-  it('renders inbox and notifications badges with unread counts', () => {
-    const el = fixture.nativeElement as HTMLElement;
-    const badges = el.querySelectorAll('.rsb__badge');
-    expect(badges.length).toBe(2);
-    expect(badges[0].textContent?.trim()).toBe('5');
-    expect(badges[1].textContent?.trim()).toBe('3');
-  });
-
   it('renders What’s new link to /whats-new', () => {
     const el = fixture.nativeElement as HTMLElement;
     const whatsNewLink = el.querySelector('a[href="/whats-new"]');
@@ -102,7 +94,7 @@ describe('ArRightSidebar', () => {
 
   it('toggles the help flyout and displays the page title and help summary', () => {
     expect(pageContext.helpOpen()).toBe(false);
-    (component as any).toggleHelp(new MouseEvent('click'));
+    pageContext.toggleHelp();
     fixture.detectChanges();
 
     expect(pageContext.helpOpen()).toBe(true);
@@ -131,11 +123,6 @@ describe('ArRightSidebar', () => {
     (component as any).setLanguage('hi');
     expect(languageService.set).toHaveBeenCalledWith('hi');
     expect((component as any).langOpen()).toBe(false);
-  });
-
-  it('calls account logout on sign out', () => {
-    (component as any).signOut();
-    expect(currentUserService.logout).toHaveBeenCalled();
   });
 
   it('closes popovers on escape key press', () => {

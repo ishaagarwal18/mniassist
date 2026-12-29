@@ -7,6 +7,8 @@ import { NAV, NavGroup } from './nav.model';
  * saved work areas, translations and permissions are untouched, and every one of the 144 items
  * belongs to exactly one section.
  */
+export type SectionTone = 'blue' | 'green' | 'amber' | 'red' | 'violet' | 'teal' | 'info' | 'ai';
+
 export interface NavSection {
   /** The name shown in the sidebar and the breadcrumb (also the translation key). */
   readonly title: string;
@@ -15,30 +17,99 @@ export interface NavSection {
   readonly headings: readonly string[];
   /** Pinned under the workflows, apart from them. */
   readonly bottom?: boolean;
+  /** One line on what the section holds, and the colour of its icons in the mega menu. */
+  readonly blurb: string;
+  readonly tone: SectionTone;
 }
 
 export const NAV_SECTIONS: readonly NavSection[] = [
-  { title: 'Customers', icon: 'customer-360', headings: ['Customers'] },
-  { title: 'Sales', icon: 'enquiry', headings: ['Sales', 'Orders & invoices'] },
+  {
+    title: 'Customers',
+    icon: 'customer-360',
+    headings: ['Customers'],
+    blurb: 'Accounts, contacts & the 360 view',
+    tone: 'blue',
+  },
+  {
+    title: 'Sales',
+    icon: 'enquiry',
+    headings: ['Sales', 'Orders & invoices'],
+    blurb: 'Pipeline, orders & invoices',
+    tone: 'green',
+  },
   {
     title: 'Supply & production',
     icon: 'stock',
     headings: ['Purchasing', 'Stock', 'Manufacturing'],
+    blurb: 'Purchasing, stock & production',
+    tone: 'amber',
   },
-  { title: 'Service', icon: 'helpdesk', headings: ['Service'] },
-  { title: 'Outreach', icon: 'campaign', headings: ['Phone & calls', 'Marketing'] },
-  { title: 'Products & documents', icon: 'products', headings: ['Products & documents'] },
-  { title: 'Finance', icon: 'chart-of-accounts', headings: ['Finance'] },
-  { title: 'Partners & OEM', icon: 'deal-registrations', headings: ['OEM pricing', 'Partners'] },
-  { title: 'Reports', icon: 'all-reports', headings: ['Reports'] },
+  {
+    title: 'Service',
+    icon: 'helpdesk',
+    headings: ['Service'],
+    blurb: 'Tickets, field work & machines',
+    tone: 'teal',
+  },
+  {
+    title: 'Outreach',
+    icon: 'campaign',
+    headings: ['Phone & calls', 'Marketing'],
+    blurb: 'Calls, campaigns & automation',
+    tone: 'red',
+  },
+  {
+    title: 'Products & documents',
+    icon: 'products',
+    headings: ['Products & documents'],
+    blurb: 'Catalogue, price lists & files',
+    tone: 'violet',
+  },
+  {
+    title: 'Finance',
+    icon: 'chart-of-accounts',
+    headings: ['Finance'],
+    blurb: 'Ledger, GST & statements',
+    tone: 'info',
+  },
+  {
+    title: 'Partners & OEM',
+    icon: 'deal-registrations',
+    headings: ['OEM pricing', 'Partners'],
+    blurb: 'OEM pricing, dealers & resellers',
+    tone: 'ai',
+  },
+  {
+    title: 'Reports',
+    icon: 'all-reports',
+    headings: ['Reports'],
+    blurb: 'Analytics & dashboards',
+    tone: 'blue',
+  },
   {
     title: 'Settings',
     icon: 'settings-menu',
     headings: ['Channels', 'Administration', 'Billing'],
     bottom: true,
+    blurb: 'Admin, channels & billing',
+    tone: 'blue',
   },
-  { title: 'Platform', icon: 'platform-console', headings: ['Platform'], bottom: true },
+  {
+    title: 'Platform',
+    icon: 'platform-console',
+    headings: ['Platform'],
+    bottom: true,
+    blurb: 'Host administration',
+    tone: 'violet',
+  },
 ];
+
+/** The Work block (Home, Tasks…) is not a section; the mega menu gives it this card. */
+export const WORK_CARD = {
+  title: 'Work',
+  blurb: 'Your day: tasks, meetings, inbox',
+  tone: 'info' as SectionTone,
+};
 
 /** The section holding a NAV group heading, or null for the heading-less top group. */
 export function sectionOfHeading(heading: string | null | undefined): NavSection | null {

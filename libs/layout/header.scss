@@ -1,0 +1,229 @@
+@use 'breakpoints' as bp;
+:host {
+  position: relative;
+  z-index: 950;
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 360px) minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ar-space-2h);
+  padding: var(--ar-space-1h) var(--ar-space-6);
+  background: var(--ar-header-bg);
+  border-bottom: 1px solid var(--ar-line-200);
+}
+.hd__menu {
+  display: none;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid var(--ar-line-200);
+  border-radius: var(--ar-radius-control);
+  background: var(--ar-white);
+  color: var(--ar-ink-700);
+  cursor: pointer;
+}
+.hd__ws {
+  grid-column: 1;
+  justify-self: start;
+  max-width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  line-height: 1.15;
+}
+.hd__ws-label {
+  color: var(--ar-ink-500);
+  font: 500 var(--ar-fs-xs) var(--ar-font-sans);
+}
+.hd__ws-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ar-ink-900);
+  font: 600 var(--ar-fs-sm) var(--ar-font-sans);
+}
+.hd__ws,
+.hd__group,
+.hd__search,
+.hd__tools,
+.hd__menu {
+  grid-row: 1;
+}
+.hd__tools {
+  grid-column: 3;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: var(--ar-space-1);
+}
+.hd__tool {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ar-radius-control);
+  background: transparent;
+  color: var(--ar-ink-700);
+  cursor: pointer;
+  text-decoration: none;
+}
+.hd__tool:hover {
+  background: var(--ar-bg-100);
+  color: var(--ar-ink-900);
+}
+.hd__tool:focus-visible {
+  outline: 2px solid var(--ar-blue-500);
+  outline-offset: 1px;
+}
+.hd__tool--active,
+.hd__tool--active:hover {
+  background: var(--ar-blue-100);
+  color: var(--ar-blue-600);
+}
+.hd__signout {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ar-space-1h);
+  height: 34px;
+  margin-left: var(--ar-space-1);
+  padding: 0 var(--ar-space-2h);
+  border: 1px solid color-mix(in srgb, var(--ar-red-600) 35%, transparent);
+  border-radius: var(--ar-radius-control);
+  background: transparent;
+  color: var(--ar-red-600);
+  font: 600 var(--ar-fs-sm) var(--ar-font-sans);
+  cursor: pointer;
+}
+.hd__signout:hover,
+.hd__signout:focus-visible {
+  background: var(--ar-red-100);
+  border-color: var(--ar-red-600);
+  outline: none;
+}
+.hd__badge {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 var(--ar-space-1);
+  border-radius: var(--ar-radius-inset);
+  background: var(--ar-red-500);
+  color: #fff; /* style-tokens: allow */
+  font: 600 11px/16px var(--ar-font-sans); /* style-tokens: allow */
+  text-align: center;
+  box-shadow: 0 0 0 2px var(--ar-header-bg);
+  pointer-events: none;
+}
+.hd__group {
+  /* Shares the workspace's cell, pushed to its right edge: it sits just left of the search. */
+  grid-column: 1;
+  justify-self: end;
+}
+.hd__search {
+  grid-column: 2;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ar-space-2);
+  height: 32px;
+  padding: 0 var(--ar-space-2h);
+  border: 1px solid var(--ar-line-200);
+  border-radius: var(--ar-radius-control);
+  background: var(--ar-bg-100);
+  color: var(--ar-ink-500);
+  font: 500 var(--ar-fs-sm) var(--ar-font-sans);
+  cursor: pointer;
+}
+.hd__search:hover {
+  border-color: var(--ar-line-300);
+  background: var(--ar-white);
+  color: var(--ar-ink-800);
+}
+.hd__search:focus-visible {
+  outline: 2px solid var(--ar-blue-500);
+  outline-offset: 1px;
+}
+.hd__search-text {
+  flex: 1;
+  text-align: left;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.hd__kbd {
+  padding: 0 var(--ar-space-1h);
+  background: var(--ar-white);
+  border: 1px solid var(--ar-line-300);
+  border-radius: var(--ar-radius-chip);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
+}
+/* The sidebar is a drawer here: its menu button sits at the left, then the workspace, the search, and the icons. */
+@include bp.shell-drawer {
+  :host {
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 260px) auto;
+    padding: var(--ar-space-1h) var(--ar-space-3);
+  }
+  .hd__menu {
+    display: grid;
+    grid-column: 1;
+  }
+  .hd__ws {
+    grid-column: 2;
+  }
+  .hd__search {
+    grid-column: 3;
+  }
+  .hd__tools {
+    grid-column: 4;
+  }
+  .hd__group {
+    display: none;
+  }
+  .hd__signout {
+    width: 34px;
+    padding: 0;
+    justify-content: center;
+  }
+  .hd__signout-text {
+    display: none;
+  }
+}
+@include bp.small {
+  :host {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+  }
+  .hd__ws {
+    display: none;
+  }
+  .hd__menu {
+    grid-column: 1;
+  }
+  .hd__search {
+    grid-column: 3;
+    width: 34px;
+    justify-content: center;
+    padding: 0;
+  }
+  .hd__search-text,
+  .hd__kbd {
+    display: none;
+  }
+  .hd__tool {
+    width: 32px;
+  }
+  .hd__signout {
+    width: 32px;
+    padding: 0;
+    justify-content: center;
+  }
+  .hd__signout-text {
+    display: none;
+  }
+}

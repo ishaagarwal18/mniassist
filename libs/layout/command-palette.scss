@@ -142,3 +142,152 @@ kbd,
     display: none;
   }
 }
+
+.cp__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.cp__tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+.cp__row {
+  position: relative;
+}
+.cp__star {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  width: 24px;
+  height: 24px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ar-radius-chip);
+  background: transparent;
+  color: var(--ar-ink-500);
+  cursor: pointer;
+  opacity: 0;
+}
+.cp__row:hover .cp__star,
+.cp__star:focus-visible,
+.cp__star--on {
+  opacity: 1;
+}
+.cp__star--on {
+  color: var(--ar-amber-500);
+}
+.cp__star--on ::ng-deep svg {
+  fill: currentColor;
+}
+@media (hover: none) {
+  .cp__star {
+    opacity: 0.6;
+  }
+}
+
+/* With nothing typed the palette is a mega menu: one card per section, each page a coloured icon tile with its name. */
+.cp--mega {
+  width: min(1120px, calc(100vw - var(--ar-space-4) * 2));
+  max-height: min(720px, 84vh);
+  top: 7vh;
+}
+.cp__list--mega {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  align-content: start;
+  gap: var(--ar-space-3);
+  padding: var(--ar-space-3) var(--ar-space-4) var(--ar-space-4);
+  background: var(--ar-bg-50);
+}
+.cp__list--mega .cp__block {
+  min-width: 0;
+  padding: var(--ar-space-3) var(--ar-space-2) var(--ar-space-2);
+  border: 1px solid var(--ar-line-200);
+  border-radius: var(--ar-radius-modal);
+  background: var(--ar-white);
+  --tone: var(--ar-blue-500);
+}
+.cp__list--mega .cp__block[data-tone='green'] {
+  --tone: var(--ar-green-500);
+}
+.cp__list--mega .cp__block[data-tone='amber'] {
+  --tone: var(--ar-amber-500);
+}
+.cp__list--mega .cp__block[data-tone='red'] {
+  --tone: var(--ar-red-500);
+}
+.cp__list--mega .cp__block[data-tone='violet'] {
+  --tone: var(--ar-violet-500);
+}
+.cp__list--mega .cp__block[data-tone='teal'] {
+  --tone: var(--ar-teal-500);
+}
+.cp__list--mega .cp__block[data-tone='info'] {
+  --tone: var(--ar-info-500);
+}
+.cp__list--mega .cp__block[data-tone='ai'] {
+  --tone: var(--ar-ai-500);
+}
+.cp__list--mega .cp__block[data-tone='primary'] {
+  --tone: var(--ar-primary-500);
+}
+.cp__list--mega .cp__block[data-tone='ink'] {
+  --tone: var(--ar-ink-500);
+}
+.cp__list--mega .cp__heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 var(--ar-space-2h) var(--ar-space-2);
+  color: var(--ar-ink-500);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
+  letter-spacing: 0.08em;
+}
+.cp__blurb {
+  color: var(--ar-ink-400);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
+  letter-spacing: 0;
+  text-transform: none;
+}
+.cp__list--mega .cp__opt {
+  gap: var(--ar-space-3);
+  padding: var(--ar-space-1h) var(--ar-space-2h);
+  padding-right: var(--ar-space-8);
+  min-height: 44px;
+}
+.cp__list--mega .cp__tile {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--ar-radius-control);
+  background: var(--tone);
+  color: #fff; /* style-tokens: allow */
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--tone) 40%, transparent);
+}
+.cp__list--mega .cp__label {
+  flex: none;
+  color: var(--ar-ink-900);
+  font: 600 var(--ar-fs-sm) var(--ar-font-sans);
+}
+.cp__hint {
+  color: var(--ar-ink-400);
+  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cp__list--mega .cp__opt:hover,
+.cp__list--mega .cp__opt--active {
+  background: color-mix(in srgb, var(--tone) 10%, transparent);
+}
+.cp__list--mega .cp__opt--active {
+  outline: 2px solid color-mix(in srgb, var(--tone) 55%, transparent);
+  outline-offset: -2px;
+}

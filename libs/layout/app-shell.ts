@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ArSidebar } from './sidebar';
+import { ArHeader } from './header';
 import { ArCommandPalette } from './command-palette';
 import { ArRightSidebar } from './right-sidebar';
 import { NavDrawer } from './nav-drawer';
@@ -36,6 +37,7 @@ import { ArScreenTip } from './screen-tip';
     RouterOutlet,
     ArScreenTip,
     ArSidebar,
+    ArHeader,
     ArCommandPalette,
     ArRightSidebar,
     ArSoftphoneBar,
@@ -58,6 +60,7 @@ import { ArScreenTip } from './screen-tip';
       ></button>
     }
     <main id="main-content" tabindex="-1" class="shell__main">
+      <ar-header />
       @if (!pwa.isOnline()) {
         <div class="shell__banner shell__banner--offline" role="status">
           <ar-icon name="alert" [size]="14" />
