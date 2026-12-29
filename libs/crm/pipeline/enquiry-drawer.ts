@@ -22,7 +22,7 @@ import { ActivityDirectory } from '@autoreach/core/services/activity-directory';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { EnquiryStage, LeadSource, LostReasonCategory } from '@autoreach/api/pipeline';
 import { EnquiryDetail, PipelineStore } from '@autoreach/core/services/pipeline.service';
-import { inrCompact } from '@autoreach/core/util/format';
+import { inrCompact, avatarInitials } from '@autoreach/core/util/format';
 import { ArButton, ArChip, ArDialog, ArSelect, ChipTone, ArState } from '@autoreach/ui';
 import { ArEnquiryActivities } from '../activities/enquiry-activities';
 import { ArSlot } from '@autoreach/ui/slot';
@@ -2680,9 +2680,7 @@ export class ArEnquiryDrawer {
   /** Contact / Company initials avatar */
   protected getInitials(name?: string): string {
     if (!name) return '—';
-    const parts = name.trim().split(/\s+/);
-    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    return avatarInitials(name, 'first-last') || '—';
   }
 
   /** Lead score gauge calculation */

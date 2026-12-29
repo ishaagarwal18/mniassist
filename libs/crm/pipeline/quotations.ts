@@ -1,4 +1,5 @@
 import { PermissionService } from '@abp/ng.core';
+import { avatarInitials } from '@autoreach/core/util/format';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -523,14 +524,7 @@ export class ArQuotations {
   protected customerInitials(q: Quotation): string {
     const name = this.customerName(q).trim();
     if (!name || name === 'Direct Customer' || name === '—') return 'DC';
-    const parts = name
-      .replace(/[^\p{L}\p{N}\s]/gu, '')
-      .trim()
-      .split(/\s+/);
-    if (parts.length >= 2) {
-      return (parts[0][0] + parts[1][0]).toUpperCase();
-    }
-    return name.slice(0, 2).toUpperCase();
+    return avatarInitials(name) || 'DC';
   }
 
   protected enquiryRef(q: Quotation): string {

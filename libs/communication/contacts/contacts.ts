@@ -20,7 +20,7 @@ import { AccountStore } from '@autoreach/core/services/account.store';
 import { ContactService } from '@autoreach/core/services/contact.service';
 import { ConsentSource, Contact, Segment } from '@autoreach/core/models/contact.model';
 import { DecisionRole } from '@autoreach/api/contacts';
-import { count, withPlus } from '@autoreach/core/util/format';
+import { count, withPlus, avatarInitials } from '@autoreach/core/util/format';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArButton } from '@autoreach/ui/button';
 import { ArChip, ChipTone } from '@autoreach/ui/chip';
@@ -383,11 +383,7 @@ export class ArContacts {
 
   protected getInitials(name: string): string {
     if (!name) return 'C';
-    const parts = name.trim().split(/\s+/);
-    if (parts.length >= 2) {
-      return (parts[0][0] + parts[1][0]).toUpperCase();
-    }
-    return parts[0].slice(0, 2).toUpperCase();
+    return avatarInitials(name) || 'C';
   }
 
   /** Accounts to filter by, in tree order, so a plant reads as belonging to its company. */
