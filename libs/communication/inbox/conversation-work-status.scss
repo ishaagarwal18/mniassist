@@ -24,3 +24,5 @@
 .cws__select--hot {
   border-color: var(--attention, #d97706);
 }
+.cws { flex-wrap:nowrap; }
+.cws__select { width:auto; max-width:120px; min-height:32px; }
