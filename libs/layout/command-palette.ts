@@ -24,6 +24,7 @@ import { NAV, visibleForSetup } from './nav.model';
 import { RecentsStore } from './recents.store';
 import { FavouritesStore } from './favourites.store';
 import { NAV_SECTIONS, WORK_CARD, sectionOfHeading } from './nav-sections';
+import { NAV_DESCRIPTIONS } from './nav-descriptions';
 
 interface Section {
   readonly title: string | null;
@@ -98,6 +99,14 @@ interface Section {
                 </div>
               }
               @for (entry of section.entries; track entry.id; let i = $index) {
+                @if (
+                  section.grouped &&
+                  !query().trim() &&
+                  entry.heading !== section.title &&
+                  (i === 0 || section.entries[i - 1].heading !== entry.heading)
+                ) {
+                  <div class="cp__sub" role="presentation">{{ i18n.t(entry.heading) }}</div>
+                }
                 <div class="cp__row">
                   <button
                     type="button"
@@ -112,8 +121,8 @@ interface Section {
                     <span class="cp__tile"><ar-icon [name]="entry.icon" [size]="16" /></span>
                     <span class="cp__text">
                       <span class="cp__label" translate="no">{{ i18n.t(entry.label) }}</span>
-                      @if (section.grouped && !query().trim()) {
-                        <span class="cp__hint">{{ i18n.t(entry.heading) }}</span>
+                      @if (entry.description && !query().trim()) {
+                        <span class="cp__hint">{{ i18n.t(entry.description) }}</span>
                       }
                     </span>
                     @if (entry.kind !== 'create' && query().trim()) {
@@ -194,6 +203,7 @@ export class ArCommandPalette {
           route: item.route,
           icon: item.icon,
           kind: 'page',
+          description: NAV_DESCRIPTIONS[item.route],
         })),
     );
   });
@@ -209,6 +219,7 @@ export class ArCommandPalette {
       icon: a.icon,
       kind: 'create',
       keywords: a.keywords,
+      description: a.description,
     }));
   });
 

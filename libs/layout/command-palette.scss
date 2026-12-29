@@ -201,7 +201,7 @@ kbd,
 }
 .cp__list--mega {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   align-content: start;
   gap: var(--ar-space-3);
   padding: var(--ar-space-3) var(--ar-space-4) var(--ar-space-4);
@@ -276,12 +276,11 @@ kbd,
   color: var(--ar-ink-900);
   font: 600 var(--ar-fs-sm) var(--ar-font-sans);
 }
+/* A description may take two lines rather than being cut off. */
 .cp__hint {
-  color: var(--ar-ink-400);
-  font: 400 var(--ar-fs-xs) var(--ar-font-sans);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  color: var(--ar-ink-500);
+  font: 400 var(--ar-fs-xs)/1.35 var(--ar-font-sans);
+  white-space: normal;
 }
 .cp__list--mega .cp__opt:hover,
 .cp__list--mega .cp__opt--active {
@@ -290,4 +289,12 @@ kbd,
 .cp__list--mega .cp__opt--active {
   outline: 2px solid color-mix(in srgb, var(--tone) 55%, transparent);
   outline-offset: -2px;
+}
+
+.cp__sub {
+  padding: var(--ar-space-2) var(--ar-space-2h) var(--ar-space-1);
+  color: var(--ar-ink-400);
+  font: 600 var(--ar-fs-xs) var(--ar-font-sans);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
