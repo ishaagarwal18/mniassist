@@ -11,6 +11,8 @@ export interface PaletteEntry {
   readonly kind: 'page' | 'create';
   /** Extra words that find it ("invoice" finds "Sales invoices"; "po" finds a purchase order). */
   readonly keywords?: string;
+  /** One line on what it is, shown under the name in the mega menu. */
+  readonly description?: string;
 }
 
 /** A "create" action. It shows only for someone who may open `requires`, a menu page, so it shares that page's guards. */
@@ -20,13 +22,21 @@ export interface QuickAction {
   readonly icon: NavItem['icon'];
   readonly requires: string;
   readonly keywords?: string;
+  readonly description?: string;
 }
 
 export const QUICK_ACTIONS: readonly QuickAction[] = [
-  { label: 'New enquiry', route: '/enquiries/new', icon: 'enquiry', requires: '/enquiries' },
+  {
+    label: 'New enquiry',
+    route: '/enquiries/new',
+    description: 'Log a new lead',
+    icon: 'enquiry',
+    requires: '/enquiries',
+  },
   {
     label: 'New quotation',
     route: '/quotations/new',
+    description: 'Price a job for a customer',
     icon: 'quotation',
     requires: '/quotations',
     keywords: 'quote',
@@ -34,6 +44,7 @@ export const QUICK_ACTIONS: readonly QuickAction[] = [
   {
     label: 'New sales order',
     route: '/sales/orders/new',
+    description: 'Record a confirmed order',
     icon: 'sales-orders',
     requires: '/sales/orders',
     keywords: 'so',
@@ -41,6 +52,7 @@ export const QUICK_ACTIONS: readonly QuickAction[] = [
   {
     label: 'New sales invoice',
     route: '/sales/invoices/new',
+    description: 'Bill a customer',
     icon: 'sales-invoices',
     requires: '/sales/invoices',
     keywords: 'bill',
@@ -48,6 +60,7 @@ export const QUICK_ACTIONS: readonly QuickAction[] = [
   {
     label: 'New purchase order',
     route: '/purchasing/orders/new',
+    description: 'Order from a supplier',
     icon: 'document',
     requires: '/purchasing/requisitions',
     keywords: 'po buy',
@@ -55,6 +68,7 @@ export const QUICK_ACTIONS: readonly QuickAction[] = [
   {
     label: 'New contact',
     route: '/contacts/new',
+    description: 'Add a person',
     icon: 'contacts',
     requires: '/contacts',
     keywords: 'customer person',
@@ -62,6 +76,7 @@ export const QUICK_ACTIONS: readonly QuickAction[] = [
   {
     label: 'New account',
     route: '/contacts/accounts/new',
+    description: 'Add a company',
     icon: 'accounts',
     requires: '/contacts/accounts',
     keywords: 'company customer plant',
@@ -69,11 +84,18 @@ export const QUICK_ACTIONS: readonly QuickAction[] = [
   {
     label: 'New campaign',
     route: '/campaigns/new',
+    description: 'Message many contacts at once',
     icon: 'campaign',
     requires: '/campaigns',
     keywords: 'broadcast',
   },
-  { label: 'New project', route: '/projects/new', icon: 'projects', requires: '/projects' },
+  {
+    label: 'New project',
+    route: '/projects/new',
+    description: 'Start a larger job',
+    icon: 'projects',
+    requires: '/projects',
+  },
 ];
 
 /** What the person typed, as lower-case words; empty for a blank box. */
