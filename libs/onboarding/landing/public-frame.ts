@@ -134,6 +134,7 @@ export const INDUSTRY_LINKS = [
         <span>© {{ year }} Emnisoft Pvt Ltd. MNI Assist is a product of Emnisoft Pvt Ltd.</span>
         <nav aria-label="More">
           <a [routerLink]="publicHome">Plans and features</a>
+          <a routerLink="/editions">Editions</a>
           <a routerLink="/roi">ROI calculator</a>
           <a routerLink="/privacy">Privacy policy</a>
         </nav>
