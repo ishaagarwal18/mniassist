@@ -1,3 +1,4 @@
+@use 'breakpoints' as bp;
 /* Workflow sections: a row with a count and a chevron, and its pages listed underneath. */
 .sb__section {
   display: flex;
@@ -92,4 +93,13 @@
 :host(.sb--collapsed) .sb__count,
 :host(.sb--collapsed) .sb__chev {
   display: none;
+}
+
+@include bp.touch {
+  .sb__sublink {
+    min-height: 44px;
+  }
+  .sb__row .sb__sublink {
+    padding-right: 44px;
+  }
 }
