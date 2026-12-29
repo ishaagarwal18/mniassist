@@ -139,3 +139,38 @@ h1, h2, h3, p, blockquote { overflow-wrap:break-word; }
   .hero__cta { flex-direction:column; align-items:stretch; }
   .hero__cta .btn { white-space:normal; }
 }
+
+/* Status labels keep switching between problem and fix. */
+.band--entered .fix__swap i { animation:lm-problem 5s infinite; }
+.band--entered .fix__swap b { animation:lm-fixed 5s infinite; }
+.band--entered .fix__chat { animation:lm-gather 5s infinite; }
+.band--entered .fix__bell { animation:lm-ring .5s 4; }
+@keyframes lm-problem { 0%,42%,100% { opacity:1; } 50%,92% { opacity:0; } }
+@keyframes lm-fixed { 0%,42%,100% { opacity:0; scale:.6; } 50%,92% { opacity:1; scale:1; } }
+@keyframes lm-gather { 0%,30%,100% { translate:var(--lm-dx,60px) 0; rotate:var(--lm-r,-14deg); } 50%,90% { translate:0; rotate:0deg; } }
+
+/* Four hero steps: one straight line, or a timeline on very narrow phones. */
+.lm-flow { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; max-width:620px; }
+.lm-flow li { position:relative; display:grid; place-items:center; text-align:center; border-radius:12px; padding:8px 4px; font-size:.75rem; }
+.lm-flow li + li::before { content:''; position:absolute; right:100%; top:50%; width:14px; height:2px; background:#22d3ee; } /* style-tokens: allow */
+@include bp.phone {
+  .lm-flow { grid-template-columns:1fr; }
+  .lm-flow li + li::before { right:auto; left:50%; top:auto; bottom:100%; width:2px; height:14px; }
+}
+
+/* Remaining purple headings and badges */
+.eyebrow { color:#0369a1; background:#e0f2fe; border-color:#7dd3fc; } /* style-tokens: allow */
+.hero .eyebrow, #how .eyebrow { color:#67e8f9; background:rgba(6,182,212,.12); border-color:rgba(6,182,212,.35); } /* style-tokens: allow */
+.hero__estimate, .hero__estimate a { color:#67e8f9; } /* style-tokens: allow */
+#industries, #industries.band { overflow:visible; }
+#industries h2, #estimate h2 { color:#0c4a6e; } /* style-tokens: allow */
+.estimate-band__formula, .estimate-band__grid p:not(.eyebrow) { color:#0c4a6e; } /* style-tokens: allow */
+.estimate-band__formula { background:#e0f2fe; border-color:#7dd3fc; } /* style-tokens: allow */
+
+/* AI showcase on navy; follow-up calculator in one centred card. */
+#ai { background:radial-gradient(circle at 80% 30%,#0e3a5c,transparent 55%),#0a1428; } /* style-tokens: allow */
+#estimate { background:#ecfeff; } /* style-tokens: allow */
+.estimate-band__grid { grid-template-columns:minmax(0,1fr); gap:32px; }
+.estimate-band__copy { text-align:center; justify-self:center; max-width:680px; }
+.estimate-band__copy p:not(.eyebrow) { margin-inline:auto; }
+.estimate-band__formula { display:inline-block; }
