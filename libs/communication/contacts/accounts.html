@@ -24,7 +24,7 @@
   <section class="acc-stats" aria-label="Account Overview Metrics">
     <div class="acc-stat-card">
       <div class="acc-stat-card__icon acc-stat-card__icon--blue">
-        <ar-icon name="accounts" [size]="20" />
+        <ar-icon name="accounts" [size]="16" />
       </div>
       <div class="acc-stat-card__content">
         <span class="acc-stat-card__label">Total Accounts</span>
@@ -37,7 +37,7 @@
 
     <div class="acc-stat-card">
       <div class="acc-stat-card__icon acc-stat-card__icon--teal">
-        <ar-icon name="workspaces" [size]="20" />
+        <ar-icon name="workspaces" [size]="16" />
       </div>
       <div class="acc-stat-card__content">
         <span class="acc-stat-card__label">Corporate Groups</span>
@@ -48,7 +48,7 @@
 
     <div class="acc-stat-card">
       <div class="acc-stat-card__icon acc-stat-card__icon--amber">
-        <ar-icon name="tower" [size]="20" />
+        <ar-icon name="tower" [size]="16" />
       </div>
       <div class="acc-stat-card__content">
         <span class="acc-stat-card__label">Plants &amp; Subsidiaries</span>
@@ -59,7 +59,7 @@
 
     <div class="acc-stat-card">
       <div class="acc-stat-card__icon acc-stat-card__icon--purple">
-        <ar-icon name="contacts" [size]="20" />
+        <ar-icon name="contacts" [size]="16" />
       </div>
       <div class="acc-stat-card__content">
         <span class="acc-stat-card__label">Linked Contacts</span>
@@ -156,300 +156,470 @@
       </div>
 
       <div class="acc-toolbar-actions">
-        <button
-          type="button"
-          class="acc-tool-btn"
-          title="Expand all account hierarchies"
-          (click)="expandAll()"
-        >
-          <ar-icon name="chevdown" [size]="13" />
-          <span>Expand all</span>
-        </button>
-        <button
-          type="button"
-          class="acc-tool-btn"
-          title="Collapse all account hierarchies"
-          (click)="collapseAll()"
-        >
-          <ar-icon name="chevron" [size]="13" class="acc-rotate-270" />
-          <span>Collapse all</span>
-        </button>
-        <div class="acc-toolbar-divider" aria-hidden="true"></div>
-        <button
-          type="button"
-          class="acc-tool-btn"
-          title="Export accounts to Excel (.xlsx)"
-          (click)="exportExcel()"
-        >
-          <ar-icon name="upload" [size]="13" class="acc-rotate-180" />
-          <span>Excel</span>
-        </button>
-        <button
-          type="button"
-          class="acc-tool-btn"
-          title="Export accounts to CSV (.csv)"
-          (click)="exportCsv()"
-        >
-          <ar-icon name="copy" [size]="13" />
-          <span>CSV</span>
-        </button>
+        @if (!cardMode()) {
+          <button
+            type="button"
+            class="acc-tool-btn"
+            title="Expand all account hierarchies"
+            (click)="expandAll()"
+          >
+            <ar-icon name="chevdown" [size]="13" />
+            <span>Expand all</span>
+          </button>
+          <button
+            type="button"
+            class="acc-tool-btn"
+            title="Collapse all account hierarchies"
+            (click)="collapseAll()"
+          >
+            <ar-icon name="chevron" [size]="13" class="acc-rotate-270" />
+            <span>Collapse all</span>
+          </button>
+          <div class="acc-toolbar-divider" aria-hidden="true"></div>
+          <button
+            type="button"
+            class="acc-tool-btn"
+            title="Export accounts to Excel (.xlsx)"
+            (click)="exportExcel()"
+          >
+            <ar-icon name="upload" [size]="13" class="acc-rotate-180" />
+            <span>Excel</span>
+          </button>
+          <button
+            type="button"
+            class="acc-tool-btn"
+            title="Export accounts to CSV (.csv)"
+            (click)="exportCsv()"
+          >
+            <ar-icon name="copy" [size]="13" />
+            <span>CSV</span>
+          </button>
+        }
       </div>
     </div>
   </div>
 
   <!-- Syncfusion Hierarchical TreeGrid in Modern Card -->
   <div class="acc-table-card">
-    <ejs-treegrid
-      #treegrid
-      id="accounts-treegrid"
-      class="ar-grid acc-treegrid"
-      width="100%"
-      [dataSource]="treeData()"
-      idMapping="id"
-      parentIdMapping="parentId"
-      [treeColumnIndex]="0"
-      [allowPaging]="true"
-      [pageSettings]="pageSettings"
-      [allowSorting]="true"
-      [allowFiltering]="true"
-      [filterSettings]="filterSettings"
-      [toolbar]="toolbarOptions"
-      [allowExcelExport]="true"
-      (toolbarClick)="onToolbarClick($event)"
-      gridLines="Horizontal"
-      [enableHover]="true"
-      [allowSelection]="false"
-      [allowResizing]="true"
-    >
-      <e-columns>
-        <e-column field="name" headerText="Account" minWidth="260">
-          <ng-template #template let-r>
-            <div class="ac-cell-account">
+    @if (cardMode()) {
+      <!-- Small screens: one card per account, as the Contacts grid does; the hierarchy shows as indentation. -->
+      <div class="acc-cards">
+        @for (r of cardRows(); track r.id) {
+          <article class="acc-card" [style.margin-left.px]="(r.depth - 1) * 14">
+            <header class="acc-card__head">
               <div class="ac-cell-avatar" [class.ac-cell-avatar--group]="r.parentId === null">
                 <ar-icon [name]="r.parentId === null ? 'workspaces' : 'tower'" [size]="15" />
               </div>
-              <div class="ac-cell-details">
-                <div class="ac-cell-header">
-                  <span class="ac-account-name" [title]="r.name">{{ r.name }}</span>
-                  @if (r.parentId === null) {
-                    <span
-                      class="ac-type-badge ac-type-badge--group"
-                      title="Top-level Corporate Group"
-                    >
-                      Group
-                    </span>
-                  } @else {
-                    <span
-                      class="ac-type-badge ac-type-badge--plant"
-                      title="Subsidiary or plant under parent"
-                    >
-                      Plant
-                    </span>
+              <span class="ac-account-name" [title]="r.name">{{ r.name }}</span>
+              @if (r.parentId === null) {
+                <span class="ac-type-badge ac-type-badge--group">Group</span>
+              } @else {
+                <span class="ac-type-badge ac-type-badge--plant">Plant</span>
+              }
+            </header>
+            @if (r.website) {
+              <a
+                class="ac-web-link"
+                [href]="sanitizeUrl(r.website)"
+                target="_blank"
+                rel="noopener noreferrer"
+                [title]="r.website"
+              >
+                <ar-icon name="globe" [size]="11" />
+                <span>{{ r.website }}</span>
+              </a>
+            }
+            <dl class="acc-card__meta">
+              @if (r.industry && r.industry !== '—') {
+                <dt>Industry</dt>
+                <dd>{{ r.industry }}</dd>
+              }
+              @if ((r.location && r.location !== '—') || r.address) {
+                <dt>Location</dt>
+                <dd>
+                  {{ r.location && r.location !== '—' ? r.location : '' }}
+                  @if (r.address) {
+                    <span class="ac-loc-address">{{ r.address }}</span>
                   }
-                </div>
-                @if (r.website) {
-                  <a
-                    class="ac-web-link"
-                    [href]="sanitizeUrl(r.website)"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    (click)="$event.stopPropagation()"
-                    [title]="r.website"
+                </dd>
+              }
+              <dt>Hierarchy</dt>
+              <dd>
+                @if (r.childCount > 0) {
+                  {{ r.childCount }} subsidiar{{ r.childCount === 1 ? 'y' : 'ies' }}
+                } @else if (r.depth > 1) {
+                  Level {{ r.depth }} plant
+                } @else {
+                  Independent
+                }
+              </dd>
+            </dl>
+            <footer class="acc-card__foot">
+              <button
+                type="button"
+                class="ac-contacts-btn"
+                [title]="'View all contacts at ' + r.name"
+                (click)="openPeople(r.account, r.subtreeContacts !== r.account.contactCount)"
+              >
+                <span
+                  class="ac-contacts-pill"
+                  [class.ac-contacts-pill--has]="r.contactCount > 0"
+                  [class.ac-contacts-pill--empty]="r.contactCount === 0"
+                >
+                  <ar-icon name="contacts" [size]="13" />
+                  <span
+                    >{{ r.contactCount }} {{ r.contactCount === 1 ? 'contact' : 'contacts' }}</span
                   >
-                    <ar-icon name="globe" [size]="11" />
-                    <span>{{ r.website }}</span>
+                </span>
+              </button>
+              <div class="ac-row-actions">
+                <a
+                  ar-button
+                  variant="primary"
+                  class="ac-action-btn ac-action-btn--primary"
+                  title="Rollup financial &amp; pipeline metrics"
+                  [routerLink]="['/contacts/accounts', r.id, 'rollup']"
+                >
+                  <ar-icon name="analytics" [size]="13" />
+                </a>
+                @if (canView360()) {
+                  <a
+                    ar-button
+                    variant="ghost"
+                    class="ac-action-btn"
+                    title="Customer overview for {{ r.name }}"
+                    [routerLink]="['/contacts/accounts', r.id, '360']"
+                  >
+                    <ar-icon name="contacts" [size]="13" />
                   </a>
                 }
+                @if (canBuyers()) {
+                  <a
+                    ar-button
+                    variant="ghost"
+                    class="ac-action-btn"
+                    title="Buyers and credit at {{ r.name }}"
+                    routerLink="/contacts/accounts/credit"
+                    [queryParams]="{ account: r.id }"
+                  >
+                    <ar-icon name="billing" [size]="13" />
+                  </a>
+                }
+                @if (canCreate() && r.depth < maxDepth) {
+                  <a
+                    ar-button
+                    variant="ghost"
+                    class="ac-action-btn"
+                    title="Add plant or subsidiary under {{ r.name }}"
+                    [routerLink]="['/contacts/accounts/new']"
+                    [queryParams]="{ parentId: r.id }"
+                  >
+                    <ar-icon name="plus" [size]="13" />
+                  </a>
+                }
+                @if (canUpdate()) {
+                  <a
+                    ar-button
+                    variant="ghost"
+                    class="ac-action-btn"
+                    title="Edit account details"
+                    [routerLink]="['/contacts/accounts', r.id, 'edit']"
+                  >
+                    <ar-icon name="edit" [size]="13" />
+                  </a>
+                }
+                @if (canDelete()) {
+                  <button
+                    ar-button
+                    variant="ghost"
+                    class="ac-action-btn ac-action-btn--danger"
+                    title="Delete account"
+                    (click)="remove(r.account)"
+                  >
+                    <ar-icon name="trash" [size]="13" />
+                  </button>
+                }
               </div>
-            </div>
-          </ng-template>
-        </e-column>
-
-        <e-column field="industry" headerText="Industry" width="160" minWidth="130">
-          <ng-template #template let-r>
-            @if (r.industry && r.industry !== '—') {
-              <span class="ac-industry-chip">{{ r.industry }}</span>
-            } @else {
-              <span class="ac-cell-muted">—</span>
-            }
-          </ng-template>
-        </e-column>
-
-        <e-column field="location" headerText="Location &amp; Address" width="200" minWidth="170">
-          <ng-template #template let-r>
-            <div class="ac-cell-loc">
-              @if (r.location && r.location !== '—') {
-                <div class="ac-loc-city">
-                  <ar-icon name="globe" [size]="12" />
-                  <span>{{ r.location }}</span>
+            </footer>
+          </article>
+        } @empty {
+          <div class="acc-empty">
+            <p class="acc-empty__title">
+              {{ loading() ? 'Loading accounts…' : 'No accounts match the active filter.' }}
+            </p>
+          </div>
+        }
+        @if (cardRows().length < cardMatches()) {
+          <button type="button" class="acc-tool-btn acc-cards__more" (click)="showMoreCards()">
+            Show more ({{ cardMatches() - cardRows().length }} left)
+          </button>
+        }
+      </div>
+    } @else {
+      <ejs-treegrid
+        #treegrid
+        id="accounts-treegrid"
+        class="ar-grid acc-treegrid"
+        width="100%"
+        [dataSource]="treeData()"
+        idMapping="id"
+        parentIdMapping="parentId"
+        [treeColumnIndex]="0"
+        [allowPaging]="true"
+        [pageSettings]="pageSettings"
+        [allowSorting]="true"
+        [allowFiltering]="true"
+        [filterSettings]="filterSettings"
+        [toolbar]="toolbarOptions"
+        [allowExcelExport]="true"
+        (toolbarClick)="onToolbarClick($event)"
+        gridLines="Horizontal"
+        [enableHover]="true"
+        [allowSelection]="false"
+        [allowResizing]="true"
+      >
+        <e-columns>
+          <e-column field="name" headerText="Account" minWidth="260">
+            <ng-template #template let-r>
+              <div class="ac-cell-account">
+                <div class="ac-cell-avatar" [class.ac-cell-avatar--group]="r.parentId === null">
+                  <ar-icon [name]="r.parentId === null ? 'workspaces' : 'tower'" [size]="15" />
                 </div>
-              }
-              @if (r.address) {
-                <span class="ac-loc-address" [title]="r.address">{{ r.address }}</span>
-              } @else if (!r.location || r.location === '—') {
+                <div class="ac-cell-details">
+                  <div class="ac-cell-header">
+                    <span class="ac-account-name" [title]="r.name">{{ r.name }}</span>
+                    @if (r.parentId === null) {
+                      <span
+                        class="ac-type-badge ac-type-badge--group"
+                        title="Top-level Corporate Group"
+                      >
+                        Group
+                      </span>
+                    } @else {
+                      <span
+                        class="ac-type-badge ac-type-badge--plant"
+                        title="Subsidiary or plant under parent"
+                      >
+                        Plant
+                      </span>
+                    }
+                  </div>
+                  @if (r.website) {
+                    <a
+                      class="ac-web-link"
+                      [href]="sanitizeUrl(r.website)"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      (click)="$event.stopPropagation()"
+                      [title]="r.website"
+                    >
+                      <ar-icon name="globe" [size]="11" />
+                      <span>{{ r.website }}</span>
+                    </a>
+                  }
+                </div>
+              </div>
+            </ng-template>
+          </e-column>
+
+          <e-column
+            field="industry"
+            headerText="Industry"
+            width="130"
+            minWidth="110"
+            hideAtMedia="(min-width: 1280px)"
+          >
+            <ng-template #template let-r>
+              @if (r.industry && r.industry !== '—') {
+                <span class="ac-industry-chip">{{ r.industry }}</span>
+              } @else {
                 <span class="ac-cell-muted">—</span>
               }
-            </div>
-          </ng-template>
-        </e-column>
+            </ng-template>
+          </e-column>
 
-        <e-column field="childCount" headerText="Hierarchy" width="150" minWidth="130">
-          <ng-template #template let-r>
-            @if (r.childCount > 0) {
-              <span
-                class="ac-hier-badge ac-hier-badge--group"
-                title="Corporate group with child subsidiaries"
-              >
-                <ar-icon name="flow" [size]="12" />
-                <span>{{ r.childCount }} subsidiar{{ r.childCount === 1 ? 'y' : 'ies' }}</span>
-              </span>
-            } @else if (r.depth > 1) {
-              <span
-                class="ac-hier-badge ac-hier-badge--plant"
-                title="Subsidiary plant at hierarchy level {{ r.depth }}"
-              >
-                <ar-icon name="tower" [size]="11" />
-                <span>Level {{ r.depth }} Plant</span>
-              </span>
-            } @else {
-              <span class="ac-hier-badge ac-hier-badge--solo" title="Independent account">
-                <span>Independent</span>
-              </span>
-            }
-          </ng-template>
-        </e-column>
-
-        <e-column field="contactCount" headerText="Contacts" width="150" minWidth="130">
-          <ng-template #template let-r>
-            <button
-              type="button"
-              class="ac-contacts-btn"
-              [title]="'View all contacts at ' + r.name"
-              (click)="
-                openPeople(r.account, r.subtreeContacts !== r.account.contactCount);
-                $event.stopPropagation()
-              "
-            >
-              <span
-                class="ac-contacts-pill"
-                [class.ac-contacts-pill--has]="r.contactCount > 0"
-                [class.ac-contacts-pill--empty]="r.contactCount === 0"
-              >
-                <ar-icon name="contacts" [size]="13" />
-                <span
-                  >{{ r.contactCount }} {{ r.contactCount === 1 ? 'contact' : 'contacts' }}</span
-                >
-                @if (r.childCount > 0 && r.subtreeContacts !== r.account.contactCount) {
-                  <span class="ac-contacts-total">· {{ r.subtreeContacts }} total</span>
+          <e-column field="location" headerText="Location &amp; Address" width="170" minWidth="140">
+            <ng-template #template let-r>
+              <div class="ac-cell-loc">
+                @if (r.location && r.location !== '—') {
+                  <div class="ac-loc-city">
+                    <ar-icon name="globe" [size]="12" />
+                    <span>{{ r.location }}</span>
+                  </div>
                 }
-              </span>
-            </button>
-          </ng-template>
-        </e-column>
+                @if (r.address) {
+                  <span class="ac-loc-address" [title]="r.address">{{ r.address }}</span>
+                } @else if (!r.location || r.location === '—') {
+                  <span class="ac-cell-muted">—</span>
+                }
+              </div>
+            </ng-template>
+          </e-column>
 
-        <e-column headerText="Actions" width="240" minWidth="230" textAlign="Right">
-          <ng-template #template let-r>
-            <div class="ac-row-actions" (click)="$event.stopPropagation()">
+          <e-column
+            field="childCount"
+            headerText="Hierarchy"
+            width="140"
+            minWidth="120"
+            hideAtMedia="(min-width: 1200px)"
+          >
+            <ng-template #template let-r>
+              @if (r.childCount > 0) {
+                <span
+                  class="ac-hier-badge ac-hier-badge--group"
+                  title="Corporate group with child subsidiaries"
+                >
+                  <ar-icon name="flow" [size]="12" />
+                  <span>{{ r.childCount }} subsidiar{{ r.childCount === 1 ? 'y' : 'ies' }}</span>
+                </span>
+              } @else if (r.depth > 1) {
+                <span
+                  class="ac-hier-badge ac-hier-badge--plant"
+                  title="Subsidiary plant at hierarchy level {{ r.depth }}"
+                >
+                  <ar-icon name="tower" [size]="11" />
+                  <span>Level {{ r.depth }} Plant</span>
+                </span>
+              } @else {
+                <span class="ac-hier-badge ac-hier-badge--solo" title="Independent account">
+                  <span>Independent</span>
+                </span>
+              }
+            </ng-template>
+          </e-column>
+
+          <e-column field="contactCount" headerText="Contacts" width="110" minWidth="100">
+            <ng-template #template let-r>
+              <button
+                type="button"
+                class="ac-contacts-btn"
+                [title]="'View all contacts at ' + r.name"
+                (click)="
+                  openPeople(r.account, r.subtreeContacts !== r.account.contactCount);
+                  $event.stopPropagation()
+                "
+              >
+                <span
+                  class="ac-contacts-pill"
+                  [class.ac-contacts-pill--has]="r.contactCount > 0"
+                  [class.ac-contacts-pill--empty]="r.contactCount === 0"
+                >
+                  <ar-icon name="contacts" [size]="13" />
+                  <span
+                    >{{ r.contactCount }} {{ r.contactCount === 1 ? 'contact' : 'contacts' }}</span
+                  >
+                  @if (r.childCount > 0 && r.subtreeContacts !== r.account.contactCount) {
+                    <span class="ac-contacts-total">· {{ r.subtreeContacts }} total</span>
+                  }
+                </span>
+              </button>
+            </ng-template>
+          </e-column>
+
+          <e-column headerText="Actions" width="220" minWidth="210" textAlign="Right">
+            <ng-template #template let-r>
+              <div class="ac-row-actions" (click)="$event.stopPropagation()">
+                <a
+                  ar-button
+                  variant="primary"
+                  class="ac-action-btn ac-action-btn--primary"
+                  title="Rollup financial &amp; pipeline metrics"
+                  [routerLink]="['/contacts/accounts', r.id, 'rollup']"
+                >
+                  <ar-icon name="analytics" [size]="13" />
+                </a>
+                @if (canView360()) {
+                  <a
+                    ar-button
+                    variant="ghost"
+                    class="ac-action-btn"
+                    title="Customer overview for {{ r.name }}"
+                    [routerLink]="['/contacts/accounts', r.id, '360']"
+                  >
+                    <ar-icon name="contacts" [size]="13" />
+                  </a>
+                }
+                @if (canBuyers()) {
+                  <a
+                    ar-button
+                    variant="ghost"
+                    class="ac-action-btn"
+                    title="Buyers and credit at {{ r.name }}"
+                    routerLink="/contacts/accounts/credit"
+                    [queryParams]="{ account: r.id }"
+                  >
+                    <ar-icon name="billing" [size]="13" />
+                  </a>
+                }
+                @if (canCreate() && r.depth < maxDepth) {
+                  <a
+                    ar-button
+                    variant="ghost"
+                    class="ac-action-btn"
+                    title="Add plant or subsidiary under {{ r.name }}"
+                    [routerLink]="['/contacts/accounts/new']"
+                    [queryParams]="{ parentId: r.id }"
+                  >
+                    <ar-icon name="plus" [size]="13" />
+                  </a>
+                }
+                @if (canUpdate()) {
+                  <a
+                    ar-button
+                    variant="ghost"
+                    class="ac-action-btn"
+                    title="Edit account details"
+                    [routerLink]="['/contacts/accounts', r.id, 'edit']"
+                  >
+                    <ar-icon name="edit" [size]="13" />
+                  </a>
+                }
+                @if (canDelete()) {
+                  <button
+                    ar-button
+                    variant="ghost"
+                    class="ac-action-btn ac-action-btn--danger"
+                    title="Delete account"
+                    (click)="remove(r.account)"
+                  >
+                    <ar-icon name="trash" [size]="13" />
+                  </button>
+                }
+              </div>
+            </ng-template>
+          </e-column>
+        </e-columns>
+
+        <ng-template #emptyRecordTemplate>
+          <div class="acc-empty">
+            <div class="acc-empty__icon">
+              <ar-icon name="workspaces" [size]="32" />
+            </div>
+            <p class="acc-empty__title">
+              {{ loading() ? 'Loading accounts…' : 'No accounts match the active filter.' }}
+            </p>
+            <p class="acc-empty__desc">
+              {{
+                loading()
+                  ? 'Fetching account tree and corporate hierarchy…'
+                  : 'Group companies, plants, and manufacturing facilities under your corporate accounts.'
+              }}
+            </p>
+            @if (!loading() && canCreate()) {
               <a
                 ar-button
                 variant="primary"
-                class="ac-action-btn ac-action-btn--primary"
-                title="Rollup financial &amp; pipeline metrics"
-                [routerLink]="['/contacts/accounts', r.id, 'rollup']"
+                size="sm"
+                icon="plus"
+                [routerLink]="['/contacts/accounts/new']"
               >
-                <ar-icon name="analytics" [size]="13" />
+                New account
               </a>
-              @if (canView360()) {
-                <a
-                  ar-button
-                  variant="ghost"
-                  class="ac-action-btn"
-                  title="Customer overview for {{ r.name }}"
-                  [routerLink]="['/contacts/accounts', r.id, '360']"
-                >
-                  <ar-icon name="contacts" [size]="13" />
-                </a>
-              }
-              @if (canBuyers()) {
-                <a
-                  ar-button
-                  variant="ghost"
-                  class="ac-action-btn"
-                  title="Buyers and credit at {{ r.name }}"
-                  routerLink="/contacts/accounts/credit"
-                  [queryParams]="{ account: r.id }"
-                >
-                  <ar-icon name="billing" [size]="13" />
-                </a>
-              }
-              @if (canCreate() && r.depth < maxDepth) {
-                <a
-                  ar-button
-                  variant="ghost"
-                  class="ac-action-btn"
-                  title="Add plant or subsidiary under {{ r.name }}"
-                  [routerLink]="['/contacts/accounts/new']"
-                  [queryParams]="{ parentId: r.id }"
-                >
-                  <ar-icon name="plus" [size]="13" />
-                </a>
-              }
-              @if (canUpdate()) {
-                <a
-                  ar-button
-                  variant="ghost"
-                  class="ac-action-btn"
-                  title="Edit account details"
-                  [routerLink]="['/contacts/accounts', r.id, 'edit']"
-                >
-                  <ar-icon name="edit" [size]="13" />
-                </a>
-              }
-              @if (canDelete()) {
-                <button
-                  ar-button
-                  variant="ghost"
-                  class="ac-action-btn ac-action-btn--danger"
-                  title="Delete account"
-                  (click)="remove(r.account)"
-                >
-                  <ar-icon name="trash" [size]="13" />
-                </button>
-              }
-            </div>
-          </ng-template>
-        </e-column>
-      </e-columns>
-
-      <ng-template #emptyRecordTemplate>
-        <div class="acc-empty">
-          <div class="acc-empty__icon">
-            <ar-icon name="workspaces" [size]="32" />
+            }
           </div>
-          <p class="acc-empty__title">
-            {{ loading() ? 'Loading accounts…' : 'No accounts match the active filter.' }}
-          </p>
-          <p class="acc-empty__desc">
-            {{
-              loading()
-                ? 'Fetching account tree and corporate hierarchy…'
-                : 'Group companies, plants, and manufacturing facilities under your corporate accounts.'
-            }}
-          </p>
-          @if (!loading() && canCreate()) {
-            <a
-              ar-button
-              variant="primary"
-              size="sm"
-              icon="plus"
-              [routerLink]="['/contacts/accounts/new']"
-            >
-              New account
-            </a>
-          }
-        </div>
-      </ng-template>
-    </ejs-treegrid>
+        </ng-template>
+      </ejs-treegrid>
+    }
   </div>
 </div>
 

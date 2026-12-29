@@ -43,7 +43,7 @@ import { ContactService } from '@autoreach/core/services/contact.service';
 import { ArContactDialog } from './contact-dialog';
 import { readApiError, readError } from '@autoreach/core/util/api-error';
 import { ArTopbar } from '@autoreach/layout/topbar';
-import { ArAvatar, ArButton, ArDialog, ArIcon, ArState } from '@autoreach/ui';
+import { ArAvatar, ArButton, ArDialog, ArIcon, ArState, COMPACT_WIDTH } from '@autoreach/ui';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { grantedPolicy } from '@autoreach/core/auth/permission';
@@ -118,7 +118,7 @@ const BLANK: Draft = {
   encapsulation: ViewEncapsulation.None,
   templateUrl: './accounts.html',
   // Split so each part stays under the 16 kB per-stylesheet budget; applied in this order.
-  styleUrls: ['./accounts.scss', './accounts-2.scss'],
+  styleUrls: ['./accounts.scss', './accounts-2.scss', './accounts-3.scss'],
 })
 export class ArAccounts implements OnDestroy {
   @ViewChild('treegrid') treegrid?: TreeGridComponent;
@@ -131,9 +131,11 @@ export class ArAccounts implements OnDestroy {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
 
   private resizeObserver?: ResizeObserver;
+  private readonly onWindowResize = () => this.cardMode.set(window.innerWidth <= COMPACT_WIDTH);
 
   constructor() {
     ensureSyncfusionTheme('grid');
+    window.addEventListener('resize', this.onWindowResize);
     afterNextRender(() => {
       if (typeof ResizeObserver !== 'undefined') {
         const card = this.host.querySelector('.acc-table-card');
@@ -167,6 +169,7 @@ export class ArAccounts implements OnDestroy {
 
   ngOnDestroy(): void {
     this.resizeObserver?.disconnect();
+    window.removeEventListener('resize', this.onWindowResize);
   }
 
   protected readonly canCreate = grantedPolicy('AutoReach.Contacts.Create', this.permissions);
@@ -233,12 +236,38 @@ export class ArAccounts implements OnDestroy {
     filterAccountTree(this.allTreeData(), this.activePreset()),
   );
 
+  /** Under 900px wide the grid gives way to one card per account, as the Contacts grid does (ui/grid.ts COMPACT_WIDTH). */
+  protected readonly cardMode = signal(
+    typeof window !== 'undefined' && window.innerWidth <= COMPACT_WIDTH,
+  );
+  private readonly cardLimit = signal(30);
+
+  /** Accounts that match the search box, in tree order. */
+  private readonly cardSource = computed(() => {
+    const q = this.searchQuery().trim().toLowerCase();
+    const rows = this.treeData();
+    if (!q) return rows;
+    return rows.filter((r) =>
+      [r.name, r.industry, r.location, r.address, r.website].some((v) =>
+        (v ?? '').toLowerCase().includes(q),
+      ),
+    );
+  });
+  protected readonly cardMatches = computed(() => this.cardSource().length);
+  protected readonly cardRows = computed(() => this.cardSource().slice(0, this.cardLimit()));
+
+  protected showMoreCards(): void {
+    this.cardLimit.update((n) => n + 30);
+  }
+
   protected setPreset(preset: AccountFilterPreset): void {
     this.activePreset.set(preset);
+    this.cardLimit.set(30);
   }
 
   protected onSearch(query: string): void {
     this.searchQuery.set(query);
+    this.cardLimit.set(30);
     this.treegrid?.search(query.trim());
   }
 
