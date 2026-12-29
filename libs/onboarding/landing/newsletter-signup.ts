@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@
 import { RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
+import { trackEvent } from '@autoreach/core/util/analytics';
 import { readApiError } from '@autoreach/core/util/api-error';
 import { NewsletterPublicService } from '@autoreach/api/newsletter/newsletter.service';
 import { ArCaptcha } from '@autoreach/ui/captcha';
@@ -302,6 +303,7 @@ export class ArNewsletterSignup {
         ),
       );
       this.state.set('done');
+      trackEvent('generate_lead', { method: 'newsletter' });
     } catch (e: unknown) {
       this.error.set(readApiError(e, 'That did not work. Try again in a moment.'));
       this.state.set('idle');

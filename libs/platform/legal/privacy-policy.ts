@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { analyticsConfigured, setConsent } from '@autoreach/core/util/analytics';
 import { ArBrand } from '@autoreach/layout/brand';
 
 /**
@@ -120,6 +121,22 @@ import { ArBrand } from '@autoreach/layout/brand';
                 and saved with your workspace if you create one, so we know which campaign led to it
               </td>
             </tr>
+            @if (analytics) {
+              <tr>
+                <td>Website analytics</td>
+                <td>
+                  Which public pages you open, the link or ad that brought you, your device and
+                  browser, and an approximate location. Cookies set by Google Analytics and Google
+                  Ads
+                </td>
+                <td>
+                  Your browser, only if you accept. Google processes it and may do so outside India.
+                  <button type="button" class="pp__link" (click)="chooseAgain()">
+                    Change your cookie choice
+                  </button>
+                </td>
+              </tr>
+            }
           </tbody>
         </table>
 
@@ -341,6 +358,16 @@ import { ArBrand } from '@autoreach/layout/brand';
     .pp__doc li {
       margin-bottom: var(--ar-space-1h);
     }
+    .pp__link {
+      display: block;
+      padding: 8px 0 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-decoration: underline;
+      cursor: pointer;
+    }
     .pp__table {
       width: 100%;
       border-collapse: collapse;
@@ -418,4 +445,11 @@ import { ArBrand } from '@autoreach/layout/brand';
     }
   `,
 })
-export class ArPrivacyPolicy {}
+export class ArPrivacyPolicy {
+  protected readonly analytics = analyticsConfigured();
+
+  /** Forgets the choice, which brings the banner back. */
+  protected chooseAgain(): void {
+    setConsent(null);
+  }
+}

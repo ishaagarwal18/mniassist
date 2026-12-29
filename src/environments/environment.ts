@@ -10,6 +10,14 @@ export const environment = {
   /** The sales team's WhatsApp number, digits with country code (e.g. 919812345678).
    *  Shows "Talk to us on WhatsApp" in the public footer; blank hides it. */
   salesWhatsApp: '+918980600275',
+  /** Google Analytics and Google Ads on the marketing pages, after the visitor accepts.
+   *  A blank gaMeasurementId means no banner and nothing loaded. See libs/core/util/analytics.ts. */
+  analytics: {
+    gaMeasurementId: '',
+    googleAdsId: '',
+    googleAdsSignupLabel: '',
+    hosts: ['mniassist.com', 'www.mniassist.com'],
+  },
   /** Full profile URLs for the public footer's social icons; a blank one is not shown. */
   social: {
     linkedin: 'https://www.linkedin.com/company/mni-assist',
@@ -19,7 +27,11 @@ export const environment = {
     facebook: '',
   },
   /** The registered office and Corporate Identity Number shown in the public footer; blank hides each. */
-  company: { address: '922/923 Shilp Epitome,B/H Rajpath Club,Off S.G. Highway,Ahmedabad - 380054,Gujarat, India', cin: 'U62099GJ2024PTC151251' },
+  company: {
+    address:
+      '922/923 Shilp Epitome,B/H Rajpath Club,Off S.G. Highway,Ahmedabad - 380054,Gujarat, India',
+    cin: 'U62099GJ2024PTC151251',
+  },
 
   /** Set false once the API is running to bind the UI to live data. */
   /** Syncfusion licence key (paste yours here). Empty shows Syncfusion's licence notice. */
@@ -61,4 +73,10 @@ export const environment = {
   salesWhatsApp: string;
   social: Record<string, string>;
   company: { address: string; cin: string };
+  analytics: {
+    gaMeasurementId: string;
+    googleAdsId: string;
+    googleAdsSignupLabel: string;
+    hosts: string[];
+  };
 };
