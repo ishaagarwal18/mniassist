@@ -30,6 +30,14 @@
   box-shadow: 0 18px 40px #632a9724;
 }
 
+.industry-card__name {
+  display: block;
+  margin-bottom: 6px;
+  color: #526176;
+  font-size: var(--ar-fs-sm);
+  font-weight: 700;
+}
+
 .industry-card__icon {
   display: grid;
   place-items: center;
