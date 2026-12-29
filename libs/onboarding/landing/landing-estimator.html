@@ -1,43 +1,44 @@
 <section class="estimate" aria-labelledby="estimate-title">
-  <p class="kicker">Your savings estimate</p>
-  <h2 id="estimate-title">What could faster follow-ups save?</h2>
-  <p class="intro">Adjust the example inputs to match your team.</p>
-  <div class="fields">
-    <label>
-      <span>Follow-ups per month</span>
-      <input
-        type="number"
-        min="0"
-        max="1000000"
-        value="200"
-        (input)="update('followups', $event)"
-      />
-    </label>
-    <label>
-      <span>Minutes saved per follow-up</span>
-      <input type="number" min="0" max="120" value="10" (input)="update('minutes', $event)" />
-    </label>
-    <label>
-      <span>Staff cost per hour (₹)</span>
-      <input
-        type="number"
-        min="0"
-        max="1000000"
-        value="300"
-        (input)="update('hourlyCost', $event)"
-      />
-    </label>
-  </div>
-  <div class="result" aria-live="polite" aria-atomic="true">
-    <div>
-      <strong>{{ hoursLabel() }} h</strong><span>Potential time saved / month</span>
+  <div class="controls">
+    <p class="kicker">Your savings estimate</p>
+    <h2 id="estimate-title">What could faster follow-ups save?</h2>
+    <p class="intro">Drag the sliders to match your team.</p>
+    <div class="field">
+      <label>
+        <span>Follow-ups per month</span>
+        <input #followupsBox type="number" min="0" max="1000000" value="200" (input)="update('followups', $event)" />
+      </label>
+      <input class="slider" type="range" min="0" max="2000" step="10" [value]="followups()" aria-label="Follow-ups per month"
+        (input)="slide('followups', $event, followupsBox)" />
     </div>
-    <div>
-      <strong>₹{{ valueLabel() }}</strong
-      ><span>Value of time / month</span>
+    <div class="field">
+      <label>
+        <span>Minutes saved per follow-up</span>
+        <input #minutesBox type="number" min="0" max="120" value="10" (input)="update('minutes', $event)" />
+      </label>
+      <input class="slider" type="range" min="0" max="60" step="1" [value]="minutes()" aria-label="Minutes saved per follow-up"
+        (input)="slide('minutes', $event, minutesBox)" />
+    </div>
+    <div class="field">
+      <label>
+        <span>Staff cost per hour (₹)</span>
+        <input #hourlyCostBox type="number" min="0" max="1000000" value="300" (input)="update('hourlyCost', $event)" />
+      </label>
+      <input class="slider" type="range" min="0" max="2000" step="50" [value]="hourlyCost()" aria-label="Staff cost per hour (₹)"
+        (input)="slide('hourlyCost', $event, hourlyCostBox)" />
     </div>
   </div>
-  <p class="note">
-    Illustrative estimate using your inputs. Excludes subscription, messaging and other costs.
-  </p>
+  <div class="result">
+    <div class="ring" [style.--p]="meter()">
+      <div aria-live="polite" aria-atomic="true">
+        <strong>{{ hoursLabel() }} h</strong><span>saved / month</span>
+      </div>
+    </div>
+    <p class="money"><strong>₹{{ valueLabel() }}</strong><span>Value of time / month</span></p>
+    <p class="days">About <b>{{ daysLabel() }}</b> working days, at 8 hours a day</p>
+    <p class="note">
+      Illustrative estimate using your inputs. Excludes subscription, messaging and other costs. The
+      ring shows hours saved out of a 160-hour month.
+    </p>
+  </div>
 </section>
