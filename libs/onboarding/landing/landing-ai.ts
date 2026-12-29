@@ -20,8 +20,8 @@ import { ArIcon } from '@autoreach/ui';
       <h2>AI that drafts. <span>Your team decides.</span></h2>
       <p>
         MNI Assist's AI reads the conversation and your own knowledge base, then suggests the next
-        reply. Nothing reaches a customer without a person, unless you switch on the assistant for
-        questions it can answer with confidence.
+        reply. In the inbox, nothing reaches a customer without a person, unless you switch on the
+        assistant. AI voice agents, which you set up yourself, take and make calls.
       </p>
     </header>
 
@@ -56,6 +56,16 @@ import { ArIcon } from '@autoreach/ui';
         }
       </figure>
     </div>
+
+    <div class="voice">
+      <h3>AI voice agents for the routine calls</h3>
+      <ul>
+        @for (c of calls; track c.title) {
+          <li><strong>{{ c.title }}</strong><span>{{ c.text }}</span></li>
+        }
+      </ul>
+      <p>On WhatsApp or your phone line. In Pro (₹9,999 a month + GST) and above; calls are paid from your wallet.</p>
+    </div>
   `,
   styles: `
     :host { display:block; color:#f8fafc; }
@@ -86,6 +96,12 @@ import { ArIcon } from '@autoreach/ui';
     .ai { margin:4px 0 0 auto; max-width:90%; padding:14px 16px; border-radius:16px 4px 16px 16px; border:1px solid #a5f3fc; background:#ecfeff; animation:pop .5s 1.5s both; }
     .ai span { color:#0369a1; font-weight:700; }
     .scene .status { margin-top:14px; text-align:right; color:#047857; font-weight:600; animation:pop .5s 2.4s both; }
+    .voice { margin-top:40px; text-align:center; }
+    .voice h3 { margin:0 0 18px; font-size:clamp(20px,2.6vw,28px); }
+    .voice ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:12px; margin:0; padding:0; list-style:none; text-align:left; }
+    .voice li { display:grid; align-content:start; gap:6px; padding:18px; border-radius:14px; border:1px solid #1e3356; background:#0f1f3a; }
+    .voice li span, .voice p { color:#a5b4cf; line-height:1.5; }
+    .voice p { margin:16px 0 0; }
     @keyframes pop { from { opacity:0; translate:0 16px; scale:.96; } }
     @keyframes hide { to { visibility:hidden; } }
     @keyframes dot { to { translate:0 -6px; } }
@@ -94,6 +110,21 @@ import { ArIcon } from '@autoreach/ui';
   `,
 })
 export class ArLandingAi {
+  /** What a voice agent does on a call; the same claims the industry pages make. */
+  protected readonly calls = [
+    {
+      title: 'Enquiry calls',
+      text: 'Answers, asks what is needed, saves it to the CRM and books a call with your team.',
+    },
+    {
+      title: 'AMC renewal calls',
+      text: 'Calls customers whose AMC is ending, tells them which contract and when, and books the renewal or visit.',
+    },
+    {
+      title: 'Payment follow-up calls',
+      text: 'Says what is overdue from your accounts system, agrees a payment date and sends a payment link on WhatsApp.',
+    },
+  ];
   protected readonly features = [
     {
       title: 'Suggested replies',
