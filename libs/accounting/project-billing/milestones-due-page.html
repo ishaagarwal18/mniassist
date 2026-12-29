@@ -155,32 +155,32 @@
 
   <!-- 2. Search & Filter Controls Toolbar Card -->
   <div class="md-controls-card">
-    <div class="md-controls-card__top">
-      <!-- Search Input with clear button -->
-      <div class="md-search">
-        <ar-icon class="md-search__icon" name="search" [size]="16" />
-        <input
-          type="text"
-          class="md-search__input"
-          placeholder="Search by customer, order #, milestone or trigger..."
-          [ngModel]="searchQuery()"
-          (ngModelChange)="onSearchChange($event)"
-          aria-label="Search due milestones"
-        />
-        @if (searchQuery()) {
-          <button
-            type="button"
-            class="md-search__clear"
-            title="Clear search"
-            aria-label="Clear search"
-            (click)="clearSearch()"
-          >
-            <ar-icon name="close" [size]="13" />
-          </button>
-        }
-      </div>
+    <!-- Search Input with clear button -->
+    <div class="md-search">
+      <ar-icon class="md-search__icon" name="search" [size]="15" />
+      <input
+        type="text"
+        class="md-search__input"
+        placeholder="Search by customer, order #, milestone or trigger..."
+        [ngModel]="searchQuery()"
+        (ngModelChange)="onSearchChange($event)"
+        aria-label="Search due milestones"
+      />
+      @if (searchQuery()) {
+        <button
+          type="button"
+          class="md-search__clear"
+          title="Clear search"
+          aria-label="Clear search"
+          (click)="clearSearch()"
+        >
+          <ar-icon name="close" [size]="12" />
+        </button>
+      }
+    </div>
 
-      <!-- Quick Filter Dropdowns -->
+    <!-- Quick Filter Dropdowns -->
+    @if (customers().length > 1 || availableTriggers().length > 1) {
       <div class="md-filter-dropdowns">
         <!-- Customer filter -->
         @if (customers().length > 1) {
@@ -215,27 +215,8 @@
             </select>
           </div>
         }
-
-        @if (isFiltered()) {
-          <button
-            type="button"
-            class="md-clear-btn"
-            title="Reset all filters"
-            (click)="clearFilters()"
-          >
-            Clear filters
-          </button>
-        }
       </div>
-
-      <!-- Quick summary indicator -->
-      <div class="md-controls-card__meta">
-        <span class="md-meta-count">
-          Showing <strong>{{ filteredRows().length }}</strong> of
-          <strong>{{ rows().length }}</strong> milestones
-        </span>
-      </div>
-    </div>
+    }
 
     <!-- Status filter chips with live record counts -->
     <div class="md-status-filters" role="tablist" aria-label="Milestone status filters">
@@ -278,6 +259,25 @@
         <span>Aged (≥ 2 Days)</span>
         <span class="md-filter-btn__badge">{{ lateCount() }}</span>
       </button>
+    </div>
+
+    @if (isFiltered()) {
+      <button
+        type="button"
+        class="md-clear-btn"
+        title="Reset all filters"
+        (click)="clearFilters()"
+      >
+        Clear filters
+      </button>
+    }
+
+    <!-- Quick summary indicator -->
+    <div class="md-controls-card__meta">
+      <span class="md-meta-count">
+        Showing <strong>{{ filteredRows().length }}</strong> of
+        <strong>{{ rows().length }}</strong> milestones
+      </span>
     </div>
   </div>
 
