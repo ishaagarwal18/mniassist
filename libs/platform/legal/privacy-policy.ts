@@ -168,11 +168,20 @@ import { ArBrand } from '@autoreach/layout/brand';
             database, cache, message queues, secret storage and file storage, in the Asia Pacific
             (Mumbai) region in India.
           </li>
+          <li>
+            <strong>AI and speech services</strong>, only when a tenant turns on a feature that uses
+            them. Suggested replies, summaries and assistants send the relevant conversation text to
+            <strong>Anthropic</strong>. AI voice calls send the call's audio and what is said on it
+            to the services the call is set up to use: <strong>OpenAI</strong>,
+            <strong>Sarvam AI</strong>, <strong>Bhashini</strong>, <strong>Deepgram</strong> or
+            <strong>ElevenLabs</strong>. Analysis of a call after it ends sends its transcript to
+            <strong>OpenAI</strong> or <strong>Anthropic</strong>.
+          </li>
         </ul>
         <p>
-          Some of these are based outside India (Meta Platforms, Inc.). Where personal data
-          transfers outside India as a result, it is limited to what is needed to deliver the
-          message through that channel.
+          Some of these are based outside India (Meta Platforms, Inc., Anthropic, OpenAI, Deepgram
+          and ElevenLabs). Where personal data transfers outside India as a result, it is limited to
+          what is needed to deliver the message or run the feature the tenant turned on.
         </p>
 
         <h2>4. How long we keep it</h2>
