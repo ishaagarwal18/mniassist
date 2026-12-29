@@ -524,3 +524,18 @@
   margin: var(--ar-space-2h) 0 var(--ar-space-0h);
   cursor: default;
 }
+
+/* Finger input: rows are 44px tall (they were 34px; the page links under a section 24px), and the star is a bigger target. */
+@include bp.touch {
+  .sb__item {
+    height: 44px;
+  }
+  .sb__row .sb__item {
+    padding-right: 44px;
+  }
+  .sb__star {
+    width: 36px;
+    height: 36px;
+    right: 4px;
+  }
+}
