@@ -260,10 +260,12 @@ export class ArInbox {
 
   /** A click anywhere outside a header menu (or its button) closes it. */
   protected onOutsideClick(event: Event): void {
-    const inMenu = event
-      .composedPath()
-      .some((el) => el instanceof HTMLElement && el.classList.contains('thread__snooze'));
-    if (inMenu) return;
+    const path = event.composedPath();
+    const inside = (name: string) =>
+      path.some((el) => el instanceof HTMLElement && el.classList.contains(name));
+    if (!inside('inbox__filters')) this.filtersOpen.set(false);
+    if (!inside('inbox__mentions')) this.mentionsOpen.set(false);
+    if (inside('thread__snooze')) return;
     this.callMenuOpen.set(false);
     this.moreOpen.set(false);
     this.snoozeOpen.set(false);

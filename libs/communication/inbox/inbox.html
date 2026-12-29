@@ -122,7 +122,10 @@
         [title]="listCollapsed() ? 'Show the conversation list' : 'Collapse the conversation list'"
         (click)="listCollapsed.toggle()"
       >
-        <ar-icon name="chevron" [size]="14" />
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path [attr.d]="listCollapsed() ? 'M7 7l5 5-5 5M13 7l5 5-5 5' : 'M11 7l-5 5 5 5M17 7l-5 5 5 5'" />
+        </svg>
       </button>
     </div>
     @if (!listCollapsed()) {
@@ -588,7 +591,8 @@
 
       @if (summary(); as s) {
         @if (s.conversationId === thread.id) {
-          <aside class="thread__summary" aria-label="Conversation summary">
+          <ar-dialog title="Conversation summary" (dismiss)="summary.set(null)">
+            <div class="summary-box">
             @if (s.text) {
               <p translate="no">{{ s.text }}</p>
               <span class="thread__summary-by"
@@ -605,15 +609,8 @@
                 }}
               </p>
             }
-            <button
-              type="button"
-              class="thread__summary-x"
-              aria-label="Close summary"
-              (click)="summary.set(null)"
-            >
-              ×
-            </button>
-          </aside>
+            </div>
+          </ar-dialog>
         }
       }
       @if (aiCall(); as ai) {

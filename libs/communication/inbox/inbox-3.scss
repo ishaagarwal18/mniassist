@@ -220,3 +220,19 @@
 .thread__bar { flex-wrap:wrap; row-gap:var(--ar-space-2); align-items:center; }
 .ai-call { display:grid; gap:var(--ar-space-3); }
 .ai-call button { justify-self:end; }
+
+/* Calmer, more compact layout */
+.summary-box p { margin:0; line-height:1.6; }
+.list__toggle { flex:none; display:inline-grid; place-items:center; width:36px; height:36px; padding:0; border:0;
+  border-radius:var(--ar-radius-control); background:transparent; color:var(--ar-ink-500); cursor:pointer; transition:background .2s, color .2s; }
+.list__toggle:hover { background:var(--ar-line-200); color:var(--ar-ink-900); }
+.list__toggle svg { transform:none; }
+.thread__top { padding-block:8px; }
+.thread__bar { padding-block:6px; gap:8px; }
+.thread__primary button[ar-button], .thread__bar button[ar-button] { min-height:32px; padding-inline:10px; font-size:var(--ar-fs-sm); }
+.conv { padding-block:10px; }
+.conv__chips { margin-top:var(--ar-space-1); }
+.composer__locked { padding-block:10px; }
+.composer__locked-title { font-size:var(--ar-fs-sm); }
+.composer__locked-text { margin:2px 0 0; font-size:var(--ar-fs-xs); }
+@media (pointer:coarse) { .thread__primary button[ar-button], .thread__bar button[ar-button], .list__toggle { min-height:44px; } }
