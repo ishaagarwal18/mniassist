@@ -1,0 +1,11 @@
+# Links sent to one person (pay, sign, service and re-order pages) are not for search engines.
+User-agent: *
+Disallow: /pay/
+Disallow: /sign/
+Disallow: /m/
+Disallow: /r/
+Disallow: /accept-invitation
+Disallow: /confirm-email
+Disallow: /reset-password
+
+Sitemap: https://mniassist.com/sitemap.xml
