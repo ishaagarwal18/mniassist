@@ -22,6 +22,7 @@ import { ArIcon, IconName } from '@autoreach/ui/icon';
 import { SubNavService } from './sub-nav.service';
 import { ArBrand } from './brand';
 import { NavDrawer, readSidebarCollapsed } from './nav-drawer';
+import { CommandPalette, shortcutLabel } from './command-palette.service';
 import { ArAppearanceSettings } from './appearance-settings';
 import { LanguageService } from '@autoreach/core/i18n/language.service';
 import { OpsService } from '@autoreach/core/services/ops.service';
@@ -117,6 +118,15 @@ function readCollapsed(): boolean {
             (keydown.enter)="openFirstMatch()"
             (keydown.escape)="clearSearch()"
           />
+          <button
+            class="sb__kbd"
+            type="button"
+            [attr.aria-label]="i18n.t('Open the command palette')"
+            [title]="i18n.t('Open the command palette')"
+            (click)="palette.toggle()"
+          >
+            {{ shortcut }}
+          </button>
         }
       </div>
     </div>
@@ -296,6 +306,8 @@ function readCollapsed(): boolean {
 })
 export class ArSidebar {
   protected readonly drawer = inject(NavDrawer);
+  protected readonly palette = inject(CommandPalette);
+  protected readonly shortcut = shortcutLabel();
   protected readonly i18n = inject(LanguageService);
   private readonly inbox = inject(InboxService);
   private readonly ops = inject(OpsService);
