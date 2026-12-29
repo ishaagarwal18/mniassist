@@ -17,6 +17,7 @@ import { GridModule } from '@syncfusion/ej2-angular-grids';
 import type { ChipTone } from '@autoreach/ui/chip';
 import { rupees } from './reorder-logic';
 import { problem } from './reorder-pages';
+import { ArSendReorderDialog } from './send-reorder-dialog';
 import { SHIPMENT_STATE } from '@autoreach/platform';
 import {
   ShipmentDto,
@@ -39,7 +40,7 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
  */
 @Component({
   selector: 'ar-reorders',
-  imports: [ArTopbar, ArButton, ArChip, RouterLink, ArGrid, GridModule],
+  imports: [ArTopbar, ArButton, ArChip, RouterLink, ArGrid, GridModule, ArSendReorderDialog],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -65,11 +66,18 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
         </a>
       }
       @if (canSend()) {
-        <a ar-button variant="primary" icon="send" routerLink="/reorders/send">
+        <button ar-button type="button" variant="primary" icon="send" (click)="sendOpen.set(true)">
           Send a re-order link
-        </a>
+        </button>
       }
     </ar-topbar>
+
+    @if (sendOpen()) {
+      <ar-send-reorder-dialog
+        [lifetimeDays]="settings()?.linkLifetimeDays ?? 7"
+        (closed)="sendOpen.set(false)"
+      />
+    }
 
     <div class="ro ar-scroll">
       @if (error(); as e) {
@@ -319,6 +327,7 @@ const STATE: Record<string, { label: string; tone: ChipTone }> = {
   `,
 })
 export class ArReorders {
+  protected readonly sendOpen = signal(false);
   private readonly api = inject(ReorderPortalService);
   private readonly permissions = inject(PermissionService);
   protected readonly canSend = grantedPolicy('AutoReach.ReorderPortal.SendLinks', this.permissions);
