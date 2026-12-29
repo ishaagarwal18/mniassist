@@ -19,3 +19,11 @@ input[type='number'] { width:96px; padding:8px 10px; border:1px solid #bae6fd; b
 .money strong { display:block; font-size:clamp(2rem,4vw,3rem); color:#6ee7b7; overflow-wrap:anywhere; } /* style-tokens: allow */
 .days { padding:8px 16px; border-radius:99px; background:rgba(255,255,255,.1); }
 .note { max-width:40ch; font-size:.8rem; line-height:1.5; color:#bae6fd; } /* style-tokens: allow */
+
+/* Fingers need 44px targets; a mouse keeps the compact layout. */
+@media (pointer: coarse) {
+  .slider {
+    height: 44px;
+    margin-top: 0;
+  }
+}

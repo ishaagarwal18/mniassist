@@ -355,6 +355,15 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from '@autoreac
     .toggle button:focus-visible {
       outline-color: #9634d6;
     }
+    /* Fingers need 44px targets; a mouse keeps the compact layout. */
+    @media (pointer: coarse) {
+      .toggle button {
+        min-height: 44px;
+      }
+      .plan .btn {
+        height: 44px;
+      }
+    }
   `,
 })
 export class ArLandingPlans {

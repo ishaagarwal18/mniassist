@@ -265,6 +265,13 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     .nl__btn:focus-visible {
       outline-color: #d98bff;
     }
+    /* Fingers need 44px targets; a mouse keeps the compact layout. */
+    @media (pointer: coarse) {
+      .nl__input {
+        align-self: stretch;
+        min-height: 44px;
+      }
+    }
   `,
 })
 export class ArNewsletterSignup {

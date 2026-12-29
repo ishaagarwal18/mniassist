@@ -95,3 +95,12 @@ a:focus-visible {
 @keyframes pass { 0%,30% { background:#0891b2; color:#fff; translate:0 -4px; } 40%,100% { translate:0; } } /* style-tokens: allow */
 @media (max-height:600px) { .industry-card { position:static; } }
 @media (prefers-reduced-motion: reduce) { .industry-card { position:static; } .flow li { animation:none; } }
+
+/* Fingers need 44px targets; a mouse keeps the compact layout. */
+@media (pointer: coarse) {
+  .industry-card a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

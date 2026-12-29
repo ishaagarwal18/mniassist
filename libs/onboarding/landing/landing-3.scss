@@ -473,3 +473,17 @@
     transition: none;
   }
 }
+
+/* Fingers need 44px targets; a mouse keeps the compact layout. */
+@media (pointer: coarse) {
+  .sf__col {
+    gap: 0;
+  }
+  .sf__col a,
+  .sf__col button,
+  .sf__legal a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

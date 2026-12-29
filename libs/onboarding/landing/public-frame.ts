@@ -393,6 +393,17 @@ export const INDUSTRY_LINKS = [
     .pf-foot a {
       color: inherit;
     }
+    /* Fingers need 44px targets; a mouse keeps the compact layout. */
+    @media (pointer: coarse) {
+      .pf-btn {
+        min-height: 44px;
+      }
+      .pf-foot a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+      }
+    }
   `,
 })
 export class ArPublicFrame {

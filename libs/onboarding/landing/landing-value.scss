@@ -595,3 +595,11 @@
     transform: none;
   }
 }
+
+/* Fingers need 44px targets; a mouse keeps the compact layout. */
+@media (pointer: coarse) {
+  .hero__estimate-link {
+    min-height: 44px;
+    margin-top: 8px;
+  }
+}
