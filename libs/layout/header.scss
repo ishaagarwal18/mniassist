@@ -98,6 +98,9 @@
   background: transparent;
   color: var(--ar-red-600);
   font: 600 var(--ar-fs-sm) var(--ar-font-sans);
+  /* A longer word (Hindi: साइन आउट करें) must widen the button, not wrap onto a second line and grow the header. */
+  white-space: nowrap;
+  flex: none;
   cursor: pointer;
 }
 .hd__signout:hover,
