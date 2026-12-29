@@ -100,6 +100,9 @@
             Explore the customer journey
           </button>
         </div>
+        @if (!signedIn()) {
+          <p class="hero__note"><strong>14-day free trial. No card needed.</strong></p>
+        }
         <p class="hero__note">WhatsApp Cloud API · Tally and SAP connectors · GST invoices</p>
         <p class="hero__example">Example estimate · 33.3 hours saved / month</p>
         <button type="button" class="hero__estimate-link" (click)="scrollTo('estimate')">
@@ -188,7 +191,8 @@
                   <span class="fix__swap"><i>Quote going cold</i><b>Follow-up sent ✓</b></span>
                 }
                 @case (2) {
-                  <span class="fix__bell">🔔</span><span class="fix__swap"><i>AMC date near</i><b>Reminder set ✓</b></span>
+                  <span class="fix__bell">🔔</span
+                  ><span class="fix__swap"><i>AMC date near</i><b>Reminder set ✓</b></span>
                 }
                 @case (3) {
                   <span class="fix__swap"><i>Overdue</i><b>Paid ✓</b></span>
@@ -281,6 +285,9 @@
             </button>
           </div>
           <ul class="cta__trust">
+            @if (!signedIn()) {
+              <li>14-day free trial, no card needed</li>
+            }
             <li>GST invoices in the app</li>
             <li>Prepaid wallet, no surprise bills</li>
             <li>DPDP Act readiness built in</li>

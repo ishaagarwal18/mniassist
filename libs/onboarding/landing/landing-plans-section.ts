@@ -61,12 +61,15 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from '@autoreac
             [routerLink]="signedIn() ? '/billing' : '/signup'"
             [queryParams]="{ plan: planKey(p) }"
           >
-            {{ signedIn() ? 'Manage plan' : 'Get started' }}
+            {{ signedIn() ? 'Manage plan' : 'Start free trial' }}
           </a>
         </article>
       }
     </div>
     <p class="note">
+      @if (!signedIn()) {
+        <strong>Every plan starts with a 14-day free trial. No card needed.</strong>
+      }
       Prices exclude GST. WhatsApp conversation charges set by Meta are paid separately from a
       prepaid wallet, so there is no surprise bill.
     </p>

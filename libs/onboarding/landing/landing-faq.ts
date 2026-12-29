@@ -403,7 +403,7 @@ export class ArLandingFaq {
   protected readonly questions = [
     {
       q: 'How does pricing work?',
-      a: 'You pay a monthly plan fee plus GST, based on the team size, WhatsApp numbers and contacts you need. WhatsApp conversation charges set by Meta are paid separately from a prepaid wallet you top up, so there is never a surprise bill. Annual billing costs ten months’ price.',
+      a: 'New workspaces start with a 14-day free trial, with no card needed. After that you pay a monthly plan fee plus GST, based on the team size, WhatsApp numbers and contacts you need. WhatsApp conversation charges set by Meta are paid separately from a prepaid wallet you top up, so there is never a surprise bill. Annual billing costs ten months’ price.',
     },
     {
       q: 'Can I change my plan later?',

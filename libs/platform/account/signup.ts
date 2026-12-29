@@ -18,7 +18,7 @@ import { ArButton, ArPasswordField } from '@autoreach/ui';
 import { ArAuthShell } from './auth-shell';
 import { LanguageService } from '@autoreach/core/i18n/language.service';
 import { EDITIONS, PlanEdition, editionFromSlug } from '@autoreach/api/billing/plan-edition.enum';
-import { planByKey, planKey, priceLabel } from './landing-plans';
+import { planByKey, priceLabel } from './landing-plans';
 import { ArCaptcha } from '@autoreach/ui/captcha';
 
 /**
@@ -41,6 +41,9 @@ import { ArCaptcha } from '@autoreach/ui/captcha';
           <h1 class="lg__title">{{ i18n.t('Create your workspace') }}</h1>
           <p class="lg__sub">
             {{ i18n.t('Set up your workspace to start messaging and managing leads.') }}
+          </p>
+          <p class="lg__sub">
+            <strong>{{ i18n.t('14-day free trial. No card needed.') }}</strong>
           </p>
 
           @if (editionInfo(); as e) {
@@ -492,13 +495,9 @@ export class ArSignup {
       clearAttribution();
       this.done.set(true);
       // ABP seeds the first user as "admin"; sign in scoped to the new workspace, and start
-      // on Get started — a new workspace's dashboard has nothing on it yet.
+      // on Get started — a new workspace's dashboard has nothing on it yet. Not Billing, even
+      // with a plan picked: the trial has just started and nothing is due.
       await this.account.signIn('admin', this.password(), true, name, '/getting-started');
-      // Straight to Billing to activate the plan they picked, if they picked one.
-      const chosen = this.edition() === null ? this.plan() : null;
-      if (chosen) {
-        await this.router.navigate(['/billing'], { queryParams: { plan: planKey(chosen) } });
-      }
     } catch (e) {
       this.error.set(readApiError(e, 'Could not create the workspace.'));
       // A token is single-use; the next attempt needs a new one.

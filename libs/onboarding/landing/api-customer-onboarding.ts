@@ -34,7 +34,7 @@ import { ArAuthShell } from '@autoreach/platform';
       } @else {
         <h1 class="api-onboard__title">WhatsApp API access</h1>
         <p class="api-onboard__copy">
-          Connect your own application to WhatsApp. You do not need an AutoReach application
+          Connect your own application to WhatsApp. You do not need an MNI Assist application
           workspace. Tell us about your business, use case, and number so we can prepare onboarding.
         </p>
 

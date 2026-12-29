@@ -30,7 +30,7 @@ export const EDITIONS: Record<
   [PlanEdition.Reseller]: {
     slug: 'reseller',
     name: 'Reseller',
-    tagline: 'Sell AutoReach under your own brand.',
+    tagline: 'Sell MNI Assist under your own brand.',
   },
   [PlanEdition.Distributor]: {
     slug: 'distributor',

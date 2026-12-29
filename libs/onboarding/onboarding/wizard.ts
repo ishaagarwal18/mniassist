@@ -27,6 +27,7 @@ import { ArOnboardingStepPanel, opensInline } from './step-panel';
 import { ArOnboardingConsentRules } from './consent-rules';
 import { ArOnboardingAddFunds } from './add-funds';
 import { ArOnboardingInviteTeam } from './invite-team';
+import { ArTrialNotice } from './trial-notice';
 
 /**
  * Get started (M07-1). The nine things a new tenant does before the product is
@@ -55,6 +56,7 @@ import { ArOnboardingInviteTeam } from './invite-team';
     ArOnboardingConsentRules,
     ArOnboardingAddFunds,
     ArOnboardingInviteTeam,
+    ArTrialNotice,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -72,6 +74,8 @@ import { ArOnboardingInviteTeam } from './invite-team';
     }
 
     <div class="ob ar-scroll" [class.ob--wide]="openStepId() !== null">
+      <ar-trial-notice />
+
       <!-- The rail: every step at a glance; click one to go to it. -->
       <nav class="rail" aria-label="Setup steps">
         <ol class="rail__list">
