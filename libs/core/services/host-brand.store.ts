@@ -4,7 +4,6 @@ import { firstValueFrom } from 'rxjs';
 import { environment } from '@env/environment';
 import { BRAND_NAME } from '../brand-name';
 import { PublicWhiteLabelBrandingDto } from '@autoreach/api/resellers/reseller.models';
-import { ResellerService } from '@autoreach/api/resellers/reseller.service';
 
 /** The platform's own hosts: no reseller branding is looked up on them. */
 export function isPlatformHost(
@@ -76,6 +75,8 @@ export class HostBrandStore {
     this.loaded = (async () => {
       if (isPlatformHost(hostname)) return;
       try {
+        // Imported here too, so the client stays out of the initial bundle.
+        const { ResellerService } = await import('@autoreach/api/resellers/reseller.service');
         const brand = await firstValueFrom(
           this.injector
             .get(ResellerService)
