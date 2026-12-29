@@ -110,9 +110,11 @@ import { ArSubNav } from './sub-nav';
       ></button>
     }
     @defer (on idle) {
-      <ar-softphone-bar />
-      <ar-whatsapp-call-bar />
-      <ar-phone-call-bar />
+      <div class="shell__callbars">
+        <ar-softphone-bar />
+        <ar-whatsapp-call-bar />
+        <ar-phone-call-bar />
+      </div>
     }
     @defer (when toasts.hasMessages()) {
       <ar-toast-host />
@@ -132,8 +134,29 @@ import { ArSubNav } from './sub-nav';
       overflow: hidden;
       background: var(--ar-bg-100);
     }
+    /* One dock for the three call bars: along the bottom edge, left of the rail, stacked so they never overlap. */
+    .shell__callbars {
+      position: fixed;
+      right: var(--ar-callbar-right, 16px);
+      bottom: 16px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: var(--ar-space-2);
+      max-width: calc(100vw - var(--ar-callbar-right, 16px) - 16px);
+    }
     .shell__scrim {
       display: none;
+    }
+    @include bp.small {
+      .shell__callbars {
+        left: 8px;
+        right: 8px;
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        align-items: stretch;
+        max-width: none;
+      }
     }
     @include bp.shell-drawer {
       .shell__scrim {

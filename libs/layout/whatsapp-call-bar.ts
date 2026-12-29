@@ -309,12 +309,7 @@ const POLL_MS = 4000;
     }
   `,
   styles: `
-    @use 'breakpoints' as bp;
     :host {
-      position: fixed;
-      right: 16px;
-      bottom: 64px;
-      z-index: 60;
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-2);
@@ -333,8 +328,13 @@ const POLL_MS = 4000;
       box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
-      max-width: calc(100vw - 32px);
+      max-width: 100%;
       flex-wrap: wrap;
+    }
+    /* Buttons sit at the right end of the card; the first one pushes the rest over. */
+    .wc > button:first-of-type,
+    .wc > a:first-of-type {
+      margin-left: auto;
     }
     .wc--ring {
       border-color: var(--ar-teal-600, #0d9488);
@@ -351,7 +351,6 @@ const POLL_MS = 4000;
       color: var(--ar-bad-600, #b42318);
     }
     .wc__hint {
-      flex-basis: 100%;
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
     }
@@ -371,7 +370,6 @@ const POLL_MS = 4000;
     }
     /* The one-time alert setup card: compact, so it doesn't sit over a page's content or a grid's pager. */
     .wc--setup {
-      max-width: min(360px, calc(100vw - 32px));
       border-color: var(--ar-line-200);
       gap: var(--ar-space-2);
       padding: var(--ar-space-1h) var(--ar-space-1h) var(--ar-space-1h) var(--ar-space-3);
@@ -387,25 +385,19 @@ const POLL_MS = 4000;
     .wc--setup ar-icon {
       flex: none;
     }
-    /* Phones: the stack runs along the bottom edge, above the home indicator, instead of floating over
-       a third of the screen. */
-    @include bp.small {
-      :host {
-        left: 8px;
-        right: 8px;
-        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-        align-items: stretch;
-      }
-      .wc,
-      .wc--setup {
-        max-width: none;
-      }
-    }
     .wc--err {
       color: var(--ar-bad-600, #b42318);
     }
     .wc__who {
       font-weight: 600;
+    }
+    /* A message stays on one line; the buttons follow it at the right. */
+    .wc__who,
+    .wc__state,
+    .wc__hint,
+    .wc__rec,
+    .wc > span {
+      white-space: nowrap;
     }
     .wc__state {
       color: var(--ar-ink-500);

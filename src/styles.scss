@@ -9,6 +9,15 @@
   --ar-topbar-height: 56px;
   /* Right-hand rail (layout/right-sidebar.scss): toasts sit left of it so they never cover the bell. */
   --ar-rail-width: 60px;
+  /* Right edge of the floating call bars (softphone, WhatsApp call, phone call): left of the rail, not under it. */
+  --ar-callbar-right: calc(var(--ar-rail-width) + 16px);
+}
+
+/* From the drawer breakpoint the rail is off-canvas, so the bars go back to the screen edge. */
+@include bp.shell-drawer {
+  :root {
+    --ar-callbar-right: 16px;
+  }
 }
 
 html,
