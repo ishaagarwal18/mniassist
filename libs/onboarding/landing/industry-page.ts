@@ -89,7 +89,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
     ],
     playbooks: ['Support and service desk', 'Service and renewal reminders', 'Lead qualification'],
     planFit:
-      'Pro (₹9,999 a month, excluding GST) for AI voice agents; a large service team may want Enterprise.',
+      'AI voice agents are in Pro (₹9,999 a month, excluding GST) and above. Dealer routing needs Enterprise (from ₹24,999 a month).',
     pitch:
       'Your AMC renewal list is a working campaign on day one, and the first service call is answered at any hour.',
   },
