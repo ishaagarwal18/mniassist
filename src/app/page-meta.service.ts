@@ -43,6 +43,8 @@ export class PageMetaService {
     this.router.events
       .pipe(filter((e) => e instanceof NavigationEnd))
       .subscribe((e) => this.apply(e.urlAfterRedirects));
+    // This service is loaded late, so the first page may already be showing.
+    if (this.router.navigated) this.apply(this.router.url);
   }
 
   apply(url: string): void {

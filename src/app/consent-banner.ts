@@ -80,13 +80,14 @@ import {
 })
 export class ArConsentBanner {
   private readonly router = inject(Router);
-  /** The address shown, without its fragment; empty until the first navigation ends. */
+  /** The address shown, without its fragment; empty until the first navigation ends. The banner is
+   *  loaded late, so it starts from the page already showing. */
   private readonly url = toSignal(
     this.router.events.pipe(
       filter((e) => e instanceof NavigationEnd),
       map((e) => e.urlAfterRedirects.split('#')[0]),
     ),
-    { initialValue: '' },
+    { initialValue: this.router.navigated ? this.router.url.split('#')[0] : '' },
   );
 
   protected readonly asking = computed(
