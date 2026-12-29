@@ -1,4 +1,14 @@
 import { NAV, NavGroup, NavItem } from './nav.model';
+import { groupBySection, sectionTitle } from './nav-sections';
+
+/** The first page of the group (before sectioning) holding `route`: where its breadcrumb link goes. */
+function ownGroupStart(route: string | undefined, fallback: string): string {
+  const own = NAV.find((g) => g.items.some((i) => i.route === route));
+  return own?.items.find((i) => !i.top)?.route ?? fallback;
+}
+
+/** The menu as the sidebar shows it: groups gathered into sections. */
+const SECTIONED: readonly NavGroup[] = groupBySection(NAV);
 
 export interface NavTrail {
   /** The group heading (e.g. 'Customers', 'Marketing', 'Sales'). */
@@ -25,18 +35,21 @@ export function resolveNavTrail(
   currentUrl: string,
   pageTitle: string,
   customGroup?: string | null,
-  navGroups: readonly NavGroup[] = NAV,
+  navGroups: readonly NavGroup[] = SECTIONED,
 ): NavTrail {
   const path = (currentUrl || '').split(/[?#;]/)[0];
 
   // 1. If customGroup is explicitly supplied
   if (customGroup) {
-    const group = navGroups.find((g) => g.heading?.toLowerCase() === customGroup.toLowerCase());
+    const wanted = (
+      navGroups === SECTIONED ? sectionTitle(customGroup) : customGroup
+    ).toLowerCase();
+    const group = navGroups.find((g) => g.heading?.toLowerCase() === wanted);
     if (group) {
       const items = group.items.filter((i) => !i.top);
       return {
         groupHeading: group.heading,
-        groupPrimaryRoute: items[0]?.route ?? path,
+        groupPrimaryRoute: ownGroupStart(items[0]?.route, items[0]?.route ?? path),
         siblingItems: items,
         parentItem: null,
         activeItem: items.find((i) => i.route === path) ?? null,
@@ -92,7 +105,7 @@ export function resolveNavTrail(
   if (bestGroup) {
     let heading = bestGroup.heading;
     const items = bestGroup.items.filter((i) => !i.top);
-    let primaryRoute = items[0]?.route ?? bestItem?.route ?? path;
+    let primaryRoute = ownGroupStart(bestItem?.route, items[0]?.route ?? bestItem?.route ?? path);
 
     // Handle pages with no explicit group heading (e.g. Home vs Getting Started)
     if (!heading) {

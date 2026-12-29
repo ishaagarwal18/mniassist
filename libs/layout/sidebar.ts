@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { MyPictureStore } from '@autoreach/core/services/my-picture.store';
 import {
   ChangeDetectionStrategy,
@@ -18,8 +19,10 @@ import { PermissionService } from '@abp/ng.core';
 import { HUB_ROUTE, NAV, NavGroup, NavItem, visibleForSetup } from './nav.model';
 import { OnboardingStore } from '@autoreach/core/services/onboarding.store';
 import { ArAvatar } from '@autoreach/ui/avatar';
-import { ArIcon, IconName } from '@autoreach/ui/icon';
+import { ArIcon } from '@autoreach/ui/icon';
 import { SubNavService } from './sub-nav.service';
+import { NAV_SECTIONS, NavSection } from './nav-sections';
+import { RecentsStore } from './recents.store';
 import { ArBrand } from './brand';
 import { NavDrawer, readSidebarCollapsed } from './nav-drawer';
 import { CommandPalette, shortcutLabel } from './command-palette.service';
@@ -37,6 +40,29 @@ import { OPTIONAL_AREAS, filterByWorkAreas, readWorkAreas, writeWorkAreas } from
 const COLLAPSED_KEY = 'ar.sidebar.collapsed';
 /** The group of starred pages; not in NAV. */
 const FAVOURITES = 'Favourites';
+const OPEN_KEY = 'ar.sidebar.sections';
+/** How many recent, un-starred pages the Pinned & recent block adds. */
+const RECENT_SHOWN = 3;
+
+interface SidebarSection extends NavSection {
+  readonly items: readonly NavItem[];
+}
+
+interface PinnedItem {
+  readonly item: NavItem;
+  readonly kind: 'pinned' | 'recent';
+}
+
+function readOpenSections(): ReadonlySet<string> {
+  try {
+    const list: unknown = JSON.parse(localStorage.getItem(OPEN_KEY) ?? '[]');
+    return new Set(
+      Array.isArray(list) ? list.filter((t): t is string => typeof t === 'string') : [],
+    );
+  } catch {
+    return new Set();
+  }
+}
 
 /** Favourites are per person: two people sharing a browser keep their own. */
 function favouritesKey(userId: string | null): string {
@@ -59,7 +85,7 @@ function readCollapsed(): boolean {
 
 @Component({
   selector: 'ar-sidebar',
-  imports: [RouterLink, ArIcon, ArAvatar, ArBrand, ArAppearanceSettings],
+  imports: [NgTemplateOutlet, RouterLink, ArIcon, ArAvatar, ArBrand, ArAppearanceSettings],
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '[class.sb--collapsed]': 'collapsed()',
@@ -131,33 +157,128 @@ function readCollapsed(): boolean {
       </div>
     </div>
 
+    <ng-template #itemRow let-item let-tag="tag">
+      <!-- One item is lit: the one whose route is the longest match for the page,
+           so /settings/support-access lights Support access, not Settings too,
+           and a sub-page (/enquiries/pipelines, /inbox?c=…) keeps its parent lit. -->
+      <div class="sb__row">
+        <a
+          class="sb__item"
+          [class.sb__item--ai]="item.ai"
+          [class.sb__item--on]="item.route === active()"
+          [attr.aria-current]="item.route === active() ? 'page' : null"
+          [routerLink]="item.route"
+          [attr.aria-label]="collapsed() ? i18n.t(item.label) : null"
+          (mouseenter)="showMenuTooltip($event, item.label)"
+          (mouseleave)="hideMenuTooltip()"
+          (focus)="showMenuTooltip($event, item.label)"
+          (blur)="hideMenuTooltip()"
+          (keydown.escape)="hideMenuTooltip()"
+          (click)="hideMenuTooltip(); clearSearch(); drawer.close()"
+        >
+          <span class="sb__bar" aria-hidden="true"></span>
+          <ar-icon [name]="item.icon" [size]="16" />
+          <span class="sb__label">{{ i18n.t(item.label) }}</span>
+          @if (badgeFor(item.badge); as n) {
+            <span class="sb__badge">{{ n }}</span>
+          }
+          @if (tag === 'recent') {
+            <ar-icon class="sb__recent" name="clock" [size]="12" />
+          }
+        </a>
+        @if (!collapsed() && item.route !== '/getting-started') {
+          <button
+            type="button"
+            class="sb__star"
+            [class.sb__star--on]="isFavourite(item)"
+            [attr.aria-pressed]="isFavourite(item)"
+            [attr.aria-label]="
+              i18n.t(
+                isFavourite(item) ? 'Remove {0} from favourites' : 'Add {0} to favourites',
+                i18n.t(item.label)
+              )
+            "
+            [title]="i18n.t(isFavourite(item) ? 'Remove from favourites' : 'Add to favourites')"
+            (click)="toggleFavourite(item)"
+          >
+            <ar-icon name="star" [size]="13" />
+          </button>
+        }
+      </div>
+    </ng-template>
+
+    <ng-template #sectionRow let-section>
+      <div class="sb__section" [class.sb__section--active]="sectionHasActive(section)">
+        <button
+          type="button"
+          class="sb__item sb__item--group"
+          [class.sb__item--on]="sectionHasActive(section) && (collapsed() || !isOpen(section))"
+          [attr.aria-expanded]="collapsed() ? null : isOpen(section)"
+          [attr.aria-controls]="collapsed() ? null : 'sb-sec-' + section.title"
+          [attr.aria-label]="collapsed() ? i18n.t(section.title) : null"
+          (mouseenter)="showMenuTooltip($event, section.title)"
+          (mouseleave)="hideMenuTooltip()"
+          (focus)="showMenuTooltip($event, section.title)"
+          (blur)="hideMenuTooltip()"
+          (click)="clickSection(section)"
+        >
+          <span class="sb__bar" aria-hidden="true"></span>
+          <ar-icon [name]="section.icon" [size]="16" />
+          <span class="sb__label">{{ i18n.t(section.title) }}</span>
+          <span class="sb__count">{{ section.items.length }}</span>
+          <ar-icon
+            class="sb__chev"
+            [class.sb__chev--open]="isOpen(section)"
+            name="chevdown"
+            [size]="13"
+          />
+        </button>
+        @if (!collapsed() && isOpen(section)) {
+          <div class="sb__sub" [id]="'sb-sec-' + section.title">
+            @for (item of section.items; track item.route) {
+              <ng-container *ngTemplateOutlet="subRow; context: { $implicit: item }" />
+            }
+          </div>
+        }
+      </div>
+    </ng-template>
+
+    <ng-template #subRow let-item>
+      <div class="sb__row sb__row--sub">
+        <a
+          class="sb__sublink"
+          [class.sb__sublink--on]="item.route === active()"
+          [attr.aria-current]="item.route === active() ? 'page' : null"
+          [routerLink]="item.route"
+          (click)="clearSearch(); drawer.close()"
+        >
+          {{ i18n.t(item.label) }}
+        </a>
+        @if (item.route !== '/getting-started') {
+          <button
+            type="button"
+            class="sb__star"
+            [class.sb__star--on]="isFavourite(item)"
+            [attr.aria-pressed]="isFavourite(item)"
+            [attr.aria-label]="
+              i18n.t(
+                isFavourite(item) ? 'Remove {0} from favourites' : 'Add {0} to favourites',
+                i18n.t(item.label)
+              )
+            "
+            [title]="i18n.t(isFavourite(item) ? 'Remove from favourites' : 'Add to favourites')"
+            (click)="toggleFavourite(item)"
+          >
+            <ar-icon name="star" [size]="13" />
+          </button>
+        }
+      </div>
+    </ng-template>
+
     <nav class="sb__nav" aria-label="Main" (scroll)="hideMenuTooltip()">
-      @for (group of shown(); track group.heading) {
-        <div class="sb__group" [class.sb__group--active]="hasActiveItem(group)">
-          @if (group.heading && !searching()) {
-            <!-- Only the group is listed here; its pages show as tabs above the screen (ar-sub-nav). -->
-            <div class="sb__row">
-              <button
-                type="button"
-                class="sb__item sb__item--group"
-                [class.sb__item--on]="isCurrentGroup(group)"
-                [attr.aria-current]="isCurrentGroup(group) ? 'true' : null"
-                [attr.aria-label]="collapsed() ? i18n.t(group.heading) : null"
-                (mouseenter)="showMenuTooltip($event, group.heading)"
-                (mouseleave)="hideMenuTooltip()"
-                (focus)="showMenuTooltip($event, group.heading)"
-                (blur)="hideMenuTooltip()"
-                (click)="selectGroup(group)"
-              >
-                <span class="sb__bar" aria-hidden="true"></span>
-                <ar-icon [name]="groupIcon(group)" [size]="16" />
-                <span class="sb__label">{{ i18n.t(group.heading) }}</span>
-                @if (hasActiveItem(group) && !isCurrentGroup(group)) {
-                  <span class="sb__heading-active-dot" aria-hidden="true"></span>
-                }
-              </button>
-            </div>
-          } @else {
+      @if (searching()) {
+        @for (group of shown(); track group.heading) {
+          <div class="sb__group">
             @if (group.heading) {
               <p class="sb__heading sb__heading--static">
                 <span class="sb__heading-text">{{ i18n.t(group.heading) }}</span>
@@ -165,60 +286,73 @@ function readCollapsed(): boolean {
             }
             <div class="sb__group-items">
               @for (item of group.items; track item.route) {
-                <!-- One item is lit: the one whose route is the longest match for the page,
-                     so /settings/support-access lights Support access, not Settings too,
-                     and a sub-page (/enquiries/pipelines, /inbox?c=…) keeps its parent lit. -->
-                <div class="sb__row">
-                  <a
-                    class="sb__item"
-                    [class.sb__item--ai]="item.ai"
-                    [class.sb__item--on]="item.route === active()"
-                    [attr.aria-current]="item.route === active() ? 'page' : null"
-                    [routerLink]="item.route"
-                    [attr.aria-label]="collapsed() ? i18n.t(item.label) : null"
-                    (mouseenter)="showMenuTooltip($event, item.label)"
-                    (mouseleave)="hideMenuTooltip()"
-                    (focus)="showMenuTooltip($event, item.label)"
-                    (blur)="hideMenuTooltip()"
-                    (keydown.escape)="hideMenuTooltip()"
-                    (click)="hideMenuTooltip(); clearSearch(); drawer.close()"
-                  >
-                    <span class="sb__bar" aria-hidden="true"></span>
-                    <ar-icon [name]="item.icon" [size]="16" />
-                    <span class="sb__label">{{ i18n.t(item.label) }}</span>
-                    @if (badgeFor(item.badge); as n) {
-                      <span class="sb__badge">{{ n }}</span>
-                    }
-                  </a>
-                  @if (!collapsed() && item.route !== '/getting-started') {
-                    <button
-                      type="button"
-                      class="sb__star"
-                      [class.sb__star--on]="isFavourite(item)"
-                      [attr.aria-pressed]="isFavourite(item)"
-                      [attr.aria-label]="
-                        i18n.t(
-                          isFavourite(item)
-                            ? 'Remove {0} from favourites'
-                            : 'Add {0} to favourites',
-                          i18n.t(item.label)
-                        )
-                      "
-                      [title]="
-                        i18n.t(isFavourite(item) ? 'Remove from favourites' : 'Add to favourites')
-                      "
-                      (click)="toggleFavourite(item)"
-                    >
-                      <ar-icon name="star" [size]="13" />
-                    </button>
-                  }
-                </div>
+                <ng-container *ngTemplateOutlet="itemRow; context: { $implicit: item }" />
               }
             </div>
-          }
-        </div>
-      } @empty {
-        <p class="sb__none">{{ i18n.t('No menu items match “{0}”.', menuQuery().trim()) }}</p>
+          </div>
+        } @empty {
+          <p class="sb__none">{{ i18n.t('No menu items match “{0}”.', menuQuery().trim()) }}</p>
+        }
+      } @else {
+        @if (workItems().length > 0) {
+          <div class="sb__group">
+            @if (!collapsed()) {
+              <p class="sb__heading sb__heading--static">
+                <span class="sb__heading-text">{{ i18n.t('Work') }}</span>
+              </p>
+            }
+            <div class="sb__group-items">
+              @for (item of workItems(); track item.route) {
+                <ng-container *ngTemplateOutlet="itemRow; context: { $implicit: item }" />
+              }
+            </div>
+          </div>
+        }
+        @if (!collapsed() && pinned().length > 0) {
+          <div class="sb__group">
+            <p class="sb__heading sb__heading--static">
+              <span class="sb__heading-text">{{ i18n.t('Pinned & recent') }}</span>
+            </p>
+            <div class="sb__group-items">
+              @for (p of pinned(); track p.item.route) {
+                <ng-container
+                  *ngTemplateOutlet="itemRow; context: { $implicit: p.item, tag: p.kind }"
+                />
+              }
+            </div>
+          </div>
+        }
+        @if (workflowSections().length > 0) {
+          <div class="sb__group">
+            @if (!collapsed()) {
+              <p class="sb__heading sb__heading--static">
+                <span class="sb__heading-text">{{ i18n.t('Workflows') }}</span>
+              </p>
+            }
+            @for (section of workflowSections(); track section.title) {
+              @if (section.items.length === 1) {
+                <ng-container
+                  *ngTemplateOutlet="itemRow; context: { $implicit: section.items[0] }"
+                />
+              } @else {
+                <ng-container *ngTemplateOutlet="sectionRow; context: { $implicit: section }" />
+              }
+            }
+          </div>
+        }
+        @if (bottomSections().length > 0) {
+          <div class="sb__group sb__group--bottom">
+            @for (section of bottomSections(); track section.title) {
+              @if (section.items.length === 1) {
+                <ng-container
+                  *ngTemplateOutlet="itemRow; context: { $implicit: section.items[0] }"
+                />
+              } @else {
+                <ng-container *ngTemplateOutlet="sectionRow; context: { $implicit: section }" />
+              }
+            }
+          </div>
+        }
       }
     </nav>
 
@@ -302,7 +436,7 @@ function readCollapsed(): boolean {
       </button>
     </div>
   `,
-  styleUrl: './sidebar.scss',
+  styleUrls: ['./sidebar.scss', './sidebar-sections.scss'],
 })
 export class ArSidebar {
   protected readonly drawer = inject(NavDrawer);
@@ -353,6 +487,14 @@ export class ArSidebar {
         if (!group || !this.hasActiveItem(group)) this.pickedHeading.set(null);
       });
 
+    // Moving into another section opens it and folds the rest, so the current page is always in view.
+    effect(() => {
+      const open = this.sections().find((sec) => this.sectionHasActive(sec));
+      if (open && !untracked(() => this.openTitles()).has(open.title)) {
+        untracked(() => this.setOpen(new Set([open.title])));
+      }
+    });
+
     // The horizontal menu above the screen shows the pages of the current group.
     this.subNav.toggleFavourite = (route) => {
       const item = this.allowed()
@@ -392,21 +534,78 @@ export class ArSidebar {
     return holding.find((g) => g.heading !== FAVOURITES) ?? holding[0] ?? null;
   });
 
-  protected isCurrentGroup(group: NavGroup): boolean {
-    return this.currentGroup()?.heading === group.heading;
+  /** A section as the sidebar draws it: the pages of the groups it gathers that this person may open. */
+  protected readonly sections = computed<readonly SidebarSection[]>(() => {
+    const groups = this.nav().filter((g) => g.heading && g.heading !== FAVOURITES);
+    return NAV_SECTIONS.map((section) => ({
+      ...section,
+      items: groups.filter((g) => section.headings.includes(g.heading!)).flatMap((g) => g.items),
+    })).filter((section) => section.items.length > 0);
+  });
+  protected readonly workflowSections = computed(() => this.sections().filter((s) => !s.bottom));
+  protected readonly bottomSections = computed(() => this.sections().filter((s) => s.bottom));
+
+  /** Get started, Home, Tasks, Meetings: the top of the menu, above the departments. */
+  protected readonly workItems = computed<readonly NavItem[]>(
+    () => this.nav().find((g) => !g.heading)?.items ?? [],
+  );
+
+  /** Starred pages, then the last pages opened that are not starred (at most {@link RECENT_SHOWN}). */
+  protected readonly pinned = computed<readonly PinnedItem[]>(() => {
+    const byRoute = new Map(
+      this.allowed()
+        .flatMap((g) => g.items)
+        .map((i) => [i.route, i] as const),
+    );
+    const starred = this.favouriteRoutes()
+      .map((r) => byRoute.get(r))
+      .filter((i): i is NavItem => Boolean(i))
+      .map((item) => ({ item, kind: 'pinned' as const }));
+    const taken = new Set(starred.map((p) => p.item.route));
+    const recent = this.recents
+      .routes()
+      .filter((r) => !taken.has(r))
+      .map((r) => byRoute.get(r))
+      .filter((i): i is NavItem => Boolean(i))
+      .slice(0, RECENT_SHOWN)
+      .map((item) => ({ item, kind: 'recent' as const }));
+    return [...starred, ...recent];
+  });
+
+  private readonly recents = inject(RecentsStore);
+
+  /** Sections the person opened; the one holding the current page opens by itself. */
+  private readonly openTitles = signal<ReadonlySet<string>>(readOpenSections());
+  protected isOpen(section: NavSection): boolean {
+    return this.openTitles().has(section.title);
   }
 
-  protected groupIcon(group: NavGroup): IconName {
-    return group.heading === FAVOURITES ? 'star' : (group.items[0]?.icon ?? 'chevron');
+  protected sectionHasActive(section: SidebarSection): boolean {
+    const current = this.active();
+    return Boolean(current && section.items.some((i) => i.route === current));
   }
 
-  /** Shows the group's pages above the screen and opens its first page, unless already on one. */
-  protected selectGroup(group: NavGroup): void {
+  protected clickSection(section: SidebarSection): void {
     this.hideMenuTooltip();
-    this.pickedHeading.set(group.heading);
-    this.drawer.close();
-    if (!this.hasActiveItem(group) && group.items[0]) {
-      void this.router.navigateByUrl(group.items[0].route);
+    if (this.collapsed()) {
+      // The rail has no room for a list: open the first page; the breadcrumb lists the rest.
+      this.drawer.close();
+      if (!this.sectionHasActive(section) && section.items[0]) {
+        void this.router.navigateByUrl(section.items[0].route);
+      }
+      return;
+    }
+    const next = new Set(this.openTitles());
+    if (!next.delete(section.title)) next.add(section.title);
+    this.setOpen(next);
+  }
+
+  private setOpen(next: ReadonlySet<string>): void {
+    this.openTitles.set(next);
+    try {
+      localStorage.setItem(OPEN_KEY, JSON.stringify([...next]));
+    } catch {
+      /* storage blocked: the open sections just won't be remembered */
     }
   }
 
