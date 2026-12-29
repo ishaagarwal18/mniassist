@@ -47,8 +47,8 @@
 .si-shell {
   display: flex;
   flex-direction: column;
-  gap: var(--ar-space-2h);
-  padding: var(--ar-space-3) var(--ar-space-5) var(--ar-space-6);
+  gap: var(--ar-space-1h);
+  padding: var(--ar-space-2) var(--ar-space-4) var(--ar-space-3);
   flex: 1;
   min-height: 0;
   width: 100%;
@@ -125,7 +125,7 @@
 .si-kpi-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--ar-space-2h);
+  gap: var(--ar-space-2);
   flex: 0 0 auto;
   width: 100%;
   box-sizing: border-box;
@@ -136,7 +136,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: var(--ar-space-2) var(--ar-space-3h);
+  padding: var(--ar-space-1h) var(--ar-space-3);
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
   border-radius: var(--ar-radius-card);
@@ -168,7 +168,7 @@
     align-items: center;
     justify-content: space-between;
     gap: var(--ar-space-2);
-    margin-bottom: var(--ar-space-1);
+    margin-bottom: var(--ar-space-0h);
   }
 
   &__label {
@@ -182,8 +182,8 @@
   &__icon-wrap {
     display: grid;
     place-items: center;
-    width: 26px;
-    height: 26px;
+    width: 22px;
+    height: 22px;
     border-radius: var(--ar-radius-chip);
     flex-shrink: 0;
 
@@ -262,28 +262,24 @@
 
 .si-controls-card {
   display: flex;
-  flex-direction: column;
-  gap: var(--ar-space-2h);
-  padding: var(--ar-space-2h) var(--ar-space-4);
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--ar-space-2);
+  padding: var(--ar-space-1h) var(--ar-space-3);
   flex: 0 0 auto;
   background: var(--ar-white);
   border: 1px solid var(--ar-line-200);
-  border-radius: var(--ar-radius-modal);
+  border-radius: var(--ar-radius-card);
   box-shadow: var(--ar-shadow-card);
   width: 100%;
   box-sizing: border-box;
 
-  &__top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--ar-space-4);
-    flex-wrap: wrap;
-  }
-
   &__meta {
-    font-size: var(--ar-fs-sm);
+    margin-left: auto;
+    font-size: var(--ar-fs-xs);
     color: var(--ar-ink-500, var(--ar-ink-400));
+    white-space: nowrap;
   }
 }
 
@@ -291,25 +287,25 @@
   position: relative;
   display: flex;
   align-items: center;
-  flex: 1;
-  min-width: 280px;
-  max-width: 480px;
+  flex: 1 1 220px;
+  min-width: 200px;
+  max-width: 340px;
 
   &__icon {
     position: absolute;
-    left: 12px;
+    left: 10px;
     color: var(--ar-ink-400);
     pointer-events: none;
   }
 
   &__input {
     width: 100%;
-    height: 38px;
-    padding: 0 34px 0 var(--ar-space-9);
+    height: 32px;
+    padding: 0 30px 0 var(--ar-space-8);
     background: var(--ar-white);
     border: 1px solid var(--ar-line-300);
     border-radius: var(--ar-radius-inset);
-    font-size: var(--ar-fs-md);
+    font-size: var(--ar-fs-sm);
     color: var(--ar-ink-900);
     box-sizing: border-box;
     transition: all 0.15s ease;
@@ -331,11 +327,11 @@
 
   &__clear {
     position: absolute;
-    right: 8px;
+    right: 6px;
     display: grid;
     place-items: center;
-    width: 22px;
-    height: 22px;
+    width: 20px;
+    height: 20px;
     border: none;
     border-radius: 50%;
     background: var(--ar-bg-100);
@@ -353,20 +349,20 @@
 .si-status-filters {
   display: flex;
   align-items: center;
-  gap: var(--ar-space-1h);
+  gap: var(--ar-space-1);
   flex-wrap: wrap;
 }
 
 .si-filter-btn {
   display: inline-flex;
   align-items: center;
-  gap: var(--ar-space-1h);
-  padding: var(--ar-space-1h) var(--ar-space-3);
+  gap: var(--ar-space-1);
+  padding: var(--ar-space-1) var(--ar-space-2h);
   border-radius: var(--ar-radius-pill);
   border: 1px solid var(--ar-line-200);
   background: var(--ar-bg-100);
   color: var(--ar-ink-600, var(--ar-ink-500));
-  font-size: var(--ar-fs-sm);
+  font-size: var(--ar-fs-xs);
   font-weight: 500;
   cursor: pointer;
   transition: all 0.15s ease;
@@ -392,9 +388,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    min-width: 18px;
-    height: 18px;
-    padding: 0 var(--ar-space-1h);
+    min-width: 16px;
+    height: 16px;
+    padding: 0 var(--ar-space-1);
     border-radius: var(--ar-radius-pill);
     background: var(--ar-line-200);
     color: var(--ar-ink-500);
@@ -642,9 +638,20 @@
     gap: var(--ar-space-2);
   }
 
-  .si-controls-card__top {
+  .si-controls-card {
     flex-direction: column;
     align-items: stretch;
+
+    &__meta {
+      margin-left: 0;
+    }
+  }
+
+  .si-status-filters {
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
   }
 
   .si-search {

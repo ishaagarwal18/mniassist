@@ -1,6 +1,6 @@
 <ar-topbar
   title="Commercial sales invoices"
-  subtitle="Statutory GST commercial tax invoices, credit notes and debit notes with itemised tax breakdowns and payment receipts."
+  subtitle="GST commercial invoices, credit/debit notes & collections."
   help="Issue GST invoices against orders or delivery challans. Compute statutory CGST+SGST or IGST automatically, track outstanding customer balances, and record payments received."
 >
   <div actions class="si-header-actions">
@@ -144,38 +144,28 @@
 
   <!-- 2. Search & Status Filter Controls Card -->
   <div class="si-controls-card">
-    <div class="si-controls-card__top">
-      <!-- Search Input with clear button -->
-      <div class="si-search">
-        <ar-icon class="si-search__icon" name="search" [size]="16" />
-        <input
-          type="text"
-          class="si-search__input"
-          placeholder="Search by invoice #, customer or GSTIN..."
-          [ngModel]="searchQuery()"
-          (ngModelChange)="onSearchChange($event)"
-          aria-label="Search sales invoices"
-        />
-        @if (searchQuery()) {
-          <button
-            type="button"
-            class="si-search__clear"
-            title="Clear search"
-            aria-label="Clear search"
-            (click)="clearSearch()"
-          >
-            <ar-icon name="close" [size]="13" />
-          </button>
-        }
-      </div>
-
-      <!-- Quick summary indicator -->
-      <div class="si-controls-card__meta">
-        <span class="si-meta-count">
-          Showing <strong>{{ filteredInvoices().length }}</strong> of
-          <strong>{{ invoices().length }}</strong> invoices
-        </span>
-      </div>
+    <!-- Search Input with clear button -->
+    <div class="si-search">
+      <ar-icon class="si-search__icon" name="search" [size]="15" />
+      <input
+        type="text"
+        class="si-search__input"
+        placeholder="Search by invoice #, customer or GSTIN..."
+        [ngModel]="searchQuery()"
+        (ngModelChange)="onSearchChange($event)"
+        aria-label="Search sales invoices"
+      />
+      @if (searchQuery()) {
+        <button
+          type="button"
+          class="si-search__clear"
+          title="Clear search"
+          aria-label="Clear search"
+          (click)="clearSearch()"
+        >
+          <ar-icon name="close" [size]="12" />
+        </button>
+      }
     </div>
 
     <!-- Status filter chips with live record counts -->
@@ -229,6 +219,14 @@
         <span>Paid</span>
         <span class="si-filter-btn__badge">{{ paidCount() }}</span>
       </button>
+    </div>
+
+    <!-- Quick summary indicator -->
+    <div class="si-controls-card__meta">
+      <span class="si-meta-count">
+        Showing <strong>{{ filteredInvoices().length }}</strong> of
+        <strong>{{ invoices().length }}</strong> invoices
+      </span>
     </div>
   </div>
 
