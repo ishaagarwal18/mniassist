@@ -126,6 +126,9 @@
   max-width: 74ch;
   font: 400 var(--ar-fs-sm)/1.55 var(--ar-font-sans);
   color: var(--ar-ink-500);
+  /* The body is plain text with line breaks (scheduled reports list their figures one per line): keep them. */
+  white-space: pre-line;
+  overflow-wrap: anywhere;
 }
 .row__meta {
   display: flex;
