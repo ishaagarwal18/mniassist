@@ -127,10 +127,7 @@ import { ArButton, ArIcon } from '@autoreach/ui';
   `,
   styles: `
     :host {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      z-index: 40;
+      display: block;
     }
     .sp {
       display: flex;
@@ -191,6 +188,9 @@ import { ArButton, ArIcon } from '@autoreach/ui';
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
       white-space: nowrap;
+    }
+    .sp__row > button:first-of-type {
+      margin-left: auto;
     }
     .sp__row--ring ar-icon {
       color: var(--ar-blue-600);

@@ -49,10 +49,6 @@ import { ArButton, ArIcon } from '@autoreach/ui';
   `,
   styles: `
     :host {
-      position: fixed;
-      right: 16px;
-      bottom: 112px;
-      z-index: 60;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
@@ -71,7 +67,14 @@ import { ArButton, ArIcon } from '@autoreach/ui';
       box-shadow: 0 6px 24px rgb(0 0 0 / 0.12);
       font: 500 var(--ar-fs-sm) var(--ar-font-sans);
       color: var(--ar-ink-900);
-      max-width: calc(100vw - 32px);
+      max-width: 100%;
+      /* A message stays on one line; the buttons follow it at the right. */
+      white-space: nowrap;
+    }
+    /* Buttons sit at the right end of the card; the first one pushes the rest over. */
+    .pc > button:first-of-type,
+    .pc > a:first-of-type {
+      margin-left: auto;
     }
     .pc--ring {
       border-color: var(--ar-teal-600, #0d9488);
