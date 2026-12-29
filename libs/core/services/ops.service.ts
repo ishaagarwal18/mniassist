@@ -92,7 +92,7 @@ export class OpsService {
 
   // ---- resources -----------------------------------------------------------
 
-  private readonly notificationsResource = rxResource({
+  readonly notificationsResource = rxResource({
     params: () => ({ unreadOnly: false }),
     stream: ({ params }) =>
       this.notificationApi

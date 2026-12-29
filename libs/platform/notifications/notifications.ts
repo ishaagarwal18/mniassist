@@ -5,6 +5,7 @@ import { OpsService } from '@autoreach/core/services/ops.service';
 import { NotificationTone } from '@autoreach/core/models/ops.model';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { ArAlertTemplateStatus } from './alert-template-status';
+import { ArState } from '@autoreach/ui/state';
 import { ArButton, ArChip, ArIcon } from '@autoreach/ui';
 import { ChipTone } from '@autoreach/ui/chip';
 import { IconName } from '@autoreach/ui/icon';
@@ -35,7 +36,7 @@ const TONE_ICON: Record<NotificationTone, IconName> = {
  */
 @Component({
   selector: 'ar-notifications',
-  imports: [ArAlertTemplateStatus, ArTopbar, ArButton, ArChip, ArIcon, RouterLink],
+  imports: [ArAlertTemplateStatus, ArState, ArTopbar, ArButton, ArChip, ArIcon, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './notifications.html',
   styleUrl: './notifications.scss',
@@ -44,6 +45,13 @@ export class ArNotifications {
   private readonly ops = inject(OpsService);
 
   protected readonly filter = signal<Filter>('all');
+
+  /** The list's load: "Loading notifications…" until it answers, a retry if it fails, not an empty list. */
+  protected readonly load = this.ops.notificationsResource;
+
+  protected readonly emptyTitle = computed(() =>
+    this.filter() === 'all' ? 'No notifications yet.' : 'Nothing here — try another filter.',
+  );
 
   protected readonly unreadCount = this.ops.unreadCount;
   protected readonly criticalCount = this.ops.unreadCriticalCount;

@@ -52,51 +52,50 @@
     <!-- One of the messages: the first, so it is read with the alerts it affects. -->
     <ar-alert-template-status class="notif__status" />
 
-    @for (n of visible(); track n.id) {
-      <article
-        class="row"
-        [class.row--unread]="!n.read"
-        [class.row--critical]="n.tone === 'critical'"
-      >
-        <div class="row__icon" [class]="'row__icon--' + n.tone" aria-hidden="true">
-          <ar-icon [name]="icon(n.tone)" [size]="15" />
-        </div>
-
-        <div class="row__body">
-          <div class="row__head">
-            <h2 class="row__title">{{ n.title }}</h2>
-            <span class="row__time ar-mono">{{ ago(n.occurredAt) }}</span>
+    <ar-state
+      [for]="load"
+      what="notifications"
+      [empty]="visible().length === 0"
+      [emptyTitle]="emptyTitle()"
+    >
+      @for (n of visible(); track n.id) {
+        <article
+          class="row"
+          [class.row--unread]="!n.read"
+          [class.row--critical]="n.tone === 'critical'"
+        >
+          <div class="row__icon" [class]="'row__icon--' + n.tone" aria-hidden="true">
+            <ar-icon [name]="icon(n.tone)" [size]="15" />
           </div>
 
-          <p class="row__text">{{ n.body }}</p>
+          <div class="row__body">
+            <div class="row__head">
+              <h2 class="row__title">{{ n.title }}</h2>
+              <span class="row__time ar-mono">{{ ago(n.occurredAt) }}</span>
+            </div>
 
-          <div class="row__meta">
-            <ar-chip [tone]="chipTone(n.tone)" [dot]="true">{{ kindLabel(n.kind) }}</ar-chip>
+            <p class="row__text">{{ n.body }}</p>
 
-            @if (n.emailState === 'failed') {
-              <!-- Worth showing: a critical alert nobody received by email is a
-                   critical alert nobody has seen. -->
-              <ar-chip tone="warn">Email failed</ar-chip>
-            }
+            <div class="row__meta">
+              <ar-chip [tone]="chipTone(n.tone)" [dot]="true">{{ kindLabel(n.kind) }}</ar-chip>
 
-            @if (n.route) {
-              <a class="row__link" [routerLink]="n.route">Open</a>
-            }
+              @if (n.emailState === 'failed') {
+                <!-- Worth showing: a critical alert nobody received by email is a
+                     critical alert nobody has seen. -->
+                <ar-chip tone="warn">Email failed</ar-chip>
+              }
 
-            @if (!n.read) {
-              <button class="row__mark" type="button" (click)="markRead(n.id)">Mark read</button>
-            }
+              @if (n.route) {
+                <a class="row__link" [routerLink]="n.route">Open</a>
+              }
+
+              @if (!n.read) {
+                <button class="row__mark" type="button" (click)="markRead(n.id)">Mark read</button>
+              }
+            </div>
           </div>
-        </div>
-      </article>
-    } @empty {
-      <p class="empty">
-        @if (filter() === 'all') {
-          No notifications yet.
-        } @else {
-          Nothing here — try another filter.
-        }
-      </p>
-    }
+        </article>
+      }
+    </ar-state>
   </div>
 </div>
