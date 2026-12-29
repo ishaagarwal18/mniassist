@@ -109,7 +109,7 @@ describe('ArTopbar responsive breadcrumbs with sidebar collapsed state', () => {
       expect(title?.textContent?.trim()).toBe('Contacts');
     });
 
-    it('renders Marketing -> Campaigns as basic breadcrumbs on /campaigns', async () => {
+    it('renders Outreach -> Campaigns as basic breadcrumbs on /campaigns', async () => {
       mockDrawer.collapsed.set(false);
       await router.navigateByUrl('/campaigns');
       fixture.componentRef.setInput('title', 'Campaigns');
@@ -117,7 +117,7 @@ describe('ArTopbar responsive breadcrumbs with sidebar collapsed state', () => {
 
       const el = fixture.nativeElement as HTMLElement;
       const groupLink = el.querySelector('.tb__crumb-link');
-      expect(groupLink?.textContent?.trim()).toBe('Marketing');
+      expect(groupLink?.textContent?.trim()).toBe('Outreach');
       expect(el.querySelector('.tb__crumb-dropdown-btn')).toBeNull();
     });
   });
@@ -197,7 +197,7 @@ describe('ArTopbar responsive breadcrumbs with sidebar collapsed state', () => {
     const el = fixture.nativeElement as HTMLElement;
     const links = el.querySelectorAll('.tb__crumb-link');
     expect(links.length).toBe(2);
-    expect(links[0].textContent?.trim()).toBe('Marketing');
+    expect(links[0].textContent?.trim()).toBe('Outreach');
     expect(links[1].textContent?.trim()).toBe('Templates');
     expect(links[1].getAttribute('href')).toBe('/templates');
 

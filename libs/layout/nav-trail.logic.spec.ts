@@ -13,9 +13,9 @@ describe('resolveNavTrail breadcrumb logic', () => {
     expect(trail.siblingItems.map((i) => i.label)).toContain('Customer overview');
   });
 
-  it('resolves Marketing -> Audiences for /contacts/segments (audiences are for campaigns)', () => {
+  it('resolves Outreach -> Audiences for /contacts/segments (audiences are for campaigns)', () => {
     const trail = resolveNavTrail('/contacts/segments', 'Audience builder');
-    expect(trail.groupHeading).toBe('Marketing');
+    expect(trail.groupHeading).toBe('Outreach');
     expect(trail.groupPrimaryRoute).toBe('/contacts/segments');
     expect(trail.parentItem).toBeNull();
     expect(trail.activeItem?.label).toBe('Contact lists');
@@ -26,16 +26,16 @@ describe('resolveNavTrail breadcrumb logic', () => {
     expect(resolveNavTrail('/contacts/360', 'Customer overview').groupHeading).toBe('Customers');
   });
 
-  it('resolves Marketing -> Campaigns for /campaigns', () => {
+  it('resolves Outreach -> Campaigns for /campaigns', () => {
     const trail = resolveNavTrail('/campaigns', 'Campaigns');
-    expect(trail.groupHeading).toBe('Marketing');
+    expect(trail.groupHeading).toBe('Outreach');
     expect(trail.groupPrimaryRoute).toBe('/contacts/segments');
     expect(trail.activeItem?.label).toBe('Campaigns');
   });
 
   it('resolves nested sub-page parent item for /templates/new', () => {
     const trail = resolveNavTrail('/templates/new', 'New template');
-    expect(trail.groupHeading).toBe('Marketing');
+    expect(trail.groupHeading).toBe('Outreach');
     expect(trail.parentItem?.label).toBe('Templates');
     expect(trail.parentItem?.route).toBe('/templates');
   });
@@ -46,10 +46,8 @@ describe('resolveNavTrail breadcrumb logic', () => {
   });
 
   it('resolves Calls for /calls and for the IVR set-up', () => {
-    expect(resolveNavTrail('/calls', 'Calls').groupHeading).toBe('Phone & calls');
-    expect(resolveNavTrail('/channels/voice-ivr', 'Voice / IVR').groupHeading).toBe(
-      'Phone & calls',
-    );
+    expect(resolveNavTrail('/calls', 'Calls').groupHeading).toBe('Outreach');
+    expect(resolveNavTrail('/channels/voice-ivr', 'Voice / IVR').groupHeading).toBe('Outreach');
   });
 
   it('resolves Orders & invoices for sales orders, invoices, re-orders and collections', () => {
@@ -60,22 +58,22 @@ describe('resolveNavTrail breadcrumb logic', () => {
       '/reorders',
       '/collections',
     ]) {
-      expect(resolveNavTrail(path, '').groupHeading).toBe('Orders & invoices');
+      expect(resolveNavTrail(path, '').groupHeading).toBe('Sales');
     }
   });
 
   it('resolves Purchasing & stock for purchasing and stock pages', () => {
     for (const path of ['/purchasing', '/purchasing/grn', '/purchasing/requisitions']) {
-      expect(resolveNavTrail(path, '').groupHeading).toBe('Purchasing');
+      expect(resolveNavTrail(path, '').groupHeading).toBe('Supply & production');
     }
     for (const path of ['/stock', '/stock/planning', '/stock/counts', '/stock/parts']) {
-      expect(resolveNavTrail(path, '').groupHeading).toBe('Stock');
+      expect(resolveNavTrail(path, '').groupHeading).toBe('Supply & production');
     }
   });
 
   it('resolves Manufacturing for /manufacturing/bom', () => {
     const trail = resolveNavTrail('/manufacturing/bom', 'Bill of materials');
-    expect(trail.groupHeading).toBe('Manufacturing');
+    expect(trail.groupHeading).toBe('Supply & production');
   });
 
   it('resolves Service for /helpdesk', () => {
@@ -83,11 +81,11 @@ describe('resolveNavTrail breadcrumb logic', () => {
   });
 
   it('keeps setup pages out of the daily-work groups', () => {
-    expect(resolveNavTrail('/settings/email-sending', '').groupHeading).toBe('Channels');
-    expect(resolveNavTrail('/settings/agency', '').groupHeading).toBe('Partners');
+    expect(resolveNavTrail('/settings/email-sending', '').groupHeading).toBe('Settings');
+    expect(resolveNavTrail('/settings/agency', '').groupHeading).toBe('Partners & OEM');
     expect(resolveNavTrail('/documents/price-lists', '').groupHeading).toBe('Products & documents');
-    expect(resolveNavTrail('/settings/teams', '').groupHeading).toBe('Administration');
-    expect(resolveNavTrail('/billing/invoices', '').groupHeading).toBe('Billing');
+    expect(resolveNavTrail('/settings/teams', '').groupHeading).toBe('Settings');
+    expect(resolveNavTrail('/billing/invoices', '').groupHeading).toBe('Settings');
   });
 
   it('resolves Home for /getting-started and null group for /home root', () => {
@@ -109,9 +107,9 @@ describe('resolveNavTrail breadcrumb logic', () => {
 
   it('keeps the group breadcrumb for pages moved off the sidebar to a hub', () => {
     const leadForms = resolveNavTrail('/channels/lead-forms', 'Lead forms');
-    expect(leadForms.groupHeading).toBe('Marketing');
+    expect(leadForms.groupHeading).toBe('Outreach');
     expect(leadForms.activeItem?.menu).toBe('settings');
-    expect(resolveNavTrail('/calls/ai-impact', '').groupHeading).toBe('Phone & calls');
+    expect(resolveNavTrail('/calls/ai-impact', '').groupHeading).toBe('Outreach');
     expect(resolveNavTrail('/calls/ai-impact', '').activeItem?.menu).toBe('reports');
   });
 

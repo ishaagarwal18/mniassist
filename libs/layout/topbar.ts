@@ -21,6 +21,9 @@ import { LanguageService } from '@autoreach/core/i18n/language.service';
 import { PageContextService } from './page-context.service';
 import { resolveNavTrail } from './nav-trail.logic';
 import { NAV, visibleForSetup } from './nav.model';
+import { sectionTitle } from './nav-sections';
+import { CommandPalette, shortcutLabel } from './command-palette.service';
+import { QUICK_ACTIONS } from './command-palette.logic';
 import { OnboardingStore } from '@autoreach/core/services/onboarding.store';
 import { PermissionService } from '@abp/ng.core';
 import { PlanService } from '@autoreach/core/services/plan.service';
@@ -171,6 +174,45 @@ import { pathOf } from './cockpit-origin.logic';
         <p class="tb__sub">{{ subtitle() }}</p>
       }
     </div>
+    <div class="tb__find">
+      <button
+        type="button"
+        class="tb__search"
+        [attr.aria-label]="i18n.t('Open the command palette')"
+        (click)="palette.open()"
+      >
+        <ar-icon name="search" [size]="14" />
+        <span class="tb__search-text">{{ i18n.t('Search pages and actions') }}</span>
+        <kbd class="tb__kbd">{{ shortcut }}</kbd>
+      </button>
+      @if (createActions().length > 0) {
+        <div class="tb__create-wrap">
+          <button
+            type="button"
+            class="tb__create"
+            aria-haspopup="menu"
+            [attr.aria-expanded]="createOpen()"
+            (click)="toggleCreate($event)"
+          >
+            <ar-icon name="plus" [size]="14" /> {{ i18n.t('Create') }}
+          </button>
+          @if (createOpen()) {
+            <div class="tb__create-menu" role="menu" (click)="$event.stopPropagation()">
+              @for (a of createActions(); track a.route) {
+                <a
+                  class="tb__create-item"
+                  role="menuitem"
+                  [routerLink]="a.route"
+                  (click)="createOpen.set(false)"
+                >
+                  <ar-icon [name]="a.icon" [size]="15" /> {{ i18n.t(a.label) }}
+                </a>
+              }
+            </div>
+          }
+        </div>
+      }
+    </div>
     <div class="tb__actions"><ng-content /></div>
     <button
       type="button"
@@ -295,6 +337,97 @@ import { pathOf } from './cockpit-origin.logic';
       }
       .tb__actions:empty {
         display: none;
+      }
+    }
+    .tb__find {
+      display: flex;
+      align-items: center;
+      gap: var(--ar-space-2);
+      flex: none;
+    }
+    .tb__search {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ar-space-2);
+      min-width: 220px;
+      height: 34px;
+      padding: 0 var(--ar-space-2h);
+      border: 1px solid var(--ar-line-200);
+      border-radius: var(--ar-radius-control);
+      background: var(--ar-white);
+      color: var(--ar-ink-500);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
+      cursor: pointer;
+    }
+    .tb__search:hover {
+      border-color: var(--ar-line-300, var(--ar-line-200));
+      color: var(--ar-ink-800);
+    }
+    .tb__search-text {
+      flex: 1;
+      text-align: left;
+    }
+    .tb__kbd {
+      padding: 0 var(--ar-space-1h);
+      border: 1px solid var(--ar-line-200);
+      border-radius: var(--ar-radius-chip);
+      font: 600 var(--ar-fs-xs) var(--ar-font-sans);
+      color: var(--ar-ink-500);
+    }
+    .tb__create-wrap {
+      position: relative;
+    }
+    .tb__create {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--ar-space-1h);
+      height: 34px;
+      padding: 0 var(--ar-space-3);
+      border: 0;
+      border-radius: var(--ar-radius-control);
+      background: var(--ar-primary);
+      color: var(--ar-white);
+      font: 600 var(--ar-fs-sm) var(--ar-font-sans);
+      cursor: pointer;
+    }
+    .tb__create-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      z-index: 1000;
+      min-width: 200px;
+      padding: var(--ar-space-1);
+      border: 1px solid var(--ar-line-200);
+      border-radius: var(--ar-radius-card);
+      background: var(--ar-white);
+      box-shadow: var(--ar-shadow-card);
+    }
+    .tb__create-item {
+      display: flex;
+      align-items: center;
+      gap: var(--ar-space-2);
+      padding: var(--ar-space-1h) var(--ar-space-2h);
+      border-radius: var(--ar-radius-control);
+      color: var(--ar-ink-800);
+      font: 500 var(--ar-fs-sm) var(--ar-font-sans);
+      text-decoration: none;
+    }
+    .tb__create-item:hover,
+    .tb__create-item:focus-visible {
+      background: var(--ar-bg-50, var(--ar-line-100));
+    }
+    /* A phone has the menu button and the sidebar's own search: keep the header to the title. */
+    @include bp.small {
+      .tb__search-text,
+      .tb__kbd,
+      .tb__create {
+        display: none;
+      }
+      .tb__search {
+        min-width: 0;
+        width: 34px;
+        justify-content: center;
+        padding: 0;
       }
     }
     .tb__title-row {
@@ -546,6 +679,24 @@ export class ArTopbar {
   readonly help = input<string | null>(null);
 
   protected readonly groupMenuOpen = signal(false);
+  protected readonly palette = inject(CommandPalette);
+  protected readonly shortcut = shortcutLabel();
+  protected readonly createOpen = signal(false);
+
+  /** The "New …" actions this person may use: each shares the guards of the page it creates. */
+  protected readonly createActions = computed(() => {
+    if (!this.permissions || !this.plan || !this.account) return [];
+    const items = NAV.flatMap((g) => g.items);
+    return QUICK_ACTIONS.filter((a) => {
+      const page = items.find((i) => i.route === a.requires);
+      return !!page && canAccessNavItem(page, this.permissions!, this.plan!, this.account!);
+    });
+  });
+
+  protected toggleCreate(event: Event): void {
+    event.stopPropagation();
+    this.createOpen.update((v) => !v);
+  }
 
   /** Left sidebar collapsed state from shared NavDrawer */
   protected readonly sidebarCollapsed = this.drawer.collapsed;
@@ -561,7 +712,7 @@ export class ArTopbar {
   );
 
   protected readonly trail = computed(() =>
-    resolveNavTrail(this.currentUrl() ?? '', this.title(), this.group(), NAV),
+    resolveNavTrail(this.currentUrl() ?? '', this.title(), this.group()),
   );
 
   /** Set when this screen was opened from Customer 360, Vendor 360 or an open campaign: the crumbs that lead back to it. */
@@ -574,7 +725,7 @@ export class ArTopbar {
       return {
         link,
         name: origin.name,
-        group: 'Marketing',
+        group: sectionTitle('Marketing'),
         groupRoute: '/campaigns',
         groupPage: 'Campaigns',
         cockpit: 'Campaign',
@@ -584,7 +735,7 @@ export class ArTopbar {
       ? {
           link,
           name: origin.name,
-          group: 'Purchasing',
+          group: sectionTitle('Purchasing'),
           groupRoute: '/purchasing',
           groupPage: 'Purchasing',
           cockpit: 'Supplier overview',
@@ -643,6 +794,7 @@ export class ArTopbar {
     if (this.groupMenuOpen()) {
       this.groupMenuOpen.set(false);
     }
+    if (this.createOpen()) this.createOpen.set(false);
   }
 
   @HostListener('document:keydown.escape')
@@ -650,6 +802,7 @@ export class ArTopbar {
     if (this.groupMenuOpen()) {
       this.groupMenuOpen.set(false);
     }
+    if (this.createOpen()) this.createOpen.set(false);
   }
 
   protected toggleGroupMenu(event: Event): void {
