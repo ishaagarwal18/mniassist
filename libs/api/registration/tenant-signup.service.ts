@@ -17,6 +17,21 @@ export interface TenantSignupDto {
   plan?: SubscriptionPlan | null;
   /** The edition's own sign-up: the trial starts on its published plan, ahead of `plan`. */
   edition?: PlanEdition | null;
+  /** The campaign link that brought the visitor, when there was one. */
+  attribution?: SignupAttributionDto | null;
+}
+
+export interface SignupAttributionDto {
+  utmSource?: string;
+  utmMedium?: string;
+  utmCampaign?: string;
+  utmTerm?: string;
+  utmContent?: string;
+  gclid?: string;
+  gbraid?: string;
+  wbraid?: string;
+  landingPage?: string;
+  visitedAt?: string;
 }
 
 /** A published plan of an edition, as its pricing page shows it. */

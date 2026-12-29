@@ -26,7 +26,7 @@ import { ArBrand } from '@autoreach/layout/brand';
       <main class="tos__doc">
         <h1>Terms of Service</h1>
         <p class="tos__meta">
-          Last updated: <strong>20 November 2026</strong> · These terms are an agreement between you
+          Last updated: <strong>30 December 2026</strong> · These terms are an agreement between you
           and <strong>Emnisoft Pvt Ltd</strong> ("MNI Assist", "we", "us"), the operator of the MNI
           Assist platform.
         </p>
@@ -57,7 +57,7 @@ import { ArBrand } from '@autoreach/layout/brand';
             Give accurate business details (legal name, GST number where applicable). We may ask you
             to verify them.
           </li>
-          <li>Tell us promptly at admin&#64;mnisoft.com if you suspect unauthorised access.</li>
+          <li>Tell us promptly at admin&#64;mniassist.com if you suspect unauthorised access.</li>
         </ul>
 
         <h2>4. Plans, wallet and payment</h2>
@@ -181,9 +181,9 @@ import { ArBrand } from '@autoreach/layout/brand';
         <h2>14. Contact us</h2>
         <p class="tos__callout">
           <strong>Emnisoft Pvt Ltd</strong><br />
-          Email: <strong>admin&#64;mnisoft.com</strong><br />
-          Post: 708, 7th Floor, Arved Transcube Plaza, 132 Ft Ring Road, Opp. Ranip BRTS, Ranip,
-          Ahmedabad, Gujarat 382480, India
+          Email: <strong>admin&#64;mniassist.com</strong><br />
+          Post: 922/923 Shilp Epitome,B/H Rajpath Club,Off S.G. Highway,Ahmedabad - 380054,Gujarat,
+          India
         </p>
       </main>
     </div>

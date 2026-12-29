@@ -9,6 +9,7 @@ import {
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 import { readApiError } from '@autoreach/core/util/api-error';
+import { clearAttribution, readAttribution } from '@autoreach/core/util/attribution';
 import { workspaceNameProblem, workspaceSlug } from '@autoreach/core/util/workspace-slug';
 import { CurrentUserService } from '@autoreach/core/services/current-user.service';
 import { TenantSignupService } from '@autoreach/api/registration';
@@ -485,8 +486,10 @@ export class ArSignup {
           // The trial starts on the plan picked on the landing page: its modules, roles and menus only.
           plan: this.edition() === null ? this.chosenPlan() : null,
           edition: this.edition(),
+          attribution: readAttribution(),
         }),
       );
+      clearAttribution();
       this.done.set(true);
       // ABP seeds the first user as "admin"; sign in scoped to the new workspace, and start
       // on Get started — a new workspace's dashboard has nothing on it yet.

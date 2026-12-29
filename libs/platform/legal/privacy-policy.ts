@@ -36,7 +36,7 @@ import { ArBrand } from '@autoreach/layout/brand';
       <main class="pp__doc">
         <h1>Privacy Policy</h1>
         <p class="pp__meta">
-          Last updated: <strong>15 10 2026</strong> · Applies to the MNI Assist platform operated by
+          Last updated: <strong>30 12 2026</strong> · Applies to the MNI Assist platform operated by
           <strong>Emnisoft Pvt Ltd</strong> ("MNI Assist", "we", "us").
         </p>
 
@@ -109,6 +109,16 @@ import { ArBrand } from '@autoreach/layout/brand';
                 Assist newsletter, until you unsubscribe or ask us to erase it
               </td>
               <td>You, through the sign-up box on our website and the confirmation email</td>
+            </tr>
+            <tr>
+              <td>Campaign tags</td>
+              <td>
+                UTM tags and Google ad click IDs, the page the link opened and when you opened it
+              </td>
+              <td>
+                The link that brought you to our website. Kept in your browser for up to 90 days,
+                and saved with your workspace if you create one, so we know which campaign led to it
+              </td>
             </tr>
           </tbody>
         </table>
@@ -232,11 +242,11 @@ import { ArBrand } from '@autoreach/layout/brand';
         </p>
         <p class="pp__callout">
           <strong>Pushpendra Kumar Sikarwar</strong><br />
-          Email: <strong>admin&#64;mnisoft.com</strong><br />
+          Email: <strong>admin&#64;mniassist.com</strong><br />
           Address:
           <strong
-            >708, 7th Floor, Arved Transcube Plaza, 132 Ft Ring Road, Opp. Ranip BRTS, Ranip,
-            Ahmedabad, Gujarat 382480, India</strong
+            >922/923 Shilp Epitome,B/H Rajpath Club,Off S.G. Highway,Ahmedabad - 380054,Gujarat,
+            India</strong
           >
         </p>
         <p>
@@ -259,11 +269,11 @@ import { ArBrand } from '@autoreach/layout/brand';
 
         <h2>11. Contact us</h2>
         <p>
-          Email: <strong>privacy&#64;mnisoft.com</strong><br />
+          Email: <strong>admin&#64;mniassist.com</strong><br />
           Post:
           <strong
-            >708, 7th Floor, Arved Transcube Plaza, 132 Ft Ring Road, Opp. Ranip BRTS, Ranip,
-            Ahmedabad, Gujarat 382480, India</strong
+            >922/923 Shilp Epitome,B/H Rajpath Club,Off S.G. Highway,Ahmedabad - 380054,Gujarat,
+            India</strong
           >
         </p>
       </main>
