@@ -330,3 +330,57 @@
     min-height: 44px;
   }
 }
+
+/* Small screens: keep the compact styles from overriding the phone layout. */
+@media (max-width: bp.$small),
+(max-height: 500px) and (max-width: bp.$tablet) {
+  .list__toggle {
+    display: none;
+  }
+}
+
+@media (max-width: bp.$tablet) {
+
+  .thread__who,
+  .thread__id {
+    min-width: 0;
+  }
+
+  .thread__bar>* {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .composer__locked-content {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .bubble {
+    overflow-wrap: anywhere;
+  }
+}
+
+/* Chat header: the name keeps its own room; the buttons move to the next line instead of covering it. */
+@media (min-width: 721px) {
+  .thread__top {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .thread__who {
+    flex: 1 1 280px;
+    min-width: 280px;
+  }
+
+  .thread__primary {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    margin-left: auto;
+    max-width: 100%;
+  }
+}
+
+.thread__meta .ar-mono {
+  white-space: nowrap;
+}
