@@ -57,6 +57,28 @@ export function initials(name: string | null | undefined): string {
   return Array.from(letters).slice(0, 2).join('').toUpperCase();
 }
 
+/**
+ * The letters in a round avatar. "first-two": the first letters of the first two words (Asha Kumar Patel is AK);
+ * "first-last": of the first and last word (AP). A single word gives its first two letters (Pushpendra is PU).
+ * Emoji are never cut in half and never used as an initial.
+ */
+export function avatarInitials(
+  name: string | null | undefined,
+  mode: 'first-two' | 'first-last' = 'first-two',
+): string {
+  const words = (name ?? '').split(/\s+/).filter((w) => firstLetter(w));
+  if (!words.length) return '';
+  if (words.length === 1) {
+    return Array.from(words[0])
+      .filter((ch) => firstLetter(ch))
+      .slice(0, 2)
+      .join('')
+      .toUpperCase();
+  }
+  const second = mode === 'first-last' ? words[words.length - 1] : words[1];
+  return (firstLetter(words[0]) + firstLetter(second)).toUpperCase();
+}
+
 /** The single letter for a round avatar. */
 export function initial(name: string | null | undefined): string {
   return Array.from(initials(name))[0] ?? '';

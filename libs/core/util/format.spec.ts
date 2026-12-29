@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest';
 
-import { count, initial, initials, inr, inrCompact, pct, untilLabel, withPlus } from './format';
+import {
+  avatarInitials,
+  count,
+  initial,
+  initials,
+  inr,
+  inrCompact,
+  pct,
+  untilLabel,
+  withPlus,
+} from './format';
 
 describe('inr', () => {
   it('groups digits the Indian way, from paise', () => {
@@ -96,6 +106,16 @@ describe('initials and withPlus', () => {
     expect(initials('आशा राव')).toBe('आर');
     expect(initials(null)).toBe('');
     expect(initial('😎 raj')).toBe('R');
+  });
+
+  it('gives avatar letters by character, never half an emoji', () => {
+    expect(avatarInitials('Pushpendra')).toBe('PU');
+    expect(avatarInitials('Shyamal 😎')).toBe('SH');
+    expect(avatarInitials('Asha Kumar Patel')).toBe('AK');
+    expect(avatarInitials('Asha Kumar Patel', 'first-last')).toBe('AP');
+    expect(avatarInitials('Isha Agarwal🌼', 'first-last')).toBe('IA');
+    expect(avatarInitials('😎')).toBe('');
+    expect(avatarInitials('Raj 😎 Mehta', 'first-last')).toBe('RM');
   });
 
   it('shows a phone number with exactly one plus', () => {

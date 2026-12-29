@@ -1,4 +1,5 @@
 import { ArPhoneField } from '@autoreach/ui/phone-field';
+import { avatarInitials } from '@autoreach/core/util/format';
 import { phoneProblem } from '@autoreach/core/util/phone-countries';
 import { withCountryCode } from './contact-form.logic';
 import {
@@ -663,9 +664,7 @@ export class ArContactPicker {
   protected getInitials(label: string): string {
     const name = this.getContactName(label).trim();
     if (!name) return '—';
-    const parts = name.split(/\s+/);
-    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    return avatarInitials(name, 'first-last') || '—';
   }
 
   /** What was typed goes where it fits: digits are the number, anything else the name. */

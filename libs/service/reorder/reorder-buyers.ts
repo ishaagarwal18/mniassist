@@ -8,6 +8,7 @@ import {
   output,
   signal,
 } from '@angular/core';
+import { avatarInitials } from '@autoreach/core/util/format';
 import { firstValueFrom } from 'rxjs';
 import { AccountStore } from '@autoreach/core/services/account.store';
 import {
@@ -979,11 +980,7 @@ export class ArReorderBuyers implements OnInit {
 
   protected getInitials(name: string): string {
     if (!name) return 'B';
-    const parts = name.trim().split(/\s+/);
-    if (parts.length >= 2) {
-      return (parts[0][0] + parts[1][0]).toUpperCase();
-    }
-    return parts[0].slice(0, 2).toUpperCase();
+    return avatarInitials(name) || 'B';
   }
 
   protected money(paise: number): string {

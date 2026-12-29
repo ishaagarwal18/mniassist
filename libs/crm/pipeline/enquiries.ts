@@ -18,7 +18,7 @@ import {
   PipelineStore,
 } from '@autoreach/core/services/pipeline.service';
 import { LeadSource } from '@autoreach/api/pipeline';
-import { inrCompact } from '@autoreach/core/util/format';
+import { inrCompact, avatarInitials } from '@autoreach/core/util/format';
 import { ArTopbar } from '@autoreach/layout/topbar';
 import { LanguageService } from '@autoreach/core/i18n/language.service';
 import { ArButton, ArDialog, ArIcon } from '@autoreach/ui';
@@ -231,11 +231,7 @@ export class ArEnquiries {
 
   protected getInitials(name?: string): string {
     if (!name) return 'EN';
-    const parts = name.trim().split(/\s+/);
-    if (parts.length >= 2) {
-      return (parts[0][0] + parts[1][0]).toUpperCase();
-    }
-    return parts[0].slice(0, 2).toUpperCase();
+    return avatarInitials(name) || 'EN';
   }
 
   protected stageTheme(key: string): string {

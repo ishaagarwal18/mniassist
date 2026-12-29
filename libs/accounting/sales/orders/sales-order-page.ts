@@ -1,4 +1,5 @@
 import { PermissionService } from '@abp/ng.core';
+import { avatarInitials } from '@autoreach/core/util/format';
 import type { PrintTemplate } from '@autoreach/api/business/models';
 import { CommonModule, DatePipe } from '@angular/common';
 import {
@@ -110,8 +111,7 @@ export class ArSalesOrderPage extends SalesRecordPage<SalesOrderDto> {
     const name = this.record()?.customerName?.trim() || '';
     if (!name) return 'SO';
     const parts = name.split(/\s+/).filter(Boolean);
-    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
-    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    return avatarInitials(name, 'first-last') || 'SO';
   });
 
   /** The record as its printed PDF or an Excel workbook. */
