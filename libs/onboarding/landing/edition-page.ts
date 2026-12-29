@@ -10,13 +10,22 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { firstValueFrom, map } from 'rxjs';
+import { environment } from '@env/environment';
 
 import { EDITIONS, PlanEdition, editionFromSlug } from '@autoreach/api/billing/plan-edition.enum';
 import { EditionPlanDto, TenantSignupService } from '@autoreach/api/registration';
 import { count, inr } from '@autoreach/core/util/format';
 import { ArPublicFrame } from './public-frame';
+import { salesChatUrl } from './sales-chat';
 
 const UNLIMITED = 2_147_483_647;
+
+/** How to reach sales from an edition with no plans: WhatsApp where a number is set, else email. */
+export function editionContact(chat: string | null): { url: string; label: string } {
+  return chat
+    ? { url: chat, label: 'Talk to us on WhatsApp' }
+    : { url: 'mailto:admin@mniassist.com', label: 'Email admin@mniassist.com' };
+}
 
 /** What each edition is for, in its customer's words. */
 export const EDITION_PITCH: Record<
@@ -95,9 +104,16 @@ export const EDITION_PITCH: Record<
             <p class="ed__note">Loading the plans…</p>
           } @else if (plans().length === 0) {
             <p class="ed__note">
-              This edition is not open for sign-up yet.
-              <a routerLink="/" fragment="contact">Talk to us</a> and we will set you up.
+              This edition is not open for sign-up yet. Talk to us and we will set you up.
             </p>
+            <a
+              class="ed__cta"
+              [href]="contact.url"
+              [attr.target]="contact.url.startsWith('https:') ? '_blank' : null"
+              rel="noopener"
+            >
+              {{ contact.label }}
+            </a>
           } @else {
             <div class="ed__plans">
               @for (p of plans(); track p.name) {
@@ -146,6 +162,8 @@ export const EDITION_PITCH: Record<
 export class ArEditionPage {
   private readonly api = inject(TenantSignupService);
   private readonly title = inject(Title);
+
+  protected readonly contact = editionContact(salesChatUrl(environment.salesWhatsApp));
 
   protected readonly all = Object.values(EDITIONS);
   protected readonly slug = toSignal(
