@@ -4,6 +4,7 @@ import { RouterOutlet } from '@angular/router';
 import { ThemeService } from '@autoreach/core/services/theme.service';
 import { PwaService } from '@autoreach/core/services/pwa.service';
 import { FeatureFlagStore } from '@autoreach/core/services/feature-flag.store';
+import { PageMetaService } from './page-meta.service';
 
 @Component({
   selector: 'app-root',
@@ -18,4 +19,6 @@ export class App {
   private readonly pwa = inject(PwaService);
   // Loads the platform's feature flags after sign-in, for menus and screens that depend on them.
   private readonly flags = inject(FeatureFlagStore);
+  // Sets the description and canonical address of the public pages.
+  private readonly pageMeta = inject(PageMetaService);
 }
