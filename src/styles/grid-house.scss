@@ -723,6 +723,34 @@ ejs-grid[arGrid] {
   }
 }
 
+/* The page-size picker sits level with the page buttons, in every grid. Syncfusion gives the dropdown a -17px top margin
+   and the label row 18px, which left it about 8px above the pager. The picker and its label are one row as tall as the
+   buttons, centred; no page style sets the margin, so one rule here covers every grid and tree grid. */
+.e-pager:not(#_):not(#_) .e-pagesizes {
+  align-items: center !important;
+  align-self: center !important;
+  height: 30px !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.e-pager:not(#_):not(#_) .e-pagesizes .e-pagerdropdown {
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  height: 28px !important;
+  vertical-align: middle !important;
+}
+
+.e-pager:not(#_):not(#_) .e-pagesizes .e-pagerdropdown .e-dropdownlist,
+.e-pager:not(#_):not(#_) .e-pagesizes .e-pagerdropdown .e-ddl,
+.e-pager:not(#_):not(#_) .e-pagesizes .e-pagerdropdown .e-input-group {
+  height: 26px !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  line-height: 26px !important;
+}
+
 /* Phones: the pager keeps its page buttons; the page-size picker and the "1 of N pages" text ran past
    the screen edge (scripts/device-check.mjs), so they hide below the shell's phone width. */
 @include bp.small {
