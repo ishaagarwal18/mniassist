@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ArInitial } from '@autoreach/ui/initial.pipe';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { firstValueFrom } from 'rxjs';
 
@@ -31,7 +32,7 @@ function day(value: string | null | undefined): string {
 /** A new project, or a project's details: name, end-user, site, value, key dates, next step, owner and team. */
 @Component({
   selector: 'ar-project-form-page',
-  imports: [ArTopbar, ArButton, ArBanner, ArAccountSearch, RouterLink],
+  imports: [ArInitial, ArTopbar, ArButton, ArBanner, ArAccountSearch, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './project-form-page.html',
   styleUrl: './project-form-page.scss',

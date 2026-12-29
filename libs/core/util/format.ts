@@ -45,13 +45,21 @@ export function untilLabel(expiresAt: Date | null, now = new Date()): string | n
   return `${Math.floor(mins / 60)}h ${String(mins % 60).padStart(2, '0')}m`;
 }
 
-export function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .map((w) => w[0] ?? '')
-    .join('')
-    .slice(0, 2)
-    .toUpperCase();
+/** The first letter or digit of a word, whole: an emoji (two UTF-16 units) is never cut in half or used as an initial. */
+function firstLetter(word: string): string {
+  for (const ch of word) if (/[\p{L}\p{N}]/u.test(ch)) return ch;
+  return '';
+}
+
+/** Up to two initials from the first two words with a letter in them: "Shyamal 😎" is "S", not "S�". */
+export function initials(name: string | null | undefined): string {
+  const letters = (name ?? '').split(/\s+/).map(firstLetter).filter(Boolean).join('');
+  return Array.from(letters).slice(0, 2).join('').toUpperCase();
+}
+
+/** The single letter for a round avatar. */
+export function initial(name: string | null | undefined): string {
+  return Array.from(initials(name))[0] ?? '';
 }
 
 /**

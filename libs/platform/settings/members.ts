@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { initials } from '@autoreach/core/util/format';
 import { GridModule } from '@syncfusion/ej2-angular-grids';
 import { firstValueFrom } from 'rxjs';
 
@@ -357,12 +358,6 @@ export class ArMembers {
   }
 
   protected initials(m: Member): string {
-    const source = m.name ?? m.userName;
-    return source
-      .split(/\s+/)
-      .map((w) => w[0] ?? '')
-      .join('')
-      .slice(0, 2)
-      .toUpperCase();
+    return initials(m.name ?? m.userName);
   }
 }

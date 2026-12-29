@@ -66,7 +66,7 @@
         @if (p.imageUrl) {
           <img class="prod__img" [src]="p.imageUrl" alt="" />
         } @else {
-          <div class="prod__img prod__img--none">{{ p.name.charAt(0) }}</div>
+          <div class="prod__img prod__img--none">{{ p.name | arInitial }}</div>
         }
         <div class="prod__main">
           <div class="prod__head">

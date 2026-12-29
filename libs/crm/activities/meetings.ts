@@ -8,6 +8,7 @@ import {
   untracked,
   viewChild,
 } from '@angular/core';
+import { ArInitial } from '@autoreach/ui/initial.pipe';
 import {
   ActionEventArgs,
   AgendaService,
@@ -85,6 +86,7 @@ interface CalendarEvent {
 @Component({
   selector: 'ar-meetings',
   imports: [
+    ArInitial,
     ArTopbar,
     ArButton,
     ArChip,

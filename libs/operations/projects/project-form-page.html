@@ -44,7 +44,7 @@
             <span class="ar-field__label">End-user <span class="pf__req">required</span></span>
             @if (endUserName()) {
               <div class="pf__picked">
-                <span class="pf__avatar" aria-hidden="true">{{ endUserName().charAt(0) }}</span>
+                <span class="pf__avatar" aria-hidden="true">{{ endUserName() | arInitial }}</span>
                 <b translate="no">{{ endUserName() }}</b>
                 <button
                   type="button"
@@ -251,7 +251,7 @@
                     (change)="toggleTeam(u.userId, $any($event.target).checked)"
                   />
                   <span class="pf__avatar pf__avatar--sm" aria-hidden="true">{{
-                    u.name.charAt(0)
+                    u.name | arInitial
                   }}</span>
                   <span translate="no">{{ u.name }}</span>
                 </label>

@@ -1,4 +1,5 @@
 import { readApiError } from '@autoreach/core/util/api-error';
+import { ArInitial } from '@autoreach/ui/initial.pipe';
 import { PlanService } from '@autoreach/core/services/plan.service';
 import { ChannelKind } from '@autoreach/api/channels/channel-kind.enum';
 import { ArEmailContactDialog } from './email-contact-dialog';
@@ -69,6 +70,7 @@ export type Customer360Tab =
   selector: 'ar-customer-360',
   standalone: true,
   imports: [
+    ArInitial,
     ArState,
     ArEmailContactDialog,
     ArContactConsent,

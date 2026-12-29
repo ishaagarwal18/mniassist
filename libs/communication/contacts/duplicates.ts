@@ -1,4 +1,5 @@
 import { readError } from '@autoreach/core/util/api-error';
+import { ArInitial } from '@autoreach/ui/initial.pipe';
 import { PermissionService } from '@abp/ng.core';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 
@@ -59,7 +60,7 @@ const CHANNELS: Record<number, string> = {
  */
 @Component({
   selector: 'ar-duplicates',
-  imports: [ArTopbar, ArButton, ArChip, ArDialog, ArSearchBox],
+  imports: [ArInitial, ArTopbar, ArButton, ArChip, ArDialog, ArSearchBox],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './duplicates.html',
   styleUrl: './duplicates.scss',

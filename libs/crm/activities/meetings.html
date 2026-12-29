@@ -248,7 +248,7 @@
         @for (a of m.attendees; track a.id) {
           <li class="dt__person-card">
             <div class="dt__person-left">
-              <span class="dt__avatar">{{ (a.name || 'U').charAt(0).toUpperCase() }}</span>
+              <span class="dt__avatar">{{ a.name | arInitial: 'U' }}</span>
               <div class="dt__person-details">
                 <span class="dt__person-name">
                   {{ a.name }}

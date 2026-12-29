@@ -11,6 +11,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { ArInitial } from '@autoreach/ui/initial.pipe';
 import { NgTemplateOutlet } from '@angular/common';
 import { firstValueFrom } from 'rxjs';
 
@@ -72,6 +73,7 @@ const REMINDERS: { label: string; minutes: number }[] = [
 @Component({
   selector: 'ar-meeting-dialog',
   imports: [
+    ArInitial,
     ArDialog,
     ArButton,
     ArIcon,
@@ -343,7 +345,7 @@ const REMINDERS: { label: string; minutes: number }[] = [
               @for (u of selectedUserObjects(); track u.userId) {
                 <span class="mt-user-chip">
                   <span class="mt-user-chip__avatar">
-                    {{ (u.name || 'U').charAt(0).toUpperCase() }}
+                    {{ u.name | arInitial: 'U' }}
                   </span>
                   <span>{{ u.name }}</span>
                   @if (u.userId === directory.meId) {
@@ -387,7 +389,7 @@ const REMINDERS: { label: string; minutes: number }[] = [
                     (change)="toggle(u.userId!, $any($event.target).checked)"
                   />
                   <span class="mt-user-row__avatar">
-                    {{ (u.name || 'U').charAt(0).toUpperCase() }}
+                    {{ u.name | arInitial: 'U' }}
                   </span>
                   <div>
                     <span class="mt-user-row__name">
