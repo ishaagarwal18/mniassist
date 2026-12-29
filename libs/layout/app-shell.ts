@@ -9,6 +9,7 @@ import {
 } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { ArSidebar } from './sidebar';
+import { ArCommandPalette } from './command-palette';
 import { ArRightSidebar } from './right-sidebar';
 import { NavDrawer } from './nav-drawer';
 import { PageContextService } from './page-context.service';
@@ -36,6 +37,7 @@ import { ArSubNav } from './sub-nav';
     RouterOutlet,
     ArScreenTip,
     ArSidebar,
+    ArCommandPalette,
     ArSubNav,
     ArRightSidebar,
     ArSoftphoneBar,
@@ -101,6 +103,7 @@ import { ArSubNav } from './sub-nav';
       <div class="shell__content"><router-outlet /></div>
     </main>
     <ar-right-sidebar />
+    <ar-command-palette />
     @if (pageContext.drawerOpen()) {
       <button
         type="button"
