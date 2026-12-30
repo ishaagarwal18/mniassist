@@ -9,6 +9,7 @@ import { ArComparisonPage, COMPARISON_PAGES, ComparisonSlug } from './comparison
 import { editionContact } from './edition-page';
 import { ArIndustryPage, INDUSTRY_PAGES } from './industry-page';
 import { ArRoiCalculator } from './roi-calculator';
+import { ArSecurityPage } from './security-page';
 import { ArSolutionPage, SolutionSlug } from './solution-page';
 
 function setUp(
@@ -61,6 +62,16 @@ describe('Public pages', () => {
       expect(page.textContent).toContain(COMPARISON_PAGES[slug].enough);
       expect(page.querySelectorAll('nav[aria-label="Other comparisons"] a')).toHaveLength(2);
     }
+  });
+
+  it('the security page says where data is and how to report a problem', () => {
+    setUp();
+    const fixture = TestBed.createComponent(ArSecurityPage);
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+
+    expect(page.textContent).toContain('Mumbai, India');
+    expect(page.querySelector('a[href="mailto:admin@mniassist.com"]')).not.toBeNull();
   });
 
   it('the collection calls page states the limits and says the caller is an AI', async () => {
