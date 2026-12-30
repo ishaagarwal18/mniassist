@@ -236,6 +236,10 @@ kbd,
 .cp__list--mega .cp__block[data-tone='ai'] {
   --tone: var(--ar-ai-500);
 }
+/* In dark theme the AI teal is almost the green of Sales, so Service takes a cyan. */
+:host-context([data-theme='dark']) .cp__list--mega .cp__block[data-tone='ai'] {
+  --tone: #22d3ee; /* style-tokens: allow */
+}
 .cp__list--mega .cp__block[data-tone='primary'] {
   --tone: var(--ar-primary-500);
 }
