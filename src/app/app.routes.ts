@@ -15,7 +15,11 @@ import { servicePages, serviceRoutes } from '@autoreach/service/routes';
 import { digitaltwinPages, digitaltwinRoutes } from '@autoreach/digitaltwin/routes';
 import { accountingRoutes } from '@autoreach/accounting/routes';
 import { voiceRoutes } from '@autoreach/voice/routes';
-import { onboardingPages, onboardingRoutes } from '@autoreach/onboarding/routes';
+import {
+  PUBLIC_PAGE_PREFIXES,
+  onboardingPages,
+  onboardingRoutes,
+} from '@autoreach/onboarding/routes';
 import { googleadsRoutes } from '@autoreach/googleads/routes';
 import { linkedinRoutes } from '@autoreach/linkedin/routes';
 import { inventoryRoutes } from '@autoreach/inventory/routes';
@@ -62,17 +66,6 @@ export const routes: Routes = [
     path: 'signup',
     title: 'Create a workspace · MNI Assist',
     loadComponent: platformPages.signup,
-  },
-  {
-    path: 'api-onboarding',
-    title: 'WhatsApp API onboarding · MNI Assist',
-    loadComponent: onboardingPages.apiCustomerOnboarding,
-  },
-  {
-    // The API customer's own page: signed in by an emailed code, no AutoReach login and no app shell.
-    path: 'api-portal',
-    title: 'API portal · MNI Assist',
-    loadComponent: onboardingPages.apiPortal,
   },
   {
     path: 'forgot-password',
@@ -150,75 +143,11 @@ export const routes: Routes = [
     loadComponent: servicePages.cataloguePage,
   },
   {
-    path: 'roi',
-    title: 'ROI calculator · MNI Assist',
-    loadComponent: onboardingPages.roiCalculator,
-  },
-  {
-    path: 'editions',
-    title: 'Editions · MNI Assist',
-    loadComponent: onboardingPages.editionPage,
-  },
-  {
-    path: 'editions/:slug',
-    title: 'Editions · MNI Assist',
-    loadComponent: onboardingPages.editionPage,
-  },
-  {
-    path: 'industries',
-    title: 'Industries · MNI Assist',
-    loadComponent: onboardingPages.industryPage,
-  },
-  {
-    path: 'industries/:segment',
-    title: 'Industries · MNI Assist',
-    loadComponent: onboardingPages.industryPage,
-  },
-  {
-    path: 'solutions/amc-renewals',
-    title: 'AMC renewal software · MNI Assist',
-    data: { solution: 'amc-renewals' },
-    loadComponent: onboardingPages.solutionPage,
-  },
-  {
-    path: 'solutions/whatsapp-quotations',
-    title: 'WhatsApp quotation software · MNI Assist',
-    data: { solution: 'whatsapp-quotations' },
-    loadComponent: onboardingPages.solutionPage,
-  },
-  {
-    path: 'solutions/collection-calls',
-    title: 'AI payment collection calls · MNI Assist',
-    data: { solution: 'collection-calls' },
-    loadComponent: onboardingPages.solutionPage,
-  },
-  {
-    path: 'compare/crm',
-    title: 'MNI Assist or a generic CRM · MNI Assist',
-    data: { comparison: 'crm' },
-    loadComponent: onboardingPages.comparisonPage,
-  },
-  {
-    path: 'compare/whatsapp-api',
-    title: 'MNI Assist or a WhatsApp API provider · MNI Assist',
-    data: { comparison: 'whatsapp-api' },
-    loadComponent: onboardingPages.comparisonPage,
-  },
-  {
-    path: 'compare/amc-spreadsheets',
-    title: 'AMC tracking: spreadsheet or MNI Assist · MNI Assist',
-    data: { comparison: 'amc-spreadsheets' },
-    loadComponent: onboardingPages.comparisonPage,
-  },
-  {
-    path: 'resources',
-    title: 'Free AMC tracker and call scripts · MNI Assist',
-    loadComponent: onboardingPages.resourcesPage,
-  },
-  {
-    path: 'security',
-    title: 'Security · MNI Assist',
-    loadComponent: onboardingPages.securityPage,
+    // The public pages besides the front page, in their own file so their routes stay out of the first
+    // download. It consumes nothing: the routes inside match the whole address.
+    matcher: (segments) =>
+      segments.length && PUBLIC_PAGE_PREFIXES.includes(segments[0].path) ? { consumed: [] } : null,
+    loadChildren: onboardingPages.publicRoutes,
   },
   {
     path: 'privacy',
