@@ -1,0 +1,62 @@
+{
+  "/": {
+    "title": "MNI Assist · AI Business Engagement Platform for Industrial Companies",
+    "description": "WhatsApp enquiries, quotations, service requests, AMC renewals and payment reminders in one workspace for machinery makers, OEMs and dealers."
+  },
+  "/industries": {
+    "title": "Industries · MNI Assist",
+    "description": "MNI Assist for system integrators, machine OEMs, and distributors and dealers of industrial equipment."
+  },
+  "/industries/system-integrators": {
+    "title": "System integrators · MNI Assist",
+    "description": "For system integrators: quote faster, follow up every enquiry and never miss an AMC renewal."
+  },
+  "/industries/oems": {
+    "title": "Machine OEMs · MNI Assist",
+    "description": "For machine OEMs: keep the customer for the machine’s whole life, from installation to AMC renewal."
+  },
+  "/industries/distributors": {
+    "title": "Distributors and dealers · MNI Assist",
+    "description": "For distributors and dealers: answer faster than the next supplier and get paid sooner."
+  },
+  "/editions": {
+    "title": "Editions · MNI Assist",
+    "description": "MNI Assist editions: WhatsApp API, CRM, reseller, distributor and OEM manufacturer. Pick the one that matches what you do."
+  },
+  "/editions/whatsapp-api": {
+    "title": "WhatsApp API · MNI Assist",
+    "description": "The WhatsApp Business API on its own: send messages from your own software."
+  },
+  "/editions/crm": {
+    "title": "CRM · MNI Assist",
+    "description": "Every enquiry, quotation and follow-up in one place, with contacts and campaigns."
+  },
+  "/editions/distributor": {
+    "title": "Distributor · MNI Assist",
+    "description": "Quote, supply and service the machines you sell."
+  },
+  "/editions/oem": {
+    "title": "OEM manufacturer · MNI Assist",
+    "description": "Run your dealer network and follow every machine you ship."
+  },
+  "/editions/reseller": {
+    "title": "Reseller · MNI Assist",
+    "description": "Sell MNI Assist under your own brand."
+  },
+  "/roi": {
+    "title": "ROI calculator · MNI Assist",
+    "description": "Estimate what AI voice agents could save your team on routine calls each month."
+  },
+  "/api-onboarding": {
+    "title": "WhatsApp API sign-up · MNI Assist",
+    "description": "Set up the WhatsApp Business API for your own software with MNI Assist."
+  },
+  "/privacy": {
+    "title": "Privacy Policy · MNI Assist",
+    "description": "How MNI Assist collects, uses, shares and keeps personal data."
+  },
+  "/terms": {
+    "title": "Terms of Service · MNI Assist",
+    "description": "The terms for using MNI Assist, a product of Emnisoft Private Limited."
+  }
+}

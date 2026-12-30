@@ -4,9 +4,9 @@
   "scripts": {
     "ng": "ng",
     "start": "node scripts/serve-local.mjs",
-    "build": "ng build",
+    "build": "ng build && node scripts/write-page-previews.mjs",
     "watch": "ng build --watch --configuration development",
-    "build:prod": "ng build --configuration production",
+    "build:prod": "ng build --configuration production && node scripts/write-page-previews.mjs",
     "test": "node scripts/run-tests.mjs",
     "test:browser": "node scripts/browser-acceptance.mjs",
     "generate:proxy": "node scripts/generate-proxy.mjs",
