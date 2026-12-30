@@ -211,6 +211,11 @@ export const routes: Routes = [
     loadComponent: onboardingPages.comparisonPage,
   },
   {
+    path: 'resources',
+    title: 'Free AMC tracker and call scripts · MNI Assist',
+    loadComponent: onboardingPages.resourcesPage,
+  },
+  {
     path: 'security',
     title: 'Security · MNI Assist',
     loadComponent: onboardingPages.securityPage,

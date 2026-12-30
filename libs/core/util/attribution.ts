@@ -37,7 +37,7 @@ const TAGS = [
 
 /** Our marketing pages only: a customer's pay or signing link is not our campaign, and its path holds a token. */
 export const PUBLIC_PAGE =
-  /^\/(welcome|signup|roi|security|api-onboarding|(industries|editions|solutions|compare)(\/[a-z0-9-]+)?)?\/?$/i;
+  /^\/(welcome|signup|roi|security|resources|api-onboarding|(industries|editions|solutions|compare)(\/[a-z0-9-]+)?)?\/?$/i;
 
 /** Called once at start-up, before the router can change the address. */
 export function captureAttribution(url = window.location.href, now = new Date()): void {
