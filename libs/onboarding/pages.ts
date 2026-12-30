@@ -1,14 +1,18 @@
 /** The onboarding module's public pages, as lazy loaders: the shell routes to them without importing the pages. */
 export const onboardingPages = {
   landing: () => import('./landing/landing').then((m) => m.ArLanding),
-  apiCustomerOnboarding: () =>
-    import('./landing/api-customer-onboarding').then((m) => m.ArApiCustomerOnboarding),
-  apiPortal: () => import('./landing/api-portal').then((m) => m.ArApiPortal),
-  roiCalculator: () => import('./landing/roi-calculator').then((m) => m.ArRoiCalculator),
-  editionPage: () => import('./landing/edition-page').then((m) => m.ArEditionPage),
-  industryPage: () => import('./landing/industry-page').then((m) => m.ArIndustryPage),
-  comparisonPage: () => import('./landing/comparison-page').then((m) => m.ArComparisonPage),
-  resourcesPage: () => import('./landing/resources-page').then((m) => m.ArResourcesPage),
-  securityPage: () => import('./landing/security-page').then((m) => m.ArSecurityPage),
-  solutionPage: () => import('./landing/solution-page').then((m) => m.ArSolutionPage),
+  publicRoutes: () => import('./public-pages.routes').then((m) => m.publicPageRoutes),
 };
+
+/** The first word of every address in public-pages.routes.ts; a spec keeps the two the same. */
+export const PUBLIC_PAGE_PREFIXES = [
+  'api-onboarding',
+  'api-portal',
+  'roi',
+  'editions',
+  'industries',
+  'solutions',
+  'compare',
+  'resources',
+  'security',
+];
