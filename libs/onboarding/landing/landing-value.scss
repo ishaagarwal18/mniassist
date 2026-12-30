@@ -140,6 +140,12 @@
   font-size: 0.85rem;
   line-height: 1.5;
 }
+.hero__demo {
+  display: inline-block;
+  min-height: 24px;
+  color: #e5a8ff;
+  font-weight: 600;
+}
 .hero__estimate-link {
   margin-top: 20px;
   padding: 0;
@@ -598,6 +604,11 @@
 
 /* Fingers need 44px targets; a mouse keeps the compact layout. */
 @media (pointer: coarse) {
+  .hero__demo {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
   .hero__estimate-link {
     min-height: 44px;
     margin-top: 8px;

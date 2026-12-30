@@ -58,6 +58,7 @@ export class ArLanding {
   protected readonly year = new Date().getFullYear();
   protected readonly industryLinks = INDUSTRY_LINKS;
   protected readonly salesChat = salesChatUrl(environment.salesWhatsApp);
+  protected readonly demoForm = environment.demoFormCode.trim() || null;
   protected readonly social = socialLinks(environment.social);
   protected readonly companyAddress = cleanAddress(environment.company.address);
   protected readonly companyCin = cleanCin(environment.company.cin);

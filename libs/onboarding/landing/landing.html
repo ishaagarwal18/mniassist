@@ -99,7 +99,7 @@
     <div class="wrap hero__grid">
       <div class="hero__copy">
         <p class="eyebrow">For industrial sales and service teams</p>
-        <h1>Win more orders. Stay ahead of renewals. Follow up on payments.</h1>
+        <h1>Quote every enquiry. Renew every AMC.</h1>
         <p class="hero__lede">
           Manage WhatsApp enquiries, quotations, service requests and payment reminders in one
           workspace built for machinery makers, OEMs and dealers.
@@ -124,6 +124,9 @@
           <p class="hero__note"><strong>14-day free trial. No card needed.</strong></p>
         }
         <p class="hero__note">WhatsApp Cloud API · Tally and SAP connectors · GST invoices</p>
+        @if (demoForm; as code) {
+          <p class="hero__note"><a class="hero__demo" [routerLink]="['/f', code]">Book a demo →</a></p>
+        }
         <button type="button" class="hero__estimate-link" (click)="scrollTo('estimate')">
           Estimate your time savings <span aria-hidden="true">→</span>
         </button>
@@ -297,6 +300,11 @@
                 Use the WhatsApp API <ar-icon name="chevron" [size]="14" class="cta__arrow" />
               </a>
             }
+            @if (demoForm; as code) {
+              <a class="cta__btn cta__btn--ghost" [routerLink]="['/f', code]">
+                Book a demo <ar-icon name="chevron" [size]="14" class="cta__arrow" />
+              </a>
+            }
             <button type="button" class="cta__btn cta__btn--ghost" (click)="scrollTo('plans')">
               Compare plans
             </button>
@@ -408,6 +416,9 @@
       <nav class="sf__col" aria-label="Account">
         <strong>Account</strong>
         <a routerLink="/signup">Create a workspace</a>
+        @if (demoForm; as code) {
+          <a [routerLink]="['/f', code]">Book a demo</a>
+        }
         <a routerLink="/login">Log in</a>
         <a routerLink="/forgot-password">Reset password</a>
         <a routerLink="/api-onboarding">WhatsApp API</a>

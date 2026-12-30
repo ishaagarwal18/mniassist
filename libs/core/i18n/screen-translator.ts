@@ -61,7 +61,9 @@ function compilePatterns(dict: ScreenDictionary): {
       .join('');
     const literal = en.replace(/\{\d+\}/g, '').length;
     const p: Pattern = { regex: new RegExp(`^${source}$`, 's'), order, translation, literal };
-    const first = /^[^{\s]+/.exec(en)?.[0];
+    // Indexed by its first word only when that is a whole word ("Showing {0} of {1}"). Text that starts with
+    // punctuation or a symbol glued to a value ("({0} used)", "₹{0} left") can't be found by its first word.
+    const first = /^[^{\s]+(?=\s)/.exec(en)?.[0];
     if (first) {
       const list = byWord.get(first) ?? [];
       list.push(p);
