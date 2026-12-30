@@ -31,6 +31,8 @@ interface Pattern {
   /** Placeholder numbers in the order they appear in the English. */
   order: number[];
   translation: string;
+  /** How much of the English is fixed words (not placeholders): the more, the more specific the pattern. */
+  literal: number;
 }
 
 const norm = (s: string) => s.replace(/\s+/g, ' ').trim();
@@ -57,7 +59,8 @@ function compilePatterns(dict: ScreenDictionary): {
         return escape(part);
       })
       .join('');
-    const p: Pattern = { regex: new RegExp(`^${source}$`, 's'), order, translation };
+    const literal = en.replace(/\{\d+\}/g, '').length;
+    const p: Pattern = { regex: new RegExp(`^${source}$`, 's'), order, translation, literal };
     const first = /^[^{\s]+/.exec(en)?.[0];
     if (first) {
       const list = byWord.get(first) ?? [];
@@ -121,6 +124,9 @@ export class ScreenTranslator {
     const p = this.patterns;
     if (!p) return null;
     const first = /^[^\s]+/.exec(key)?.[0] ?? '';
+    // Several patterns can fit ("{0} invoice{1}" and "{0} invoices are past the due date"): the one with the
+    // most fixed words wins, whatever order the dictionary lists them in.
+    let best: { pattern: Pattern; match: RegExpExecArray } | null = null;
     for (const candidates of [
       p.byWord.get(first),
       p.byWord.get(first.replace(/[^A-Za-z]+$/, '')),
@@ -128,11 +134,14 @@ export class ScreenTranslator {
     ]) {
       for (const c of candidates ?? []) {
         const m = c.regex.exec(key);
-        if (!m) continue;
-        const values: Record<number, string> = {};
-        c.order.forEach((n, i) => (values[n] = m[i + 1]));
-        return c.translation.replace(/\{(\d+)\}/g, (all, n) => values[+n] ?? all);
+        if (m && (!best || c.literal > best.pattern.literal)) best = { pattern: c, match: m };
       }
+    }
+    if (best) {
+      const { pattern, match } = best;
+      const values: Record<number, string> = {};
+      pattern.order.forEach((n, i) => (values[n] = match[i + 1]));
+      return pattern.translation.replace(/\{(\d+)\}/g, (all, n) => values[+n] ?? all);
     }
     return null;
   }
