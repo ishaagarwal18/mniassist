@@ -62,6 +62,8 @@ describe('Public pages', () => {
     expect(text).toContain('Distributors and dealers');
     expect(text).toContain('Payment collections');
     expect(text).toContain('Work out your saving');
+    expect(text).toContain('What each person gets');
+    expect(text).toContain('Service head');
     TestBed.resetTestingModule();
 
     setUp('bakeries');

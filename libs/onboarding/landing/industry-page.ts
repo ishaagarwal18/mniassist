@@ -21,6 +21,25 @@ export interface IndustryPage {
   pitch: string;
 }
 
+/** The same three people on every industry page: what each opens the product for. */
+export const ROLE_VIEWS: { title: string; icon: IconName; text: string }[] = [
+  {
+    title: 'Owner or MD',
+    icon: 'check',
+    text: 'The sales pipeline and the AMC renewals coming due, without asking anyone for a report.',
+  },
+  {
+    title: 'Service head',
+    icon: 'machine',
+    text: 'Service tickets and AMC visits: what is open, who has it and what is due.',
+  },
+  {
+    title: 'Sales or estimator',
+    icon: 'quotation',
+    text: 'Enquiries to quote, quotations sent and the follow-ups due.',
+  },
+];
+
 /**
  * The three segments the pilot programme targets, in their own terms. Every use listed is a feature the product has today
  * (docs/pilot-program.md, plus the AI voice agents). AI voice agents are in Pro and above.
@@ -192,6 +211,25 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
                 </article>
               }
             </div>
+          </section>
+
+          <section class="ip-block" aria-labelledby="ip-roles">
+            <div class="ip-block__header">
+              <div class="ip-block__bar"></div>
+              <h2 id="ip-roles" class="ip-block__title">What each person gets</h2>
+            </div>
+            <div class="ip-uses-grid">
+              @for (r of roles; track r.title) {
+                <article class="ip-use-card">
+                  <div class="ip-use-card__icon-box">
+                    <ar-icon [name]="r.icon" class="ip-use-card__icon" />
+                  </div>
+                  <h3 class="ip-use-card__title">{{ r.title }}</h3>
+                  <p class="ip-use-card__text">{{ r.text }}</p>
+                </article>
+              }
+            </div>
+            <p>Roles limit what each person sees.</p>
           </section>
 
           <!-- AI Agents & Plan Section -->
@@ -755,6 +793,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
 })
 export class ArIndustryPage {
   protected readonly pages = INDUSTRY_PAGES;
+  protected readonly roles = ROLE_VIEWS;
   private readonly title = inject(Title);
   private readonly segment = toSignal(
     inject(ActivatedRoute).paramMap.pipe(map((p) => p.get('segment'))),
