@@ -1,7 +1,9 @@
 // Run after `ng build`. WhatsApp, LinkedIn and many crawlers do not run the app, so every address showed
 // the home page's title and description. This writes a copy of index.html for each public page with its
 // own, at <page>/index.html, which the web server serves before falling back to the app.
-// index.html itself is left alone: every other address falls back to it.
+// Each also gets a <noscript> block with its heading, description and links to the other public pages, so a
+// crawler that runs no JavaScript does not see an empty body. index.html gets the home page's block; its head
+// is left alone, because every other address falls back to it.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -10,7 +12,11 @@ const out = process.argv[2] ?? join(root, 'dist', 'autoreach-web', 'browser');
 const site = 'https://mniassist.com';
 
 const pages = JSON.parse(readFileSync(join(root, 'src', 'app', 'page-meta.json'), 'utf8'));
-const shell = readFileSync(join(out, 'index.html'), 'utf8');
+// Without the block from an earlier run, so running twice on one build does not add it twice.
+const shell = readFileSync(join(out, 'index.html'), 'utf8').replace(
+  /<noscript data-preview>[\s\S]*?<\/noscript>/,
+  '',
+);
 
 const listed = [
   ...readFileSync(join(root, 'public', 'sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g),
@@ -31,6 +37,21 @@ function replace(html, pattern, value) {
   return html.replace(pattern, (_, before, after) => before + value + after);
 }
 
+const name = (path) => (path === '/' ? 'Home' : pages[path].title.replace(/ · MNI Assist$/, ''));
+const links = Object.keys(pages)
+  .map((path) => `<li><a href="${path}">${escape(name(path))}</a></li>`)
+  .join('');
+
+function withContent(html, path) {
+  const heading = path === '/' ? pages[path].title : name(path);
+  const block =
+    `<noscript data-preview><h1>${escape(heading)}</h1><p>${escape(pages[path].description)}</p>` +
+    `<nav><ul>${links}</ul></nav></noscript>`;
+  return replace(html, /(<body[^>]*>)()/, block);
+}
+
+writeFileSync(join(out, 'index.html'), withContent(shell, '/'));
+
 let written = 0;
 for (const [path, page] of Object.entries(pages)) {
   if (path === '/') continue;
@@ -48,7 +69,7 @@ for (const [path, page] of Object.entries(pages)) {
     `<meta property="og:url" content="${url}"><link rel="canonical" href="${url}">`,
   );
   mkdirSync(join(out, path), { recursive: true });
-  writeFileSync(join(out, path, 'index.html'), html);
+  writeFileSync(join(out, path, 'index.html'), withContent(html, path));
   written++;
 }
 console.log(`Wrote ${written} page previews.`);
