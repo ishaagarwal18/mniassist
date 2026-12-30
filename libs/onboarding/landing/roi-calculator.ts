@@ -7,6 +7,7 @@ import { ArIcon } from '@autoreach/ui';
 import { LANDING_PLANS } from '@autoreach/platform';
 import { ArPublicFrame } from './public-frame';
 import { RoiInputs, roiEstimate } from './roi-logic';
+import { environment } from '@env/environment';
 
 /** The plans with AI voice agents (Pro and above), as the landing page lists them. */
 const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === 'Enterprise');
@@ -128,7 +129,7 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
               <label class="ar-field">
                 <span class="ar-field__label">
                   <ar-icon name="bolt" class="ar-field__icon" />
-                  AI call rate (₹ a minute)
+                  AI call rate (₹ a minute, estimate)
                 </span>
                 <input
                   class="ar-field__input"
@@ -739,7 +740,7 @@ export class ArRoiCalculator {
     staffMinutesPerCall: 6,
     staffCostPerHour: 300,
     aiHandledPercent: 70,
-    aiPricePerMinute: null,
+    aiPricePerMinute: environment.aiCallRatePerMinute,
   });
   protected readonly estimate = computed(() => {
     const plan = VOICE_PLANS.find((p) => p.name === this.plan()) ?? VOICE_PLANS[0];

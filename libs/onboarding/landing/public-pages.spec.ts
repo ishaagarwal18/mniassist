@@ -30,13 +30,14 @@ describe('Public pages', () => {
     expect(editionContact(null).url).toBe('mailto:admin@mniassist.com');
   });
 
-  it('the ROI calculator waits for the AI rate, then estimates with the Pro plan', async () => {
+  it('the ROI calculator starts with our AI rate and estimates with the Pro plan', async () => {
     setUp();
     const fixture = TestBed.createComponent(ArRoiCalculator);
     fixture.detectChanges();
     await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
-    expect(root.textContent).toContain('Enter the AI call rate to see your estimate');
+    // 3,000 min at the starting ₹4: ₹21,000 saved, less ₹12,000 and Pro ₹9,999.
+    expect(root.textContent!.replace(/\s+/g, ' ')).toContain('Costs ₹999 a month');
     expect(root.querySelector('select')!.textContent).toContain('Pro');
     expect(root.querySelector('select')!.textContent).not.toContain('Growth'); // no AI voice on Growth
 

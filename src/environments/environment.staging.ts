@@ -18,6 +18,13 @@ export const environment = {
     googleAdsSignupLabel: '',
     hosts: ['staging.mniassist.com'],
   },
+  /** The AI call rate the public ROI calculator starts with: rupees a minute, excluding GST. An estimate
+   *  from provider list prices for the lower-cost voice model (about ₹3 a minute with an Exotel line) plus
+   *  margin; the best-quality model costs about ₹6. Null leaves the box empty. */
+  aiCallRatePerMinute: 4 as number | null,
+  /** The code of the lead form (CRM → Web forms) that takes demo requests: the last part of its /f/ address.
+   *  Shows "Book a demo" on the home page; blank hides it. */
+  demoFormCode: '',
   /** Full profile URLs for the public footer's social icons; a blank one is not shown. */
   social: { linkedin: '', youtube: '', x: '', instagram: '', facebook: '' },
   /** The registered office and Corporate Identity Number shown in the public footer; blank hides each. */
@@ -61,6 +68,8 @@ export const environment = {
 } as Environment & {
   syncfusionLicenseKey: string;
   salesWhatsApp: string;
+  aiCallRatePerMinute: number | null;
+  demoFormCode: string;
   social: Record<string, string>;
   company: { address: string; cin: string };
   analytics: {

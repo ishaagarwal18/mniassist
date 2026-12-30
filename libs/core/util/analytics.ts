@@ -120,13 +120,14 @@ function load(w: TagWindow, s: AnalyticsSettings): void {
   document.addEventListener('click', trackClick);
 }
 
-/** WhatsApp and sign-up links, wherever they are on a marketing page. */
+/** WhatsApp, sign-up and demo links, wherever they are on a marketing page. */
 function trackClick(event: Event): void {
   const link = (event.target as Element | null)?.closest?.('a');
   if (!link?.href) return;
   const { hostname, origin, pathname } = new URL(link.href, window.location.origin);
   if (hostname === 'wa.me') trackEvent('whatsapp_click');
   else if (origin === window.location.origin && pathname === '/signup') trackEvent('signup_click');
+  else if (origin === window.location.origin && pathname.startsWith('/f/')) trackEvent('demo_click');
 }
 
 /** A conversion event. Does nothing unless the visitor accepted and the tags are loaded. */

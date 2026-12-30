@@ -10,7 +10,7 @@ export interface RoiInputs {
   staffCostPerHour: number;
   /** Share of the calls the AI handles to the end, without a person, from 0 to 100. */
   aiHandledPercent: number;
-  /** The AI call rate quoted by the sales team, in rupees a minute. Null until the visitor enters it. */
+  /** The AI call rate in rupees a minute: the estimate from the environment, or what the visitor enters. */
   aiPricePerMinute: number | null;
   /** The plan's monthly fee, in rupees, excluding GST. */
   planFeePerMonth: number;

@@ -70,6 +70,21 @@ describe('screen translator', () => {
     ]);
   });
 
+  it('finds patterns that start with a symbol or bracket stuck to a value', () => {
+    const dict = new Map<string, string>([
+      ['({0} used)', '({0} उपयोग हुआ)'],
+      ['₹{0} left', '₹{0} बाकी'],
+      ['Showing {0} of {1}', '{1} में से {0}'],
+    ]);
+    root.innerHTML = '<p>(0% used)</p><p>₹50 left</p><p>Showing 5 of 20</p>';
+    translator.use(dict);
+    expect([...root.querySelectorAll('p')].map((p) => p.textContent)).toEqual([
+      '(0% उपयोग हुआ)',
+      '₹50 बाकी',
+      '20 में से 5',
+    ]);
+  });
+
   it('switches language and back to English from the English it kept', () => {
     root.innerHTML = '<button>Save changes</button>';
     translator.use(HINDI);

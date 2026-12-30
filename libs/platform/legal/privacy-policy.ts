@@ -203,12 +203,22 @@ import { ArBrand } from '@autoreach/layout/brand';
 
         <h2>4. How long we keep it</h2>
         <p>
-          These are the platform's own configured defaults; a tenant's administrator can shorten
-          most of them:
+          These are the platform's own configured defaults; a tenant's administrator can change most
+          of them. Where a law requires us to keep any of this data for longer, we keep it for as
+          long as that law requires.
         </p>
         <ul>
           <li>Conversation history (messages): <strong>2 years</strong></li>
           <li>Media attachments: <strong>1 year</strong></li>
+          <li>
+            Transcripts of AI voice calls, including test calls: <strong>180 days</strong>, then
+            deleted
+          </li>
+          <li>Recordings of WhatsApp calls: <strong>180 days</strong></li>
+          <li>
+            Recordings of phone calls are held by the telephony provider the tenant uses, such as
+            Exotel, under that provider's retention terms
+          </li>
           <li>
             Raw inbound webhook payloads (a short-lived diagnostic copy): <strong>30 days</strong>
           </li>
