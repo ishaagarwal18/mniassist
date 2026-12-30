@@ -49,7 +49,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     icon: 'helpdesk',
     headings: ['Service'],
     blurb: 'Tickets, field work & machines',
-    tone: 'teal',
+    tone: 'ai',
   },
   {
     title: 'Outreach',
@@ -77,7 +77,7 @@ export const NAV_SECTIONS: readonly NavSection[] = [
     icon: 'deal-registrations',
     headings: ['OEM pricing', 'Partners'],
     blurb: 'OEM pricing, dealers & resellers',
-    tone: 'ai',
+    tone: 'violet',
   },
   {
     title: 'Reports',
