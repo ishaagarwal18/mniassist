@@ -70,7 +70,7 @@ export const SOLUTION_PAGES: Record<SolutionSlug, Solution> = {
       },
       {
         title: 'Follow up',
-        text: 'The quotations list shows which follow-ups are due, starting two days after you issue.',
+        text: 'The quotations list shows which follow-ups are due, starting two days after you issue. Mark one done and the next date is set.',
       },
     ],
     plan: 'Enquiries, quotations and AI drafting are in Pro (₹9,999 a month, excluding GST) and above, and in the CRM edition.',

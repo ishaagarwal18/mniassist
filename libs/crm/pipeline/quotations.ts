@@ -732,6 +732,26 @@ export class ArQuotations {
   }
 
   // ---- Quotation Actions -----------------------------------------------
+  /** Due today or overdue: the only follow-up the server records. */
+  protected followUpDue(q: Quotation): boolean {
+    return !!q.nextFollowUpAt && new Date(q.nextFollowUpAt).getTime() - Date.now() <= 86_400_000;
+  }
+
+  protected async followedUp(q: Quotation): Promise<void> {
+    this.busy.set(q.id);
+    try {
+      await this.store.recordQuoteFollowUp(q.id);
+      this.toasts.success(`Follow-up recorded for ${q.reference}.`, 'Quotation');
+    } catch (e: unknown) {
+      this.toasts.error(
+        readApiError(e, `The follow-up of ${q.reference} could not be recorded.`),
+        'Quotation',
+      );
+    } finally {
+      this.busy.set(null);
+    }
+  }
+
   protected async won(q: Quotation): Promise<void> {
     if (
       !(await this.dialogs.confirm({

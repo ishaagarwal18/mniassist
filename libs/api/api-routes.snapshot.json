@@ -1280,6 +1280,7 @@
     "POST /api/auto-reach/quotation/{}/issue",
     "POST /api/auto-reach/quotation/{}/mark-lost",
     "POST /api/auto-reach/quotation/{}/mark-won",
+    "POST /api/auto-reach/quotation/{}/record-follow-up",
     "POST /api/auto-reach/quotation/{}/reprice",
     "POST /api/auto-reach/reconciliation/run",
     "POST /api/auto-reach/reconciliation/{}/acknowledge",

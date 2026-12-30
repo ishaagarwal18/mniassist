@@ -401,7 +401,15 @@
                   <ar-icon [name]="fu.icon" [size]="12" />
                   <span>{{ fu.label }}</span>
                 </span>
+                @if (canUpdate() && followUpDue(q)) {
+                <button ar-button type="button" variant="ghost" class="action-btn"
+                  title="Mark this follow-up as done" [disabled]="busy() === q.id" (click)="followedUp(q)">
+                  <ar-icon name="check" [size]="13" />
+                  <span>Followed up</span>
+                </button>
+                } @else {
                 <span class="fu-sub">{{ fu.sub }}</span>
+                }
               </div>
             </ng-template>
           </e-column>
