@@ -187,6 +187,12 @@ export const routes: Routes = [
     loadComponent: onboardingPages.solutionPage,
   },
   {
+    path: 'solutions/collection-calls',
+    title: 'AI payment collection calls · MNI Assist',
+    data: { solution: 'collection-calls' },
+    loadComponent: onboardingPages.solutionPage,
+  },
+  {
     path: 'privacy',
     title: 'Privacy Policy · MNI Assist',
     loadComponent: platformPages.privacyPolicy,
