@@ -91,7 +91,8 @@ export const PUBLIC_HOME_PATH = environment.production ? '/' : '/welcome';
     :host-context([data-theme='dark']) .br__mark {
       padding: var(--ar-space-1) var(--ar-space-1h);
       border-radius: var(--ar-radius-control);
-      background: var(--ar-white);
+      /* A fixed white: --ar-white flips to navy in dark theme, which hides the navy "M". */
+      background: #fff; /* style-tokens: allow */
     }
     :host(.br--dark) .br__mark img,
     :host-context([data-theme='dark']) .br__mark img {
