@@ -50,6 +50,26 @@ describe('screen translator', () => {
     expect(root.textContent).toBe('20 में से 5 दिखा रहे हैं');
   });
 
+  it('uses the most specific pattern when several fit, whatever order they are listed in', () => {
+    const dict = new Map<string, string>([
+      // The broad one is listed first on purpose: it used to win and half-translate the sentence.
+      ['{0} invoice{1}', '{0} इनवॉइस{1}'],
+      ['{0} invoices are past the due date', '{0} इनवॉइस की देय तिथि निकल चुकी है'],
+      ['{0} unread', '{0} अपठित'],
+      ['{0} · {1} unread', '{0} · {1} अपठित (विवरण)'],
+    ]);
+    root.innerHTML =
+      '<p>2 invoices are past the due date</p><p>Ajay · 3 unread</p><p>5 unread</p><p>7 invoices</p>';
+    translator.use(dict);
+    const lines = [...root.querySelectorAll('p')].map((p) => p.textContent);
+    expect(lines).toEqual([
+      '2 इनवॉइस की देय तिथि निकल चुकी है',
+      'Ajay · 3 अपठित (विवरण)',
+      '5 अपठित',
+      '7 इनवॉइसs',
+    ]);
+  });
+
   it('switches language and back to English from the English it kept', () => {
     root.innerHTML = '<button>Save changes</button>';
     translator.use(HINDI);
