@@ -138,7 +138,7 @@ interface Loaded {
           schedule that starts only for assigned customers reminds only the customers and invoices
           you give it, and nobody else.
         </p>
-        <div class="ds-head">
+        <div class="ds-head ds-fields">
           <label>
             Schedule
             <select
@@ -176,7 +176,7 @@ interface Loaded {
             </button>
           }
         </div>
-        <div class="ds-head">
+        <div class="ds-head ds-fields">
           <label>
             Name
             <input
@@ -836,6 +836,7 @@ interface Loaded {
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     .ds {
       display: grid;
       gap: var(--ar-space-4);
@@ -879,6 +880,90 @@ interface Loaded {
     label {
       display: grid;
       gap: var(--ar-space-1);
+    }
+    :host {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      height: 100%;
+    }
+    .ds {
+      flex: 1;
+      min-height: 0;
+      grid-template-columns: minmax(0, 1fr);
+      /* Each card keeps its full height; the page scrolls instead of squashing them. */
+      grid-auto-rows: max-content;
+      padding: clamp(10px, 2vw, 24px);
+    }
+    .ds > * {
+      display: block;
+      height: auto;
+      min-width: 0;
+    }
+    .ds-note {
+      line-height: 1.5;
+      color: var(--ar-ink-500);
+    }
+    .ds select,
+    .ds input:not([type='checkbox']):not([type='radio']),
+    .ds textarea {
+      box-sizing: border-box;
+      max-width: 100%;
+      min-height: 38px;
+      padding: 6px 10px;
+      border: 1px solid var(--ar-line-200);
+      border-radius: var(--ar-radius-control, 8px);
+      background: var(--ar-white);
+      color: inherit;
+      font: inherit;
+    }
+    .ds label {
+      min-width: 0;
+      color: var(--ar-ink-900);
+      font-weight: 600;
+    }
+    .ds select,
+    .ds input,
+    .ds textarea {
+      font-weight: 400;
+    }
+    .ds-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .ds-fields select,
+    .ds-head.ds-fields input {
+      width: 100%;
+    }
+    .ds-fields button {
+      justify-self: start;
+    }
+    .ds-row {
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--ar-line-200);
+      border-radius: var(--ar-radius-card, 12px);
+    }
+    .ds-actions {
+      flex-wrap: wrap;
+    }
+    .ds-table {
+      display: block;
+      overflow-x: auto;
+    }
+    .ds-table td,
+    .ds-table th {
+      min-width: 110px;
+    }
+    @include bp.small {
+      .ds-actions button,
+      .ds-fields button {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+      }
     }
   `,
 })

@@ -10,7 +10,7 @@ import { ArTopbar } from '@autoreach/layout/topbar';
 import { CollectionService } from '@autoreach/api/integrations/collection.service';
 import { TemplateStatus } from '@autoreach/api/messaging/template-status.enum';
 import { TemplateService } from '@autoreach/api/messaging/template.service';
-import { AR_DIALOG_INLINE, ArButton, ArDialog, ArState } from '@autoreach/ui';
+import { ArButton, ArState } from '@autoreach/ui';
 import { ArSelect } from '@autoreach/ui/select';
 
 /**
@@ -20,8 +20,7 @@ import { ArSelect } from '@autoreach/ui/select';
  */
 @Component({
   selector: 'ar-collections-settings-page',
-  imports: [ArTopbar, ArDialog, ArButton, ArSelect, RouterLink, ArState],
-  providers: [{ provide: AR_DIALOG_INLINE, useValue: true }],
+  imports: [ArTopbar, ArButton, ArSelect, RouterLink, ArState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <ar-topbar
@@ -35,7 +34,9 @@ import { ArSelect } from '@autoreach/ui/select';
       } @else if (loading()) {
         <ar-state [loading]="true" />
       } @else {
-        <ar-dialog title="Reminder settings" (dismiss)="back()">
+        <div class="cs-grid">
+          <section class="cs-card cs-card--wide">
+            <h2>Automatic reminders</h2>
           <label class="cl__check" for="cl-on">
             <input
               id="cl-on"
@@ -45,6 +46,9 @@ import { ArSelect } from '@autoreach/ui/select';
             />
             Send reminders automatically
           </label>
+          </section>
+          <section class="cs-card">
+            <h2>WhatsApp message</h2>
           <label class="ar-field" for="cl-tpl">
             <span class="ar-field__label">Approved WhatsApp template</span>
             <select
@@ -64,6 +68,9 @@ import { ArSelect } from '@autoreach/ui/select';
             Body values in order: customer name, invoice number, amount outstanding, due date. Add a
             URL button ending in a variable to carry the pay link.
           </p>
+          </section>
+          <section class="cs-card">
+            <h2>Timing</h2>
           <label class="ar-field" for="cl-days">
             <span class="ar-field__label"
               >Credit days
@@ -90,6 +97,9 @@ import { ArSelect } from '@autoreach/ui/select';
               (input)="verifyDays.set($any($event.target).value)"
             />
           </label>
+          </section>
+          <section class="cs-card cs-card--wide">
+            <h2>Online payment</h2>
           @if (gateway(); as g) {
             <label class="cl__check" for="cl-pay">
               <input
@@ -117,10 +127,12 @@ import { ArSelect } from '@autoreach/ui/select';
               }
             </p>
           }
+          </section>
+        </div>
+        <footer class="cs-actions">
           @if (settingsError(); as e) {
             <p class="cl__err" role="alert">{{ e }}</p>
           }
-          <div dialogActions>
             <button ar-button type="button" variant="ghost" (click)="back()">Cancel</button>
             <button
               ar-button
@@ -131,8 +143,7 @@ import { ArSelect } from '@autoreach/ui/select';
             >
               {{ busy() === 'settings' ? 'Saving…' : 'Save' }}
             </button>
-          </div>
-        </ar-dialog>
+        </footer>
       }
     </div>
   `,
@@ -147,7 +158,55 @@ import { ArSelect } from '@autoreach/ui/select';
     .cs {
       flex: 1;
       min-height: 0;
-      padding: 1.25rem 1.5rem 2rem;
+      padding: clamp(10px, 2vw, 24px);
+    }
+    .cs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .cs-card,
+    .cs-actions {
+      background: var(--ar-white);
+      border: 1px solid var(--ar-line-200);
+      border-radius: 14px;
+    }
+    .cs-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+      padding: clamp(14px, 2vw, 22px);
+    }
+    .cs-card--wide {
+      grid-column: 1 / -1;
+    }
+    .cs-card h2 {
+      margin: 0;
+      font: 700 1.05rem var(--ar-font-sans);
+    }
+    .cs-card .ar-field__input {
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
+    }
+    .cs-card .ar-field__label {
+      color: var(--ar-ink-900);
+      font-weight: 600;
+    }
+    .cs-actions {
+      position: sticky;
+      bottom: 0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 12px 16px;
+    }
+    .cs-actions .cl__err {
+      flex: 1 1 240px;
     }
     .cl__hint {
       margin: 0;
@@ -172,9 +231,19 @@ import { ArSelect } from '@autoreach/ui/select';
     .cl__hint a {
       color: var(--ar-blue-600);
     }
+    @include bp.tablet {
+      .cs-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
     @include bp.phone {
-      .cs {
-        padding-inline: var(--ar-space-3);
+      .cs-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cs-actions button {
+        flex: 1;
+        min-height: 44px;
+        justify-content: center;
       }
     }
   `,
