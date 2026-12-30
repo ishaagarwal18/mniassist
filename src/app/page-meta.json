@@ -75,6 +75,10 @@
     "title": "WhatsApp API sign-up · MNI Assist",
     "description": "Set up the WhatsApp Business API for your own software with MNI Assist."
   },
+  "/security": {
+    "title": "Security · MNI Assist",
+    "description": "How MNI Assist keeps workspaces apart, protects sign-in, stores data in India and handles your customers’ requests."
+  },
   "/privacy": {
     "title": "Privacy Policy · MNI Assist",
     "description": "How MNI Assist collects, uses, shares and keeps personal data."

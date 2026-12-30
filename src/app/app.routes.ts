@@ -211,6 +211,11 @@ export const routes: Routes = [
     loadComponent: onboardingPages.comparisonPage,
   },
   {
+    path: 'security',
+    title: 'Security · MNI Assist',
+    loadComponent: onboardingPages.securityPage,
+  },
+  {
     path: 'privacy',
     title: 'Privacy Policy · MNI Assist',
     loadComponent: platformPages.privacyPolicy,
