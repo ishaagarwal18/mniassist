@@ -197,6 +197,16 @@ export class QuotationService {
       { apiName: this.apiName, ...config },
     );
 
+  recordFollowUp = (id: string, config?: Partial<Rest.Config>) =>
+    this.restService.request<any, QuotationDto>(
+      {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        url: `/api/auto-reach/quotation/${id}/record-follow-up`,
+      },
+      { apiName: this.apiName, ...config },
+    );
+
   update = (id: string, input: CreateUpdateQuotationDto, config?: Partial<Rest.Config>) =>
     this.restService.request<any, QuotationDto>(
       {

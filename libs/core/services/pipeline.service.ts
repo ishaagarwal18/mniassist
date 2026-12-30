@@ -606,6 +606,11 @@ export class PipelineStore {
     };
   }
 
+  async recordQuoteFollowUp(id: string): Promise<void> {
+    await firstValueFrom(this.quotationApi.recordFollowUp(id));
+    this.reloadQuotes();
+  }
+
   async markQuoteWon(id: string): Promise<void> {
     await firstValueFrom(this.quotationApi.markWon(id));
     this.reload();
