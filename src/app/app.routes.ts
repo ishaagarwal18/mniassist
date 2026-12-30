@@ -175,6 +175,11 @@ export const routes: Routes = [
     loadComponent: onboardingPages.industryPage,
   },
   {
+    path: 'solutions/amc-renewals',
+    title: 'AMC renewal software · MNI Assist',
+    loadComponent: onboardingPages.amcRenewalsPage,
+  },
+  {
     path: 'privacy',
     title: 'Privacy Policy · MNI Assist',
     loadComponent: platformPages.privacyPolicy,
