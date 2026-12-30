@@ -123,4 +123,13 @@ describe('screen translator', () => {
     translator.stop();
     expect(input.placeholder).toBe('Search contacts');
   });
+
+  it('translates the grid column names shown on phone-width rows', () => {
+    root.innerHTML = '<table><tr><td data-cell="Search contacts"></td></tr></table>';
+    translator.use(HINDI);
+    const cell = root.querySelector('td')!;
+    expect(cell.getAttribute('data-cell')).toBe('संपर्क खोजें');
+    translator.stop();
+    expect(cell.getAttribute('data-cell')).toBe('Search contacts');
+  });
 });
