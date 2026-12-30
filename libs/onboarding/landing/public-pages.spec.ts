@@ -8,6 +8,7 @@ import { ArWhatsNew, RELEASES } from '@autoreach/platform';
 import { ArComparisonPage, COMPARISON_PAGES, ComparisonSlug } from './comparison-page';
 import { editionContact } from './edition-page';
 import { ArIndustryPage, INDUSTRY_PAGES } from './industry-page';
+import { ArResourcesPage, CALL_SCRIPTS } from './resources-page';
 import { ArRoiCalculator } from './roi-calculator';
 import { ArSecurityPage } from './security-page';
 import { ArSolutionPage, SolutionSlug } from './solution-page';
@@ -72,6 +73,18 @@ describe('Public pages', () => {
 
     expect(page.textContent).toContain('Mumbai, India');
     expect(page.querySelector('a[href="mailto:admin@mniassist.com"]')).not.toBeNull();
+  });
+
+  it('the resources page offers the tracker and every call script', () => {
+    setUp();
+    const fixture = TestBed.createComponent(ArResourcesPage);
+    fixture.detectChanges();
+    const page = fixture.nativeElement as HTMLElement;
+
+    expect(page.querySelector('a[download]')?.getAttribute('href')).toBe(
+      'downloads/amc-renewal-tracker.csv',
+    );
+    for (const script of CALL_SCRIPTS) expect(page.textContent).toContain(script.when);
   });
 
   it('the collection calls page states the limits and says the caller is an AI', async () => {

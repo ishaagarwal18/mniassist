@@ -15,7 +15,8 @@
 /** English → translation, for one language. `{0}`… mark values. */
 export type ScreenDictionary = ReadonlyMap<string, string>;
 
-const ATTRIBUTES = ['placeholder', 'title', 'aria-label', 'alt'] as const;
+/** `data-cell` is the grid's column name, which the phone layout shows beside each value. */
+const ATTRIBUTES = ['placeholder', 'title', 'aria-label', 'alt', 'data-cell'] as const;
 /** Never translated: code, editable content, and anything marked translate="no". */
 const SKIP_TAGS = new Set(['SCRIPT', 'STYLE', 'TEXTAREA', 'CODE', 'PRE', 'NOSCRIPT', 'svg']);
 

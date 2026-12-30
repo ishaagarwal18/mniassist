@@ -75,6 +75,10 @@
     "title": "WhatsApp API sign-up · MNI Assist",
     "description": "Set up the WhatsApp Business API for your own software with MNI Assist."
   },
+  "/resources": {
+    "title": "Free AMC tracker and call scripts · MNI Assist",
+    "description": "Download a free AMC renewal tracker sheet and use ready payment follow-up call scripts."
+  },
   "/security": {
     "title": "Security · MNI Assist",
     "description": "How MNI Assist keeps workspaces apart, protects sign-in, stores data in India and handles your customers’ requests."

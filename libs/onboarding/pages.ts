@@ -8,6 +8,7 @@ export const onboardingPages = {
   editionPage: () => import('./landing/edition-page').then((m) => m.ArEditionPage),
   industryPage: () => import('./landing/industry-page').then((m) => m.ArIndustryPage),
   comparisonPage: () => import('./landing/comparison-page').then((m) => m.ArComparisonPage),
+  resourcesPage: () => import('./landing/resources-page').then((m) => m.ArResourcesPage),
   securityPage: () => import('./landing/security-page').then((m) => m.ArSecurityPage),
   solutionPage: () => import('./landing/solution-page').then((m) => m.ArSolutionPage),
 };
