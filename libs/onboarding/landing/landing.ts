@@ -24,7 +24,6 @@ import { socialLinks } from './social-links';
 import { cleanAddress, cleanCin } from './company-details';
 import { environment } from '@env/environment';
 import { startParticles } from './particles';
-import { ArLandingShowcase } from './landing-showcase';
 import { ArLandingJourney } from './landing-journey';
 
 @Component({
@@ -39,12 +38,17 @@ import { ArLandingJourney } from './landing-journey';
     ArLandingAi,
     ArLandingPlans,
     ArLandingFaq,
-    ArLandingShowcase,
     ArLandingJourney,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './landing.html',
-  styleUrls: ['./landing.scss', './landing-2.scss', './landing-3.scss', './landing-value.scss', './landing-motion.scss'],
+  styleUrls: [
+    './landing.scss',
+    './landing-2.scss',
+    './landing-3.scss',
+    './landing-value.scss',
+    './landing-motion.scss',
+  ],
 })
 export class ArLanding {
   protected readonly signedIn = inject(CurrentUserService).isAuthenticated;
