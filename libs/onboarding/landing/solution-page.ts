@@ -6,7 +6,7 @@ import { environment } from '@env/environment';
 import { ArPublicFrame } from './public-frame';
 import { salesChatUrl } from './sales-chat';
 
-export type SolutionSlug = 'amc-renewals' | 'whatsapp-quotations';
+export type SolutionSlug = 'amc-renewals' | 'whatsapp-quotations' | 'collection-calls';
 
 interface Solution {
   headline: string;
@@ -75,6 +75,35 @@ export const SOLUTION_PAGES: Record<SolutionSlug, Solution> = {
     ],
     plan: 'Enquiries, quotations and AI drafting are in Pro (₹9,999 a month, excluding GST) and above, and in the CRM edition.',
     more: { label: 'See the CRM edition', path: '/editions/crm' },
+  },
+  'collection-calls': {
+    headline: 'Let AI make the payment follow-up calls.',
+    lead: 'For companies chasing overdue invoices: an AI voice agent calls the customer, says what is overdue, asks when they can pay and sends a payment link on WhatsApp if they want one.',
+    stepsTitle: 'How a collection call runs',
+    steps: [
+      {
+        title: 'Bring in your invoices',
+        text: 'Sync them from Tally, Zoho Books or SAP Business One, or raise them in MNI Assist.',
+      },
+      {
+        title: 'Set the limits',
+        text: 'Choose calls a day, the gap between calls and attempts for each invoice. Calls go out only from 9 am to 9 pm India time.',
+      },
+      {
+        title: 'The AI calls',
+        text: 'It says it is an AI, then gives the overdue total and the oldest invoice. It never asks for card or bank details.',
+      },
+      {
+        title: 'Send the link',
+        text: 'If the customer wants to pay now, they get a WhatsApp payment link, sent only after they agree.',
+      },
+      {
+        title: 'Act on the answer',
+        text: 'A promised date, a dispute or “I have already paid” is recorded, and reminders wait while it stands.',
+      },
+    ],
+    plan: 'AI voice agents and payment collections are in Pro (₹9,999 a month, excluding GST) and above.',
+    more: { label: 'See how distributors use it', path: '/industries/distributors' },
   },
 };
 

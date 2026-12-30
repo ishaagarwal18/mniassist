@@ -44,6 +44,13 @@ describe('Public pages', () => {
     expect(text).toContain('Pro (₹9,999');
   });
 
+  it('the collection calls page states the limits and says the caller is an AI', async () => {
+    const text = await solutionText('collection-calls');
+    expect(text).toContain('9 am to 9 pm India time');
+    expect(text).toContain('It says it is an AI');
+    expect(text).toContain('Pro (₹9,999');
+  });
+
   it('the WhatsApp quotations page shows follow-ups as due, not sent for you', async () => {
     const text = await solutionText('whatsapp-quotations');
     expect(text).toContain('Send quotations on WhatsApp.');
