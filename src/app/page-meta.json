@@ -31,6 +31,18 @@
     "title": "AI payment collection calls · MNI Assist",
     "description": "An AI voice agent calls about overdue invoices, records the promised date and sends a WhatsApp payment link, within limits you set."
   },
+  "/compare/crm": {
+    "title": "MNI Assist or a generic CRM · MNI Assist",
+    "description": "How MNI Assist differs from a generic CRM for companies that install and service machines, and when a CRM is enough."
+  },
+  "/compare/whatsapp-api": {
+    "title": "MNI Assist or a WhatsApp API provider · MNI Assist",
+    "description": "What MNI Assist adds to a WhatsApp API: enquiries, quotations, AMC renewals and payment reminders."
+  },
+  "/compare/amc-spreadsheets": {
+    "title": "AMC tracking: spreadsheet or MNI Assist · MNI Assist",
+    "description": "Tracking AMCs in a spreadsheet compared with a renewal desk that reminds customers and drafts the quotation."
+  },
   "/editions": {
     "title": "Editions · MNI Assist",
     "description": "MNI Assist editions: WhatsApp API, CRM, reseller, distributor and OEM manufacturer. Pick the one that matches what you do."

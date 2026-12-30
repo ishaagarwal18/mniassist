@@ -193,6 +193,24 @@ export const routes: Routes = [
     loadComponent: onboardingPages.solutionPage,
   },
   {
+    path: 'compare/crm',
+    title: 'MNI Assist or a generic CRM · MNI Assist',
+    data: { comparison: 'crm' },
+    loadComponent: onboardingPages.comparisonPage,
+  },
+  {
+    path: 'compare/whatsapp-api',
+    title: 'MNI Assist or a WhatsApp API provider · MNI Assist',
+    data: { comparison: 'whatsapp-api' },
+    loadComponent: onboardingPages.comparisonPage,
+  },
+  {
+    path: 'compare/amc-spreadsheets',
+    title: 'AMC tracking: spreadsheet or MNI Assist · MNI Assist',
+    data: { comparison: 'amc-spreadsheets' },
+    loadComponent: onboardingPages.comparisonPage,
+  },
+  {
     path: 'privacy',
     title: 'Privacy Policy · MNI Assist',
     loadComponent: platformPages.privacyPolicy,

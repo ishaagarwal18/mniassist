@@ -5,12 +5,17 @@ import { of } from 'rxjs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CurrentUserService } from '@autoreach/core/services/current-user.service';
 import { ArWhatsNew, RELEASES } from '@autoreach/platform';
+import { ArComparisonPage, COMPARISON_PAGES, ComparisonSlug } from './comparison-page';
 import { editionContact } from './edition-page';
 import { ArIndustryPage, INDUSTRY_PAGES } from './industry-page';
 import { ArRoiCalculator } from './roi-calculator';
 import { ArSolutionPage, SolutionSlug } from './solution-page';
 
-function setUp(segment: string | null = null, solution?: SolutionSlug) {
+function setUp(
+  segment: string | null = null,
+  solution?: SolutionSlug,
+  comparison?: ComparisonSlug,
+) {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([]),
@@ -19,7 +24,7 @@ function setUp(segment: string | null = null, solution?: SolutionSlug) {
         provide: ActivatedRoute,
         useValue: {
           paramMap: of(convertToParamMap(segment ? { segment } : {})),
-          data: of({ solution }),
+          data: of({ solution, comparison }),
         },
       },
     ],
@@ -42,6 +47,20 @@ describe('Public pages', () => {
     expect(text).toContain('Never miss an AMC renewal.');
     expect(text).toContain('You review it before it goes out.');
     expect(text).toContain('Pro (₹9,999');
+  });
+
+  it('each comparison says when the other choice is enough and links to the other two', async () => {
+    for (const slug of Object.keys(COMPARISON_PAGES) as ComparisonSlug[]) {
+      TestBed.resetTestingModule();
+      setUp(null, undefined, slug);
+      const fixture = TestBed.createComponent(ArComparisonPage);
+      fixture.detectChanges();
+      await fixture.whenStable();
+      const page = fixture.nativeElement as HTMLElement;
+
+      expect(page.textContent).toContain(COMPARISON_PAGES[slug].enough);
+      expect(page.querySelectorAll('nav[aria-label="Other comparisons"] a')).toHaveLength(2);
+    }
   });
 
   it('the collection calls page states the limits and says the caller is an AI', async () => {
