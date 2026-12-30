@@ -5,6 +5,7 @@ import { of } from 'rxjs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CurrentUserService } from '@autoreach/core/services/current-user.service';
 import { ArWhatsNew, RELEASES } from '@autoreach/platform';
+import { ArAmcRenewalsPage } from './amc-renewals-page';
 import { editionContact } from './edition-page';
 import { ArIndustryPage, INDUSTRY_PAGES } from './industry-page';
 import { ArRoiCalculator } from './roi-calculator';
@@ -24,6 +25,17 @@ function setUp(segment: string | null = null) {
 
 describe('Public pages', () => {
   afterEach(() => TestBed.resetTestingModule());
+
+  it('the AMC renewals page walks through a renewal and names the plan', async () => {
+    setUp();
+    const fixture = TestBed.createComponent(ArAmcRenewalsPage);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    const text = (fixture.nativeElement as HTMLElement).textContent!;
+    expect(text).toContain('Never miss an AMC renewal.');
+    expect(text).toContain('You review it before it goes out.');
+    expect(text).toContain('Pro (₹9,999');
+  });
 
   it('an edition with no plans offers WhatsApp, or email where no number is set', () => {
     expect(editionContact('https://wa.me/910000000000').label).toBe('Talk to us on WhatsApp');

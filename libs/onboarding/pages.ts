@@ -7,4 +7,5 @@ export const onboardingPages = {
   roiCalculator: () => import('./landing/roi-calculator').then((m) => m.ArRoiCalculator),
   editionPage: () => import('./landing/edition-page').then((m) => m.ArEditionPage),
   industryPage: () => import('./landing/industry-page').then((m) => m.ArIndustryPage),
+  amcRenewalsPage: () => import('./landing/amc-renewals-page').then((m) => m.ArAmcRenewalsPage),
 };

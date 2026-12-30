@@ -19,6 +19,10 @@
     "title": "Distributors and dealers · MNI Assist",
     "description": "For distributors and dealers: answer faster than the next supplier and get paid sooner."
   },
+  "/solutions/amc-renewals": {
+    "title": "AMC renewal software · MNI Assist",
+    "description": "Never miss an AMC renewal: warranty and AMC dates for every installed machine, WhatsApp reminders and AI calls, and renewal quotations drafted for review."
+  },
   "/editions": {
     "title": "Editions · MNI Assist",
     "description": "MNI Assist editions: WhatsApp API, CRM, reseller, distributor and OEM manufacturer. Pick the one that matches what you do."
