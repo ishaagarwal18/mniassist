@@ -125,7 +125,9 @@
         }
         <p class="hero__note">WhatsApp Cloud API · Tally and SAP connectors · GST invoices</p>
         @if (demoForm; as code) {
-          <p class="hero__note"><a class="hero__demo" [routerLink]="['/f', code]">Book a demo →</a></p>
+          <p class="hero__note">
+            <a class="hero__demo" [routerLink]="['/f', code]">Book a demo →</a>
+          </p>
         }
         <button type="button" class="hero__estimate-link" (click)="scrollTo('estimate')">
           Estimate your time savings <span aria-hidden="true">→</span>
@@ -412,6 +414,7 @@
           <a [routerLink]="['/industries', i.slug]">{{ i.label }}</a>
         }
         <a routerLink="/solutions/amc-renewals">AMC renewals</a>
+        <a routerLink="/solutions/whatsapp-quotations">WhatsApp quotations</a>
         <a routerLink="/roi">ROI calculator</a>
       </nav>
       <nav class="sf__col" aria-label="Account">

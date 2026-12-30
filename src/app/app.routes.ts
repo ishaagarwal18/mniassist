@@ -177,7 +177,14 @@ export const routes: Routes = [
   {
     path: 'solutions/amc-renewals',
     title: 'AMC renewal software · MNI Assist',
-    loadComponent: onboardingPages.amcRenewalsPage,
+    data: { solution: 'amc-renewals' },
+    loadComponent: onboardingPages.solutionPage,
+  },
+  {
+    path: 'solutions/whatsapp-quotations',
+    title: 'WhatsApp quotation software · MNI Assist',
+    data: { solution: 'whatsapp-quotations' },
+    loadComponent: onboardingPages.solutionPage,
   },
   {
     path: 'privacy',

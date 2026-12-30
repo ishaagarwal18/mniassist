@@ -23,6 +23,10 @@
     "title": "AMC renewal software · MNI Assist",
     "description": "Never miss an AMC renewal: warranty and AMC dates for every installed machine, WhatsApp reminders and AI calls, and renewal quotations drafted for review."
   },
+  "/solutions/whatsapp-quotations": {
+    "title": "WhatsApp quotation software · MNI Assist",
+    "description": "Turn an enquiry into a GST quotation, send the PDF on WhatsApp, get it signed online and see which follow-ups are due."
+  },
   "/editions": {
     "title": "Editions · MNI Assist",
     "description": "MNI Assist editions: WhatsApp API, CRM, reseller, distributor and OEM manufacturer. Pick the one that matches what you do."

@@ -136,6 +136,7 @@ export const INDUSTRY_LINKS = [
           <a [routerLink]="publicHome">Plans and features</a>
           <a routerLink="/editions">Editions</a>
           <a routerLink="/solutions/amc-renewals">AMC renewals</a>
+          <a routerLink="/solutions/whatsapp-quotations">WhatsApp quotations</a>
           <a routerLink="/roi">ROI calculator</a>
           <a routerLink="/privacy">Privacy policy</a>
         </nav>

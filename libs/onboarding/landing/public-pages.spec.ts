@@ -5,19 +5,22 @@ import { of } from 'rxjs';
 import { afterEach, describe, expect, it } from 'vitest';
 import { CurrentUserService } from '@autoreach/core/services/current-user.service';
 import { ArWhatsNew, RELEASES } from '@autoreach/platform';
-import { ArAmcRenewalsPage } from './amc-renewals-page';
 import { editionContact } from './edition-page';
 import { ArIndustryPage, INDUSTRY_PAGES } from './industry-page';
 import { ArRoiCalculator } from './roi-calculator';
+import { ArSolutionPage, SolutionSlug } from './solution-page';
 
-function setUp(segment: string | null = null) {
+function setUp(segment: string | null = null, solution?: SolutionSlug) {
   TestBed.configureTestingModule({
     providers: [
       provideRouter([]),
       { provide: CurrentUserService, useValue: { isAuthenticated: signal(false) } },
       {
         provide: ActivatedRoute,
-        useValue: { paramMap: of(convertToParamMap(segment ? { segment } : {})) },
+        useValue: {
+          paramMap: of(convertToParamMap(segment ? { segment } : {})),
+          data: of({ solution }),
+        },
       },
     ],
   });
@@ -26,15 +29,26 @@ function setUp(segment: string | null = null) {
 describe('Public pages', () => {
   afterEach(() => TestBed.resetTestingModule());
 
-  it('the AMC renewals page walks through a renewal and names the plan', async () => {
-    setUp();
-    const fixture = TestBed.createComponent(ArAmcRenewalsPage);
+  async function solutionText(slug: SolutionSlug) {
+    setUp(null, slug);
+    const fixture = TestBed.createComponent(ArSolutionPage);
     fixture.detectChanges();
     await fixture.whenStable();
-    const text = (fixture.nativeElement as HTMLElement).textContent!;
+    return (fixture.nativeElement as HTMLElement).textContent!;
+  }
+
+  it('the AMC renewals page walks through a renewal and names the plan', async () => {
+    const text = await solutionText('amc-renewals');
     expect(text).toContain('Never miss an AMC renewal.');
     expect(text).toContain('You review it before it goes out.');
     expect(text).toContain('Pro (₹9,999');
+  });
+
+  it('the WhatsApp quotations page shows follow-ups as due, not sent for you', async () => {
+    const text = await solutionText('whatsapp-quotations');
+    expect(text).toContain('Send quotations on WhatsApp.');
+    expect(text).toContain('which follow-ups are due');
+    expect(text).toContain('CRM edition');
   });
 
   it('an edition with no plans offers WhatsApp, or email where no number is set', () => {
