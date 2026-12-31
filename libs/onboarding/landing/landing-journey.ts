@@ -48,27 +48,27 @@ type Step = { title: string; text: string; example: string };
     button { font:inherit; color:inherit; cursor:pointer; }
     .stack { display:grid; }
     .tiles, .detail { grid-area:1/1; min-width:0; }
-    .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr)); gap:16px; }
+    .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr)); gap:16px; }
     .tile { display:grid; gap:8px; align-content:center; padding:28px 22px; text-align:left; border-radius:18px;
-      border:1px solid #4f46a5; background:#27245c; transition:opacity .4s, translate .3s, border-color .3s;
+      border:1px solid #1e4a73; background:#132a4d; transition:opacity .4s, translate .3s, border-color .3s;
       transition-delay:calc(var(--n) * 40ms), 0s, 0s; }
     .tile:hover { translate:0 -6px; border-color:#22d3ee; }
     .tile span { font-size:40px; }
-    .tile small { color:#c7d2fe; }
+    .tile small { color:#cbd5e1; }
     .open .tiles { visibility:hidden; transition:visibility 0s .5s; }
     .open .tile { opacity:0; }
     .detail { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr)); visibility:hidden;
-      overflow:hidden; border-radius:22px; background:#27245c; border:1px solid #4f46a5; }
+      overflow:hidden; border-radius:22px; background:#132a4d; border:1px solid #1e4a73; }
     .open .detail { visibility:visible; }
     .visual { display:grid; place-items:center; padding:20px; background:#eef2ff; }
     .visual img { width:100%; height:auto; border-radius:10px; }
     .content { display:grid; align-content:center; gap:12px; padding:28px; }
     .content > * { margin:0; }
     h3 { font-size:30px; }
-    blockquote { padding:12px 16px; border-left:3px solid #34d399; background:#1e1b4b; }
+    blockquote { padding:12px 16px; border-left:3px solid #34d399; background:#07111f; }
     nav { display:flex; flex-wrap:wrap; gap:8px; }
     nav button { padding:10px 18px; border-radius:99px; border:0; background:linear-gradient(100deg,#2563eb,#0891b2); }
-    nav .close { background:none; border:1px solid #a5b4fc; }
+    nav .close { background:none; border:1px solid #67e8f9; }
     button:focus-visible { outline:2px solid #34d399; outline-offset:2px; }
     @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
   `,

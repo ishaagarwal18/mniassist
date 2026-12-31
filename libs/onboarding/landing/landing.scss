@@ -163,7 +163,7 @@ ol {
   background:
     radial-gradient(circle at 50% 0%, rgba(30, 64, 175, 0.3) 0%, transparent 55%),
     radial-gradient(circle at 85% 28%, rgba(56, 189, 248, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 15% 72%, rgba(99, 102, 241, 0.16) 0%, transparent 50%), #060b1c;
+    radial-gradient(circle at 15% 72%, rgba(37, 99, 235, 0.16) 0%, transparent 50%), #060b1c;
   color: #fff;
   padding: 68px 0 44px;
 }
@@ -188,12 +188,12 @@ ol {
       transparent 100%
     ),
     radial-gradient(circle at 75% 25%, rgba(56, 189, 248, 0.18) 0%, transparent 45%),
-    radial-gradient(circle at 20% 65%, rgba(67, 56, 202, 0.18) 0%, transparent 55%),
+    radial-gradient(circle at 20% 65%, rgba(14, 116, 144, 0.18) 0%, transparent 55%),
     radial-gradient(
       ellipse 95% 85% at 50% 45%,
       transparent 35%,
-      rgba(4, 7, 20, 0.65) 75%,
-      #050814 100%
+      rgba(4, 11, 20, 0.65) 75%,
+      #050b14 100%
     );
   animation: movingGradient 18s ease-in-out infinite alternate;
   will-change: transform, opacity;

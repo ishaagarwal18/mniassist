@@ -66,6 +66,7 @@ export class ArLanding {
     { id: 'features', label: 'Daily challenges' },
     { id: 'how', label: 'Customer journey' },
     { id: 'industries', label: 'Industries' },
+    { id: 'ai', label: 'AI' },
     { id: 'estimate', label: 'Savings' },
     { id: 'plans', label: 'Plans' },
     { id: 'faq', label: 'FAQ' },

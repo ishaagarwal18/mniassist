@@ -342,17 +342,17 @@ import { RouterLink } from '@angular/router';
       }
     }
     .faq__eyebrow {
-      background: var(--lp-soft, #f6edfc);
-      color: var(--lp-accent, #9125b5);
+      background: var(--lp-soft, #eef6fb);
+      color: var(--lp-accent, #1d4ed8);
     }
     .faq__title {
-      color: var(--lp-ink, #201133);
+      color: var(--lp-ink, #0b1f33);
     }
     .faq__title span,
     .faq__card-icon,
     .faq__card-btn:not(.faq__card-btn--ghost),
     .faq__item--open .faq__chev {
-      background: var(--lp-gradient, linear-gradient(110deg, #c322d1, #8438f4));
+      background: var(--lp-gradient, linear-gradient(110deg, #2563eb, #0891b2));
     }
     .faq__title span {
       -webkit-background-clip: text;
@@ -361,30 +361,30 @@ import { RouterLink } from '@angular/router';
     }
     .faq__item,
     .faq__card {
-      border-color: var(--lp-border, #e7ddef);
+      border-color: var(--lp-border, #dde8ef);
     }
     .faq__item--open,
     .faq__item:hover {
-      border-color: #bf86e1;
+      border-color: #99b1ce;
     }
     .faq__item--open .faq__n,
     .faq__card-btn--ghost {
-      color: var(--lp-accent, #9125b5);
+      color: var(--lp-accent, #1d4ed8);
     }
     .faq__card {
-      background: linear-gradient(140deg, #fff, #f6edfc);
-      box-shadow: 0 12px 35px #632a9710;
+      background: linear-gradient(140deg, #fff, #eef6fb);
+      box-shadow: 0 12px 35px #2a579710;
     }
     .faq__card-btn--ghost {
-      border-color: #d8b9ea;
+      border-color: #c2d0e1;
       background: #fff;
     }
     .faq__card-btn--ghost:hover {
-      background: #f6edfc;
+      background: #eef6fb;
     }
     .faq__q:focus-visible,
     .faq__card-btn:focus-visible {
-      outline-color: #9634d6;
+      outline-color: #1d4ed8;
     }
   `,
 })
