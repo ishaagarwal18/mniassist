@@ -32,49 +32,70 @@ import {
     }
   `,
   styles: `
+    /* Dressed like the dark marketing pages it appears on. */
     .cb {
       position: fixed;
       z-index: 1000;
       left: 12px;
       right: 12px;
       bottom: calc(12px + env(safe-area-inset-bottom));
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
-      padding: 16px;
-      border: 1px solid var(--ar-line-strong);
+      gap: 16px;
+      padding: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.14); /* style-tokens: allow */
       border-radius: var(--ar-radius-modal);
-      background: var(--ar-surface);
-      color: var(--ar-text-primary);
-      box-shadow: 0 16px 40px -16px rgba(15, 23, 42, 0.45);
+      background: linear-gradient(135deg, #0f1f3a 0%, #070d1c 100%); /* style-tokens: allow */
+      color: #dbe4f5; /* style-tokens: allow */
+      box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.7); /* style-tokens: allow */
+    }
+    .cb::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 3px;
+      background: linear-gradient(90deg, #1769ff, #0ea5a4); /* style-tokens: allow */
     }
     p {
       flex: 1 1 320px;
       margin: 0;
       font-size: var(--ar-fs-md);
-      line-height: 1.5;
+      line-height: 1.6;
     }
     a {
-      color: var(--ar-primary);
+      color: #7fb0ff; /* style-tokens: allow */
     }
     .cb__actions {
       display: flex;
-      gap: 8px;
+      gap: 10px;
       margin-left: auto;
     }
     /* Both choices look alike: declining is as easy as accepting. */
     button {
       min-height: 44px;
-      padding: 0 20px;
-      border: 1px solid var(--ar-text-primary);
-      border-radius: var(--ar-radius-card);
-      background: var(--ar-surface);
-      color: var(--ar-text-primary);
+      padding: 0 24px;
+      border: 1px solid rgba(94, 234, 212, 0.55); /* style-tokens: allow */
+      border-radius: var(--ar-radius-pill);
+      background: rgba(255, 255, 255, 0.06); /* style-tokens: allow */
+      color: #fff; /* style-tokens: allow */
       font: 600 var(--ar-fs-md) var(--ar-font-sans);
       cursor: pointer;
+      transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+    }
+    button:hover {
+      border-color: transparent;
+      background: linear-gradient(135deg, #1769ff, #0ea5a4); /* style-tokens: allow */
+    }
+    a:focus-visible,
+    button:focus-visible {
+      outline: 2px solid #5eead4; /* style-tokens: allow */
+      outline-offset: 2px;
     }
   `,
 })
