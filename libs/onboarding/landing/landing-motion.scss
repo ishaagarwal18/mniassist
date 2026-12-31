@@ -870,3 +870,49 @@ blockquote {
 .estimate-band__formula {
   display: inline-block;
 }
+/* On a phone or tablet the language menu sits at the right, beside the menu button. */
+@include bp.tablet {
+  .nav__row {
+    gap: 8px;
+  }
+
+  ar-language-menu {
+    margin-left: auto;
+  }
+
+  .nav__cta {
+    margin-left: 0;
+  }
+
+  .nav__toggle {
+    margin-left: 0;
+  }
+}
+
+/* A narrow desktop has no room for the links beside the logo and actions, more so in Indian
+   languages: they take their own row. */
+@media (min-width: 961px) and (max-width: 1360px) { /* style-tokens: allow */
+  .nav__row {
+    flex-wrap: wrap;
+    height: auto;
+    padding-block: 12px;
+    row-gap: 8px;
+  }
+
+  .nav__links {
+    order: 5;
+    flex: 1 0 100%;
+    justify-content: center;
+    gap: 4px;
+  }
+
+  ar-language-menu {
+    margin-left: auto;
+  }
+}
+
+/* Devanagari and Gujarati need taller lines than Latin, and no tightened letters. */
+:host-context(:is([lang='hi'], [lang='mr'], [lang='gu'])) :is(.hero h1, .band h2, .cta h2) {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
