@@ -9,9 +9,29 @@
   --lm-card: #0f1f33;
 }
 
+/* Solid, in the hero's colour: a see-through bar showed the white page behind it and looked grey. */
 .nav {
-  background: rgba(7, 17, 31, .78);
+  background: var(--lm-bg);
   border-bottom-color: rgba(6, 182, 212, .22);
+}
+
+.nav__links button,
+.nav .btn--ghost {
+  color: var(--ar-nav-text);
+}
+
+.nav__links button:hover,
+.nav .btn--ghost:hover {
+  color: #fff; /* style-tokens: allow */
+}
+
+.nav__mobile {
+  background: var(--lm-bg);
+  border-color: var(--lm-card);
+}
+
+.nav__mobile-item.is-active {
+  background: linear-gradient(100deg, var(--lm-blue), #0891b2); /* style-tokens: allow */
 }
 
 .lm-progress {
@@ -72,9 +92,43 @@
   animation: lm-rise .8s .3s both;
 }
 
+/* The hero's purple text, borders and glow, in the page's blue and teal. */
+.btn--primary {
+  box-shadow: 0 7px 24px -6px rgba(6, 182, 212, .45); /* style-tokens: allow */
+}
+
+.btn--light {
+  border-color: rgba(103, 232, 249, .35); /* style-tokens: allow */
+}
+
+.hero__lede {
+  color: var(--ar-nav-text);
+}
+
+.hero__note,
+.voice-orbit__tag small {
+  color: var(--ar-nav-dim);
+}
+
+.hero__demo,
+.hero__estimate-link {
+  color: #67e8f9; /* style-tokens: allow */
+}
+
+.hero__bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(103, 232, 249, .05) 1px, transparent 1px), /* style-tokens: allow */
+    linear-gradient(to bottom, rgba(103, 232, 249, .05) 1px, transparent 1px); /* style-tokens: allow */
+}
+
+.voice-orbit__particle {
+  border-color: transparent;
+}
+
 .voice-orbit__ring {
   border-color: rgba(103, 232, 249, .14);
   border-top-color: var(--lm-cyan);
+  box-shadow: none;
   animation: lm-spin 14s linear infinite;
 }
 
@@ -89,6 +143,7 @@
 
 .voice-orbit__core {
   background: linear-gradient(135deg, var(--lm-blue), var(--lm-cyan));
+  box-shadow: 0 0 55px rgba(6, 182, 212, .35); /* style-tokens: allow */
   animation: lm-pulse 3s ease-in-out infinite;
 }
 
