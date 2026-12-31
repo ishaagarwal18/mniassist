@@ -16,10 +16,10 @@
   flex-direction: column;
   gap: 12px;
   padding: 22px;
-  border: 1px solid #e9dff1;
+  border: 1px solid #dfeaf1;
   border-radius: 16px;
   background: #fff;
-  box-shadow: 0 12px 35px #632a9710;
+  box-shadow: 0 12px 35px #2a579710;
   transition:
     transform 220ms ease,
     box-shadow 220ms ease;
@@ -27,7 +27,7 @@
 
 .industry-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 40px #632a9724;
+  box-shadow: 0 18px 40px #2a579724;
 }
 
 .industry-card__name {
@@ -43,10 +43,10 @@
   place-items: center;
   width: 42px;
   height: 42px;
-  border: 1px solid var(--lp-border, #e7ddef);
+  border: 1px solid var(--lp-border, #dde8ef);
   border-radius: var(--ar-radius-modal);
-  background: var(--lp-soft, #f6edfc);
-  color: var(--lp-accent, #9125b5);
+  background: var(--lp-soft, #eef6fb);
+  color: var(--lp-accent, #1d4ed8);
 }
 
 h3,
@@ -66,7 +66,7 @@ p {
 }
 
 a {
-  color: #9221b5;
+  color: #1d4ed8;
   font-weight: 650;
   text-underline-offset: 3px;
 }

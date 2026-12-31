@@ -314,46 +314,46 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from '@autoreac
       }
     }
     .toggle {
-      border-color: var(--lp-border, #e7ddef);
+      border-color: var(--lp-border, #dde8ef);
       background: #fff;
     }
     .toggle button.on,
     .plan__tag,
     .btn--primary,
     .btn--primary:hover {
-      background: var(--lp-gradient, linear-gradient(110deg, #c322d1, #8438f4));
+      background: var(--lp-gradient, linear-gradient(110deg, #2563eb, #0891b2));
       color: #fff;
     }
     .toggle em,
     .toggle button.on em,
     .plan__features ar-icon {
-      color: #9125b5;
+      color: #1d4ed8;
     }
     .toggle button.on em {
-      color: #f6dbff;
+      color: #e2eff8;
     }
     .plan,
     .plan:hover {
       animation: none;
       will-change: auto;
-      border-color: var(--lp-border, #e7ddef);
+      border-color: var(--lp-border, #dde8ef);
       transform: none;
     }
     .plan {
       border-radius: 18px;
-      box-shadow: 0 12px 35px #632a9710;
+      box-shadow: 0 12px 35px #2a579710;
     }
     .plan:hover,
     .plan--featured {
-      border-color: #bf86e1;
-      box-shadow: 0 16px 36px #632a9720;
+      border-color: #99b1ce;
+      box-shadow: 0 16px 36px #2a579720;
     }
     .btn {
       border-radius: var(--ar-radius-pill);
     }
     .btn:focus-visible,
     .toggle button:focus-visible {
-      outline-color: #9634d6;
+      outline-color: #1d4ed8;
     }
     /* Fingers need 44px targets; a mouse keeps the compact layout. */
     @media (pointer: coarse) {

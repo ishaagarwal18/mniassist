@@ -245,25 +245,25 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
       }
     }
     .nl {
-      border-color: #53336b;
-      background: linear-gradient(135deg, #291044, #1d0b32);
+      border-color: #334a6b;
+      background: linear-gradient(135deg, #102644, #0b1f33);
     }
     .nl__row:focus-within {
-      border-color: #d98bff;
-      box-shadow: 0 0 0 3px #bd62e733;
+      border-color: #67e8f9;
+      box-shadow: 0 0 0 3px #85a1c433;
     }
     .nl__btn {
-      background: var(--lp-gradient, linear-gradient(110deg, #c322d1, #8438f4));
+      background: var(--lp-gradient, linear-gradient(110deg, #2563eb, #0891b2));
       color: #fff;
     }
     .nl__consent input {
-      accent-color: #b52bd2;
+      accent-color: #2563eb;
     }
     .nl__consent a {
-      color: #e1b5ff;
+      color: #67e8f9;
     }
     .nl__btn:focus-visible {
-      outline-color: #d98bff;
+      outline-color: #67e8f9;
     }
     /* Fingers need 44px targets; a mouse keeps the compact layout. */
     @media (pointer: coarse) {

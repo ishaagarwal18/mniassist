@@ -20,6 +20,10 @@
   color: var(--ar-nav-text);
 }
 
+.nav__links button {
+  white-space: nowrap;
+}
+
 .nav__links button:hover,
 .nav .btn--ghost:hover {
   color: #fff; /* style-tokens: allow */
@@ -92,7 +96,7 @@
   animation: lm-rise .8s .3s both;
 }
 
-/* The hero's purple text, borders and glow, in the page's blue and teal. */
+/* The hero's text, borders and glow, in the page's blue and teal. */
 .btn--primary {
   box-shadow: 0 7px 24px -6px rgba(6, 182, 212, .45); /* style-tokens: allow */
 }
@@ -554,7 +558,7 @@
 
 /* Section colour sequence: no two neighbours match. */
 .lm-stage {
-  background: #1e1b4b;
+  background: #07111f;
 }
 
 #features {
@@ -593,21 +597,21 @@
 }
 
 .journey-band {
-  background: linear-gradient(160deg, #1e1b4b, #312e81);
+  background: linear-gradient(160deg, #07111f, #0f1f33);
 }
 
 .journey-band .journey__panel {
-  background: #27245c;
-  border-color: #4f46a5;
+  background: #132a4d;
+  border-color: #1e4a73;
 }
 
 .journey-band .journey__label {
-  color: #a5b4fc;
+  color: #67e8f9;
 }
 
 .journey-band .journey__buttons button:not(.is-selected) {
-  background: #27245c;
-  border-color: #4f46a5;
+  background: #132a4d;
+  border-color: #1e4a73;
   color: #e0e7ff;
 }
 
@@ -616,7 +620,7 @@
 }
 
 #ai {
-  background: #f5f3ff;
+  background: #f5fafd;
 }
 
 #estimate {
