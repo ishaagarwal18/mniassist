@@ -72,4 +72,23 @@ for (const [path, page] of Object.entries(pages)) {
   writeFileSync(join(out, path, 'index.html'), withContent(html, path));
   written++;
 }
-console.log(`Wrote ${written} page previews.`);
+// llms.txt tells AI assistants what the product is and where to read about it. Without the file the web
+// server answers that address with the app's page.
+const entry = ([path, page]) => `- [${name(path)}](${site}${path}): ${page.description}`;
+writeFileSync(
+  join(out, 'llms.txt'),
+  [
+    '# MNI Assist',
+    '',
+    `> ${pages['/'].description}`,
+    '',
+    'MNI Assist is a product of Emnisoft Private Limited, Ahmedabad, India. Contact: admin@mniassist.com',
+    '',
+    '## Pages',
+    '',
+    ...Object.entries(pages).map(entry),
+    '',
+  ].join('\n'),
+);
+
+console.log(`Wrote ${written} page previews and llms.txt.`);
