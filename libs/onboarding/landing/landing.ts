@@ -13,6 +13,7 @@ import { CurrentUserService } from '@autoreach/core/services/current-user.servic
 import { ArIcon } from '@autoreach/ui';
 import { ArBrand } from '@autoreach/layout/brand';
 import { ArLandingAi } from './landing-ai';
+import { ArLanguageMenu } from './language-menu';
 import { ArLandingEstimator } from './landing-estimator';
 import { ArLandingIndustries } from './landing-industries';
 import { ArLandingPlans } from './landing-plans-section';
@@ -29,6 +30,7 @@ import { ArLandingJourney } from './landing-journey';
 @Component({
   selector: 'ar-landing',
   imports: [
+    ArLanguageMenu,
     ArNewsletterSignup,
     RouterLink,
     ArIcon,
