@@ -13,7 +13,7 @@ export const environment = {
   /** Google Analytics and Google Ads on the marketing pages, after the visitor accepts.
    *  A blank gaMeasurementId means no banner and nothing loaded. See libs/core/util/analytics.ts. */
   analytics: {
-    gaMeasurementId: '',
+    gaMeasurementId: 'G-8FZ7K87P49',
     googleAdsId: '',
     googleAdsSignupLabel: '',
     hosts: ['mniassist.com', 'www.mniassist.com'],
