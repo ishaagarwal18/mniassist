@@ -344,20 +344,6 @@
   }
 }
 
-.lm-particles {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.lm-stage {
-  position: relative;
-  height: clamp(180px, 26vw, 320px);
-  background: var(--lm-bg);
-}
-
 /* Daily challenges: chaos to automated. The resting state is always the fixed one. */
 #features {
   background: var(--lm-bg);
@@ -557,10 +543,6 @@
 }
 
 /* Section colour sequence: no two neighbours match. */
-.lm-stage {
-  background: #07111f;
-}
-
 #features {
   background: #e0f2fe;
 }

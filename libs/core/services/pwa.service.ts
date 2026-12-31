@@ -10,11 +10,33 @@ interface BeforeInstallPromptEvent extends Event {
   prompt(): Promise<void>;
 }
 
+/**
+ * Reloads once when a newer service worker takes over the page. On a first visit no worker controls
+ * the page yet and the one just installed claims it: that is not an update, and reloading then made
+ * every new visitor watch the page load twice. `requested` covers "update now" on such a page.
+ */
+export function reloadOnNewVersion(
+  container: Pick<ServiceWorkerContainer, 'controller' | 'addEventListener'>,
+  requested: () => boolean,
+  reload: () => void,
+): void {
+  let controlled = !!container.controller;
+  let reloading = false;
+  container.addEventListener('controllerchange', () => {
+    const update = controlled || requested();
+    controlled = true;
+    if (!update || reloading) return;
+    reloading = true;
+    reload();
+  });
+}
+
 @Injectable({ providedIn: 'root' })
 export class PwaService {
   private readonly document = inject(DOCUMENT);
   private deferredPrompt: BeforeInstallPromptEvent | null = null;
   private waitingWorker: ServiceWorker | null = null;
+  private updateRequested = false;
 
   /** Network connectivity status */
   readonly isOnline = signal<boolean>(typeof navigator !== 'undefined' ? navigator.onLine : true);
@@ -123,14 +145,11 @@ export class PwaService {
         console.warn('[PWA] Service worker registration failed:', err);
       });
 
-    // Auto-reload when controller changes after applying an update
-    let refreshing = false;
-    win.navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!refreshing) {
-        refreshing = true;
-        win.location.reload();
-      }
-    });
+    reloadOnNewVersion(
+      win.navigator.serviceWorker,
+      () => this.updateRequested,
+      () => win.location.reload(),
+    );
   }
 
   /**
@@ -160,6 +179,7 @@ export class PwaService {
    */
   applyUpdate(): void {
     if (this.waitingWorker) {
+      this.updateRequested = true;
       this.waitingWorker.postMessage({ type: 'SKIP_WAITING' });
     } else if (typeof window !== 'undefined') {
       window.location.reload();

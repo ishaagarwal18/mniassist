@@ -24,7 +24,6 @@ import { ArNewsletterSignup } from './newsletter-signup';
 import { socialLinks } from './social-links';
 import { cleanAddress, cleanCin } from './company-details';
 import { environment } from '@env/environment';
-import { startParticles } from './particles';
 import { ArLandingJourney } from './landing-journey';
 
 @Component({
@@ -165,8 +164,6 @@ export class ArLanding {
   /** Scroll progress bar and cursor glow. */
   private initEffects(): void {
     const host: HTMLElement = this.host.nativeElement;
-    const canvas = host.querySelector<HTMLCanvasElement>('.lm-particles');
-    if (canvas) this.destroyRef.onDestroy(startParticles(canvas));
     const onScroll = () => {
       const max = document.documentElement.scrollHeight - window.innerHeight;
       host.style.setProperty('--lm-scroll', String(max > 0 ? window.scrollY / max : 0));
