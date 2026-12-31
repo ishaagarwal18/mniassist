@@ -58,7 +58,9 @@ import { PageContextService } from './page-context.service';
           class="hd__tool"
           routerLink="/inbox"
           routerLinkActive="hd__tool--active"
-          [attr.aria-label]="i18n.t('Inbox') + (inboxBadge() ? ', ' + inboxBadge() + ' new' : '')"
+          [attr.aria-label]="
+            inboxBadge() ? i18n.t('Inbox, {0} new', inboxBadge() ?? 0) : i18n.t('Inbox')
+          "
           [title]="i18n.t('Inbox')"
         >
           <ar-icon name="inbox" [size]="19" />
@@ -73,8 +75,9 @@ import { PageContextService } from './page-context.service';
           routerLink="/notifications"
           routerLinkActive="hd__tool--active"
           [attr.aria-label]="
-            i18n.t('Notifications') +
-            (notificationsBadge() ? ', ' + notificationsBadge() + ' new' : '')
+            notificationsBadge()
+              ? i18n.t('Notifications, {0} new', notificationsBadge() ?? 0)
+              : i18n.t('Notifications')
           "
           [title]="i18n.t('Notifications')"
         >
@@ -89,7 +92,9 @@ import { PageContextService } from './page-context.service';
         class="hd__tool"
         [class.hd__tool--active]="page.helpOpen()"
         [attr.aria-expanded]="page.helpOpen()"
-        [attr.aria-label]="i18n.t('Help') + (page.title() ? ': about ' + page.title() : '')"
+        [attr.aria-label]="
+          page.title() ? i18n.t('Help: about {0}', i18n.t(page.title())) : i18n.t('Help')
+        "
         [title]="i18n.t('Help')"
         (click)="toggleHelp($event)"
       >

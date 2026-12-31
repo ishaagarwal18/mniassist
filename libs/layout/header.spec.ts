@@ -28,7 +28,13 @@ describe('ArHeader', () => {
       imports: [ArHeader],
       providers: [
         provideRouter([{ path: '**', component: class Dummy {} }]),
-        { provide: LanguageService, useValue: { t: (k: string) => k } },
+        {
+          provide: LanguageService,
+          useValue: {
+            t: (k: string, ...args: (string | number)[]) =>
+              k.replace(/\{(\d+)\}/g, (m, i) => String(args[+i] ?? m)),
+          },
+        },
         {
           provide: NavDrawer,
           useValue: { open: signal(false), toggle: vi.fn(), collapsed: signal(false) },

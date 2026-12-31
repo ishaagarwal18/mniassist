@@ -143,7 +143,8 @@ export class ScreenTranslator {
     if (best) {
       const { pattern, match } = best;
       const values: Record<number, string> = {};
-      pattern.order.forEach((n, i) => (values[n] = match[i + 1]));
+      // A value that is itself a dictionary entry ("Help: about {0}" with "Enquiries") is translated too.
+      pattern.order.forEach((n, i) => (values[n] = dict.get(norm(match[i + 1])) ?? match[i + 1]));
       return pattern.translation.replace(/\{(\d+)\}/g, (all, n) => values[+n] ?? all);
     }
     return null;

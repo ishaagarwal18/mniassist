@@ -4,6 +4,8 @@ const HINDI = new Map<string, string>([
   ['Save changes', 'बदलाव सहेजें'],
   ['Showing {0} of {1}', '{1} में से {0} दिखा रहे हैं'],
   ['Search contacts', 'संपर्क खोजें'],
+  ['Help: about {0}', 'सहायता: {0} के बारे में'],
+  ['Enquiries', 'पूछताछ'],
 ]);
 const MARATHI = new Map<string, string>([['Save changes', 'बदल जतन करा']]);
 
@@ -131,5 +133,13 @@ describe('screen translator', () => {
     expect(cell.getAttribute('data-cell')).toBe('संपर्क खोजें');
     translator.stop();
     expect(cell.getAttribute('data-cell')).toBe('Search contacts');
+  });
+
+  it('translates a value inside a sentence when the dictionary has it', () => {
+    root.innerHTML = '<p>Help: about Enquiries</p><p>Help: about Acme Ltd</p>';
+    translator.use(HINDI);
+    const [known, unknown] = Array.from(root.querySelectorAll('p'));
+    expect(known.textContent).toBe('सहायता: पूछताछ के बारे में');
+    expect(unknown.textContent).toBe('सहायता: Acme Ltd के बारे में');
   });
 });
