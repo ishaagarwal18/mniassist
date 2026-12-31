@@ -1,3 +1,5 @@
+import { count, inr } from '@autoreach/core/util/format';
+
 /** What a prospect enters on the ROI calculator. */
 export interface RoiInputs {
   /** Calls a month an AI agent could take: enquiries, service requests, reminders, payment follow-ups. */
@@ -63,4 +65,20 @@ export function roiEstimate(inputs: RoiInputs): RoiEstimate | null {
     monthlySaving: Math.round(monthlySaving),
     returnMultiple: cost > 0 ? Math.round((staffCostSaved / cost) * 10) / 10 : null,
   };
+}
+
+/**
+ * What a visitor's WhatsApp opens with when they send their estimate to the sales team. In English, which the team reads,
+ * whatever language the page is shown in. The visitor sees it and decides whether to send it.
+ */
+export function roiMessage(inputs: RoiInputs, estimate: RoiEstimate, plan: string): string {
+  const rupees = (value: number) => inr(Math.abs(value), { paise: false });
+  return [
+    'Hi, I tried the MNI Assist ROI calculator.',
+    `Calls a month: ${count(inputs.callsPerMonth)}, ${inputs.averageCallMinutes} minutes each`,
+    `Plan: ${plan}`,
+    `Staff time freed: ${estimate.staffHoursSaved} hours a month`,
+    `${estimate.monthlySaving < 0 ? 'Net cost' : 'Net saving'}: ${rupees(estimate.monthlySaving)} a month, excluding GST`,
+    'I’d like to know more.',
+  ].join('\n');
 }

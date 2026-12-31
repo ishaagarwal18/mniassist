@@ -125,6 +125,8 @@ describe('Public pages', () => {
     fixture.detectChanges();
     // 1,000 calls: 700 handled × 6 min × ₹300/h = ₹21,000, less 3,000 min × ₹2 and Pro ₹9,999.
     expect(root.textContent).toContain('Saves ₹5,001 a month');
+    const send = root.querySelector<HTMLAnchorElement>('a[href^="https://wa.me/"][href*="ROI"]')!;
+    expect(decodeURIComponent(send.href)).toContain('Net saving: ₹5,001');
     expect(root.textContent).toContain('Log in');
   });
 

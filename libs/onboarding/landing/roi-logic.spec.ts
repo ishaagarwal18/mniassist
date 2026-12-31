@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { RoiInputs, roiEstimate } from './roi-logic';
+import { RoiInputs, roiEstimate, roiMessage } from './roi-logic';
 
 const inputs: RoiInputs = {
   callsPerMonth: 1000,
@@ -35,5 +35,22 @@ describe('ROI estimate', () => {
     const wild = roiEstimate({ ...inputs, aiHandledPercent: 250, staffMinutesPerCall: -5 })!;
     expect(wild.aiHandledCalls).toBe(1000);
     expect(wild.staffHoursSaved).toBe(0);
+  });
+});
+
+describe('ROI estimate message', () => {
+  it('carries the figures the visitor saw', () => {
+    const message = roiMessage(inputs, roiEstimate(inputs)!, 'Pro');
+    expect(message).toContain('Calls a month: 1,000, 3 minutes each');
+    expect(message).toContain('Plan: Pro');
+    expect(message).toContain('Staff time freed: 70 hours a month');
+    expect(message).toContain('Net saving: ₹5,001 a month, excluding GST');
+  });
+
+  it('says cost, not saving, when the estimate is negative', () => {
+    const small = { ...inputs, callsPerMonth: 10 };
+    const message = roiMessage(small, roiEstimate(small)!, 'Pro');
+    expect(message).toContain('Net cost: ₹');
+    expect(message).not.toContain('-');
   });
 });

@@ -6,7 +6,8 @@ import { count, inr } from '@autoreach/core/util/format';
 import { ArIcon } from '@autoreach/ui';
 import { LANDING_PLANS } from '@autoreach/platform';
 import { ArPublicFrame } from './public-frame';
-import { RoiInputs, roiEstimate } from './roi-logic';
+import { RoiInputs, roiEstimate, roiMessage } from './roi-logic';
+import { salesChatUrl } from './sales-chat';
 import { environment } from '@env/environment';
 
 /** The plans with AI voice agents (Pro and above), as the landing page lists them. */
@@ -255,6 +256,11 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
 
             <!-- Card Actions -->
             <div class="roi-card__actions">
+              @if (sendUrl(); as url) {
+                <a class="roi-btn roi-btn--secondary" [href]="url" target="_blank" rel="noopener">
+                  Send this estimate on WhatsApp
+                </a>
+              }
               <a class="roi-btn roi-btn--primary" routerLink="/signup">
                 <span>Create a workspace</span>
                 <span class="roi-btn__arrow" aria-hidden="true">→</span>
@@ -745,6 +751,13 @@ export class ArRoiCalculator {
   protected readonly estimate = computed(() => {
     const plan = VOICE_PLANS.find((p) => p.name === this.plan()) ?? VOICE_PLANS[0];
     return roiEstimate({ ...this.v(), planFeePerMonth: (plan?.monthlyFeeInPaise ?? 0) / 100 });
+  });
+  /** Null until there is an estimate, or when no sales number is set, so the button is hidden. */
+  protected readonly sendUrl = computed(() => {
+    const estimate = this.estimate();
+    if (!estimate) return null;
+    const inputs = { ...this.v(), planFeePerMonth: estimate.planFee };
+    return salesChatUrl(environment.salesWhatsApp, roiMessage(inputs, estimate, this.plan()));
   });
   protected readonly count = count;
 
