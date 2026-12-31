@@ -6,17 +6,17 @@
 // is left alone, because every other address falls back to it.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { FAQ_QUESTIONS } from '../libs/onboarding/landing/faq-questions.ts';
 
 const root = join(import.meta.dirname, '..');
 const out = process.argv[2] ?? join(root, 'dist', 'autoreach-web', 'browser');
 const site = 'https://mniassist.com';
 
 const pages = JSON.parse(readFileSync(join(root, 'src', 'app', 'page-meta.json'), 'utf8'));
-// Without the block from an earlier run, so running twice on one build does not add it twice.
-const shell = readFileSync(join(out, 'index.html'), 'utf8').replace(
-  /<noscript data-preview>[\s\S]*?<\/noscript>/,
-  '',
-);
+// Without the blocks from an earlier run, so running twice on one build does not add them twice.
+const shell = readFileSync(join(out, 'index.html'), 'utf8')
+  .replace(/<noscript data-preview>[\s\S]*?<\/noscript>/, '')
+  .replace(/<script type="application\/ld\+json" data-faq>[\s\S]*?<\/script>/, '');
 
 const listed = [
   ...readFileSync(join(root, 'public', 'sitemap.xml'), 'utf8').matchAll(/<loc>(.*?)<\/loc>/g),
@@ -50,7 +50,22 @@ function withContent(html, path) {
   return replace(html, /(<body[^>]*>)()/, block);
 }
 
-writeFileSync(join(out, 'index.html'), withContent(shell, '/'));
+// The FAQ is on the home page only. "<" is escaped so that no answer can close the script element.
+const faq = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: FAQ_QUESTIONS.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
+}).replace(/</g, '\\u003c');
+const home = replace(
+  withContent(shell, '/'),
+  /()(<\/body>)/,
+  `<script type="application/ld+json" data-faq>${faq}</script>`,
+);
+writeFileSync(join(out, 'index.html'), home);
 
 let written = 0;
 for (const [path, page] of Object.entries(pages)) {
