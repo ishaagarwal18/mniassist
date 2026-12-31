@@ -117,7 +117,11 @@
         @if (!signedIn()) {
           <p class="hero__note"><strong>14-day free trial. No card needed.</strong></p>
         }
-        <p class="hero__note">WhatsApp Cloud API · Tally and SAP connectors · GST invoices</p>
+        <p class="hero__note">
+          WhatsApp Cloud API · Tally and SAP connectors · GST invoices<br />
+          Application and database hosted on AWS in Mumbai<br />
+          A product of Emnisoft Private Limited, Ahmedabad
+        </p>
         @if (demoForm; as code) {
           <p class="hero__note">
             <a class="hero__demo" [routerLink]="['/f', code]">Book a demo →</a>
