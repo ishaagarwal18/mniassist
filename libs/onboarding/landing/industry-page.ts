@@ -169,7 +169,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
             <p class="ip-hero__intro">{{ p.intro }}</p>
             <div class="ip-hero__actions">
               <a class="ip-btn ip-btn--primary" routerLink="/signup">
-                <span>Create a workspace</span>
+                <span>Start a 14-day free trial</span>
                 <span class="ip-btn__arrow" aria-hidden="true">→</span>
               </a>
               <a class="ip-btn ip-btn--secondary" routerLink="/roi">Work out your saving</a>
@@ -267,7 +267,7 @@ export const INDUSTRY_PAGES: IndustryPage[] = [
               <p class="ip-pitch-banner__quote">{{ p.pitch }}</p>
               <div class="ip-pitch-banner__cta">
                 <a class="ip-btn ip-btn--primary" routerLink="/signup">
-                  <span>Create a workspace</span>
+                  <span>Start a 14-day free trial</span>
                   <span class="ip-btn__arrow" aria-hidden="true">→</span>
                 </a>
                 <a class="ip-btn ip-btn--ghost-white" routerLink="/roi">Work out your saving</a>

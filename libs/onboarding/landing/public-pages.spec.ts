@@ -193,7 +193,7 @@ describe('Public pages', () => {
     expect(text).toContain(
       'Every quotation you send has a follow-up behind it, and every AMC renewal gets a call on time.',
     );
-    expect(text).toContain('Create a workspace');
+    expect(text).toContain('Start a 14-day free trial');
     expect(text).toContain('Work out your saving');
   });
 
@@ -210,7 +210,7 @@ describe('Public pages', () => {
     expect(text).toContain('AMC and calibration dates live in spreadsheets.');
     expect(text).toContain('AMC and calibration campaigns');
     expect(text).toContain('Support and service desk');
-    expect(text).toContain('Create a workspace');
+    expect(text).toContain('Start a 14-day free trial');
     expect(text).toContain('Work out your saving');
   });
 
@@ -228,7 +228,7 @@ describe('Public pages', () => {
     expect(text).toContain('WhatsApp catalogue');
     expect(text).toContain('Payment collections');
     expect(text).toContain('Growth (₹4,999 a month, excluding GST)');
-    expect(text).toContain('Create a workspace');
+    expect(text).toContain('Start a 14-day free trial');
     expect(text).toContain('Work out your saving');
   });
 
