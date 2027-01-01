@@ -12,7 +12,7 @@ export const SECURITY_SECTIONS: { title: string; points: string[] }[] = [
   {
     title: 'Your workspace is kept apart',
     points: [
-      'Each workspace’s data is separated in the application and again by row-level security in the database.',
+      'Each workspace’s data is separated in the application. Main records, such as contacts, quotations and invoices, are separated again by row-level security in the database.',
       'What each team member can see and do is set by roles and permissions.',
     ],
   },
