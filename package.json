@@ -10,6 +10,7 @@
     "test": "node scripts/run-tests.mjs",
     "test:browser": "node scripts/browser-acceptance.mjs",
     "generate:proxy": "node scripts/generate-proxy.mjs",
+    "speed:check": "node scripts/speed-check.mjs",
     "smoke:routes": "node scripts/smoke-routes.mjs",
     "smoke:slots": "node scripts/smoke-slots.mjs",
     "smoke:switches": "node scripts/smoke-switches.mjs",

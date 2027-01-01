@@ -7,6 +7,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FAQ_QUESTIONS } from '../libs/onboarding/landing/faq-questions.ts';
+import { firstScreen } from './first-screen.mjs';
 
 const root = join(import.meta.dirname, '..');
 const out = process.argv[2] ?? join(root, 'dist', 'autoreach-web', 'browser');
@@ -16,6 +17,7 @@ const pages = JSON.parse(readFileSync(join(root, 'src', 'app', 'page-meta.json')
 // Without the blocks from an earlier run, so running twice on one build does not add them twice.
 const shell = readFileSync(join(out, 'index.html'), 'utf8')
   .replace(/<noscript data-preview>[\s\S]*?<\/noscript>/, '')
+  .replace(/<!--first-screen-->[\s\S]*?<!--\/first-screen-->/, '')
   .replace(/<script type="application\/ld\+json" data-faq>[\s\S]*?<\/script>/, '');
 
 const listed = [
@@ -60,8 +62,10 @@ const faq = JSON.stringify({
     acceptedAnswer: { '@type': 'Answer', text: a },
   })),
 }).replace(/</g, '\\u003c');
+// The home page's first screen, shown while the app starts (see first-screen.mjs).
+const screen = firstScreen(root, process.env.BUILD_CONFIGURATION);
 const home = replace(
-  withContent(shell, '/'),
+  replace(withContent(shell, '/'), /(<app-root><\/app-root>)()/, screen),
   /()(<\/body>)/,
   `<script type="application/ld+json" data-faq>${faq}</script>`,
 );

@@ -126,6 +126,9 @@ export class ArLanding {
   private scrollTimeout?: ReturnType<typeof setTimeout>;
 
   constructor() {
+    // The first screen carried in index.html (scripts/first-screen.mjs) has done its job. Removed in the
+    // frame this page draws, and before any scrolling to a section.
+    afterNextRender(() => document.getElementById('ar-first')?.remove());
     const fragment = inject(ActivatedRoute).snapshot.fragment;
     if (fragment) {
       this.activeSection.set(fragment);
