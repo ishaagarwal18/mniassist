@@ -47,6 +47,7 @@ import { ArLandingJourney } from './landing-journey';
     './landing-3.scss',
     './landing-value.scss',
     './landing-motion.scss',
+    './landing-phone.scss',
   ],
 })
 export class ArLanding {

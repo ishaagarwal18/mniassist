@@ -21,7 +21,11 @@ import { FAQ_QUESTIONS } from './faq-questions';
 
     <ol class="faq__list">
       @for (q of questions; track q.q; let i = $index) {
-        <li class="faq__item" [class.faq__item--open]="open().has(i)">
+        <li
+          class="faq__item"
+          [class.faq__item--open]="open().has(i)"
+          [class.faq__item--later]="i >= 5 && !all()"
+        >
           <h3>
             <button
               type="button"
@@ -50,6 +54,9 @@ import { FAQ_QUESTIONS } from './faq-questions';
         </li>
       }
     </ol>
+    @if (!all()) {
+      <button type="button" class="faq__all" (click)="all.set(true)">Show all questions</button>
+    }
 
     <div class="faq__card">
       <span class="faq__card-icon" aria-hidden="true">?</span>
@@ -401,11 +408,34 @@ import { FAQ_QUESTIONS } from './faq-questions';
         max-width: 1100px;
       }
     }
+    .faq__all {
+      display: none;
+    }
+    @include bp.small {
+      .faq__item--later {
+        display: none;
+      }
+      .faq__all {
+        display: block;
+        width: 100%;
+        min-height: 44px;
+        margin-top: 12px;
+        border: 1px solid var(--ar-line-300);
+        border-radius: var(--ar-radius-pill);
+        background: var(--ar-white);
+        font: 600 var(--ar-fs-sm) var(--ar-font-sans);
+        color: var(--ar-blue-600);
+        cursor: pointer;
+      }
+    }
   `,
 })
 export class ArLandingFaq {
   /** Each question opens and closes on its own; all start closed. */
   protected readonly open = signal<ReadonlySet<number>>(new Set());
+
+  /** On a phone the later questions wait for this; wider screens always show them. */
+  protected readonly all = signal(false);
 
   protected toggle(i: number): void {
     this.open.update((o) => {

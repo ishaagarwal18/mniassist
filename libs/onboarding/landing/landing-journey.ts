@@ -44,6 +44,7 @@ type Step = { title: string; text: string; example: string };
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host { display:block; margin-top:28px; color:#f8fafc; }
     button { font:inherit; color:inherit; cursor:pointer; }
     .stack { display:grid; }
@@ -71,6 +72,11 @@ type Step = { title: string; text: string; example: string };
     nav .close { background:none; border:1px solid #67e8f9; }
     button:focus-visible { outline:2px solid #34d399; outline-offset:2px; }
     @media (prefers-reduced-motion: reduce) { * { transition:none !important; } }
+    @include bp.small {
+      .tiles { gap:8px; }
+      .tile { grid-template-columns:auto 1fr; gap:2px 12px; padding:12px 14px; border-radius:14px; }
+      .tile span { grid-row:1 / span 2; align-self:center; font-size:24px; }
+    }
   `,
 })
 export class ArLandingJourney {
