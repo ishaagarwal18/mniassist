@@ -82,7 +82,9 @@
           var isPublic =
             p === '/' ||
             /^\/(sign|f|pay|t|r|reorder|catalogue)\//.test(p) ||
-            /^\/(privacy|terms|field|roi|industries|solutions|compare|security|resources)(\/|$)/.test(p);
+            /^\/(privacy|terms|field|roi|industries|solutions|compare|security|resources)(\/|$)/.test(
+              p,
+            );
           if (localStorage.getItem('ar.theme') === 'dark' && !isPublic) {
             document.documentElement.setAttribute('data-theme', 'dark');
           }
@@ -100,10 +102,19 @@
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Not render-blocking: a slow answer from Google Fonts kept every page blank. -->
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap"
+      media="print"
+      onload="this.media = 'all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap"
+      />
+    </noscript>
   </head>
   <body>
     <app-root></app-root>

@@ -7,7 +7,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FAQ_QUESTIONS } from '../libs/onboarding/landing/faq-questions.ts';
-import { firstScreen } from './first-screen.mjs';
+import { firstScreen, solutionScreen } from './first-screen.mjs';
 
 const root = join(import.meta.dirname, '..');
 const out = process.argv[2] ?? join(root, 'dist', 'autoreach-web', 'browser');
@@ -87,6 +87,12 @@ for (const [path, page] of Object.entries(pages)) {
     /()(<\/head>)/,
     `<meta property="og:url" content="${url}"><link rel="canonical" href="${url}">`,
   );
+  // The pages that ads land on also carry their first screen.
+  const solution = /^\/solutions\/(.+)$/.exec(path)?.[1];
+  if (solution) {
+    const own = solutionScreen(root, process.env.BUILD_CONFIGURATION, solution);
+    html = replace(html, /(<app-root><\/app-root>)()/, own);
+  }
   mkdirSync(join(out, path), { recursive: true });
   writeFileSync(join(out, path, 'index.html'), withContent(html, path));
   written++;
