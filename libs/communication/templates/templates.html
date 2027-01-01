@@ -49,9 +49,16 @@
       Sync from Meta
     </button>
     @if (canCreate()) {
-      <button ar-button variant="ghost" [disabled]="hostLibraryBusy()" (click)="openHostLibrary()">
-        Browse host templates
-      </button>
+      @if (canCopyHostTemplates()) {
+        <button
+          ar-button
+          variant="ghost"
+          [disabled]="hostLibraryBusy()"
+          (click)="openHostLibrary()"
+        >
+          Browse host templates
+        </button>
+      }
       <button
         ar-button
         variant="ghost"

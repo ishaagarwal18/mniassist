@@ -5,6 +5,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { Router } from '@angular/router';
 
 import { grantedPolicy } from '@autoreach/core/auth/permission';
+import { CurrentUserService } from '@autoreach/core/services/current-user.service';
 import { ConfirmService } from '@autoreach/core/ui/confirm.service';
 import { ToastService } from '@autoreach/core/ui/toast.service';
 import { TemplateService } from '@autoreach/core/services/template.service';
@@ -86,6 +87,11 @@ export class ArTemplates {
   private readonly router = inject(Router);
 
   protected readonly canCreate = grantedPolicy('AutoReach.Templates.Create', this.permissions);
+  private readonly account = inject(CurrentUserService);
+  /** The host library is copied into a workspace. A host session has none, and the server refuses the copy. */
+  protected readonly canCopyHostTemplates = computed(
+    () => this.canCreate() && !this.account.isHost(),
+  );
   protected readonly canUpdate = grantedPolicy('AutoReach.Templates.Update', this.permissions);
   protected readonly canDelete = grantedPolicy('AutoReach.Templates.Delete', this.permissions);
   protected readonly canSubmitPolicy = grantedPolicy(
