@@ -127,9 +127,9 @@
             <a class="hero__demo" [routerLink]="['/f', code]">Book a demo →</a>
           </p>
         }
-        <button type="button" class="hero__estimate-link" (click)="scrollTo('estimate')">
+        <a class="hero__estimate-link" routerLink="/roi">
           Estimate your time savings <span aria-hidden="true">→</span>
-        </button>
+        </a>
         <ol class="lm-flow" aria-label="How an enquiry moves through MNI Assist">
           <li>Enquiry received</li>
           <li>AI drafts a reply</li>
@@ -244,20 +244,6 @@
     <div class="wrap"><ar-landing-ai /></div>
   </section>
 
-  <section class="band estimate-band" id="estimate">
-    <div class="wrap estimate-band__grid">
-      <div class="estimate-band__copy">
-        <p class="eyebrow eyebrow--dark">Time savings</p>
-        <h2>Put your follow-ups into numbers</h2>
-        <p>Explore the potential value of time saved using your own team’s assumptions.</p>
-        <div class="estimate-band__formula" aria-label="Calculation formula">
-          Follow-ups × minutes saved ÷ 60 = hours saved
-        </div>
-      </div>
-      <ar-landing-estimator />
-    </div>
-  </section>
-
   <section class="band band--alt" id="plans">
     <div class="wrap">
       <p class="eyebrow eyebrow--dark">Plans</p>
@@ -270,36 +256,31 @@
     <div class="wrap">
       <p class="eyebrow eyebrow--dark">Your data</p>
       <h2>You know where it is and how long it stays</h2>
-      <div class="outcome-grid">
-        <article class="outcome-card">
-          <span class="outcome-card__number" aria-hidden="true">
-            <ar-icon name="shield" [size]="18" />
-          </span>
-          <h3>Your workspace is kept apart</h3>
-          <p>Each workspace’s data is separated, and roles set what each team member can see and do.</p>
-        </article>
-        <article class="outcome-card">
-          <span class="outcome-card__number" aria-hidden="true">
-            <ar-icon name="check" [size]="18" />
-          </span>
-          <h3>Consent is recorded</h3>
-          <p>Consent and opt-outs are recorded against each contact, and checked when you send.</p>
-        </article>
-        <article class="outcome-card">
-          <span class="outcome-card__number" aria-hidden="true">
-            <ar-icon name="contacts" [size]="18" />
-          </span>
-          <h3>Take your contacts with you</h3>
-          <p>Export your contacts to CSV whenever you want.</p>
-        </article>
-        <article class="outcome-card">
-          <span class="outcome-card__number" aria-hidden="true">
-            <ar-icon name="clock" [size]="18" />
-          </span>
-          <h3>Retention is stated</h3>
-          <p>Messages are kept for 2 years, and AI call transcripts and WhatsApp call recordings for 180 days.</p>
-        </article>
-      </div>
+      <dl class="data-row">
+        <div>
+          <dt>Your workspace is kept apart</dt>
+          <dd>
+            Each workspace’s data is separated, and roles set what each team member can see and do.
+          </dd>
+        </div>
+        <div>
+          <dt>Consent is recorded</dt>
+          <dd>
+            Consent and opt-outs are recorded against each contact, and checked when you send.
+          </dd>
+        </div>
+        <div>
+          <dt>Take your contacts with you</dt>
+          <dd>Export your contacts to CSV whenever you want.</dd>
+        </div>
+        <div>
+          <dt>Retention is stated</dt>
+          <dd>
+            Messages are kept for 2 years, and AI call transcripts and WhatsApp call recordings for
+            180 days.
+          </dd>
+        </div>
+      </dl>
       <p>
         <a routerLink="/security">Security</a> · <a routerLink="/privacy">Privacy policy</a> ·
         <a routerLink="/status">Service status</a>
@@ -355,27 +336,6 @@
             <li>DPDP Act readiness built in</li>
           </ul>
         </div>
-        <ol class="cta__steps" aria-label="How to get started">
-          <li>
-            <span class="cta__step-n">1</span>
-            <div>
-              <strong>Pick a plan</strong><span>Sized to your team, numbers and contacts.</span>
-            </div>
-          </li>
-          <li>
-            <span class="cta__step-n">2</span>
-            <div>
-              <strong>Create your workspace</strong><span>Invite your sales and service team.</span>
-            </div>
-          </li>
-          <li>
-            <span class="cta__step-n">3</span>
-            <div>
-              <strong>Connect your number</strong
-              ><span>Through Meta’s guided sign-up, inside the app.</span>
-            </div>
-          </li>
-        </ol>
       </div>
     </div>
   </section>

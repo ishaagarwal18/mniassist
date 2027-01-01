@@ -487,3 +487,30 @@
     min-height: 44px;
   }
 }
+
+// "Your data": four short facts in one row.
+.data-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+  gap: 20px;
+  margin: 24px 0;
+
+  dt {
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  dd {
+    margin: 0;
+    line-height: 1.55;
+  }
+}
+
+#your-data {
+  padding-block: 40px;
+}
+
+// The closing block has no step list beside it, so it is one column.
+.cta__card {
+  grid-template-columns: 1fr;
+}
