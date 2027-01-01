@@ -125,6 +125,22 @@ registerSyncfusionLicense();
         bottom: calc(290px + env(safe-area-inset-bottom)) !important;
       }
     }
+    /* On a phone the banner leaves no room above it without covering the hero buttons: the
+       language button waits in the header, beside the menu button, and opens downwards. */
+    @include bp.small {
+      body:has(app-consent-banner .cb) .ar-lang-dial.e-fab {
+        top: calc(16px + env(safe-area-inset-top));
+        right: 72px;
+        bottom: auto;
+        min-height: 44px;
+        padding: 0 14px;
+        box-shadow: none;
+      }
+      body:has(app-consent-banner .cb) .ar-lang-dial.e-speeddial-popup {
+        top: calc(68px + env(safe-area-inset-top)) !important;
+        bottom: auto !important;
+      }
+    }
   `,
 })
 export class ArLanguageMenu {
