@@ -28,6 +28,7 @@ import { ArIcon } from '@autoreach/ui';
     </div>
   `,
   styles: `
+    @use 'breakpoints' as bp;
     :host { display:block; color:#f8fafc; }
     header { max-width:720px; margin:0 auto 40px; text-align:center; }
     .eyebrow-ai { color:#67e8f9; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
@@ -40,6 +41,11 @@ import { ArIcon } from '@autoreach/ui';
     .voice li { display:grid; align-content:start; gap:6px; padding:18px; border-radius:14px; border:1px solid #1e3356; background:#0f1f3a; }
     .voice li span, .voice p { color:#a5b4cf; line-height:1.5; }
     .voice p { margin:16px 0 0; }
+    @include bp.small {
+      header { margin-bottom:24px; }
+      h2 { font-size:26px; }
+      .voice li { padding:14px; }
+    }
   `,
 })
 export class ArLandingAi {

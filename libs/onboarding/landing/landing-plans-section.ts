@@ -30,9 +30,27 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from '@autoreac
       </button>
     </div>
 
+    <div class="picker" role="group" aria-label="Plans">
+      @for (p of plans; track p.name) {
+        <button
+          type="button"
+          [class.on]="shown() === p.name"
+          [attr.aria-pressed]="shown() === p.name"
+          (click)="shown.set(p.name)"
+        >
+          <span>{{ p.name }}</span>
+          <strong>{{ priceLabel(p, cycle()) }}</strong>
+        </button>
+      }
+    </div>
+
     <div class="plans">
       @for (p of plans; track p.name; let i = $index) {
-        <article class="plan" [class.plan--featured]="p.featured">
+        <article
+          class="plan"
+          [class.plan--featured]="p.featured"
+          [class.plan--other]="shown() !== p.name"
+        >
           @if (p.featured) {
             <span class="plan__tag">Recommended</span>
           }
@@ -364,6 +382,47 @@ import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from '@autoreac
         height: 44px;
       }
     }
+    .picker {
+      display: none;
+    }
+    @include bp.small {
+      .picker {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-top: 20px;
+      }
+      .picker button {
+        display: grid;
+        gap: 2px;
+        min-height: 52px;
+        padding: 8px 10px;
+        text-align: left;
+        border: 1px solid var(--ar-line-300);
+        border-radius: var(--ar-radius-card);
+        background: var(--ar-white);
+        font: 600 var(--ar-fs-sm) var(--ar-font-sans);
+        color: var(--ar-ink-700);
+        cursor: pointer;
+      }
+      .picker button.on {
+        border-color: var(--ar-blue-600);
+        box-shadow: 0 0 0 1px var(--ar-blue-600);
+      }
+      .picker button:focus-visible {
+        outline: 2px solid var(--ar-blue-500);
+        outline-offset: 2px;
+      }
+      .plans {
+        margin-top: 20px;
+      }
+      .plan--other {
+        display: none;
+      }
+      .plan__blurb {
+        min-height: 0;
+      }
+    }
   `,
 })
 export class ArLandingPlans {
@@ -371,6 +430,10 @@ export class ArLandingPlans {
 
   protected readonly cycle = signal<Cycle>('monthly');
   protected readonly plans = LANDING_PLANS;
+  /** The plan a phone shows; wider screens show them all. */
+  protected readonly shown = signal<string>(
+    (LANDING_PLANS.find((p) => p.featured) ?? LANDING_PLANS[0]).name,
+  );
   protected readonly priceLabel = priceLabel;
   protected readonly limitLines = limitLines;
   protected readonly planKey = planKey;

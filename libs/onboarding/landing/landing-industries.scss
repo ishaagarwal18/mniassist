@@ -101,3 +101,14 @@ a:focus-visible {
     min-height: 44px;
   }
 }
+
+@include bp.small {
+  .industry-card {
+    gap: 8px;
+    padding: 16px;
+  }
+
+  .industry-card__icon {
+    display: none;
+  }
+}

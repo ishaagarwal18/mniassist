@@ -1,0 +1,64 @@
+// Phones get a shorter page: the same content with less ornament and less space. Wider screens are unchanged.
+@use 'breakpoints' as bp;
+
+@include bp.small {
+  .band,
+  .faq-band {
+    padding-block: 40px;
+  }
+
+  // Hero: the words and the buttons, without the step list and the illustration.
+  .hero .lm-flow,
+  .hero .voice-orbit {
+    display: none;
+  }
+
+  // Daily challenges: compact cards, without the animated examples.
+  #features .outcome-grid {
+    gap: 10px;
+  }
+
+  #features .outcome-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    gap: 4px 12px;
+    min-height: 0;
+    padding: 14px;
+
+    .fix {
+      display: none;
+    }
+
+    h3,
+    p {
+      margin: 0;
+    }
+
+    p {
+      grid-column: 2;
+    }
+  }
+
+  // The checklist repeats what the hero and the plans already say.
+  .cta__trust {
+    display: none;
+  }
+
+  // Footer: tighter, and clear of the language button at the very bottom.
+  .sf__top {
+    gap: 20px 16px;
+  }
+
+  .sf__col {
+    gap: 4px;
+  }
+
+  .sf__base {
+    padding-bottom: 76px;
+  }
+
+  .sf__wordmark {
+    display: none;
+  }
+}
