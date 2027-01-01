@@ -7,11 +7,17 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { FAQ_QUESTIONS } from '../libs/onboarding/landing/faq-questions.ts';
+import { publicImportProblems } from './check-public-imports.mjs';
 import { firstScreen, solutionScreen } from './first-screen.mjs';
 
 const root = join(import.meta.dirname, '..');
 const out = process.argv[2] ?? join(root, 'dist', 'autoreach-web', 'browser');
 const site = 'https://mniassist.com';
+
+const problems = publicImportProblems(root);
+if (problems.length) {
+  throw new Error(`Public pages load code they should not:\n${problems.join('\n')}`);
+}
 
 const pages = JSON.parse(readFileSync(join(root, 'src', 'app', 'page-meta.json'), 'utf8'));
 // Without the blocks from an earlier run, so running twice on one build does not add them twice.

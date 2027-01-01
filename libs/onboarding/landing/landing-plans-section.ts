@@ -1,8 +1,14 @@
 import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
-import { ArIcon } from '@autoreach/ui';
-import { Cycle, LANDING_PLANS, limitLines, planKey, priceLabel } from '@autoreach/platform';
+import { ArIcon } from '@autoreach/ui/icon';
+import {
+  Cycle,
+  LANDING_PLANS,
+  limitLines,
+  planKey,
+  priceLabel,
+} from '@autoreach/core/plans/landing-plans';
 
 /** The landing page's plan cards and billing-cycle toggle. Its own component so
  *  the page's styles stay inside the per-component style budget. */

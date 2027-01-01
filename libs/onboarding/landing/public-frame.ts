@@ -12,7 +12,7 @@ import { filter, map, startWith } from 'rxjs';
 
 import { CurrentUserService } from '@autoreach/core/services/current-user.service';
 import { ArBrand, PUBLIC_HOME_PATH } from '@autoreach/layout/brand';
-import { ArIcon } from '@autoreach/ui';
+import { ArIcon } from '@autoreach/ui/icon';
 
 /** The industry pages, by address and name, for the header, footer and landing page. */
 export const INDUSTRY_LINKS = [

@@ -3,8 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
 import { count, inr } from '@autoreach/core/util/format';
-import { ArIcon } from '@autoreach/ui';
-import { LANDING_PLANS } from '@autoreach/platform';
+import { ArIcon } from '@autoreach/ui/icon';
+import { LANDING_PLANS } from '@autoreach/core/plans/landing-plans';
 import { ArPublicFrame } from './public-frame';
 import { RoiInputs, roiEstimate, roiMessage } from './roi-logic';
 import { salesChatUrl } from './sales-chat';
