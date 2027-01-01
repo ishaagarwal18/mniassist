@@ -1,5 +1,5 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { ArIcon } from '@autoreach/ui';
+import { ArIcon } from '@autoreach/ui/icon';
 
 /** The AI section: what stays with a person, and the calls voice agents take. */
 @Component({
@@ -21,30 +21,94 @@ import { ArIcon } from '@autoreach/ui';
       <h3>AI voice agents for the routine calls</h3>
       <ul>
         @for (c of calls; track c.title) {
-          <li><strong>{{ c.title }}</strong><span>{{ c.text }}</span></li>
+          <li>
+            <strong>{{ c.title }}</strong
+            ><span>{{ c.text }}</span>
+          </li>
         }
       </ul>
-      <p>On WhatsApp or your phone line. In Pro (₹9,999 a month + GST) and above; calls are paid from your wallet.</p>
+      <p>
+        On WhatsApp or your phone line. In Pro (₹9,999 a month + GST) and above; calls are paid from
+        your wallet.
+      </p>
     </div>
   `,
   styles: `
     @use 'breakpoints' as bp;
-    :host { display:block; color:#f8fafc; }
-    header { max-width:720px; margin:0 auto 40px; text-align:center; }
-    .eyebrow-ai { color:#67e8f9; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
-    h2 { margin:8px 0 14px; font-size:clamp(28px,4.4vw,48px); line-height:1.15; }
-    h2 span { background:linear-gradient(90deg,#22d3ee,#34d399); -webkit-background-clip:text; background-clip:text; color:transparent; }
-    header p { color:#a5b4cf; line-height:1.6; }
-    .voice { margin-top:0; text-align:center; }
-    .voice h3 { margin:0 0 18px; font-size:clamp(20px,2.6vw,28px); }
-    .voice ul { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr)); gap:12px; margin:0; padding:0; list-style:none; text-align:left; }
-    .voice li { display:grid; align-content:start; gap:6px; padding:18px; border-radius:14px; border:1px solid #1e3356; background:#0f1f3a; }
-    .voice li span, .voice p { color:#a5b4cf; line-height:1.5; }
-    .voice p { margin:16px 0 0; }
+    :host {
+      display: block;
+      color: #f8fafc;
+    }
+    header {
+      max-width: 720px;
+      margin: 0 auto 40px;
+      text-align: center;
+    }
+    .eyebrow-ai {
+      color: #67e8f9;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    h2 {
+      margin: 8px 0 14px;
+      font-size: clamp(28px, 4.4vw, 48px);
+      line-height: 1.15;
+    }
+    h2 span {
+      background: linear-gradient(90deg, #22d3ee, #34d399);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    header p {
+      color: #a5b4cf;
+      line-height: 1.6;
+    }
+    .voice {
+      margin-top: 0;
+      text-align: center;
+    }
+    .voice h3 {
+      margin: 0 0 18px;
+      font-size: clamp(20px, 2.6vw, 28px);
+    }
+    .voice ul {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+      gap: 12px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      text-align: left;
+    }
+    .voice li {
+      display: grid;
+      align-content: start;
+      gap: 6px;
+      padding: 18px;
+      border-radius: 14px;
+      border: 1px solid #1e3356;
+      background: #0f1f3a;
+    }
+    .voice li span,
+    .voice p {
+      color: #a5b4cf;
+      line-height: 1.5;
+    }
+    .voice p {
+      margin: 16px 0 0;
+    }
     @include bp.small {
-      header { margin-bottom:24px; }
-      h2 { font-size:26px; }
-      .voice li { padding:14px; }
+      header {
+        margin-bottom: 24px;
+      }
+      h2 {
+        font-size: 26px;
+      }
+      .voice li {
+        padding: 14px;
+      }
     }
   `,
 })

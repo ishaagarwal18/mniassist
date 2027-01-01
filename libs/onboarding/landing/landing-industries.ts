@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ArIcon } from '@autoreach/ui';
+import { ArIcon } from '@autoreach/ui/icon';
 
 @Component({
   selector: 'ar-landing-industries',

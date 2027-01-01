@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { CurrentUserService } from '@autoreach/core/services/current-user.service';
-import { ArIcon } from '@autoreach/ui';
+import { ArIcon } from '@autoreach/ui/icon';
 import { ArBrand } from '@autoreach/layout/brand';
 import { ArLandingAi } from './landing-ai';
 import { ArLanguageMenu } from './language-menu';

@@ -19,7 +19,7 @@ import { ArButton, ArPasswordField } from '@autoreach/ui';
 import { ArAuthShell } from './auth-shell';
 import { LanguageService } from '@autoreach/core/i18n/language.service';
 import { EDITIONS, PlanEdition, editionFromSlug } from '@autoreach/api/billing/plan-edition.enum';
-import { planByKey, priceLabel } from './landing-plans';
+import { planByKey, priceLabel } from '@autoreach/core/plans/landing-plans';
 import { ArCaptcha } from '@autoreach/ui/captcha';
 
 /**
