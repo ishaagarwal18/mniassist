@@ -388,11 +388,24 @@ import { FAQ_QUESTIONS } from './faq-questions';
     .faq__card-btn:focus-visible {
       outline-color: #1d4ed8;
     }
+
+    /* Two columns where there is room, so nine questions don't make a long page. */
+    @media (min-width: 900px) /* style-tokens: allow */ {
+      .faq__head {
+        margin-bottom: 24px;
+      }
+      .faq__list {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+        max-width: 1100px;
+      }
+    }
   `,
 })
 export class ArLandingFaq {
-  /** Each question opens and closes on its own; the first starts open. */
-  protected readonly open = signal<ReadonlySet<number>>(new Set([0]));
+  /** Each question opens and closes on its own; all start closed. */
+  protected readonly open = signal<ReadonlySet<number>>(new Set());
 
   protected toggle(i: number): void {
     this.open.update((o) => {

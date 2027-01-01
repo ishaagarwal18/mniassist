@@ -1,8 +1,9 @@
+import { environment } from '@env/environment';
 import { signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute, convertToParamMap, provideRouter } from '@angular/router';
 import { of } from 'rxjs';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { CurrentUserService } from '@autoreach/core/services/current-user.service';
 import { ArWhatsNew, RELEASES } from '@autoreach/platform';
 import { ArComparisonPage, COMPARISON_PAGES, ComparisonSlug } from './comparison-page';
@@ -107,6 +108,12 @@ describe('Public pages', () => {
   });
 
   it('the ROI calculator starts with our AI rate and estimates with the Pro plan', async () => {
+    // The development and staging settings have no sales number, which hides the send link.
+    const number = environment.salesWhatsApp;
+    environment.salesWhatsApp = '+919800000000';
+    onTestFinished(() => {
+      environment.salesWhatsApp = number;
+    });
     setUp();
     const fixture = TestBed.createComponent(ArRoiCalculator);
     fixture.detectChanges();

@@ -14,7 +14,6 @@ import { ArIcon } from '@autoreach/ui';
 import { ArBrand } from '@autoreach/layout/brand';
 import { ArLandingAi } from './landing-ai';
 import { ArLanguageMenu } from './language-menu';
-import { ArLandingEstimator } from './landing-estimator';
 import { ArLandingIndustries } from './landing-industries';
 import { ArLandingPlans } from './landing-plans-section';
 import { ArLandingFaq } from './landing-faq';
@@ -34,7 +33,6 @@ import { ArLandingJourney } from './landing-journey';
     RouterLink,
     ArIcon,
     ArBrand,
-    ArLandingEstimator,
     ArLandingIndustries,
     ArLandingAi,
     ArLandingPlans,
@@ -68,7 +66,6 @@ export class ArLanding {
     { id: 'how', label: 'Customer journey' },
     { id: 'industries', label: 'Industries' },
     { id: 'ai', label: 'AI' },
-    { id: 'estimate', label: 'Savings' },
     { id: 'plans', label: 'Plans' },
     { id: 'faq', label: 'FAQ' },
   ];
