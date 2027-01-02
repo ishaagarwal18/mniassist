@@ -277,22 +277,17 @@ export function firstScreen(root, configuration) {
     if (missing.length) throw new Error(`first-screen.json ${language} lacks ${missing}`);
   }
 
-  const chat = chatUrl(root, configuration);
-  const chatLink = (classes, key) =>
-    chat
-      ? `<a class="btn ${classes}" href="${chat}" target="_blank" rel="noopener" data-t="${key}"></a>`
-      : '';
   const html =
     `<div id="ar-first"><style>${CSS}</style>` +
     `<header><div class="w">${BRAND}` +
-    chatLink('', 'talk') +
+    `<a class="btn" href="/talk-to-us" data-t="talk"></a>` +
     `<a class="btn" href="/login" data-t="login"></a>` +
     `<a class="btn primary signup" href="/signup" data-t="signup"></a></div></header>` +
     `<div class="hero"><div class="w"><div class="copy">` +
     `<p class="eyebrow" data-t="eyebrow"></p><h1 data-t="headline"></h1>` +
     `<p class="lede" data-t="summary"></p>` +
     `<div class="cta"><a class="btn primary" href="/signup" data-t="signup"></a>` +
-    chatLink('light', 'chat') +
+    `<a class="btn light" href="/talk-to-us" data-t="talk"></a>` +
     `</div><p class="note" data-t="trial"></p></div></div></div></div>`;
   return wrap(html, '/', texts);
 }
