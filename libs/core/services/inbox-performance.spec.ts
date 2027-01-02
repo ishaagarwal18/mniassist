@@ -59,4 +59,37 @@ describe('inbox request scheduling', () => {
     expect(counts).toHaveBeenCalledTimes(2);
     expect(list).not.toHaveBeenCalled();
   });
+
+  it('fetches the list again when a message arrives during a fetch, and after a reconnect', async () => {
+    const answers: Subject<{ items: [] }>[] = [];
+    list.mockImplementation(() => {
+      const answer = new Subject<{ items: [] }>();
+      answers.push(answer);
+      return answer;
+    });
+    TestBed.inject(InboxService);
+    navigation.next(new NavigationEnd(1, '/inbox', '/inbox'));
+    TestBed.tick();
+    await vi.waitFor(() => expect(list).toHaveBeenCalledTimes(1));
+
+    events.next({ kind: 'messageAdded', conversationId: 'one' });
+    await new Promise((resolve) => setTimeout(resolve, 150));
+    expect(list).toHaveBeenCalledTimes(1);
+    answers[0].next({ items: [] });
+    answers[0].complete();
+    await vi.waitFor(() => {
+      TestBed.tick();
+      expect(list).toHaveBeenCalledTimes(2);
+    });
+
+    answers[1].next({ items: [] });
+    answers[1].complete();
+    await new Promise((resolve) => setTimeout(resolve));
+    TestBed.tick();
+    events.next({ kind: 'resync', conversationId: '' });
+    await vi.waitFor(() => {
+      TestBed.tick();
+      expect(list).toHaveBeenCalledTimes(3);
+    });
+  });
 });

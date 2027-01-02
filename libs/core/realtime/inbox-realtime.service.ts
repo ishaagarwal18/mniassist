@@ -11,7 +11,8 @@ import {
 import { environment } from '@env/environment';
 
 export interface InboxEvent {
-  readonly kind: 'conversationChanged' | 'messageAdded' | 'messageStatusChanged';
+  /** `resync` is raised here, not by the server: the connection is back, so anything may have been missed. */
+  readonly kind: 'conversationChanged' | 'messageAdded' | 'messageStatusChanged' | 'resync';
   readonly conversationId: string;
   readonly messageId?: string;
   readonly direction?: string;
@@ -26,6 +27,11 @@ export interface InboxEvent {
  * payload never carries a rendered message — so the consumer just reloads whatever
  * the event names.
  */
+/** Seconds-apart retries at first, then every half minute for as long as the page is open. */
+export function retryDelayMs(attempt: number): number {
+  return [0, 2_000, 5_000, 10_000][attempt] ?? 30_000;
+}
+
 @Injectable({ providedIn: 'root' })
 export class InboxRealtimeService {
   private readonly eventStream = new Subject<InboxEvent>();
@@ -34,6 +40,8 @@ export class InboxRealtimeService {
 
   private connection?: HubConnection;
   private subscribedConversationId: string | null = null;
+  private retryTimer?: ReturnType<typeof setTimeout>;
+  private failedStarts = 0;
 
   /** The most recent event. A signal so a component `effect` can react to it. */
   readonly lastEvent = signal<InboxEvent | null>(null);
@@ -55,7 +63,10 @@ export class InboxRealtimeService {
       .withUrl(`${base}/signalr-hubs/inbox`, {
         accessTokenFactory: () => this.auth.getAccessToken(),
       })
-      .withAutomaticReconnect()
+      // The default gives up after about 40 seconds, which an API release or a sleeping laptop easily outlasts.
+      .withAutomaticReconnect({
+        nextRetryDelayInMilliseconds: (context) => retryDelayMs(context.previousRetryCount),
+      })
       // Realtime is an enhancement (inbox works over REST); avoid noisy console.error on transient negotiate aborts.
       .configureLogging(LogLevel.None)
       .build();
@@ -75,19 +86,50 @@ export class InboxRealtimeService {
     this.connection.onreconnecting(() => this.connected.set(false));
     this.connection.onreconnected(async () => {
       this.connected.set(true);
-      if (this.subscribedConversationId) {
-        await this.invoke('SubscribeToConversation', this.subscribedConversationId);
-      }
+      await this.resubscribe();
     });
-    this.connection.onclose(() => this.connected.set(false));
+    // A close the client will not reconnect from by itself (the server ended it): start again.
+    this.connection.onclose(() => {
+      this.connected.set(false);
+      this.retryStart();
+    });
 
+    await this.start();
+  }
+
+  private async start(): Promise<void> {
+    if (this.connection?.state !== HubConnectionState.Disconnected) {
+      return;
+    }
     try {
       await this.connection.start();
-      this.connected.set(true);
     } catch {
       // The inbox still works over REST; realtime is an enhancement, not a dependency.
       this.connected.set(false);
+      this.retryStart();
+      return;
     }
+    const missedSome = this.failedStarts > 0;
+    this.failedStarts = 0;
+    this.connected.set(true);
+    if (missedSome) {
+      await this.resubscribe();
+    } else if (this.subscribedConversationId) {
+      await this.invoke('SubscribeToConversation', this.subscribedConversationId);
+    }
+  }
+
+  private retryStart(): void {
+    clearTimeout(this.retryTimer);
+    this.retryTimer = setTimeout(() => void this.start(), retryDelayMs(++this.failedStarts));
+  }
+
+  /** Joins the open conversation again, then asks the screens to fetch what arrived while disconnected. */
+  private async resubscribe(): Promise<void> {
+    if (this.subscribedConversationId) {
+      await this.invoke('SubscribeToConversation', this.subscribedConversationId);
+    }
+    this.eventStream.next({ kind: 'resync', conversationId: '' });
   }
 
   async watchConversation(conversationId: string | null): Promise<void> {
