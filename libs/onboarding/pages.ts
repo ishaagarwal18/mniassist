@@ -15,4 +15,5 @@ export const PUBLIC_PAGE_PREFIXES = [
   'compare',
   'resources',
   'security',
+  'talk-to-us',
 ];

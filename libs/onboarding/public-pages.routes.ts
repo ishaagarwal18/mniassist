@@ -10,6 +10,7 @@ const comparisonPage = () => import('./landing/comparison-page').then((m) => m.A
 const resourcesPage = () => import('./landing/resources-page').then((m) => m.ArResourcesPage);
 const securityPage = () => import('./landing/security-page').then((m) => m.ArSecurityPage);
 const solutionPage = () => import('./landing/solution-page').then((m) => m.ArSolutionPage);
+const talkToUs = () => import('./landing/talk-to-us').then((m) => m.ArTalkToUs);
 
 /** The public pages besides the front page. Their first words are in PUBLIC_PAGE_PREFIXES (pages.ts). */
 export const publicPageRoutes: Routes = [
@@ -94,5 +95,10 @@ export const publicPageRoutes: Routes = [
     path: 'security',
     title: 'Security · MNI Assist',
     loadComponent: securityPage,
+  },
+  {
+    path: 'talk-to-us',
+    title: 'Talk to us · MNI Assist',
+    loadComponent: talkToUs,
   },
 ];
