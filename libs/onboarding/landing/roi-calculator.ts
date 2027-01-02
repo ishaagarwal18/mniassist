@@ -1,4 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
+import {
+  afterNextRender,
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  signal,
+} from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 
@@ -771,6 +777,10 @@ export class ArRoiCalculator {
     return salesChatUrl(environment.salesWhatsApp, roiMessage(inputs, estimate, this.plan()));
   });
   protected readonly count = count;
+
+  constructor() {
+    afterNextRender(() => document.getElementById('ar-first')?.remove());
+  }
 
   protected set(
     key: keyof Omit<RoiInputs, 'planFeePerMonth' | 'aiPricePerMinute'>,
