@@ -1060,6 +1060,24 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     </ar-dialog>
   `,
   styles: `
+    @use 'breakpoints' as bp;
+    /* As a page (not a popup): use the whole width. */
+    :host ::ng-deep .dlg-page {
+      width: 100%;
+      max-width: none;
+      min-width: 0;
+      box-sizing: border-box;
+      padding: clamp(14px, 2vw, 28px);
+    }
+    :host ::ng-deep .dlg-page .dlg__body {
+      min-width: 0;
+    }
+    .wm__head {
+      padding: var(--ar-space-3) var(--ar-space-4);
+      border: 1px solid var(--ar-line-200);
+      border-radius: var(--ar-radius-inset);
+      background: var(--ar-surface-100);
+    }
     .wm__head {
       display: flex;
       flex-wrap: wrap;
@@ -1090,7 +1108,7 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
     }
     .wm__grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
       gap: var(--ar-space-3);
       margin-top: var(--ar-space-3);
     }
@@ -1337,6 +1355,14 @@ const TABS: readonly Tab[] = ['Status', 'Plan', 'Features', 'Users', 'Invoices',
       margin-top: var(--ar-space-1);
       font: 400 var(--ar-fs-xs) var(--ar-font-sans);
       color: var(--ar-ink-500);
+    }
+    @include bp.small {
+      :host ::ng-deep .dlg-page .dlg__foot button,
+      .wm__head button {
+        width: 100%;
+        min-height: 44px;
+        justify-content: center;
+      }
     }
     @media (max-width: 680px) {
       .wm__db {
@@ -1815,8 +1841,7 @@ export class ArWorkspaceManageDialog {
       // The plan table above reads the same switches.
       this.show(await firstValueFrom(this.api.get(d.id)));
       this.toasts.success(
-        `${s.displayName}: ${turningOff ? 'off' : 'on'}${
-          result.changed.length > 1 ? ` (with ${result.changed.length - 1} more)` : ''
+        `${s.displayName}: ${turningOff ? 'off' : 'on'}${result.changed.length > 1 ? ` (with ${result.changed.length - 1} more)` : ''
         }.`,
       );
     } catch (e) {
