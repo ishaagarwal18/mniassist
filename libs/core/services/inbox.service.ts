@@ -1,4 +1,4 @@
-import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal, untracked } from '@angular/core';
 import { rxResource, toSignal, takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { firstValueFrom, map, bufferTime, filter } from 'rxjs';
 import { NavigationEnd, Router } from '@angular/router';
@@ -24,6 +24,15 @@ import { settled } from '../util/resource';
  * agent switches conversations.
  */
 import { ConversationState } from '@autoreach/api/messaging/conversation-state.enum';
+/**
+ * The order the messages were sent in. The API pages by when each was stored, and messages that
+ * waited in the queue can be stored out of turn.
+ */
+function inSentOrder<T extends { sentAtUtc?: string }>(messages: T[]): T[] {
+  const time = (m: T) => Date.parse(m.sentAtUtc ?? '') || 0;
+  return messages.sort((a, b) => time(a) - time(b));
+}
+
 @Injectable({ providedIn: 'root' })
 export class InboxService {
   private readonly router = inject(Router);
@@ -64,18 +73,38 @@ export class InboxService {
       )
       .subscribe((events) => {
         if (events.some((event) => event.kind !== 'messageStatusChanged')) {
-          this.countsResource.reload();
-          if (this.viewingInbox()) this.listResource.reload();
+          this.refresh(this.countsResource);
+          if (this.viewingInbox()) this.refresh(this.listResource);
         }
         if (
           this.viewingInbox() &&
           events.some(
             (event) =>
-              event.conversationId === this.selectedId() && event.kind !== 'conversationChanged',
+              event.kind === 'resync' ||
+              (event.conversationId === this.selectedId() && event.kind !== 'conversationChanged'),
           )
         )
-          this.messagesResource.reload();
+          this.refresh(this.messagesResource);
       });
+
+    effect(() => {
+      for (const resource of [this.listResource, this.countsResource, this.messagesResource]) {
+        if (!resource.isLoading() && this.stale.delete(resource))
+          untracked(() => resource.reload());
+      }
+    });
+  }
+
+  /** Resources that changed on the server while they were already being fetched. */
+  private readonly stale = new Set<object>();
+
+  /**
+   * `reload()` does nothing while a request is in flight, and that request may have been answered
+   * before the change. Remember it and fetch once more when it lands.
+   */
+  private refresh(resource: { isLoading(): boolean; reload(): boolean }): void {
+    if (untracked(() => resource.isLoading())) this.stale.add(resource);
+    else resource.reload();
   }
 
   private readonly _selectedId = signal<string | null>(null);
@@ -136,7 +165,9 @@ export class InboxService {
         // The API returns newest first for paging; the thread reads oldest first.
         map((page) =>
           groupAttachmentRows(
-            (page.items ?? []).map((m) => toMessage(m, conversationId as string)).reverse(),
+            inSentOrder(
+              (page.items ?? []).map((m) => toMessage(m, conversationId as string)).reverse(),
+            ),
           ),
         ),
       ),
