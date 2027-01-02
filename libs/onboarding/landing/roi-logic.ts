@@ -28,6 +28,8 @@ export interface RoiEstimate {
   monthlySaving: number;
   /** Saving as a multiple of what the AI and plan cost; null when they cost nothing. */
   returnMultiple: number | null;
+  /** Calls a month at which the saving covers the plan fee; null when an AI call costs at least the staff time it frees. */
+  breakEvenCalls: number | null;
 }
 
 const clamp = (value: number, min: number, max: number) =>
@@ -55,6 +57,13 @@ export function roiEstimate(inputs: RoiInputs): RoiEstimate | null {
   const planFee = clamp(inputs.planFeePerMonth, 0, 10_000_000);
   const cost = aiCallCost + planFee;
   const monthlySaving = staffCostSaved - cost;
+  // What one more call saves: the staff time it frees less its AI minutes.
+  const savingPerCall =
+    (share *
+      clamp(inputs.staffMinutesPerCall, 0, 120) *
+      clamp(inputs.staffCostPerHour, 0, 100_000)) /
+      60 -
+    clamp(inputs.averageCallMinutes, 0, 60) * inputs.aiPricePerMinute;
   return {
     aiHandledCalls,
     staffHoursSaved: Math.round(staffHoursSaved * 10) / 10,
@@ -64,6 +73,9 @@ export function roiEstimate(inputs: RoiInputs): RoiEstimate | null {
     planFee: Math.round(planFee),
     monthlySaving: Math.round(monthlySaving),
     returnMultiple: cost > 0 ? Math.round((staffCostSaved / cost) * 10) / 10 : null,
+    // Rounded first, so a floating-point remainder does not add a call.
+    breakEvenCalls:
+      savingPerCall > 0 ? Math.ceil(Number((planFee / savingPerCall).toFixed(6))) : null,
   };
 }
 

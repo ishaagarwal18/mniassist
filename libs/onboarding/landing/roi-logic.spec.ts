@@ -22,12 +22,23 @@ describe('ROI estimate', () => {
       planFee: 9999,
       monthlySaving: 5001,
       returnMultiple: 1.3,
+      breakEvenCalls: 667,
     });
   });
 
   it('shows nothing until the visitor enters the AI rate', () => {
     expect(roiEstimate({ ...inputs, aiPricePerMinute: null })).toBeNull();
     expect(roiEstimate({ ...inputs, aiPricePerMinute: -1 })).toBeNull();
+  });
+
+  it('gives the calls a month that cover the plan', () => {
+    const atFour = { ...inputs, aiPricePerMinute: 4 };
+    expect(roiEstimate(atFour)!.breakEvenCalls).toBe(1111);
+    expect(roiEstimate({ ...atFour, callsPerMonth: 1111 })!.monthlySaving).toBeGreaterThanOrEqual(
+      0,
+    );
+    expect(roiEstimate({ ...atFour, callsPerMonth: 1100 })!.monthlySaving).toBeLessThan(0);
+    expect(roiEstimate({ ...inputs, aiPricePerMinute: 7 })!.breakEvenCalls).toBeNull();
   });
 
   it('can come out negative, and keeps silly inputs in range', () => {
