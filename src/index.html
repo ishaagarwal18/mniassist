@@ -100,6 +100,23 @@
         } catch (e) {}
       })();
     </script>
+    <!-- Data and sign-in come from the API's own address: connect to it while the scripts download, not when
+         the app first asks. Keep the hosts in step with src/environments. -->
+    <script>
+      (function () {
+        var api = {
+          'mniassist.com': 'https://api.mniassist.com',
+          'www.mniassist.com': 'https://api.mniassist.com',
+          'staging.mniassist.com': 'https://api.staging.mniassist.com',
+        }[location.hostname];
+        if (!api) return;
+        var link = document.createElement('link');
+        link.rel = 'preconnect';
+        link.href = api;
+        link.crossOrigin = 'anonymous';
+        document.head.appendChild(link);
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Not render-blocking: a slow answer from Google Fonts kept every page blank. -->
