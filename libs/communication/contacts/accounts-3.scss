@@ -64,3 +64,14 @@
   grid-column: 1 / -1;
   justify-self: center;
 }
+
+/* Assign contact: a fixed height stops the dialog jumping while results change. */
+.pp-assign-results {
+  height: min(380px, 45vh);
+  overflow-y: auto;
+
+  ul.pp-candidates-list {
+    max-height: none;
+    overflow: visible;
+  }
+}

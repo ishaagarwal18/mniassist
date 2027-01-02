@@ -11,8 +11,9 @@ import {
   ViewChild,
   ViewEncapsulation,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router, RouterLink } from '@angular/router';
-import { firstValueFrom } from 'rxjs';
+import { catchError, EMPTY, firstValueFrom, map, Subject, switchMap, timer } from 'rxjs';
 import { PermissionService } from '@abp/ng.core';
 import {
   ExcelExportService,
@@ -76,6 +77,15 @@ interface Draft {
   parentId: string;
 }
 
+/** Wait this long after the last keystroke before searching. */
+const SEARCH_DEBOUNCE_MS = 300;
+
+interface AssignSearch {
+  accountId: string;
+  query: string;
+  delayMs: number;
+}
+
 const BLANK: Draft = {
   name: '',
   industry: '',
@@ -134,6 +144,7 @@ export class ArAccounts implements OnDestroy {
   private readonly onWindowResize = () => this.cardMode.set(window.innerWidth <= COMPACT_WIDTH);
 
   constructor() {
+    this.listenForAssignSearch();
     ensureSyncfusionTheme('grid');
     window.addEventListener('resize', this.onWindowResize);
     afterNextRender(() => {
@@ -200,6 +211,7 @@ export class ArAccounts implements OnDestroy {
   protected readonly contactModalMode = signal<'list' | 'assign'>('list');
   protected readonly assignSearchTerm = signal('');
   protected readonly assignSearching = signal(false);
+  private readonly assignSearch$ = new Subject<AssignSearch | null>();
   protected readonly allAssignableCandidates = signal<ContactDto[]>([]);
   /** The contacts ticked to assign in one go. Stays ticked while the search changes. */
   protected readonly picked = signal<ReadonlySet<string>>(new Set());
@@ -321,6 +333,7 @@ export class ArAccounts implements OnDestroy {
   }
 
   protected closePeople(): void {
+    this.stopAssignSearch();
     this.peopleFor.set(null);
     this.contactModalMode.set('list');
   }
@@ -358,37 +371,66 @@ export class ArAccounts implements OnDestroy {
     this.contactModalMode.set('assign');
     this.picked.set(new Set());
     this.assignSearchTerm.set('');
-    void this.refreshAssignableCandidates('');
+    this.allAssignableCandidates.set([]);
+    this.searchAssignable('', 0);
   }
 
   protected cancelAssign(): void {
+    this.stopAssignSearch();
     this.contactModalMode.set('list');
   }
 
-  protected async onAssignSearch(query: string): Promise<void> {
+  protected onAssignSearch(query: string): void {
     this.assignSearchTerm.set(query);
-    await this.refreshAssignableCandidates(query);
+    this.searchAssignable(query, SEARCH_DEBOUNCE_MS);
   }
 
-  private async refreshAssignableCandidates(query: string): Promise<void> {
+  private searchAssignable(query: string, delayMs: number): void {
     const account = this.peopleFor();
     if (!account) return;
     this.assignSearching.set(true);
-    try {
-      const page = await firstValueFrom(
-        this.contactApi.getList({
-          filter: query.trim() || undefined,
-          maxResultCount: 50,
-          skipCount: 0,
+    this.assignSearch$.next({ accountId: account.id, query, delayMs });
+  }
+
+  /** Drops any search that is waiting or in flight. */
+  private stopAssignSearch(): void {
+    this.assignSearch$.next(null);
+    this.assignSearching.set(false);
+  }
+
+  /**
+   * switchMap cancels the previous timer and request whenever a new term arrives,
+   * so only the latest search can update the list.
+   */
+  private listenForAssignSearch(): void {
+    this.assignSearch$
+      .pipe(
+        switchMap((search) => {
+          if (!search) return EMPTY;
+          const { accountId, query, delayMs } = search;
+          return timer(delayMs).pipe(
+            switchMap(() =>
+              this.contactApi.getList({
+                filter: query.trim() || undefined,
+                maxResultCount: 50,
+                skipCount: 0,
+              }),
+            ),
+            map((page) => filterAssignableContacts(page.items ?? [], accountId, query)),
+            // Caught inside, so one failed request does not end the search stream.
+            catchError((e: unknown) => {
+              this.assignSearching.set(false);
+              this.toast.error(readApiError(e, 'Could not search contacts.'));
+              return EMPTY;
+            }),
+          );
         }),
-      );
-      const matches = filterAssignableContacts(page.items ?? [], account.id, query);
-      this.allAssignableCandidates.set(matches);
-    } catch (e: unknown) {
-      this.toast.error(readApiError(e, 'Could not search contacts.'));
-    } finally {
-      this.assignSearching.set(false);
-    }
+        takeUntilDestroyed(),
+      )
+      .subscribe((matches) => {
+        this.allAssignableCandidates.set(matches);
+        this.assignSearching.set(false);
+      });
   }
 
   protected isPicked(id?: string | null): boolean {
@@ -427,7 +469,7 @@ export class ArAccounts implements OnDestroy {
       );
       this.picked.set(new Set());
       await this.loadPeople();
-      this.contactModalMode.set('list');
+      this.cancelAssign();
     } catch (e) {
       this.toast.error(readApiError(e, 'Could not assign the contacts to the account.'));
     } finally {
@@ -463,6 +505,7 @@ export class ArAccounts implements OnDestroy {
 
   /** Contacts, filtered to this account. */
   protected openAllOnContacts(account: CustomerAccount): void {
+    this.stopAssignSearch();
     this.contactStore.filterByAccount(account.id);
     this.peopleFor.set(null);
   }
