@@ -92,12 +92,15 @@ import { ArWalletCreditDialog } from './wallet-credit-dialog';
               <e-columns>
                 <e-column field="name" headerText="Name">
                   <ng-template #template let-t>
-                    <span class="ar-mono">{{ t.name }}</span>
+                    <span class="ws">
+                      <b class="ws__mark" aria-hidden="true">{{ t.name?.charAt(0)?.toUpperCase() }}</b>
+                      <span class="ws__name">{{ t.name }}</span>
+                    </span>
                   </ng-template>
                 </e-column>
                 <e-column
                   headerText="Actions"
-                  width="180"
+                  width="260"
                   textAlign="Right"
                   [allowSorting]="false"
                   [allowFiltering]="false"
@@ -244,11 +247,47 @@ import { ArWalletCreditDialog } from './wallet-credit-dialog';
     </ng-template>
   `,
   styles: `
+    @use 'breakpoints' as bp;
+    .ws {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .ws__mark {
+      flex: none;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: var(--ar-radius-card);
+      color: var(--ar-inverse-fg);
+      background: linear-gradient(135deg, var(--ar-blue-600), var(--ar-ai-500));
+    }
+    .ws__name {
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .ta-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+    :host ::ng-deep .e-grid .e-toolbar button {
+      min-height: 36px;
+    }
+    @include bp.small {
+      .ws__mark {
+        display: none;
+      }
+    }
     .page {
-      padding: var(--ar-space-5);
+      padding: clamp(10px, 2vw, var(--ar-space-5));
     }
     .page__col {
-      max-width: var(--ar-page-form);
+      width: 100%;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       gap: var(--ar-space-4);
