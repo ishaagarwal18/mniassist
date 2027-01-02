@@ -119,8 +119,9 @@ describe('Public pages', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     const root = fixture.nativeElement as HTMLElement;
-    // 3,000 min at the starting ₹4: ₹21,000 saved, less ₹12,000 and Pro ₹9,999.
-    expect(root.textContent!.replace(/\s+/g, ' ')).toContain('Costs ₹999 a month');
+    // 6,000 min at the starting ₹4: ₹42,000 saved, less ₹24,000 and Pro ₹9,999.
+    expect(root.textContent!.replace(/\s+/g, ' ')).toContain('Saves ₹8,001 a month');
+    expect(root.textContent).toContain('pays for itself from about 1,111 calls a month');
     expect(root.querySelector('select')!.textContent).toContain('Pro');
     expect(root.querySelector('select')!.textContent).not.toContain('Growth'); // no AI voice on Growth
 
@@ -130,10 +131,10 @@ describe('Public pages', () => {
     fixture.detectChanges();
     await fixture.whenStable();
     fixture.detectChanges();
-    // 1,000 calls: 700 handled × 6 min × ₹300/h = ₹21,000, less 3,000 min × ₹2 and Pro ₹9,999.
-    expect(root.textContent).toContain('Saves ₹5,001 a month');
+    // 2,000 calls: 1,400 handled × 6 min × ₹300/h = ₹42,000, less 6,000 min × ₹2 and Pro ₹9,999.
+    expect(root.textContent).toContain('Saves ₹20,001 a month');
     const send = root.querySelector<HTMLAnchorElement>('a[href^="https://wa.me/"][href*="ROI"]')!;
-    expect(decodeURIComponent(send.href)).toContain('Net saving: ₹5,001');
+    expect(decodeURIComponent(send.href)).toContain('Net saving: ₹20,001');
     expect(root.textContent).toContain('Log in');
   });
 

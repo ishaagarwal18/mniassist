@@ -200,6 +200,9 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
                 }
               </div>
 
+              <!-- One string per sentence, so a translation can order the number its own way. -->
+              <p class="roi-break-even">{{ breakEvenText(e.breakEvenCalls) }}</p>
+
               <!-- Detailed Breakdown Table -->
               <div class="roi-table-wrapper">
                 <table class="roi-table">
@@ -604,6 +607,14 @@ const VOICE_PLANS = LANDING_PLANS.filter((p) => p.name === 'Pro' || p.name === '
       background: #ffffff;
     }
 
+    .roi-break-even {
+      margin: 0;
+      font-size: var(--ar-fs-sm);
+      line-height: 1.5;
+      text-align: center;
+      color: #475569;
+    }
+
     /* Note Box */
     .roi-note-box {
       background: var(--ar-blue-100);
@@ -741,7 +752,7 @@ export class ArRoiCalculator {
   protected readonly plans = VOICE_PLANS;
   protected readonly plan = signal(VOICE_PLANS[0]?.name ?? 'Pro');
   protected readonly v = signal<Omit<RoiInputs, 'planFeePerMonth'>>({
-    callsPerMonth: 1000,
+    callsPerMonth: 2000,
     averageCallMinutes: 3,
     staffMinutesPerCall: 6,
     staffCostPerHour: 300,
@@ -774,6 +785,12 @@ export class ArRoiCalculator {
       ...v,
       aiPricePerMinute: rate !== null && Number.isFinite(rate) ? rate : null,
     }));
+  }
+
+  protected breakEvenText(calls: number | null): string {
+    return calls === null
+      ? 'On these figures, an AI call costs at least as much as the staff time it frees.'
+      : `On these figures, the plan pays for itself from about ${count(calls)} calls a month.`;
   }
 
   protected money(rupees: number): string {
