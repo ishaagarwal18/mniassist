@@ -243,14 +243,16 @@ export class InboxService {
     this._selectedId.set(id);
     // Opening a conversation reads it. Someone without reply rights gets the conversation back unchanged.
     const c = this.conversations().find((x) => x.id === id);
-    if (c?.unread) {
-      firstValueFrom(this.api.markRead(id, { skipHandleError: true }))
-        .then(() => {
-          this.countsResource.reload();
-          this.listResource.reload();
-        })
-        .catch(() => undefined);
-    }
+    if (c?.unread) this.markRead(id);
+  }
+
+  markRead(id: string): void {
+    firstValueFrom(this.api.markRead(id, { skipHandleError: true }))
+      .then(() => {
+        this.refresh(this.countsResource);
+        this.refresh(this.listResource);
+      })
+      .catch(() => undefined);
   }
 
   /** Gives the conversation to one person, or to nobody (back to the unassigned queue). */

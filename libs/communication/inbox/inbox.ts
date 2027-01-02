@@ -92,6 +92,7 @@ import { channelBadge, clockTime, dayHeading, statusTicks } from './thread-displ
   host: {
     '(document:keydown.escape)': 'closeMenus()',
     '(document:click)': 'onOutsideClick($event)',
+    '(document:visibilitychange)': 'readIfOnScreen()',
     // Phones: with a conversation open the page header above it is hidden (inbox-3.scss).
     '[class.ar-inbox--thread]': "phonePane() === 'thread'",
   },
@@ -159,6 +160,29 @@ export class ArInbox {
       this.liveAnnouncement.set(`New message from ${t.contactName}${text ? ': ' + text : ''}`),
     );
   });
+  /** A customer's message that arrives in the conversation being read is read; it should not count as unread. */
+  private seenInbound: { id: string; messages: Set<string> } | null = null;
+  private unreadArrival: string | null = null;
+  private readonly readArrivals = effect(() => {
+    const t = this.selected();
+    const inbound = t?.messages.filter((m) => m.direction === 'in').map((m) => m.id) ?? [];
+    const seen = this.seenInbound;
+    // An empty thread is one still loading: what it loads with has not just arrived.
+    this.seenInbound = t && t.messages.length ? { id: t.id, messages: new Set(inbound) } : null;
+    if (!t || !seen || seen.id !== t.id || !inbound.some((id) => !seen.messages.has(id))) return;
+    this.unreadArrival = t.id;
+    untracked(() => this.readIfOnScreen());
+  });
+
+  /** Not while the tab is in the background, or (on a phone) while the list covers the thread. */
+  protected readIfOnScreen(): void {
+    const id = this.unreadArrival;
+    if (!id || id !== this.selectedId() || document.visibilityState !== 'visible') return;
+    if (!this.scroller()?.nativeElement.getClientRects().length) return;
+    this.unreadArrival = null;
+    this.inbox.markRead(id);
+  }
+
   protected readonly unassigned = computed(() => this.inbox.unassignedCount() ?? 0);
 
   // ---- Filters ---------------------------------------------------------------------------
